@@ -6,7 +6,7 @@ Tài liệu đặc tả kỹ thuật (Technical Specification Document)
 |---|---|
 | Mã tài liệu | TSD-SDLC-STUDIO |
 | Phiên bản | 0.1 |
-| Trạng thái | Bản nháp, chờ chủ sản phẩm duyệt |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -499,7 +499,7 @@ Mọi mối đe dọa có ít nhất một biện pháp (CHK-S3-10). Theo Open i
 
 ## 11. Điểm lệch với SRS, đề xuất yêu cầu thay đổi
 
-Trong lúc lập TSD và DDD có 2 chỗ SRS không khả thi nguyên văn. Theo FR-S3-13, mỗi chỗ là một CR trên SRS. Bộ TSD, DDD bản 0.1 viết theo hướng đề xuất ở cột cuối; nếu chủ sản phẩm không đồng ý thì sửa lại các mục liên quan.
+Trong lúc lập TSD và DDD có 2 chỗ SRS không khả thi nguyên văn. Theo FR-S3-13, mỗi chỗ là một CR trên SRS. Bộ TSD, DDD bản 0.1 viết theo hướng đề xuất ở cột cuối. Chủ sản phẩm đã đồng ý cả hai đề xuất ngày 29/11/2026; SRS-00 và SRS tổng quan đã được cập nhật lên bản 0.3 theo đúng hai đề xuất này.
 
 | STT | Mã bị ảnh hưởng | Nội dung ở SRS | Vấn đề | Đề xuất |
 |---|---|---|---|---|
@@ -513,7 +513,7 @@ Trong lúc lập TSD và DDD có 2 chỗ SRS không khả thi nguyên văn. Theo
 | Số | Nội dung | Kết luận (đề xuất) | Nơi ghi |
 |---|---|---|---|
 | 21 | Định dạng tệp nguồn | Markdown kèm phần đầu YAML và chỉ thị khai báo mã; thư mục `.sdlc` giữ 5 thư mục con của SRS-00 mục 6.2 và thêm `stages`, `audit` và tệp `counters.yaml`; kết quả bộ đề lưu cạnh bộ đề, ngoài `.sdlc` | ADR-003, ADR-004; DDD tổng quan mục 2, 3 |
-| 24 | Điều khoản gói thuê bao Claude | Dùng được cả hai cách kết nối khi chạy Claude Code nguyên bản; cần CR số 1 ở mục 11 | ADR-006 |
+| 24 | Điều khoản gói thuê bao Claude | Dùng được cả hai cách kết nối khi chạy Claude Code nguyên bản; CR số 1 ở mục 11 đã được duyệt và đưa vào SRS-00 bản 0.3 | ADR-006 |
 | 26 | Hệ điều hành và trình duyệt | Giữ đề xuất của SRS | ADR-018 |
 | 36 | Công cụ tác tử code | Claude Code | ADR-007 |
 | 37 | Công cụ quét bảo mật và ngưỡng "mức cao" | Semgrep, Gitleaks, OSV-Scanner; mức error của SARIF | ADR-016 |

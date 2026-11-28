@@ -4,7 +4,7 @@
 |---|---|
 | Mã tài liệu | TSD-ADR |
 | Phiên bản | 0.1 |
-| Trạng thái | Bản nháp, chờ chủ sản phẩm duyệt |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [TSD SDLC Studio](TSD-SDLC-Studio.md) bản 0.1 |
 | SRS nguồn | [SRS tổng quan](../SRS/SRS-SDLC-Studio-tong-quan.md) bản 0.2 và SRS-00 đến SRS-08 (đã ký 28/11/2026) |

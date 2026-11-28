@@ -4,7 +4,7 @@
 |---|---|
 | Mã tài liệu | DDD-02 |
 | Phiên bản | 0.1 |
-| Trạng thái | Bản nháp, chờ chủ sản phẩm duyệt |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.md) bản 0.1 |
 | SRS nguồn | [SRS-02](../SRS/SRS-02-phan-tich-nghiep-vu-va-srs.md), đã ký 28/11/2026 |

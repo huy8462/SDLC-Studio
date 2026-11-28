@@ -5,8 +5,8 @@ Tài liệu đặc tả yêu cầu phần mềm (Software Requirement Specificat
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-SDLC-STUDIO |
-| Phiên bản | 0.2 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026 |
+| Phiên bản | 0.3 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -20,6 +20,7 @@ Tài liệu đặc tả yêu cầu phần mềm (Software Requirement Specificat
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ bộ BRD | Chủ sản phẩm yêu cầu viết SRS tổng quan và các SRS chi tiết | 0.1 |
 | 0.1 | 28/11/2026 | Mục 2, 3.1, 12, Phụ lục A | Chuyển Open item 50, 51, 52 thành quyết định đã chốt; ghi nhận bộ BRD đã được ký và quy tắc ký tài liệu trước khi lập tài liệu giai đoạn kế tiếp (Open item 49); ghi nhận FR-S7-21 dẫn thẳng về BRQ-S7-05 đã được chốt | Chủ sản phẩm chốt ngày 28/11/2026 | 0.2 |
+| 0.2 | 29/11/2026 | Mục 12 (Open item 24) | Đóng Open item 24: gói thuê bao dùng được khi hệ thống chạy Claude Code nguyên bản và không lưu thông tin đăng nhập thuê bao; SRS-00 lên bản 0.3 (FR-AIC-01, FR-AIC-03, SCR-20, API-01, FR-DOC-07) | Hai đề xuất ở mục 11 của TSD, chủ sản phẩm duyệt ngày 29/11/2026 | 0.3 |
 
 ## Cách đọc tài liệu
 
@@ -460,7 +461,7 @@ Open item 15 và 16 giữ số của BRD tổng quan. Từ 21 trở đi là củ
 | 21 | Định dạng tệp nguồn của tài liệu | 00-1 | Markdown kèm phần đầu có cấu trúc; chốt ở TSD | FR-DOC-01, TR-01, TR-02 | TSD |
 | 22 | Ba mức rủi ro ứng với cổng và vai trò ký nào | 00-2 | Hoãn tới Pha 4; trước đó một mức, đủ 8 cổng | FR-PRJ-10 | Pha 4 |
 | 23 | Đăng nhập nhiều người dùng ở Pha 0 | 00-3 | Một người dùng cục bộ; dữ liệu vẫn có người dùng và vai trò | FR-PRJ-08, SCR-01, NFR-14 | Pha 0 |
-| 24 | Điều khoản gói thuê bao Claude có cho chạy tác tử từ ứng dụng web tự cài không | GD-06 | Hỗ trợ cả hai cách kết nối; kiểm tra điều khoản khi lập TSD | FR-AIC-01, API-01 | TSD |
+| 24 | Điều khoản gói thuê bao Claude có cho chạy tác tử từ ứng dụng web tự cài không | GD-06 | Đã đóng ngày 29/11/2026: hỗ trợ cả hai cách kết nối; hệ thống chạy Claude Code nguyên bản, không tự làm đăng nhập và không lưu thông tin đăng nhập thuê bao (ADR-006 của TSD) | FR-AIC-01, FR-AIC-03, API-01 | Đã chốt |
 | 25 | Ngưỡng hiệu năng và cấu hình máy tham chiếu | Mới | 2 giây P95; 30 giây cho 5.000 mã; máy tham chiếu là máy của chủ sản phẩm | NFR-09, NFR-10 | Pha 0 |
 | 26 | Hệ điều hành và trình duyệt hỗ trợ | Mới | Windows 10 trở lên, macOS, Linux; Chrome, Edge, Firefox | NFR-16, NFR-17 | TSD |
 | 27 | Có lưu nội dung nguồn vào repo không | 01-1 | Chỉ lưu đoạn trích tối đa 500 ký tự chứa số liệu | FR-S1-04 | Pha 1 |

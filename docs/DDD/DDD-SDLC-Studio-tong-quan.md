@@ -6,7 +6,7 @@ Tài liệu thiết kế chi tiết (Detail Design Document)
 |---|---|
 | Mã tài liệu | DDD-SDLC-STUDIO |
 | Phiên bản | 0.1 |
-| Trạng thái | Bản nháp, chờ chủ sản phẩm duyệt |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |

@@ -4,8 +4,8 @@ Thư mục này chứa tài liệu đặc tả yêu cầu phần mềm (SRS) c�
 
 | Tài liệu | Nội dung | BRD nguồn | Phiên bản | Trạng thái |
 |---|---|---|---|---|
-| [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) | Phạm vi theo pha, quy trình tổng thể, hệ mã, danh sách chức năng, mô hình dữ liệu, NFR-01 đến NFR-20, danh mục 77 màn hình và 13 tích hợp, Open item, truy vết BRQ mức cao tới FR, đánh giá bộ BRD đầu vào | BRD tổng quan 0.4 | 0.2 | Đã ký 28/11/2026 |
-| [SRS-00](SRS-00-loi-va-nen-tang-web.md) | Lõi dùng chung và nền tảng web: dự án, tài liệu, hệ mã, truy vết, cổng, ký duyệt, xuất bản, song ngữ, yêu cầu thay đổi, kết nối Claude, bộ đề đánh giá | BRD-00 | 0.2 | Đã ký 28/11/2026 |
+| [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) | Phạm vi theo pha, quy trình tổng thể, hệ mã, danh sách chức năng, mô hình dữ liệu, NFR-01 đến NFR-20, danh mục 77 màn hình và 13 tích hợp, Open item, truy vết BRQ mức cao tới FR, đánh giá bộ BRD đầu vào | BRD tổng quan 0.4 | 0.3 | Đã ký 28/11/2026; bản 0.3 duyệt 29/11/2026 |
+| [SRS-00](SRS-00-loi-va-nen-tang-web.md) | Lõi dùng chung và nền tảng web: dự án, tài liệu, hệ mã, truy vết, cổng, ký duyệt, xuất bản, song ngữ, yêu cầu thay đổi, kết nối Claude, bộ đề đánh giá | BRD-00 | 0.3 | Đã ký 28/11/2026; bản 0.3 duyệt 29/11/2026 |
 | [SRS-01](SRS-01-nghien-cuu-thi-truong-va-brd.md) | Giai đoạn 1: nghiên cứu thị trường, sản phẩm và BRD; cổng 1 | BRD-01 | 0.1 | Đã ký 28/11/2026 |
 | [SRS-02](SRS-02-phan-tich-nghiep-vu-va-srs.md) | Giai đoạn 2: phân tích nghiệp vụ và SRS; cổng 2 | BRD-02 | 0.1 | Đã ký 28/11/2026 |
 | [SRS-03](SRS-03-danh-gia-ky-thuat-tsd-ddd.md) | Giai đoạn 3: đánh giá kỹ thuật, TSD và DDD; cổng 3 | BRD-03 | 0.1 | Đã ký 28/11/2026 |

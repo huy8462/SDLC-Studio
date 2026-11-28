@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-00 |
-| Phiên bản | 0.2 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026 |
+| Phiên bản | 0.3 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
-| Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.2 |
+| Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.3 |
 | BRD nguồn | [BRD-00](../BRD/BRD-00-loi-va-nen-tang-web.md) bản 0.2: BRQ-COR-21 đến BRQ-COR-59, BR-COR-01 đến 09, CHK-COR-01 đến 11 |
 | Chức năng | 1 đến 8 theo mục 5.2 của SRS tổng quan |
 
@@ -16,6 +16,7 @@
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-00 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
 | 0.1 | 28/11/2026 | FR-AIC-07, BR-COR-25 | Bỏ ghi chú chờ xác nhận: ghi lượng sử dụng từ Pha 1; thứ tự mở giai đoạn 6, 7, 8 và cổng 8 trước cổng 7 | Chủ sản phẩm chốt ngày 28/11/2026 | 0.2 |
+| 0.2 | 29/11/2026 | FR-AIC-01, FR-AIC-03, SCR-20 trường 3, API-01 dòng "Đầu vào", FR-DOC-07 | Với cách thuê bao, hệ thống không lưu thông tin đăng nhập, việc đăng nhập do người dùng làm trong Claude Code; số phiên bản và dòng ghi nhận thay đổi được ghi ở bước nộp vào cổng thay vì lúc ký | Hai đề xuất ở mục 11 của TSD (đóng Open item 24), chủ sản phẩm duyệt ngày 29/11/2026 | 0.3 |
 
 Toàn bộ nội dung ở trạng thái (đề xuất), trừ các điểm thuộc quyết định của chủ sản phẩm ở mục 13.1 của BRD tổng quan. Phạm vi theo pha, hệ mã, NFR và Open item theo SRS tổng quan, không nhắc lại ở đây.
 
@@ -246,7 +247,7 @@ Mọi chuyển trạng thái ngoài bảng bị từ chối với ERR-DOC-01.
 | FR-DOC-04 | Hệ thống quản lý trạng thái tài liệu và chỉ cho phép các chuyển trạng thái ở mục 2.3 | BRQ-COR-27 | Bắt buộc | 1 |
 | FR-DOC-05 | Khi người soạn hoặc tác tử thêm một mục cần mã, hệ thống cấp mã kế tiếp theo định dạng của loại mã và nhóm; số kế tiếp là số lớn nhất từng cấp trong dự án cộng 1, kể cả số của mục đã bỏ | BRQ-COR-28 | Bắt buộc | 0 |
 | FR-DOC-06 | Khi người soạn bỏ một mục có mã, hệ thống giữ mục với ghi chú "Không áp dụng" và bắt buộc nhập lý do (BR-COR-05) | BRQ-COR-28 | Bắt buộc | 0 |
-| FR-DOC-07 | Mỗi tài liệu có số phiên bản dạng M.n và bảng ghi nhận thay đổi 6 cột. Khi tài liệu chuyển sang Đã ký, hệ thống tăng số phiên bản theo BR-S2-06 và thêm một dòng vào bảng, kèm mã CR nếu có | BRQ-COR-29 | Bắt buộc | 1 |
+| FR-DOC-07 | Mỗi tài liệu có số phiên bản dạng M.n và bảng ghi nhận thay đổi 6 cột. Khi tài liệu được nộp vào cổng, hệ thống tăng số phiên bản theo BR-S2-06 và thêm một dòng vào bảng, kèm mã CR nếu có, trong một commit trước khi chạy các kiểm tra; số phiên bản đó có hiệu lực khi đủ chữ ký. Bị trả lại rồi nộp lại thì không tăng thêm | BRQ-COR-29 | Bắt buộc | 1 |
 | FR-DOC-08 | Hệ thống hiển thị khác biệt giữa hai phiên bản của một tài liệu theo từng mục: mục thêm, mục bỏ, mục sửa kèm nội dung cũ và mới | BRQ-COR-30 | Nên có | 1 |
 | FR-DOC-09 | Hệ thống nhận biết ba trạng thái thông tin trong nội dung: đã xác nhận, "(đề xuất)", "(chờ xác nhận, Open item n)", và liệt kê các điểm mở của tài liệu | BRQ-COR-27 | Bắt buộc | 1 |
 
@@ -318,9 +319,9 @@ Mọi chuyển trạng thái ngoài bảng bị từ chối với ERR-DOC-01.
 
 | Mã | Yêu cầu | BRQ nguồn | Ưu tiên | Pha |
 |---|---|---|---|---|
-| FR-AIC-01 | Quản trị dự án cấu hình kết nối Claude theo một trong hai cách: tài khoản thuê bao hoặc khóa API (chờ xác nhận, Open item 24) | BRQ-COR-52 | Bắt buộc | 0 |
+| FR-AIC-01 | Quản trị dự án cấu hình kết nối Claude theo một trong hai cách: tài khoản thuê bao hoặc khóa API. Với cả hai cách, hệ thống chạy Claude Code nguyên bản do người dùng cài (ADR-006 của TSD) | BRQ-COR-52 | Bắt buộc | 0 |
 | FR-AIC-02 | Hệ thống kiểm tra kết nối khi lưu cấu hình và khi người dùng bấm "Kiểm tra", và báo kết quả: thành công, sai thông tin xác thực, hết hạn mức, không kết nối được | BRQ-COR-52 | Bắt buộc | 0 |
-| FR-AIC-03 | Hệ thống lưu thông tin đăng nhập và khóa API ở ngoài repo. Sau khi nhập, màn hình chỉ hiển thị 4 ký tự cuối | BRQ-COR-53 | Bắt buộc | 0 |
+| FR-AIC-03 | Hệ thống lưu khóa API ở ngoài repo; sau khi nhập, màn hình chỉ hiển thị 4 ký tự cuối. Với cách thuê bao, hệ thống không lưu thông tin đăng nhập hay mã phiên: người dùng đăng nhập trong Claude Code và Claude Code tự giữ phiên đăng nhập | BRQ-COR-53 | Bắt buộc | 0 |
 | FR-AIC-04 | Quản trị dự án chọn mô hình Claude cho tác tử soạn và tác tử review của từng giai đoạn, từ danh sách mô hình đã cấu hình | BRQ-COR-54 | Nên có | 1 |
 | FR-AIC-05 | Hệ thống chạy tác tử của một giai đoạn với đầu vào là skill của gói giai đoạn và các tài liệu Đã ký mà giai đoạn đó cần. Trên một giai đoạn của một dự án chỉ có tối đa một tác tử soạn chạy tại một thời điểm | BRQ-COR-55 | Bắt buộc | 1 |
 | FR-AIC-06 | Hệ thống hiển thị tiến độ của tác tử đang chạy: bước hiện tại, tệp đã ghi, thời gian đã chạy. Người soạn dừng được tác tử; sau khi dừng, repo không còn tệp dở chưa commit trong thư mục tài liệu | BRQ-COR-55 | Bắt buộc | 1 |
@@ -472,7 +473,7 @@ SCR-20 Kết nối Claude:
 |---|---|---|---|---|---|
 | 1 | Cách kết nối | Chọn một | M | (trống) | Tài khoản thuê bao; khóa API |
 | 2 | Khóa API | Mật khẩu | M khi chọn khóa API | (trống) | Sau khi lưu chỉ hiện 4 ký tự cuối; không ghi vào repo, nhật ký |
-| 3 | Đăng nhập thuê bao | Nút thao tác | M khi chọn thuê bao | (trống) | Luồng đăng nhập do TSD đặc tả (Open item 24) |
+| 3 | Trạng thái đăng nhập Claude Code | Chỉ xem, kèm nút "Kiểm tra" | Hiện khi chọn thuê bao | Chưa kiểm tra | Hiện đã đăng nhập hay chưa và thời điểm kiểm tra gần nhất; chưa đăng nhập thì hiện hướng dẫn đăng nhập trong Claude Code. Hệ thống không nhận và không lưu thông tin đăng nhập |
 | 4 | Danh sách mô hình được dùng | Chọn nhiều | M | (trống) | Ít nhất 1 mô hình Claude |
 | 5 | Mô hình cho tác tử soạn, tác tử review của từng giai đoạn | Danh sách chọn | O | Mô hình đầu tiên trong danh sách | Chỉ chọn trong trường 4 |
 | 6 | Đơn giá vào, đơn giá ra theo mô hình | Số thập phân | O | (trống) | Lớn hơn hoặc bằng 0; tối đa 4 chữ số thập phân; chỉ áp dụng cho khóa API |
@@ -488,7 +489,7 @@ Tên lệnh, tên trường và định dạng do người soạn đề xuất; 
 |---|---|
 | Mục đích | Kiểm tra kết nối; chạy phiên tác tử soạn, review, dịch và các tác tử riêng của giai đoạn |
 | FR liên quan | FR-AIC-01, FR-AIC-02, FR-AIC-05, FR-AIC-06, FR-AIC-10, FR-GAT-06, FR-PUB-06 |
-| Đầu vào | Cách kết nối và thông tin xác thực; mô hình; nội dung skill; danh sách tệp đầu vào; thư mục được phép ghi; công cụ được phép dùng |
+| Đầu vào | Cách kết nối; thông tin xác thực (chỉ với khóa API; với thuê bao, Claude Code dùng phiên đăng nhập của chính nó); mô hình; nội dung skill; danh sách tệp đầu vào; thư mục được phép ghi; công cụ được phép dùng |
 | Đầu ra | Trạng thái (hoàn thành, bị dừng, lỗi); danh sách tệp đã ghi; diễn biến từng bước để hiển thị tiến độ; token vào và token ra (kết nối API) hoặc lượng sử dụng do gói thuê bao báo (kết nối thuê bao) |
 | Thời gian chờ | Kiểm tra kết nối: tối đa 30 giây. Phiên tác tử: nếu 10 phút không có diễn biến mới thì hệ thống báo "không phản hồi" trên SCR-22 và người soạn quyết định dừng hay chờ |
 | Gọi lại | Lỗi tạm thời (mất kết nối, quá tải): gọi lại tối đa 3 lần, cách nhau 5, 15, 45 giây. Lỗi xác thực và hết hạn mức: không gọi lại |

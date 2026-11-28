@@ -4,7 +4,7 @@
 |---|---|
 | Mã tài liệu | TSD-GAN-YEU-CAU |
 | Phiên bản | 0.1 |
-| Trạng thái | Bản nháp, chờ chủ sản phẩm duyệt |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [TSD SDLC Studio](TSD-SDLC-Studio.md) bản 0.1 |
 | SRS nguồn | SRS-00 đến SRS-08 (đã ký 28/11/2026) |
@@ -54,7 +54,7 @@ Theo BR-S3-24, cổng 3 chỉ tính FR và NFR có pha nhỏ hơn hoặc bằng 
 | FR-DOC-04 | 1 | CMP-01 | CMP-04 | Hệ thống quản lý trạng thái tài liệu và chỉ cho phép các chuyển trạng thái ở mục 2.3 |
 | FR-DOC-05 | 0 | CMP-01 |  | Khi người soạn hoặc tác tử thêm một mục cần mã, hệ thống cấp mã kế tiếp theo định dạng của loại mã và ... |
 | FR-DOC-06 | 0 | CMP-01 |  | Khi người soạn bỏ một mục có mã, hệ thống giữ mục với ghi chú "Không áp dụng" và bắt buộc nhập lý do ... |
-| FR-DOC-07 | 1 | CMP-01 | CMP-04 | Mỗi tài liệu có số phiên bản dạng M.n và bảng ghi nhận thay đổi 6 cột. Khi tài liệu chuyển sang Đã ký, hệ ... |
+| FR-DOC-07 | 1 | CMP-01 | CMP-04 | Mỗi tài liệu có số phiên bản dạng M.n và bảng ghi nhận thay đổi 6 cột. Khi tài liệu được nộp vào cổng, hệ ... |
 | FR-DOC-08 | 1 | CMP-01 | CMP-02 | Hệ thống hiển thị khác biệt giữa hai phiên bản của một tài liệu theo từng mục: mục thêm, mục bỏ, mục sửa ... |
 | FR-DOC-09 | 1 | CMP-01 |  | Hệ thống nhận biết ba trạng thái thông tin trong nội dung: đã xác nhận, "(đề xuất)", "(chờ xác nhận, Open ... |
 | FR-TRC-01 | 0 | CMP-03 |  | Bộ kiểm tra truy vết đọc mọi tệp nguồn trong repo và lập chỉ mục: mỗi mã được khai báo ở đâu, mỗi mã được ... |
@@ -101,9 +101,9 @@ Theo BR-S3-24, cổng 3 chỉ tính FR và NFR có pha nhỏ hơn hoặc bằng 
 | FR-CHG-07 | 1 | CMP-10 | CMP-01 | Khi một tài liệu trong danh sách tác động được ký lại, hệ thống ghi mã CR vào dòng mới của bảng ghi nhận ... |
 | FR-CHG-08 | 1 | CMP-10 |  | Hệ thống chuyển CR sang Đã đóng khi mọi cổng bị mở lại bởi CR đó đã về Đã ký |
 | FR-CHG-09 | 1 | CMP-10 |  | Hệ thống hiển thị danh sách CR, lọc theo trạng thái: Mới, Đã duyệt, Đang thực hiện, Đã đóng, Từ chối |
-| FR-AIC-01 | 0 | CMP-07 | CMP-13 | Quản trị dự án cấu hình kết nối Claude theo một trong hai cách: tài khoản thuê bao hoặc khóa API |
+| FR-AIC-01 | 0 | CMP-07 | CMP-13 | Quản trị dự án cấu hình kết nối Claude theo một trong hai cách: tài khoản thuê bao hoặc khóa API. Với cả ... |
 | FR-AIC-02 | 0 | CMP-07 |  | Hệ thống kiểm tra kết nối khi lưu cấu hình và khi người dùng bấm "Kiểm tra", và báo kết quả: thành công, ... |
-| FR-AIC-03 | 0 | CMP-13 |  | Hệ thống lưu thông tin đăng nhập và khóa API ở ngoài repo. Sau khi nhập, màn hình chỉ hiển thị 4 ký tự cuối |
+| FR-AIC-03 | 0 | CMP-13 |  | Hệ thống lưu khóa API ở ngoài repo; sau khi nhập, màn hình chỉ hiển thị 4 ký tự cuối. Với cách thuê bao, ... |
 | FR-AIC-04 | 1 | CMP-07 | CMP-05 | Quản trị dự án chọn mô hình Claude cho tác tử soạn và tác tử review của từng giai đoạn, từ danh sách mô ... |
 | FR-AIC-05 | 1 | CMP-06 |  | Hệ thống chạy tác tử của một giai đoạn với đầu vào là skill của gói giai đoạn và các tài liệu Đã ký mà ... |
 | FR-AIC-06 | 1 | CMP-06 | CMP-15 | Hệ thống hiển thị tiến độ của tác tử đang chạy: bước hiện tại, tệp đã ghi, thời gian đã chạy. Người soạn ... |
