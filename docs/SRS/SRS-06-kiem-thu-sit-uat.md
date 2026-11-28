@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-06 |
-| Phiên bản | 0.1 |
+| Phiên bản | 0.2 |
 | Trạng thái | Bản nháp, chờ chủ sản phẩm rà soát |
 | Ngày lập | 28/11/2026 |
-| Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.1; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.1 |
+| Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.2; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.2 |
 | BRD nguồn | [BRD-06](../BRD/BRD-06-kiem-thu-sit-uat.md) bản 0.2: BRQ-S6-11 đến BRQ-S6-27, BR-S6-01 đến 07, CHK-S6-01 đến 11 |
 | Chức năng | 16 |
 
@@ -15,6 +15,7 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-06 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
+| 0.1 | 28/11/2026 | Mục 1.2 | Bỏ ghi chú chờ xác nhận về việc phần thiết kế test mở sau cổng 2 | Chủ sản phẩm chốt ngày 28/11/2026 | 0.2 |
 
 Toàn bộ nội dung ở trạng thái (đề xuất). Các chức năng dùng chung theo SRS-00. Mã FR-S6-01 đến FR-S6-17 ứng lần lượt với BRQ-S6-11 đến BRQ-S6-27.
 
@@ -32,7 +33,7 @@ Trong phạm vi: kế hoạch kiểm thử, test case, dữ liệu kiểm thử,
 
 Ngoài phạm vi: unit test (giai đoạn 5); kiểm thử hiệu năng và bảo mật (giai đoạn 7); tích hợp công cụ quản lý lỗi bên ngoài ở Pha 3 (chờ xác nhận, Open item 40).
 
-Giai đoạn 6 có hai phần (BR-COR-25; chờ xác nhận, Open item 51):
+Giai đoạn 6 có hai phần (BR-COR-25; chủ sản phẩm đã chốt ngày 28/11/2026):
 
 | Phần | Nội dung | Mở khi | Pha |
 |---|---|---|---|

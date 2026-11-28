@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-00 |
-| Phiên bản | 0.1 |
+| Phiên bản | 0.2 |
 | Trạng thái | Bản nháp, chờ chủ sản phẩm rà soát |
 | Ngày lập | 28/11/2026 |
-| Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.1 |
+| Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.2 |
 | BRD nguồn | [BRD-00](../BRD/BRD-00-loi-va-nen-tang-web.md) bản 0.2: BRQ-COR-21 đến BRQ-COR-59, BR-COR-01 đến 09, CHK-COR-01 đến 11 |
 | Chức năng | 1 đến 8 theo mục 5.2 của SRS tổng quan |
 
@@ -15,6 +15,7 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-00 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
+| 0.1 | 28/11/2026 | FR-AIC-07, BR-COR-25 | Bỏ ghi chú chờ xác nhận: ghi lượng sử dụng từ Pha 1; thứ tự mở giai đoạn 6, 7, 8 và cổng 8 trước cổng 7 | Chủ sản phẩm chốt ngày 28/11/2026 | 0.2 |
 
 Toàn bộ nội dung ở trạng thái (đề xuất), trừ các điểm thuộc quyết định của chủ sản phẩm ở mục 13.1 của BRD tổng quan. Phạm vi theo pha, hệ mã, NFR và Open item theo SRS tổng quan, không nhắc lại ở đây.
 
@@ -323,7 +324,7 @@ Mọi chuyển trạng thái ngoài bảng bị từ chối với ERR-DOC-01.
 | FR-AIC-04 | Quản trị dự án chọn mô hình Claude cho tác tử soạn và tác tử review của từng giai đoạn, từ danh sách mô hình đã cấu hình | BRQ-COR-54 | Nên có | 1 |
 | FR-AIC-05 | Hệ thống chạy tác tử của một giai đoạn với đầu vào là skill của gói giai đoạn và các tài liệu Đã ký mà giai đoạn đó cần. Trên một giai đoạn của một dự án chỉ có tối đa một tác tử soạn chạy tại một thời điểm | BRQ-COR-55 | Bắt buộc | 1 |
 | FR-AIC-06 | Hệ thống hiển thị tiến độ của tác tử đang chạy: bước hiện tại, tệp đã ghi, thời gian đã chạy. Người soạn dừng được tác tử; sau khi dừng, repo không còn tệp dở chưa commit trong thư mục tài liệu | BRQ-COR-55 | Bắt buộc | 1 |
-| FR-AIC-07 | Hệ thống ghi cho mỗi lần chạy tác tử: giai đoạn, loại tác tử, mô hình, thời điểm bắt đầu và kết thúc, lượng sử dụng, kết quả (hoàn thành, bị dừng, lỗi). Dữ liệu được ghi từ Pha 1 (chờ xác nhận, Open item 52) | BRQ-COR-56 | Nên có | 1 |
+| FR-AIC-07 | Hệ thống ghi cho mỗi lần chạy tác tử: giai đoạn, loại tác tử, mô hình, thời điểm bắt đầu và kết thúc, lượng sử dụng, kết quả (hoàn thành, bị dừng, lỗi). Dữ liệu được ghi từ Pha 1 (chủ sản phẩm đã chốt ngày 28/11/2026); báo cáo chi phí ở Pha 3 | BRQ-COR-56 | Nên có | 1 |
 | FR-AIC-08 | Với kết nối API, hệ thống quy lượng sử dụng ra chi phí theo bảng giá do người dùng cấu hình (BR-COR-22). Với kết nối thuê bao, hệ thống chỉ báo lượng sử dụng, không quy ra tiền | BRQ-COR-56 | Nên có | 3 |
 | FR-AIC-09 | Báo cáo dự án tổng hợp thời gian chạy tác tử, lượng sử dụng và chi phí theo giai đoạn và theo loại tác tử | BRQ-COR-57 | Nên có | 3 |
 | FR-AIC-10 | Hệ thống chỉ gọi mô hình có trong danh sách mô hình đã cấu hình, và ghi một dòng nhật ký cho mỗi lần gọi gồm thời điểm, mô hình, giai đoạn, lần chạy; nhật ký không chứa nội dung tài liệu | BRQ-COR-52 | Bắt buộc | 0 |
@@ -361,7 +362,7 @@ BR-COR-01 đến BR-COR-09 giữ nguyên mã và nội dung ở mục 6 của BR
 | BR-COR-22 | Quy chi phí của kết nối API | Phạm vi: lần chạy dùng kết nối API. Chi phí = token vào ÷ 1.000.000 × đơn giá vào + token ra ÷ 1.000.000 × đơn giá ra, với đơn giá của mô hình tại thời điểm chạy trong bảng giá do người dùng cấu hình. KHI mô hình chưa có đơn giá THÌ chi phí để trống và lần chạy được đánh dấu "chưa có đơn giá" | Ví dụ với đơn giá giả định do người dùng nhập là 3,00 và 15,00 cho 1.000.000 token: 120.000 token vào và 30.000 token ra cho 0,12 × 3,00 + 0,03 × 15,00 = 0,36 + 0,45 = 0,81 đơn vị tiền |
 | BR-COR-23 | Tỷ lệ qua cổng lần đầu | Phạm vi: một cổng hoặc cả dự án. Tỷ lệ = C ÷ D × 100, với D là số tài liệu đã có ít nhất một lần nộp, C là số tài liệu trong D mà lần nộp đầu tiên không có CHK Chặn không đạt và không bị người ký trả lại. Cắt bỏ tới 1 chữ số thập phân | Ví dụ: 8 tài liệu đã nộp, 6 tài liệu qua ngay lần đầu: 6 ÷ 8 × 100 = 75,0 % |
 | BR-COR-24 | Tỷ lệ tác động của CR được liệt kê đúng | Phạm vi: bộ đề đánh giá. Tỷ lệ = E ÷ F × 100, với F là số dòng tác động trong đáp án, E là số dòng trong F có trong danh sách do hệ thống lập trước khi người dùng sửa tay. Số dòng hệ thống liệt kê mà đáp án không có được báo riêng là "số dòng thừa". Cắt bỏ tới 1 chữ số thập phân | Ví dụ: đáp án 12 dòng, hệ thống liệt kê 13 dòng trong đó 11 dòng trùng đáp án: 11 ÷ 12 × 100 = 91,66, hiển thị 91,6 %; số dòng thừa là 2 |
-| BR-COR-25 | Mở giai đoạn 6 và giai đoạn 8 | KHI cổng 2 ở Đã ký THÌ phần thiết kế test của giai đoạn 6 mở. KHI cổng 5 ở Đã ký THÌ phần SIT và UAT của giai đoạn 6 mở. KHI cổng 6 ở Đã ký THÌ giai đoạn 7 và giai đoạn 8 cùng mở. KHI cổng 8 chưa ở Đã ký THÌ không nộp được vào cổng 7. NGOẠI LỆ: cổng không bắt buộc theo mức rủi ro được coi là Đã ký | (chờ xác nhận, Open item 50, 51) |
+| BR-COR-25 | Mở giai đoạn 6 và giai đoạn 8 | KHI cổng 2 ở Đã ký THÌ phần thiết kế test của giai đoạn 6 mở. KHI cổng 5 ở Đã ký THÌ phần SIT và UAT của giai đoạn 6 mở. KHI cổng 6 ở Đã ký THÌ giai đoạn 7 và giai đoạn 8 cùng mở. KHI cổng 8 chưa ở Đã ký THÌ không nộp được vào cổng 7. NGOẠI LỆ: cổng không bắt buộc theo mức rủi ro được coi là Đã ký | Chủ sản phẩm đã chốt ngày 28/11/2026 |
 | BR-COR-26 | Đủ chữ ký | KHI mọi vai trò ký mà cấu hình dự án yêu cầu cho cổng đã có hồ sơ ký trên cùng một lần nộp THÌ cổng đủ chữ ký. Một người giữ nhiều vai trò ký phải ký riêng cho từng vai trò | Mỗi hồ sơ ký ghi đúng một vai trò ký |
 | BR-COR-27 | Một tác tử soạn trên một giai đoạn | KHI đã có một tác tử soạn đang chạy trên một giai đoạn của một dự án THÌ yêu cầu chạy tác tử soạn thứ hai trên giai đoạn đó bị từ chối với ERR-AIC-06 | Tránh hai phiên ghi đè tệp của nhau |
 

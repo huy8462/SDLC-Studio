@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-08 |
-| Phiên bản | 0.1 |
+| Phiên bản | 0.2 |
 | Trạng thái | Bản nháp, chờ chủ sản phẩm rà soát |
 | Ngày lập | 28/11/2026 |
-| Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.1; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.1 |
+| Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.2; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.2 |
 | BRD nguồn | [BRD-08](../BRD/BRD-08-tai-lieu-van-hanh-va-huong-dan-su-dung.md) bản 0.2: BRQ-S8-11 đến BRQ-S8-22, BR-S8-01 đến 06, CHK-S8-01 đến 10 |
 | Chức năng | 18 |
 
@@ -15,6 +15,7 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-08 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
+| 0.1 | 28/11/2026 | Mục 1.2 | Bỏ ghi chú chờ xác nhận về việc giai đoạn 8 chạy song song giai đoạn 7 và cổng 8 ký trước cổng 7 | Chủ sản phẩm chốt ngày 28/11/2026 | 0.2 |
 
 Toàn bộ nội dung ở trạng thái (đề xuất). Các chức năng dùng chung theo SRS-00. Mã FR-S8-01 đến FR-S8-12 ứng lần lượt với BRQ-S8-11 đến BRQ-S8-22.
 
@@ -32,7 +33,7 @@ Trong phạm vi: tài liệu vận hành và các mục OPS, danh sách cảnh b
 
 Ngoài phạm vi: hệ thống giám sát và cảnh báo; công cụ quản lý sự cố; tài liệu đào tạo dạng video; trợ giúp nhúng trong sản phẩm (Open item 46); mục "câu hỏi thường gặp" sinh từ sổ lỗi và nhận xét UAT (Open item 47).
 
-Giai đoạn 8 mở cùng giai đoạn 7 khi cổng 6 Đã ký và dùng bản ghi REL ở trạng thái Dự kiến. Cổng 8 phải Đã ký trước khi nộp vào cổng 7 (BR-COR-25; chờ xác nhận, Open item 50). Trên dự án mẫu, hướng dẫn cài đặt và hướng dẫn sử dụng của chính SDLC Studio là sản phẩm của giai đoạn này.
+Giai đoạn 8 mở cùng giai đoạn 7 khi cổng 6 Đã ký và dùng bản ghi REL ở trạng thái Dự kiến. Cổng 8 phải Đã ký trước khi nộp vào cổng 7 (BR-COR-25; chủ sản phẩm đã chốt ngày 28/11/2026). Trên dự án mẫu, hướng dẫn cài đặt và hướng dẫn sử dụng của chính SDLC Studio là sản phẩm của giai đoạn này.
 
 ### 1.3. Tác nhân
 

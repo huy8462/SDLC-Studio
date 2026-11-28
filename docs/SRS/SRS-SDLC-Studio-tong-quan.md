@@ -5,20 +5,21 @@ Tài liệu đặc tả yêu cầu phần mềm (Software Requirement Specificat
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-SDLC-STUDIO |
-| Phiên bản | 0.1 |
+| Phiên bản | 0.2 |
 | Trạng thái | Bản nháp, chờ chủ sản phẩm rà soát |
 | Ngày lập | 28/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
 | Tài liệu đầu vào | [BRD tổng quan](../BRD/BRD-SDLC-Studio-tong-quan.md) bản 0.4; [BRD-00](../BRD/BRD-00-loi-va-nen-tang-web.md) đến [BRD-08](../BRD/BRD-08-tai-lieu-van-hanh-va-huong-dan-su-dung.md) bản 0.2 |
 | Tài liệu con | SRS-00 đến SRS-08, mục lục ở [README](README.md) |
-| Tài liệu kế tiếp | TSD và DDD của SDLC Studio (chưa lập) |
+| Tài liệu kế tiếp | TSD và DDD của SDLC Studio (chưa lập; chỉ lập sau khi bộ SRS được ký) |
 
 ## Bảng ghi nhận thay đổi
 
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ bộ BRD | Chủ sản phẩm yêu cầu viết SRS tổng quan và các SRS chi tiết | 0.1 |
+| 0.1 | 28/11/2026 | Mục 2, 3.1, 12, Phụ lục A | Chuyển Open item 50, 51, 52 thành quyết định đã chốt; ghi nhận bộ BRD đã được ký và quy tắc ký tài liệu trước khi lập tài liệu giai đoạn kế tiếp (Open item 49) | Chủ sản phẩm chốt ngày 28/11/2026 | 0.2 |
 
 ## Cách đọc tài liệu
 
@@ -30,7 +31,7 @@ Trạng thái thông tin theo quy ước của bộ skill SRS, giống bộ BRD:
 - "(đề xuất)": do người soạn đề xuất, chủ sản phẩm chưa xác nhận.
 - "(chờ xác nhận, Open item n)": phụ thuộc một điểm mở ở mục 12.
 
-Toàn bộ yêu cầu trong bộ SRS ở trạng thái (đề xuất) về câu chữ chi tiết cho tới khi chủ sản phẩm duyệt ở mục 14. Bộ BRD đầu vào cũng đang là bản nháp chưa ký (Open item 49).
+Toàn bộ yêu cầu trong bộ SRS ở trạng thái (đề xuất) về câu chữ chi tiết cho tới khi chủ sản phẩm duyệt ở mục 14. Chủ sản phẩm đã ký chốt bộ BRD đầu vào ngày 28/11/2026 (BRD tổng quan bản 0.4, BRD-00 đến BRD-08 bản 0.2), và chốt quy tắc: tài liệu của một giai đoạn phải được chủ sản phẩm ký trước khi lập tài liệu của giai đoạn kế tiếp. Vì vậy TSD và DDD chỉ được lập sau khi bộ SRS này được ký (Open item 49).
 
 Trong bộ SRS, chữ "giai đoạn" luôn chỉ 8 giai đoạn SDLC mà sản phẩm hỗ trợ. Thứ tự triển khai sản phẩm gọi là "pha" (Pha 0 đến Pha 4), theo mục 5.3 của BRD tổng quan. Cột "Pha" trong mọi bảng yêu cầu thay cho cột "Giai đoạn" (GĐ1, GĐ2) của template SRS.
 
@@ -160,7 +161,7 @@ Bảng này là gốc duy nhất cho cột "Pha" của mọi FR. Điều kiện 
 | 3. Xây dựng và kiểm thử | Quy chi phí và báo cáo thời gian, chi phí | Giai đoạn 5; phần SIT và UAT của giai đoạn 6 |
 | 4. Phát hành và vận hành | CR cho đủ 8 giai đoạn; mức rủi ro quyết định cổng và vai trò ký | Giai đoạn 7 và 8 |
 
-Hạng mục của một pha không phụ thuộc vào hạng mục chỉ có ở pha sau. Hai chỗ BRD chưa bảo đảm điều này được xử lý bằng đề xuất ở Open item 51 và 52.
+Hạng mục của một pha không phụ thuộc vào hạng mục chỉ có ở pha sau. Hai chỗ BRD chưa bảo đảm điều này đã được chủ sản phẩm chốt cách xử lý ngày 28/11/2026 (Open item 51 và 52).
 
 ### 2.4. Ngoài phạm vi
 
@@ -204,8 +205,8 @@ flowchart LR
     C7 --> P[Con người triển khai production, ghi REL]
 ```
 
-- Giai đoạn 6 có hai phần. Phần thiết kế test mở khi cổng 2 Đã ký; phần SIT và UAT mở khi cổng 5 Đã ký (chờ xác nhận, Open item 51).
-- Giai đoạn 8 mở khi cổng 6 Đã ký, chạy song song với giai đoạn 7. Cổng 8 phải Đã ký trước khi nộp vào cổng 7, vì mục "tài liệu vận hành" của checklist go-live lấy trạng thái từ cổng 8 (chờ xác nhận, Open item 50).
+- Giai đoạn 6 có hai phần. Phần thiết kế test mở khi cổng 2 Đã ký; phần SIT và UAT mở khi cổng 5 Đã ký (chủ sản phẩm đã chốt ngày 28/11/2026).
+- Giai đoạn 8 mở khi cổng 6 Đã ký, chạy song song với giai đoạn 7. Cổng 8 phải Đã ký trước khi nộp vào cổng 7, vì mục "tài liệu vận hành" của checklist go-live lấy trạng thái từ cổng 8 (chủ sản phẩm đã chốt ngày 28/11/2026).
 
 Quy tắc mở giai đoạn sau điều chỉnh là BR-COR-01 và BR-COR-25 ở SRS-00.
 
@@ -484,10 +485,10 @@ Open item 15 và 16 giữ số của BRD tổng quan. Từ 21 trở đi là củ
 | 46 | Trợ giúp nhúng trong sản phẩm | 08-2 | Không ở Pha 4 | SRS-08 mục 1 | Pha 4 |
 | 47 | Mục "câu hỏi thường gặp" sinh từ sổ lỗi và nhận xét UAT | 08-3 | Tùy chọn, chưa đặc tả | SRS-08 mục 1 | Pha 4 |
 | 48 | Wireframe và bảng trường của các màn hình chỉ xem | Mới | Bổ sung ở bản SRS kế tiếp, trước khi nộp cổng 2 (CHK-S2-08) | Mục 7 của mọi SRS chi tiết | Cổng 2 |
-| 49 | Bộ BRD đầu vào chưa được ký | Mới | SRS lập trên BRD bản nháp 0.4 và 0.2; khi BRD đổi thì cập nhật SRS theo quy trình thay đổi | Toàn bộ | Cổng 1 của dự án mẫu |
-| 50 | Thứ tự giữa cổng 7, cổng 8 và thời điểm tạo REL (mâu thuẫn trong BRD, Phụ lục A dòng 3) | Mới | Giai đoạn 8 mở sau cổng 6; cổng 8 ký trước cổng 7; REL tạo ở trạng thái Dự kiến khi mở giai đoạn 7 | BR-COR-25, FR-S7-13, SRS-08 | Pha 4 |
-| 51 | Phần thiết kế test của giai đoạn 6 mở trước cổng 5 (lệch với BR-COR-01, Phụ lục A dòng 2) | Mới | Mở khi cổng 2 Đã ký | BR-COR-25, SRS-06 | Pha 2 |
-| 52 | Ghi thời gian và lượng sử dụng từ Pha 1 thay vì Pha 3 (Phụ lục A dòng 4) | Mới | Ghi từ Pha 1; quy chi phí và báo cáo ở Pha 3 | FR-AIC-07 | Pha 1 |
+| 49 | Chữ ký cho bộ SRS trước khi lập TSD | Mới | Chủ sản phẩm đã ký chốt bộ BRD ngày 28/11/2026 và chốt quy tắc: phải xin chủ sản phẩm ký tài liệu của giai đoạn hiện tại trước khi lập tài liệu giai đoạn kế tiếp (đúng BR-COR-01). Còn mở: chữ ký cho bộ SRS này | TSD chưa được lập | Lập TSD |
+| 50 | Thứ tự giữa cổng 7, cổng 8 và thời điểm tạo REL (mâu thuẫn trong BRD, Phụ lục A dòng 3) | Mới | Đã chốt ngày 28/11/2026: giai đoạn 8 mở sau cổng 6; cổng 8 ký trước cổng 7; REL tạo ở trạng thái Dự kiến khi mở giai đoạn 7 | BR-COR-25, FR-S7-13, SRS-08 | Đã chốt |
+| 51 | Phần thiết kế test của giai đoạn 6 mở trước cổng 5 (lệch với BR-COR-01, Phụ lục A dòng 2) | Mới | Đã chốt ngày 28/11/2026: mở khi cổng 2 Đã ký | BR-COR-25, SRS-06 | Đã chốt |
+| 52 | Ghi thời gian và lượng sử dụng từ Pha 1 thay vì Pha 3 (Phụ lục A dòng 4) | Mới | Đã chốt ngày 28/11/2026: ghi từ Pha 1; quy chi phí và báo cáo ở Pha 3 | FR-AIC-07 | Đã chốt |
 
 ## 13. Truy vết BRQ mức cao tới FR
 
@@ -551,14 +552,14 @@ NFR-01 đến NFR-08 của BRD tổng quan giữ nguyên mã ở mục 7.
 
 ## Phụ lục A. Đánh giá bộ BRD đầu vào
 
-Kết luận: bộ BRD đủ để viết SRS. Không có điểm nào chặn. Bốn điểm lệch ở dòng 1 đến 4 và một chỗ thiếu truy vết ở dòng 6 đã được xử lý bằng đề xuất trong SRS và cần chủ sản phẩm xác nhận; nếu đồng ý thì nên sửa lại BRD cho khớp.
+Kết luận: bộ BRD đủ để viết SRS. Không có điểm nào chặn. Bốn điểm lệch ở dòng 1 đến 4 đã được chủ sản phẩm chốt ngày 28/11/2026; cần sửa lại BRD cho khớp ở lần cập nhật BRD kế tiếp. Chỗ thiếu truy vết ở dòng 6 đã được xử lý bằng đề xuất trong SRS và còn chờ chủ sản phẩm xác nhận.
 
 | STT | Tiêu chí | Kết quả | Bằng chứng | Cách SRS xử lý |
 |---|---|---|---|---|
-| 1 | Trạng thái đầu vào | Thiếu | BRD tổng quan bản 0.4 và BRD-00 đến 08 bản 0.2 đều là bản nháp, mục 14 chưa duyệt. Quy trình của chính sản phẩm yêu cầu BRD Đã ký trước khi viết SRS | Viết SRS ở dạng bản nháp; Open item 49 |
-| 2 | Thứ tự giai đoạn 6 | Mâu thuẫn | BRD-06 mục 1: sinh test case chạy ngay sau khi SRS được ký. BR-COR-01: giai đoạn chỉ mở khi cổng của mọi giai đoạn đứng ngay trước Đã ký, tức cổng 5 | Tách giai đoạn 6 thành hai phần, thêm BR-COR-25; Open item 51 |
-| 3 | Thứ tự cổng 7, cổng 8 và REL | Mâu thuẫn | Sơ đồ 6.1 của BRD tổng quan: cổng 7 rồi mới tới giai đoạn 8. BRD-08 mục 1: tài liệu giai đoạn 8 phải Đã ký trước khi go-live, checklist go-live lấy trạng thái từ cổng 8. BRD-07 bước 9: REL tạo sau khi cổng 7 Đã ký. CHK-S8-04 và CHK-S8-06 lại cần REL | Giai đoạn 8 song song giai đoạn 7; cổng 8 trước cổng 7; REL có trạng thái Dự kiến; Open item 50 |
-| 4 | Pha của việc ghi thời gian, chi phí | Mâu thuẫn | BRQ-COR-13 và BRQ-COR-56 ở Pha 3. Mục 5.3 của BRD tổng quan: Pha 1 đo số liệu nền cho BO-06 (thời gian, chi phí) | Ghi dữ liệu từ Pha 1, báo cáo ở Pha 3; Open item 52 |
+| 1 | Trạng thái đầu vào | Thiếu | BRD tổng quan bản 0.4 và BRD-00 đến 08 bản 0.2 đều là bản nháp, mục 14 chưa duyệt. Quy trình của chính sản phẩm yêu cầu BRD Đã ký trước khi viết SRS | Viết SRS ở dạng bản nháp; Open item 49. Chủ sản phẩm đã ký chốt bộ BRD ngày 28/11/2026 và chốt quy tắc xin ký trước khi lập tài liệu giai đoạn kế tiếp |
+| 2 | Thứ tự giai đoạn 6 | Mâu thuẫn | BRD-06 mục 1: sinh test case chạy ngay sau khi SRS được ký. BR-COR-01: giai đoạn chỉ mở khi cổng của mọi giai đoạn đứng ngay trước Đã ký, tức cổng 5 | Tách giai đoạn 6 thành hai phần, thêm BR-COR-25; Open item 51. Chủ sản phẩm đã chốt hướng này ngày 28/11/2026 |
+| 3 | Thứ tự cổng 7, cổng 8 và REL | Mâu thuẫn | Sơ đồ 6.1 của BRD tổng quan: cổng 7 rồi mới tới giai đoạn 8. BRD-08 mục 1: tài liệu giai đoạn 8 phải Đã ký trước khi go-live, checklist go-live lấy trạng thái từ cổng 8. BRD-07 bước 9: REL tạo sau khi cổng 7 Đã ký. CHK-S8-04 và CHK-S8-06 lại cần REL | Giai đoạn 8 song song giai đoạn 7; cổng 8 trước cổng 7; REL có trạng thái Dự kiến; Open item 50. Chủ sản phẩm đã chốt hướng này ngày 28/11/2026 |
+| 4 | Pha của việc ghi thời gian, chi phí | Mâu thuẫn | BRQ-COR-13 và BRQ-COR-56 ở Pha 3. Mục 5.3 của BRD tổng quan: Pha 1 đo số liệu nền cho BO-06 (thời gian, chi phí) | Ghi dữ liệu từ Pha 1, báo cáo ở Pha 3; Open item 52. Chủ sản phẩm đã chốt hướng này ngày 28/11/2026 |
 | 5 | Phiên bản tham chiếu | Lệch nhỏ | BRD-01 mục 10 ghi BRD tổng quan bản 0.3 là đáp án tham chiếu; bản hiện hành là 0.4 | Không ảnh hưởng SRS; nên sửa BRD-01 |
 | 6 | Truy vết yêu cầu mức cao | Thiếu | BRQ-S7-05 (điều kiện chặn của cổng 7) không có yêu cầu chi tiết nào ở BRD-07 ghi nó ở cột "Cha"; nội dung nằm ở CHK-S7-02, 04, 05, 07 | FR-S7-21 dẫn thẳng về BRQ-S7-05; nên thêm một BRQ chi tiết vào BRD-07 |
 | 7 | Mục tiêu đo được | Đạt | BO-01 đến BO-08 có chỉ số; ngưỡng chưa có thì ghi cách đặt | Giữ nguyên |
