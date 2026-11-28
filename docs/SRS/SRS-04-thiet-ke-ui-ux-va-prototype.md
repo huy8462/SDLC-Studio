@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-04 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
 
-Toàn bộ nội dung ở trạng thái (đề xuất). Các chức năng dùng chung theo SRS-00. Mã FR-S4-01 đến FR-S4-11 ứng lần lượt với BRQ-S4-11 đến BRQ-S4-21.
+Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Các chức năng dùng chung theo SRS-00. Mã FR-S4-01 đến FR-S4-11 ứng lần lượt với BRQ-S4-11 đến BRQ-S4-21.
 
 Trong tài liệu này, "SCR" chỉ màn hình của dự án đang được thiết kế, lấy từ SRS của dự án đó. Màn hình của chính SDLC Studio dùng cho giai đoạn 4 là SCR-47 đến SCR-52.
 
