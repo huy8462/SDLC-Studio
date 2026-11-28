@@ -1,0 +1,15 @@
+210|A status transition not listed in section 2.3
+300|Running research or drafting the BRD while clarifying questions are still unanswered
+305|Drafting detailed sections before the feature list is approved
+306|Designing screens before the design tokens are approved
+310|Running an agent before the connection is configured
+315|Running the drafting agent before the stage is open
+319|Running SIT before the build or environment is declared
+333|Choosing "Won't fix" without a reason
+345|Choosing an option when the decision has fewer than 2 options
+410|The load testing or scanning tool is not configured or could not run
+411|The checking tool is not configured, could not run or timed out
+533|Recording a Failed step without a comment
+563|Assigning a TSK while a dependency TSK is not yet Accepted
+564|Assigning a TSK before the plan is approved
+586|Merging the TSK branch into the main branch hit a conflict

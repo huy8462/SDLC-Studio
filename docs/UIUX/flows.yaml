@@ -1,0 +1,376 @@
+# Sinh bằng tools/uiux/gen.py từ tools/uiux/flows.py. Một luồng màn hình cho mỗi UC: thực thể ScreenFlow của DDD-04.
+flows:
+  - uc: UC-1.1
+    name: "Tạo dự án"
+    nodes: [SCR-02, SCR-03, SCR-04]
+    edges:
+      - {from: SCR-02, to: SCR-03, action: "Tạo dự án"}
+      - {from: SCR-03, to: SCR-04, action: "Tạo dự án"}
+  - uc: UC-1.2
+    name: "Xem danh sách và tổng quan dự án"
+    nodes: [SCR-02, SCR-04]
+    edges:
+      - {from: SCR-02, to: SCR-04, action: "Mở dự án"}
+  - uc: UC-1.3
+    name: "Gán vai trò"
+    nodes: [SCR-04, SCR-19]
+    edges:
+      - {from: SCR-04, to: SCR-19, action: "Điều hướng: Người dùng và vai trò"}
+  - uc: UC-1.4
+    name: "Cấu hình dự án"
+    nodes: [SCR-04, SCR-05]
+    edges:
+      - {from: SCR-04, to: SCR-05, action: "Điều hướng: Cấu hình dự án"}
+  - uc: UC-2.1
+    name: "Xem tài liệu"
+    nodes: [SCR-06, SCR-07]
+    edges:
+      - {from: SCR-06, to: SCR-07, action: "Mở tài liệu"}
+  - uc: UC-2.2
+    name: "Sửa tài liệu"
+    nodes: [SCR-06, SCR-07, SCR-10]
+    edges:
+      - {from: SCR-06, to: SCR-07, action: "Mở tài liệu"}
+      - {from: SCR-07, to: SCR-10, action: "Xem vi phạm truy vết"}
+  - uc: UC-2.3
+    name: "So sánh hai phiên bản"
+    nodes: [SCR-07, SCR-08]
+    edges:
+      - {from: SCR-07, to: SCR-08, action: "So sánh phiên bản"}
+      - {from: SCR-08, to: SCR-07, action: "Về tài liệu"}
+  - uc: UC-2.4
+    name: "Bỏ một mục có mã"
+    nodes: [SCR-06, SCR-07]
+    edges:
+      - {from: SCR-06, to: SCR-07, action: "Mở tài liệu"}
+  - uc: UC-3.1
+    name: "Chạy kiểm tra truy vết"
+    nodes: [SCR-04, SCR-13]
+    edges:
+      - {from: SCR-04, to: SCR-13, action: "Xem ma trận truy vết"}
+  - uc: UC-3.2
+    name: "Xem ma trận truy vết"
+    nodes: [SCR-04, SCR-13, SCR-14]
+    edges:
+      - {from: SCR-04, to: SCR-13, action: "Xem ma trận truy vết"}
+      - {from: SCR-13, to: SCR-14, action: "Tra cứu mã"}
+  - uc: UC-3.3
+    name: "Tra cứu theo mã"
+    nodes: [SCR-13, SCR-14, SCR-07]
+    edges:
+      - {from: SCR-13, to: SCR-14, action: "Tra cứu mã"}
+      - {from: SCR-14, to: SCR-07, action: "Mở vị trí khai báo"}
+  - uc: UC-4.1
+    name: "Nộp vào cổng"
+    nodes: [SCR-06, SCR-10, SCR-11]
+    edges:
+      - {from: SCR-06, to: SCR-10, action: "Nộp vào cổng"}
+      - {from: SCR-10, to: SCR-11, action: "Chuyển tới ký duyệt"}
+  - uc: UC-4.2
+    name: "Ký duyệt hoặc trả lại"
+    nodes: [SCR-11, SCR-12]
+    edges:
+      - {from: SCR-11, to: SCR-12, action: "Duyệt"}
+  - uc: UC-4.3
+    name: "Xem lịch sử hồ sơ ký"
+    nodes: [SCR-04, SCR-12, SCR-18]
+    edges:
+      - {from: SCR-04, to: SCR-12, action: "Xem hồ sơ ký"}
+      - {from: SCR-12, to: SCR-18, action: "Xem báo cáo cổng"}
+  - uc: UC-4.4
+    name: "Chạy cổng trong CI"
+    nodes: [SCR-10]
+    edges: []
+  - uc: UC-5.1
+    name: "Xuất bản tài liệu"
+    nodes: [SCR-06, SCR-09]
+    edges:
+      - {from: SCR-06, to: SCR-09, action: "Xuất bản"}
+  - uc: UC-5.2
+    name: "Dịch và đồng bộ bản dịch"
+    nodes: [SCR-06, SCR-07]
+    edges:
+      - {from: SCR-06, to: SCR-07, action: "Mở tài liệu"}
+  - uc: UC-5.3
+    name: "Chọn gói miền và ngôn ngữ giao diện"
+    nodes: [SCR-04, SCR-21]
+    edges:
+      - {from: SCR-04, to: SCR-21, action: "Điều hướng: Gói miền"}
+  - uc: UC-6.1
+    name: "Tạo yêu cầu thay đổi"
+    nodes: [SCR-13, SCR-14, SCR-16]
+    edges:
+      - {from: SCR-13, to: SCR-14, action: "Tra cứu mã"}
+      - {from: SCR-14, to: SCR-16, action: "Tạo CR từ mã này"}
+  - uc: UC-6.2
+    name: "Duyệt yêu cầu thay đổi"
+    nodes: [SCR-15, SCR-16, SCR-06]
+    edges:
+      - {from: SCR-15, to: SCR-16, action: "Mở CR"}
+      - {from: SCR-16, to: SCR-06, action: "Mở giai đoạn"}
+  - uc: UC-6.3
+    name: "Theo dõi và đóng yêu cầu thay đổi"
+    nodes: [SCR-04, SCR-15, SCR-16, SCR-07]
+    edges:
+      - {from: SCR-04, to: SCR-15, action: "Xem yêu cầu thay đổi"}
+      - {from: SCR-15, to: SCR-16, action: "Mở CR"}
+      - {from: SCR-16, to: SCR-07, action: "Mở tài liệu"}
+  - uc: UC-7.1
+    name: "Cấu hình kết nối Claude"
+    nodes: [SCR-04, SCR-20]
+    edges:
+      - {from: SCR-04, to: SCR-20, action: "Điều hướng: Kết nối Claude"}
+  - uc: UC-7.2
+    name: "Chạy tác tử"
+    nodes: [SCR-06, SCR-22]
+    edges:
+      - {from: SCR-06, to: SCR-22, action: "Chạy tác tử soạn"}
+  - uc: UC-7.3
+    name: "Theo dõi và dừng tác tử"
+    nodes: [SCR-06, SCR-22, SCR-07]
+    edges:
+      - {from: SCR-06, to: SCR-22, action: "Xem tiến độ tác tử"}
+      - {from: SCR-22, to: SCR-07, action: "Xem tài liệu"}
+  - uc: UC-7.4
+    name: "Xem báo cáo thời gian và chi phí"
+    nodes: [SCR-22, SCR-17, SCR-20]
+    edges:
+      - {from: SCR-22, to: SCR-17, action: "Xem báo cáo thời gian và chi phí"}
+      - {from: SCR-17, to: SCR-20, action: "Sửa bảng giá"}
+  - uc: UC-8.1
+    name: "Chạy bộ đề đánh giá"
+    nodes: [SCR-04, SCR-23]
+    edges:
+      - {from: SCR-04, to: SCR-23, action: "Điều hướng: Bộ đề đánh giá"}
+  - uc: UC-11.1
+    name: "Nhập phiếu ý tưởng và trả lời câu hỏi làm rõ"
+    nodes: [SCR-25, SCR-26]
+    edges:
+      - {from: SCR-25, to: SCR-26, action: "Lưu và sang hỏi đáp làm rõ"}
+  - uc: UC-11.2
+    name: "Lập và rà soát báo cáo thị trường"
+    nodes: [SCR-26, SCR-27, SCR-28]
+    edges:
+      - {from: SCR-26, to: SCR-27, action: "Chạy nghiên cứu thị trường"}
+      - {from: SCR-27, to: SCR-28, action: "Xem bảng BO và BRQ"}
+  - uc: UC-11.3
+    name: "Soạn BRD và business case"
+    nodes: [SCR-06, SCR-22, SCR-07]
+    edges:
+      - {from: SCR-06, to: SCR-22, action: "Chạy tác tử soạn"}
+      - {from: SCR-22, to: SCR-07, action: "Xem tài liệu"}
+  - uc: UC-11.4
+    name: "Quyết định điểm mở"
+    nodes: [SCR-28, SCR-29, SCR-16]
+    edges:
+      - {from: SCR-28, to: SCR-29, action: "Xem điểm mở"}
+      - {from: SCR-29, to: SCR-16, action: "Tạo CR"}
+  - uc: UC-11.5
+    name: "Tách BRD tổng quan và BRD chi tiết"
+    nodes: [SCR-28]
+    edges: []
+  - uc: UC-12.1
+    name: "Đánh giá BRD và hỏi đáp"
+    nodes: [SCR-06, SCR-31, SCR-16]
+    edges:
+      - {from: SCR-06, to: SCR-31, action: "Đánh giá BRD và hỏi đáp"}
+      - {from: SCR-31, to: SCR-16, action: "Tạo CR trên BRD"}
+  - uc: UC-12.2
+    name: "Lập và duyệt phạm vi, danh sách chức năng"
+    nodes: [SCR-31, SCR-32, SCR-33]
+    edges:
+      - {from: SCR-31, to: SCR-32, action: "Sang phạm vi và danh sách chức năng"}
+      - {from: SCR-32, to: SCR-33, action: "Xem bảng FR, BR, NFR"}
+  - uc: UC-12.3
+    name: "Soạn SRS theo từng mục"
+    nodes: [SCR-06, SCR-33, SCR-34, SCR-35, SCR-36]
+    edges:
+      - {from: SCR-06, to: SCR-33, action: "Bảng FR, BR, NFR"}
+      - {from: SCR-33, to: SCR-34, action: "Điều hướng: Màn hình và wireframe"}
+      - {from: SCR-34, to: SCR-35, action: "Xem bảng API và mã lỗi"}
+      - {from: SCR-35, to: SCR-36, action: "Xem sơ đồ"}
+  - uc: UC-12.4
+    name: "Viết lại một mục"
+    nodes: [SCR-33, SCR-07]
+    edges:
+      - {from: SCR-33, to: SCR-07, action: "Mở tài liệu SRS"}
+  - uc: UC-12.5
+    name: "Quét từ mơ hồ và tính lại ví dụ số"
+    nodes: [SCR-06, SCR-37, SCR-07]
+    edges:
+      - {from: SCR-06, to: SCR-37, action: "Từ mơ hồ và ví dụ số"}
+      - {from: SCR-37, to: SCR-07, action: "Mở vị trí"}
+  - uc: UC-13.1
+    name: "Nhập ràng buộc kỹ thuật"
+    nodes: [SCR-39, SCR-40]
+    edges:
+      - {from: SCR-39, to: SCR-40, action: "Sang so sánh phương án"}
+  - uc: UC-13.2
+    name: "So sánh và chọn phương án kiến trúc"
+    nodes: [SCR-40, SCR-41]
+    edges:
+      - {from: SCR-40, to: SCR-41, action: "Chọn và tạo ADR"}
+  - uc: UC-13.3
+    name: "Soạn TSD và gán yêu cầu vào thành phần"
+    nodes: [SCR-41, SCR-42, SCR-43, SCR-46]
+    edges:
+      - {from: SCR-41, to: SCR-42, action: "Xem sơ đồ kiến trúc"}
+      - {from: SCR-42, to: SCR-43, action: "Xem bảng gán yêu cầu"}
+      - {from: SCR-43, to: SCR-46, action: "Điều hướng: Mô hình mối đe dọa"}
+  - uc: UC-13.4
+    name: "Soạn DDD và đối chiếu API với SRS"
+    nodes: [SCR-43, SCR-44, SCR-45]
+    edges:
+      - {from: SCR-43, to: SCR-44, action: "Xem mô hình dữ liệu"}
+      - {from: SCR-44, to: SCR-45, action: "Xem đặc tả API"}
+  - uc: UC-13.5
+    name: "Tạo CR trên SRS từ giai đoạn 3"
+    nodes: [SCR-45, SCR-16]
+    edges:
+      - {from: SCR-45, to: SCR-16, action: "Tạo CR trên SRS"}
+  - uc: UC-14.1
+    name: "Soạn và duyệt bộ quy chuẩn giao diện"
+    nodes: [SCR-47, SCR-48]
+    edges:
+      - {from: SCR-47, to: SCR-48, action: "Sang luồng màn hình"}
+  - uc: UC-14.2
+    name: "Thiết kế màn hình và dựng prototype"
+    nodes: [SCR-48, SCR-49, SCR-50]
+    edges:
+      - {from: SCR-48, to: SCR-49, action: "Xem danh sách SCR"}
+      - {from: SCR-49, to: SCR-50, action: "Mở prototype"}
+  - uc: UC-14.3
+    name: "Chụp ảnh và kiểm tra khả năng truy cập"
+    nodes: [SCR-49, SCR-51, SCR-52]
+    edges:
+      - {from: SCR-49, to: SCR-51, action: "Thư viện ảnh chụp"}
+      - {from: SCR-51, to: SCR-52, action: "Kết quả khả năng truy cập"}
+  - uc: UC-14.4
+    name: "Dùng thử prototype và ghi nhận xét"
+    nodes: [SCR-49, SCR-50, SCR-16]
+    edges:
+      - {from: SCR-49, to: SCR-50, action: "Mở prototype"}
+      - {from: SCR-50, to: SCR-16, action: "Chuyển thành CR"}
+  - uc: UC-14.5
+    name: "Yêu cầu sửa một màn hình"
+    nodes: [SCR-52, SCR-50, SCR-49]
+    edges:
+      - {from: SCR-52, to: SCR-50, action: "Mở màn hình có vi phạm"}
+      - {from: SCR-50, to: SCR-49, action: "Xem danh sách SCR"}
+  - uc: UC-15.1
+    name: "Lập và duyệt kế hoạch công việc"
+    nodes: [SCR-53]
+    edges: []
+  - uc: UC-15.2
+    name: "Giao TSK cho tác tử code"
+    nodes: [SCR-53, SCR-54, SCR-22]
+    edges:
+      - {from: SCR-53, to: SCR-54, action: "Mở TSK"}
+      - {from: SCR-54, to: SCR-22, action: "Xem tiến độ tác tử"}
+  - uc: UC-15.3
+    name: "Nhận hoặc trả lại TSK"
+    nodes: [SCR-54, SCR-10]
+    edges:
+      - {from: SCR-54, to: SCR-10, action: "Xem kết quả CHK"}
+  - uc: UC-15.4
+    name: "Tra truy vết FR tới mã nguồn và tạo CR từ TSK"
+    nodes: [SCR-55, SCR-54, SCR-16]
+    edges:
+      - {from: SCR-55, to: SCR-54, action: "Mở TSK"}
+      - {from: SCR-54, to: SCR-16, action: "Tạo CR"}
+  - uc: UC-16.1
+    name: "Sinh và duyệt test case"
+    nodes: [SCR-57, SCR-58, SCR-59]
+    edges:
+      - {from: SCR-57, to: SCR-58, action: "Sang bảng test case"}
+      - {from: SCR-58, to: SCR-59, action: "Xem ma trận độ phủ"}
+  - uc: UC-16.2
+    name: "Viết kịch bản tự động"
+    nodes: [SCR-58]
+    edges: []
+  - uc: UC-16.3
+    name: "Chạy đợt SIT và nhập kết quả thủ công"
+    nodes: [SCR-59, SCR-60, SCR-61]
+    edges:
+      - {from: SCR-59, to: SCR-60, action: "Mở đợt chạy SIT"}
+      - {from: SCR-60, to: SCR-61, action: "Nhập kết quả"}
+      - {from: SCR-61, to: SCR-60, action: "Về đợt chạy SIT"}
+  - uc: UC-16.4
+    name: "Quản lý lỗi"
+    nodes: [SCR-60, SCR-62, SCR-16]
+    edges:
+      - {from: SCR-60, to: SCR-62, action: "Ghi DEF"}
+      - {from: SCR-62, to: SCR-16, action: "Tạo CR bổ sung yêu cầu"}
+  - uc: UC-16.5
+    name: "Thực hiện UAT"
+    nodes: [SCR-63, SCR-62]
+    edges:
+      - {from: SCR-63, to: SCR-62, action: "Ghi DEF từ bước không đạt"}
+  - uc: UC-16.6
+    name: "Lập biên bản nghiệm thu"
+    nodes: [SCR-63, SCR-64, SCR-06]
+    edges:
+      - {from: SCR-63, to: SCR-64, action: "Lập biên bản nghiệm thu"}
+      - {from: SCR-64, to: SCR-06, action: "Nộp vào cổng 6"}
+  - uc: UC-17.1
+    name: "Soạn và duyệt mô tả hạ tầng, quy trình CI/CD"
+    nodes: [SCR-65, SCR-66]
+    edges:
+      - {from: SCR-65, to: SCR-66, action: "Xem quy trình triển khai"}
+  - uc: UC-17.2
+    name: "Kiểm thử hiệu năng và đối chiếu NFR"
+    nodes: [SCR-66, SCR-67, SCR-62]
+    edges:
+      - {from: SCR-66, to: SCR-67, action: "Xem hiệu năng theo NFR"}
+      - {from: SCR-67, to: SCR-62, action: "Tạo DEF"}
+  - uc: UC-17.3
+    name: "Ghi nhận văn bản cho phép và chạy quét bảo mật"
+    nodes: [SCR-68, SCR-69, SCR-62]
+    edges:
+      - {from: SCR-68, to: SCR-69, action: "Sang phát hiện bảo mật"}
+      - {from: SCR-69, to: SCR-62, action: "Tạo DEF"}
+  - uc: UC-17.4
+    name: "Diễn tập rollback và hoàn tất checklist go-live"
+    nodes: [SCR-70, SCR-71]
+    edges:
+      - {from: SCR-70, to: SCR-71, action: "Mở rollback"}
+      - {from: SCR-71, to: SCR-70, action: "Về checklist go-live"}
+  - uc: UC-17.5
+    name: "Lập gói bằng chứng và nộp vào cổng 7"
+    nodes: [SCR-70, SCR-72, SCR-06]
+    edges:
+      - {from: SCR-70, to: SCR-72, action: "Mở gói bằng chứng"}
+      - {from: SCR-72, to: SCR-06, action: "Nộp vào cổng 7"}
+  - uc: UC-17.6
+    name: "Ghi kết quả triển khai và bản phát hành"
+    nodes: [SCR-72, SCR-73]
+    edges:
+      - {from: SCR-72, to: SCR-73, action: "Xem bản phát hành"}
+  - uc: UC-18.1
+    name: "Soạn tài liệu vận hành và mục xử lý cảnh báo"
+    nodes: [SCR-74, SCR-75]
+    edges:
+      - {from: SCR-74, to: SCR-75, action: "Cảnh báo và mục xử lý"}
+      - {from: SCR-75, to: SCR-74, action: "Mở tài liệu vận hành"}
+  - uc: UC-18.2
+    name: "Chạy thử runbook và ghi kết quả"
+    nodes: [SCR-74, SCR-76]
+    edges:
+      - {from: SCR-74, to: SCR-76, action: "Kết quả chạy thử"}
+  - uc: UC-18.3
+    name: "Soạn hướng dẫn sử dụng và chụp ảnh từ bản build"
+    nodes: [SCR-77, SCR-78]
+    edges:
+      - {from: SCR-77, to: SCR-78, action: "Thư viện ảnh chụp"}
+      - {from: SCR-78, to: SCR-77, action: "Mở hướng dẫn sử dụng"}
+  - uc: UC-18.4
+    name: "Soạn release notes"
+    nodes: [SCR-73, SCR-79]
+    edges:
+      - {from: SCR-73, to: SCR-79, action: "Xem release notes"}
+  - uc: UC-18.5
+    name: "Cập nhật tài liệu theo bản phát hành mới"
+    nodes: [SCR-79, SCR-80, SCR-78]
+    edges:
+      - {from: SCR-79, to: SCR-80, action: "Mục cần cập nhật"}
+      - {from: SCR-80, to: SCR-78, action: "Chụp lại"}
