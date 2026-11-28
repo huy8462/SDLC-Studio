@@ -19,7 +19,7 @@ Tài liệu yêu cầu nghiệp vụ (Business Requirement Document)
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Khởi tạo dự án | 0.1 |
 | 0.1 | 28/11/2026 | Mục 1, 3, 4.2, 5, 7.1, 8, 9, 10, 11, 13 | Đưa 13 quyết định của chủ sản phẩm vào tài liệu. Thay đổi lớn: nền tảng web làm ngay từ đầu thay vì ở pha 4 (BRQ-COR-15, NFR-03, mục 5.3); pha đầu chỉ hỗ trợ mô hình Claude (BO-08, BRQ-COR-12); tài liệu sinh ra song ngữ Việt, Anh (thêm BRQ-COR-16, sửa NFR-05); mã nguồn mở toàn bộ (thêm NFR-08); tự xây bộ template; đội thực hiện một người. Thêm RR-09, RR-10, GD-06 và các Open item 14 đến 18 | Chủ sản phẩm trả lời 13 điểm mở của bản 0.1 | 0.2 |
-| 0.2 | 28/11/2026 | Mục 1, 4.2, 8, 9, 10, 13 | Đổi người dùng mục tiêu đầu tiên từ đội dự án ngân hàng thành chính chủ sản phẩm (mục 4.2, quyết định 1, 13); ghi rõ chỉ dùng Claude theo dạng thuê bao hoặc API (BRQ-COR-12, NFR-01, quyết định 9); bỏ GD-06; đóng Open item 18; sửa khuyến nghị của Open item 17 | Chủ sản phẩm trả lời lại 4 điểm, câu trả lời sau thay câu trả lời trước ở điểm 1 | 0.3 |
+| 0.2 | 28/11/2026 | Mục 1, 4.2, 8, 9, 10, 13 | Đổi người dùng mục tiêu đầu tiên từ đội dự án ngân hàng thành chính chủ sản phẩm (mục 4.2, quyết định 1, 13); ghi rõ chỉ dùng Claude theo dạng thuê bao hoặc API (BRQ-COR-12, NFR-01, quyết định 9); đổi nội dung GD-06 sang điều khoản gói thuê bao; đóng Open item 18; sửa khuyến nghị của Open item 17 | Chủ sản phẩm trả lời lại 4 điểm, câu trả lời sau thay câu trả lời trước ở điểm 1 | 0.3 |
 
 ## Cách đọc tài liệu
 
