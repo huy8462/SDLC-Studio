@@ -4,7 +4,7 @@
 |---|---|
 | Mã tài liệu | SRS-02 |
 | Phiên bản | 0.1 |
-| Trạng thái | Bản nháp, chờ chủ sản phẩm rà soát |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.1; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.1 |
 | BRD nguồn | [BRD-02](../BRD/BRD-02-phan-tich-nghiep-vu-va-srs.md) bản 0.2: BRQ-S2-11 đến BRQ-S2-24, BR-S2-01 đến 06, CHK-S2-01 đến 11 |

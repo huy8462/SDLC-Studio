@@ -4,7 +4,7 @@
 |---|---|
 | Mã tài liệu | SRS-04 |
 | Phiên bản | 0.1 |
-| Trạng thái | Bản nháp, chờ chủ sản phẩm rà soát |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.1; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.1 |
 | BRD nguồn | [BRD-04](../BRD/BRD-04-thiet-ke-ui-ux-va-prototype.md) bản 0.2: BRQ-S4-11 đến BRQ-S4-21, BR-S4-01 đến 06, CHK-S4-01 đến 11 |

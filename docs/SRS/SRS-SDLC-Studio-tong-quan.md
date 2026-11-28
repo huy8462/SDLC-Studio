@@ -6,13 +6,13 @@ Tài liệu đặc tả yêu cầu phần mềm (Software Requirement Specificat
 |---|---|
 | Mã tài liệu | SRS-SDLC-STUDIO |
 | Phiên bản | 0.2 |
-| Trạng thái | Bản nháp, chờ chủ sản phẩm rà soát |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
 | Tài liệu đầu vào | [BRD tổng quan](../BRD/BRD-SDLC-Studio-tong-quan.md) bản 0.4; [BRD-00](../BRD/BRD-00-loi-va-nen-tang-web.md) đến [BRD-08](../BRD/BRD-08-tai-lieu-van-hanh-va-huong-dan-su-dung.md) bản 0.2 |
 | Tài liệu con | SRS-00 đến SRS-08, mục lục ở [README](README.md) |
-| Tài liệu kế tiếp | TSD và DDD của SDLC Studio (chưa lập; chỉ lập sau khi bộ SRS được ký) |
+| Tài liệu kế tiếp | TSD và DDD của SDLC Studio (chưa lập; bộ SRS đã được ký nên được phép lập) |
 
 ## Bảng ghi nhận thay đổi
 
@@ -31,7 +31,7 @@ Trạng thái thông tin theo quy ước của bộ skill SRS, giống bộ BRD:
 - "(đề xuất)": do người soạn đề xuất, chủ sản phẩm chưa xác nhận.
 - "(chờ xác nhận, Open item n)": phụ thuộc một điểm mở ở mục 12.
 
-Toàn bộ yêu cầu trong bộ SRS ở trạng thái (đề xuất) về câu chữ chi tiết cho tới khi chủ sản phẩm duyệt ở mục 14. Chủ sản phẩm đã ký chốt bộ BRD đầu vào ngày 28/11/2026 (BRD tổng quan bản 0.4, BRD-00 đến BRD-08 bản 0.2), và chốt quy tắc: tài liệu của một giai đoạn phải được chủ sản phẩm ký trước khi lập tài liệu của giai đoạn kế tiếp. Vì vậy TSD và DDD chỉ được lập sau khi bộ SRS này được ký (Open item 49).
+Chủ sản phẩm đã ký chốt bộ BRD đầu vào (BRD tổng quan bản 0.4, BRD-00 đến BRD-08 bản 0.2) và bộ SRS này ngày 28/11/2026 (mục 14). Chủ sản phẩm cũng chốt quy tắc: tài liệu của một giai đoạn phải được chủ sản phẩm ký trước khi lập tài liệu của giai đoạn kế tiếp. Các nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất ở mục 12 cho tới khi chủ sản phẩm chốt riêng từng điểm.
 
 Trong bộ SRS, chữ "giai đoạn" luôn chỉ 8 giai đoạn SDLC mà sản phẩm hỗ trợ. Thứ tự triển khai sản phẩm gọi là "pha" (Pha 0 đến Pha 4), theo mục 5.3 của BRD tổng quan. Cột "Pha" trong mọi bảng yêu cầu thay cho cột "Giai đoạn" (GĐ1, GĐ2) của template SRS.
 
@@ -485,7 +485,7 @@ Open item 15 và 16 giữ số của BRD tổng quan. Từ 21 trở đi là củ
 | 46 | Trợ giúp nhúng trong sản phẩm | 08-2 | Không ở Pha 4 | SRS-08 mục 1 | Pha 4 |
 | 47 | Mục "câu hỏi thường gặp" sinh từ sổ lỗi và nhận xét UAT | 08-3 | Tùy chọn, chưa đặc tả | SRS-08 mục 1 | Pha 4 |
 | 48 | Wireframe và bảng trường của các màn hình chỉ xem | Mới | Bổ sung ở bản SRS kế tiếp, trước khi nộp cổng 2 (CHK-S2-08) | Mục 7 của mọi SRS chi tiết | Cổng 2 |
-| 49 | Chữ ký cho bộ SRS trước khi lập TSD | Mới | Chủ sản phẩm đã ký chốt bộ BRD ngày 28/11/2026 và chốt quy tắc: phải xin chủ sản phẩm ký tài liệu của giai đoạn hiện tại trước khi lập tài liệu giai đoạn kế tiếp (đúng BR-COR-01). Còn mở: chữ ký cho bộ SRS này | TSD chưa được lập | Lập TSD |
+| 49 | Chữ ký cho bộ BRD và bộ SRS trước khi lập TSD | Mới | Đã chốt ngày 28/11/2026: chủ sản phẩm ký chốt bộ BRD và bộ SRS, và đặt quy tắc phải xin chủ sản phẩm ký tài liệu của giai đoạn hiện tại trước khi lập tài liệu giai đoạn kế tiếp (đúng BR-COR-01) | TSD được phép lập | Đã chốt |
 | 50 | Thứ tự giữa cổng 7, cổng 8 và thời điểm tạo REL (mâu thuẫn trong BRD, Phụ lục A dòng 3) | Mới | Đã chốt ngày 28/11/2026: giai đoạn 8 mở sau cổng 6; cổng 8 ký trước cổng 7; REL tạo ở trạng thái Dự kiến khi mở giai đoạn 7 | BR-COR-25, FR-S7-13, SRS-08 | Đã chốt |
 | 51 | Phần thiết kế test của giai đoạn 6 mở trước cổng 5 (lệch với BR-COR-01, Phụ lục A dòng 2) | Mới | Đã chốt ngày 28/11/2026: mở khi cổng 2 Đã ký | BR-COR-25, SRS-06 | Đã chốt |
 | 52 | Ghi thời gian và lượng sử dụng từ Pha 1 thay vì Pha 3 (Phụ lục A dòng 4) | Mới | Đã chốt ngày 28/11/2026: ghi từ Pha 1; quy chi phí và báo cáo vẫn ở Pha 3 (chủ sản phẩm xác nhận lại cùng ngày) | FR-AIC-07 | Đã chốt |
@@ -548,7 +548,7 @@ NFR-01 đến NFR-08 của BRD tổng quan giữ nguyên mã ở mục 7.
 
 | Vai trò | Họ tên | Ngày | Kết quả |
 |---|---|---|---|
-| Chủ sản phẩm | Huy | (chưa duyệt) | (chưa duyệt) |
+| Chủ sản phẩm | Huy | 28/11/2026 | Ký chốt cả bộ SRS (SRS tổng quan, SRS-00 đến SRS-08). Các Open item còn mở ở mục 12 dùng giá trị đề xuất cho tới khi chốt riêng |
 
 ## Phụ lục A. Đánh giá bộ BRD đầu vào
 

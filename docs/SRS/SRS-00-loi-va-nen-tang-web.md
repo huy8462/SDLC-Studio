@@ -4,7 +4,7 @@
 |---|---|
 | Mã tài liệu | SRS-00 |
 | Phiên bản | 0.2 |
-| Trạng thái | Bản nháp, chờ chủ sản phẩm rà soát |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.2 |
 | BRD nguồn | [BRD-00](../BRD/BRD-00-loi-va-nen-tang-web.md) bản 0.2: BRQ-COR-21 đến BRQ-COR-59, BR-COR-01 đến 09, CHK-COR-01 đến 11 |

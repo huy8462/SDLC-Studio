@@ -4,7 +4,7 @@
 |---|---|
 | Mã tài liệu | SRS-03 |
 | Phiên bản | 0.1 |
-| Trạng thái | Bản nháp, chờ chủ sản phẩm rà soát |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.1; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.1 |
 | BRD nguồn | [BRD-03](../BRD/BRD-03-danh-gia-ky-thuat-tsd-ddd.md) bản 0.2: BRQ-S3-11 đến BRQ-S3-23, BR-S3-01 đến 06, CHK-S3-01 đến 12 |

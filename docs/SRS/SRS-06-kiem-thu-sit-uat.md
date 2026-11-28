@@ -4,7 +4,7 @@
 |---|---|
 | Mã tài liệu | SRS-06 |
 | Phiên bản | 0.2 |
-| Trạng thái | Bản nháp, chờ chủ sản phẩm rà soát |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.2; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.2 |
 | BRD nguồn | [BRD-06](../BRD/BRD-06-kiem-thu-sit-uat.md) bản 0.2: BRQ-S6-11 đến BRQ-S6-27, BR-S6-01 đến 07, CHK-S6-01 đến 11 |
