@@ -1,0 +1,706 @@
+#! Nguồn của mô hình dữ liệu. Dòng "## Tên | Tên tiếng Việt | Nơi lưu | CMP | Ghi chú"; dòng trường "tên | kiểu | M/O | ràng buộc | mô tả"
+== DDD-00
+## InstallConfig | Cấu hình bản cài đặt | `<thư mục dữ liệu>/config.yaml` | CMP-13 | Ngoài repo.
+schemaVersion | integer | M | Bằng 1 ở bản 0.1 | Phiên bản lược đồ
+localUser | User | O | Trống trước khi qua SCR-01 | Người dùng cục bộ
+projects | list:ProjectRef | M | Mã dự án và đường dẫn repo đều duy nhất | Sổ đăng ký dự án
+serverHost | string | M | Mặc định 127.0.0.1 | Địa chỉ nghe của máy chủ web
+serverPort | integer | M | 1024..65535, mặc định 4680 | Cổng của máy chủ web
+connection | ClaudeConnection | O | | Kết nối Claude
+claudePath | string | O | Đường dẫn tuyệt đối tới tệp chạy | Vị trí Claude Code khi không có trong PATH
+## ProjectRef | Đăng ký dự án | Trong `config.yaml` | CMP-13 |
+code | string | M | Như Project.code | Mã dự án
+repoPath | path | M | Đường dẫn tuyệt đối, chuẩn hóa; so sánh không phân biệt hoa thường trên Windows | Đường dẫn repo
+addedAt | datetime | M | | Thời điểm gắn repo vào bản cài đặt
+## ClaudeConnection | Kết nối Claude | Trong `config.yaml`; khóa API ở kho bí mật | CMP-07 | Ngoài repo (FR-AIC-03).
+mode | enum[subscription, api_key] | M | | Cách kết nối
+secretRef | string | O | Bắt buộc khi mode là api_key | Tên mục trong kho bí mật
+last4 | string | O | Đúng 4 ký tự | 4 ký tự cuối của khóa API
+models | list:string | M | Ít nhất 1 mô hình | Danh sách mô hình được dùng
+prices | list:ModelPrice | O | Chỉ dùng khi mode là api_key | Bảng giá theo mô hình
+currency | string | M | 3 ký tự, mặc định USD | Đơn vị tiền
+claudeCodeVersion | string | O | | Phiên bản Claude Code đọc được ở lần kiểm tra gần nhất
+lastTest | ConnectionTestResult | O | | Kết quả kiểm tra gần nhất
+## ModelPrice | Đơn giá mô hình | Trong `config.yaml` | CMP-07 |
+model | string | M | Thuộc ClaudeConnection.models | Mô hình
+inputPerMTok | decimal | M | Lớn hơn hoặc bằng 0; tối đa 4 chữ số thập phân | Đơn giá cho 1.000.000 token vào
+outputPerMTok | decimal | M | Lớn hơn hoặc bằng 0; tối đa 4 chữ số thập phân | Đơn giá cho 1.000.000 token ra
+## ConnectionTestResult | Kết quả kiểm tra kết nối | Trong `config.yaml` | CMP-07 |
+at | datetime | M | | Thời điểm kiểm tra
+outcome | enum[ok, auth_failed, quota_exceeded, unreachable, claude_code_missing] | M | | Kết quả theo FR-AIC-02; giá trị cuối là kỹ thuật (ADR-006)
+## ModelCallLog | Dòng nhật ký gọi mô hình | `<thư mục dữ liệu>/logs/model-calls.jsonl` | CMP-14 | Chỉ ghi thêm; không chứa nội dung tài liệu.
+at | datetime | M | | Thời điểm gọi
+model | string | M | | Mô hình
+projectCode | string | M | | Dự án
+stage | integer | M | 0..8; 0 là kiểm tra kết nối | Giai đoạn
+runId | string | O | | Lần chạy
+mode | enum[subscription, api_key] | M | | Cách kết nối
+## Project | Dự án | `.sdlc/project/project.yaml` | CMP-05 | Đường dẫn repo không nằm trong tệp này.
+schemaVersion | integer | M | Bằng 1 | Phiên bản lược đồ của `.sdlc`
+code | string | M | 3..20 ký tự; `^[A-Z0-9-]+$`; duy nhất trong bản cài đặt | Mã dự án
+name | string | M | 1..100 ký tự | Tên
+description | text | O | Tối đa 1.000 ký tự | Mô tả
+riskLevel | enum[low, medium, high] | M | Mặc định medium | Mức rủi ro
+domainPack | string | M | Không sửa sau khi tạo | Tên gói miền
+domainPackVersion | string | M | | Phiên bản gói miền
+sourceLanguage | enum[vi, en] | M | Mặc định vi | Ngôn ngữ gốc
+mainBranch | string | M | Nhánh đang chọn của repo lúc tạo dự án | Nhánh chính mà hệ thống commit vào
+currentPhase | integer | M | 0..4 | Pha hiện tại, dùng cho BR-S3-24
+createdAt | datetime | M | | Ngày tạo
+gates | list:GateConfig | M | Đủ 8 phần tử | Cấu hình vai trò ký của từng cổng
+agentModels | list:AgentModelConfig | O | | Mô hình cho từng loại tác tử
+params | ProjectParams | M | | Tham số ở mục 11.2 của SRS tổng quan
+retiredDocs | list:string | O | | Mã các tài liệu Hết hiệu lực: bị thay thế hoặc dự án đóng (FR-DOC-04)
+## GateConfig | Cấu hình cổng | Trong `project.yaml` | CMP-05 |
+gate | integer | M | 1..8 | Số cổng
+required | boolean | M | Trước Pha 4 luôn là true | Cổng có bắt buộc theo mức rủi ro không
+signRoles | list:string | M | Ít nhất 1 khi required là true | Vai trò ký mà cổng yêu cầu
+## AgentModelConfig | Mô hình của tác tử | Trong `project.yaml` | CMP-05 |
+stage | integer | M | 1..8 | Giai đoạn
+agentType | string | M | Loại tác tử do gói giai đoạn đăng ký | Loại tác tử
+model | string | M | Thuộc ClaudeConnection.models, nếu không: ERR-AIC-04 khi chạy | Mô hình
+## ProjectParams | Tham số dự án | Trong `project.yaml` | CMP-05 |
+maxDataAgeDays | integer | M | 1..3650, mặc định 90 | Số ngày tối đa của tuổi số liệu (BR-S1-05)
+viewports | list:Viewport | M | Ít nhất 1 | Kích thước màn hình để chụp ảnh
+## User | Người dùng | `.sdlc/project/users.yaml` | CMP-05 |
+id | string | M | `^[a-z0-9-]{3,40}$`; duy nhất | Định danh
+displayName | string | M | 1..100 ký tự | Tên hiển thị
+uiLanguage | enum[vi, en] | M | Mặc định vi | Ngôn ngữ giao diện
+## RoleAssignment | Phân vai | `.sdlc/project/users.yaml` | CMP-05 |
+userId | ref:User | M | | Người dùng
+permissions | list:enum[admin, author, signer, viewer] | M | Ít nhất 1 | Quyền hệ thống
+signRoles | list:string | O | Mỗi giá trị thuộc danh sách vai trò ký của dự án | Vai trò ký
+## Document | Tài liệu | Phần đầu YAML của `docs/<LOẠI>/<tên>.<ngôn ngữ>.md`; `status` và `contentCommit` là giá trị tính | CMP-01 |
+docId | string | M | `^[A-Z]{2,5}(-[A-Z0-9]+)*$`; duy nhất trong dự án | Mã tài liệu, chung cho hai bản ngôn ngữ
+type | enum[BRD, SRS, TSD, DDD, UIUX, TEST, RELEASE, OPS, UG] | M | | Loại
+stage | integer | M | 1..8 | Giai đoạn
+language | enum[vi, en] | M | | Ngôn ngữ
+translationOf | string | O | Chỉ có ở bản dịch | docId của bản gốc
+sourceHashes | object | O | Chỉ có ở bản dịch; khóa là định danh mục | Mã băm mục gốc tại lần dịch gần nhất (ADR-019)
+version | string | M | `^[0-9]+\.[0-9]+$` | Phiên bản M.n
+title | string | M | 1..200 ký tự | Tiêu đề
+parent | string | O | | docId của tài liệu cha
+status | enum[draft, awaiting_sign, signed, needs_update, retired] | M | Tính theo mục 4.2 của DDD-00 | Trạng thái
+contentCommit | commit | M | Giá trị tính | Commit gần nhất chạm tới tệp nguồn của tài liệu
+## Section | Mục của tài liệu | Giá trị tính từ tệp nguồn | CMP-01 |
+id | string | M | Mã của mục nếu có, nếu không là đường dẫn tiêu đề đã chuẩn hóa | Định danh mục
+title | string | M | | Tiêu đề
+level | integer | M | 1..6 | Cấp tiêu đề
+lineStart | integer | M | | Dòng đầu trong tệp nguồn
+lineEnd | integer | M | | Dòng cuối
+hash | hash | M | SHA-256 của nội dung mục đã chuẩn hóa khoảng trắng | Mã băm nội dung
+translationStale | boolean | O | Chỉ có ở bản dịch | Mục "chưa cập nhật" (FR-PUB-07)
+## CodeEntry | Mã định danh | Giá trị tính (chỉ mục) | CMP-03 |
+code | code | M | Duy nhất trong dự án theo từng ngôn ngữ | Mã
+type | string | M | Tiền tố loại mã: BO, BRQ, FR, BR, NFR, UC, SCR, API, EVT, ERR, CHK, CMP, ADR, TSK, TC, DEF, REL, OPS, UG, CR | Loại mã
+docId | string | M | | Tài liệu khai báo
+language | enum[vi, en] | M | | Ngôn ngữ của bản khai báo
+sectionId | string | M | | Mục khai báo
+line | integer | M | | Dòng khai báo
+status | enum[active, not_applicable] | M | | Hiệu lực
+reason | string | O | Bắt buộc khi status là not_applicable | Lý do không áp dụng
+phase | integer | O | 0..4; đọc từ cột "Pha" của dòng khai báo | Pha
+## Link | Liên kết | Giá trị tính (chỉ mục) | CMP-03 |
+from | code | M | | Mã ở dòng hoặc khối khai báo
+to | code | M | | Mã được tham chiếu
+docId | string | M | | Tài liệu khai báo liên kết
+line | integer | M | | Dòng
+## Violation | Vi phạm | Trong TraceReport và CheckResult | CMP-03 | Thứ tự sắp: check, docId, line, code.
+kind | enum[bad_format, duplicate, dangling, orphan, rule] | M | 4 giá trị đầu theo FR-TRC-02; rule dùng cho CHK | Loại vi phạm
+check | string | O | Mã CHK khi sinh từ một CHK | Mã kiểm tra
+code | string | O | | Mã liên quan
+docId | string | O | | Tài liệu
+sectionId | string | O | | Mục
+line | integer | O | | Dòng trong tệp nguồn
+message | string | M | | Mô tả theo cột "Nội dung một vi phạm" của CHK
+## CoverageRow | Tỷ lệ phủ của một cặp tầng | Trong TraceReport | CMP-03 |
+upper | string | M | | Tầng trên
+lower | string | M | | Tầng dưới
+total | integer | M | Số mã còn hiệu lực ở tầng trên (B) | B của BR-COR-21
+covered | integer | M | Nhỏ hơn hoặc bằng total (A) | A của BR-COR-21
+percent | decimal | O | Cắt bỏ tới 1 chữ số thập phân; trống khi total bằng 0 | Tỷ lệ phủ
+## TraceReport | Kết quả kiểm tra truy vết | Giá trị tính; đầu ra của API-03 | CMP-03 |
+commit | commit | M | | Commit được kiểm
+violations | list:Violation | M | | Danh sách vi phạm
+coverage | list:CoverageRow | M | | Tỷ lệ phủ từng cặp tầng
+## Submission | Lần nộp | `.sdlc/gates/G<n>/submissions/<seq>.yaml` | CMP-04 | Không sửa sau khi ghi.
+gate | integer | M | 1..8 | Cổng
+seq | integer | M | Tăng dần theo cổng, bắt đầu từ 1 | Số thứ tự
+commit | commit | M | | Commit được kiểm
+submittedBy | ref:User | M | | Người nộp
+submittedAt | datetime | M | | Thời điểm
+documents | list:SubmittedDoc | M | Ít nhất 1 | Tài liệu được nộp
+result | enum[pass, fail] | M | fail khi có CHK loại Chặn không đạt | Kết quả tổng
+checks | list:CheckResult | M | | Kết quả từng CHK
+crCodes | list:string | O | | Các CR Đã duyệt mà lần nộp này thực hiện
+## SubmittedDoc | Tài liệu trong lần nộp | Trong Submission và Signoff | CMP-04 |
+docId | string | M | | Tài liệu
+version | string | M | | Phiên bản được nộp
+previousVersion | string | O | | Phiên bản Đã ký trước đó
+## CheckResult | Kết quả CHK | Trong Submission | CMP-04 |
+check | string | M | `^CHK-[A-Z0-9]+-[0-9]{2}$` hoặc mã CHK của gói miền | Mã CHK
+kind | enum[block, flag, stat] | M | | Loại
+outcome | enum[pass, fail, stat] | M | | Kết quả
+value | string | O | Chỉ với loại stat | Giá trị thống kê
+violations | list:Violation | M | Rỗng khi pass | Danh sách vi phạm
+## Review | Kết quả review của lần nộp | `.sdlc/gates/G<n>/submissions/<seq>.review.yaml` | CMP-04 | Tệp riêng để chạy lại review mà không đổi tệp lần nộp.
+runId | ref:AgentRun | M | | Lần chạy tác tử review
+flags | list:Flag | M | Có thể rỗng | Điểm gắn cờ
+## Flag | Điểm gắn cờ | Trong Review; cách xử lý ghi ở `<seq>.resolutions.yaml` | CMP-04 |
+id | integer | M | Tăng dần trong lần nộp | Số thứ tự
+check | string | M | Mã một CHK loại Gắn cờ | CHK liên quan
+docId | string | M | | Tài liệu
+sectionId | string | O | | Mục
+line | integer | O | | Dòng
+content | text | M | 1..2.000 ký tự | Nội dung
+resolution | enum[fixed, accepted, not_applicable] | O | Bắt buộc trước khi duyệt | Cách xử lý
+resolvedBy | ref:User | O | | Người xử lý
+## Signoff | Hồ sơ ký | `.sdlc/signoffs/G<n>/<seq>-<vai trò ký>.yaml` | CMP-04 | Không sửa, không xóa. Hiệu lực là giá trị tính.
+gate | integer | M | 1..8 | Cổng
+submissionSeq | integer | M | | Lần nộp
+signer | ref:User | M | | Người ký
+signRole | string | M | Đúng một vai trò ký (BR-COR-26) | Vai trò ký
+signedAt | datetime | M | | Thời điểm
+commit | commit | M | Bằng Submission.commit | Mã commit của tài liệu
+documents | list:SubmittedDoc | M | | Tài liệu và phiên bản
+checks | list:CheckResult | M | | Kết quả từng CHK tại lần nộp
+flags | list:Flag | M | Mọi phần tử có resolution | Điểm gắn cờ và cách xử lý
+authorIsSigner | boolean | M | | Cờ "người soạn và người ký là một" (FR-GAT-12)
+note | text | O | Tối đa 2.000 ký tự | Ghi chú của người ký
+## ReturnRecord | Bản ghi trả lại | `.sdlc/gates/G<n>/returns/<seq>.yaml` | CMP-04 |
+gate | integer | M | | Cổng
+submissionSeq | integer | M | | Lần nộp
+by | ref:User | M | | Người trả lại
+signRole | string | M | | Vai trò ký
+at | datetime | M | | Thời điểm
+reason | text | M | 10..2.000 ký tự | Lý do
+## GateState | Trạng thái cổng | Giá trị tính | CMP-04 |
+gate | integer | M | 1..8 | Cổng
+status | enum[not_open, drafting, check_failed, awaiting_sign, signed, reopened] | M | Tính theo mục 4.3 của DDD-00 | Trạng thái
+lastSubmission | integer | O | | Lần nộp gần nhất
+missingSignRoles | list:string | O | | Vai trò ký còn thiếu
+reopenedBy | list:string | O | | Mã các CR làm cổng mở lại
+part | enum[whole, design, execution] | M | Cổng 6 có hai phần mở riêng (BR-COR-25) | Phần của giai đoạn đang mở
+## Cr | Yêu cầu thay đổi | `.sdlc/cr/CR-<nn>.yaml` | CMP-10 | Trạng thái là giá trị tính.
+code | string | M | `^CR-[0-9]{2,}$` | Mã CR
+title | string | M | 1..150 ký tự | Tiêu đề
+description | text | M | 10..5.000 ký tự | Mô tả thay đổi
+changedCodes | list:code | M | Ít nhất 1; mã tồn tại và còn hiệu lực | Mã bị thay đổi
+createdBy | ref:User | M | | Người tạo
+createdAt | datetime | M | | Thời điểm tạo
+impact | list:ImpactLine | M | | Danh sách tác động
+systemImpact | list:ImpactLine | M | Không sửa sau khi tạo | Danh sách do hệ thống lập trước khi người dùng sửa tay (BR-COR-24)
+decision | CrDecision | O | | Quyết định
+status | enum[new, approved, in_progress, closed, rejected] | M | Giá trị tính | Trạng thái
+## ImpactLine | Dòng tác động | Trong Cr | CMP-10 |
+stage | integer | M | 1..8 | Giai đoạn
+docId | string | M | | Tài liệu
+sectionId | string | O | | Mục
+code | string | O | | Mã
+gate | integer | M | 1..8 | Cổng
+source | enum[system, manual_add, manual_remove] | M | | Nguồn
+reason | string | O | 5..500 ký tự; bắt buộc khi source khác system | Lý do sửa tay
+## CrDecision | Quyết định CR | Trong Cr | CMP-10 |
+by | ref:User | M | | Người duyệt
+at | datetime | M | | Thời điểm
+approved | boolean | M | | Duyệt hay từ chối
+reason | text | O | 10..2.000 ký tự; bắt buộc khi từ chối | Lý do từ chối
+reopenedGates | list:integer | O | | Các cổng chuyển sang Mở lại
+## AgentRun | Lần chạy tác tử | `.sdlc/runs/<năm>/<runId>.yaml` | CMP-06 | Không lưu nội dung hội thoại.
+runId | string | M | `^R[0-9]{8}-[0-9]{6}-[a-z0-9]{4}$` | Mã lần chạy
+stage | integer | M | 1..8 | Giai đoạn
+agentType | string | M | compose, review, translate hoặc loại riêng của gói giai đoạn | Loại tác tử
+model | string | M | | Mô hình
+connectionMode | enum[subscription, api_key] | M | | Cách kết nối
+startedBy | ref:User | M | | Người chạy
+startedAt | datetime | M | | Bắt đầu
+endedAt | datetime | O | | Kết thúc
+inputTokens | integer | O | | Token vào
+outputTokens | integer | O | | Token ra
+cost | decimal | O | Chỉ với api_key và mô hình có đơn giá (BR-COR-22) | Chi phí
+costNote | enum[priced, no_price, subscription] | O | | Ghi chú chi phí
+outcome | enum[running, completed, stopped, error] | M | | Kết quả
+errorCode | string | O | | Mã ERR khi lỗi
+target | string | O | | Tài liệu, mục, CMP hoặc TSK mà lần chạy nhắm tới
+units | list:RunUnit | M | | Các đơn vị đã xử lý
+## RunUnit | Đơn vị của lần chạy | Trong AgentRun | CMP-06 |
+name | string | M | | Tên đơn vị: mục, CMP, tài liệu
+status | enum[committed, rejected] | M | | Được commit hay bị loại
+commit | commit | O | Có khi committed | Commit trên nhánh chính
+files | list:path | M | | Tệp đã ghi
+rejectReason | string | O | | Mã ERR khi bị loại
+## RunEvent | Sự kiện tiến độ | Không lưu; đẩy qua SSE | CMP-06 |
+runId | string | M | | Lần chạy
+seq | integer | M | Tăng dần | Số thứ tự
+at | datetime | M | | Thời điểm
+kind | enum[step, file_written, unit_committed, unit_rejected, usage, stalled, ended] | M | stalled khi 10 phút không có diễn biến | Loại
+message | string | O | | Mô tả bước hiện tại
+## AuditRecord | Bản ghi lưu vết | `.sdlc/audit/<năm>-<tháng>.jsonl`; với kết nối Claude: `<thư mục dữ liệu>/logs/audit.jsonl` | CMP-14 | Chỉ ghi thêm.
+at | datetime | M | | Thời điểm
+userId | string | M | | Người thao tác
+action | enum[sign, return, cr_approve, cr_reject, project_config, roles, connection] | M | Danh sách của NFR-15 | Thao tác
+target | string | M | | Đối tượng: cổng, CR, trường cấu hình
+oldValue | string | O | Bí mật thay bằng 4 ký tự cuối | Giá trị cũ
+newValue | string | O | Bí mật thay bằng 4 ký tự cuối | Giá trị mới
+## ExportFile | Bản xuất | `<thư mục dữ liệu>/exports/`; không vào repo | CMP-08 |
+id | string | M | | Mã bản xuất
+docId | string | O | Trống với ma trận truy vết | Tài liệu
+language | enum[vi, en] | M | | Ngôn ngữ
+format | enum[docx, xlsx, html, zip] | M | | Định dạng
+commit | commit | M | | Commit nguồn
+version | string | O | | Phiên bản tài liệu
+draft | boolean | M | true khi tài liệu chưa ở Đã ký | Có nhãn "Bản nháp"
+fileName | string | M | | Tên tệp
+## DomainPackInfo | Gói miền | `packs/<tên>/pack.yaml` trong bản cài đặt | CMP-09 |
+name | string | M | | Tên gói
+version | string | M | | Phiên bản
+documentTypes | list:string | M | | Loại tài liệu có template
+formats | list:string | M | | Định dạng xuất có template
+glossaryCount | integer | M | | Số thuật ngữ
+vagueWordCount | integer | M | | Số từ mơ hồ
+extraChecks | list:string | M | | Mã CHK bổ sung
+## GlossaryTerm | Thuật ngữ | `packs/<tên>/glossary.yaml` | CMP-09 |
+vi | string | M | | Thuật ngữ tiếng Việt
+en | string | M | | Thuật ngữ tiếng Anh
+avoid | list:string | O | | Từ đồng nghĩa không dùng (CHK-COR-10)
+## EvalRun | Lần chạy bộ đề | `<đường dẫn bộ đề>/results/<runId>.yaml` | CMP-12 |
+runId | string | M | | Mã lần chạy
+at | datetime | M | | Thời điểm
+suiteVersion | string | M | | Phiên bản bộ đề
+skillVersions | object | M | Khóa là tên skill | Phiên bản skill
+model | string | O | Trống khi chỉ chạy phần tất định | Mô hình
+stages | list:EvalStageResult | M | | Kết quả theo giai đoạn
+## EvalStageResult | Kết quả bộ đề của một giai đoạn | Trong EvalRun | CMP-12 |
+stage | integer | M | 0..8; 0 là lõi | Giai đoạn
+seededTotal | integer | M | | Số lỗi cài sẵn
+seededFound | integer | M | | Số lỗi được phát hiện
+detectionPercent | decimal | O | Cắt bỏ tới 1 chữ số thập phân | Tỷ lệ phát hiện
+impactExpected | integer | O | F của BR-COR-24 | Số dòng tác động trong đáp án
+impactMatched | integer | O | E của BR-COR-24 | Số dòng trùng đáp án
+impactPercent | decimal | O | | Tỷ lệ theo BR-COR-24
+extraLines | integer | O | | Số dòng thừa
+## Viewport | Kích thước màn hình | Trong `project.yaml` | CMP-05 |
+name | string | M | Duy nhất | Tên
+width | integer | M | 320..3840 | Chiều rộng, điểm ảnh
+height | integer | M | 320..3840 | Chiều cao, điểm ảnh
+## ProjectSummary | Dòng danh sách dự án | Giá trị tính | CMP-05 |
+code | string | M | | Mã
+name | string | M | | Tên
+activeStage | integer | M | Giai đoạn có số nhỏ nhất mà cổng chưa Đã ký | Giai đoạn đang làm
+gateStatus | string | M | Như GateState.status | Trạng thái cổng của giai đoạn đó
+## ProjectOverview | Tổng quan dự án | Giá trị tính | CMP-11 |
+project | Project | M | | Dự án
+gates | list:GateState | M | 8 phần tử | Trạng thái 8 cổng
+coverage | list:CoverageRow | M | | Tỷ lệ truy vết từng cặp tầng
+crNew | integer | M | | Số CR ở Mới
+crApproved | integer | M | | Số CR ở Đã duyệt
+crInProgress | integer | M | | Số CR ở Đang thực hiện
+## StageWorkspace | Không gian làm việc của giai đoạn | Giá trị tính | CMP-04 |
+stage | integer | M | | Giai đoạn
+gate | GateState | M | | Trạng thái cổng
+inputs | list:Document | M | | Tài liệu Đã ký làm đầu vào
+documents | list:Document | M | | Tài liệu của giai đoạn
+agentTypes | list:string | M | | Loại tác tử chạy được
+activeRun | AgentRun | O | | Lần chạy đang chạy
+## DocumentView | Tài liệu để hiển thị | Giá trị tính | CMP-01 |
+document | Document | M | | Siêu dữ liệu
+sections | list:Section | M | | Mục lục
+blob | hash | M | Mã băm của tệp tại lúc đọc; gửi lại khi lưu | Dấu phiên bản để phát hiện ERR-DOC-02
+violationCounts | object | M | Khóa là Violation.kind | Số vi phạm truy vết theo loại
+openItems | list:integer | M | | Số của các điểm mở trong tài liệu
+## CodeNeighbors | Mã và các mã nối với nó | Giá trị tính | CMP-03 |
+entry | CodeEntry | M | | Mã đang tra
+upper | list:CodeEntry | M | | Mã ở tầng trên
+lower | list:CodeEntry | M | | Mã ở tầng dưới
+== DDD-01
+## IdeaBrief | Phiếu ý tưởng | `docs/BRD/_data/idea.yaml` | CMP-21 |
+problem | text | M | 10..5.000 ký tự | Vấn đề
+users | text | M | 10..5.000 ký tự | Người dùng dự kiến
+outcome | text | M | 10..5.000 ký tự | Kết quả mong muốn
+constraints | text | M | 10..5.000 ký tự | Ràng buộc đã biết
+attachments | list:path | O | Mỗi tệp tối đa 20 MB; định dạng pdf, docx, md, txt, png, jpg | Tài liệu tham khảo, lưu ở `docs/BRD/_data/attachments/`
+## ClarifyQuestion | Câu hỏi làm rõ | `docs/BRD/_data/questions.yaml` | CMP-21 |
+id | integer | M | Tăng dần | Số thứ tự
+content | text | M | | Nội dung câu hỏi
+status | enum[unanswered, answered, undecided] | M | | Trạng thái
+answer | text | O | Bắt buộc khi answered | Câu trả lời
+openItem | integer | O | Có khi undecided | Số điểm mở liên quan
+## Source | Nguồn | `docs/BRD/_data/sources.yaml` | CMP-21 |
+no | integer | M | Duy nhất trong báo cáo, không tái sử dụng | Số thứ tự
+kind | enum[url, upload, owner] | M | | Loại
+ref | string | M | Với url: bắt đầu bằng http hoặc https | Đường dẫn hoặc tên tài liệu
+status | enum[used, unused] | M | Mặc định used | Trạng thái
+## LinkCheck | Kết quả kiểm tra đường dẫn | `.sdlc/stages/S1/link-checks/<mã commit ngắn>.yaml` | CMP-21 | Đầu ra của API-06.
+sourceNo | integer | M | | Nguồn
+checkedAt | datetime | M | | Thời điểm kiểm tra
+finalStatus | integer | O | Trống khi quá thời gian chờ | Mã phản hồi cuối cùng
+passed | boolean | M | true khi finalStatus từ 200 đến 299 | Đạt hay không
+## DataPoint | Số liệu | `docs/BRD/_data/data-points.yaml`; trong văn bản tham chiếu bằng `[[SL-n]]` | CMP-21 |
+id | integer | M | Duy nhất | Số thứ tự
+value | string | M | | Giá trị
+unit | string | O | | Đơn vị
+sourceNo | integer | M | Nguồn tồn tại | Nguồn
+retrievedOn | date | M | Không sau ngày hiện tại | Ngày lấy số liệu
+excerpt | string | M | 1..500 ký tự | Đoạn trích của nguồn có chứa số liệu
+needsFix | boolean | M | true khi nguồn chuyển sang unused | Trạng thái "cần sửa"
+## Claim | Nhận định | `docs/BRD/_data/claims.yaml`; trong văn bản tham chiếu bằng `[[ND-n]]` | CMP-21 |
+id | integer | M | Duy nhất | Số thứ tự
+content | text | M | | Nội dung
+kind | enum[derived, unverified] | M | | Suy từ nguồn hoặc chưa kiểm chứng
+sourceNos | list:integer | O | Ít nhất 1 khi kind là derived | Các nguồn căn cứ
+needsFix | boolean | M | | Trạng thái "cần sửa"
+## OpenItem | Điểm mở | `docs/BRD/_data/open-items.yaml` | CMP-21 | Lõi đọc tệp cùng tên ở thư mục của từng loại tài liệu cho CHK-COR-07, CHK-COR-11.
+no | integer | M | Không tái sử dụng | Số
+content | text | M | | Nội dung
+options | list:string | M | Ít nhất 2 | Phương án
+recommendation | string | O | | Khuyến nghị
+blocking | enum[blocks_srs, before_milestone, none] | M | | Mức chặn
+decision | string | O | | Phương án được chọn
+decidedOn | date | O | | Ngày quyết định
+history | list:string | O | | Quyết định trước đó
+== DDD-02
+## BrdReviewLine | Dòng đánh giá BRD | `docs/SRS/_data/brd-review.yaml` | CMP-22 |
+id | integer | M | | Số thứ tự
+kind | enum[missing_info, conflict, question] | M | | Loại
+brqCodes | list:code | M | Ít nhất 1 BRQ | BRQ liên quan
+content | text | M | | Nội dung
+status | enum[new, answered, open_item, cr] | M | | Trạng thái
+answer | text | O | | Câu trả lời
+crCode | string | O | Có khi status là cr | CR liên quan
+## FunctionItem | Chức năng | `docs/SRS/_data/functions.yaml` | CMP-22 |
+no | integer | M | Duy nhất | Số thứ tự
+name | string | M | 1..150 ký tự | Tên
+phase | integer | M | Thuộc bảng phạm vi theo pha | Pha
+note | string | O | | Ghi chú
+## FunctionListApproval | Duyệt danh sách chức năng | `.sdlc/stages/S2/function-approval.yaml` | CMP-22 |
+approvedBy | ref:User | M | | Người duyệt
+approvedAt | datetime | M | | Thời điểm
+listHash | hash | M | Mã băm của `functions.yaml` lúc duyệt; khác thì coi là chưa duyệt | Dấu nội dung đã duyệt
+## NumericExample | Ví dụ số | Khối `sdlc-example` trong ô "Kết quả, ghi chú" của bảng BR, hoặc `docs/SRS/_data/examples.yaml` | CMP-22 | Theo BR-S2-21.
+br | code | M | BR tồn tại | Quy tắc
+expression | string | M | Chỉ gồm số, tên biến, + - * / và ngoặc | Biểu thức
+variables | object | M | Mỗi biến một số thập phân | Giá trị biến
+rounding | enum[truncate, half_up, none] | M | | Quy tắc làm tròn
+decimals | integer | M | 0..6 | Số chữ số thập phân
+result | decimal | M | | Kết quả khai báo
+## VagueWordHit | Vị trí từ mơ hồ | Giá trị tính | CMP-22 |
+word | string | M | Thuộc danh mục của gói miền | Từ
+docId | string | M | | Tài liệu
+code | string | O | FR, BR hoặc NFR chứa từ | Mã yêu cầu
+line | integer | M | | Dòng
+suggestion | string | O | | Gợi ý viết lại
+== DDD-03
+## TechConstraint | Ràng buộc kỹ thuật | `docs/TSD/_data/constraints.yaml` | CMP-23 |
+kind | enum[must_use, must_not_use, available] | M | Mặc định must_use | Loại
+name | string | M | 1..100 ký tự; không cùng lúc must_use và must_not_use (ERR-S3-02) | Tên công nghệ hoặc hạ tầng
+version | string | O | Tối đa 50 ký tự | Phiên bản
+note | string | O | Tối đa 500 ký tự | Ghi chú
+## ArchOption | Phương án kiến trúc | `docs/TSD/_data/options.yaml` | CMP-23 |
+decisionKey | string | M | | Quyết định mà phương án thuộc về
+name | string | M | | Tên
+description | text | M | | Mô tả
+pros | text | M | | Ưu điểm
+cons | text | M | | Nhược điểm
+ratings | list:NfrRating | M | Đủ mọi NFR của pha hiện tại mới chọn được (ERR-S3-04) | Mức đáp ứng từng NFR
+chosen | boolean | M | Mỗi decisionKey tối đa 1 phương án chosen | Được chọn
+## NfrRating | Mức đáp ứng NFR | Trong ArchOption | CMP-23 |
+nfr | code | M | | NFR
+level | enum[meets, partial, fails] | M | | Mức đáp ứng (BR-S3-23)
+reason | string | M | 1..500 ký tự | Lý do
+## ApiDiff | Khác biệt API giữa SRS và DDD | Giá trị tính | CMP-23 | Theo BR-S3-21.
+api | code | M | | Mã API của SRS
+operation | string | O | | Thao tác trong DDD
+subject | enum[field, error, operation] | M | | Đối tượng khác biệt
+name | string | M | | Tên trường hoặc mã lỗi
+attribute | enum[missing_in_ddd, extra_in_ddd, type, required] | M | | Thuộc tính khác
+srsValue | string | O | | Giá trị ở SRS
+dddValue | string | O | | Giá trị ở DDD
+## AssignmentStats | Thống kê bảng gán | Giá trị tính | CMP-23 |
+unassignedRequirements | list:code | M | | FR, NFR chưa gán CMP trong pha hiện tại
+emptyComponents | list:code | M | | CMP chưa có yêu cầu và không phải hạ tầng có ADR
+== DDD-04
+## DesignTokens | Bộ quy chuẩn giao diện | `docs/UIUX/tokens.json`, định dạng Design Tokens của W3C | CMP-24 |
+colors | object | M | Tên duy nhất | Màu: tên và giá trị
+typography | object | M | Tên duy nhất | Kiểu chữ: phông, cỡ, độ đậm
+spacing | object | M | Tên duy nhất | Khoảng cách
+components | list:string | M | | Thành phần dùng lại
+## TokensApproval | Duyệt bộ quy chuẩn | `.sdlc/stages/S4/tokens-approval.yaml` | CMP-24 |
+approvedBy | ref:User | M | Giữ vai trò ký Trưởng thiết kế | Người duyệt
+approvedAt | datetime | M | | Thời điểm
+tokensHash | hash | M | Khác mã băm hiện tại của `tokens.json` thì về chờ duyệt | Dấu nội dung đã duyệt
+## ScreenFlow | Luồng màn hình | `docs/UIUX/flows.yaml` | CMP-24 |
+uc | code | M | UC tồn tại | Mã UC
+nodes | list:code | M | Mỗi nút là một SCR tồn tại | Các nút
+edges | list:FlowEdge | M | | Các cạnh
+## FlowEdge | Cạnh của luồng màn hình | Trong ScreenFlow | CMP-24 |
+from | code | M | Thuộc nodes | Nút đi
+to | code | M | Thuộc nodes | Nút đến
+action | string | M | | Thao tác chuyển màn hình
+## ScreenDesign | Thiết kế màn hình | `docs/UIUX/screens.yaml`; tệp HTML ở `docs/UIUX/prototype/` | CMP-24 |
+scr | code | M | | Mã SCR
+state | string | M | default, loading, empty, error hoặc role:<quyền>; mỗi cặp (scr, state) tối đa 1 | Trạng thái
+file | path | M | Tệp HTML có thuộc tính `data-scr` bằng mã SCR | Tệp thiết kế trong prototype
+fields | list:string | M | | Tập trường hiển thị
+noDataLoad | boolean | M | Mặc định false | Đánh dấu "không tải dữ liệu"
+noDataLoadReason | string | O | Bắt buộc khi noDataLoad là true | Lý do
+## Screenshot | Ảnh chụp | `.sdlc/stages/S4/screenshots/index.yaml`; tệp ảnh cùng thư mục | CMP-24 | Giai đoạn 8 dùng cùng lược đồ ở `.sdlc/stages/S8/screenshots/`.
+scr | code | M | | Mã SCR
+state | string | O | Giai đoạn 4 | Trạng thái
+viewport | string | M | | Kích thước
+commit | commit | O | Giai đoạn 4: commit của prototype | Mã commit
+build | string | O | Giai đoạn 8 | Mã bản build
+uiLanguage | enum[vi, en] | O | Giai đoạn 8 | Ngôn ngữ giao diện
+ug | code | O | Giai đoạn 8 | Mục UG
+step | integer | O | Giai đoạn 8 | Bước của mục UG
+file | path | M | PNG | Tệp ảnh
+highlight | object | O | x, y, width, height tính bằng điểm ảnh | Vùng đánh dấu
+takenAt | datetime | M | | Thời điểm chụp
+environment | string | O | | Môi trường
+## A11yViolation | Vi phạm khả năng truy cập | `.sdlc/stages/S4/a11y/<mã commit ngắn>.yaml` | CMP-24 |
+scr | code | M | | Mã SCR
+state | string | M | | Trạng thái
+rule | string | M | Mã quy tắc của axe-core | Quy tắc
+impact | enum[minor, moderate, serious, critical] | M | serious và critical là "nghiêm trọng" (BR-S4-24) | Mức
+element | string | M | | Phần tử
+commit | commit | M | | Mã commit
+## DesignComment | Nhận xét | `.sdlc/stages/S4/comments.yaml` | CMP-24 |
+id | integer | M | | Số thứ tự
+scr | code | M | | Mã SCR
+content | text | M | 5..2.000 ký tự (ERR-S4-02) | Nội dung
+author | ref:User | M | | Người ghi
+at | datetime | M | | Thời điểm
+status | enum[new, fixed, to_cr, wont_fix] | M | | Trạng thái
+crCode | string | O | Bắt buộc khi to_cr | Mã CR
+wontFixReason | string | O | Bắt buộc khi wont_fix (ERR-S4-03) | Lý do không sửa
+== DDD-05
+## WorkPlan | Kế hoạch công việc | `.sdlc/stages/S5/plans/<đợt>.yaml` | CMP-25 |
+batch | string | M | Duy nhất | Đợt
+frCodes | list:code | M | Ít nhất 1 | FR của đợt
+approvedBy | ref:User | O | | Người duyệt
+approvedAt | datetime | O | | Thời điểm duyệt
+## Task | TSK | `.sdlc/stages/S5/tasks/TSK-<nnn>.yaml` | CMP-25 | Tầng TSK của chuỗi truy vết.
+code | string | M | `^TSK-[0-9]{3,}$`; không cấp lại | Mã
+batch | string | M | | Đợt
+description | text | M | | Mô tả
+cmp | code | M | CMP tồn tại | Thành phần
+frCodes | list:code | O | Ít nhất 1 FR hoặc 1 DEF | FR liên quan
+defCodes | list:code | O | | DEF liên quan
+dependsOn | list:code | O | Không tạo thành vòng (ERR-S5-07) | TSK phụ thuộc
+doneCriteria | text | M | | Điều kiện hoàn thành
+status | enum[new, ready, in_progress, awaiting_accept, accepted, not_applicable] | M | | Trạng thái
+branch | string | O | `tsk/<mã>` | Nhánh
+returnCount | integer | M | Mặc định 0 | Số lần trả lại
+lastReturnReason | text | O | | Lý do trả lại gần nhất
+mergeCommit | commit | O | Có khi accepted | Commit gộp nhánh
+## ContextPack | Gói ngữ cảnh | `.sdlc/stages/S5/context/TSK-<nnn>.yaml` | CMP-25 |
+task | code | M | | TSK
+items | list:ContextItem | M | | Danh sách mục
+## ContextItem | Mục của gói ngữ cảnh | Trong ContextPack | CMP-25 |
+docId | string | M | | Tài liệu
+sectionId | string | M | | Mục
+commit | commit | M | | Mã commit của nội dung
+source | enum[system, user_add, user_remove] | M | | Do hệ thống lập hay người dùng thêm, bớt
+## TaskCheckResult | Kết quả kiểm tra của TSK | `.sdlc/stages/S5/checks/TSK-<nnn>/<số>.yaml` | CMP-25 | Đầu ra của API-09.
+task | code | M | | TSK
+commit | commit | M | | Commit được kiểm
+checkType | enum[build, unit_test, lint, api_contract, migration, sast, secrets, dependencies] | M | | Loại kiểm tra
+tool | string | M | | Công cụ
+outcome | enum[pass, fail, not_run] | M | | Kết quả
+findings | list:ToolFinding | M | | Phát hiện
+## ToolFinding | Phát hiện của công cụ | Trong TaskCheckResult và ScanRun | CMP-18 |
+level | enum[note, warning, error] | M | error là mức "cao" (BR-S5-24) | Mức theo SARIF
+location | string | O | | Vị trí
+description | text | M | | Mô tả
+## ToolConfig | Cấu hình công cụ kiểm tra | `.sdlc/project/tools.yaml` | CMP-25 | Dùng chung cho API-09, API-11, API-12.
+checkType | string | M | Như TaskCheckResult.checkType, hoặc load_test, active_scan | Loại kiểm tra
+command | list:string | M | Danh sách tham số, không qua trình thông dịch lệnh | Lệnh chạy
+cwd | path | M | Tương đối so với gốc repo | Thư mục chạy
+timeoutSeconds | integer | M | 1..86.400 | Thời gian chờ
+resultMode | enum[exit_code, sarif, json_map] | M | | Cách đọc kết quả
+reportPath | path | O | Bắt buộc khi resultMode khác exit_code | Tệp báo cáo
+highLevel | string | O | Mặc định error | Mức được coi là "cao"
+== DDD-06
+## TestRun | Đợt chạy SIT | `.sdlc/stages/S6/runs/SIT-<nnn>.yaml` | CMP-26 |
+seq | integer | M | Tăng dần | Số thứ tự
+build | string | M | | Bản build
+environment | string | M | Môi trường tồn tại | Môi trường
+runBy | ref:User | M | | Người chạy
+startedAt | datetime | M | | Bắt đầu
+endedAt | datetime | O | | Kết thúc
+results | list:TcResult | M | | Kết quả từng TC
+## TcResult | Kết quả TC | Trong TestRun | CMP-26 |
+tc | code | M | | Mã TC
+build | string | M | | Bản build
+outcome | enum[pass, fail, not_run] | M | | Kết quả
+steps | list:StepResult | M | | Kết quả từng bước
+evidence | list:path | O | Ở `.sdlc/stages/S6/evidence/`; không chứa thông tin xác thực | Bằng chứng
+def | code | O | | DEF liên quan
+manual | boolean | M | | Nhập thủ công
+## StepResult | Kết quả một bước | Trong TcResult và UatResult | CMP-26 |
+step | integer | M | | Số bước
+outcome | enum[pass, fail] | M | | Kết quả
+message | string | O | | Thông báo lỗi hoặc nhận xét
+## Defect | DEF | `.sdlc/stages/S6/defects/DEF-<nnn>.yaml` | CMP-26 | Tầng DEF của chuỗi truy vết.
+code | string | M | `^DEF-[0-9]{3,}$` | Mã
+tc | code | O | TC phát hiện | TC
+uatStep | string | O | Kịch bản và bước UAT | Bước UAT phát hiện
+requirement | code | O | Bắt buộc, trừ khi outOfScope | Mã yêu cầu
+outOfScope | boolean | M | true thì phải có crCode (ERR-S6-05) | Ngoài yêu cầu
+crCode | string | O | | Mã CR
+build | string | M | | Bản build
+severity | enum[critical, high, medium, low] | M | | Mức nghiêm trọng
+reproSteps | text | M | | Bước tái hiện
+evidence | list:path | O | | Bằng chứng
+status | enum[new, fixing, awaiting_retest, closed, not_a_defect, deferred] | M | | Trạng thái
+source | enum[sit, uat, performance, security] | M | | Nguồn
+decisionReason | text | O | Bắt buộc với not_a_defect, deferred (ERR-S6-03) | Lý do
+decidedBy | ref:User | O | Bắt buộc với not_a_defect, deferred | Người quyết định
+fixBuild | string | O | | Bản build chứa bản sửa
+history | list:StatusChange | M | | Lịch sử trạng thái
+## StatusChange | Thay đổi trạng thái | Trong Defect, SecurityFinding | CMP-26 |
+at | datetime | M | | Thời điểm
+by | ref:User | M | | Người đổi
+from | string | M | | Trạng thái cũ
+to | string | M | | Trạng thái mới
+## UatResult | Kết quả UAT | `.sdlc/stages/S6/uat/<mã UC>-<bản build>.yaml` | CMP-26 |
+uc | code | M | | Kịch bản theo UC
+build | string | M | | Bản build
+steps | list:StepResult | M | Bước fail bắt buộc có message (ERR-S6-06) | Kết quả từng bước
+recordedBy | ref:User | M | | Người ghi
+recordedAt | datetime | M | | Thời điểm
+## TestCaseApproval | Duyệt bộ test case | `.sdlc/stages/S6/tc-approval.yaml` | CMP-26 |
+approvedBy | ref:User | M | | Người duyệt
+approvedAt | datetime | M | | Thời điểm
+commit | commit | M | | Commit của bộ TC lúc duyệt
+expectedEdits | list:ExpectedEdit | M | | Lịch sử sửa kết quả mong đợi sau khi duyệt
+## ExpectedEdit | Lần sửa kết quả mong đợi | Trong TestCaseApproval | CMP-26 |
+tc | code | M | | TC
+commit | commit | M | | Commit sửa
+oldValue | text | M | | Giá trị cũ
+newValue | text | M | | Giá trị mới
+== DDD-07
+## Environment | Môi trường | `.sdlc/project/environments.yaml` | CMP-27 |
+name | string | M | Duy nhất | Tên
+kind | enum[dev, sit, performance, rehearsal, production] | M | Tối đa 1 môi trường production | Loại
+address | string | O | | Địa chỉ
+isProduction | boolean | M | | Đánh dấu production
+usesSampleData | boolean | M | Mặc định false | Dùng dữ liệu mẫu (SRS-08)
+sizing | string | O | | Cấu hình: số máy, bộ xử lý, bộ nhớ
+secretRef | string | O | | Tên mục thông tin xác thực trong kho bí mật
+## PerfResult | Kết quả đo hiệu năng | `.sdlc/stages/S7/perf/<bản build>.yaml` | CMP-27 | Đầu ra của API-11.
+nfr | code | M | | NFR
+scenario | path | M | Tệp kịch bản ở `docs/RELEASE/perf/` | Kịch bản tải
+build | string | M | | Bản build
+environment | string | M | Không phải production | Môi trường
+sizing | string | M | | Cấu hình môi trường đo
+metric | string | M | | Chỉ số
+comparator | enum[lte, lt, gte, gt] | M | | Phép so sánh
+threshold | decimal | M | | Ngưỡng
+measured | decimal | M | | Giá trị đo
+passed | boolean | M | Theo BR-S7-23 | Đạt hay không
+at | datetime | M | | Thời điểm
+## PentestPermit | Văn bản cho phép | `.sdlc/stages/S7/permits/<số>.yaml`; tệp đính kèm cùng thư mục | CMP-27 |
+id | integer | M | | Số thứ tự
+targetSystem | string | M | | Hệ thống đích
+addresses | list:string | M | Ít nhất 1; tên máy, địa chỉ IP hoặc dải CIDR | Phạm vi
+includesProduction | boolean | M | | Có gồm production
+startsAt | datetime | M | | Bắt đầu
+endsAt | datetime | M | Sau startsAt (ERR-S7-05) | Kết thúc
+grantedBy | string | M | | Người cho phép
+file | path | M | | Tệp văn bản
+## ScanRun | Lần quét hoặc lần từ chối | `.sdlc/stages/S7/scans/<số>.yaml` | CMP-27 | Không sửa, không xóa.
+id | integer | M | | Số thứ tự
+permit | integer | O | Trống khi bị từ chối vì không có văn bản | Văn bản cho phép
+address | string | M | | Địa chỉ đích
+tool | string | M | | Công cụ
+requestedBy | ref:User | M | | Người yêu cầu
+requestedAt | datetime | M | | Thời điểm yêu cầu
+outcome | enum[completed, stopped_at_deadline, failed, refused] | M | | Kết quả
+refusalCode | string | O | ERR-S7-01 đến ERR-S7-04 khi refused | Lý do từ chối
+startedAt | datetime | O | | Bắt đầu
+endedAt | datetime | O | | Kết thúc
+build | string | O | | Bản build
+## SecurityFinding | Phát hiện bảo mật | `.sdlc/stages/S7/findings/<số>.yaml` | CMP-27 |
+id | integer | M | | Số thứ tự
+description | text | M | | Mô tả
+level | enum[low, medium, high, critical] | M | | Mức
+location | string | M | | Vị trí
+repro | text | O | | Cách tái hiện
+recommendation | text | O | | Khuyến nghị
+status | enum[new, in_progress, resolved, risk_accepted] | M | | Trạng thái xử lý
+acceptReason | text | O | Bắt buộc khi risk_accepted | Lý do chấp nhận rủi ro
+acceptedBy | ref:User | O | Bắt buộc khi risk_accepted | Người quyết định
+def | code | O | | DEF liên quan
+build | string | M | | Bản build
+source | enum[tool, external_report] | M | | Nguồn
+scan | integer | O | | Lần quét
+## ChecklistItem | Mục checklist go-live | `.sdlc/stages/S7/checklist/<REL>.yaml` | CMP-27 |
+key | string | M | 8 mục cố định: build, config, data, backup, monitoring, communication, rollback, ops_docs; dự án thêm được mục | Tên mục
+owner | string | M | | Người chịu trách nhiệm
+done | boolean | M | Với ops_docs: giá trị tính từ trạng thái cổng 8 (BR-S7-25), chỉ đọc | Hoàn thành
+note | string | O | | Ghi chú
+## RollbackDrill | Biên bản diễn tập rollback | `.sdlc/stages/S7/drills/<số>.yaml` | CMP-27 |
+build | string | M | | Bản build
+environment | string | M | Không phải production | Môi trường
+performedBy | string | M | | Người thực hiện
+date | date | M | | Ngày
+actualMinutes | integer | M | Lớn hơn 0 | Thời gian thực tế
+passed | boolean | M | | Kết quả
+## EvidencePack | Gói bằng chứng | `.sdlc/stages/S7/evidence/<REL>.yaml`; tệp nén ở thư mục dữ liệu | CMP-27 |
+rel | code | M | | REL
+components | list:EvidenceComponent | M | Đủ 9 thành phần của FR-S7-12 | Thành phần
+commit | commit | M | | Mã commit lúc lập gói
+fileHash | hash | O | | Mã băm của tệp nén
+## EvidenceComponent | Thành phần gói bằng chứng | Trong EvidencePack | CMP-27 |
+key | enum[scope, signoffs, acceptance, performance, security, open_defects, checklist, rollback_plan, rollback_drill] | M | | Thành phần
+present | boolean | M | | Có hay thiếu
+source | string | O | | Tệp hoặc bản ghi nguồn
+## Release | REL | `.sdlc/stages/S7/releases/REL-<phiên bản>.yaml` | CMP-27 | Tầng REL của chuỗi truy vết.
+code | string | M | `^REL-[0-9]+\.[0-9]+\.[0-9]+$`; duy nhất | Mã
+build | string | M | | Bản build
+frCodes | list:code | M | | FR trong bản phát hành
+defCodes | list:code | O | | DEF trong bản phát hành
+status | enum[planned, deployed, failed, rolled_back] | M | Theo BR-S7-24 | Trạng thái
+deployedAt | datetime | O | | Thời điểm triển khai
+deployedBy | ref:User | O | Giữ vai trò ký Vận hành | Người thực hiện
+result | text | O | | Kết quả
+== DDD-08
+## Alert | Cảnh báo | `docs/OPS/_data/alerts.yaml` | CMP-28 |
+name | string | M | Duy nhất trong dự án (ERR-S8-01) | Tên
+meaning | text | M | | Ý nghĩa
+level | enum[info, warning, critical] | M | | Mức
+emitter | string | M | | Nguồn phát
+cmp | code | O | | CMP liên quan
+ops | code | O | Thiếu thì CHK-S8-03 không đạt | Mục OPS xử lý
+## TrialRun | Kết quả chạy thử | `.sdlc/stages/S8/trials/<số>.yaml` | CMP-28 | Không sửa, không xóa.
+ops | code | M | Mục OPS loại thao tác | Mục OPS
+contentHash | hash | M | Mã băm nội dung mục lúc chạy thử (BR-S8-21) | Mã băm nội dung
+runBy | string | M | | Người chạy
+date | date | M | | Ngày
+environment | string | M | Không phải production (ERR-S8-02) | Môi trường
+build | string | M | | Bản build
+passed | boolean | M | | Kết quả
+note | string | O | | Ghi chú
+## ErrorHelp | Mục xử lý lỗi | Bảng `declares=UGERR` trong `docs/UG/*.md` | CMP-28 |
+err | code | M | ERR có đánh dấu hiển thị cho người dùng cuối; mỗi ERR đúng 1 mục | Mã ERR
+message | string | M | | Thông báo
+cause | text | M | | Nguyên nhân
+fix | text | M | | Cách xử lý
+ug | code | M | | Mục UG chứa
+## ReleaseNotes | Release notes | `docs/OPS/release-notes/REL-<phiên bản>.<ngôn ngữ>.md` | CMP-28 |
+rel | code | M | | REL
+language | enum[vi, en] | M | Mỗi REL 1 bản cho mỗi ngôn ngữ | Ngôn ngữ
+frCodes | list:code | M | | FR được nêu
+defCodes | list:code | M | | DEF được nêu
+## UpdateItem | Mục cần cập nhật | `.sdlc/stages/S8/updates/<REL>.yaml` | CMP-28 |
+rel | code | M | | REL
+target | code | M | Mục OPS hoặc UG | Mục
+cause | list:string | M | Mã SCR, FR, CMP hoặc tên cảnh báo đã đổi | Lý do
+status | enum[pending, updated, no_change] | M | | Trạng thái
+noChangeReason | string | O | Bắt buộc khi no_change | Lý do không cần đổi
+## CaptureStepFailure | Bước không chụp được | `.sdlc/stages/S8/screenshots/failures.yaml` | CMP-28 |
+ug | code | M | | Mục UG
+step | integer | M | | Bước
+build | string | M | | Bản build
+uiLanguage | enum[vi, en] | M | | Ngôn ngữ giao diện
+error | string | M | ERR-S8-05 kèm thông báo của trình duyệt | Lỗi

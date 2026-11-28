@@ -1,0 +1,451 @@
+# Đặc tả chi tiết của 13 giao diện tích hợp API-01 đến API-13 trong bộ SRS.
+# Mỗi API của SRS tương ứng ít nhất một thao tác (FR-S3-08).
+# Quy ước:
+#   x-srs-api     mã API của SRS mà hợp đồng này thực hiện
+#   x-srs-field   tên trường ở bảng đầu vào hoặc đầu ra của SRS mà thuộc tính này thực hiện
+#   x-technical   true: thuộc tính kỹ thuật thêm ở DDD, không có trong SRS; phải kèm x-adr (BR-S3-21)
+#   x-adr         ADR giải thích thuộc tính kỹ thuật
+#   errors        đúng tập mã ERR mà SRS ghi cho API đó
+# Lược đồ viết theo JSON Schema 2020-12. Tệp này viết tay; CHK-S3-03 và CHK-S3-04 đọc tệp này cùng openapi.yaml.
+contractVersion: 0.1.0
+schemaDialect: https://json-schema.org/draft/2020-12/schema
+
+definitions:
+  RunStatus:
+    type: string
+    enum: [completed, stopped, error]
+    description: hoàn thành, bị dừng, lỗi
+  Usage:
+    type: object
+    required: [source]
+    properties:
+      source: {type: string, enum: [api_tokens, subscription_reported]}
+      inputTokens: {type: integer, minimum: 0}
+      outputTokens: {type: integer, minimum: 0}
+      reported: {type: object, description: Lượng sử dụng do gói thuê bao báo, giữ nguyên dạng Claude Code trả về}
+  StepEvent:
+    type: object
+    required: [seq, at, kind]
+    properties:
+      seq: {type: integer}
+      at: {type: string, format: date-time}
+      kind: {type: string, enum: [step, file_written, usage, ended]}
+      message: {type: string}
+  Finding:
+    type: object
+    required: [severity, location, description]
+    properties:
+      severity: {type: string, enum: [info, low, medium, high, critical]}
+      location: {type: string}
+      description: {type: string}
+      rule: {type: string, x-technical: true, x-adr: ADR-016}
+
+contracts:
+  - x-srs-api: API-01
+    name: Kết nối Claude
+    component: CMP-07
+    transport: Tiến trình con `claude` (Claude Code do người dùng cài, không sửa), đầu ra dạng dòng JSON
+    x-adr: ADR-006
+    timeoutSeconds: {testConnection: 30, stallNoticeSeconds: 600}
+    retry: {max: 3, delaysSeconds: [5, 15, 45], on: [network, overloaded], never: [auth, quota]}
+    errors: [ERR-AIC-01, ERR-AIC-02, ERR-AIC-03, ERR-AIC-04, ERR-AIC-05]
+    constraints:
+      - Phiên review là một tiến trình mới, không có tham số nối tiếp phiên, không nhận lịch sử của phiên soạn (FR-GAT-06).
+      - Bộ nối từ chối trước khi tạo tiến trình nếu model không thuộc danh sách đã cấu hình (NFR-01, ERR-AIC-04).
+    operations:
+      - operationId: claude.testConnection
+        input:
+          type: object
+          required: [mode]
+          properties:
+            mode: {type: string, enum: [subscription, api_key], x-srs-field: Cách kết nối}
+            credentialRef: {type: string, x-srs-field: Thông tin xác thực, description: "Tên mục trong kho bí mật của hệ điều hành; chỉ có khi mode là api_key. Với subscription, Claude Code tự giữ phiên đăng nhập (ADR-006)."}
+            model: {type: string, x-srs-field: Mô hình}
+        output:
+          type: object
+          required: [ok, checkedAt]
+          properties:
+            ok: {type: boolean, x-srs-field: Trạng thái}
+            checkedAt: {type: string, format: date-time, x-technical: true, x-adr: ADR-006}
+            claudeCodeVersion: {type: string, x-technical: true, x-adr: ADR-006}
+            errorCode: {type: string, x-srs-field: Mã lỗi}
+      - operationId: claude.runSession
+        input:
+          type: object
+          required: [mode, model, skill, inputFiles, writableDirs, allowedTools, cwd]
+          properties:
+            mode: {type: string, enum: [subscription, api_key], x-srs-field: Cách kết nối}
+            credentialRef: {type: string, x-srs-field: Thông tin xác thực}
+            model: {type: string, x-srs-field: Mô hình}
+            skill: {type: string, x-srs-field: Nội dung skill, description: Nội dung skill sau khi ghép, không chứa tên mô hình (FR-AIC-11)}
+            inputFiles: {type: array, items: {type: string}, x-srs-field: Danh sách tệp đầu vào}
+            writableDirs: {type: array, items: {type: string}, x-srs-field: Thư mục được phép ghi}
+            allowedTools: {type: array, items: {type: string}, x-srs-field: Công cụ được phép dùng}
+            cwd: {type: string, x-technical: true, x-adr: ADR-008, description: Worktree của lần chạy}
+            runId: {type: string, x-technical: true, x-adr: ADR-008}
+            maxTurns: {type: integer, x-technical: true, x-adr: ADR-006}
+        output:
+          type: object
+          required: [status, filesWritten, usage]
+          properties:
+            status: {$ref: '#/definitions/RunStatus', x-srs-field: Trạng thái}
+            filesWritten: {type: array, items: {type: string}, x-srs-field: Danh sách tệp đã ghi}
+            events: {type: array, items: {$ref: '#/definitions/StepEvent'}, x-srs-field: Diễn biến từng bước, description: Phát dần theo luồng trong lúc chạy}
+            usage: {$ref: '#/definitions/Usage', x-srs-field: Token vào và token ra hoặc lượng sử dụng do gói thuê bao báo}
+            errorCode: {type: string, x-srs-field: Mã lỗi}
+
+  - x-srs-api: API-02
+    name: Repo git của dự án
+    component: CMP-02
+    transport: Lệnh `git` của hệ thống, gọi bằng tiến trình con với danh sách tham số (không qua shell)
+    x-adr: ADR-005
+    errors: [ERR-PRJ-02, ERR-PRJ-04, ERR-DOC-02]
+    constraints:
+      - Mỗi lần lưu là đúng 1 commit (NFR-12).
+      - Không có thao tác push, không có thao tác viết lại lịch sử (không rebase, không amend, không reset trên nhánh chính).
+    operations:
+      - operationId: git.checkRepo
+        x-srs-field: Kiểm tra thư mục là repo git
+        input: {type: object, required: [path], properties: {path: {type: string}}}
+        output: {type: object, required: [isRepo, writable], properties: {isRepo: {type: boolean}, writable: {type: boolean}, branch: {type: string}, head: {type: string}}}
+      - operationId: git.readFile
+        x-srs-field: Đọc tệp tại một commit
+        input: {type: object, required: [path], properties: {path: {type: string}, commit: {type: string, description: Bỏ trống là commit đầu nhánh chính}}}
+        output: {type: object, required: [content, blobHash], properties: {content: {type: string}, blobHash: {type: string}}}
+      - operationId: git.commitFiles
+        x-srs-field: Ghi tệp và commit với tác giả và thông điệp
+        input:
+          type: object
+          required: [files, author, message]
+          properties:
+            files: {type: array, items: {type: object, required: [path, content], properties: {path: {type: string}, content: {type: string}, baseBlobHash: {type: string, description: Lệch thì trả ERR-DOC-02}}}}
+            author: {type: object, required: [name, email], properties: {name: {type: string}, email: {type: string}}}
+            message: {type: string}
+            trailers: {type: object, x-technical: true, x-adr: ADR-005, description: "Dòng cuối thông điệp: Sdlc-Action, Sdlc-Run, Sdlc-Cr, Sdlc-Task"}
+        output: {type: object, required: [commit], properties: {commit: {type: string}}}
+      - operationId: git.lastCommitTouching
+        x-srs-field: Lấy mã commit gần nhất chạm tới một tập tệp
+        input: {type: object, required: [paths], properties: {paths: {type: array, items: {type: string}}}}
+        output: {type: object, required: [commit], properties: {commit: {type: string}, author: {type: string}, at: {type: string, format: date-time}}}
+      - operationId: git.diff
+        x-srs-field: Lấy khác biệt giữa hai commit
+        input: {type: object, required: [from, to], properties: {from: {type: string}, to: {type: string}, paths: {type: array, items: {type: string}}}}
+        output: {type: object, required: [files], properties: {files: {type: array, items: {type: object, properties: {path: {type: string}, status: {type: string}, patch: {type: string}}}}}}
+      - operationId: git.worktree
+        x-technical: true
+        x-adr: ADR-008
+        description: Tạo và gỡ worktree cho lần chạy tác tử; gộp nhánh của lần chạy bằng một commit cho mỗi đơn vị
+        input: {type: object, required: [action, branch], properties: {action: {type: string, enum: [add, remove, squash_unit]}, branch: {type: string}, paths: {type: array, items: {type: string}}}}
+        output: {type: object, properties: {path: {type: string}, commit: {type: string}}}
+
+  - x-srs-api: API-03
+    name: Kiểm tra truy vết từ dòng lệnh
+    component: CMP-17
+    transport: Lệnh `sdlc check [đường dẫn repo] [--format table|json] [--commit <mã>]`
+    x-adr: ADR-011
+    exitCodes: {0: Không có vi phạm, 1: Có ít nhất một vi phạm, 2: Không chạy được (ERR-TRC-01)}
+    errors: [ERR-TRC-01]
+    constraints: [Không cần máy chủ web (NFR-19), Không gọi mô hình AI, Không cần internet]
+    operations:
+      - operationId: cli.check
+        input:
+          type: object
+          properties:
+            repoPath: {type: string, default: ., x-srs-field: Đường dẫn repo}
+            format: {type: string, enum: [table, json], default: table, x-technical: true, x-adr: ADR-011}
+            commit: {type: string, x-technical: true, x-adr: ADR-011}
+        output:
+          description: Với --format json, đầu ra chuẩn là một đối tượng TraceReport của openapi.yaml
+          type: object
+          required: [violations, coverage]
+          properties:
+            violations: {type: array, x-srs-field: Danh sách vi phạm, items: {$ref: 'openapi.yaml#/components/schemas/Violation'}}
+            coverage: {type: array, x-srs-field: Tỷ lệ phủ từng cặp tầng, items: {$ref: 'openapi.yaml#/components/schemas/CoverageRow'}}
+
+  - x-srs-api: API-04
+    name: Chạy cổng từ dòng lệnh
+    component: CMP-17
+    transport: Lệnh `sdlc gate <số cổng> [đường dẫn repo] [--format table|json]`
+    x-adr: ADR-011
+    exitCodes: {0: Mọi CHK Chặn đạt, 1: Có CHK Chặn không đạt, 2: Không chạy được}
+    errors: [ERR-TRC-01]
+    constraints: [Như API-03, Không chạy tác tử review, 'CHK cần dữ liệu ngoài đọc kết quả đã thu ở `.sdlc/stages`; chưa có thì kết quả là không đạt']
+    operations:
+      - operationId: cli.gate
+        input:
+          type: object
+          required: [gate]
+          properties:
+            repoPath: {type: string, default: ., x-srs-field: Đường dẫn repo}
+            gate: {type: integer, minimum: 1, maximum: 8, x-srs-field: Số cổng}
+            format: {type: string, enum: [table, json], default: table, x-technical: true, x-adr: ADR-011}
+        output:
+          type: object
+          required: [checks]
+          properties:
+            checks: {type: array, x-srs-field: Kết quả từng CHK loại Chặn và Thống kê, items: {$ref: 'openapi.yaml#/components/schemas/CheckResult'}}
+            violations: {type: array, x-srs-field: Danh sách vi phạm, items: {$ref: 'openapi.yaml#/components/schemas/Violation'}}
+
+  - x-srs-api: API-05
+    name: Chạy bộ đề đánh giá từ dòng lệnh
+    component: CMP-17
+    transport: Lệnh `sdlc eval <đường dẫn bộ đề> [--stage <n>]... [--format table|json]`
+    x-adr: ADR-011
+    exitCodes: {0: Chạy xong, 2: Không chạy được}
+    errors: [ERR-AIC-01]
+    constraints: [Phần cần tác tử thì cần kết nối Claude, Bộ đề chỉ chứa dữ liệu mẫu (NFR-02)]
+    operations:
+      - operationId: cli.eval
+        input:
+          type: object
+          required: [suitePath]
+          properties:
+            suitePath: {type: string, x-srs-field: Đường dẫn bộ đề}
+            stages: {type: array, items: {type: integer, minimum: 1, maximum: 8}, x-srs-field: Giai đoạn cần chạy, description: Bỏ trống là tất cả}
+            format: {type: string, enum: [table, json], default: table, x-technical: true, x-adr: ADR-011}
+        output:
+          type: object
+          required: [stages]
+          properties:
+            stages:
+              type: array
+              items: {$ref: 'openapi.yaml#/components/schemas/EvalStageResult'}
+              x-srs-field: Theo từng giai đoạn - tỷ lệ lỗi cài sẵn được phát hiện, tỷ lệ theo BR-COR-24, số dòng thừa
+
+  - x-srs-api: API-06
+    name: Kiểm tra đường dẫn nguồn
+    component: CMP-20
+    transport: HTTP GET ra ngoài bằng `undici`
+    x-adr: ADR-002
+    timeoutSeconds: {perRequest: 15}
+    retry: {max: 2, delaysSeconds: [5, 5], on: [timeout, http_5xx]}
+    errors: []
+    constraints:
+      - Yêu cầu gửi đi chỉ có địa chỉ và tiêu đề User-Agent cố định; không có nội dung của dự án.
+      - Từ chối địa chỉ phân giải về dải nội bộ (127.0.0.0/8, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, ::1, fc00::/7).
+    operations:
+      - operationId: http.checkLink
+        input:
+          type: object
+          required: [url]
+          properties:
+            url: {type: string, pattern: '^https?://', x-srs-field: Đường dẫn}
+        output:
+          type: object
+          required: [checkedAt, pass]
+          properties:
+            checkedAt: {type: string, format: date-time, x-srs-field: Thời điểm kiểm tra}
+            finalStatus: {type: integer, x-srs-field: Mã phản hồi cuối cùng, description: Không có khi quá thời gian chờ ở mọi lần gọi}
+            pass: {type: boolean, x-srs-field: Kết quả đạt hoặc không đạt, description: 'true khi finalStatus từ 200 đến 299 sau tối đa 5 lần chuyển hướng'}
+            redirects: {type: integer, x-technical: true, x-adr: ADR-002}
+
+  - x-srs-api: API-07
+    name: Tự động hóa trình duyệt
+    component: CMP-19
+    transport: Thư viện Playwright (Chromium) và axe-core trong cùng tiến trình
+    x-adr: ADR-015
+    timeoutSeconds: {openPage: 30, perStep: 10, perStepGuideCapture: 30}
+    retry: {max: 0, guideCapture: {max: 1}}
+    errors: [ERR-S4-04, ERR-S8-03, ERR-S8-04, ERR-S8-05]
+    constraints:
+      - Chỉ mở địa chỉ 127.0.0.1 của bản cài đặt hoặc địa chỉ của Environment mà dự án khai báo; địa chỉ khác bị từ chối trước khi mở trình duyệt.
+      - Với việc chụp của giai đoạn 8, môi trường phải có sampleData là true và không phải production (BR-S8-23); bản build đang chạy phải bằng bản build được chọn.
+    operations:
+      - operationId: browser.run
+        input:
+          type: object
+          required: [url, viewport, job]
+          properties:
+            url: {type: string, format: uri, x-srs-field: Địa chỉ trang}
+            viewport: {type: object, required: [width, height], properties: {width: {type: integer}, height: {type: integer}}, x-srs-field: Kích thước cửa sổ}
+            steps:
+              type: array
+              x-srs-field: Danh sách bước
+              items:
+                type: object
+                required: [action]
+                properties:
+                  action: {type: string, enum: [open, click, fill, wait]}
+                  selector: {type: string}
+                  value: {type: string}
+                  capture: {type: boolean, x-technical: true, x-adr: ADR-015}
+            job: {type: string, enum: [screenshot, a11y, script], x-srs-field: Loại việc}
+            uiLanguage: {type: string, enum: [vi, en], x-srs-field: Ngôn ngữ giao diện (giai đoạn 8)}
+            accountRef: {type: string, x-srs-field: Tài khoản mẫu theo vai trò (giai đoạn 8), description: Tên mục trong kho bí mật}
+        output:
+          type: object
+          required: [steps]
+          properties:
+            images: {type: array, x-srs-field: Tệp ảnh, items: {type: object, required: [path, hash], properties: {path: {type: string}, hash: {type: string}, step: {type: integer}, box: {type: object, x-srs-field: Tọa độ của phần tử được thao tác, properties: {x: {type: number}, y: {type: number}, width: {type: number}, height: {type: number}}}}}}
+            a11yViolations: {type: array, x-srs-field: Danh sách vi phạm khả năng truy cập, items: {type: object, required: [rule, impact, target], properties: {rule: {type: string}, impact: {type: string, enum: [minor, moderate, serious, critical]}, target: {type: string}}}}
+            steps: {type: array, x-srs-field: Kết quả từng bước, items: {type: object, required: [index, pass], properties: {index: {type: integer}, pass: {type: boolean}, error: {type: string}}}}
+
+  - x-srs-api: API-08
+    name: Tác tử code
+    component: CMP-25
+    transport: Gọi claude.runSession của API-01 với worktree của nhánh TSK
+    x-adr: ADR-007
+    timeoutSeconds: {stallNoticeSeconds: 600}
+    retry: {max: 3, delaysSeconds: [5, 15, 45], on: [network, overloaded], never: [auth, quota]}
+    errors: [ERR-AIC-01, ERR-AIC-02, ERR-AIC-03, ERR-AIC-04, ERR-AIC-05]
+    constraints:
+      - Tác tử chỉ ghi trong worktree của nhánh `tsk/<mã TSK>`; lõi là bên duy nhất gộp vào nhánh chính (BR-S5-05).
+      - Biến môi trường của tiến trình tác tử lấy từ danh sách cho phép; không có thông tin bí mật của môi trường.
+      - Thay đổi chạm tới tệp của tài liệu Đã ký bị phát hiện khi kiểm tra phạm vi ghi (BR-COR-04).
+    operations:
+      - operationId: codeAgent.runTask
+        input:
+          type: object
+          required: [task, contextPack, branch, commitConvention]
+          properties:
+            task: {type: object, required: [code, description, doneCriteria], x-srs-field: Mô tả TSK và điều kiện hoàn thành, properties: {code: {type: string}, description: {type: string}, doneCriteria: {type: array, items: {type: string}}}}
+            contextPack: {$ref: 'openapi.yaml#/components/schemas/ContextPack', x-srs-field: Gói ngữ cảnh}
+            branch: {type: string, pattern: '^tsk/TSK-[0-9]{3,}$', x-srs-field: Nhánh của TSK}
+            commitConvention: {type: string, x-srs-field: Quy ước commit, description: 'Mẫu: "<TSK>: <tóm tắt>" và dòng cuối "Refs: <FR, BR>"'}
+            returnReason: {type: string, x-srs-field: Lý do trả lại của lần trước}
+        output:
+          type: object
+          required: [status, commits, usage]
+          properties:
+            status: {$ref: '#/definitions/RunStatus', x-srs-field: Trạng thái}
+            commits: {type: array, items: {type: string}, x-srs-field: Danh sách commit trên nhánh của TSK}
+            events: {type: array, items: {$ref: '#/definitions/StepEvent'}, x-srs-field: Diễn biến từng bước}
+            usage: {$ref: '#/definitions/Usage', x-srs-field: Lượng sử dụng}
+
+  - x-srs-api: API-09
+    name: Công cụ kiểm tra của dự án
+    component: CMP-18
+    transport: Tiến trình con theo lệnh trong ToolConfig; đọc báo cáo SARIF 2.1.0 hoặc JUnit XML
+    x-adr: ADR-016
+    retry: {max: 0}
+    errors: [ERR-S5-05]
+    operations:
+      - operationId: tools.run
+        input:
+          type: object
+          required: [command, cwd, timeoutSeconds]
+          properties:
+            command: {type: array, items: {type: string}, x-srs-field: Lệnh chạy, description: Danh sách tham số; không qua shell}
+            cwd: {type: string, x-srs-field: Thư mục chạy}
+            timeoutSeconds: {type: integer, minimum: 1, x-srs-field: Thời gian chờ}
+            ref: {type: string, x-srs-field: Nhánh hoặc commit cần kiểm tra}
+            readMode: {type: string, enum: [exit_code, report], x-technical: true, x-adr: ADR-016}
+            reportPath: {type: string, x-technical: true, x-adr: ADR-016}
+            reportFormat: {type: string, enum: [sarif, junit], x-technical: true, x-adr: ADR-016}
+        output:
+          type: object
+          required: [outcome]
+          properties:
+            exitCode: {type: integer, x-srs-field: Mã thoát}
+            reportPath: {type: string, x-srs-field: Tệp báo cáo}
+            findings: {type: array, items: {$ref: '#/definitions/Finding'}, x-srs-field: Danh sách phát hiện}
+            outcome: {type: string, enum: [pass, fail, not_run], x-srs-field: Điều kiện đạt, description: 'exit_code: pass khi mã thoát bằng 0. report: pass khi không có phát hiện mức high trở lên. not_run khi quá thời gian chờ hoặc không khởi chạy được (ERR-S5-05).'}
+
+  - x-srs-api: API-10
+    name: Hệ thống được kiểm thử
+    component: CMP-20
+    transport: HTTP ra ngoài bằng `undici`
+    x-adr: ADR-002
+    timeoutSeconds: {perRequest: 30}
+    retry: {max: 0}
+    errors: [ERR-S6-07]
+    constraints:
+      - Chỉ gọi tới baseUrl của Environment mà dự án khai báo.
+      - Tiêu đề xác thực lấy từ kho bí mật lúc gọi; bằng chứng lưu lại thay giá trị các tiêu đề Authorization, Cookie, X-Api-Key bằng "***" (NFR-13).
+    operations:
+      - operationId: http.callSut
+        input:
+          type: object
+          required: [baseUrl, method, path]
+          properties:
+            baseUrl: {type: string, format: uri, x-srs-field: Địa chỉ môi trường SIT}
+            method: {type: string, enum: [GET, POST, PUT, PATCH, DELETE], x-srs-field: Phương thức}
+            path: {type: string, x-srs-field: Đường dẫn}
+            headers: {type: object, additionalProperties: {type: string}, x-srs-field: Tiêu đề}
+            body: {x-srs-field: Thân yêu cầu}
+            credentialRef: {type: string, x-technical: true, x-adr: ADR-013}
+        output:
+          type: object
+          required: [status, durationMs]
+          properties:
+            status: {type: integer, x-srs-field: Mã phản hồi}
+            body: {x-srs-field: Thân phản hồi}
+            durationMs: {type: integer, x-srs-field: Thời gian phản hồi}
+
+  - x-srs-api: API-11
+    name: Công cụ kiểm thử tải
+    component: CMP-18
+    transport: Tiến trình con `k6 run --summary-export`
+    x-adr: ADR-017
+    timeoutSeconds: {formula: durationSeconds + 600}
+    retry: {max: 0}
+    errors: [ERR-S7-06]
+    constraints: [Từ chối trước khi chạy nếu Environment của địa chỉ đo là production]
+    operations:
+      - operationId: tools.runLoad
+        input:
+          type: object
+          required: [scriptPath, baseUrl, targetLoad, durationSeconds]
+          properties:
+            scriptPath: {type: string, x-srs-field: Tệp kịch bản}
+            baseUrl: {type: string, format: uri, x-srs-field: Địa chỉ môi trường đo}
+            targetLoad: {type: integer, minimum: 1, x-srs-field: Tải mục tiêu, description: Số người dùng ảo đồng thời}
+            durationSeconds: {type: integer, minimum: 1, x-srs-field: Thời gian chạy}
+        output:
+          type: object
+          required: [metrics, rawPath]
+          properties:
+            metrics: {type: object, additionalProperties: {type: number}, x-srs-field: Giá trị đo của từng chỉ số}
+            rawPath: {type: string, x-srs-field: Tệp kết quả thô}
+
+  - x-srs-api: API-12
+    name: Công cụ quét bảo mật chủ động
+    component: CMP-18
+    transport: Tiến trình con OWASP ZAP (`zap.sh -cmd -autorun <kế hoạch>`), báo cáo SARIF
+    x-adr: ADR-017
+    retry: {max: 0}
+    errors: [ERR-S7-01, ERR-S7-02, ERR-S7-03, ERR-S7-04, ERR-S7-06]
+    constraints:
+      - CMP-27 gọi thao tác này chỉ sau khi 3 kiểm tra BR-S7-01 đến 03 đạt và đã ghi ScanRun; CMP-18 từ chối lời gọi không có permitId.
+      - Bộ hẹn giờ dừng tiến trình tại mustStopAt; mỗi lần chạy lại đi qua đủ kiểm tra.
+    operations:
+      - operationId: tools.runActiveScan
+        input:
+          type: object
+          required: [target, toolConfig, mustStopAt, permitId]
+          properties:
+            target: {type: string, format: uri, x-srs-field: Địa chỉ đích}
+            toolConfig: {type: object, x-srs-field: Cấu hình công cụ}
+            mustStopAt: {type: string, format: date-time, x-srs-field: Thời điểm buộc phải dừng}
+            permitId: {type: string, x-technical: true, x-adr: ADR-017, description: Văn bản cho phép đã qua kiểm tra}
+        output:
+          type: object
+          required: [findings, startedAt, endedAt]
+          properties:
+            findings: {type: array, items: {$ref: '#/definitions/Finding'}, x-srs-field: Danh sách phát hiện}
+            startedAt: {type: string, format: date-time, x-srs-field: Thời điểm bắt đầu}
+            endedAt: {type: string, format: date-time, x-srs-field: Thời điểm kết thúc}
+            stoppedByDeadline: {type: boolean, x-technical: true, x-adr: ADR-017}
+
+  - x-srs-api: API-13
+    name: Nhập báo cáo pentest
+    component: CMP-27
+    transport: Đọc tệp SARIF 2.1.0 hoặc CSV theo ánh xạ cột trong ToolConfig
+    x-adr: ADR-016
+    errors: [ERR-S7-07]
+    constraints: [Mỗi phát hiện tạo ra có source là external_report]
+    operations:
+      - operationId: pentest.importReport
+        input:
+          type: object
+          required: [filePath, permitId]
+          properties:
+            filePath: {type: string, x-srs-field: Tệp báo cáo}
+            permitId: {type: string, x-srs-field: Văn bản cho phép liên quan}
+            format: {type: string, enum: [sarif, csv], x-technical: true, x-adr: ADR-016}
+        output:
+          type: object
+          required: [findings, unreadableRows]
+          properties:
+            findings: {type: array, items: {$ref: '#/definitions/Finding'}, x-srs-field: Danh sách phát hiện}
+            unreadableRows: {type: integer, minimum: 0, x-srs-field: Số dòng không đọc được}

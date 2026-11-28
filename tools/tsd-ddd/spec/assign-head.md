@@ -1,0 +1,41 @@
+# TSD. Bảng gán yêu cầu vào thành phần
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Mã tài liệu | TSD-GAN-YEU-CAU |
+| Phiên bản | 0.1 |
+| Trạng thái | Bản nháp, chờ chủ sản phẩm duyệt |
+| Ngày lập | 29/11/2026 |
+| Tài liệu cha | [TSD SDLC Studio](TSD-SDLC-Studio.md) bản 0.1 |
+| SRS nguồn | SRS-00 đến SRS-08 (đã ký 28/11/2026) |
+
+## Bảng ghi nhận thay đổi
+
+| Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
+|---|---|---|---|---|---|
+| (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Sinh bảng gán lần đầu | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
+
+## 1. Mục đích và cách sinh
+
+Tài liệu thực hiện FR-S3-06: gán mỗi FR vào ít nhất một CMP, và là đầu vào của CHK-S3-01, CHK-S3-02. Bảng do tập lệnh `tools/tsd-ddd/gen.py` sinh từ cột mã của các bảng FR ở mục 4 của SRS-00 đến SRS-08 và bộ quy tắc gán ở mục 2. Sửa FR ở SRS hoặc sửa quy tắc gán thì chạy lại tập lệnh; không sửa tay mục 3 và mục 4.
+
+Bảng gán NFR kèm cách đáp ứng nằm ở mục 8.2 của TSD.
+
+Kết quả: {{N_FR}} trên {{N_FR}} FR được gán vào ít nhất một CMP. {{N_NFR}} trên {{N_NFR}} NFR được gán. Số CMP chưa có FR hoặc NFR: {{EMPTY}} trên {{N_CMP}}. Phân bố theo pha đầu tiên của FR: {{BY_PHASE}}.
+
+Theo BR-S3-24, cổng 3 chỉ tính FR và NFR có pha nhỏ hơn hoặc bằng pha hiện tại của dự án. Bảng này gán trước toàn bộ FR của Pha 0 đến Pha 4 để kiến trúc không đổi khi chuyển pha.
+
+## 2. Quy tắc gán
+
+1. Mỗi nhóm FR có một thành phần chính theo bảng ở mục 8.1 của TSD. "CMP chính" là thành phần chứa quy tắc nghiệp vụ của FR.
+2. "CMP cùng tham gia" là thành phần hạ tầng hoặc thành phần lõi mà FR gọi tới để hoàn thành, ghi theo từng FR.
+3. CMP-15 (máy chủ web) và CMP-16 (giao diện web) phục vụ mọi FR có màn hình; hai thành phần này chỉ được ghi ở FR mà phần chính nằm ở giao diện hoặc ở kênh đẩy sự kiện.
+4. FR thuộc gói giai đoạn được gán vào gói giai đoạn đó; các chức năng dùng chung mà gói giai đoạn gọi (chạy tác tử, nộp vào cổng, tạo CR) đã được gán qua FR của lõi nên không lặp lại.
+
+## 3. Gán FR vào CMP
+
+{{FR_TABLE}}
+
+## 4. Yêu cầu của từng CMP
+
+{{CMP_TABLE}}

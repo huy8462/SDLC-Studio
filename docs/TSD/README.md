@@ -1,0 +1,11 @@
+# Bộ tài liệu TSD của SDLC Studio
+
+Thư mục này chứa tài liệu đặc tả kỹ thuật (TSD, Techspec Document) của dự án SDLC Studio, viết từ bộ SRS đã ký ở [docs/SRS](../SRS/README.md). Thiết kế chi tiết nằm ở [docs/DDD](../DDD/README.md).
+
+| Tài liệu | Nội dung | Phiên bản | Trạng thái |
+|---|---|---|---|
+| [TSD](TSD-SDLC-Studio.md) | Ràng buộc, ba phương án kiến trúc và đánh giá theo NFR, kiến trúc chọn, 28 thành phần CMP, công nghệ, bảo mật, triển khai, rủi ro, đề xuất thay đổi SRS, Open item | 0.1 | Chờ ký |
+| [Sổ quyết định kiến trúc](TSD-ADR.md) | ADR-001 đến ADR-022: bối cảnh, các phương án, quyết định, hệ quả | 0.1 | Chờ ký |
+| [Bảng gán yêu cầu](TSD-gan-yeu-cau.md) | 213 FR và 20 NFR gán vào thành phần; sinh tự động | 0.1 | Chờ ký |
+
+Thứ tự đọc: TSD mục 1 đến 7 để nắm kiến trúc, sổ ADR khi cần biết vì sao, bảng gán yêu cầu khi cần tra một FR thuộc thành phần nào.

@@ -1,0 +1,199 @@
+#! Mỗi dòng: PHƯƠNG THỨC đường dẫn | operationId | mô tả | SCR | FR | CMP | đầu vào | đầu ra | mã lỗi
+#! Đường dẫn tính từ /api/v1. Trừ nhóm "Phiên và bản cài đặt", mọi đường dẫn bắt đầu bằng /projects/{projectId}.
+== DDD-00
+## Phiên và bản cài đặt
+GET /session | getSession | Phiên hiện tại và trạng thái thiết lập | SCR-01, SCR-02 | FR-PRJ-08 | CMP-15 | - | {user:User, uiLanguage:enum[vi, en]!, setupDone:boolean!, version:string!} | -
+POST /session/exchange | exchangeToken | Đổi mã khởi động dùng một lần lấy cookie phiên | - | FR-PRJ-08 | CMP-15 | {token:string!} | - | ERR-PRJ-05
+POST /setup | completeSetup | Tạo người dùng cục bộ ở lần chạy đầu | SCR-01 | FR-PRJ-08 | CMP-13 | {displayName:string!, email:string!, uiLanguage:enum[vi, en]!} | User | -
+GET /doctor | runDoctor | Kiểm tra các công cụ ngoài cần có và phiên bản của chúng | SCR-01 | - | CMP-13 | - | {checks:list:object!} | -
+PUT /settings/ui-language | setUiLanguage | Đổi ngôn ngữ giao diện | SCR-21 | FR-PUB-09 | CMP-13 | {uiLanguage:enum[vi, en]!} | - | -
+GET /domain-packs | listDomainPacks | Danh sách gói miền của bản cài đặt | SCR-21, SCR-03 | FR-PUB-08 | CMP-09 | - | DomainPackInfo[] | -
+GET /domain-packs/{pack}/glossary | getGlossary | Bảng thuật ngữ của gói miền | SCR-21 | FR-PUB-08, FR-PUB-10 | CMP-09 | - | GlossaryTerm[] | -
+## Kết nối Claude
+GET /connection | getConnection | Cấu hình kết nối Claude, không trả về khóa | SCR-20 | FR-AIC-01, FR-AIC-03 | CMP-07 | - | ClaudeConnection | -
+PUT /connection | saveConnection | Lưu cách kết nối, danh sách mô hình, bảng đơn giá; kiểm tra kết nối khi lưu | SCR-20 | FR-AIC-01, FR-AIC-02, FR-AIC-03, FR-AIC-10 | CMP-07 | {mode:enum[subscription, api_key]!, apiKey:string, models:list:string!, prices:list:ModelPrice} | ClaudeConnection | ERR-AIC-02, ERR-AIC-03, ERR-AIC-05
+POST /connection/test | testConnection | Kiểm tra kết nối bằng một lần gọi tối thiểu | SCR-20 | FR-AIC-02 | CMP-07 | - | ConnectionTestResult | ERR-AIC-01, ERR-AIC-02, ERR-AIC-03, ERR-AIC-05
+## Dự án
+GET /projects | listProjects | Danh sách dự án người dùng có quyền | SCR-02 | FR-PRJ-04 | CMP-05 | - | ProjectSummary[] | -
+POST /projects | createProject | Tạo dự án và cấu trúc thư mục trong repo | SCR-03 | FR-PRJ-01, FR-PRJ-02, FR-PRJ-03, FR-PRJ-10 | CMP-05 | {code:string!, name:string!, description:text, repoPath:path!, riskLevel:enum[low, medium, high]!, domainPack:string!, sourceLanguage:enum[vi, en]!} | Project | ERR-PRJ-01..04
+GET /projects/{projectId} | getProject | Cấu hình dự án | SCR-05 | FR-PRJ-09 | CMP-05 | - | Project | -
+PATCH /projects/{projectId} | updateProject | Sửa tên, mô tả, mức rủi ro, pha hiện tại, tham số | SCR-05 | FR-PRJ-09, FR-PRJ-10 | CMP-05 | {name:string, description:text, riskLevel:enum[low, medium, high], currentPhase:integer, params:ProjectParams} | Project | ERR-PRJ-04
+GET /projects/{projectId}/overview | getProjectOverview | 8 giai đoạn, trạng thái cổng, CR đang mở, lần chạy gần nhất | SCR-04 | FR-PRJ-05 | CMP-11 | - | ProjectOverview | -
+PUT /projects/{projectId}/gate-config | saveGateConfig | Sửa vai trò ký của từng cổng | SCR-05 | FR-PRJ-09, FR-PRJ-10 | CMP-05 | {gates:list:GateConfig!} | Project | ERR-PRJ-04
+PUT /projects/{projectId}/agent-models | saveAgentModels | Chọn mô hình cho từng loại tác tử | SCR-05, SCR-20 | FR-AIC-04 | CMP-05 | {agentModels:list:AgentModelConfig!} | Project | ERR-AIC-04
+GET /projects/{projectId}/users | listUsers | Người dùng và vai trò trong dự án | SCR-19 | FR-PRJ-06 | CMP-05 | - | {users:list:User!, roles:list:RoleAssignment!} | -
+POST /projects/{projectId}/users | addUser | Thêm người dùng vào dự án (từ Pha 3) | SCR-19 | FR-PRJ-06 | CMP-05 | {displayName:string!, email:string!} | User | ERR-PRJ-04
+PUT /projects/{projectId}/users/{userId}/roles | assignRoles | Gán vai trò và vai trò ký | SCR-19 | FR-PRJ-06, FR-PRJ-07 | CMP-05 | {roles:list:string!, signRoles:list:string!} | RoleAssignment | ERR-PRJ-04
+GET /projects/{projectId}/audit | listAudit | Tra cứu bản ghi lưu vết theo khoảng thời gian | SCR-05 | - | CMP-14 | {from:date, to:date, action:string} | AuditRecord[] | -
+## Tài liệu
+GET /projects/{projectId}/stages/{stage} | getStageWorkspace | Tài liệu, trạng thái cổng, lần chạy và thao tác của một giai đoạn | SCR-06 | FR-GAT-02, FR-DOC-04 | CMP-04 | - | StageWorkspace | -
+GET /projects/{projectId}/documents | listDocuments | Danh sách tài liệu, lọc theo giai đoạn | SCR-06 | FR-DOC-01, FR-DOC-04 | CMP-01 | {stage:integer, language:enum[vi, en]} | Document[] | -
+GET /projects/{projectId}/documents/{docId} | getDocument | Tài liệu theo mục, mục lục, mã, ba trạng thái thông tin | SCR-07 | FR-DOC-02, FR-DOC-09 | CMP-01 | {language:enum[vi, en], commit:commit} | DocumentView | ERR-TRC-01
+PUT /projects/{projectId}/documents/{docId}/sections/{sectionId} | saveSection | Lưu một mục: ghi tệp, commit, chạy lại kiểm tra truy vết | SCR-07 | FR-DOC-03, FR-TRC-05, FR-CHG-07 | CMP-01 | {content:text!, baseHash:hash!, language:enum[vi, en]!} | {commit:commit!, violations:list:Violation!} | ERR-DOC-02, ERR-DOC-03, ERR-PRJ-04
+POST /projects/{projectId}/documents/{docId}/codes | allocateCode | Cấp mã kế tiếp cho một mục mới | SCR-07 | FR-DOC-05 | CMP-01 | {prefix:string!} | {code:code!} | ERR-DOC-03
+POST /projects/{projectId}/documents/{docId}/items/{code}/retire | retireItem | Bỏ một mục có mã, giữ mã với ghi chú | SCR-07 | FR-DOC-06 | CMP-01 | {reason:string!} | {commit:commit!} | ERR-DOC-04, ERR-DOC-03
+GET /projects/{projectId}/documents/{docId}/versions | listVersions | Các phiên bản và bảng ghi nhận thay đổi | SCR-08 | FR-DOC-07 | CMP-01 | - | {versions:list:object!} | -
+GET /projects/{projectId}/documents/{docId}/diff | compareVersions | Khác biệt giữa hai phiên bản theo mục | SCR-08 | FR-DOC-08 | CMP-01 | {from:string!, to:string!} | {sections:list:object!} | -
+GET /projects/{projectId}/open-items | listOpenItems | Điểm mở và nội dung chờ xác nhận của cả dự án | SCR-06, SCR-29 | FR-DOC-09 | CMP-01 | {status:string} | OpenItem[] | -
+## Truy vết
+POST /projects/{projectId}/trace/check | checkTrace | Chạy kiểm tra truy vết trên commit hiện tại | SCR-10, SCR-13 | FR-TRC-01, FR-TRC-02, FR-TRC-03, FR-TRC-04 | CMP-03 | {commit:commit} | TraceReport | ERR-TRC-01
+GET /projects/{projectId}/trace/matrix | getTraceMatrix | Ma trận truy vết theo tầng, lọc theo pha và theo chỗ thiếu | SCR-13 | FR-TRC-06 | CMP-03 | {layers:string, phase:integer, onlyGaps:boolean} | {rows:list:object!, coverage:list:CoverageRow!} | ERR-TRC-01
+GET /projects/{projectId}/trace/codes/{code} | getCodeNeighbors | Một mã và mọi mã nối với nó ở tầng trước, tầng sau | SCR-14 | FR-TRC-07 | CMP-03 | - | CodeNeighbors | -
+GET /projects/{projectId}/trace/codes | searchCodes | Tìm mã theo tiền tố hoặc theo từ trong phát biểu | SCR-14 | FR-TRC-07 | CMP-03 | {q:string!} | CodeEntry[] | -
+## Cổng
+GET /projects/{projectId}/gates | listGates | Trạng thái 8 cổng | SCR-04, SCR-18 | FR-GAT-01, FR-GAT-02 | CMP-04 | - | GateState[] | -
+POST /projects/{projectId}/gates/{gate}/submissions | submitToGate | Nộp vào cổng: tăng phiên bản, chạy CHK, khi đạt thì chạy review | SCR-06, SCR-10 | FR-GAT-04, FR-GAT-05, FR-GAT-06, FR-GAT-16, FR-DOC-07, FR-CHG-06 | CMP-04 | {documents:list:string!, part:enum[whole, design, execution]} | Submission | ERR-GAT-06, ERR-DOC-01, ERR-TRC-01, ERR-PRJ-04, ERR-S7-10
+GET /projects/{projectId}/gates/{gate}/submissions | listSubmissions | Các lần nộp của một cổng | SCR-10, SCR-18 | FR-GAT-17 | CMP-04 | - | Submission[] | -
+GET /projects/{projectId}/gates/{gate}/submissions/{seq} | getSubmission | Kết quả từng CHK và từng vi phạm | SCR-10 | FR-GAT-03, FR-GAT-05 | CMP-04 | - | Submission | -
+POST /projects/{projectId}/gates/{gate}/submissions/{seq}/review | runReview | Chạy lại tác tử review cho lần nộp | SCR-10, SCR-11 | FR-GAT-06 | CMP-04 | - | AgentRun | ERR-GAT-02, ERR-AIC-01, ERR-AIC-04
+GET /projects/{projectId}/gates/{gate}/submissions/{seq}/review | getReview | Danh sách điểm gắn cờ và cách xử lý | SCR-11 | FR-GAT-07 | CMP-04 | - | Review | -
+PUT /projects/{projectId}/gates/{gate}/submissions/{seq}/flags/{flagId} | resolveFlag | Chọn cách xử lý cho một điểm gắn cờ | SCR-11 | FR-GAT-09 | CMP-04 | {resolution:enum[fixed, accepted, not_applicable]!} | Flag | ERR-GAT-05
+POST /projects/{projectId}/gates/{gate}/submissions/{seq}/approve | approveSubmission | Duyệt: ghi hồ sơ ký cho một vai trò ký | SCR-11 | FR-GAT-08, FR-GAT-10, FR-GAT-11, FR-GAT-12, FR-GAT-13 | CMP-04 | {signRole:string!, note:text} | Signoff | ERR-GAT-02, ERR-GAT-04, ERR-GAT-05, ERR-GAT-07, ERR-PRJ-04
+POST /projects/{projectId}/gates/{gate}/submissions/{seq}/return | returnSubmission | Trả lại kèm lý do | SCR-11 | FR-GAT-08 | CMP-04 | {signRole:string!, reason:text!} | ReturnRecord | ERR-GAT-03, ERR-GAT-05
+GET /projects/{projectId}/gates/{gate}/signoffs | listSignoffs | Lịch sử hồ sơ ký và hiệu lực của từng hồ sơ | SCR-12 | FR-GAT-14 | CMP-04 | - | Signoff[] | -
+## Xuất bản và song ngữ
+POST /projects/{projectId}/exports | createExport | Xuất tài liệu, bảng đặc tả hoặc ma trận truy vết | SCR-09, SCR-13 | FR-PUB-01, FR-PUB-02, FR-PUB-03, FR-PUB-04, FR-TRC-08 | CMP-08 | {kind:enum[document, spec_table, trace_matrix]!, docId:string, table:string, format:enum[docx, html, xlsx]!, language:enum[vi, en]!} | ExportFile | ERR-PUB-01, ERR-PUB-02
+GET /projects/{projectId}/exports | listExports | Các bản xuất đã tạo | SCR-09 | FR-PUB-03 | CMP-08 | - | ExportFile[] | -
+GET /projects/{projectId}/exports/{exportId}/file | downloadExport | Tải tệp của bản xuất | SCR-09 | FR-PUB-01 | CMP-08 | - | file | -
+GET /projects/{projectId}/documents/{docId}/translation | getTranslationStatus | Các mục của bản dịch đã lệch so với bản gốc | SCR-07 | FR-PUB-06, FR-PUB-07 | CMP-09 | {language:enum[vi, en]!} | {sections:list:object!} | -
+POST /projects/{projectId}/documents/{docId}/translation | translateDocument | Chạy tác tử dịch cho các mục chưa đồng bộ | SCR-07 | FR-PUB-06, FR-PUB-10 | CMP-09 | {language:enum[vi, en]!, sections:list:string} | AgentRun | ERR-AIC-01, ERR-AIC-04, ERR-AIC-06
+## Thay đổi
+GET /projects/{projectId}/crs | listCrs | Danh sách CR, lọc theo trạng thái | SCR-15 | FR-CHG-09 | CMP-10 | {status:string} | Cr[] | -
+POST /projects/{projectId}/crs/impact-preview | previewImpact | Tính danh sách tác động từ các mã bị thay đổi, chưa lưu | SCR-16 | FR-CHG-02, FR-CHG-03 | CMP-10 | {changedCodes:list:code!} | {impact:list:ImpactLine!} | ERR-CHG-01
+POST /projects/{projectId}/crs | createCr | Tạo CR | SCR-16, SCR-45, SCR-54 | FR-CHG-01, FR-CHG-02, FR-CHG-03, FR-S3-13, FR-S5-13, FR-S7-17 | CMP-10 | {title:string!, description:text!, changedCodes:list:code!, impact:list:ImpactLine!} | Cr | ERR-CHG-01, ERR-CHG-02
+GET /projects/{projectId}/crs/{crCode} | getCr | Chi tiết CR, tác động và tiến độ ký lại | SCR-16 | FR-CHG-03, FR-CHG-08 | CMP-10 | - | Cr | -
+PUT /projects/{projectId}/crs/{crCode}/impact | editImpact | Thêm hoặc bớt dòng tác động kèm lý do, khi CR còn Mới | SCR-16 | FR-CHG-03 | CMP-10 | {impact:list:ImpactLine!} | Cr | ERR-CHG-02
+POST /projects/{projectId}/crs/{crCode}/approve | approveCr | Duyệt CR: mở lại các cổng trong danh sách tác động | SCR-16 | FR-CHG-04, FR-CHG-05 | CMP-10 | - | Cr | ERR-GAT-05
+POST /projects/{projectId}/crs/{crCode}/reject | rejectCr | Từ chối CR kèm lý do | SCR-16 | FR-CHG-04 | CMP-10 | {reason:text!} | Cr | ERR-CHG-03, ERR-GAT-05
+## Tác tử và báo cáo
+POST /projects/{projectId}/runs | startRun | Chạy tác tử của một giai đoạn | SCR-06, SCR-22 | FR-AIC-05, FR-AIC-10, FR-AIC-11 | CMP-06 | {stage:integer!, agentType:string!, target:string, instruction:text} | AgentRun | ERR-AIC-01, ERR-AIC-04, ERR-AIC-06, ERR-GAT-01
+GET /projects/{projectId}/runs | listRuns | Các lần chạy tác tử | SCR-22, SCR-17 | FR-AIC-07 | CMP-06 | {stage:integer, outcome:string} | AgentRun[] | -
+GET /projects/{projectId}/runs/{runId} | getRun | Một lần chạy và các đơn vị đã xử lý | SCR-22 | FR-AIC-06, FR-AIC-07 | CMP-06 | - | AgentRun | -
+GET /projects/{projectId}/runs/{runId}/events | streamRunEvents | Luồng sự kiện tiến độ | SCR-22 | FR-AIC-06 | CMP-15 | - | sse | -
+POST /projects/{projectId}/runs/{runId}/stop | stopRun | Dừng tác tử, giữ các đơn vị đã commit | SCR-22 | FR-AIC-06 | CMP-06 | - | AgentRun | -
+GET /projects/{projectId}/reports/usage | getUsageReport | Thời gian chạy, lượng sử dụng, chi phí theo giai đoạn | SCR-17 | FR-AIC-08, FR-AIC-09 | CMP-11 | {from:date, to:date} | {rows:list:object!, totalCost:decimal, unpricedRuns:integer!} | -
+GET /projects/{projectId}/reports/gates | getGateReport | Số lần nộp, tỷ lệ qua cổng ngay lần đầu, thời gian chờ ký | SCR-18 | FR-GAT-17 | CMP-11 | - | {rows:list:object!} | -
+## Bộ đề đánh giá
+GET /evals | listEvalRuns | Các lần chạy bộ đề và kết quả theo giai đoạn | SCR-23 | FR-EVL-01, FR-EVL-03 | CMP-12 | {suitePath:path} | EvalRun[] | -
+POST /evals | startEvalRun | Chạy bộ đề (cùng lõi với API-05) | SCR-23 | FR-EVL-02, FR-EVL-03 | CMP-12 | {suitePath:path!, stages:list:integer} | EvalRun | ERR-AIC-01, ERR-PRJ-02
+GET /evals/{evalRunId} | getEvalRun | Kết quả một lần chạy, so với lần trước | SCR-23 | FR-EVL-03 | CMP-12 | - | EvalRun | -
+== DDD-01
+## Giai đoạn 1
+GET /projects/{projectId}/s1/idea | getIdeaBrief | Phiếu ý tưởng | SCR-25 | FR-S1-01 | CMP-21 | - | IdeaBrief | -
+PUT /projects/{projectId}/s1/idea | saveIdeaBrief | Lưu phiếu ý tưởng | SCR-25 | FR-S1-01 | CMP-21 | IdeaBrief | IdeaBrief | ERR-S1-01
+POST /projects/{projectId}/s1/idea/attachments | uploadIdeaAttachment | Đính kèm tệp cho phiếu ý tưởng | SCR-25 | FR-S1-01 | CMP-21 | file | {path:path!} | ERR-S1-04
+GET /projects/{projectId}/s1/questions | listClarifyQuestions | Câu hỏi làm rõ | SCR-26 | FR-S1-02 | CMP-21 | - | ClarifyQuestion[] | -
+PUT /projects/{projectId}/s1/questions/{questionId} | answerClarifyQuestion | Trả lời hoặc bỏ qua một câu hỏi kèm lý do | SCR-26 | FR-S1-02 | CMP-21 | {status:enum[answered, undecided]!, answer:text} | ClarifyQuestion | ERR-S1-01
+GET /projects/{projectId}/s1/sources | listSources | Nguồn, số liệu và nhận định của báo cáo thị trường | SCR-27 | FR-S1-03, FR-S1-04, FR-S1-05, FR-S1-16 | CMP-21 | - | {sources:list:Source!, dataPoints:list:DataPoint!, claims:list:Claim!} | -
+PUT /projects/{projectId}/s1/sources/{sourceId} | markSource | Đánh dấu nguồn "không dùng" hoặc dùng lại | SCR-27 | FR-S1-07 | CMP-21 | {status:enum[used, unused]!} | Source | -
+POST /projects/{projectId}/s1/sources/check-links | checkSourceLinks | Kiểm tra từng đường dẫn nguồn qua API-06 | SCR-27 | FR-S1-06 | CMP-21 | - | LinkCheck | -
+POST /projects/{projectId}/s1/review-done | completeMarketReview | Ghi nhận đã rà soát xong báo cáo thị trường | SCR-27 | FR-S1-03 | CMP-21 | - | - | ERR-PRJ-05
+PUT /projects/{projectId}/s1/open-items/{itemId} | decideOpenItem | Chọn phương án cho một điểm mở | SCR-29 | FR-S1-11, FR-S1-12 | CMP-21 | {decision:string!} | OpenItem | ERR-S1-03
+POST /projects/{projectId}/s1/brd/split | splitBrd | Tách BRD thành BRD tổng quan và các BRD chi tiết | SCR-28 | FR-S1-14 | CMP-21 | {parts:list:object!} | Document[] | ERR-DOC-03
+== DDD-02
+## Giai đoạn 2
+GET /projects/{projectId}/s2/brd-review | getBrdReview | Báo cáo đánh giá BRD và câu hỏi | SCR-31 | FR-S2-01 | CMP-22 | - | BrdReviewLine[] | -
+PUT /projects/{projectId}/s2/brd-review/{lineId} | answerBrdReviewLine | Trả lời một câu hỏi của báo cáo đánh giá | SCR-31 | FR-S2-01 | CMP-22 | {answer:text!} | BrdReviewLine | -
+POST /projects/{projectId}/s2/brd-review/{lineId}/cr | createCrFromReviewLine | Mở biểu mẫu CR trên BRD đã điền sẵn từ một câu hỏi | SCR-31 | FR-S2-02 | CMP-22 | - | {title:string!, description:text!, changedCodes:list:code!} | -
+GET /projects/{projectId}/s2/functions | listFunctions | Phạm vi theo pha và danh sách chức năng | SCR-32 | FR-S2-03 | CMP-22 | - | {functions:list:FunctionItem!, approval:FunctionListApproval} | -
+PUT /projects/{projectId}/s2/functions | saveFunctions | Sửa danh sách chức năng trước khi duyệt | SCR-32 | FR-S2-03 | CMP-22 | {functions:list:FunctionItem!} | {functions:list:FunctionItem!} | ERR-DOC-03
+POST /projects/{projectId}/s2/functions/approve | approveFunctions | Duyệt danh sách chức năng | SCR-32 | FR-S2-16 | CMP-22 | - | FunctionListApproval | ERR-PRJ-05
+POST /projects/{projectId}/s2/sections/{sectionId}/rewrite | rewriteSection | Yêu cầu tác tử viết lại một mục | SCR-33, SCR-34, SCR-35 | FR-S2-12 | CMP-22 | {docId:string!, instruction:text!} | AgentRun | ERR-S2-01, ERR-S2-03, ERR-AIC-01, ERR-AIC-06
+GET /projects/{projectId}/s2/vague-words | scanVagueWords | Quét từ mơ hồ trong phát biểu FR, BR, NFR | SCR-37 | FR-S2-13 | CMP-22 | - | VagueWordHit[] | -
+POST /projects/{projectId}/s2/examples/recompute | recomputeExamples | Tính lại mọi ví dụ số bằng bộ tính tất định | SCR-37 | FR-S2-06 | CMP-22 | - | NumericExample[] | ERR-S2-02
+POST /projects/{projectId}/s2/diagrams/render | renderDiagram | Vẽ sơ đồ từ mô tả văn bản | SCR-36 | FR-S2-11 | CMP-22 | {source:text!, type:string!} | {svg:text!} | ERR-S2-04
+== DDD-03
+## Giai đoạn 3
+GET /projects/{projectId}/s3/constraints | listConstraints | Ràng buộc kỹ thuật | SCR-39 | FR-S3-01 | CMP-23 | - | TechConstraint[] | -
+PUT /projects/{projectId}/s3/constraints | saveConstraints | Lưu danh sách ràng buộc | SCR-39 | FR-S3-01 | CMP-23 | {constraints:list:TechConstraint!} | {constraints:list:TechConstraint!} | ERR-S3-02
+GET /projects/{projectId}/s3/options | listArchOptions | Phương án kiến trúc và bảng so sánh theo NFR | SCR-40 | FR-S3-02 | CMP-23 | - | ArchOption[] | -
+PUT /projects/{projectId}/s3/options/{optionId}/ratings | saveOptionRatings | Sửa mức đáp ứng NFR của một phương án | SCR-40 | FR-S3-02 | CMP-23 | {ratings:list:NfrRating!} | ArchOption | -
+POST /projects/{projectId}/s3/options/{optionId}/choose | chooseArchOption | Chọn phương án, tạo ADR ở trạng thái Đã chọn | SCR-40, SCR-41 | FR-S3-02, FR-S3-03 | CMP-23 | {reason:text!} | {adr:code!} | ERR-S3-01, ERR-S3-04
+POST /projects/{projectId}/s3/adrs/{adr}/supersede | supersedeAdr | Thay một ADR Đã chọn bằng ADR mới | SCR-41 | FR-S3-03 | CMP-23 | {reason:text!} | {adr:code!} | ERR-DOC-03
+GET /projects/{projectId}/s3/assignment | getAssignment | Bảng gán FR, NFR vào CMP và thống kê | SCR-43 | FR-S3-06 | CMP-23 | {phase:integer} | {rows:list:object!, stats:AssignmentStats!} | -
+GET /projects/{projectId}/s3/data-model | getDataModel | Thực thể, thuộc tính và sơ đồ quan hệ đọc từ DDD | SCR-44 | FR-S3-07 | CMP-23 | - | {entities:list:object!, unused:list:string!} | -
+POST /projects/{projectId}/s3/api-diff | compareApiSpec | Đối chiếu đặc tả API chi tiết với SRS | SCR-45 | FR-S3-08, FR-S3-09 | CMP-23 | - | ApiDiff[] | ERR-S3-03
+GET /projects/{projectId}/s3/threats | listThreats | Mô hình mối đe dọa đọc từ TSD | SCR-46 | FR-S3-11 | CMP-23 | - | {threats:list:object!} | -
+== DDD-04
+## Giai đoạn 4
+GET /projects/{projectId}/s4/tokens | getDesignTokens | Bộ quy chuẩn giao diện và trạng thái duyệt | SCR-47 | FR-S4-01 | CMP-24 | - | {tokens:DesignTokens!, approval:TokensApproval} | -
+POST /projects/{projectId}/s4/tokens/approve | approveDesignTokens | Duyệt bộ quy chuẩn giao diện | SCR-47 | FR-S4-12 | CMP-24 | - | TokensApproval | ERR-PRJ-05
+GET /projects/{projectId}/s4/flows | listScreenFlows | Luồng màn hình theo UC | SCR-48 | FR-S4-02 | CMP-24 | - | ScreenFlow[] | -
+GET /projects/{projectId}/s4/screens | listScreenDesigns | SCR, trạng thái thiết kế và khác biệt trường so với SRS | SCR-49 | FR-S4-03, FR-S4-04, FR-S4-06 | CMP-24 | - | ScreenDesign[] | -
+POST /projects/{projectId}/s4/screens/{scr}/revise | reviseScreen | Yêu cầu tác tử sửa một màn hình | SCR-50 | FR-S4-10 | CMP-24 | {instruction:text!} | AgentRun | ERR-S4-01, ERR-S4-05, ERR-AIC-01, ERR-AIC-06
+POST /projects/{projectId}/s4/capture | captureScreens | Chụp ảnh và kiểm tra khả năng truy cập cho mọi SCR | SCR-51, SCR-52 | FR-S4-07, FR-S4-08 | CMP-24 | {screens:list:string} | {screenshots:list:Screenshot!, violations:list:A11yViolation!} | ERR-S4-04
+GET /projects/{projectId}/s4/screenshots | listScreenshots | Thư viện ảnh chụp | SCR-51 | FR-S4-07 | CMP-24 | {scr:string} | Screenshot[] | -
+GET /projects/{projectId}/s4/a11y | listA11yViolations | Kết quả kiểm tra khả năng truy cập gần nhất | SCR-52 | FR-S4-08 | CMP-24 | - | A11yViolation[] | -
+GET /projects/{projectId}/s4/comments | listDesignComments | Nhận xét trên prototype | SCR-50 | FR-S4-09 | CMP-24 | {scr:string, status:string} | DesignComment[] | -
+POST /projects/{projectId}/s4/comments | addDesignComment | Ghi một nhận xét trên một màn hình | SCR-50 | FR-S4-09 | CMP-24 | {scr:code!, content:text!} | DesignComment | ERR-S4-02
+PUT /projects/{projectId}/s4/comments/{commentId} | resolveDesignComment | Chọn cách xử lý cho một nhận xét | SCR-50 | FR-S4-09 | CMP-24 | {status:enum[fixed, to_cr, wont_fix]!, crCode:string, wontFixReason:string} | DesignComment | ERR-S4-03
+POST /projects/{projectId}/s4/import | importDesign | Nhập thiết kế từ công cụ ngoài (Pha 4) | SCR-49 | FR-S4-11 | CMP-24 | file | ScreenDesign[] | ERR-PUB-02
+== DDD-05
+## Giai đoạn 5
+GET /projects/{projectId}/s5/plans | listWorkPlans | Kế hoạch công việc theo đợt | SCR-53 | FR-S5-01 | CMP-25 | - | WorkPlan[] | -
+POST /projects/{projectId}/s5/plans/{planId}/approve | approveWorkPlan | Duyệt kế hoạch công việc | SCR-53 | FR-S5-17 | CMP-25 | - | WorkPlan | ERR-S5-07, ERR-PRJ-05
+GET /projects/{projectId}/s5/tasks | listTasks | Bảng TSK | SCR-53 | FR-S5-01, FR-S5-15 | CMP-25 | {planId:string, status:string} | Task[] | -
+PUT /projects/{projectId}/s5/tasks | saveTasks | Sửa, gộp, tách, sắp lại TSK trước khi duyệt | SCR-53 | FR-S5-02 | CMP-25 | {planId:string!, tasks:list:Task!} | {tasks:list:Task!} | ERR-S5-07
+GET /projects/{projectId}/s5/tasks/{tsk} | getTask | Chi tiết TSK, gói ngữ cảnh, kết quả kiểm tra | SCR-54 | FR-S5-03, FR-S5-11, FR-S5-14 | CMP-25 | - | {task:Task!, context:ContextPack!, checks:list:TaskCheckResult!} | -
+POST /projects/{projectId}/s5/tasks/{tsk}/assign | assignTask | Giao TSK cho tác tử code qua API-08 | SCR-54 | FR-S5-04, FR-S5-05, FR-S5-07, FR-S5-16 | CMP-25 | - | AgentRun | ERR-S5-01, ERR-S5-02, ERR-AIC-01, ERR-AIC-04
+POST /projects/{projectId}/s5/tasks/{tsk}/checks | runTaskChecks | Chạy các kiểm tra của TSK qua API-09 | SCR-54 | FR-S5-08, FR-S5-09, FR-S5-10 | CMP-25 | - | TaskCheckResult | ERR-S5-05
+POST /projects/{projectId}/s5/tasks/{tsk}/accept | acceptTask | Nhận TSK: gộp nhánh vào nhánh chính | SCR-54 | FR-S5-05, FR-S5-06, FR-S5-15 | CMP-25 | - | Task | ERR-S5-04, ERR-S5-06
+POST /projects/{projectId}/s5/tasks/{tsk}/return | returnTask | Trả lại TSK kèm lý do | SCR-54 | FR-S5-15 | CMP-25 | {reason:text!} | Task | ERR-S5-03
+GET /projects/{projectId}/s5/trace | getCodeTrace | Mỗi FR: các TSK, tệp mã nguồn, unit test | SCR-55 | FR-S5-12 | CMP-25 | {phase:integer} | {rows:list:object!} | -
+GET /projects/{projectId}/s5/tools | getToolConfig | Cấu hình công cụ kiểm tra | SCR-56 | FR-S5-10 | CMP-25 | - | ToolConfig[] | -
+PUT /projects/{projectId}/s5/tools | saveToolConfig | Lưu cấu hình công cụ kiểm tra | SCR-56 | FR-S5-10 | CMP-25 | {tools:list:ToolConfig!} | {tools:list:ToolConfig!} | ERR-S5-05
+== DDD-06
+## Giai đoạn 6
+GET /projects/{projectId}/s6/test-cases/approval | getTestCaseApproval | Trạng thái duyệt bộ test case và các lần sửa kết quả mong đợi | SCR-58 | FR-S6-19 | CMP-26 | - | TestCaseApproval | -
+POST /projects/{projectId}/s6/test-cases/approval | approveTestCases | Duyệt bộ test case | SCR-58 | FR-S6-19 | CMP-26 | - | TestCaseApproval | ERR-PRJ-05
+POST /projects/{projectId}/s6/test-cases/{tc}/expected | editExpectedResult | Sửa kết quả mong đợi sau khi duyệt, kèm lý do | SCR-58 | FR-S6-19 | CMP-26 | {expected:text!, reason:text!} | ExpectedEdit | ERR-PRJ-05
+GET /projects/{projectId}/s6/coverage | getTestCoverage | Ma trận độ phủ FR, BR, SCR, API theo TC | SCR-59 | FR-S6-06 | CMP-26 | {phase:integer} | {rows:list:object!} | -
+GET /projects/{projectId}/s6/runs | listTestRuns | Các đợt chạy SIT | SCR-60 | FR-S6-08, FR-S6-17 | CMP-26 | - | TestRun[] | -
+POST /projects/{projectId}/s6/runs | startTestRun | Chạy một đợt SIT trên một bản build | SCR-60 | FR-S6-08, FR-S6-21 | CMP-26 | {build:string!, environment:string!, testCases:list:string} | TestRun | ERR-S6-01, ERR-S6-07
+GET /projects/{projectId}/s6/runs/{sitRunId} | getTestRun | Kết quả từng TC của một đợt | SCR-60 | FR-S6-08 | CMP-26 | - | TestRun | -
+PUT /projects/{projectId}/s6/runs/{sitRunId}/results/{tc} | saveManualResult | Nhập kết quả thủ công theo từng bước | SCR-61 | FR-S6-09 | CMP-26 | {steps:list:StepResult!} | TcResult | ERR-S6-06
+GET /projects/{projectId}/s6/defects | listDefects | Sổ lỗi | SCR-62 | FR-S6-10, FR-S6-16 | CMP-26 | {status:string, severity:string} | Defect[] | -
+POST /projects/{projectId}/s6/defects | createDefect | Tạo DEF | SCR-62 | FR-S6-10 | CMP-26 | {tc:code, uatStep:string, requirement:code, outOfScope:boolean, crCode:string, build:string!, severity:enum[critical, high, medium, low]!, reproSteps:text!, source:enum[sit, uat, performance, security]!} | Defect | ERR-S6-05
+POST /projects/{projectId}/s6/defects/{def}/status | changeDefectStatus | Chuyển trạng thái DEF | SCR-62 | FR-S6-11, FR-S6-12 | CMP-26 | {to:enum[fixing, awaiting_retest, closed, not_a_defect, deferred]!, decisionReason:text, fixBuild:string} | Defect | ERR-S6-03, ERR-S6-04
+GET /projects/{projectId}/s6/uat | listUatResults | Kịch bản UAT và kết quả theo UC | SCR-63 | FR-S6-13 | CMP-26 | {build:string} | UatResult[] | -
+POST /projects/{projectId}/s6/uat/{uc}/start | startUat | Bắt đầu phiên UAT của một UC | SCR-63 | FR-S6-20 | CMP-26 | {build:string!} | UatResult | ERR-S6-02
+PUT /projects/{projectId}/s6/uat/{uc} | saveUatResult | Ghi kết quả từng bước UAT | SCR-63 | FR-S6-14, FR-S6-21 | CMP-26 | {build:string!, steps:list:StepResult!} | UatResult | ERR-S6-06
+POST /projects/{projectId}/s6/acceptance | composeAcceptanceReport | Lập biên bản nghiệm thu từ kết quả SIT, UAT | SCR-64 | FR-S6-15, FR-S6-16 | CMP-26 | {build:string!} | Document | ERR-S6-02
+== DDD-07
+## Giai đoạn 7
+GET /projects/{projectId}/s7/environments | listEnvironments | Môi trường của dự án | SCR-65 | FR-S7-01 | CMP-27 | - | Environment[] | -
+PUT /projects/{projectId}/s7/environments | saveEnvironments | Khai báo môi trường | SCR-65 | FR-S7-01, FR-S7-14 | CMP-27 | {environments:list:Environment!} | {environments:list:Environment!} | ERR-S7-09
+GET /projects/{projectId}/s7/infra-check | checkInfra | Đối chiếu mô tả hạ tầng với CMP, công nghệ của TSD; quét thông tin bí mật | SCR-65, SCR-66 | FR-S7-03, FR-S7-14 | CMP-27 | - | {violations:list:Violation!} | ERR-S7-09
+GET /projects/{projectId}/s7/perf | listPerfResults | Kết quả hiệu năng theo NFR | SCR-67 | FR-S7-05, FR-S7-18 | CMP-27 | {build:string} | PerfResult[] | -
+POST /projects/{projectId}/s7/perf | runPerfTest | Chạy kịch bản tải qua API-11 | SCR-67 | FR-S7-04, FR-S7-05 | CMP-27 | {build:string!, environment:string!, nfrs:list:string} | PerfResult | ERR-S7-06
+GET /projects/{projectId}/s7/permits | listPermits | Văn bản cho phép pentest | SCR-68 | FR-S7-06 | CMP-27 | - | PentestPermit[] | -
+POST /projects/{projectId}/s7/permits | addPermit | Ghi nhận văn bản cho phép kèm tệp | SCR-68 | FR-S7-06 | CMP-27 | file | PentestPermit | ERR-S7-05
+GET /projects/{projectId}/s7/scans | listScans | Các lần quét và lần từ chối | SCR-68, SCR-69 | FR-S7-15 | CMP-27 | - | ScanRun[] | -
+POST /projects/{projectId}/s7/scans | requestScan | Yêu cầu quét bảo mật chủ động qua API-12 | SCR-69 | FR-S7-07, FR-S7-15, FR-S7-16 | CMP-27 | {address:string!, tool:string!, build:string!} | ScanRun | ERR-S7-01..04, ERR-S7-06
+POST /projects/{projectId}/s7/pentest-reports | importPentestReport | Nhập báo cáo pentest của đơn vị ngoài qua API-13 | SCR-69 | FR-S7-20 | CMP-27 | file | SecurityFinding[] | ERR-S7-07
+GET /projects/{projectId}/s7/findings | listFindings | Phát hiện bảo mật | SCR-69 | FR-S7-08, FR-S7-09 | CMP-27 | {status:string, severity:string} | SecurityFinding[] | -
+POST /projects/{projectId}/s7/findings/{findingId}/status | changeFindingStatus | Chuyển trạng thái một phát hiện | SCR-69 | FR-S7-08 | CMP-27 | {to:enum[in_progress, resolved, risk_accepted]!, acceptReason:text, def:code} | SecurityFinding | -
+GET /projects/{projectId}/s7/checklist/{rel} | getChecklist | Checklist go-live của một bản phát hành | SCR-70 | FR-S7-10 | CMP-27 | - | ChecklistItem[] | -
+PUT /projects/{projectId}/s7/checklist/{rel}/{item} | saveChecklistItem | Đánh dấu một mục checklist kèm bằng chứng | SCR-70 | FR-S7-10 | CMP-27 | {done:boolean!, owner:string, note:string} | ChecklistItem | -
+GET /projects/{projectId}/s7/drills | listRollbackDrills | Biên bản diễn tập rollback | SCR-71 | FR-S7-11 | CMP-27 | - | RollbackDrill[] | -
+POST /projects/{projectId}/s7/drills | addRollbackDrill | Ghi biên bản diễn tập rollback | SCR-71 | FR-S7-11 | CMP-27 | {build:string!, environment:string!, performedBy:string!, date:date!, actualMinutes:integer!, passed:boolean!} | RollbackDrill | -
+POST /projects/{projectId}/s7/evidence/{rel} | buildEvidencePack | Lập gói bằng chứng 9 thành phần | SCR-72 | FR-S7-12 | CMP-27 | - | EvidencePack | ERR-PUB-02
+GET /projects/{projectId}/s7/evidence/{rel}/file | downloadEvidencePack | Tải tệp nén của gói bằng chứng | SCR-72 | FR-S7-12 | CMP-27 | - | file | -
+GET /projects/{projectId}/s7/releases | listReleases | Bản phát hành | SCR-73 | FR-S7-13 | CMP-27 | - | Release[] | -
+POST /projects/{projectId}/s7/releases | createRelease | Tạo bản ghi REL cho một bản build | SCR-73 | FR-S7-13 | CMP-27 | {version:string!, build:string!, frCodes:list:code, defCodes:list:code} | Release | -
+POST /projects/{projectId}/s7/releases/{rel}/deployment | recordDeployment | Ghi kết quả triển khai sau khi cổng 7 Đã ký | SCR-73 | FR-S7-19 | CMP-27 | {deployedAt:datetime!, success:boolean!, rolledBack:boolean!, result:text} | Release | ERR-S7-08
+== DDD-08
+## Giai đoạn 8
+GET /projects/{projectId}/s8/alerts | listAlerts | Cảnh báo và mục xử lý | SCR-75 | FR-S8-03 | CMP-28 | - | Alert[] | -
+POST /projects/{projectId}/s8/alerts | addAlert | Khai báo một cảnh báo | SCR-75 | FR-S8-03 | CMP-28 | {name:string!, meaning:text!, level:enum[info, warning, critical]!, emitter:string, cmp:code, ops:code} | Alert | ERR-S8-01
+PUT /projects/{projectId}/s8/alerts/{alertId} | saveAlert | Sửa một cảnh báo, gắn mục OPS xử lý | SCR-75 | FR-S8-03 | CMP-28 | {name:string!, meaning:text!, level:enum[info, warning, critical]!, emitter:string, cmp:code, ops:code} | Alert | ERR-S8-01
+GET /projects/{projectId}/s8/ops-check | checkOpsDocs | Kiểm tra mục OPS: bước, bước quay lui, thông tin bí mật | SCR-74 | FR-S8-01, FR-S8-02, FR-S8-14 | CMP-28 | - | {violations:list:Violation!} | ERR-S8-06, ERR-S8-08
+GET /projects/{projectId}/s8/trials | listTrialRuns | Kết quả chạy thử runbook và mục đã lệch mã băm | SCR-76 | FR-S8-04, FR-S8-15 | CMP-28 | {opsCode:string} | TrialRun[] | -
+POST /projects/{projectId}/s8/trials | addTrialRun | Ghi kết quả chạy thử một mục runbook | SCR-76 | FR-S8-04, FR-S8-15 | CMP-28 | {ops:code!, environment:string!, build:string!, date:date!, passed:boolean!, note:string} | TrialRun | ERR-S8-02
+GET /projects/{projectId}/s8/ug-coverage | getUgCoverage | SCR và ERR dành cho người dùng cuối chưa có mục UG | SCR-77 | FR-S8-05, FR-S8-06, FR-S8-07, FR-S8-16 | CMP-28 | - | {missingScreens:list:string!, missingErrors:list:string!, errorHelp:list:ErrorHelp!} | -
+POST /projects/{projectId}/s8/capture | captureGuideScreens | Chụp ảnh màn hình từ bản build cho hướng dẫn sử dụng | SCR-78 | FR-S8-08, FR-S8-09, FR-S8-13 | CMP-28 | {rel:string!, environment:string!, ugCodes:list:string} | {screenshots:list:Screenshot!, failures:list:CaptureStepFailure!} | ERR-S8-03..05
+GET /projects/{projectId}/s8/screenshots | listGuideScreenshots | Thư viện ảnh của hướng dẫn sử dụng | SCR-78 | FR-S8-08 | CMP-28 | {rel:string} | Screenshot[] | -
+POST /projects/{projectId}/s8/release-notes/{rel} | composeReleaseNotes | Chạy tác tử soạn release notes cho một REL | SCR-79 | FR-S8-10 | CMP-28 | - | AgentRun | ERR-S8-07, ERR-AIC-01
+GET /projects/{projectId}/s8/release-notes/{rel} | getReleaseNotes | Release notes của một REL | SCR-79 | FR-S8-10 | CMP-28 | {language:enum[vi, en]} | ReleaseNotes | -
+GET /projects/{projectId}/s8/updates/{rel} | listUpdateItems | Mục OPS, UG phải cập nhật theo REL mới | SCR-80 | FR-S8-11 | CMP-28 | - | UpdateItem[] | -
+PUT /projects/{projectId}/s8/updates/{rel}/{itemId} | resolveUpdateItem | Đánh dấu một mục đã cập nhật hoặc không cần cập nhật kèm lý do | SCR-80 | FR-S8-11 | CMP-28 | {status:enum[updated, no_change]!, noChangeReason:string} | UpdateItem | -
