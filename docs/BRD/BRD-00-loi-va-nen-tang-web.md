@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | BRD-00 |
-| Phiên bản | 0.1 |
+| Phiên bản | 0.2 |
 | Trạng thái | Bản nháp, chờ chủ sản phẩm rà soát |
 | Ngày lập | 28/11/2026 |
-| Tài liệu cha | [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) bản 0.3 |
+| Tài liệu cha | [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) bản 0.4 |
 | Yêu cầu nguồn | BRQ-COR-01 đến BRQ-COR-16; NFR-01 đến NFR-08 |
 | Mục tiêu liên quan | BO-01 đến BO-08 |
 
@@ -15,13 +15,14 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chi tiết hóa BRD tổng quan | 0.1 |
+| 0.1 | 28/11/2026 | Phần đầu tài liệu, mục 10 | Chuyển hai giả định (dự án mẫu là chính SDLC Studio; nền tảng web tự cài trên máy của chủ sản phẩm) thành quyết định đã chốt | Chủ sản phẩm chốt quyết định 14 và 17 của BRD tổng quan | 0.2 |
 
 ## Cách đọc tài liệu
 
-Toàn bộ nội dung ở trạng thái (đề xuất), trừ các điểm đã có trong 13 quyết định của chủ sản phẩm tại mục 13.1 của BRD tổng quan. Tài liệu viết trên hai giả định chưa được chủ sản phẩm xác nhận:
+Toàn bộ nội dung ở trạng thái (đề xuất), trừ các điểm đã có trong 13 quyết định của chủ sản phẩm tại mục 13.1 của BRD tổng quan. Tài liệu dựa trên hai quyết định của chủ sản phẩm (quyết định 14 và 17 ở BRD tổng quan bản 0.4):
 
-- Giả định theo Open item 14: dự án mẫu là chính SDLC Studio.
-- Giả định theo Open item 17: nền tảng web do người dùng tự cài, chạy trước hết trên máy của chủ sản phẩm; tài liệu lưu trong repo git của từng dự án.
+- Dự án mẫu là chính SDLC Studio.
+- Nền tảng web do người dùng tự cài, chạy trước hết trên máy của chủ sản phẩm; tài liệu lưu trong repo git của từng dự án.
 
 Mã yêu cầu chi tiết đánh tiếp từ số 21 trong cùng nhóm với yêu cầu cha ở BRD tổng quan. Cột "Cha" ghi mã yêu cầu ở BRD tổng quan.
 
@@ -277,8 +278,8 @@ Danh sách mức nghiệp vụ; mã SCR và đặc tả chi tiết thuộc SRS.
 
 | Loại | Nội dung |
 |---|---|
-| Giả định | Dự án mẫu là chính SDLC Studio (Open item 14 của BRD tổng quan) |
-| Giả định | Nền tảng web tự cài, chạy trên máy của người dùng, đọc và ghi trực tiếp vào repo git cục bộ (Open item 17) |
+| Quyết định | Dự án mẫu là chính SDLC Studio (quyết định 14 của BRD tổng quan) |
+| Quyết định | Nền tảng web tự cài, chạy trên máy của người dùng, đọc và ghi trực tiếp vào repo git cục bộ (quyết định 17 của BRD tổng quan) |
 | Giả định | Điều khoản gói thuê bao Claude cho phép chạy tác tử từ ứng dụng web tự cài (GD-06 của BRD tổng quan); chưa kiểm tra |
 | Rủi ro | Người soạn và người ký là một người ở các pha đầu, nên chữ ký không có giá trị kiểm soát độc lập. Xử lý: BRQ-COR-41 ghi rõ trong hồ sơ; máy kiểm và review độc lập là lớp kiểm soát chính |
 | Rủi ro | Người dùng sửa tệp trực tiếp trong repo, ngoài nền tảng web. Xử lý: BR-COR-04 dựa trên mã commit nên vẫn phát hiện được |

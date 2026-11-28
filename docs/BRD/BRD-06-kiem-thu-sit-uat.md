@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | BRD-06 |
-| Phiên bản | 0.1 |
+| Phiên bản | 0.2 |
 | Trạng thái | Bản nháp, chờ chủ sản phẩm rà soát |
 | Ngày lập | 28/11/2026 |
-| Tài liệu cha | [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) bản 0.3; [BRD-00](BRD-00-loi-va-nen-tang-web.md) bản 0.1 |
+| Tài liệu cha | [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) bản 0.4; [BRD-00](BRD-00-loi-va-nen-tang-web.md) bản 0.2 |
 | Yêu cầu nguồn | BRQ-S6-01 đến BRQ-S6-04 |
 | Mục tiêu liên quan | BO-01, BO-02, BO-03, BO-04, BO-06 |
 
@@ -15,6 +15,7 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chi tiết hóa BRD tổng quan | 0.1 |
+| 0.1 | 28/11/2026 | Phần đầu tài liệu, mục 10 | Chuyển hai giả định (dự án mẫu là chính SDLC Studio; nền tảng web tự cài trên máy của chủ sản phẩm) thành quyết định đã chốt | Chủ sản phẩm chốt quyết định 14 và 17 của BRD tổng quan | 0.2 |
 
 Toàn bộ nội dung ở trạng thái (đề xuất). Các năng lực dùng chung theo BRD-00. Mã yêu cầu chi tiết đánh từ số 11; cột "Cha" ghi mã ở BRD tổng quan.
 

@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | BRD-05 |
-| Phiên bản | 0.1 |
+| Phiên bản | 0.2 |
 | Trạng thái | Bản nháp, chờ chủ sản phẩm rà soát |
 | Ngày lập | 28/11/2026 |
-| Tài liệu cha | [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) bản 0.3; [BRD-00](BRD-00-loi-va-nen-tang-web.md) bản 0.1 |
+| Tài liệu cha | [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) bản 0.4; [BRD-00](BRD-00-loi-va-nen-tang-web.md) bản 0.2 |
 | Yêu cầu nguồn | BRQ-S5-01 đến BRQ-S5-03 |
 | Mục tiêu liên quan | BO-01, BO-03, BO-04 |
 
@@ -15,6 +15,7 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chi tiết hóa BRD tổng quan | 0.1 |
+| 0.1 | 28/11/2026 | Phần đầu tài liệu, mục 10 | Chuyển hai giả định (dự án mẫu là chính SDLC Studio; nền tảng web tự cài trên máy của chủ sản phẩm) thành quyết định đã chốt | Chủ sản phẩm chốt quyết định 14 và 17 của BRD tổng quan | 0.2 |
 
 Toàn bộ nội dung ở trạng thái (đề xuất). Các năng lực dùng chung theo BRD-00. Mã yêu cầu chi tiết đánh từ số 11; cột "Cha" ghi mã ở BRD tổng quan.
 
@@ -130,7 +131,7 @@ Kế hoạch công việc và bảng TSK; chi tiết TSK với gói ngữ cảnh
 |---|---|
 | Giả định | Tác tử code chạy trên Claude theo thuê bao hoặc API, theo quyết định 9 của BRD tổng quan |
 | Giả định | Dự án dùng git và có một nhánh chính |
-| Giả định | Với dự án mẫu là SDLC Studio, mã nguồn của chính SDLC Studio được viết qua giai đoạn này từ khi giai đoạn này dùng được |
+| Hệ quả của quyết định 14 | Vì dự án mẫu là SDLC Studio, mã nguồn của chính SDLC Studio được viết qua giai đoạn này từ khi giai đoạn này dùng được |
 | Rủi ro | Các bộ công cụ bọc tác tử code không làm tăng tỷ lệ sửa lỗi (phép thử của gstack). Xử lý: giai đoạn 5 không thêm vai diễn cho tác tử, chỉ cấp ngữ cảnh đúng và kiểm tra đầu ra |
 | Rủi ro | Hạn mức của gói thuê bao không đủ cho khối lượng lập trình. Xử lý: cho chuyển sang kết nối API theo BRQ-COR-52; ghi lượng sử dụng theo BRQ-COR-56 |
 | Rủi ro | Tác tử code sửa cả tài liệu thiết kế để khớp với mã. Xử lý: BR-COR-04 làm mất hiệu lực chữ ký khi tài liệu đã ký bị sửa ngoài CR |

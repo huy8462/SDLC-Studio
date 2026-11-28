@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | BRD-04 |
-| Phiên bản | 0.1 |
+| Phiên bản | 0.2 |
 | Trạng thái | Bản nháp, chờ chủ sản phẩm rà soát |
 | Ngày lập | 28/11/2026 |
-| Tài liệu cha | [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) bản 0.3; [BRD-00](BRD-00-loi-va-nen-tang-web.md) bản 0.1 |
+| Tài liệu cha | [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) bản 0.4; [BRD-00](BRD-00-loi-va-nen-tang-web.md) bản 0.2 |
 | Yêu cầu nguồn | BRQ-S4-01, BRQ-S4-02 |
 | Mục tiêu liên quan | BO-01, BO-02, BO-03, BO-04 |
 
@@ -15,6 +15,7 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chi tiết hóa BRD tổng quan | 0.1 |
+| 0.1 | 28/11/2026 | Phần đầu tài liệu, mục 10 | Chuyển hai giả định (dự án mẫu là chính SDLC Studio; nền tảng web tự cài trên máy của chủ sản phẩm) thành quyết định đã chốt | Chủ sản phẩm chốt quyết định 14 và 17 của BRD tổng quan | 0.2 |
 
 Toàn bộ nội dung ở trạng thái (đề xuất). Các năng lực dùng chung theo BRD-00. Mã yêu cầu chi tiết đánh từ số 11; cột "Cha" ghi mã ở BRD tổng quan.
 
@@ -123,7 +124,7 @@ Bộ quy chuẩn giao diện; sơ đồ luồng màn hình; danh sách SCR và t
 | Loại | Nội dung |
 |---|---|
 | Giả định | Prototype là trang web tĩnh do tác tử sinh, không cần công cụ thiết kế trả phí |
-| Giả định | Với dự án mẫu là SDLC Studio, prototype của chính nền tảng web SDLC Studio là sản phẩm của giai đoạn này |
+| Hệ quả của quyết định 14 | Vì dự án mẫu là SDLC Studio, prototype của chính nền tảng web SDLC Studio là sản phẩm của giai đoạn này |
 | Rủi ro | Chất lượng thẩm mỹ của thiết kế do tác tử sinh không đồng đều. Xử lý: duyệt bộ quy chuẩn trước (bước 1); BR-S4-04 buộc dùng bộ quy chuẩn; tác tử review xem ảnh chụp |
 | Rủi ro | Prototype bị dùng luôn làm mã nguồn sản phẩm, bỏ qua giai đoạn 5. Xử lý: prototype lưu ở thư mục riêng; giai đoạn 5 chỉ dùng lại bộ quy chuẩn |
 | Điểm mở 04-1 | Bộ tiêu chí khả năng truy cập và mức nào là "nghiêm trọng". Khuyến nghị: lấy theo một chuẩn công khai, chọn ở SRS |

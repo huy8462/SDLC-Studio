@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | BRD-01 |
-| Phiên bản | 0.1 |
+| Phiên bản | 0.2 |
 | Trạng thái | Bản nháp, chờ chủ sản phẩm rà soát |
 | Ngày lập | 28/11/2026 |
-| Tài liệu cha | [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) bản 0.3; [BRD-00](BRD-00-loi-va-nen-tang-web.md) bản 0.1 |
+| Tài liệu cha | [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) bản 0.4; [BRD-00](BRD-00-loi-va-nen-tang-web.md) bản 0.2 |
 | Yêu cầu nguồn | BRQ-S1-01 đến BRQ-S1-03 |
 | Mục tiêu liên quan | BO-01, BO-02, BO-03, BO-04 |
 
@@ -15,6 +15,7 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chi tiết hóa BRD tổng quan | 0.1 |
+| 0.1 | 28/11/2026 | Phần đầu tài liệu, mục 10 | Chuyển hai giả định (dự án mẫu là chính SDLC Studio; nền tảng web tự cài trên máy của chủ sản phẩm) thành quyết định đã chốt | Chủ sản phẩm chốt quyết định 14 và 17 của BRD tổng quan | 0.2 |
 
 Toàn bộ nội dung ở trạng thái (đề xuất). Dự án, tài liệu, cổng, ký duyệt, xuất bản, song ngữ và yêu cầu thay đổi theo BRD-00, không nhắc lại ở đây. Mã yêu cầu chi tiết đánh từ số 11; cột "Cha" ghi mã ở BRD tổng quan.
 
@@ -136,7 +137,7 @@ Phiếu ý tưởng; hỏi đáp làm rõ; báo cáo thị trường kèm danh m
 | Loại | Nội dung |
 |---|---|
 | Giả định | Tác tử có công cụ tìm kiếm và đọc trang web công khai thông qua kết nối Claude |
-| Giả định | Với dự án mẫu là SDLC Studio, bản nghiên cứu ngày 28/11/2026 và BRD tổng quan bản 0.3 là đáp án tham chiếu của giai đoạn 1 |
+| Hệ quả của quyết định 14 | Vì dự án mẫu là SDLC Studio, bản nghiên cứu ngày 28/11/2026 và BRD tổng quan bản 0.3 là đáp án tham chiếu của giai đoạn 1 |
 | Rủi ro | Mô hình bịa nguồn hoặc dẫn nguồn không chứa số liệu được nêu. Xử lý: CHK-S1-02 kiểm tra đường dẫn; CHK-S1-09 gắn cờ; người ký kiểm tra nguồn của các BO |
 | Rủi ro | Nguồn truy cập được nhưng nội dung đã đổi sau ngày lấy. Xử lý: lưu bản chụp nội dung nguồn tại ngày lấy (Điểm mở 01-1) |
 | Điểm mở 01-1 | Có lưu bản chụp nội dung nguồn vào repo hay không. Cần xem xét bản quyền nội dung của nguồn. Khuyến nghị: chỉ lưu đoạn trích ngắn chứa số liệu |

@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | BRD-02 |
-| Phiên bản | 0.1 |
+| Phiên bản | 0.2 |
 | Trạng thái | Bản nháp, chờ chủ sản phẩm rà soát |
 | Ngày lập | 28/11/2026 |
-| Tài liệu cha | [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) bản 0.3; [BRD-00](BRD-00-loi-va-nen-tang-web.md) bản 0.1 |
+| Tài liệu cha | [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) bản 0.4; [BRD-00](BRD-00-loi-va-nen-tang-web.md) bản 0.2 |
 | Yêu cầu nguồn | BRQ-S2-01, BRQ-S2-02 |
 | Mục tiêu liên quan | BO-01, BO-02, BO-03, BO-04 |
 
@@ -15,6 +15,7 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chi tiết hóa BRD tổng quan | 0.1 |
+| 0.1 | 28/11/2026 | Phần đầu tài liệu, mục 10 | Chuyển hai giả định (dự án mẫu là chính SDLC Studio; nền tảng web tự cài trên máy của chủ sản phẩm) thành quyết định đã chốt | Chủ sản phẩm chốt quyết định 14 và 17 của BRD tổng quan | 0.2 |
 
 Toàn bộ nội dung ở trạng thái (đề xuất). Các năng lực dùng chung theo BRD-00. Mã yêu cầu chi tiết đánh từ số 11; cột "Cha" ghi mã ở BRD tổng quan.
 
@@ -125,7 +126,7 @@ Báo cáo đánh giá BRD và hỏi đáp; bảng phạm vi và danh sách chứ
 | Loại | Nội dung |
 |---|---|
 | Giả định | Bộ skill SRS sẵn có được phép phát hành mã nguồn mở sau khi thay template (GD-04 của BRD tổng quan) |
-| Giả định | Với dự án mẫu là SDLC Studio, SRS của chính SDLC Studio là sản phẩm đầu tiên của giai đoạn này |
+| Hệ quả của quyết định 14 | Vì dự án mẫu là SDLC Studio, SRS của chính SDLC Studio là sản phẩm đầu tiên của giai đoạn này |
 | Rủi ro | SRS dài vượt giới hạn ngữ cảnh của mô hình, làm tác tử bỏ sót hoặc sinh mâu thuẫn giữa các mục. Xử lý: soạn theo từng mục (bước 4), kiểm tra truy vết sau mỗi lần lưu |
 | Rủi ro | Template tự xây lệch khỏi thói quen của tổ chức mục tiêu kế tiếp. Xử lý: template nằm trong gói miền, thay được mà không đổi lõi |
 | Điểm mở 02-1 | Wireframe ở giai đoạn 2 dừng ở mức nào để không trùng với giai đoạn 4. Khuyến nghị: giai đoạn 2 chỉ có bố cục và danh sách trường; giai đoạn 4 làm giao diện hoàn chỉnh và prototype |

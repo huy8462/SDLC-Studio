@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | BRD-08 |
-| Phiên bản | 0.1 |
+| Phiên bản | 0.2 |
 | Trạng thái | Bản nháp, chờ chủ sản phẩm rà soát |
 | Ngày lập | 28/11/2026 |
-| Tài liệu cha | [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) bản 0.3; [BRD-00](BRD-00-loi-va-nen-tang-web.md) bản 0.1 |
+| Tài liệu cha | [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) bản 0.4; [BRD-00](BRD-00-loi-va-nen-tang-web.md) bản 0.2 |
 | Yêu cầu nguồn | BRQ-S8-01 đến BRQ-S8-03 |
 | Mục tiêu liên quan | BO-01, BO-02, BO-03, BO-04 |
 
@@ -15,6 +15,7 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chi tiết hóa BRD tổng quan | 0.1 |
+| 0.1 | 28/11/2026 | Phần đầu tài liệu, mục 10 | Chuyển hai giả định (dự án mẫu là chính SDLC Studio; nền tảng web tự cài trên máy của chủ sản phẩm) thành quyết định đã chốt | Chủ sản phẩm chốt quyết định 14 và 17 của BRD tổng quan | 0.2 |
 
 Toàn bộ nội dung ở trạng thái (đề xuất). Các năng lực dùng chung theo BRD-00. Mã yêu cầu chi tiết đánh từ số 11; cột "Cha" ghi mã ở BRD tổng quan.
 
@@ -127,7 +128,7 @@ Mục lục và trình soạn tài liệu vận hành; danh sách cảnh báo v�
 | Loại | Nội dung |
 |---|---|
 | Giả định | Bản build chạy được trong một môi trường có dữ liệu mẫu để hệ thống tự chụp ảnh |
-| Giả định | Với dự án mẫu là SDLC Studio, hướng dẫn cài đặt và hướng dẫn sử dụng của chính SDLC Studio là sản phẩm của giai đoạn này, và cũng là tài liệu cho cộng đồng mã nguồn mở |
+| Hệ quả của quyết định 14 | Vì dự án mẫu là SDLC Studio, hướng dẫn cài đặt và hướng dẫn sử dụng của chính SDLC Studio là sản phẩm của giai đoạn này, và cũng là tài liệu cho cộng đồng mã nguồn mở |
 | Rủi ro | Runbook do tác tử soạn nêu lệnh không đúng với môi trường thật. Xử lý: BR-S8-05 buộc chạy thử trước khi ký |
 | Rủi ro | Hướng dẫn sử dụng mô tả hành vi theo SRS trong khi sản phẩm thật khác. Xử lý: ảnh chụp lấy từ bản build; CHK-S8-09 so bước với ảnh |
 | Điểm mở 08-1 | Danh sách cảnh báo lấy từ đâu khi dự án chưa có hệ thống giám sát. Khuyến nghị: người dùng khai báo bằng tay trên web |
