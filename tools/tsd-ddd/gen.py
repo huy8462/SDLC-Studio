@@ -61,7 +61,7 @@ OVERRIDE = {
     'FR-S3-12': '+6', 'FR-S3-14': '+6',
     'FR-S4-05': '+15', 'FR-S4-07': '+19', 'FR-S4-08': '+19', 'FR-S4-10': '+6',
     'FR-S5-04': '+6,7', 'FR-S5-05': '+2', 'FR-S5-06': '+2', 'FR-S5-08': '+18', 'FR-S5-09': '+18',
-    'FR-S5-10': '+18',
+    'FR-S5-10': '+18', 'FR-S5-18': '+6', 'FR-S5-20': '+3', 'FR-S5-22': '+3,10',
     'FR-S6-07': '+19,20', 'FR-S6-08': '+19,20', 'FR-S6-12': '+19,20', 'FR-S6-15': '+8',
     'FR-S7-04': '+18', 'FR-S7-05': '+18', 'FR-S7-07': '+18', 'FR-S7-12': '+8', 'FR-S7-14': '+18',
     'FR-S7-16': '+18', 'FR-S7-20': '+18',
@@ -363,7 +363,7 @@ def gen_openapi(ents, eps):
         paths.setdefault('/api/v1' + ep['path'], {})[ep['method'].lower()] = op
     doc = {
         'openapi': '3.1.0',
-        'info': {'title': 'SDLC Studio: giao diện giữa trình duyệt và máy chủ', 'version': '0.1.0',
+        'info': {'title': 'SDLC Studio: giao diện giữa trình duyệt và máy chủ', 'version': '0.2.0',
                  'description': 'Sinh từ tools/tsd-ddd/spec bằng tools/tsd-ddd/gen.py. Không sửa tay tệp này.',
                  'license': {'name': 'Apache-2.0', 'identifier': 'Apache-2.0'}},
         'servers': [{'url': 'http://127.0.0.1:4680', 'description': 'Máy cài đặt'}],

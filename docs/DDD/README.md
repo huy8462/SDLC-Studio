@@ -4,18 +4,18 @@ Thư mục này chứa tài liệu thiết kế chi tiết (DDD, Detail Design D
 
 | Tài liệu | Nội dung | SRS nguồn | Phiên bản | Trạng thái |
 |---|---|---|---|---|
-| [DDD tổng quan](DDD-SDLC-Studio-tong-quan.md) | Bố cục repo và thư mục `.sdlc`, định dạng tệp, bố cục mã nguồn, giao diện gói giai đoạn, khung kiểm tra CHK, quy ước HTTP, song ngữ, nhật ký, kiểm thử, danh mục sơ đồ trạng thái | SRS tổng quan 0.2 | 0.1 | Đã ký 29/11/2026 |
+| [DDD tổng quan](DDD-SDLC-Studio-tong-quan.md) | Bố cục repo và thư mục `.sdlc`, định dạng tệp, bố cục mã nguồn, giao diện gói giai đoạn, khung kiểm tra CHK, quy ước HTTP, song ngữ, nhật ký, kiểm thử, danh mục sơ đồ trạng thái | SRS tổng quan 0.4 | 0.2 | Bản 0.1 đã ký 29/11/2026; bản 0.2 chờ ký |
 | [DDD-00](DDD-00-loi-va-nen-tang-web.md) | Lõi và nền tảng web: CMP-01 đến CMP-20, 26 sơ đồ tuần tự, 5 sơ đồ trạng thái, CHK-COR-01 đến 11 | SRS-00 | 0.1 | Đã ký 29/11/2026 |
 | [DDD-01](DDD-01-nghien-cuu-thi-truong-va-brd.md) | Gói giai đoạn 1: nghiên cứu, làm rõ và BRD; cổng 1 | SRS-01 | 0.1 | Đã ký 29/11/2026 |
 | [DDD-02](DDD-02-phan-tich-nghiep-vu-va-srs.md) | Gói giai đoạn 2: đánh giá BRD, danh sách chức năng và SRS; cổng 2 | SRS-02 | 0.1 | Đã ký 29/11/2026 |
 | [DDD-03](DDD-03-danh-gia-ky-thuat-tsd-ddd.md) | Gói giai đoạn 3: TSD, ADR, DDD và đối chiếu API; cổng 3 | SRS-03 | 0.1 | Đã ký 29/11/2026 |
 | [DDD-04](DDD-04-thiet-ke-ui-ux-va-prototype.md) | Gói giai đoạn 4: bộ quy chuẩn giao diện, thiết kế màn hình, prototype; cổng 4 | SRS-04 | 0.1 | Đã ký 29/11/2026 |
-| [DDD-05](DDD-05-lap-trinh.md) | Gói giai đoạn 5: kế hoạch công việc, TSK, tác tử code, kiểm tra và review; cổng 5 | SRS-05 | 0.1 | Đã ký 29/11/2026 |
+| [DDD-05](DDD-05-lap-trinh.md) | Gói giai đoạn 5: kế hoạch triển khai chi tiết, TSK và bước thực hiện, tác tử code, kiểm tra và review; cổng 5 | SRS-05 | 0.2 | Bản 0.1 đã ký 29/11/2026; bản 0.2 chờ ký (yêu cầu thay đổi số 3) |
 | [DDD-06](DDD-06-kiem-thu-sit-uat.md) | Gói giai đoạn 6: test case, SIT, UAT và lỗi; cổng 6 | SRS-06 | 0.1 | Đã ký 29/11/2026 |
 | [DDD-07](DDD-07-ha-tang-performance-pentest-go-live.md) | Gói giai đoạn 7: hạ tầng, performance test, pentest, go-live; cổng 7 | SRS-07 | 0.1 | Đã ký 29/11/2026 |
 | [DDD-08](DDD-08-tai-lieu-van-hanh-va-huong-dan-su-dung.md) | Gói giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng; cổng 8 | SRS-08 | 0.1 | Đã ký 29/11/2026 |
-| [api/openapi.yaml](api/openapi.yaml) | Hợp đồng HTTP của máy chủ: 170 điểm cuối, 101 thực thể (OpenAPI 3.1) | Toàn bộ | 0.1.0 | Đã ký 29/11/2026 |
-| [api/integrations.yaml](api/integrations.yaml) | Hợp đồng của 13 tích hợp API-01 đến API-13 | Toàn bộ | 0.1.0 | Đã ký 29/11/2026 |
+| [api/openapi.yaml](api/openapi.yaml) | Hợp đồng HTTP của máy chủ: 175 điểm cuối, 104 thực thể (OpenAPI 3.1) | Toàn bộ | 0.2.0 | Bản 0.1.0 đã ký 29/11/2026; bản 0.2.0 chờ ký |
+| [api/integrations.yaml](api/integrations.yaml) | Hợp đồng của 13 tích hợp API-01 đến API-13 | Toàn bộ | 0.2.0 | Bản 0.1.0 đã ký 29/11/2026; bản 0.2.0 chờ ký |
 
 ## Cấu trúc chung của một DDD chi tiết
 
@@ -50,4 +50,4 @@ python3 tools/tsd-ddd/gen.py      # sinh lại các phần tự động
 python3 tools/tsd-ddd/verify.py   # rà soát theo các kiểm tra của cổng 3
 ```
 
-Kết quả rà soát ngày 29/11/2026: đạt tất cả. 67 use case có đủ 67 sơ đồ tuần tự; 213 FR và 20 NFR đều được gán thành phần; 100 CHK và 78 ERR của SRS đều có trong DDD; 13 API đều có hợp đồng.
+Kết quả rà soát ngày 29/11/2026, sau yêu cầu thay đổi số 3: đạt tất cả. 68 use case có đủ 68 sơ đồ tuần tự; 219 FR và 20 NFR đều được gán thành phần; 102 CHK và 81 ERR của SRS đều có trong DDD; 13 API đều có hợp đồng.

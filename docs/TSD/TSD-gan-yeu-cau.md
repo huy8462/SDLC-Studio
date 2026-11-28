@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | TSD-GAN-YEU-CAU |
-| Phiên bản | 0.1 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026 |
+| Phiên bản | 0.2 |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 sinh lại theo yêu cầu thay đổi số 3, chờ chủ sản phẩm ký phần thay đổi |
 | Ngày lập | 29/11/2026 |
-| Tài liệu cha | [TSD SDLC Studio](TSD-SDLC-Studio.md) bản 0.1 |
+| Tài liệu cha | [TSD SDLC Studio](TSD-SDLC-Studio.md) bản 0.2 |
 | SRS nguồn | SRS-00 đến SRS-08 (đã ký 28/11/2026) |
 
 ## Bảng ghi nhận thay đổi
@@ -14,6 +14,7 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Sinh bảng gán lần đầu | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
+| 0.1 | 29/11/2026 | Mục 1, 3, 4 | Sinh lại sau khi SRS-05 bản 0.2 thêm FR-S5-18 đến FR-S5-23; các FR này được gán vào CMP-25, riêng FR-S5-20 và FR-S5-22 thêm CMP-03, FR-S5-22 thêm CMP-10 | Yêu cầu thay đổi số 3 | 0.2 |
 
 ## 1. Mục đích và cách sinh
 
@@ -21,7 +22,7 @@ Tài liệu thực hiện FR-S3-06: gán mỗi FR vào ít nhất một CMP, và
 
 Bảng gán NFR kèm cách đáp ứng nằm ở mục 8.2 của TSD.
 
-Kết quả: 213 trên 213 FR được gán vào ít nhất một CMP. 20 trên 20 NFR được gán. Số CMP chưa có FR hoặc NFR: 0 trên 28. Phân bố theo pha đầu tiên của FR: Pha 0: 26 FR; Pha 1: 81 FR; Pha 2: 35 FR; Pha 3: 32 FR; Pha 4: 39 FR.
+Kết quả: 219 trên 219 FR được gán vào ít nhất một CMP. 20 trên 20 NFR được gán. Số CMP chưa có FR hoặc NFR: 0 trên 28. Phân bố theo pha đầu tiên của FR: Pha 0: 26 FR; Pha 1: 81 FR; Pha 2: 35 FR; Pha 3: 38 FR; Pha 4: 39 FR.
 
 Theo BR-S3-24, cổng 3 chỉ tính FR và NFR có pha nhỏ hơn hoặc bằng pha hiện tại của dự án. Bảng này gán trước toàn bộ FR của Pha 0 đến Pha 4 để kiến trúc không đổi khi chuyển pha.
 
@@ -217,6 +218,12 @@ Theo BR-S3-24, cổng 3 chỉ tính FR và NFR có pha nhỏ hơn hoặc bằng 
 | FR-S5-15 | 3 | CMP-25 |  | Hệ thống quản lý trạng thái TSK theo mục 6.2. Lập trình viên nhận hoặc trả lại TSK ở Chờ nhận; trả lại bắt ... |
 | FR-S5-16 | 3 | CMP-25 |  | Khi TSK sửa một DEF, hệ thống yêu cầu thay đổi có ít nhất một test ghi mã DEF đó (BR-S5-07) |
 | FR-S5-17 | 3 | CMP-25 |  | Hệ thống chỉ cho giao TSK sau khi trưởng nhóm kỹ thuật duyệt kế hoạch; khi duyệt, hệ thống kiểm tra mỗi FR ... |
+| FR-S5-18 | 3 | CMP-25 | CMP-06 | Kế hoạch công việc của đợt là kế hoạch triển khai chi tiết. Ngoài bảng TSK, kế hoạch lưu: FR và DEF của ... |
+| FR-S5-19 | 3 | CMP-25 |  | Mỗi TSK có thêm: lớp theo BR-S5-25, mốc, danh sách mục thiết kế phải hiện thực, và các bước thực hiện. Mỗi ... |
+| FR-S5-20 | 3 | CMP-25 | CMP-03 | Hệ thống lập bảng phủ thiết kế của kế hoạch theo BR-S5-26: với mỗi mục thiết kế của đợt, liệt kê các TSK ... |
+| FR-S5-21 | 3 | CMP-25 |  | Sau khi kế hoạch được duyệt, trưởng nhóm kỹ thuật mở một bản sửa đổi kèm lý do để: thêm TSK; sửa, gộp, ... |
+| FR-S5-22 | 3 | CMP-25 | CMP-03, CMP-10 | Khi một CR được duyệt có trong danh sách tác động một mã hoặc một mục thiết kế mà TSK chưa ở Đã nhận tham ... |
+| FR-S5-23 | 3 | CMP-25 |  | SCR-53 hiển thị tiến độ của đợt theo lớp và theo mốc: số TSK ở từng trạng thái, số TSK Sẵn sàng đang chờ ... |
 
 ### SRS-06
 
@@ -298,14 +305,14 @@ Theo BR-S3-24, cổng 3 chỉ tính FR và NFR có pha nhỏ hơn hoặc bằng 
 |---|---|---|---|---|
 | CMP-01 | Kho tài liệu | 10 | FR-DOC-01 đến 09, FR-CHG-07 | NFR-09, NFR-10, NFR-12, NFR-20 |
 | CMP-02 | Cổng git | 6 | FR-PRJ-03, FR-DOC-03, FR-DOC-08, FR-GAT-16, FR-S5-05, FR-S5-06 | NFR-12 |
-| CMP-03 | Chỉ mục và kiểm tra truy vết | 9 | FR-TRC-01 đến 08, FR-CHG-02 | NFR-04, NFR-09, NFR-10, NFR-11, NFR-19 |
+| CMP-03 | Chỉ mục và kiểm tra truy vết | 11 | FR-TRC-01 đến 08, FR-CHG-02, FR-S5-20, FR-S5-22 | NFR-04, NFR-09, NFR-10, NFR-11, NFR-19 |
 | CMP-04 | Bộ máy cổng | 21 | FR-DOC-04, FR-DOC-07, FR-GAT-01 đến 17, FR-CHG-05, FR-CHG-06 | NFR-04, NFR-06, NFR-11, NFR-15, NFR-19, NFR-20 |
 | CMP-05 | Dự án và phân quyền | 11 | FR-PRJ-01 đến 10, FR-AIC-04 | NFR-15, NFR-20 |
-| CMP-06 | Bộ điều phối tác tử | 14 | FR-GAT-06, FR-GAT-07, FR-PUB-06, FR-PUB-10, FR-AIC-05 đến 07, FR-AIC-11, FR-S2-12, FR-S2-15, FR-S3-12, FR-S3-14, FR-S4-10, FR-S5-04 | NFR-12 |
+| CMP-06 | Bộ điều phối tác tử | 15 | FR-GAT-06, FR-GAT-07, FR-PUB-06, FR-PUB-10, FR-AIC-05 đến 07, FR-AIC-11, FR-S2-12, FR-S2-15, FR-S3-12, FR-S3-14, FR-S4-10, FR-S5-04, FR-S5-18 | NFR-12 |
 | CMP-07 | Bộ nối Claude | 6 | FR-AIC-01, FR-AIC-02, FR-AIC-04, FR-AIC-10, FR-S1-15, FR-S5-04 | NFR-01 |
 | CMP-08 | Trình xuất bản | 11 | FR-TRC-08, FR-PUB-01 đến 05, FR-S2-09, FR-S2-11, FR-S6-15, FR-S7-12, FR-S8-12 | NFR-05 |
 | CMP-09 | Song ngữ và gói miền | 4 | FR-PUB-06 đến 08, FR-PUB-10 | NFR-05 |
-| CMP-10 | Quản lý thay đổi | 9 | FR-CHG-01 đến 09 | NFR-15, NFR-20 |
+| CMP-10 | Quản lý thay đổi | 10 | FR-CHG-01 đến 09, FR-S5-22 | NFR-15, NFR-20 |
 | CMP-11 | Báo cáo | 4 | FR-PRJ-05, FR-GAT-17, FR-AIC-08, FR-AIC-09 |  |
 | CMP-12 | Bộ đề đánh giá | 4 | FR-EVL-01 đến 04 | NFR-02, NFR-19 |
 | CMP-13 | Kho bí mật và cấu hình bản cài đặt | 4 | FR-PRJ-08, FR-PUB-09, FR-AIC-01, FR-AIC-03 | NFR-03, NFR-13, NFR-16 |
@@ -320,7 +327,7 @@ Theo BR-S3-24, cổng 3 chỉ tính FR và NFR có pha nhỏ hơn hoặc bằng 
 | CMP-22 | Gói giai đoạn 2 | 16 | FR-S2-01 đến 16 |  |
 | CMP-23 | Gói giai đoạn 3 | 14 | FR-S3-01 đến 14 |  |
 | CMP-24 | Gói giai đoạn 4 | 13 | FR-S4-01 đến 13 |  |
-| CMP-25 | Gói giai đoạn 5 | 17 | FR-S5-01 đến 17 |  |
+| CMP-25 | Gói giai đoạn 5 | 23 | FR-S5-01 đến 23 |  |
 | CMP-26 | Gói giai đoạn 6 | 21 | FR-S6-01 đến 21 |  |
 | CMP-27 | Gói giai đoạn 7 | 21 | FR-S7-01 đến 21 |  |
 | CMP-28 | Gói giai đoạn 8 | 17 | FR-S8-01 đến 17 |  |

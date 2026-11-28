@@ -3,11 +3,11 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-05 |
-| Phiên bản | 0.1 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026 |
+| Phiên bản | 0.2 |
+| Trạng thái | Bản 0.1 đã ký ngày 28/11/2026. Bản 0.2 bổ sung kế hoạch triển khai chi tiết theo yêu cầu thay đổi số 3, chờ chủ sản phẩm ký phần thay đổi |
 | Ngày lập | 28/11/2026 |
-| Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.1; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.1 |
-| BRD nguồn | [BRD-05](../BRD/BRD-05-lap-trinh.md) bản 0.2: BRQ-S5-11 đến BRQ-S5-24, BR-S5-01 đến 07, CHK-S5-01 đến 12 |
+| Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.4; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.1 |
+| BRD nguồn | [BRD-05](../BRD/BRD-05-lap-trinh.md) bản 1.1: BRQ-S5-11 đến BRQ-S5-29, BR-S5-01 đến 09, CHK-S5-01 đến 14 |
 | Chức năng | 15 |
 
 ## Bảng ghi nhận thay đổi
@@ -15,8 +15,9 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-05 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
+| 0.1 | 29/11/2026 | Mục 1 đến 13 | Yêu cầu thay đổi số 3: kế hoạch công việc của đợt thành kế hoạch triển khai chi tiết. Thêm FR-S5-18 đến FR-S5-23, UC-15.5, BR-S5-25 đến BR-S5-27, ERR-S5-08 đến ERR-S5-10, đặc tả CHK-S5-13 và CHK-S5-14, tiêu chí chấp nhận 8 đến 10, Open item 58. Sửa: tên và FR của UC-15.1; điều kiện trước, luồng 4, 5 và luồng ngoại lệ của UC-15.2; SCR-53, SCR-54 và bảng trường; đầu vào của API-08; dữ liệu mục 6; thống kê của CHK-S5-12. FR-S5-01 đến FR-S5-17 giữ nguyên nội dung | BRD-05 bản 1.1 | 0.2 |
 
-Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Các chức năng dùng chung theo SRS-00. Mã FR-S5-01 đến FR-S5-14 ứng lần lượt với BRQ-S5-11 đến BRQ-S5-24.
+Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Các chức năng dùng chung theo SRS-00. Mã FR-S5-01 đến FR-S5-14 ứng lần lượt với BRQ-S5-11 đến BRQ-S5-24. FR-S5-18 đến FR-S5-23 thuộc bản 0.2, ứng với BRQ-S5-25 đến BRQ-S5-29, và chờ chủ sản phẩm ký.
 
 ---
 
@@ -28,19 +29,21 @@ Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung
 
 ### 1.2. Phạm vi
 
-Trong phạm vi: kế hoạch công việc và TSK, gói ngữ cảnh, giao việc cho tác tử code, nhánh của TSK, quy ước ghi mã trong commit, các kiểm tra tự động, review mã, nhận hoặc trả lại TSK, truy vết FR tới mã nguồn, cổng 5. Màn hình SCR-53 đến SCR-56. Tích hợp API-08, API-09.
+Trong phạm vi: kế hoạch triển khai chi tiết (kế hoạch công việc của đợt) và TSK, bước thực hiện của TSK, bảng phủ thiết kế, bản sửa đổi kế hoạch, gói ngữ cảnh, giao việc cho tác tử code, nhánh của TSK, quy ước ghi mã trong commit, các kiểm tra tự động, review mã, nhận hoặc trả lại TSK, truy vết FR tới mã nguồn, cổng 5. Màn hình SCR-53 đến SCR-56. Tích hợp API-08, API-09.
 
 Ngoài phạm vi: tự xây tác tử lập trình; thay công cụ quản lý mã nguồn và CI; SIT và UAT (giai đoạn 6); triển khai lên môi trường thật (giai đoạn 7); yêu cầu gộp nhánh trên GitHub ở Pha 3 (chờ xác nhận, Open item 38).
 
 "Đợt" trong tài liệu này là tập FR mà trưởng nhóm kỹ thuật đưa vào một kế hoạch công việc; mỗi lần nộp vào cổng 5 ứng với một đợt.
 
+"Kế hoạch triển khai chi tiết" là kế hoạch công việc của một đợt: phần tổng quan (cách tiếp cận, thứ tự xây theo lớp, mốc, rủi ro), bảng TSK, bước thực hiện của từng TSK và bảng phủ thiết kế. "Triển khai" ở đây là hiện thực thiết kế thành mã nguồn, khác với triển khai lên môi trường của giai đoạn 7. Trong tài liệu này "kế hoạch công việc" và "kế hoạch" chỉ cùng kế hoạch đó. "Mục thiết kế" là một thực thể dữ liệu, một điểm cuối API, một màn hình SCR hoặc một tích hợp API-nn.
+
 ### 1.3. Tác nhân
 
 | Tác nhân | Quyền hệ thống | Việc làm |
 |---|---|---|
-| Trưởng nhóm kỹ thuật | Người soạn, Người ký | Duyệt kế hoạch công việc, ký cổng 5 |
+| Trưởng nhóm kỹ thuật | Người soạn, Người ký | Rà, sửa và duyệt kế hoạch triển khai chi tiết và các bản sửa đổi; ký cổng 5 |
 | Lập trình viên | Người soạn | Giao việc cho tác tử, xem thay đổi, nhận hoặc trả lại TSK, sửa mã |
-| Tác tử lập kế hoạch | (tác tử) | Tách DDD thành TSK |
+| Tác tử lập kế hoạch | (tác tử) | Soạn kế hoạch triển khai chi tiết: phần tổng quan, các TSK và bước thực hiện của từng TSK |
 | Tác tử code | (tác tử) | Viết mã, migration, unit test theo từng TSK |
 | Tác tử review | (tác tử) | Rà soát thay đổi mã trong phiên riêng |
 
@@ -50,7 +53,7 @@ Ngoài phạm vi: tự xây tác tử lập trình; thay công cụ quản lý m
 |---|---|---|
 | Đầu vào | TSD, DDD ở Đã ký (bắt buộc); thiết kế giao diện và bộ quy chuẩn ở Đã ký (khi dự án có giao diện); SRS ở Đã ký | `docs` |
 | Đầu vào | DEF từ giai đoạn 6 hoặc giai đoạn 7 (khi sửa lỗi) | `docs/TEST` |
-| Đầu ra | Kế hoạch công việc, sinh mã TSK | `.sdlc`, thư mục kế hoạch |
+| Đầu ra | Kế hoạch triển khai chi tiết (kế hoạch công việc của đợt), sinh mã TSK; bản đọc dạng Markdown của kế hoạch | `.sdlc`, thư mục kế hoạch |
 | Đầu ra | Mã nguồn, migration cơ sở dữ liệu, unit test | Thư mục mã nguồn của repo |
 | Đầu ra | Báo cáo kiểm tra của từng TSK và của đợt | `.sdlc/gates` |
 
@@ -58,14 +61,18 @@ Ngoài phạm vi: tự xây tác tử lập trình; thay công cụ quản lý m
 
 ```mermaid
 flowchart TD
-    A[TSD, DDD, thiết kế giao diện Đã ký] --> B[Tác tử lập kế hoạch tách DDD thành TSK: SCR-53]
-    B --> C[Trưởng nhóm kỹ thuật sửa, gộp, tách, sắp lại và duyệt]
+    A[TSD, DDD, thiết kế giao diện Đã ký] --> B[Tác tử lập kế hoạch soạn kế hoạch triển khai chi tiết: SCR-53]
+    B --> C[Trưởng nhóm kỹ thuật rà bảng phủ thiết kế, sửa TSK và bước thực hiện, duyệt]
     C --> D[Chọn một TSK Sẵn sàng; hệ thống lập gói ngữ cảnh: SCR-54]
     D --> E[Giao cho tác tử code trên nhánh riêng của TSK]
     E --> F[Hệ thống chạy kiểm tra của TSK; tác tử review rà soát]
     F --> G{Lập trình viên quyết định}
     G -- Trả lại kèm lý do --> E
     G -- Phát hiện thiết kế sai --> H[Tạo CR trên DDD hoặc SRS]
+    H --> M[Hệ thống đánh dấu TSK bị ảnh hưởng là cần rà lại]
+    G -- Kế hoạch cần đổi --> L[Lập bản sửa đổi có lý do, duyệt lại: SCR-53]
+    M --> L
+    L --> D
     G -- Nhận --> I[Gộp nhánh TSK vào nhánh chính]
     I --> J{Mọi TSK của đợt đã nhận?}
     J -- Chưa --> D
@@ -74,9 +81,10 @@ flowchart TD
 
 | Bước | Tác nhân | Thao tác | Màn hình | Hệ thống xử lý | Bước tiếp | Ghi chú |
 |---|---|---|---|---|---|---|
-| 1 | Trưởng nhóm kỹ thuật | Chọn FR của đợt; bấm lập kế hoạch | SCR-53 | Chạy tác tử lập kế hoạch; cấp mã TSK; TSK ở trạng thái Mới | 2 | Cổng 3 hoặc cổng 4 chưa Đã ký: ERR-GAT-01 |
-| 2 | Trưởng nhóm kỹ thuật | Sửa, gộp, tách, sắp lại TSK; bấm duyệt | SCR-53 | Kiểm tra mỗi FR của đợt có TSK; chuyển TSK sang Sẵn sàng | 3 | FR-S5-02, FR-S5-17 |
-| 3 | Lập trình viên | Mở một TSK; xem gói ngữ cảnh; bấm giao việc | SCR-54 | Kiểm tra TSK phụ thuộc; tạo nhánh; chạy tác tử code (API-08); TSK sang Đang làm | 4 | ERR-S5-01, ERR-S5-02 |
+| 1 | Trưởng nhóm kỹ thuật | Chọn FR của đợt; bấm lập kế hoạch | SCR-53 | Chạy tác tử lập kế hoạch: soạn phần tổng quan, các TSK và bước thực hiện; cấp mã TSK; TSK ở trạng thái Mới; ghi mã commit cơ sở | 2 | Cổng 3 hoặc cổng 4 chưa Đã ký: ERR-GAT-01. FR-S5-18, FR-S5-19 |
+| 2 | Trưởng nhóm kỹ thuật | Xem bảng phủ thiết kế; sửa phần tổng quan, sửa, gộp, tách, sắp lại TSK, sửa bước thực hiện; ghi mục để lại; bấm duyệt | SCR-53 | Kiểm tra mỗi FR của đợt có TSK, mỗi mục thiết kế được phủ, mỗi TSK có lớp và bước thực hiện; chuyển TSK sang Sẵn sàng | 3 | FR-S5-02, FR-S5-17, FR-S5-20; ERR-S5-07, ERR-S5-08 |
+| 2a | Trưởng nhóm kỹ thuật | Sau khi duyệt, khi cần đổi kế hoạch: mở bản sửa đổi kèm lý do; sửa; bấm duyệt | SCR-53 | Kiểm tra như bước 2; tăng số bản của kế hoạch; TSK mới sang Sẵn sàng | 3 | FR-S5-21; ERR-S5-10 |
+| 3 | Lập trình viên | Mở một TSK; xem bước thực hiện và gói ngữ cảnh; bấm giao việc | SCR-54 | Kiểm tra TSK phụ thuộc, bước thực hiện, dấu cần rà lại; tạo nhánh; chạy tác tử code (API-08); TSK sang Đang làm | 4 | ERR-S5-01, ERR-S5-02, ERR-S5-09 |
 | 4 | Hệ thống | (không có) | SCR-54 | Khi tác tử xong: chạy kiểm tra của TSK (API-09); chạy tác tử review; TSK sang Chờ nhận | 5 | FR-S5-08 đến 10 |
 | 5 | Lập trình viên | Xem thay đổi mã, kết quả kiểm tra, điểm gắn cờ; nhận hoặc trả lại | SCR-54 | Nhận: gộp nhánh vào nhánh chính, TSK sang Đã nhận. Trả lại: TSK về Đang làm, tác tử chạy lại với lý do trả lại | 3 hoặc 6 | BR-S5-05, BR-S5-23 |
 | 6 | Trưởng nhóm kỹ thuật | Nộp vào cổng 5 | SCR-06 | Chạy mọi kiểm tra trên nhánh chính; theo SRS-00 mục 2.1 | Kết thúc | |
@@ -87,10 +95,11 @@ flowchart TD
 
 | Mã | Tên | Tác nhân | Ưu tiên | FR chính |
 |---|---|---|---|---|
-| UC-15.1 | Lập và duyệt kế hoạch công việc | Trưởng nhóm kỹ thuật, tác tử lập kế hoạch | Must Have | FR-S5-01, FR-S5-02, FR-S5-17 |
+| UC-15.1 | Lập, duyệt và theo dõi kế hoạch triển khai chi tiết | Trưởng nhóm kỹ thuật, tác tử lập kế hoạch | Must Have | FR-S5-01, FR-S5-02, FR-S5-17 đến 20, FR-S5-23 |
 | UC-15.2 | Giao TSK cho tác tử code | Lập trình viên, tác tử code | Must Have | FR-S5-03 đến 07, FR-S5-14, FR-S5-16 |
 | UC-15.3 | Nhận hoặc trả lại TSK | Lập trình viên | Must Have | FR-S5-08 đến 11, FR-S5-15 |
 | UC-15.4 | Tra truy vết FR tới mã nguồn và tạo CR từ TSK | Lập trình viên | Must Have | FR-S5-12, FR-S5-13 |
+| UC-15.5 | Sửa đổi kế hoạch sau khi duyệt và rà lại TSK bị ảnh hưởng | Trưởng nhóm kỹ thuật, lập trình viên | Must Have | FR-S5-21, FR-S5-22 |
 
 ### 3.2. Đặc tả use case chính
 
@@ -102,12 +111,12 @@ flowchart TD
 | Actor(s) | Lập trình viên; tác tử code |
 | Priority | Must Have |
 | Trigger | Lập trình viên bấm "Giao việc" trên SCR-54 |
-| Pre-Condition(s) | Kế hoạch đã duyệt; TSK ở Sẵn sàng; mọi TSK mà nó phụ thuộc ở Đã nhận; kết nối Claude đã cấu hình |
+| Pre-Condition(s) | Kế hoạch đã duyệt và TSK không nằm trong bản sửa đổi chưa duyệt; TSK ở Sẵn sàng, có ít nhất 1 bước thực hiện và không mang dấu cần rà lại; mọi TSK mà nó phụ thuộc ở Đã nhận; kết nối Claude đã cấu hình |
 | Post-Condition(s) | Có một nhánh riêng của TSK chứa các commit của tác tử, mỗi commit ghi mã TSK và ít nhất một mã FR hoặc DEF; TSK ở Chờ nhận kèm kết quả kiểm tra và điểm gắn cờ |
-| Basic Flow | 1. Hệ thống lập gói ngữ cảnh: các mục của SRS, DDD và thiết kế giao diện mà TSK tham chiếu, cùng bộ quy chuẩn giao diện nếu TSK có giao diện. 2. Hệ thống hiển thị gói ngữ cảnh; lập trình viên xác nhận. 3. Hệ thống tạo nhánh của TSK từ nhánh chính. 4. Hệ thống chạy tác tử code với gói ngữ cảnh, điều kiện hoàn thành và quy ước commit. 5. Tác tử viết test, viết mã, chạy kiểm tra cục bộ, commit vào nhánh của TSK. 6. Hệ thống chạy các kiểm tra của TSK qua API-09 và chạy tác tử review. 7. Hệ thống chuyển TSK sang Chờ nhận |
+| Basic Flow | 1. Hệ thống lập gói ngữ cảnh: các mục của SRS, DDD và thiết kế giao diện mà TSK tham chiếu, cùng bộ quy chuẩn giao diện nếu TSK có giao diện. 2. Hệ thống hiển thị gói ngữ cảnh; lập trình viên xác nhận. 3. Hệ thống tạo nhánh của TSK từ nhánh chính. 4. Hệ thống chạy tác tử code với các bước thực hiện của TSK, gói ngữ cảnh, điều kiện hoàn thành và quy ước commit. 5. Tác tử làm lần lượt theo các bước thực hiện: viết test, viết mã, chạy kiểm tra cục bộ, commit vào nhánh của TSK; bước nào không làm đúng như kế hoạch thì tác tử ghi lý do vào diễn biến của lần chạy. 6. Hệ thống chạy các kiểm tra của TSK qua API-09 và chạy tác tử review. 7. Hệ thống chuyển TSK sang Chờ nhận |
 | Alternative Flow | 2a. Lập trình viên thêm hoặc bớt mục trong gói ngữ cảnh trước khi xác nhận. 4a. TSK sửa một DEF: gói ngữ cảnh có thêm DEF, và điều kiện hoàn thành có thêm "có test tái hiện lỗi ghi mã DEF" (BR-S5-07). 5a. Lập trình viên dừng tác tử: TSK giữ ở Đang làm; các commit đã có trên nhánh được giữ |
-| Exception Flow | 1a. Kế hoạch chưa duyệt: ERR-S5-01. 1b. Còn TSK phụ thuộc chưa Đã nhận: ERR-S5-02. 6a. Một công cụ kiểm tra không chạy được: ERR-S5-05; kiểm tra đó ghi kết quả "không chạy được" và được tính là không đạt |
-| Business Rules | BR-S5-01, BR-S5-05, BR-S5-07, BR-S5-21, BR-S5-22 |
+| Exception Flow | 1a. Kế hoạch chưa duyệt: ERR-S5-01. 1b. Còn TSK phụ thuộc chưa Đã nhận: ERR-S5-02. 1c. TSK mang dấu cần rà lại, không có bước thực hiện, hoặc nằm trong bản sửa đổi chưa duyệt: ERR-S5-09. 6a. Một công cụ kiểm tra không chạy được: ERR-S5-05; kiểm tra đó ghi kết quả "không chạy được" và được tính là không đạt |
+| Business Rules | BR-S5-01, BR-S5-05, BR-S5-07, BR-S5-08, BR-S5-21, BR-S5-22 |
 | Non-Functional Requirement | NFR-01, NFR-13 |
 
 ## 4. Yêu cầu chức năng
@@ -131,10 +140,16 @@ flowchart TD
 | FR-S5-15 | Hệ thống quản lý trạng thái TSK theo mục 6.2. Lập trình viên nhận hoặc trả lại TSK ở Chờ nhận; trả lại bắt buộc có lý do; tác tử không tự gộp nhánh | BRQ-S5-15 | Bắt buộc | 3 |
 | FR-S5-16 | Khi TSK sửa một DEF, hệ thống yêu cầu thay đổi có ít nhất một test ghi mã DEF đó (BR-S5-07) | BRQ-S5-17 | Bắt buộc | 3 |
 | FR-S5-17 | Hệ thống chỉ cho giao TSK sau khi trưởng nhóm kỹ thuật duyệt kế hoạch; khi duyệt, hệ thống kiểm tra mỗi FR của đợt có ít nhất một TSK | BRQ-S5-12 | Bắt buộc | 3 |
+| FR-S5-18 | Kế hoạch công việc của đợt là kế hoạch triển khai chi tiết. Ngoài bảng TSK, kế hoạch lưu: FR và DEF của đợt, cách tiếp cận, thứ tự xây theo lớp, các mốc, rủi ro và giả định, và mã commit cơ sở của SRS, DDD, thiết kế giao diện tại lúc lập. Tác tử lập kế hoạch soạn các phần này; người dùng sửa trên SCR-53 trước khi duyệt. Hệ thống xuất kế hoạch thành một tệp Markdown đọc được, sinh lại sau mỗi lần duyệt | BRQ-S5-25 | Bắt buộc | 3 |
+| FR-S5-19 | Mỗi TSK có thêm: lớp theo BR-S5-25, mốc, danh sách mục thiết kế phải hiện thực, và các bước thực hiện. Mỗi bước có: số thứ tự, việc làm, tệp dự kiến tạo hoặc sửa, mã BR mà test của bước phải ghi, cách kiểm tra bước xong. Hệ thống hiển thị các bước trên SCR-54 và đưa chúng vào đầu vào của tác tử code qua API-08; TSK không có bước thực hiện không giao được (BR-S5-08) | BRQ-S5-26 | Bắt buộc | 3 |
+| FR-S5-20 | Hệ thống lập bảng phủ thiết kế của kế hoạch theo BR-S5-26: với mỗi mục thiết kế của đợt, liệt kê các TSK hiện thực và đánh dấu mục chưa phủ. Người dùng ghi một mục là "để lại" kèm lý do. Khi duyệt, kế hoạch còn mục chưa phủ, còn TSK thiếu lớp hoặc thiếu bước thực hiện thì không duyệt được (ERR-S5-08) | BRQ-S5-27 | Bắt buộc | 3 |
+| FR-S5-21 | Sau khi kế hoạch được duyệt, trưởng nhóm kỹ thuật mở một bản sửa đổi kèm lý do để: thêm TSK; sửa, gộp, tách hoặc bỏ TSK ở Mới và Sẵn sàng; sửa bước thực hiện của TSK ở Đang làm và Chờ nhận (có hiệu lực từ lần giao kế); sửa phần tổng quan và mục để lại. TSK ở Đã nhận không sửa được. Bản sửa đổi được duyệt với cùng các kiểm tra như lần duyệt đầu; khi duyệt, hệ thống tăng số bản của kế hoạch thêm 1 và lưu lý do, người duyệt, thời điểm, danh sách TSK thay đổi. Mỗi kế hoạch có tối đa 1 bản sửa đổi chưa duyệt | BRQ-S5-28 | Bắt buộc | 3 |
+| FR-S5-22 | Khi một CR được duyệt có trong danh sách tác động một mã hoặc một mục thiết kế mà TSK chưa ở Đã nhận tham chiếu, hoặc khi nội dung của mục thiết kế đó khác với nội dung tại mã commit cơ sở của kế hoạch, hệ thống gắn dấu "cần rà lại" cho TSK kèm mã CR và mã bị đổi. Dấu được gỡ khi lập trình viên xác nhận đã rà trên SCR-54 hoặc khi một bản sửa đổi có TSK đó được duyệt. Sau mỗi lần đối chiếu, hệ thống ghi mã commit vừa đối chiếu làm mã commit cơ sở mới của kế hoạch | BRQ-S5-28 | Bắt buộc | 3 |
+| FR-S5-23 | SCR-53 hiển thị tiến độ của đợt theo lớp và theo mốc: số TSK ở từng trạng thái, số TSK Sẵn sàng đang chờ TSK phụ thuộc chưa Đã nhận, số TSK cần rà lại | BRQ-S5-29 | Nên có | 3 |
 
 ## 5. Quy tắc nghiệp vụ
 
-BR-S5-01 đến BR-S5-07 giữ nguyên mã và nội dung ở mục 6 của BRD-05. Quy tắc bổ sung:
+BR-S5-01 đến BR-S5-09 giữ nguyên mã và nội dung ở mục 6 của BRD-05. Quy tắc bổ sung:
 
 | Mã | Quy tắc | Điều kiện, cách xử lý | Kết quả, ghi chú |
 |---|---|---|---|
@@ -142,6 +157,9 @@ BR-S5-01 đến BR-S5-07 giữ nguyên mã và nội dung ở mục 6 của BRD-
 | BR-S5-22 | Thứ tự phụ thuộc | KHI một TSK có TSK phụ thuộc chưa ở Đã nhận THÌ không giao được TSK đó (ERR-S5-02). KHI khai báo phụ thuộc tạo thành vòng THÌ kế hoạch không duyệt được | |
 | BR-S5-23 | Điều kiện nhận TSK | KHI một kiểm tra loại Chặn của TSK không đạt hoặc không chạy được THÌ lập trình viên không nhận được TSK (ERR-S5-06). Kiểm tra loại Chặn của TSK: build, unit test, quy chuẩn mã, hợp đồng API, migration, quét bảo mật, quét bí mật, quy ước commit, và test ghi mã DEF đối với TSK sửa lỗi | Điểm gắn cờ của review không chặn việc nhận |
 | BR-S5-24 | Ngưỡng phát hiện bảo mật | KHI công cụ quét xếp một phát hiện vào mức được cấu hình là "cao" hoặc mức cao hơn trong thang của công cụ THÌ CHK-S5-07 không đạt | Mức "cao" của từng công cụ khai báo trên SCR-56 (Open item 37) |
+| BR-S5-25 | Lớp của TSK | Mỗi TSK thuộc đúng một lớp: cơ sở dữ liệu (thực thể, migration), backend (quy tắc nghiệp vụ), API (điểm cuối), frontend (màn hình), tích hợp (API-nn với hệ thống ngoài), khác (cấu hình, công cụ, khung mã). KHI một TSK không khai báo lớp THÌ kế hoạch không duyệt được (ERR-S5-08) | Thứ tự xây mặc định: cơ sở dữ liệu, backend, API, frontend, tích hợp. Thứ tự giao việc thực tế theo TSK phụ thuộc (BR-S5-22) |
+| BR-S5-26 | Cách tính phủ thiết kế | Tập mục thiết kế của đợt gồm mọi thực thể dữ liệu, điểm cuối API, SCR và API-nn mà các FR của đợt liên kết tới trong SRS và DDD. Một mục được phủ KHI có ít nhất một TSK không ở Không áp dụng của kế hoạch khai báo mục đó, HOẶC một TSK ở Đã nhận của đợt trước đã khai báo mục đó, HOẶC mục được ghi "để lại" kèm lý do từ 10 ký tự. Tỷ lệ phủ = số mục được phủ ÷ tổng số mục × 100, làm tròn 1 chữ số thập phân. KHI tỷ lệ phủ nhỏ hơn 100,0 % THÌ kế hoạch không duyệt được | Ví dụ: đợt có 4 thực thể, 9 điểm cuối, 3 SCR, 1 API-nn, tổng 17 mục; 15 mục có TSK, 1 mục để lại, 1 mục chưa phủ. Tỷ lệ phủ = 16 ÷ 17 × 100 = 94,1 %: không duyệt được. Ở cổng 5, CHK-S5-13 tính lại với TSK ở Đã nhận |
+| BR-S5-27 | Cảnh báo cỡ TSK | KHI một TSK có hơn 10 bước thực hiện hoặc hơn 15 tệp dự kiến THÌ SCR-53 hiển thị cảnh báo "nên tách" ở dòng TSK đó; cảnh báo không chặn việc duyệt (chờ xác nhận, Open item 58) | Ví dụ: TSK có 11 bước và 6 tệp: có cảnh báo. TSK có 10 bước và 15 tệp: không có cảnh báo |
 
 ## 6. Dữ liệu
 
@@ -149,8 +167,11 @@ BR-S5-01 đến BR-S5-07 giữ nguyên mã và nội dung ở mục 6 của BRD-
 
 | Đối tượng | Thuộc tính | Ràng buộc |
 |---|---|---|
-| Kế hoạch công việc | Đợt; danh sách FR của đợt; trạng thái duyệt; người duyệt; thời điểm | Mỗi FR của đợt có ít nhất 1 TSK khi duyệt |
-| TSK | Mã; mô tả; CMP; FR liên quan; DEF liên quan; TSK phụ thuộc; điều kiện hoàn thành; trạng thái; nhánh; số lần trả lại | Ít nhất 1 FR hoặc 1 DEF |
+| Kế hoạch công việc (kế hoạch triển khai chi tiết) | Đợt; danh sách FR và DEF của đợt; số bản; trạng thái (Chưa duyệt, Đã duyệt, Đang sửa đổi); cách tiếp cận; thứ tự xây theo lớp; các mốc; rủi ro và giả định; mã commit cơ sở; mục thiết kế để lại; người duyệt; thời điểm | Mỗi FR của đợt có ít nhất 1 TSK và tỷ lệ phủ thiết kế bằng 100,0 % khi duyệt |
+| TSK | Mã; mô tả; lớp; mốc; CMP; FR liên quan; DEF liên quan; mục thiết kế phải hiện thực; TSK phụ thuộc; các bước thực hiện; điều kiện hoàn thành; trạng thái; dấu cần rà lại và nguyên nhân; nhánh; số lần trả lại | Ít nhất 1 FR hoặc 1 DEF; đúng 1 lớp; ít nhất 1 bước thực hiện khi duyệt |
+| Bước thực hiện | TSK; số thứ tự; việc làm; tệp dự kiến tạo hoặc sửa; mã BR mà test phải ghi; cách kiểm tra bước xong | Số thứ tự từ 1, liên tục trong một TSK; tệp dự kiến nằm ngoài `docs` và `.sdlc` |
+| Bản sửa đổi kế hoạch | Kế hoạch; số bản; lý do; người mở; thời điểm mở; người duyệt; thời điểm duyệt; danh sách TSK thêm, sửa, bỏ | Tối đa 1 bản chưa duyệt cho mỗi kế hoạch |
+| Mục thiết kế để lại | Kế hoạch; mục thiết kế; lý do | Lý do từ 10 đến 1.000 ký tự |
 | Gói ngữ cảnh | TSK; danh sách mục (tài liệu, mục, mã commit); mục do người dùng thêm, bớt | |
 | Thay đổi mã | TSK; commit; tệp đã đổi; mã FR, DEF, BR ghi trong commit và trong test | |
 | Kết quả kiểm tra của TSK | TSK; loại kiểm tra; công cụ; kết quả (đạt, không đạt, không chạy được); phát hiện (mức, vị trí, mô tả) | |
@@ -161,13 +182,18 @@ BR-S5-01 đến BR-S5-07 giữ nguyên mã và nội dung ở mục 6 của BRD-
 ```mermaid
 stateDiagram-v2
     [*] --> Moi
-    Moi --> SanSang: Kế hoạch được duyệt
+    Moi --> SanSang: Kế hoạch hoặc bản sửa đổi được duyệt
     SanSang --> DangLam: Giao việc
     DangLam --> ChoNhan: Tác tử xong, đã có kết quả kiểm tra và review
     ChoNhan --> DangLam: Trả lại kèm lý do
     ChoNhan --> DaNhan: Lập trình viên nhận, gộp nhánh thành công
     Moi --> KhongApDung: Bị gộp hoặc bị bỏ trước khi duyệt
+    SanSang --> KhongApDung: Bị gộp hoặc bị bỏ trong bản sửa đổi được duyệt
 ```
+
+"Cần rà lại" (FR-S5-22) là một dấu trên TSK, không phải một trạng thái: TSK giữ trạng thái đang có, và không giao được cho tới khi dấu được gỡ.
+
+Trạng thái của kế hoạch: Chưa duyệt, sang Đã duyệt khi trưởng nhóm kỹ thuật duyệt; Đã duyệt sang Đang sửa đổi khi mở bản sửa đổi; Đang sửa đổi về Đã duyệt khi bản sửa đổi được duyệt hoặc bị hủy. Khi bản sửa đổi bị hủy, kế hoạch giữ nội dung và số bản trước đó.
 
 ## 7. Màn hình
 
@@ -177,12 +203,35 @@ Giai đoạn 5 dùng chung SCR-06, SCR-10, SCR-11, SCR-22 của SRS-00.
 
 | Mã | Tên | Mục đích và nội dung chính | FR | Quyền |
 |---|---|---|---|---|
-| SCR-53 | Kế hoạch và bảng TSK | Chọn FR của đợt; bảng TSK với CMP, FR, phụ thuộc, trạng thái; sửa, gộp, tách, sắp lại; FR chưa có TSK; nút duyệt | FR-S5-01, FR-S5-02, FR-S5-17 | Sửa, duyệt: Người soạn giữ vai trò Trưởng nhóm kỹ thuật |
-| SCR-54 | Chi tiết TSK | Trạng thái; gói ngữ cảnh; tiến độ tác tử; thay đổi mã theo tệp; kết quả từng kiểm tra; điểm gắn cờ; nút giao việc, dừng, nhận, trả lại, tạo CR | FR-S5-03, FR-S5-04, FR-S5-11, FR-S5-13, FR-S5-15 | Thao tác: Người soạn |
+| SCR-53 | Kế hoạch triển khai chi tiết và bảng TSK | Chọn FR của đợt; phần tổng quan (cách tiếp cận, thứ tự xây theo lớp, mốc, rủi ro, số bản, mã commit cơ sở); bảng TSK với lớp, mốc, CMP, FR, phụ thuộc, số bước, trạng thái, dấu cần rà lại, cảnh báo cỡ; sửa, gộp, tách, sắp lại TSK và sửa bước thực hiện; bảng phủ thiết kế với mục chưa phủ và mục để lại; FR chưa có TSK; tiến độ theo lớp và theo mốc; danh sách bản sửa đổi; nút duyệt, nút mở bản sửa đổi | FR-S5-01, FR-S5-02, FR-S5-17 đến 21, FR-S5-23 | Sửa, duyệt, mở bản sửa đổi: Người soạn giữ vai trò Trưởng nhóm kỹ thuật |
+| SCR-54 | Chi tiết TSK | Trạng thái; các bước thực hiện; mục thiết kế phải hiện thực; dấu cần rà lại kèm nguyên nhân; gói ngữ cảnh; tiến độ tác tử; thay đổi mã theo tệp, đánh dấu tệp ngoài danh sách dự kiến; kết quả từng kiểm tra; điểm gắn cờ; nút giao việc, dừng, nhận, trả lại, tạo CR, xác nhận đã rà | FR-S5-03, FR-S5-04, FR-S5-11, FR-S5-13, FR-S5-15, FR-S5-19, FR-S5-22 | Thao tác: Người soạn |
 | SCR-55 | Truy vết FR tới mã nguồn | Mỗi FR: TSK, tệp mã nguồn đã đổi, unit test; mỗi BR: unit test ghi mã BR | FR-S5-12 | Mọi quyền |
 | SCR-56 | Cấu hình công cụ kiểm tra | Biểu mẫu ở mục 7.2 cho từng loại kiểm tra | FR-S5-10 | Quản trị dự án |
 
 ### 7.2. Bảng trường của màn hình nhập liệu
+
+SCR-53 Kế hoạch triển khai chi tiết, phần tổng quan, mục để lại và bản sửa đổi:
+
+| STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
+|---|---|---|---|---|---|
+| 1 | Cách tiếp cận | Văn bản nhiều dòng | M | Do tác tử lập kế hoạch soạn | 50 đến 10.000 ký tự: ERR-S5-08 |
+| 2 | Thứ tự xây theo lớp | Danh sách sắp lại được | M | Cơ sở dữ liệu, backend, API, frontend, tích hợp, khác | Có đủ mọi lớp đang có TSK (BR-S5-25) |
+| 3 | Mốc | Danh sách tên | O | (trống) | Mỗi tên 1 đến 100 ký tự, không trùng trong kế hoạch |
+| 4 | Rủi ro và giả định | Văn bản nhiều dòng | O | Do tác tử lập kế hoạch soạn | Tối đa 10.000 ký tự |
+| 5 | Lý do để lại | Văn bản | M khi ghi một mục thiết kế là để lại | (trống) | 10 đến 1.000 ký tự: ERR-S5-08 |
+| 6 | Lý do sửa đổi | Văn bản nhiều dòng | M khi mở bản sửa đổi | (trống) | 10 đến 5.000 ký tự: ERR-S5-10 |
+
+SCR-53 Kế hoạch triển khai chi tiết, một TSK và các bước thực hiện của nó (bổ sung cho các trường mô tả, CMP, FR, phụ thuộc, điều kiện hoàn thành đã có):
+
+| STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
+|---|---|---|---|---|---|
+| 1 | Lớp | Chọn một | M | Do tác tử lập kế hoạch đặt | Một trong 6 lớp của BR-S5-25: ERR-S5-08 |
+| 2 | Mốc | Chọn một | O | (trống) | Một mốc đã khai báo ở phần tổng quan |
+| 3 | Mục thiết kế phải hiện thực | Chọn nhiều | O | Do tác tử lập kế hoạch đặt | Thực thể, điểm cuối, SCR, API-nn tồn tại trong SRS và DDD |
+| 4 | Bước: việc làm | Văn bản nhiều dòng | M | Do tác tử lập kế hoạch soạn | 10 đến 2.000 ký tự; mỗi TSK ít nhất 1 bước: ERR-S5-08 |
+| 5 | Bước: tệp dự kiến | Danh sách đường dẫn | O | (trống) | Đường dẫn tương đối trong repo, ngoài `docs` và `.sdlc` |
+| 6 | Bước: mã BR của test | Chọn nhiều | O | (trống) | BR tồn tại và được một FR của TSK tham chiếu |
+| 7 | Bước: cách kiểm tra xong | Văn bản | M | (trống) | 1 đến 500 ký tự |
 
 SCR-54 Chi tiết TSK, phần trả lại:
 
@@ -207,8 +256,8 @@ SCR-56 Cấu hình công cụ kiểm tra (lặp cho từng loại: build, unit t
 | Mục | Nội dung |
 |---|---|
 | Mục đích | Giao một TSK cho tác tử code chạy trên Claude |
-| FR liên quan | FR-S5-04, FR-S5-05, FR-S5-07, FR-S5-16 |
-| Đầu vào | Mô tả TSK và điều kiện hoàn thành; gói ngữ cảnh; nhánh của TSK; quy ước commit; lý do trả lại của lần trước nếu có |
+| FR liên quan | FR-S5-04, FR-S5-05, FR-S5-07, FR-S5-16, FR-S5-19 |
+| Đầu vào | Mô tả TSK và điều kiện hoàn thành; các bước thực hiện của TSK; gói ngữ cảnh; nhánh của TSK; quy ước commit; lý do trả lại của lần trước nếu có |
 | Đầu ra | Trạng thái (hoàn thành, bị dừng, lỗi); danh sách commit trên nhánh của TSK; diễn biến từng bước; lượng sử dụng |
 | Ràng buộc | Tác tử chỉ ghi vào nhánh của TSK. Tác tử không có quyền gộp vào nhánh chính (BR-S5-05). Tác tử không nhận thông tin bí mật của môi trường. Sửa tài liệu đã ký bị phát hiện theo BR-COR-04 |
 | Thời gian chờ, gọi lại, mã lỗi | Như API-01 |
@@ -239,6 +288,9 @@ Công cụ tác tử code cụ thể chờ TSD (Open item 36).
 | ERR-S5-05 | Công cụ kiểm tra chưa cấu hình, không chạy được hoặc quá thời gian chờ | Kiểm tra không chạy được, kèm loại kiểm tra | Ghi kết quả "không chạy được" | Kiểm tra cấu hình trên SCR-56 | SCR-54, SCR-10 |
 | ERR-S5-06 | Nhận TSK khi còn kiểm tra loại Chặn không đạt | Còn kiểm tra chưa đạt | Không gộp nhánh | Trả lại TSK hoặc sửa mã | SCR-54 |
 | ERR-S5-07 | Duyệt kế hoạch khi có FR của đợt chưa có TSK, hoặc phụ thuộc tạo thành vòng | Kế hoạch chưa hợp lệ, kèm danh sách FR hoặc TSK | Không duyệt | Bổ sung TSK hoặc sửa phụ thuộc | SCR-53 |
+| ERR-S5-08 | Duyệt kế hoạch hoặc bản sửa đổi khi còn mục thiết kế chưa phủ, còn TSK thiếu lớp hoặc thiếu bước thực hiện, hoặc một trường của phần tổng quan, mục để lại sai độ dài | Kế hoạch chưa đủ chi tiết, kèm danh sách mục thiết kế, TSK hoặc trường | Không duyệt | Thêm TSK, ghi mục để lại kèm lý do, hoặc bổ sung bước thực hiện | SCR-53 |
+| ERR-S5-09 | Giao TSK đang mang dấu cần rà lại, không có bước thực hiện, hoặc nằm trong bản sửa đổi chưa duyệt | Công việc cần được rà lại trước khi giao, kèm nguyên nhân | Không giao việc | Xác nhận đã rà trên SCR-54, hoặc duyệt bản sửa đổi trên SCR-53 | SCR-54 |
+| ERR-S5-10 | Mở bản sửa đổi không có lý do, hoặc khi kế hoạch đã có bản sửa đổi chưa duyệt, hoặc sửa một TSK ở Đã nhận | Không mở hoặc không lưu được bản sửa đổi, kèm nguyên nhân | Không đổi kế hoạch | Nhập lý do; duyệt hoặc hủy bản sửa đổi đang mở | SCR-53 |
 
 ## 10. Cổng 5
 
@@ -259,7 +311,9 @@ Ngoài CHK-COR-01 đến CHK-COR-11:
 | CHK-S5-09 | Chặn | Mọi BR được các FR của đợt tham chiếu | Mỗi BR có ít nhất một unit test ghi mã BR | Mã BR |
 | CHK-S5-10 | Gắn cờ | Thay đổi mã của đợt | Không có thay đổi bỏ qua, vô hiệu hóa hoặc xóa một test đang có (BR-S5-06) | Commit, tệp test, loại thay đổi |
 | CHK-S5-11 | Gắn cờ | Thay đổi mã của từng TSK | Tác tử review đánh giá thay đổi nằm trong phạm vi của TSK | Mã TSK, tệp ngoài phạm vi |
-| CHK-S5-12 | Thống kê | Đợt | (không có điều kiện đạt) | Tỷ lệ phủ mã của unit test do công cụ báo; số TSK; số lần trả lại |
+| CHK-S5-12 | Thống kê | Đợt | (không có điều kiện đạt) | Tỷ lệ phủ mã của unit test do công cụ báo; số TSK; số lần trả lại; số bản sửa đổi của kế hoạch; số mục thiết kế để lại |
+| CHK-S5-13 | Chặn | Mọi mục thiết kế của đợt theo BR-S5-26 | Mỗi mục có ít nhất một TSK ở Đã nhận khai báo mục đó, hoặc được ghi để lại kèm lý do (BR-S5-09); kế hoạch ở Đã duyệt, không có bản sửa đổi chưa duyệt | Mục thiết kế, loại mục |
+| CHK-S5-14 | Gắn cờ | Thay đổi mã của từng TSK và tệp dự kiến trong các bước thực hiện của TSK đó | Mọi tệp đã đổi nằm trong danh sách tệp dự kiến; TSK không khai báo tệp dự kiến nào thì không xét | Mã TSK, tệp ngoài danh sách |
 
 ## 11. Tiêu chí chấp nhận
 
@@ -272,6 +326,9 @@ Ngoài CHK-COR-01 đến CHK-COR-11:
 | 5 | Nhận một TSK có unit test không đạt bị từ chối với ERR-S5-06; nhánh chính không đổi | BR-S5-23, FR-S5-15 |
 | 6 | Một commit chỉ đổi tệp trong `docs` không bị CHK-S5-01 tính là vi phạm; commit đổi cả `docs` và mã nguồn mà thiếu mã TSK thì bị tính | BR-S5-21 |
 | 7 | TSK sửa một DEF mà không có test ghi mã DEF không nhận được | FR-S5-16, BR-S5-07 |
+| 8 | Kế hoạch của dự án mẫu có cài sẵn 1 điểm cuối API và 1 màn hình không có TSK nào khai báo bị từ chối duyệt với ERR-S5-08, kèm đúng 2 mục chưa phủ; sau khi thêm 1 TSK và ghi 1 mục để lại kèm lý do thì duyệt được | FR-S5-20, BR-S5-26 |
+| 9 | Một TSK không có bước thực hiện không giao được (ERR-S5-09). Với TSK có bước thực hiện, đầu vào của tác tử code chứa đủ các bước theo đúng thứ tự | FR-S5-19, BR-S5-08 |
+| 10 | Sau khi duyệt một bản sửa đổi thêm 1 TSK, số bản của kế hoạch tăng đúng 1, TSK mới ở Sẵn sàng, các TSK Đã nhận không đổi. Một CR được duyệt trên một FR của đợt làm các TSK chưa nhận tham chiếu FR đó mang dấu cần rà lại và không giao được | FR-S5-21, FR-S5-22 |
 
 Trên dự án mẫu, mã nguồn của chính SDLC Studio được viết qua giai đoạn này kể từ khi giai đoạn này dùng được.
 
@@ -294,10 +351,15 @@ Trên dự án mẫu, mã nguồn của chính SDLC Studio được viết qua g
 | BRQ-S5-22 | BRQ-S5-02 | FR-S5-12 |
 | BRQ-S5-23 | BRQ-S5-01 | FR-S5-13 |
 | BRQ-S5-24 | BRQ-S5-01 | FR-S5-14 |
+| BRQ-S5-25 | BRQ-S5-01 | FR-S5-18 |
+| BRQ-S5-26 | BRQ-S5-01 | FR-S5-19 |
+| BRQ-S5-27 | BRQ-S5-01 | FR-S5-20 |
+| BRQ-S5-28 | BRQ-S5-01 | FR-S5-21, FR-S5-22 |
+| BRQ-S5-29 | BRQ-S5-01 | FR-S5-23 |
 
-14 trên 14 yêu cầu chi tiết của BRD-05 có FR đáp ứng.
+19 trên 19 yêu cầu chi tiết của BRD-05 có FR đáp ứng.
 <!-- TRACE:END -->
 
 ## 13. Open item liên quan
 
-Xem mục 12 của SRS tổng quan: Open item 36, 37, 38, 48.
+Xem mục 12 của SRS tổng quan: Open item 36, 37, 38, 48, 58.

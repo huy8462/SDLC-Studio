@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | TSD-ADR |
-| Phiên bản | 0.1 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026 |
+| Phiên bản | 0.2 |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 thêm ADR-023 theo yêu cầu thay đổi số 3, chờ chủ sản phẩm ký phần thay đổi |
 | Ngày lập | 29/11/2026 |
-| Tài liệu cha | [TSD SDLC Studio](TSD-SDLC-Studio.md) bản 0.1 |
+| Tài liệu cha | [TSD SDLC Studio](TSD-SDLC-Studio.md) bản 0.2 |
 | SRS nguồn | [SRS tổng quan](../SRS/SRS-SDLC-Studio-tong-quan.md) bản 0.2 và SRS-00 đến SRS-08 (đã ký 28/11/2026) |
 
 ## Bảng ghi nhận thay đổi
@@ -14,6 +14,7 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên gồm ADR-001 đến ADR-022 | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
+| 0.1 | 29/11/2026 | Bảng danh sách, ADR-023 | Thêm ADR-023 về kế hoạch triển khai chi tiết của giai đoạn 5. ADR-001 đến ADR-022 không đổi | Yêu cầu thay đổi số 3; SRS-05 bản 0.2 | 0.2 |
 
 ## Cách đọc
 
@@ -48,6 +49,7 @@ Trong bản 0.1, mọi ADR ở trạng thái Đề xuất. Khi chủ sản phẩ
 | ADR-020 | Người dùng cục bộ, phiên làm việc trên máy cài đặt và phân quyền trong lõi | Đề xuất | NFR-14, NFR-15 | 23 |
 | ADR-021 | Lưu vết và nhật ký gọi mô hình dạng tệp chỉ ghi thêm | Đề xuất | NFR-01, NFR-06, NFR-15 | |
 | ADR-022 | Giấy phép Apache-2.0 và chính sách giấy phép của thành phần bên thứ ba | Đề xuất | NFR-02, NFR-07, NFR-08 | 16 |
+| ADR-023 | Kế hoạch triển khai chi tiết: dữ liệu có cấu trúc, lập trước cho cả đợt, bước thực hiện là đầu vào của tác tử code | Đề xuất | NFR-11, NFR-12, NFR-19, NFR-20 | 58 |
 
 ---
 
@@ -292,3 +294,14 @@ Trong bản 0.1, mọi ADR ở trạng thái Đề xuất. Khi chủ sản phẩ
 | Phương án đã loại | MIT: ngắn hơn nhưng không có điều khoản cấp quyền sáng chế. AGPL-3.0: ngăn bên khác đóng mã khi cung cấp dịch vụ, nhưng cản trở việc dùng trong ngân hàng, là nhóm người dùng kế tiếp |
 | Hệ quả | Tệp NOTICE liệt kê thành phần Apache-2.0 và MPL-2.0. Claude Code không được đóng gói cùng; tài liệu cài đặt hướng dẫn người dùng tự cài |
 | NFR liên quan | NFR-02, NFR-07, NFR-08 |
+
+## ADR-023. Kế hoạch triển khai chi tiết: dữ liệu có cấu trúc, lập trước cho cả đợt, bước thực hiện là đầu vào của tác tử code
+
+| Mục | Nội dung |
+|---|---|
+| Trạng thái | Đề xuất |
+| Bối cảnh | Yêu cầu thay đổi số 3: FR-S5-18 đến FR-S5-23. Ở bản 0.1, kế hoạch công việc chỉ có danh sách FR và các TSK; cách làm từng TSK do tác tử code tự quyết trong phiên (ADR-007). Kế hoạch phải kiểm được bằng máy (bảng phủ thiết kế, CHK-S5-13, CHK-S5-14), sửa được sau khi duyệt, và dựng lại được từ repo (NFR-20) |
+| Quyết định | Kế hoạch triển khai chi tiết là dữ liệu có cấu trúc trong `.sdlc/stages/S5/`: tệp kế hoạch của đợt giữ phần tổng quan, mã commit cơ sở, mục để lại và các bản sửa đổi; mỗi tệp TSK giữ lớp, mục thiết kế phải hiện thực và các bước thực hiện. Tác tử `plan` soạn toàn bộ trong một lần chạy cho cả đợt, trước khi giao TSK đầu tiên; con người sửa và duyệt. Bảng phủ thiết kế, tiến độ và bản đọc Markdown được tính từ dữ liệu này, không lưu thành nguồn thứ hai. Các bước thực hiện của TSK được đưa vào đầu vào của tác tử `code` cùng gói ngữ cảnh; chúng là hướng dẫn, còn điều kiện nhận TSK vẫn là các kiểm tra của BR-S5-23. Bản sửa đổi được soạn trong một tệp nháp và chỉ ghi vào tệp kế hoạch, tệp TSK khi được duyệt, trong một commit (NFR-12) |
+| Phương án đã loại | Giữ như bản 0.1, để tác tử code tự lập kế hoạch trong phiên: người duyệt không thấy cách làm trước khi mã được viết, và không có dữ liệu để kiểm kế hoạch có phủ đủ màn hình, điểm cuối, thực thể hay không. Kế hoạch là một tệp Markdown tự do do tác tử viết: dễ đọc nhưng máy kiểm không tính được độ phủ một cách tất định (NFR-11). Lập bước thực hiện ngay trước khi giao từng TSK: bước sát với mã hiện có hơn, nhưng không duyệt được cả đợt một lần và không tính được độ phủ trước khi bắt đầu; nhu cầu này được đáp ứng bằng bản sửa đổi |
+| Hệ quả | Lược đồ của `plan.json`, `WorkPlan` và `Task` lớn hơn; tác tử `plan` chạy lâu hơn và dùng nhiều lượng sử dụng hơn. Bước thực hiện lập sớm có thể lỗi thời: xử lý bằng bản sửa đổi (FR-S5-21) và dấu cần rà lại (FR-S5-22). Kế hoạch triển khai chi tiết của Pha 0 đến Pha 2 của chính SDLC Studio được lập ngoài sản phẩm theo đúng lược đồ này, để nạp lại được khi giai đoạn 5 dùng được |
+| NFR liên quan | NFR-11, NFR-12, NFR-19, NFR-20 |

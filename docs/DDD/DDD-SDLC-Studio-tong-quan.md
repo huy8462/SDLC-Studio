@@ -5,12 +5,12 @@ Tài liệu thiết kế chi tiết (Detail Design Document)
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-SDLC-STUDIO |
-| Phiên bản | 0.1 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026 |
+| Phiên bản | 0.2 |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 cập nhật số lượng theo yêu cầu thay đổi số 3, chờ chủ sản phẩm ký phần thay đổi |
 | Ngày lập | 29/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
-| Tài liệu đầu vào | [TSD SDLC Studio](../TSD/TSD-SDLC-Studio.md) bản 0.1; [Sổ ADR](../TSD/TSD-ADR.md); bộ SRS đã ký 28/11/2026 |
+| Tài liệu đầu vào | [TSD SDLC Studio](../TSD/TSD-SDLC-Studio.md) bản 0.2; [Sổ ADR](../TSD/TSD-ADR.md); bộ SRS đã ký 28/11/2026 |
 | Tài liệu con | [DDD-00](DDD-00-loi-va-nen-tang-web.md) đến [DDD-08](DDD-08-tai-lieu-van-hanh-va-huong-dan-su-dung.md); [openapi.yaml](api/openapi.yaml); [integrations.yaml](api/integrations.yaml) |
 
 ## Bảng ghi nhận thay đổi
@@ -18,6 +18,7 @@ Tài liệu thiết kế chi tiết (Detail Design Document)
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
+| 0.1 | 29/11/2026 | Mục 1.2 | Yêu cầu thay đổi số 3: DDD-05 lên bản 0.2, thêm sơ đồ tuần tự của UC-15.5; tổng số sơ đồ tuần tự từ 67 lên 68. Các quy ước chung không đổi | SRS-05 bản 0.2 | 0.2 |
 
 ## 1. Mục đích, phạm vi và cách đọc
 
@@ -35,14 +36,14 @@ Bộ DDD nêu thiết kế đủ chi tiết để giai đoạn 5 tách thành TS
 | [DDD-02](DDD-02-phan-tich-nghiep-vu-va-srs.md) | CMP-22 | SRS-02 | 5 |
 | [DDD-03](DDD-03-danh-gia-ky-thuat-tsd-ddd.md) | CMP-23 | SRS-03 | 5 |
 | [DDD-04](DDD-04-thiet-ke-ui-ux-va-prototype.md) | CMP-24 | SRS-04 | 5 |
-| [DDD-05](DDD-05-lap-trinh.md) | CMP-25 | SRS-05 | 4 |
+| [DDD-05](DDD-05-lap-trinh.md) | CMP-25 | SRS-05 | 5 |
 | [DDD-06](DDD-06-kiem-thu-sit-uat.md) | CMP-26 | SRS-06 | 6 |
 | [DDD-07](DDD-07-ha-tang-performance-pentest-go-live.md) | CMP-27 | SRS-07 | 6 |
 | [DDD-08](DDD-08-tai-lieu-van-hanh-va-huong-dan-su-dung.md) | CMP-28 | SRS-08 | 5 |
 | [api/openapi.yaml](api/openapi.yaml) | Giao diện giữa trình duyệt và máy chủ; lược đồ của mọi thực thể | Mục 7 của các SRS | |
 | [api/integrations.yaml](api/integrations.yaml) | Hợp đồng của API-01 đến API-13 | Mục 8 của các SRS | |
 
-Tổng cộng 67 sơ đồ tuần tự cho 67 UC của bộ SRS (CHK-S3-08).
+Tổng cộng 68 sơ đồ tuần tự cho 68 UC của bộ SRS (CHK-S3-08).
 
 ### 1.3. Phần sinh tự động
 

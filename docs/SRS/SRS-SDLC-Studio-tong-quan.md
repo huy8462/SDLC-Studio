@@ -5,8 +5,8 @@ Tài liệu đặc tả yêu cầu phần mềm (Software Requirement Specificat
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-SDLC-STUDIO |
-| Phiên bản | 0.3 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.4 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chờ chủ sản phẩm ký phần thay đổi |
 | Ngày lập | 28/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -21,6 +21,7 @@ Tài liệu đặc tả yêu cầu phần mềm (Software Requirement Specificat
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ bộ BRD | Chủ sản phẩm yêu cầu viết SRS tổng quan và các SRS chi tiết | 0.1 |
 | 0.1 | 28/11/2026 | Mục 2, 3.1, 12, Phụ lục A | Chuyển Open item 50, 51, 52 thành quyết định đã chốt; ghi nhận bộ BRD đã được ký và quy tắc ký tài liệu trước khi lập tài liệu giai đoạn kế tiếp (Open item 49); ghi nhận FR-S7-21 dẫn thẳng về BRQ-S7-05 đã được chốt | Chủ sản phẩm chốt ngày 28/11/2026 | 0.2 |
 | 0.2 | 29/11/2026 | Mục 12 (Open item 24) | Đóng Open item 24: gói thuê bao dùng được khi hệ thống chạy Claude Code nguyên bản và không lưu thông tin đăng nhập thuê bao; SRS-00 lên bản 0.3 (FR-AIC-01, FR-AIC-03, SCR-20, API-01, FR-DOC-07) | Hai đề xuất ở mục 11 của TSD, chủ sản phẩm duyệt ngày 29/11/2026 | 0.3 |
+| 0.3 | 29/11/2026 | Mục 1.1, 4.1, 5.1, 8.1, 12, 13, Phụ lục A | Yêu cầu thay đổi số 3: SRS-05 lên bản 0.2 (thêm FR-S5-18 đến FR-S5-23, UC-15.5, BR-S5-25 đến 27, ERR-S5-08 đến 10; BRD-05 bản 1.1 thêm BRQ-S5-25 đến 29, BR-S5-08, BR-S5-09, CHK-S5-13, CHK-S5-14). Cập nhật số lượng, dòng truy vết của BRQ-S5-01, tên SCR-53; thêm Open item 58 | Chủ sản phẩm yêu cầu bổ sung kế hoạch triển khai chi tiết ở giai đoạn 5 | 0.4 |
 
 ## Cách đọc tài liệu
 
@@ -42,7 +43,7 @@ Trong bộ SRS, chữ "giai đoạn" luôn chỉ 8 giai đoạn SDLC mà sản p
 
 ### 1.1. Mục đích
 
-Tài liệu đặc tả những gì phần mềm SDLC Studio phải làm để đáp ứng 41 yêu cầu nghiệp vụ mức cao và 148 yêu cầu nghiệp vụ chi tiết của bộ BRD. Người đọc: chủ sản phẩm (duyệt), người lập TSD và DDD (giai đoạn 3), người thiết kế giao diện (giai đoạn 4), người lập trình và kiểm thử (giai đoạn 5, 6). Vì dự án mẫu là chính SDLC Studio (quyết định 14), bộ SRS này cũng là sản phẩm đầu tiên của giai đoạn 2 và là đầu vào của bộ đề đánh giá.
+Tài liệu đặc tả những gì phần mềm SDLC Studio phải làm để đáp ứng 41 yêu cầu nghiệp vụ mức cao và 153 yêu cầu nghiệp vụ chi tiết của bộ BRD. Người đọc: chủ sản phẩm (duyệt), người lập TSD và DDD (giai đoạn 3), người thiết kế giao diện (giai đoạn 4), người lập trình và kiểm thử (giai đoạn 5, 6). Vì dự án mẫu là chính SDLC Studio (quyết định 14), bộ SRS này cũng là sản phẩm đầu tiên của giai đoạn 2 và là đầu vào của bộ đề đánh giá.
 
 ### 1.2. Bối cảnh nghiệp vụ
 
@@ -248,8 +249,8 @@ Theo mục 3.3 của BRD-00 và quy ước của bộ skill SRS. Quy định ri�
 | Loại | Định dạng | Nhóm dùng trong bộ SRS |
 |---|---|---|
 | FR | FR-<NHÓM>-nn | Lõi: PRJ (dự án, người dùng), DOC (tài liệu, hệ mã), TRC (truy vết), GAT (cổng, review, ký), PUB (xuất bản, song ngữ, gói miền), CHG (yêu cầu thay đổi), AIC (kết nối Claude, tác tử, chi phí), EVL (bộ đề đánh giá). Giai đoạn: S1 đến S8, cùng tên nhóm với BRQ |
-| BR | BR-<NHÓM>-nn | Giữ nguyên mã và nội dung 59 quy tắc của bộ BRD (BR-COR-01 đến 09, BR-S1 đến BR-S8). Quy tắc SRS bổ sung đánh từ 21 trong cùng nhóm |
-| CHK | CHK-<NHÓM>-nn | Giữ nguyên 100 kiểm tra của bộ BRD. SRS đặc tả dữ liệu vào và điều kiện đạt của từng kiểm tra, không đổi mã |
+| BR | BR-<NHÓM>-nn | Giữ nguyên mã và nội dung 61 quy tắc của bộ BRD (BR-COR-01 đến 09, BR-S1 đến BR-S8). Quy tắc SRS bổ sung đánh từ 21 trong cùng nhóm |
+| CHK | CHK-<NHÓM>-nn | Giữ nguyên 102 kiểm tra của bộ BRD. SRS đặc tả dữ liệu vào và điều kiện đạt của từng kiểm tra, không đổi mã |
 | NFR | NFR-nn | NFR-01 đến NFR-08 giữ mã của BRD tổng quan, bổ sung chỉ tiêu đo. NFR mới đánh từ NFR-09 |
 | UC | UC-<chức năng>.<thứ tự> | Số chức năng theo mục 5: 1 đến 8 là lõi; 11 đến 18 là giai đoạn 1 đến 8; số 9 và 10 để dành |
 | SCR | SCR-nn | Đánh liên tục trong cả bộ: SCR-01 đến SCR-23 lõi; SCR-25 đến SCR-80 các giai đoạn (mục 8.1). Số 24, 30, 38 để dành |
@@ -295,7 +296,7 @@ flowchart LR
 | 12 | Giai đoạn 2: phân tích nghiệp vụ và SRS | UC-12.1 đến UC-12.5 | SRS-02 | 1 |
 | 13 | Giai đoạn 3: TSD và DDD | UC-13.1 đến UC-13.5 | SRS-03 | 2 |
 | 14 | Giai đoạn 4: UI/UX và prototype | UC-14.1 đến UC-14.5 | SRS-04 | 2 |
-| 15 | Giai đoạn 5: lập trình | UC-15.1 đến UC-15.4 | SRS-05 | 3 |
+| 15 | Giai đoạn 5: kế hoạch triển khai chi tiết và lập trình | UC-15.1 đến UC-15.5 | SRS-05 | 3 |
 | 16 | Giai đoạn 6: test case, SIT, UAT | UC-16.1 đến UC-16.6 | SRS-06 | 2, 3 |
 | 17 | Giai đoạn 7: hạ tầng, hiệu năng, bảo mật, go-live | UC-17.1 đến UC-17.6 | SRS-07 | 4 |
 | 18 | Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng | UC-18.1 đến UC-18.5 | SRS-08 | 4 |
@@ -360,7 +361,7 @@ NFR-01 đến NFR-08 lấy từ mục 8 của BRD tổng quan, bổ sung chỉ t
 | SRS-02 | SCR-31 đến SCR-37 | 7 | Đánh giá BRD và hỏi đáp; phạm vi và danh sách chức năng; bảng FR, BR, NFR; màn hình và wireframe; bảng API và mã lỗi; sơ đồ; từ mơ hồ và ví dụ số |
 | SRS-03 | SCR-39 đến SCR-46 | 8 | Ràng buộc kỹ thuật; so sánh phương án; ADR; sơ đồ kiến trúc và CMP; bảng gán FR, NFR vào CMP; mô hình dữ liệu; đặc tả API và đối chiếu; mô hình mối đe dọa |
 | SRS-04 | SCR-47 đến SCR-52 | 6 | Bộ quy chuẩn giao diện; luồng màn hình; danh sách SCR và trạng thái thiết kế; prototype và nhận xét; thư viện ảnh chụp; kết quả khả năng truy cập |
-| SRS-05 | SCR-53 đến SCR-56 | 4 | Kế hoạch và bảng TSK; chi tiết TSK; truy vết FR tới mã nguồn; cấu hình công cụ kiểm tra |
+| SRS-05 | SCR-53 đến SCR-56 | 4 | Kế hoạch triển khai chi tiết và bảng TSK; chi tiết TSK; truy vết FR tới mã nguồn; cấu hình công cụ kiểm tra |
 | SRS-06 | SCR-57 đến SCR-64 | 8 | Kế hoạch kiểm thử; bảng test case; ma trận độ phủ; đợt chạy SIT; nhập kết quả thủ công; sổ lỗi và DEF; phiên UAT; biên bản nghiệm thu |
 | SRS-07 | SCR-65 đến SCR-73 | 9 | Môi trường và hạ tầng; quy trình triển khai; hiệu năng theo NFR; văn bản cho phép pentest; phát hiện bảo mật; checklist go-live; rollback; gói bằng chứng; bản phát hành |
 | SRS-08 | SCR-74 đến SCR-80 | 7 | Tài liệu vận hành; cảnh báo và mục xử lý; chạy thử runbook; hướng dẫn sử dụng; thư viện ảnh theo bản build; release notes; mục cần cập nhật |
@@ -490,6 +491,7 @@ Open item 15 và 16 giữ số của BRD tổng quan. Từ 21 trở đi là củ
 | 50 | Thứ tự giữa cổng 7, cổng 8 và thời điểm tạo REL (mâu thuẫn trong BRD, Phụ lục A dòng 3) | Mới | Đã chốt ngày 28/11/2026: giai đoạn 8 mở sau cổng 6; cổng 8 ký trước cổng 7; REL tạo ở trạng thái Dự kiến khi mở giai đoạn 7 | BR-COR-25, FR-S7-13, SRS-08 | Đã chốt |
 | 51 | Phần thiết kế test của giai đoạn 6 mở trước cổng 5 (lệch với BR-COR-01, Phụ lục A dòng 2) | Mới | Đã chốt ngày 28/11/2026: mở khi cổng 2 Đã ký | BR-COR-25, SRS-06 | Đã chốt |
 | 52 | Ghi thời gian và lượng sử dụng từ Pha 1 thay vì Pha 3 (Phụ lục A dòng 4) | Mới | Đã chốt ngày 28/11/2026: ghi từ Pha 1; quy chi phí và báo cáo vẫn ở Pha 3 (chủ sản phẩm xác nhận lại cùng ngày) | FR-AIC-07 | Đã chốt |
+| 58 | Ngưỡng cảnh báo cỡ TSK (số bước thực hiện, số tệp dự kiến) và việc chỉ cảnh báo hay chặn duyệt kế hoạch. Số 53 đến 57 là Open item của TSD, ở mục 12.2 của TSD | 05-4 | Chỉ cảnh báo; ngưỡng hơn 10 bước hoặc hơn 15 tệp; đo lại ở dự án mẫu | BR-S5-27, SCR-53 | Pha 3 |
 
 ## 13. Truy vết BRQ mức cao tới FR
 
@@ -524,7 +526,7 @@ Bảng do script sinh từ cột "BRQ nguồn" của các bảng FR trong SRS-00
 | BRQ-S3-03 | BRQ-S3-16, BRQ-S3-19 | 2 | FR-S3-06, FR-S3-09 |
 | BRQ-S4-01 | BRQ-S4-11 đến 13, BRQ-S4-15, BRQ-S4-19 đến 21 | 9 | FR-S4-01 đến 03, FR-S4-05, FR-S4-09 đến 13 |
 | BRQ-S4-02 | BRQ-S4-14, BRQ-S4-16 đến 18 | 4 | FR-S4-04, FR-S4-06 đến 08 |
-| BRQ-S5-01 | BRQ-S5-11 đến 14, BRQ-S5-21, BRQ-S5-23, BRQ-S5-24 | 8 | FR-S5-01 đến 04, FR-S5-11, FR-S5-13, FR-S5-14, FR-S5-17 |
+| BRQ-S5-01 | BRQ-S5-11 đến 14, BRQ-S5-21, BRQ-S5-23 đến 29 | 14 | FR-S5-01 đến 04, FR-S5-11, FR-S5-13, FR-S5-14, FR-S5-17 đến 23 |
 | BRQ-S5-02 | BRQ-S5-15 đến 17, BRQ-S5-22 | 6 | FR-S5-05 đến 07, FR-S5-12, FR-S5-15, FR-S5-16 |
 | BRQ-S5-03 | BRQ-S5-18 đến 20 | 3 | FR-S5-08 đến 10 |
 | BRQ-S6-01 | BRQ-S6-11 đến 15 | 7 | FR-S6-01 đến 05, FR-S6-18, FR-S6-19 |
@@ -540,7 +542,7 @@ Bảng do script sinh từ cột "BRQ nguồn" của các bảng FR trong SRS-00
 | BRQ-S8-02 | BRQ-S8-15 đến 19, BRQ-S8-22 | 9 | FR-S8-05 đến 09, FR-S8-12, FR-S8-13, FR-S8-16, FR-S8-17 |
 | BRQ-S8-03 | BRQ-S8-14, BRQ-S8-21 | 3 | FR-S8-04, FR-S8-11, FR-S8-15 |
 
-41 yêu cầu mức cao, 148 yêu cầu chi tiết, 213 FR. Mọi yêu cầu mức cao và mọi yêu cầu chi tiết đều có ít nhất một FR.
+41 yêu cầu mức cao, 153 yêu cầu chi tiết, 219 FR. Mọi yêu cầu mức cao và mọi yêu cầu chi tiết đều có ít nhất một FR.
 <!-- TRACE-HIGH:END -->
 
 NFR-01 đến NFR-08 của BRD tổng quan giữ nguyên mã ở mục 7.
@@ -565,8 +567,8 @@ Kết luận: bộ BRD đủ để viết SRS. Không có điểm nào chặn. B
 | 6 | Truy vết yêu cầu mức cao | Thiếu | BRQ-S7-05 (điều kiện chặn của cổng 7) không có yêu cầu chi tiết nào ở BRD-07 ghi nó ở cột "Cha"; nội dung nằm ở CHK-S7-02, 04, 05, 07 | FR-S7-21 dẫn thẳng về BRQ-S7-05; nên thêm một BRQ chi tiết vào BRD-07 |
 | 7 | Mục tiêu đo được | Đạt | BO-01 đến BO-08 có chỉ số; ngưỡng chưa có thì ghi cách đặt | Giữ nguyên |
 | 8 | Phạm vi trong và ngoài | Đạt | Mục 5 của BRD tổng quan; mục 1 của từng BRD chi tiết | Mục 2 |
-| 9 | Yêu cầu có mã, ưu tiên, pha | Đạt | 41 BRQ mức cao, 148 BRQ chi tiết, mỗi BRQ có cha, ưu tiên, pha | Mỗi FR ghi BRQ nguồn |
-| 10 | Quy tắc nghiệp vụ | Đạt | 59 BR theo dạng KHI, THÌ, NGOẠI LỆ | Giữ mã, bổ sung công thức và ví dụ số (BR-COR-21 đến 24) |
+| 9 | Yêu cầu có mã, ưu tiên, pha | Đạt | 41 BRQ mức cao, 153 BRQ chi tiết, mỗi BRQ có cha, ưu tiên, pha | Mỗi FR ghi BRQ nguồn |
+| 10 | Quy tắc nghiệp vụ | Đạt | 61 BR theo dạng KHI, THÌ, NGOẠI LỆ | Giữ mã, bổ sung công thức và ví dụ số (BR-COR-21 đến 24) |
 | 11 | Phi chức năng | Thiếu con số | Mục 8 của BRD tổng quan ghi con số sẽ chốt ở SRS | Mục 7; Open item 25, 26, 33 |
 | 12 | Dữ liệu | Thiếu | BRD nêu khái niệm, chưa nêu thuộc tính | Mục 6 và mục 6 của từng SRS chi tiết |
 | 13 | Tiêu chí chấp nhận | Đạt | Mục 9 của từng BRD chi tiết, dạng lỗi cài sẵn và số vi phạm mong đợi | Chuyển thành tiêu chí chấp nhận có mã FR, CHK |

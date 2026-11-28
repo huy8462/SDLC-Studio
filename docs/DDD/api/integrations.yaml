@@ -7,7 +7,7 @@
 #   x-adr         ADR giải thích thuộc tính kỹ thuật
 #   errors        đúng tập mã ERR mà SRS ghi cho API đó
 # Lược đồ viết theo JSON Schema 2020-12. Tệp này viết tay; CHK-S3-03 và CHK-S3-04 đọc tệp này cùng openapi.yaml.
-contractVersion: 0.1.0
+contractVersion: 0.2.0
 schemaDialect: https://json-schema.org/draft/2020-12/schema
 
 definitions:
@@ -300,6 +300,7 @@ contracts:
           properties:
             task: {type: object, required: [code, description, doneCriteria], x-srs-field: Mô tả TSK và điều kiện hoàn thành, properties: {code: {type: string}, description: {type: string}, doneCriteria: {type: array, items: {type: string}}}}
             contextPack: {$ref: 'openapi.yaml#/components/schemas/ContextPack', x-srs-field: Gói ngữ cảnh}
+            steps: {type: array, x-srs-field: Các bước thực hiện của TSK, items: {$ref: 'openapi.yaml#/components/schemas/TaskStep'}}
             branch: {type: string, pattern: '^tsk/TSK-[0-9]{3,}$', x-srs-field: Nhánh của TSK}
             commitConvention: {type: string, x-srs-field: Quy ước commit, description: 'Mẫu: "<TSK>: <tóm tắt>" và dòng cuối "Refs: <FR, BR>"'}
             returnReason: {type: string, x-srs-field: Lý do trả lại của lần trước}

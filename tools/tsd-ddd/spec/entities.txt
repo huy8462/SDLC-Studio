@@ -473,25 +473,58 @@ status | enum[new, fixed, to_cr, wont_fix] | M | | Trạng thái
 crCode | string | O | Bắt buộc khi to_cr | Mã CR
 wontFixReason | string | O | Bắt buộc khi wont_fix (ERR-S4-03) | Lý do không sửa
 == DDD-05
-## WorkPlan | Kế hoạch công việc | `.sdlc/stages/S5/plans/<đợt>.yaml` | CMP-25 |
+## WorkPlan | Kế hoạch công việc | `.sdlc/stages/S5/plans/<đợt>.yaml` | CMP-25 | Là kế hoạch triển khai chi tiết của đợt (FR-S5-18).
 batch | string | M | Duy nhất | Đợt
 frCodes | list:code | M | Ít nhất 1 | FR của đợt
+defCodes | list:code | O | | DEF của đợt
+version | integer | M | Từ 1; tăng 1 mỗi bản sửa đổi được duyệt | Số bản của kế hoạch
+status | enum[draft, approved, revising] | M | | Chưa duyệt, Đã duyệt, Đang sửa đổi
+approach | text | M | 50..10.000 ký tự | Cách tiếp cận
+buildOrder | list:string | M | Giá trị của Task.layer; có đủ mọi lớp đang có TSK | Thứ tự xây theo lớp
+milestones | list:string | O | Mỗi tên 1..100 ký tự, không trùng | Các mốc
+risks | text | O | Tối đa 10.000 ký tự | Rủi ro và giả định
+baselineCommit | commit | M | | Mã commit cơ sở: commit của nhánh chính mà kế hoạch đã đối chiếu thiết kế gần nhất
+deferred | list:DeferredItem | O | | Mục thiết kế để lại
+revisions | list:PlanRevision | O | Tối đa 1 bản chưa duyệt | Các bản sửa đổi
 approvedBy | ref:User | O | | Người duyệt
 approvedAt | datetime | O | | Thời điểm duyệt
+## DeferredItem | Mục thiết kế để lại | Trong WorkPlan | CMP-25 |
+ref | string | M | Như một phần tử của Task.designRefs | Mục thiết kế
+reason | string | M | 10..1.000 ký tự (ERR-S5-08) | Lý do để lại
+## PlanRevision | Bản sửa đổi kế hoạch | Trong WorkPlan; nội dung đang soạn ở `.sdlc/stages/S5/plans/<đợt>.revision.yaml` | CMP-25 |
+number | integer | M | Bằng WorkPlan.version sau khi được duyệt | Số bản
+reason | text | M | 10..5.000 ký tự (ERR-S5-10) | Lý do sửa đổi
+openedBy | ref:User | M | | Người mở
+openedAt | datetime | M | | Thời điểm mở
+approvedBy | ref:User | O | | Người duyệt
+approvedAt | datetime | O | | Thời điểm duyệt
+changedTasks | list:code | M | | TSK thêm, sửa, bỏ
 ## Task | TSK | `.sdlc/stages/S5/tasks/TSK-<nnn>.yaml` | CMP-25 | Tầng TSK của chuỗi truy vết.
 code | string | M | `^TSK-[0-9]{3,}$`; không cấp lại | Mã
 batch | string | M | | Đợt
 description | text | M | | Mô tả
+layer | enum[database, backend, api, frontend, integration, other] | M | | Lớp (BR-S5-25)
+milestone | string | O | Có trong WorkPlan.milestones | Mốc
 cmp | code | M | CMP tồn tại | Thành phần
 frCodes | list:code | O | Ít nhất 1 FR hoặc 1 DEF | FR liên quan
 defCodes | list:code | O | | DEF liên quan
+designRefs | list:string | O | Mỗi phần tử là tên thực thể, operationId của điểm cuối, mã SCR hoặc mã API tồn tại | Mục thiết kế phải hiện thực
 dependsOn | list:code | O | Không tạo thành vòng (ERR-S5-07) | TSK phụ thuộc
+steps | list:TaskStep | O | Ít nhất 1 khi duyệt kế hoạch (ERR-S5-08) | Các bước thực hiện
 doneCriteria | text | M | | Điều kiện hoàn thành
+needsReview | boolean | M | Mặc định false | Dấu cần rà lại (FR-S5-22)
+reviewCauses | list:string | O | Có khi needsReview là true | Mã CR và mã bị đổi khiến TSK cần rà lại
 status | enum[new, ready, in_progress, awaiting_accept, accepted, not_applicable] | M | | Trạng thái
 branch | string | O | `tsk/<mã>` | Nhánh
 returnCount | integer | M | Mặc định 0 | Số lần trả lại
 lastReturnReason | text | O | | Lý do trả lại gần nhất
 mergeCommit | commit | O | Có khi accepted | Commit gộp nhánh
+## TaskStep | Bước thực hiện | Trong Task | CMP-25 |
+order | integer | M | Từ 1, liên tục trong một TSK | Số thứ tự
+action | text | M | 10..2.000 ký tự | Việc làm
+files | list:path | O | Tương đối so với gốc repo; ngoài `docs/` và `.sdlc/` | Tệp dự kiến tạo hoặc sửa
+brCodes | list:code | O | BR tồn tại và được một FR của TSK tham chiếu | BR mà test của bước phải ghi mã
+verify | string | M | 1..500 ký tự | Cách kiểm tra bước xong
 ## ContextPack | Gói ngữ cảnh | `.sdlc/stages/S5/context/TSK-<nnn>.yaml` | CMP-25 |
 task | code | M | | TSK
 items | list:ContextItem | M | | Danh sách mục

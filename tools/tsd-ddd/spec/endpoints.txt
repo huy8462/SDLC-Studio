@@ -131,14 +131,19 @@ POST /projects/{projectId}/s4/import | importDesign | Nhập thiết kế từ c
 == DDD-05
 ## Giai đoạn 5
 GET /projects/{projectId}/s5/plans | listWorkPlans | Kế hoạch công việc theo đợt | SCR-53 | FR-S5-01 | CMP-25 | - | WorkPlan[] | -
-POST /projects/{projectId}/s5/plans/{planId}/approve | approveWorkPlan | Duyệt kế hoạch công việc | SCR-53 | FR-S5-17 | CMP-25 | - | WorkPlan | ERR-S5-07, ERR-PRJ-05
+GET /projects/{projectId}/s5/plans/{planId} | getWorkPlan | Kế hoạch triển khai chi tiết của đợt kèm bảng phủ thiết kế và tiến độ | SCR-53 | FR-S5-18, FR-S5-20, FR-S5-23 | CMP-25 | - | {plan:WorkPlan!, coverage:list:object!, coveragePercent:decimal!, progress:list:object!, warnings:list:object!} | -
+PUT /projects/{projectId}/s5/plans/{planId} | saveWorkPlan | Sửa phần tổng quan và mục thiết kế để lại của kế hoạch | SCR-53 | FR-S5-18, FR-S5-20, FR-S5-21 | CMP-25 | {approach:text!, buildOrder:list:string!, milestones:list:string, risks:text, deferred:list:DeferredItem} | WorkPlan | ERR-S5-08, ERR-S5-10
+POST /projects/{projectId}/s5/plans/{planId}/approve | approveWorkPlan | Duyệt kế hoạch công việc hoặc bản sửa đổi đang mở | SCR-53 | FR-S5-17, FR-S5-20, FR-S5-21 | CMP-25 | - | WorkPlan | ERR-S5-07, ERR-S5-08, ERR-PRJ-05
+POST /projects/{projectId}/s5/plans/{planId}/revisions | openPlanRevision | Mở bản sửa đổi của kế hoạch đã duyệt | SCR-53 | FR-S5-21 | CMP-25 | {reason:text!} | WorkPlan | ERR-S5-10
+DELETE /projects/{projectId}/s5/plans/{planId}/revisions/current | cancelPlanRevision | Hủy bản sửa đổi chưa duyệt | SCR-53 | FR-S5-21 | CMP-25 | - | WorkPlan | ERR-S5-10
 GET /projects/{projectId}/s5/tasks | listTasks | Bảng TSK | SCR-53 | FR-S5-01, FR-S5-15 | CMP-25 | {planId:string, status:string} | Task[] | -
-PUT /projects/{projectId}/s5/tasks | saveTasks | Sửa, gộp, tách, sắp lại TSK trước khi duyệt | SCR-53 | FR-S5-02 | CMP-25 | {planId:string!, tasks:list:Task!} | {tasks:list:Task!} | ERR-S5-07
-GET /projects/{projectId}/s5/tasks/{tsk} | getTask | Chi tiết TSK, gói ngữ cảnh, kết quả kiểm tra | SCR-54 | FR-S5-03, FR-S5-11, FR-S5-14 | CMP-25 | - | {task:Task!, context:ContextPack!, checks:list:TaskCheckResult!} | -
-POST /projects/{projectId}/s5/tasks/{tsk}/assign | assignTask | Giao TSK cho tác tử code qua API-08 | SCR-54 | FR-S5-04, FR-S5-05, FR-S5-07, FR-S5-16 | CMP-25 | - | AgentRun | ERR-S5-01, ERR-S5-02, ERR-AIC-01, ERR-AIC-04
+PUT /projects/{projectId}/s5/tasks | saveTasks | Sửa, gộp, tách, sắp lại TSK và bước thực hiện, trước khi duyệt hoặc trong bản sửa đổi | SCR-53 | FR-S5-02, FR-S5-19, FR-S5-21 | CMP-25 | {planId:string!, tasks:list:Task!} | {tasks:list:Task!} | ERR-S5-07, ERR-S5-10
+GET /projects/{projectId}/s5/tasks/{tsk} | getTask | Chi tiết TSK, bước thực hiện, gói ngữ cảnh, kết quả kiểm tra | SCR-54 | FR-S5-03, FR-S5-11, FR-S5-14, FR-S5-19 | CMP-25 | - | {task:Task!, context:ContextPack!, checks:list:TaskCheckResult!} | -
+POST /projects/{projectId}/s5/tasks/{tsk}/assign | assignTask | Giao TSK cho tác tử code qua API-08 | SCR-54 | FR-S5-04, FR-S5-05, FR-S5-07, FR-S5-16, FR-S5-19, FR-S5-22 | CMP-25 | - | AgentRun | ERR-S5-01, ERR-S5-02, ERR-S5-09, ERR-AIC-01, ERR-AIC-04
 POST /projects/{projectId}/s5/tasks/{tsk}/checks | runTaskChecks | Chạy các kiểm tra của TSK qua API-09 | SCR-54 | FR-S5-08, FR-S5-09, FR-S5-10 | CMP-25 | - | TaskCheckResult | ERR-S5-05
 POST /projects/{projectId}/s5/tasks/{tsk}/accept | acceptTask | Nhận TSK: gộp nhánh vào nhánh chính | SCR-54 | FR-S5-05, FR-S5-06, FR-S5-15 | CMP-25 | - | Task | ERR-S5-04, ERR-S5-06
 POST /projects/{projectId}/s5/tasks/{tsk}/return | returnTask | Trả lại TSK kèm lý do | SCR-54 | FR-S5-15 | CMP-25 | {reason:text!} | Task | ERR-S5-03
+POST /projects/{projectId}/s5/tasks/{tsk}/confirm-review | confirmTaskReview | Xác nhận đã rà TSK mang dấu cần rà lại | SCR-54 | FR-S5-22 | CMP-25 | - | Task | -
 GET /projects/{projectId}/s5/trace | getCodeTrace | Mỗi FR: các TSK, tệp mã nguồn, unit test | SCR-55 | FR-S5-12 | CMP-25 | {phase:integer} | {rows:list:object!} | -
 GET /projects/{projectId}/s5/tools | getToolConfig | Cấu hình công cụ kiểm tra | SCR-56 | FR-S5-10 | CMP-25 | - | ToolConfig[] | -
 PUT /projects/{projectId}/s5/tools | saveToolConfig | Lưu cấu hình công cụ kiểm tra | SCR-56 | FR-S5-10 | CMP-25 | {tools:list:ToolConfig!} | {tools:list:ToolConfig!} | ERR-S5-05

@@ -5,8 +5,8 @@ Tài liệu đặc tả kỹ thuật (Technical Specification Document)
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | TSD-SDLC-STUDIO |
-| Phiên bản | 0.1 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026 |
+| Phiên bản | 0.2 |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chờ chủ sản phẩm ký phần thay đổi |
 | Ngày lập | 29/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -19,6 +19,7 @@ Tài liệu đặc tả kỹ thuật (Technical Specification Document)
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ bộ SRS đã ký | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
+| 0.1 | 29/11/2026 | Mục 6 (CMP-25), 8.1, 11, 12.2, 14; sổ ADR (ADR-023); bảng gán yêu cầu | Yêu cầu thay đổi số 3: CMP-25 nhận thêm kế hoạch triển khai chi tiết, bảng phủ thiết kế, bản sửa đổi kế hoạch; thêm ADR-023; gán FR-S5-18 đến FR-S5-23 vào CMP-25; số FR từ 213 lên 219; ghi Open item 58. Kiến trúc và 28 thành phần không đổi | SRS-05 bản 0.2 | 0.2 |
 
 ## Cách đọc tài liệu
 
@@ -30,7 +31,7 @@ Trạng thái thông tin theo quy ước của bộ BRD và bộ SRS:
 - "(đề xuất)": do người soạn đề xuất, chủ sản phẩm chưa xác nhận. Toàn bộ lựa chọn kỹ thuật trong bản 0.1 ở trạng thái này cho tới khi chủ sản phẩm ký.
 - "(chờ xác nhận, Open item n)": phụ thuộc một điểm mở ở mục 12.
 
-TSD thiết kế kiến trúc cho cả Pha 0 đến Pha 4 và gán toàn bộ 213 FR, 20 NFR vào thành phần, để kiến trúc không phải đổi khi sang pha sau. Mức chi tiết của DDD theo pha nêu ở [README của bộ DDD](../DDD/README.md).
+TSD thiết kế kiến trúc cho cả Pha 0 đến Pha 4 và gán toàn bộ 219 FR, 20 NFR vào thành phần, để kiến trúc không phải đổi khi sang pha sau. Mức chi tiết của DDD theo pha nêu ở [README của bộ DDD](../DDD/README.md).
 
 ---
 
@@ -291,7 +292,7 @@ Loại theo SRS-03 mục 6: nghiệp vụ, hoặc hạ tầng dùng chung (có A
 | CMP-22 | Gói giai đoạn 2 | Đánh giá BRD, danh sách chức năng, soạn theo mục, viết lại một mục, từ mơ hồ, tính lại ví dụ số; skill và CHK-S2 | Nghiệp vụ | `packages/stages/s2` | ADR-001 | 0 |
 | CMP-23 | Gói giai đoạn 3 | Ràng buộc kỹ thuật, phương án, ADR, CMP, bảng gán, đối chiếu API; skill và CHK-S3 | Nghiệp vụ | `packages/stages/s3` | ADR-001, ADR-014 | 2 |
 | CMP-24 | Gói giai đoạn 4 | Bộ quy chuẩn, luồng màn hình, thiết kế và prototype, ảnh chụp, khả năng truy cập, nhận xét; skill và CHK-S4 | Nghiệp vụ | `packages/stages/s4` | ADR-001, ADR-015 | 2 |
-| CMP-25 | Gói giai đoạn 5 | Kế hoạch và TSK, gói ngữ cảnh, giao việc cho tác tử code, kiểm tra của TSK, nhận và gộp nhánh; skill và CHK-S5 | Nghiệp vụ | `packages/stages/s5` | ADR-001, ADR-007 | 3 |
+| CMP-25 | Gói giai đoạn 5 | Kế hoạch triển khai chi tiết và TSK (bước thực hiện, bảng phủ thiết kế, bản sửa đổi, dấu cần rà lại), gói ngữ cảnh, giao việc cho tác tử code, kiểm tra của TSK, nhận và gộp nhánh; skill và CHK-S5 | Nghiệp vụ | `packages/stages/s5` | ADR-001, ADR-007, ADR-023 | 3 |
 | CMP-26 | Gói giai đoạn 6 | Kế hoạch kiểm thử, TC, kịch bản tự động, đợt SIT, DEF, UAT, biên bản nghiệm thu; skill và CHK-S6 | Nghiệp vụ | `packages/stages/s6` | ADR-001 | 2 |
 | CMP-27 | Gói giai đoạn 7 | Môi trường, mô tả hạ tầng, hiệu năng, văn bản cho phép và quét bảo mật, checklist, rollback, gói bằng chứng, REL; skill và CHK-S7 | Nghiệp vụ | `packages/stages/s7` | ADR-001, ADR-017 | 4 |
 | CMP-28 | Gói giai đoạn 8 | Mục OPS, cảnh báo, chạy thử runbook, mục UG, ảnh theo bản build, release notes, mục cần cập nhật; skill và CHK-S8 | Nghiệp vụ | `packages/stages/s8` | ADR-001 | 4 |
@@ -363,7 +364,7 @@ Không công nghệ nào trong ba bảng trùng tên với một dòng "không �
 
 ### 8.1. Yêu cầu chức năng
 
-Bảng gán từng FR vào CMP nằm ở [TSD-gan-yeu-cau.md](TSD-gan-yeu-cau.md), sinh bằng tập lệnh từ bảng FR của SRS-00 đến SRS-08 và bộ quy tắc gán ở mục 2 của tài liệu đó. Kết quả: 213 trên 213 FR được gán vào ít nhất một CMP; 28 trên 28 CMP có ít nhất một FR hoặc NFR.
+Bảng gán từng FR vào CMP nằm ở [TSD-gan-yeu-cau.md](TSD-gan-yeu-cau.md), sinh bằng tập lệnh từ bảng FR của SRS-00 đến SRS-08 và bộ quy tắc gán ở mục 2 của tài liệu đó. Kết quả: 219 trên 219 FR được gán vào ít nhất một CMP; 28 trên 28 CMP có ít nhất một FR hoặc NFR.
 
 Quy tắc gán theo nhóm:
 
@@ -506,6 +507,12 @@ Trong lúc lập TSD và DDD có 2 chỗ SRS không khả thi nguyên văn. Theo
 | 1 | FR-AIC-03, SCR-20 trường 3, API-01 dòng "Đầu vào" | Hệ thống lưu thông tin đăng nhập thuê bao ở ngoài repo; SCR-20 có nút "Đăng nhập thuê bao" | Điều khoản của Anthropic không cho ứng dụng bên thứ ba tự làm đăng nhập Claude.ai hay lưu thông tin đăng nhập, mã phiên của gói thuê bao (ADR-006) | Sửa FR-AIC-03: với cách thuê bao, hệ thống không lưu thông tin đăng nhập; việc đăng nhập do người dùng làm trong Claude Code. Sửa trường 3 của SCR-20 thành "Trạng thái đăng nhập Claude Code" kèm nút "Kiểm tra" và hướng dẫn đăng nhập |
 | 2 | FR-DOC-07 | Khi tài liệu chuyển sang Đã ký, hệ thống tăng số phiên bản và thêm một dòng vào bảng ghi nhận thay đổi | Ghi vào tệp nguồn sau khi máy kiểm chạy làm mã commit của tài liệu khác mã commit đã kiểm, trái BR-COR-04 và làm CHK-COR-08 không kiểm được trước khi ký | Tăng số phiên bản và thêm dòng vào bảng ở bước nộp vào cổng, trong một commit trước khi chạy CHK; số phiên bản đó có hiệu lực khi đủ chữ ký. Bị trả lại rồi nộp lại thì không tăng thêm |
 
+Yêu cầu thay đổi số 3 không phải điểm lệch do TSD phát hiện mà do chủ sản phẩm yêu cầu ngày 29/11/2026: bổ sung kế hoạch triển khai chi tiết ở giai đoạn 5. Thay đổi đi từ BRD xuống: BRD-05 bản 1.1, SRS-05 bản 0.2, SRS tổng quan bản 0.4, TSD bản 0.2 và DDD-05 bản 0.2; các bản này chờ chủ sản phẩm ký phần thay đổi.
+
+| STT | Mã bị ảnh hưởng | Nội dung trước thay đổi | Vấn đề | Thay đổi |
+|---|---|---|---|---|
+| 3 | Thêm BRQ-S5-25 đến 29, BR-S5-08, BR-S5-09, CHK-S5-13, CHK-S5-14, FR-S5-18 đến 23, UC-15.5, BR-S5-25 đến 27, ERR-S5-08 đến 10. Sửa UC-15.1, UC-15.2, SCR-53, SCR-54, API-08, CHK-S5-12 | Kế hoạch công việc chỉ là danh sách TSK; mỗi TSK có mô tả và điều kiện hoàn thành dạng văn bản; khi duyệt chỉ kiểm mỗi FR có ít nhất một TSK; sau khi duyệt không sửa được | Không có bước lập kế hoạch triển khai chi tiết trước khi viết mã: cách làm từng TSK do tác tử code tự quyết trong phiên và không được người duyệt trước; một FR có thể có TSK backend mà thiếu TSK cho màn hình hay điểm cuối mà kế hoạch vẫn duyệt được; không có cách sửa kế hoạch đã duyệt; thiết kế đổi qua CR thì TSK chưa làm không được báo | Kế hoạch công việc thành kế hoạch triển khai chi tiết: phần tổng quan, lớp và bước thực hiện của từng TSK, bảng phủ thiết kế phải đạt 100,0 % khi duyệt, bản sửa đổi có duyệt lại, dấu cần rà lại khi thiết kế đổi (ADR-023) |
+
 ## 12. Open item
 
 ### 12.1. Open item của SRS được TSD trả lời
@@ -533,6 +540,7 @@ Open item 23 (một người dùng cục bộ ở Pha 0), 33 (tiêu chí khả n
 | 55 | Tên gói npm và tên lệnh | Lệnh `sdlc`; tên gói chọn sau khi kiểm tra tên còn trống trên kho npm, vì tên SDLC Studio trùng một dự án khác (quyết định 3) | Mục 9.2; tài liệu cài đặt | Pha 0 |
 | 56 | Tập lệnh Python của bộ skill SRS | Giữ Python làm phụ thuộc tùy chọn của gói giai đoạn 2; phần lõi cần (tính lại ví dụ số, quét từ mơ hồ, sinh DOCX) viết lại bằng TypeScript | CMP-22; TR-03; NFR-16 | Pha 0 |
 | 57 | Mô hình Claude mặc định cho từng loại tác tử | Không đặt mặc định trong mã (FR-AIC-11); tài liệu cài đặt gợi ý: mô hình mạnh nhất của gói cho tác tử soạn và review, mô hình nhỏ hơn cho tác tử dịch | SCR-20 | Pha 1 |
+| 58 | Ngưỡng cảnh báo cỡ TSK và việc chỉ cảnh báo hay chặn duyệt kế hoạch (ghi ở mục 12 của SRS tổng quan) | Chỉ cảnh báo; hơn 10 bước hoặc hơn 15 tệp dự kiến | BR-S5-27; CMP-25 | Pha 3 |
 
 ## 13. Rủi ro kỹ thuật
 
@@ -550,4 +558,5 @@ Open item 23 (một người dùng cục bộ ở Pha 0), 33 (tiêu chí khả n
 
 | Vai trò | Họ tên | Ngày | Kết quả |
 |---|---|---|---|
-| Chủ sản phẩm (giữ vai trò Kiến trúc sư và An toàn thông tin ở dự án mẫu) | Huy | (chưa ký) | Chờ duyệt bộ TSD và DDD bản 0.1 |
+| Chủ sản phẩm (giữ vai trò Kiến trúc sư và An toàn thông tin ở dự án mẫu) | Huy | 29/11/2026 | Đã ký bộ TSD và DDD bản 0.1 |
+| Chủ sản phẩm | Huy | (chưa ký) | Chờ ký phần thay đổi của TSD bản 0.2 và DDD-05 bản 0.2 (yêu cầu thay đổi số 3) |
