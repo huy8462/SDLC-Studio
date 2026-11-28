@@ -5,8 +5,8 @@ Tài liệu yêu cầu nghiệp vụ (Business Requirement Document)
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | BRD-SDLC-STUDIO |
-| Phiên bản | 0.4 |
-| Trạng thái | Bản nháp, đã cập nhật các quyết định của chủ sản phẩm ngày 28/11/2026, chờ chủ sản phẩm duyệt |
+| Phiên bản | 1.0 |
+| Trạng thái | Đã duyệt. Chủ sản phẩm chốt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -21,6 +21,7 @@ Tài liệu yêu cầu nghiệp vụ (Business Requirement Document)
 | 0.1 | 28/11/2026 | Mục 1, 3, 4.2, 5, 7.1, 8, 9, 10, 11, 13 | Đưa 13 quyết định của chủ sản phẩm vào tài liệu. Thay đổi lớn: nền tảng web làm ngay từ đầu thay vì ở pha 4 (BRQ-COR-15, NFR-03, mục 5.3); pha đầu chỉ hỗ trợ mô hình Claude (BO-08, BRQ-COR-12); tài liệu sinh ra song ngữ Việt, Anh (thêm BRQ-COR-16, sửa NFR-05); mã nguồn mở toàn bộ (thêm NFR-08); tự xây bộ template; đội thực hiện một người. Thêm RR-09, RR-10, GD-06 và các Open item 14 đến 18 | Chủ sản phẩm trả lời 13 điểm mở của bản 0.1 | 0.2 |
 | 0.2 | 28/11/2026 | Mục 1, 4.2, 8, 9, 10, 13 | Đổi người dùng mục tiêu đầu tiên từ đội dự án ngân hàng thành chính chủ sản phẩm (mục 4.2, quyết định 1, 13); ghi rõ chỉ dùng Claude theo dạng thuê bao hoặc API (BRQ-COR-12, NFR-01, quyết định 9); đổi nội dung GD-06 sang điều khoản gói thuê bao; đóng Open item 18; sửa khuyến nghị của Open item 17 | Chủ sản phẩm trả lời lại 4 điểm, câu trả lời sau thay câu trả lời trước ở điểm 1 | 0.3 |
 | 0.3 | 28/11/2026 | Mục 1, 5.2, 5.3, 8, 9.2, 13 | Chuyển Open item 14 và 17 thành quyết định: dự án mẫu là chính SDLC Studio; nền tảng web do người dùng tự cài, chạy trước hết trên máy của chủ sản phẩm. Bỏ ghi chú chờ xác nhận ở NFR-03 và mục 5.2 | Chủ sản phẩm chốt hai giả định của bộ BRD chi tiết | 0.4 |
+| 0.4 | 29/11/2026 | Trang đầu, phần cách đọc, mục 14 | Ghi nhận chủ sản phẩm duyệt tài liệu. Nội dung không đổi so với bản 0.4 | Chủ sản phẩm chốt bộ BRD | 1.0 |
 
 ## Cách đọc tài liệu
 
@@ -30,7 +31,7 @@ Tài liệu dùng ba trạng thái thông tin, theo quy ước của bộ skill 
 - "(đề xuất)": nội dung do người soạn đề xuất từ kết quả nghiên cứu, chủ sản phẩm chưa xác nhận.
 - "(chờ xác nhận, Open item n)": nội dung phụ thuộc vào một quyết định còn mở, liệt kê ở mục 13.
 
-Từ bản 0.2, các nội dung gắn với 13 quyết định của chủ sản phẩm (mục 13.1) là đã xác nhận. Các bảng mục tiêu, yêu cầu, rủi ro vẫn ở trạng thái "(đề xuất)" về câu chữ chi tiết cho tới khi chủ sản phẩm duyệt tài liệu ở mục 14.
+Từ bản 1.0, chủ sản phẩm đã duyệt toàn bộ tài liệu, nên các nội dung ghi "(đề xuất)" là đã được chấp nhận làm đầu vào cho SRS. Ghi chú "(đề xuất)" được giữ lại để biết nội dung nào do người soạn đề xuất và nội dung nào là lời của chủ sản phẩm. Hai điểm mở còn lại ở mục 13.2 (Open item 15 và 16) không chặn SRS. Mọi thay đổi sau bản 1.0 phải ghi vào bảng ghi nhận thay đổi.
 
 ---
 
@@ -469,7 +470,7 @@ Các điểm này phát sinh từ chính các quyết định trên. Mức "Ch�
 
 | Vai trò | Họ tên | Ngày | Kết quả |
 |---|---|---|---|
-| Chủ sản phẩm | Huy | (chưa duyệt) | (chưa duyệt) |
+| Chủ sản phẩm | Huy | 29/11/2026 | Đã duyệt bản 1.0 |
 
 ## Phụ lục A. Ma trận độ phủ 8 giai đoạn của các dự án tham chiếu
 

@@ -2,18 +2,20 @@
 
 Thư mục này chứa tài liệu yêu cầu nghiệp vụ (BRD) của dự án SDLC Studio. Đọc BRD tổng quan trước, sau đó BRD-00, rồi tới các giai đoạn.
 
+Chủ sản phẩm đã chốt toàn bộ bộ BRD ngày 29/11/2026. Mọi tài liệu ở bản 1.0.
+
 | Tài liệu | Nội dung | Phiên bản | Trạng thái |
 |---|---|---|---|
-| [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) | Tầm nhìn, mục tiêu BO-01 đến BO-08, phạm vi, 41 yêu cầu mức cao, 15 quyết định đã chốt, điểm mở | 0.4 | Bản nháp, chờ duyệt |
-| [BRD-00](BRD-00-loi-va-nen-tang-web.md) | Lõi dùng chung và nền tảng web: dự án, tài liệu, hệ mã, truy vết, cổng, ký duyệt, xuất bản, song ngữ, yêu cầu thay đổi, kết nối Claude | 0.2 | Bản nháp |
-| [BRD-01](BRD-01-nghien-cuu-thi-truong-va-brd.md) | Giai đoạn 1: nghiên cứu thị trường, sản phẩm và BRD | 0.2 | Bản nháp |
-| [BRD-02](BRD-02-phan-tich-nghiep-vu-va-srs.md) | Giai đoạn 2: phân tích nghiệp vụ và SRS | 0.2 | Bản nháp |
-| [BRD-03](BRD-03-danh-gia-ky-thuat-tsd-ddd.md) | Giai đoạn 3: đánh giá kỹ thuật, TSD và DDD | 0.2 | Bản nháp |
-| [BRD-04](BRD-04-thiet-ke-ui-ux-va-prototype.md) | Giai đoạn 4: thiết kế UI/UX và prototype | 0.2 | Bản nháp |
-| [BRD-05](BRD-05-lap-trinh.md) | Giai đoạn 5: lập trình backend, frontend, tích hợp, API, database | 0.2 | Bản nháp |
-| [BRD-06](BRD-06-kiem-thu-sit-uat.md) | Giai đoạn 6: test case, SIT và UAT | 0.2 | Bản nháp |
-| [BRD-07](BRD-07-ha-tang-performance-pentest-go-live.md) | Giai đoạn 7: hạ tầng, performance test, pentest và go-live | 0.2 | Bản nháp |
-| [BRD-08](BRD-08-tai-lieu-van-hanh-va-huong-dan-su-dung.md) | Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng | 0.2 | Bản nháp |
+| [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) | Tầm nhìn, mục tiêu BO-01 đến BO-08, phạm vi, 41 yêu cầu mức cao, 15 quyết định đã chốt, điểm mở | 1.0 | Đã duyệt |
+| [BRD-00](BRD-00-loi-va-nen-tang-web.md) | Lõi dùng chung và nền tảng web: dự án, tài liệu, hệ mã, truy vết, cổng, ký duyệt, xuất bản, song ngữ, yêu cầu thay đổi, kết nối Claude | 1.0 | Đã duyệt |
+| [BRD-01](BRD-01-nghien-cuu-thi-truong-va-brd.md) | Giai đoạn 1: nghiên cứu thị trường, sản phẩm và BRD | 1.0 | Đã duyệt |
+| [BRD-02](BRD-02-phan-tich-nghiep-vu-va-srs.md) | Giai đoạn 2: phân tích nghiệp vụ và SRS | 1.0 | Đã duyệt |
+| [BRD-03](BRD-03-danh-gia-ky-thuat-tsd-ddd.md) | Giai đoạn 3: đánh giá kỹ thuật, TSD và DDD | 1.0 | Đã duyệt |
+| [BRD-04](BRD-04-thiet-ke-ui-ux-va-prototype.md) | Giai đoạn 4: thiết kế UI/UX và prototype | 1.0 | Đã duyệt |
+| [BRD-05](BRD-05-lap-trinh.md) | Giai đoạn 5: lập trình backend, frontend, tích hợp, API, database | 1.0 | Đã duyệt |
+| [BRD-06](BRD-06-kiem-thu-sit-uat.md) | Giai đoạn 6: test case, SIT và UAT | 1.0 | Đã duyệt |
+| [BRD-07](BRD-07-ha-tang-performance-pentest-go-live.md) | Giai đoạn 7: hạ tầng, performance test, pentest và go-live | 1.0 | Đã duyệt |
+| [BRD-08](BRD-08-tai-lieu-van-hanh-va-huong-dan-su-dung.md) | Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng | 1.0 | Đã duyệt |
 
 ## Cấu trúc chung của một BRD chi tiết
 

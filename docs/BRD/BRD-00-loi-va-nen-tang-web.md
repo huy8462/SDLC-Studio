@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | BRD-00 |
-| Phiên bản | 0.2 |
-| Trạng thái | Bản nháp, chờ chủ sản phẩm rà soát |
+| Phiên bản | 1.0 |
+| Trạng thái | Đã duyệt. Chủ sản phẩm chốt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
-| Tài liệu cha | [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) bản 0.4 |
+| Tài liệu cha | [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) bản 1.0 |
 | Yêu cầu nguồn | BRQ-COR-01 đến BRQ-COR-16; NFR-01 đến NFR-08 |
 | Mục tiêu liên quan | BO-01 đến BO-08 |
 
@@ -16,10 +16,11 @@
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chi tiết hóa BRD tổng quan | 0.1 |
 | 0.1 | 28/11/2026 | Phần đầu tài liệu, mục 10 | Chuyển hai giả định (dự án mẫu là chính SDLC Studio; nền tảng web tự cài trên máy của chủ sản phẩm) thành quyết định đã chốt | Chủ sản phẩm chốt quyết định 14 và 17 của BRD tổng quan | 0.2 |
+| 0.2 | 29/11/2026 | Phần đầu tài liệu | Ghi nhận chủ sản phẩm duyệt tài liệu. Nội dung không đổi so với bản 0.2 | Chủ sản phẩm chốt bộ BRD | 1.0 |
 
 ## Cách đọc tài liệu
 
-Toàn bộ nội dung ở trạng thái (đề xuất), trừ các điểm đã có trong 13 quyết định của chủ sản phẩm tại mục 13.1 của BRD tổng quan. Tài liệu dựa trên hai quyết định của chủ sản phẩm (quyết định 14 và 17 ở BRD tổng quan bản 0.4):
+Chủ sản phẩm đã duyệt tài liệu này ở bản 1.0. Các điểm mở riêng ở mục 10 chưa được quyết định từng điểm; khuyến nghị đi kèm là phương án mặc định cho tới khi có quyết định khác. Tài liệu dựa trên hai quyết định của chủ sản phẩm (quyết định 14 và 17 ở BRD tổng quan):
 
 - Dự án mẫu là chính SDLC Studio.
 - Nền tảng web do người dùng tự cài, chạy trước hết trên máy của chủ sản phẩm; tài liệu lưu trong repo git của từng dự án.
