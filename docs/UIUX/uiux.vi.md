@@ -123,14 +123,16 @@ Kiểm tra bằng `tools/uiux/verify.py` (đọc tệp) và `tools/uiux/capture.
 | CHK-S4-05 | Chặn | Màu, cỡ chữ, khoảng cách chỉ dùng giá trị của bộ quy chuẩn | Đạt |
 | CHK-S4-06 | Chặn | Không có vi phạm khả năng truy cập mức nghiêm trọng (WCAG 2.2 AA) | Đạt: 0 critical, 0 serious, 0 moderate, 0 minor trên 384 thiết kế |
 | CHK-S4-07 | Chặn | Không có nhận xét ở trạng thái Mới | Đạt: chưa có nhận xét nào; nhận xét của chủ sản phẩm khi dùng thử sẽ được ghi và xử lý trước khi ký |
-| CHK-S4-08 | Chặn | Đủ ảnh chụp: số trạng thái × số kích thước | @@SHOTS@@ |
+| CHK-S4-08 | Chặn | Đủ ảnh chụp: số trạng thái × số kích thước | **Chưa đạt**: có 154 trên 768 ảnh cần có (trạng thái mặc định của 77 SCR ở 1440 × 900 và 390 × 844); xem điểm 5 ở mục 8 |
 | CHK-S4-09 | Gắn cờ | Ảnh không có chữ tràn, phần tử chồng nhau, nội dung bị cắt | Đã xem tay một số ảnh, chưa xem hết; máy xác nhận 0 trang tràn ngang |
 | CHK-S4-10 | Gắn cờ | Thông báo lỗi khớp bảng ERR của SRS | Đạt (xem điểm 4 ở mục 8) |
 | CHK-S4-11 | Thống kê | Số liệu thiết kế | 77 SCR, 384 thiết kế, 67 luồng, 106 cạnh |
 
 Ngoài ra: 0 trang tràn ngang ở cả hai kích thước; 1776 trên 1776 chuỗi có tiếng Anh. Kiểm tra khả năng truy cập là kiểm tra tự động; nó không thay cho việc dùng thử bằng bàn phím và trình đọc màn hình.
 
-Bằng chứng nằm ở `.sdlc/stages/S4/`: `screenshots/index.yaml`, `a11y/<commit>.yaml`, `flows/<commit>.yaml`.
+Bằng chứng của commit `6aff4ad` nằm ở `.sdlc/stages/S4/`: `screenshots/index.yaml` cùng 154 ảnh, `a11y/6aff4ad.yaml`, `flows/6aff4ad.yaml`.
+
+Kết luận: 7 trên 8 kiểm tra loại Chặn đạt. CHK-S4-08 chưa đạt và cần quyết định của chủ sản phẩm ở điểm 5 mục 8.
 
 ## 8. Điểm lệch và đề xuất thay đổi
 
@@ -142,7 +144,7 @@ Khi dựng thiết kế phát sinh các điểm dưới đây. Tài liệu SRS v
 | 2 | 16 SCR có ô nhập liệu nhưng SRS chưa có bảng trường (Open item 48) | 48 trường được đánh dấu `data-field-proposed`, liệt kê ở `proposed-fields.json`; CHK-S4-03 chỉ so các trường SRS đã có | CR trên SRS: bổ sung bảng trường cho 16 SCR này, đóng Open item 48 |
 | 3 | SRS không có mã lỗi chung cho "không tải được dữ liệu" | Màn hình không có ERR riêng dùng ERR-PRJ-05 ở trạng thái lỗi | CR trên SRS-00: thêm một ERR chung cho lỗi tải dữ liệu |
 | 4 | Một số câu ERR trong SRS có đuôi ", kèm …" mô tả dữ liệu đi kèm | Giao diện hiện câu thông báo không có đuôi, dữ liệu đi kèm hiện thành dòng riêng | Làm rõ ở CHK-S4-10: so khớp sau khi bỏ đuôi |
-| 5 | BR-S4-22 yêu cầu ảnh chụp mọi trạng thái ở mọi kích thước (768 ảnh) | Lưu 154 ảnh của trạng thái mặc định để repo không phình; `capture.js --shots all` chụp đủ khi cần | Chủ sản phẩm chọn: giữ như hiện tại, hoặc lưu đủ 768 ảnh |
+| 5 | BR-S4-22 và CHK-S4-08 (Chặn) yêu cầu ảnh chụp mọi trạng thái ở mọi kích thước: 384 × 2 = 768 ảnh | Repo lưu 154 ảnh của trạng thái mặc định (28 MB). Đủ 768 ảnh nặng khoảng 150 MB nên chưa đưa vào repo; `capture.js --shots all` chụp đủ khi cần | Chủ sản phẩm chọn một trong hai: (a) CR trên SRS-04 và DDD-04 để ảnh chụp là bằng chứng sinh lại được, repo chỉ lưu `index.yaml` và ảnh trạng thái mặc định; (b) giữ nguyên quy tắc và đưa đủ 768 ảnh vào repo |
 | 6 | Tài liệu giai đoạn cần hai ngôn ngữ | Giao diện đã đủ hai ngôn ngữ; tài liệu này mới có bản tiếng Việt, như các bộ BRD, SRS, TSD, DDD | Lập bản tiếng Anh cùng lúc với các bộ tài liệu khác |
 
 Giới hạn đã biết của bản tiếng Anh trên prototype: tên mức phân quyền trên thanh prototype và một số câu dữ liệu mẫu ghép từ nhiều phần (dòng hoạt động gần đây) vẫn hiện tiếng Việt.
