@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-03 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
 
-Toàn bộ nội dung ở trạng thái (đề xuất). Các chức năng dùng chung theo SRS-00. Mã FR-S3-01 đến FR-S3-13 ứng lần lượt với BRQ-S3-11 đến BRQ-S3-23.
+Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Các chức năng dùng chung theo SRS-00. Mã FR-S3-01 đến FR-S3-13 ứng lần lượt với BRQ-S3-11 đến BRQ-S3-23.
 
 ---
 

@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-01 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
 
-Toàn bộ nội dung ở trạng thái (đề xuất). Dự án, tài liệu, cổng, ký duyệt, xuất bản, song ngữ, yêu cầu thay đổi và chạy tác tử theo SRS-00. Mã FR-S1-01 đến FR-S1-14 ứng lần lượt với BRQ-S1-11 đến BRQ-S1-24.
+Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Dự án, tài liệu, cổng, ký duyệt, xuất bản, song ngữ, yêu cầu thay đổi và chạy tác tử theo SRS-00. Mã FR-S1-01 đến FR-S1-14 ứng lần lượt với BRQ-S1-11 đến BRQ-S1-24.
 
 ---
 
