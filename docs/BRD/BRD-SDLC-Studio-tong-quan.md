@@ -5,8 +5,8 @@ Tài liệu yêu cầu nghiệp vụ (Business Requirement Document)
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | BRD-SDLC-STUDIO |
-| Phiên bản | 0.2 |
-| Trạng thái | Bản nháp, đã cập nhật 13 quyết định của chủ sản phẩm ngày 28/11/2026, chờ chủ sản phẩm duyệt |
+| Phiên bản | 0.3 |
+| Trạng thái | Bản nháp, đã cập nhật các quyết định của chủ sản phẩm ngày 28/11/2026, chờ chủ sản phẩm duyệt |
 | Ngày lập | 28/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -19,6 +19,7 @@ Tài liệu yêu cầu nghiệp vụ (Business Requirement Document)
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Khởi tạo dự án | 0.1 |
 | 0.1 | 28/11/2026 | Mục 1, 3, 4.2, 5, 7.1, 8, 9, 10, 11, 13 | Đưa 13 quyết định của chủ sản phẩm vào tài liệu. Thay đổi lớn: nền tảng web làm ngay từ đầu thay vì ở pha 4 (BRQ-COR-15, NFR-03, mục 5.3); pha đầu chỉ hỗ trợ mô hình Claude (BO-08, BRQ-COR-12); tài liệu sinh ra song ngữ Việt, Anh (thêm BRQ-COR-16, sửa NFR-05); mã nguồn mở toàn bộ (thêm NFR-08); tự xây bộ template; đội thực hiện một người. Thêm RR-09, RR-10, GD-06 và các Open item 14 đến 18 | Chủ sản phẩm trả lời 13 điểm mở của bản 0.1 | 0.2 |
+| 0.2 | 28/11/2026 | Mục 1, 4.2, 8, 9, 10, 13 | Đổi người dùng mục tiêu đầu tiên từ đội dự án ngân hàng thành chính chủ sản phẩm (mục 4.2, quyết định 1, 13); ghi rõ chỉ dùng Claude theo dạng thuê bao hoặc API (BRQ-COR-12, NFR-01, quyết định 9); bỏ GD-06; đóng Open item 18; sửa khuyến nghị của Open item 17 | Chủ sản phẩm trả lời lại 4 điểm, câu trả lời sau thay câu trả lời trước ở điểm 1 | 0.3 |
 
 ## Cách đọc tài liệu
 
@@ -40,16 +41,16 @@ Khảo sát hơn 40 dự án trên GitHub ngày 28/11/2026 cho thấy chưa có 
 
 Định hướng sản phẩm sau khi chủ sản phẩm chốt 13 điểm mở của bản 0.1:
 
-1. Người dùng mục tiêu đầu tiên là đội dự án phần mềm trong ngân hàng và tổ chức kiểm soát chặt.
+1. Người dùng mục tiêu đầu tiên là chính chủ sản phẩm. Đội dự án phần mềm trong ngân hàng và tổ chức kiểm soát chặt là nhóm người dùng kế tiếp và là hạng mục định vị.
 2. Sản phẩm là nền tảng web ngay từ đầu, không đi theo hướng bộ skill và CLI trước.
 3. Giữ tên SDLC Studio. Mã nguồn mở toàn bộ.
 4. "Số 1 thế giới" được hiểu là số 1 ở hạng mục SDLC trọn vòng đời, tài liệu chuẩn doanh nghiệp, cho ngành kiểm soát chặt; đo bằng ma trận độ phủ và bộ đề đánh giá.
-5. Pha đầu dùng mô hình AI Claude. Tài liệu sinh ra song ngữ Việt, Anh ngay từ đầu. Bộ template do dự án tự xây.
+5. Chỉ dùng mô hình AI Claude, theo dạng thuê bao hoặc API. Tài liệu sinh ra song ngữ Việt, Anh ngay từ đầu. Bộ template do dự án tự xây.
 6. Đội thực hiện gồm một người.
 
 Định hướng còn ở trạng thái (đề xuất): không tự xây tác tử lập trình, mà tập trung vào bốn năng lực chưa ai làm trọn là đồ thị tài liệu có truy vết từ BRD tới bản phát hành, bộ skill cho đủ 8 giai đoạn, cổng chất lượng do máy kiểm kèm người ký duyệt, và bản xuất Word, Excel, HTML theo template.
 
-Tài liệu nêu 8 mục tiêu kinh doanh (BO-01 đến BO-08), 41 yêu cầu nghiệp vụ mức cao, phạm vi theo 5 pha, 13 quyết định đã chốt và 5 điểm mở mới (Open item 14 đến 18). Điểm cần chủ sản phẩm lưu ý nhất là rủi ro RR-09: phạm vi 8 giai đoạn cộng nền tảng web ngay từ đầu, với đội một người.
+Tài liệu nêu 8 mục tiêu kinh doanh (BO-01 đến BO-08), 41 yêu cầu nghiệp vụ mức cao, phạm vi theo 5 pha, 13 quyết định đã chốt và 4 điểm mở còn lại (Open item 14 đến 17). Điểm cần chủ sản phẩm lưu ý nhất là rủi ro RR-09: phạm vi 8 giai đoạn cộng nền tảng web ngay từ đầu, với đội một người.
 
 ## 2. Bối cảnh và cơ hội
 
@@ -126,7 +127,7 @@ Tất cả mục tiêu và chỉ số dưới đây ở trạng thái (đề xu�
 | BO-05 | Thay đổi yêu cầu được phân tích tác động trên toàn bộ tài liệu | Tỷ lệ tài liệu, test case, mục hướng dẫn sử dụng bị ảnh hưởng được liệt kê đúng, đo trên bộ đề đánh giá | Đo ở dự án mẫu trong pha 1 rồi đặt ngưỡng |
 | BO-06 | Rút ngắn thời gian và giảm lỗi lọt so với cách làm hiện tại của đội mục tiêu | Thời gian và chi phí từ BRD được duyệt tới SRS được duyệt, rồi tới bản phát hành; số lỗi lọt từ SIT sang UAT và từ UAT sang production | Đo ở dự án mẫu trong pha 1 rồi đặt ngưỡng |
 | BO-07 | Dẫn đầu hạng mục đã định vị ở mục 3.1 | Ma trận độ phủ 8 giai đoạn so với các dự án ở mục 2.3; kết quả trên bộ đề đánh giá cố định, công bố kèm repo | Đầy đủ ở cả 8 giai đoạn; kết quả bộ đề đánh giá được công bố kèm repo |
-| BO-08 | Pha đầu chạy trên mô hình AI Claude; thiết kế không khóa cứng vào một nhà cung cấp để mở rộng được về sau | Số giai đoạn chạy được trên Claude; mô hình và công cụ tác tử là tham số cấu hình, không nằm trong nội dung skill | 8 trên 8 giai đoạn chạy trên Claude; thời điểm hỗ trợ nhà cung cấp thứ hai chờ xác nhận (Open item 18) |
+| BO-08 | Chạy trên mô hình AI Claude theo dạng thuê bao hoặc API; mô hình là tham số cấu hình để không phải viết lại skill nếu sau này mở rộng | Số giai đoạn chạy được trên Claude; mô hình và công cụ tác tử là tham số cấu hình, không nằm trong nội dung skill | 8 trên 8 giai đoạn chạy trên Claude; chưa có kế hoạch hỗ trợ nhà cung cấp thứ hai |
 
 ## 4. Các bên liên quan và người dùng
 
@@ -148,9 +149,13 @@ Tất cả mục tiêu và chỉ số dưới đây ở trạng thái (đề xu�
 
 ### 4.2. Người dùng mục tiêu đầu tiên
 
-Chủ sản phẩm đã chọn: đội dự án phần mềm trong ngân hàng hoặc tổ chức kiểm soát chặt. Tài sản sẵn có là bộ skill SRS theo template ngân hàng, và khoảng trống thị trường nằm đúng ở tài liệu, truy vết, ký duyệt.
+Chủ sản phẩm đã chọn: người dùng mục tiêu đầu tiên là chính chủ sản phẩm. Quyết định này thay cho lựa chọn "đội dự án trong ngân hàng" ở bản 0.2.
 
-Cộng đồng mã nguồn mở là nhóm người dùng thứ hai, tiếp cận qua việc mở mã nguồn toàn bộ.
+Hệ quả với tài liệu:
+
+- Ở các pha đầu, một người giữ mọi vai trò dùng và ký ở mục 4.1. Hệ thống vẫn ghi hồ sơ ký theo từng vai trò để không phải làm lại khi có nhiều người dùng.
+- Sản phẩm trước hết phải chạy được cho một người trên máy của người đó, không đòi hỏi quy trình phê duyệt của một tổ chức.
+- Đội dự án trong ngân hàng, tổ chức kiểm soát chặt là nhóm người dùng kế tiếp (đề xuất), khớp với hạng mục định vị ở mục 3.1. Cộng đồng mã nguồn mở tiếp cận qua việc mở mã nguồn toàn bộ.
 
 ## 5. Phạm vi
 
@@ -262,7 +267,7 @@ Mã yêu cầu nghiệp vụ dùng dạng BRQ-<NHÓM>-nn (chủ sản phẩm đ�
 | BRQ-COR-09 | Hệ thống quản lý yêu cầu thay đổi theo luồng ở mục 6.3, gồm phân tích tác động trên chuỗi truy vết và mở lại các cổng liên quan | BO-05 | Bắt buộc | 4 (bản tối thiểu cho SRS ở pha 1) |
 | BRQ-COR-10 | Hệ thống cho phép cấu hình mức kiểm soát theo mức rủi ro của dự án: số cổng bắt buộc và số người ký thay đổi theo mức rủi ro | BO-04 | Nên có | 4 |
 | BRQ-COR-11 | Template, thuật ngữ và checklist tuân thủ của từng ngành được đóng thành gói miền cài thêm, tách khỏi lõi. Gói đầu tiên là gói ngân hàng, dùng bộ template do dự án tự xây, không dùng template nội bộ của một tổ chức cụ thể | BO-02, BO-07 | Bắt buộc | 1 |
-| BRQ-COR-12 | Hệ thống chạy cả 8 giai đoạn trên mô hình AI Claude. Mô hình và công cụ tác tử là tham số cấu hình, tách khỏi nội dung skill, để bổ sung nhà cung cấp khác mà không viết lại skill | BO-08 | Bắt buộc | 1 |
+| BRQ-COR-12 | Hệ thống chạy cả 8 giai đoạn trên mô hình AI Claude và chỉ dùng Claude. Người dùng chọn một trong hai cách kết nối: tài khoản thuê bao Claude hoặc khóa API của Claude. Mô hình và cách kết nối là tham số cấu hình, tách khỏi nội dung skill | BO-08 | Bắt buộc | 1 |
 | BRQ-COR-13 | Hệ thống ghi thời gian và chi phí sử dụng mô hình AI theo từng giai đoạn của từng dự án, và đưa vào báo cáo | BO-06 | Nên có | 3 |
 | BRQ-COR-14 | Hệ thống có bộ đề đánh giá cố định gồm các dự án mẫu có đáp án, dùng để so sánh các phiên bản skill và các mô hình AI | BO-07 | Bắt buộc | 0 (bắt đầu), mở rộng ở mọi pha |
 | BRQ-COR-15 | Hệ thống là một nền tảng web. Người dùng thực hiện trên web: tạo và quản lý dự án, chạy tác tử của từng giai đoạn, soạn và xem tài liệu, xem kết quả cổng, ký duyệt, xem ma trận truy vết, ghi nhận và theo dõi yêu cầu thay đổi | BO-01, BO-04 | Bắt buộc | 0 (khung), mở rộng ở mọi pha |
@@ -339,7 +344,7 @@ Toàn bộ ở trạng thái (đề xuất). Con số cụ thể sẽ chốt ở
 
 | Mã | Yêu cầu | Cách kiểm chứng |
 |---|---|---|
-| NFR-01 | Dữ liệu của dự án chỉ được gửi tới các mô hình AI mà tổ chức sử dụng đã phê duyệt. Danh sách mô hình là tham số cấu hình; pha đầu là các mô hình Claude | Rà soát cấu hình; kiểm tra nhật ký gọi mô hình |
+| NFR-01 | Dữ liệu của dự án chỉ được gửi tới các mô hình AI mà tổ chức sử dụng đã phê duyệt. Danh sách mô hình là tham số cấu hình và chỉ gồm các mô hình Claude, kết nối bằng thuê bao hoặc API. Thông tin đăng nhập và khóa API không được lưu trong repo | Rà soát cấu hình; kiểm tra nhật ký gọi mô hình |
 | NFR-02 | Bộ đề đánh giá, ví dụ và tài liệu hướng dẫn chỉ dùng dữ liệu mẫu, không chứa dữ liệu khách hàng hay dữ liệu nội bộ thật | Rà soát repo trước mỗi bản phát hành |
 | NFR-03 | Nền tảng web cài đặt được trong hạ tầng của tổ chức sử dụng, không phụ thuộc dịch vụ do dự án SDLC Studio vận hành (đề xuất; chờ xác nhận, Open item 17) | Cài đặt trên một môi trường trống theo tài liệu hướng dẫn và chạy dự án mẫu |
 | NFR-04 | Mọi cổng chạy được trong CI và trả mã thoát 0 khi đạt, khác 0 khi không đạt | Chạy cổng trong CI trên dự án mẫu |
@@ -358,14 +363,15 @@ Toàn bộ ở trạng thái (đề xuất). Con số cụ thể sẽ chốt ở
 | GD-03 | Tổ chức mục tiêu chấp nhận hồ sơ ký duyệt lưu trong git là bằng chứng hợp lệ | Cần tích hợp hệ thống ký duyệt hoặc quản lý tài liệu của tổ chức |
 | GD-04 | Bộ skill SRS sẵn có được phép phát hành mã nguồn mở trong repo này sau khi thay template ngân hàng bằng template tự xây | Giai đoạn 2 phải xây lại từ đầu |
 | GD-05 | Kết quả khảo sát ngày 28/11/2026 còn đúng khi dự án bắt đầu; độ phủ của đối thủ được chấm từ README, chưa chạy thử | Cần khảo sát lại và chạy thử các dự án gần nhất trước khi công bố định vị |
-| GD-06 | Tổ chức mục tiêu cho phép dùng mô hình Claude với dữ liệu dự án của họ | Phải hỗ trợ mô hình khác hoặc mô hình nội bộ sớm hơn dự kiến (Open item 18) |
+| GD-06 | Điều khoản của gói thuê bao Claude cho phép cách dùng mà nền tảng web cần (chạy tác tử từ một ứng dụng web do người dùng tự cài) | Chỉ dùng được dạng API cho nền tảng web; cần kiểm tra điều khoản khi lập TSD |
 
 ### 9.2. Ràng buộc
 
 - Đội thực hiện gồm một người. Chưa xác định ngân sách và mốc thời gian (Open item 15).
 - Mã nguồn mở toàn bộ; giấy phép cụ thể chưa chọn (Open item 16).
 - Giữ tên "SDLC Studio" dù trùng với dự án DarrenBenson/sdlc-studio và tên miền sdlc-studio.com.
-- Pha đầu chỉ hỗ trợ mô hình AI Claude.
+- Chỉ dùng mô hình AI Claude, theo dạng thuê bao hoặc API.
+- Người dùng đầu tiên và người thực hiện là cùng một người.
 
 ### 9.3. Phụ thuộc
 
@@ -385,9 +391,9 @@ Toàn bộ ở trạng thái (đề xuất). Con số cụ thể sẽ chốt ở
 | RR-05 | Các dự án lớn bổ sung tính năng tương tự | Mất lợi thế đi trước | Tương thích với hệ sinh thái lớn (ví dụ đóng gói giai đoạn 5 thành phần mở rộng của spec-kit) thay vì đối đầu |
 | RR-06 | Trùng tên với dự án đã có (chủ sản phẩm đã quyết định giữ tên) | Nhầm lẫn khi tìm kiếm; tên miền sdlc-studio.com đã có chủ | Chọn tên miền và tên gói phát hành khác biệt; nêu rõ sự khác nhau ở README |
 | RR-07 | Chi phí mô hình AI cho cả 8 giai đoạn cao hơn giá trị mang lại | Khó thuyết phục tổ chức áp dụng | BRQ-COR-13: ghi chi phí theo giai đoạn để có số liệu so sánh |
-| RR-08 | Người ký duyệt hình thức, không đọc tài liệu | Cổng mất tác dụng dù có đủ chữ ký | Máy kiểm chặn trước khi tới người ký; tác tử review độc lập gắn cờ các điểm cần đọc |
+| RR-08 | Người ký duyệt hình thức, không đọc tài liệu; ở các pha đầu người soạn và người ký là một người | Cổng mất tác dụng dù có đủ chữ ký | Máy kiểm chặn trước khi tới người ký; tác tử review độc lập gắn cờ các điểm cần đọc |
 | RR-09 | Làm nền tảng web ngay từ đầu trong khi mô hình tài liệu chưa ổn định, với đội một người | Công sức dồn vào giao diện và hạ tầng web; phần khác biệt (truy vết, cổng, 7 giai đoạn ngoài lập trình) chậm lại; phải làm lại màn hình khi mô hình tài liệu đổi | Giữ lõi tách khỏi giao diện; pha 0 chỉ làm khung web tối thiểu; mỗi pha chỉ làm màn hình cho giai đoạn của pha đó |
-| RR-10 | Phụ thuộc một nhà cung cấp mô hình AI ở pha đầu | Tổ chức không được phép dùng Claude thì không dùng được sản phẩm; thay đổi giá hoặc chính sách của nhà cung cấp ảnh hưởng trực tiếp | BRQ-COR-12: mô hình là tham số cấu hình; theo dõi GD-06; Open item 18 |
+| RR-10 | Phụ thuộc một nhà cung cấp mô hình AI | Tổ chức không được phép dùng Claude thì không dùng được sản phẩm; thay đổi giá, hạn mức hoặc điều khoản của gói thuê bao và API ảnh hưởng trực tiếp | BRQ-COR-12: mô hình và cách kết nối là tham số cấu hình; hỗ trợ cả thuê bao và API; theo dõi GD-06 |
 | RR-11 | Duy trì hai bản ngôn ngữ cho mọi tài liệu | Hai bản lệch nhau; chi phí mô hình AI và công rà soát tăng | BRQ-COR-16: cổng chặn khi lệch mã hoặc lệch phiên bản; người ký chọn một bản làm bản gốc khi có khác biệt về nghĩa (đề xuất) |
 
 ## 11. Tiêu chí thành công và nghiệm thu
@@ -430,7 +436,7 @@ Dự án được coi là đạt mục tiêu của BRD khi (đề xuất):
 
 | Số | Điểm | Quyết định | Tác động vào tài liệu |
 |---|---|---|---|
-| 1 | Người dùng mục tiêu đầu tiên | Đội dự án trong ngân hàng, tổ chức kiểm soát chặt | Mục 4.2 |
+| 1 | Người dùng mục tiêu đầu tiên | Chính chủ sản phẩm (trả lời sau, thay cho lựa chọn "đội dự án trong ngân hàng" trước đó) | Mục 4.2, 9.2, RR-08 |
 | 2 | Hình thức sản phẩm | Nền tảng web ngay từ đầu (khác khuyến nghị của bản 0.1) | Mục 5.1, 5.3, BRQ-COR-15, NFR-03, RR-09 |
 | 3 | Tên dự án | Giữ "SDLC Studio" | Mục 9.2, RR-06 |
 | 4 | Định nghĩa "số 1 thế giới" | Số 1 ở hạng mục định vị tại mục 3.1, đo bằng ma trận độ phủ và bộ đề đánh giá | Mục 3.1, BO-07 |
@@ -438,11 +444,11 @@ Dự án được coi là đạt mục tiêu của BRD khi (đề xuất):
 | 6 | Quy mô đội | Một người | Mục 5.3, 9.2, RR-01, RR-09, Open item 15 |
 | 7 | Dự án mẫu | Chọn bài toán về phần mềm | Open item 14 |
 | 8 | Bộ template | Dự án tự xây bộ template | BRQ-COR-11, mục 9.3, GD-04 |
-| 9 | Mô hình AI | Claude | BO-08, BRQ-COR-12, NFR-01, GD-06, RR-10, Open item 18 |
+| 9 | Công cụ tác tử và mô hình AI | Chỉ dùng Claude, theo dạng thuê bao hoặc API | BO-08, BRQ-COR-12, NFR-01, GD-06, RR-10 |
 | 10 | Ngưỡng và số liệu nền | Đo ở dự án mẫu trong pha 1 rồi đặt ngưỡng | BO-02, BO-05, BO-06, mục 5.3 |
 | 11 | Ngôn ngữ tài liệu sinh ra | Song ngữ Việt, Anh từ đầu (khác khuyến nghị của bản 0.1) | BRQ-COR-16, NFR-05, RR-11 |
 | 12 | Mã BRQ | Dùng BRQ-<NHÓM>-nn | Mục 7 |
-| 13 | Người ký tại từng cổng | Lấy theo quy trình của tổ chức mục tiêu đầu tiên; danh sách vai trò ở mục 4.1 là mặc định, cấu hình được | Mục 4.1, BRQ-COR-10 |
+| 13 | Người ký tại từng cổng | Lấy theo người dùng mục tiêu đầu tiên, tức chủ sản phẩm ký mọi cổng ở các pha đầu; danh sách vai trò ở mục 4.1 là mặc định, cấu hình được | Mục 4.1, BRQ-COR-10 |
 
 ### 13.2. Điểm mở còn lại
 
@@ -453,8 +459,7 @@ Các điểm này phát sinh từ chính các quyết định trên. Mức "Ch�
 | 14 | Bài toán cụ thể của dự án mẫu (từ điểm 7) | A: lấy chính SDLC Studio làm dự án mẫu, tức dùng sản phẩm để làm ra sản phẩm. B: một phần mềm nhỏ khác do chủ sản phẩm nêu tên | A, vì đội một người không phải nuôi thêm một bài toán thứ hai và BRD này trở thành đầu vào thật của giai đoạn 1 | Chặn SRS |
 | 15 | Mốc thời gian và ngân sách (từ điểm 6) | Chủ sản phẩm cung cấp số giờ mỗi tuần và hạn mong muốn cho pha 0, pha 1 | Không có | Trước khi lập kế hoạch pha 1 |
 | 16 | Giấy phép mã nguồn mở cụ thể (từ điểm 5) | MIT; Apache-2.0; giấy phép copyleft như AGPL-3.0 | Apache-2.0, vì có điều khoản bằng sáng chế mà tổ chức lớn thường yêu cầu; hai dự án quản trị gần nhất (chainloop, ai-sdlc) cũng dùng giấy phép này | Trước khi công bố mã nguồn |
-| 17 | Hình thức triển khai nền tảng web (từ điểm 2) | A: tổ chức tự cài trong hạ tầng của mình, tài liệu vẫn lưu trong git. B: dự án vận hành một dịch vụ tập trung | A, vì ngân hàng không đưa tài liệu dự án ra dịch vụ bên ngoài và đội một người không vận hành được dịch vụ tập trung | Chặn SRS |
-| 18 | Công cụ tác tử trên Claude và thời điểm hỗ trợ nhà cung cấp khác (từ điểm 9) | Công cụ: Claude Code, hoặc gọi trực tiếp API của Claude từ nền tảng web. Nhà cung cấp khác: không hỗ trợ; hỗ trợ sau pha 4; hỗ trợ khi có tổ chức yêu cầu | Chưa đủ thông tin; sẽ đánh giá ở TSD | Trước khi lập TSD |
+| 17 | Hình thức triển khai nền tảng web (từ điểm 2) | A: tổ chức tự cài trong hạ tầng của mình, tài liệu vẫn lưu trong git. B: dự án vận hành một dịch vụ tập trung | A, chạy trước hết trên máy của chủ sản phẩm, vì người dùng đầu tiên là một người và đội một người không vận hành được dịch vụ tập trung | Chặn SRS |
 
 ## 14. Phê duyệt
 
