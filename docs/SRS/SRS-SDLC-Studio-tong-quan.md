@@ -19,7 +19,7 @@ Tài liệu đặc tả yêu cầu phần mềm (Software Requirement Specificat
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ bộ BRD | Chủ sản phẩm yêu cầu viết SRS tổng quan và các SRS chi tiết | 0.1 |
-| 0.1 | 28/11/2026 | Mục 2, 3.1, 12, Phụ lục A | Chuyển Open item 50, 51, 52 thành quyết định đã chốt; ghi nhận bộ BRD đã được ký và quy tắc ký tài liệu trước khi lập tài liệu giai đoạn kế tiếp (Open item 49) | Chủ sản phẩm chốt ngày 28/11/2026 | 0.2 |
+| 0.1 | 28/11/2026 | Mục 2, 3.1, 12, Phụ lục A | Chuyển Open item 50, 51, 52 thành quyết định đã chốt; ghi nhận bộ BRD đã được ký và quy tắc ký tài liệu trước khi lập tài liệu giai đoạn kế tiếp (Open item 49); ghi nhận FR-S7-21 dẫn thẳng về BRQ-S7-05 đã được chốt | Chủ sản phẩm chốt ngày 28/11/2026 | 0.2 |
 
 ## Cách đọc tài liệu
 
@@ -488,7 +488,7 @@ Open item 15 và 16 giữ số của BRD tổng quan. Từ 21 trở đi là củ
 | 49 | Chữ ký cho bộ SRS trước khi lập TSD | Mới | Chủ sản phẩm đã ký chốt bộ BRD ngày 28/11/2026 và chốt quy tắc: phải xin chủ sản phẩm ký tài liệu của giai đoạn hiện tại trước khi lập tài liệu giai đoạn kế tiếp (đúng BR-COR-01). Còn mở: chữ ký cho bộ SRS này | TSD chưa được lập | Lập TSD |
 | 50 | Thứ tự giữa cổng 7, cổng 8 và thời điểm tạo REL (mâu thuẫn trong BRD, Phụ lục A dòng 3) | Mới | Đã chốt ngày 28/11/2026: giai đoạn 8 mở sau cổng 6; cổng 8 ký trước cổng 7; REL tạo ở trạng thái Dự kiến khi mở giai đoạn 7 | BR-COR-25, FR-S7-13, SRS-08 | Đã chốt |
 | 51 | Phần thiết kế test của giai đoạn 6 mở trước cổng 5 (lệch với BR-COR-01, Phụ lục A dòng 2) | Mới | Đã chốt ngày 28/11/2026: mở khi cổng 2 Đã ký | BR-COR-25, SRS-06 | Đã chốt |
-| 52 | Ghi thời gian và lượng sử dụng từ Pha 1 thay vì Pha 3 (Phụ lục A dòng 4) | Mới | Đã chốt ngày 28/11/2026: ghi từ Pha 1; quy chi phí và báo cáo ở Pha 3 | FR-AIC-07 | Đã chốt |
+| 52 | Ghi thời gian và lượng sử dụng từ Pha 1 thay vì Pha 3 (Phụ lục A dòng 4) | Mới | Đã chốt ngày 28/11/2026: ghi từ Pha 1; quy chi phí và báo cáo vẫn ở Pha 3 (chủ sản phẩm xác nhận lại cùng ngày) | FR-AIC-07 | Đã chốt |
 
 ## 13. Truy vết BRQ mức cao tới FR
 
@@ -552,7 +552,7 @@ NFR-01 đến NFR-08 của BRD tổng quan giữ nguyên mã ở mục 7.
 
 ## Phụ lục A. Đánh giá bộ BRD đầu vào
 
-Kết luận: bộ BRD đủ để viết SRS. Không có điểm nào chặn. Bốn điểm lệch ở dòng 1 đến 4 đã được chủ sản phẩm chốt ngày 28/11/2026; cần sửa lại BRD cho khớp ở lần cập nhật BRD kế tiếp. Chỗ thiếu truy vết ở dòng 6 đã được xử lý bằng đề xuất trong SRS và còn chờ chủ sản phẩm xác nhận.
+Kết luận: bộ BRD đủ để viết SRS. Không có điểm nào chặn. Bốn điểm lệch ở dòng 1 đến 4 đã được chủ sản phẩm chốt ngày 28/11/2026; cần sửa lại BRD cho khớp ở lần cập nhật BRD kế tiếp. Chỗ thiếu truy vết ở dòng 6 được xử lý bằng FR-S7-21; chủ sản phẩm đã chốt hướng này ngày 28/11/2026.
 
 | STT | Tiêu chí | Kết quả | Bằng chứng | Cách SRS xử lý |
 |---|---|---|---|---|
