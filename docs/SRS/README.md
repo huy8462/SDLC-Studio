@@ -1,0 +1,64 @@
+# Bộ tài liệu SRS của SDLC Studio
+
+Thư mục này chứa tài liệu đặc tả yêu cầu phần mềm (SRS) của dự án SDLC Studio, viết từ bộ BRD ở [docs/BRD](../BRD/README.md). Đọc SRS tổng quan trước, sau đó SRS-00, rồi tới các giai đoạn.
+
+| Tài liệu | Nội dung | BRD nguồn | Phiên bản | Trạng thái |
+|---|---|---|---|---|
+| [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) | Phạm vi theo pha, quy trình tổng thể, hệ mã, danh sách chức năng, mô hình dữ liệu, NFR-01 đến NFR-20, danh mục 77 màn hình và 13 tích hợp, Open item, truy vết BRQ mức cao tới FR, đánh giá bộ BRD đầu vào | BRD tổng quan 0.4 | 0.1 | Bản nháp, chờ duyệt |
+| [SRS-00](SRS-00-loi-va-nen-tang-web.md) | Lõi dùng chung và nền tảng web: dự án, tài liệu, hệ mã, truy vết, cổng, ký duyệt, xuất bản, song ngữ, yêu cầu thay đổi, kết nối Claude, bộ đề đánh giá | BRD-00 | 0.1 | Bản nháp |
+| [SRS-01](SRS-01-nghien-cuu-thi-truong-va-brd.md) | Giai đoạn 1: nghiên cứu thị trường, sản phẩm và BRD; cổng 1 | BRD-01 | 0.1 | Bản nháp |
+| [SRS-02](SRS-02-phan-tich-nghiep-vu-va-srs.md) | Giai đoạn 2: phân tích nghiệp vụ và SRS; cổng 2 | BRD-02 | 0.1 | Bản nháp |
+| [SRS-03](SRS-03-danh-gia-ky-thuat-tsd-ddd.md) | Giai đoạn 3: đánh giá kỹ thuật, TSD và DDD; cổng 3 | BRD-03 | 0.1 | Bản nháp |
+| [SRS-04](SRS-04-thiet-ke-ui-ux-va-prototype.md) | Giai đoạn 4: thiết kế UI/UX và prototype; cổng 4 | BRD-04 | 0.1 | Bản nháp |
+| [SRS-05](SRS-05-lap-trinh.md) | Giai đoạn 5: lập trình; cổng 5 | BRD-05 | 0.1 | Bản nháp |
+| [SRS-06](SRS-06-kiem-thu-sit-uat.md) | Giai đoạn 6: test case, SIT và UAT; cổng 6 | BRD-06 | 0.1 | Bản nháp |
+| [SRS-07](SRS-07-ha-tang-performance-pentest-go-live.md) | Giai đoạn 7: hạ tầng, performance test, pentest và go-live; cổng 7 | BRD-07 | 0.1 | Bản nháp |
+| [SRS-08](SRS-08-tai-lieu-van-hanh-va-huong-dan-su-dung.md) | Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng; cổng 8 | BRD-08 | 0.1 | Bản nháp |
+
+## Cấu trúc chung của một SRS chi tiết
+
+1. Mô tả chung: mục đích, phạm vi, tác nhân, đầu vào và đầu ra
+2. Quy trình nghiệp vụ: lưu đồ và bảng bước
+3. Use case: danh sách và đặc tả use case chính
+4. Yêu cầu chức năng (mã FR, mỗi FR ghi BRQ nguồn, ưu tiên, pha)
+5. Quy tắc nghiệp vụ (giữ mã BR của BRD; quy tắc SRS bổ sung đánh từ 21, có ví dụ số)
+6. Dữ liệu
+7. Màn hình (mã SCR; bảng trường cho màn hình nhập liệu)
+8. Tích hợp (mã API)
+9. Mã lỗi (mã ERR)
+10. Cổng: người ký và đặc tả từng kiểm tra CHK (dữ liệu kiểm, điều kiện đạt, nội dung vi phạm)
+11. Tiêu chí chấp nhận
+12. Truy vết BRQ tới FR
+13. Open item liên quan
+
+## Số lượng
+
+| Tài liệu | FR | BR bổ sung | CHK được đặc tả | Use case | Màn hình | Mã lỗi |
+|---|---|---|---|---|---|---|
+| SRS-00 | 78 | 9 | 11 | 26 | 23 | 28 |
+| SRS-01 | 16 | 3 | 10 | 5 | 5 | 5 |
+| SRS-02 | 16 | 3 | 11 | 5 | 7 | 4 |
+| SRS-03 | 14 | 4 | 12 | 5 | 8 | 4 |
+| SRS-04 | 13 | 4 | 11 | 5 | 6 | 5 |
+| SRS-05 | 17 | 4 | 12 | 4 | 4 | 7 |
+| SRS-06 | 21 | 5 | 11 | 6 | 8 | 7 |
+| SRS-07 | 21 | 5 | 12 | 6 | 9 | 10 |
+| SRS-08 | 17 | 6 | 10 | 5 | 7 | 8 |
+| Tổng | 213 | 43 | 100 | 67 | 77 | 78 |
+
+Ngoài ra: 59 quy tắc BR của bộ BRD được giữ nguyên mã; NFR-01 đến NFR-20 và 13 tích hợp API-01 đến API-13 nằm ở SRS tổng quan.
+
+## Truy vết
+
+Cả 41 yêu cầu mức cao và 148 yêu cầu chi tiết của bộ BRD đều có ít nhất một FR. Bảng truy vết ở mục 12 của từng SRS chi tiết và mục 13 của SRS tổng quan được sinh từ cột "BRQ nguồn" của các bảng FR.
+
+## Điểm cần chủ sản phẩm xác nhận
+
+Toàn bộ nội dung ở trạng thái (đề xuất). Danh sách đầy đủ ở mục 12 của SRS tổng quan (Open item 15, 16 và 21 đến 52). Bốn điểm lệch trong bộ BRD được nêu ở Phụ lục A của SRS tổng quan:
+
+- Open item 49: bộ BRD chưa được ký trong khi SRS đã viết.
+- Open item 50: thứ tự giữa cổng 7, cổng 8 và thời điểm tạo bản ghi REL.
+- Open item 51: phần thiết kế test của giai đoạn 6 mở ngay sau cổng 2.
+- Open item 52: ghi thời gian và lượng sử dụng từ Pha 1 thay vì Pha 3.
+
+Wireframe và bảng trường của các màn hình chỉ xem sẽ bổ sung ở bản kế tiếp (Open item 48).
