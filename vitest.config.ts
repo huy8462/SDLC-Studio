@@ -15,9 +15,10 @@ export default defineConfig({
     include: ['packages/**/*.test.ts', 'tools/**/*.test.{ts,mjs}'],
     exclude: ['**/node_modules/**', '**/dist/**'],
     environment: 'node',
-    // Kiểm thử tích hợp gọi git nhiều lần; trên Windows mỗi lệnh git chậm hơn hẳn, mức 5 giây mặc
-    // định làm test quá thời gian dù kết quả đúng (chạy thử TSK-013, TSK-014 trên máy chủ sản phẩm).
-    testTimeout: 30_000,
-    hookTimeout: 30_000,
+    // Kiểm thử tích hợp gọi git nhiều lần; trên Windows mỗi lệnh git chậm hơn hẳn, và khi chạy cả
+    // bộ song song thì một test có thể chậm gấp đôi lúc chạy riêng. Mức 30 giây vẫn làm 7 test quá
+    // thời gian dù kết quả đúng (chạy toàn bộ sau TSK-018 trên máy chủ sản phẩm); 120 giây thì đạt.
+    testTimeout: 120_000,
+    hookTimeout: 120_000,
   },
 });

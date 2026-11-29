@@ -17,7 +17,7 @@
 | 2 | Điểm cuối `exchangeToken` (`openapi.yaml`) | Theo khai báo chung, mọi điểm cuối cần cookie phiên | `exchangeToken` khai báo `security: []`: không cần phiên | Đây chính là bước đổi mã khởi động lấy phiên; cần phiên trước thì không bao giờ có phiên |
 | 3 | Luật phụ thuộc giữa các gói (DDD tổng quan mục 4.1; luật ESLint; `tools/dev/boundaries.test.ts`) | `cli` chỉ nhập `core` và `stages`; test giữ luật có ca "cli nhập server" là sai | `cli` nhập thêm `server`, chỉ để lệnh `sdlc serve` khởi động CMP-15 | Mục 5.17 của DDD-00 ghi `sdlc serve` khởi động CMP-15, và TSK-017 đặt lệnh ở `packages/cli/src/commands/serve.ts`; luật cũ không cho làm việc này. `server` vẫn không nhập `cli`, `core` vẫn không nhập gói nào khác |
 
-## 2. Sáu điểm cần chủ sản phẩm xác nhận cách hiểu
+## 2. Bảy điểm cần chủ sản phẩm xác nhận cách hiểu
 
 | STT | Chỗ tài liệu chưa rõ hoặc nói khác nhau | Cách mã đang làm |
 |---|---|---|
@@ -27,6 +27,7 @@
 | 7 | Bố cục của `users.yaml` chưa được ghi | `users.yaml` có hai danh sách `users` (User) và `roles` (RoleAssignment), cùng dạng với đầu ra của `listUsers`. Người dùng mới thêm chưa có phân vai thì không có quyền nào |
 | 8 | Repo có HEAD không trỏ vào nhánh nào: `Project.mainBranch` là "nhánh đang chọn lúc tạo dự án" nhưng không có nhánh | Từ chối với ERR-PRJ-04 ("Không ghi được vào thư mục repo") kèm lý do `detached HEAD` |
 | 9 | Hai thao tác sửa cấu hình sát nhau | Mỗi lần ghi kèm mã băm blob lúc đọc; lần ghi sau trên tệp đã đổi nhận 409 ERR-DOC-02 (như chống ghi đè tài liệu ở mục 7 của DDD tổng quan). Đề xuất thêm ERR-DOC-02 vào danh sách mã lỗi của `updateProject`, `saveGateConfig`, `addUser`, `assignRoles` trong `openapi.yaml` |
+| 10 | `openapi.yaml` xếp mọi mã trong `x-errors` vào phản hồi 422, kể cả ERR-PRJ-05 và ERR-DOC-02; còn bảng mã phản hồi ở mục 7 của DDD tổng quan ghi 403 cho ERR-PRJ-05, SYS-05 và 409 cho ERR-DOC-02, ERR-GAT-07, ERR-AIC-06 | Máy chủ theo bảng của DDD tổng quan: mã đổi phiên sai, đã dùng hay hết hạn trả 403 ERR-PRJ-05; ghi đè cấu hình trả 409 ERR-DOC-02. Sửa `tools/tsd-ddd/gen.py` để xếp mỗi mã vào đúng phản hồi của nó (403, 409 hoặc 422), rồi sinh lại `openapi.yaml` |
 
 ## 3. Phân tích tác động
 
@@ -37,7 +38,7 @@
 | Kiến trúc | Điểm 3 đổi một luật phụ thuộc; không thêm thành phần |
 | Dữ liệu, API | `User` thêm 1 thuộc tính không bắt buộc; `completeSetup` bỏ bắt buộc `email`; `exchangeToken` không cần phiên; 4 điểm cuối thêm ERR-DOC-02 vào danh sách mã lỗi |
 | Kế hoạch triển khai | Không đổi TSK. TSK-020 (SCR-01) gửi được biểu mẫu hai trường |
-| Mã nguồn | Đã làm theo đề xuất trên các nhánh `tsk/TSK-015` đến `tsk/TSK-018`. 564 test đạt, lint đạt, `sdlc check` không có vi phạm |
+| Mã nguồn | Đã làm theo đề xuất trên các nhánh `tsk/TSK-015` đến `tsk/TSK-018`. 564 test đạt trên Linux và trên máy Windows của chủ sản phẩm, lint đạt, `sdlc check` không có vi phạm |
 
 ## 4. Tài liệu sẽ cập nhật khi được duyệt
 
@@ -45,6 +46,6 @@
 |---|---|---|
 | DDD-00 | Mục 3.2 (`User`, sinh từ `tools/tsd-ddd/spec/entities.txt`), mục 5.5 (điểm 4, 5, 7, 8), mục 6 (bảng điểm cuối, sinh từ `tools/tsd-ddd/spec/endpoints.txt`), sơ đồ UC-1.1 ở mục 7.1 | 0.5 lên 0.6 |
 | DDD tổng quan | Mục 4.1 (điểm 3), mục 4.8 (điểm 6) | 0.6 lên 0.7 |
-| `docs/DDD/api/openapi.yaml` | `User`, `completeSetup`, `exchangeToken` (`security: []`, cần thêm hỗ trợ ở `tools/tsd-ddd/gen.py`), mã lỗi của 4 điểm cuối | Theo DDD-00 |
+| `docs/DDD/api/openapi.yaml` | `User`, `completeSetup`, `exchangeToken` (`security: []`, cần thêm hỗ trợ ở `tools/tsd-ddd/gen.py`), mã lỗi của 4 điểm cuối, mã lỗi xếp theo đúng phản hồi HTTP (điểm 10) | Theo DDD-00 |
 
 Sau khi sửa: chạy `python3 tools/tsd-ddd/verify.py`, `python3 tools/plan/gen.py --check` và `sdlc check`; bỏ danh sách "thuộc tính đề xuất" trong `packages/core/project/schema.test.ts`.
