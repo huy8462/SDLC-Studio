@@ -5,8 +5,8 @@ Tài liệu đặc tả yêu cầu phần mềm (Software Requirement Specificat
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-SDLC-STUDIO |
-| Phiên bản | 0.6 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.6 ghi nhận chủ sản phẩm chốt ngày 29/11/2026 Open item 33, 34, 35 |
+| Phiên bản | 0.7 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.6 ghi nhận chủ sản phẩm chốt ngày 29/11/2026 Open item 33, 34, 35; bản 0.7 ghi giấy phép Apache-2.0 đã chốt theo yêu cầu thay đổi số 5 (đóng Open item 16) |
 | Ngày lập | 28/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -24,6 +24,7 @@ Tài liệu đặc tả yêu cầu phần mềm (Software Requirement Specificat
 | 0.3 | 29/11/2026 | Mục 1.1, 4.1, 5.1, 8.1, 12, 13, Phụ lục A | Yêu cầu thay đổi số 3: SRS-05 lên bản 0.2 (thêm FR-S5-18 đến FR-S5-23, UC-15.5, BR-S5-25 đến 27, ERR-S5-08 đến 10; BRD-05 bản 1.1 thêm BRQ-S5-25 đến 29, BR-S5-08, BR-S5-09, CHK-S5-13, CHK-S5-14). Cập nhật số lượng, dòng truy vết của BRQ-S5-01, tên SCR-53; thêm Open item 58 | Chủ sản phẩm yêu cầu bổ sung kế hoạch triển khai chi tiết ở giai đoạn 5 | 0.4 |
 | 0.4 | 29/11/2026 | Mục 8.1, mục 12 (Open item 48) | Yêu cầu thay đổi số 4: đóng Open item 48 (thêm bảng trường cho 16 màn hình, 40 dòng trường, ứng với 48 ô nhập trên prototype); SRS-00 lên bản 0.4 (thêm ERR-PRJ-06), SRS-04 lên bản 0.2 (ảnh chụp sinh lại được, CHK-S4-10), SRS-01 lên bản 0.2, SRS-05, SRS-06, SRS-07, SRS-08 lên bản 0.3. Tổng số mã lỗi: 82 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.5 |
 | 0.5 | 29/11/2026 | NFR-18, mục 11.2, mục 12 (Open item 33, 34, 35) | Chốt Open item 33, 34, 35 theo giá trị đề xuất; SRS-04 lên bản 0.3 | Chủ sản phẩm chốt Open item 33, 34, 35 ngày 29/11/2026 | 0.6 |
+| 0.6 | 29/11/2026 | NFR-08, mục 12 (Open item 16) | Ghi giấy phép Apache-2.0 đã chốt vào NFR-08 và đóng Open item 16; tệp LICENSE đã có ở gốc repo | Yêu cầu thay đổi số 5; chủ sản phẩm chốt Apache-2.0 ngày 29/11/2026; TSK-001 thêm tệp LICENSE | 0.7 |
 
 ## Cách đọc tài liệu
 
@@ -336,7 +337,7 @@ NFR-01 đến NFR-08 lấy từ mục 8 của BRD tổng quan, bổ sung chỉ t
 | NFR-05 | Tài liệu và giao diện có hai ngôn ngữ Việt, Anh; thuật ngữ theo bảng thuật ngữ của gói miền | 100 % tài liệu qua cổng có hai bản cùng tập mã và cùng số phiên bản; 100 % chuỗi giao diện có ở hai ngôn ngữ | CHK-COR-06; quét tệp chuỗi giao diện | 1 |
 | NFR-06 | Hồ sơ ký và kết quả cổng truy xuất được từ lịch sử repo | Truy xuất theo mã dự án, mã cổng, phiên bản tài liệu trả đúng 1 hồ sơ cho mỗi lần ký | Truy xuất thử trên dự án mẫu | 1 |
 | NFR-07 | Thành phần của bên thứ ba chỉ dùng khi giấy phép cho phép | 100 % thành phần có tên, phiên bản, giấy phép trong danh mục thành phần | Rà danh mục thành phần trong repo | 0 |
-| NFR-08 | Mã nguồn, skill, template, bộ đề đánh giá phát hành theo một giấy phép mã nguồn mở (chờ xác nhận, Open item 16) | Có tệp LICENSE ở gốc repo; 0 tài liệu nội bộ của tổ chức khác trong repo | Rà soát repo | 0 |
+| NFR-08 | Mã nguồn, skill, template, bộ đề đánh giá phát hành theo giấy phép mã nguồn mở Apache-2.0 (chủ sản phẩm chốt ngày 29/11/2026, Open item 16 đã đóng) | Có tệp LICENSE ở gốc repo; 0 tài liệu nội bộ của tổ chức khác trong repo | Rà soát repo | 0 |
 | NFR-09 | Thời gian phản hồi của màn hình xem | P95 tối đa 2 giây cho: danh sách dự án, tổng quan dự án, mở một tài liệu có tối đa 300 mục, trên máy tham chiếu (chờ xác nhận, Open item 25) | Đo trên dự án mẫu, 100 lần mỗi thao tác | 0 |
 | NFR-10 | Thời gian chạy kiểm tra truy vết | Tối đa 30 giây với dự án có 5.000 mã và 20.000 liên kết, trên máy tham chiếu (chờ xác nhận, Open item 25) | Đo trên bộ dữ liệu sinh sẵn | 0 |
 | NFR-11 | Tính tất định của máy kiểm | Hai lần chạy trên cùng một commit cho 0 khác biệt về danh sách vi phạm; web và dòng lệnh cho 0 khác biệt | So kết quả hai lần chạy và hai kênh chạy | 0 |
@@ -460,7 +461,7 @@ Open item 15 và 16 giữ số của BRD tổng quan. Từ 21 trở đi là củ
 | Số | Nội dung | Từ | Đề xuất đang dùng trong SRS | Ảnh hưởng | Chốt trước |
 |---|---|---|---|---|---|
 | 15 | Mốc thời gian và ngân sách | BRD | Chưa có | Kế hoạch Pha 0, Pha 1 | Lập kế hoạch Pha 1 |
-| 16 | Giấy phép mã nguồn mở cụ thể | BRD | Apache-2.0 | NFR-08 | Công bố mã nguồn |
+| 16 | Giấy phép mã nguồn mở cụ thể | BRD | Đã đóng ngày 29/11/2026: Apache-2.0; tệp LICENSE ở gốc repo (TSK-001) | NFR-08 | Công bố mã nguồn |
 | 21 | Định dạng tệp nguồn của tài liệu | 00-1 | Markdown kèm phần đầu có cấu trúc; chốt ở TSD | FR-DOC-01, TR-01, TR-02 | TSD |
 | 22 | Ba mức rủi ro ứng với cổng và vai trò ký nào | 00-2 | Hoãn tới Pha 4; trước đó một mức, đủ 8 cổng | FR-PRJ-10 | Pha 4 |
 | 23 | Đăng nhập nhiều người dùng ở Pha 0 | 00-3 | Một người dùng cục bộ; dữ liệu vẫn có người dùng và vai trò | FR-PRJ-08, SCR-01, NFR-14 | Pha 0 |
