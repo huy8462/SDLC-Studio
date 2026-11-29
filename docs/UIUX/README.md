@@ -14,4 +14,4 @@ Mở [prototype/index.html](prototype/index.html) bằng trình duyệt để d�
 
 Bằng chứng kiểm tra của cổng 4 nằm ở `.sdlc/stages/S4/`. Công cụ sinh và kiểm tra nằm ở [tools/uiux](../../tools/uiux/README.md).
 
-Trạng thái: bản 0.1, chờ chủ sản phẩm ký.
+Trạng thái: bản 0.1, chủ sản phẩm đã ký ngày 29/11/2026.

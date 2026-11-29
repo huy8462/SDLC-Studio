@@ -4,7 +4,7 @@
 |---|---|
 | Mã tài liệu | UIUX |
 | Phiên bản | 0.1 |
-| Trạng thái | Chờ ký: trình chủ sản phẩm ngày 29/11/2026 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | SRS nguồn | [SRS tổng quan](../SRS/SRS-SDLC-Studio-tong-quan.md) bản 0.3, [SRS-00](../SRS/SRS-00-loi-va-nen-tang-web.md) bản 0.3, SRS-01 đến SRS-08 bản 0.2 |
 | Thiết kế nguồn | [TSD tổng quan](../TSD/TSD-SDLC-Studio-tong-quan.md) bản 0.1, [DDD-04](../DDD/DDD-04-thiet-ke-ui-ux-va-prototype.md) bản 0.1 |
@@ -15,6 +15,7 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ | Lập bản đầu tiên cùng bộ quy chuẩn giao diện, prototype 77 màn hình và 67 luồng | Chủ sản phẩm ký TSD, DDD, xác nhận Mantine và yêu cầu làm giai đoạn 4 | 0.1 |
+| 0.1 | 29/11/2026 | Thuộc tính, mục 7, 8, 11 | Ghi nhận chủ sản phẩm ký chốt giai đoạn 4 và duyệt các đề xuất ở mục 8; ảnh chụp là bằng chứng sinh lại được | Chủ sản phẩm ký ngày 29/11/2026 | 0.1 (đã ký) |
 
 ## 1. Phạm vi và kết quả
 
@@ -132,11 +133,11 @@ Ngoài ra: 0 trang tràn ngang ở cả hai kích thước; 1776 trên 1776 chu�
 
 Bằng chứng của commit `6aff4ad` nằm ở `.sdlc/stages/S4/`: `screenshots/index.yaml` cùng 154 ảnh, `a11y/6aff4ad.yaml`, `flows/6aff4ad.yaml`.
 
-Kết luận: 7 trên 8 kiểm tra loại Chặn đạt. CHK-S4-08 chưa đạt và cần quyết định của chủ sản phẩm ở điểm 5 mục 8.
+Kết luận: 7 trên 8 kiểm tra loại Chặn đạt. CHK-S4-08 không đạt theo quy tắc hiện tại của SRS-04; chủ sản phẩm đã quyết định đổi quy tắc ngày 29/11/2026 (điểm 5 mục 8), theo quy tắc mới thì 154 ảnh hiện có là đủ.
 
 ## 8. Điểm lệch và đề xuất thay đổi
 
-Khi dựng thiết kế phát sinh các điểm dưới đây. Tài liệu SRS và DDD đã ký không bị sửa; mỗi điểm là một đề xuất thay đổi (CR) chờ chủ sản phẩm quyết định khi ký giai đoạn 4.
+Khi dựng thiết kế phát sinh các điểm dưới đây. **Quyết định ngày 29/11/2026:** chủ sản phẩm duyệt các đề xuất 1 đến 5. Với điểm 5, chọn phương án (a): ảnh chụp là bằng chứng sinh lại được, repo chỉ lưu `index.yaml` và ảnh trạng thái mặc định. Các thay đổi tương ứng trên SRS-00, SRS-04, DDD-04 và bảng trường của 16 SCR được cập nhật vào bản kế tiếp của các tài liệu đó. Điểm 6 giữ nguyên hiện trạng.
 
 | # | Điểm | Hiện trạng trong prototype | Đề xuất |
 |---|---|---|---|
@@ -173,4 +174,4 @@ Chi tiết ở [tools/uiux/README.md](../../tools/uiux/README.md). Bộ sinh nà
 
 | Vai trò | Người ký | Ngày | Quyết định |
 |---|---|---|---|
-| Chủ sản phẩm | | | Chờ ký |
+| Chủ sản phẩm | Chủ sản phẩm | 29/11/2026 | Đã ký; duyệt đề xuất 1 đến 5 ở mục 8, điểm 5 theo phương án (a) |
