@@ -1,6 +1,7 @@
 /** Bảng mọi điểm cuối đã làm: `operationId` tới hàm xử lý. */
 import type { RouteTable } from '../app.js';
 import { connectionRoutes } from './connection.js';
+import { evalRoutes } from './eval.js';
 import { documentReadRoutes } from './documents.js';
 import { documentWriteRoutes } from './documents-write.js';
 import { projectRoutes } from './projects.js';
@@ -14,4 +15,5 @@ export const ROUTES: RouteTable = {
   ...documentWriteRoutes,
   ...traceRoutes,
   ...connectionRoutes,
+  ...evalRoutes,
 };

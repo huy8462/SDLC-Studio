@@ -4,6 +4,7 @@ import type { DoctorDeps } from '@sdlc-studio/core/install';
 import { Command } from 'commander';
 
 import { registerCheck } from './commands/check.js';
+import { registerEval } from './commands/eval.js';
 import { registerDoctor } from './commands/doctor.js';
 import { registerMigrate } from './commands/migrate.js';
 import { registerServe } from './commands/serve.js';
@@ -43,6 +44,7 @@ export function createProgram(options: ProgramOptions = {}): Command {
     .version(version, '-v, --version', 'In số phiên bản');
   registerCheck(program, io, exit);
   registerMigrate(program, io, exit);
+  registerEval(program, io, exit, version);
   registerDoctor(program, io, exit, options.doctorDeps);
   registerServe(program, io, exit, version);
   return program;
