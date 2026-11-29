@@ -217,18 +217,35 @@ async function main() {
     );
   }
 
-  // B2: tiến trình Node khác đang mở để đọc
+  // B2: tiến trình Node khác đang mở để đọc.
+  // Lần chạy đầu trên Windows Server 2022 cho EPERM ngay, nên B2 chỉ đòi thất bại sạch
+  // (tệp đích nguyên vẹn, không còn tệp tạm), còn B2b đòi thành công khi có thử lại.
   {
     const holder = spawn(process.execPath, [SELF, '--child-hold', target, '3000'], {
       stdio: ['ignore', 'pipe', 'inherit'],
       windowsHide: true,
     });
     await waitLine(holder, 'HOLDING');
+    const before = fs.readFileSync(target, 'utf8');
     const r = await atomicWrite(target, 'bản 2\n');
-    const ok = r.ok && fs.readFileSync(target, 'utf8') === 'bản 2\n' && tmpLeft(dir).length === 0;
-    out.renameWhileNodeReader = { ...r, tmpLeft: tmpLeft(dir).length, pass: ok };
+    const after = fs.readFileSync(target, 'utf8');
+    const left = tmpLeft(dir).length;
+    const ok = left === 0 && (r.ok ? after === 'bản 2\n' : after === before);
+    out.renameWhileNodeReader = {
+      ...r,
+      targetIntact: r.ok || after === before,
+      tmpLeft: left,
+      pass: ok,
+    };
     console.log(
-      `  ${ok ? 'ĐẠT       ' : 'KHÔNG ĐẠT '} B2. Đổi tên đè khi tiến trình Node khác đang mở đọc: ${JSON.stringify(r)}`,
+      `  ${ok ? 'ĐẠT       ' : 'KHÔNG ĐẠT '} B2. Đổi tên đè khi tiến trình Node khác đang mở đọc, không thử lại: ${JSON.stringify(r)}; tệp tạm còn=${left}`,
+    );
+    const r2 = await atomicWrite(target, 'bản 2b\n', { retries: 100, delayMs: 50 });
+    const ok2 =
+      r2.ok && fs.readFileSync(target, 'utf8') === 'bản 2b\n' && tmpLeft(dir).length === 0;
+    out.renameWhileNodeReaderWithRetry = { ...r2, tmpLeft: tmpLeft(dir).length, pass: ok2 };
+    console.log(
+      `  ${ok2 ? 'ĐẠT       ' : 'KHÔNG ĐẠT '} B2b. Như B2, thử lại mỗi 50 ms tới 5 giây: ${JSON.stringify(r2)}`,
     );
     await new Promise((res) => holder.on('close', res));
   }
