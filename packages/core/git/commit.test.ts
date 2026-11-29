@@ -60,7 +60,7 @@ describe('commit (git.commitFiles, NFR-12)', () => {
     const shown = await gitText(t.repo.root, ['log', '-1', '--format=%an|%ae|%cn|%B']);
     expect(shown.ok && shown.value).toBe(
       `${TEST_AUTHOR.name}|${TEST_AUTHOR.email}|${COMMITTER_NAME}|` +
-        'TSK-006 FR-DOC-03: lưu mục 4.2\n\nSdlc-Action: document.save\nSdlc-Cr: CR-07',
+        'TSK-006 FR-DOC-03: lưu mục 4.2\n\nSdlc-Action: document.save\nSdlc-Cr: CR-07\n',
     );
     const action = await gitText(t.repo.root, [
       'log',

@@ -14,6 +14,11 @@
       "types": "./dist/kernel/index.d.ts",
       "default": "./dist/kernel/index.js"
     },
+    "./git": {
+      "sdlc-source": "./git/index.ts",
+      "types": "./dist/git/index.d.ts",
+      "default": "./dist/git/index.js"
+    },
     "./i18n": {
       "sdlc-source": "./i18n/messages.ts",
       "types": "./dist/i18n/messages.d.ts",
