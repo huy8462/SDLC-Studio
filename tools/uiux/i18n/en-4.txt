@@ -1,0 +1,376 @@
+1400|References
+1401|Documents submitted for sign-off
+1402|Documents and versions
+1403|Operations document
+1404|The operations document contains a string matching a secret pattern
+1405|Documents appear here when the gate is Awaiting sign-off and you hold the signing role the gate requires.
+1406|Documents appear here once they are created in a stage.
+1407|The document is signed; an approved change request is required
+1408|The document changed after submission
+1409|The document has changed since you opened it
+1410|Asset
+1411|Assets and trust boundaries
+1412|Agent
+1413|The agent only changes this screen and keeps the design tokens.
+1414|Coding agent
+1415|Stage agents
+1416|Translation agent
+1417|The infrastructure agent drafts the CI/CD steps for each environment after the infrastructure description is approved.
+1418|The infrastructure agent drafts the rollback plan from the deployment process. At least one passed drill is then required.
+1419|The infrastructure agent drafts the infrastructure description for each environment from the TSD deployment architecture.
+1420|The agent asks about points the idea brief leaves unclear. Mark any question you have not decided; it becomes an open item in the BRD.
+1421|The architecture agent only proposes options within these constraints and warns when an option hits a banned technology.
+1422|The architecture agent builds the asset, trust boundary and threat tables when drafting the TSD.
+1423|The architecture agent draws the diagrams and builds the component table after an option is chosen.
+1424|The performance testing agent builds one scenario per NFR with a measurable threshold, then runs it on staging.
+1425|Analysis agent
+1426|The analysis agent builds the scope table and feature list after the BRD assessment items are handled.
+1427|Review agent
+1428|The agent generates test cases from the FRs, BRs, screens and APIs of the SRS after the test plan is approved.
+1429|Drafting agent
+1430|The agent drafts the user guide by role and UC, taking steps from the SRS and screenshots from the build.
+1431|Infrastructure drafting agent is running
+1432|The agent drafts the operations document from the TSD, DDD and infrastructure description. Stage 8 runs in parallel with stage 7.
+1433|The agent changed the tokens or another screen when asked to change one screen
+1434|The agent changed sections outside the allowed set when rewriting one section
+1435|The detailed design agent drafts the API spec from the SRS API catalogue.
+1436|The design agent builds one flow per UC after the tokens are approved.
+1437|Agents and reports
+1438|Agent running
+1439|The agent asks questions after reading the idea brief. Save the idea brief first.
+1440|The agent reads the signed BRD and raises three types of issue. Each item needs a resolution before the feature list is built.
+1441|Split
+1442|Split overview BRD and detailed BRDs
+1443|Name
+1444|Feature name
+1445|Name of the tool or component that raises the alert.
+1446|Technology or infrastructure name
+1447|Alert name
+1448|The alert name already exists
+1449|Project name
+1450|Pack name
+1451|Display name
+1452|Size name
+1453|Level name in the tool's scale.
+1454|Find CMP
+1455|Find FR
+1456|Find SCR
+1457|Find code
+1458|Search by code
+1459|Find document
+1460|Condition
+1461|Integration
+1462|Optional
+1463|Up 5 points
+1464|Create CR
+1465|Create a CR adding the requirement
+1466|Create a CR when a signed document needs changing. The system finds the affected documents and gates.
+1467|Create a CR on the BRD
+1468|Create a CR on the SRS
+1469|Create a CR on the SRS from stage 3
+1470|Create a CR before editing
+1471|Create a CR from this code
+1472|Create DEF
+1473|Create project
+1474|Create change request
+1475|Reload, review the differences, then edit again
+1476|Upload existing branding if any, then let the design agent draft the tokens. Screens are only designed after the tokens are approved.
+1477|Upload file
+1478|All
+1479|All SCRs
+1480|BRD level
+1481|Starting level
+1482|Lower level
+1483|Upper level
+1484|File
+1485|External pentest report file
+1486|The pentest report file cannot be read in the configured format
+1487|The configuration file in the repo's .sdlc folder does not exist yet. Save the configuration to create it.
+1488|Invalid file
+1489|Changed source files
+1490|The source file is malformed and cannot be read
+1491|Branding file
+1492|Authorisation file
+1493|Files built
+1494|Exported files
+1495|The attachment exceeds 20 MB or has the wrong format
+1496|Up to 1,000 characters.
+1497|Up to 2,000 characters; recorded in the sign-off record.
+1498|Up to 500 characters.
+1499|Project overview
+1500|Total submissions
+1501|Total agent time
+1502|From
+1503|From Phase 4, the risk level decides the number of gates and signing roles.
+1504|Reject
+1505|Rejecting a CR without a reason
+1506|Rejected: out of scope
+1507|Vague words
+1508|Vague words in requirement statements block gate 2. Numeric examples are recalculated by machine to make sure rules and examples agree.
+1509|Vague words and numeric examples
+1510|Automated
+1511|Result acceptance rate
+1512|The first-pass gate rate shows how good agent-drafted documents are before people edit them.
+1513|Traceability rate
+1514|Pass rate
+1515|=
+1516|UC-14.4 · step 2 of 5
+1517|UC-14.4: try the prototype and leave comments
+1518|UG-31 Leave comments on the prototype
+1519|UI/UX and prototype
+1520|=
+1521|Unit tests naming the BR code
+1522|=
+1523|Role
+1524|Signing role
+1525|Gate 1 signing role
+1526|Gate 2 signing role
+1527|Gate 3 signing role
+1528|Gate 4 signing role
+1529|Gate 5 signing role
+1530|Gate 6 signing role
+1531|Gate 7 signing role
+1532|Gate 8 signing role
+1533|Signing role for each gate
+1534|Accessibility violations
+1535|Serious violations
+1536|Traceability violations
+1537|Violations and flags
+1538|Violations at the tool's two highest levels count as "serious" and block gate 4.
+1539|Written in Markdown. New codes are assigned automatically on save.
+1540|Write automated scripts
+1541|Rewrite with the agent
+1542|Rewrite one section
+1543|Write code and unit tests
+1544|Border
+1545|Action to take
+1546|Why it is affected
+1547|Example
+1548|Numeric examples
+1549|The numeric example lacks the information needed to recalculate
+1550|Example: find more figures on agent-run testing tools
+1551|Document reading area: contents on the left, content by section
+1552|Pentest authorisation
+1553|The authorisation does not allow scanning production
+1554|Authorisations on record
+1555|Issue
+1556|Operations
+1557|Operations and guide
+1558|Rendered
+1559|Back to the go-live checklist
+1560|Back to the CR list
+1561|Back to the stage workspace
+1562|Back to the plan and TSK table
+1563|Back to the document
+1564|Back to the project overview
+1565|Back to the SIT run
+1566|Location
+1567|For Deferred: the holder of the gate 6 signing role.
+1568|For each release, the system compares the changed SCRs, FRs and CMPs with the operations document and user guide to point out the items to fix.
+1569|Moderate
+1570|Wireframe of SCR-50
+1571|=
+1572|View ADRs
+1573|View the gate report
+1574|View the time and cost report
+1575|View releases
+1576|View the API and error code tables
+1577|View the BO and BRQ tables
+1578|View the FR, BR and NFR tables
+1579|View the requirement assignment table
+1580|View the SCR list
+1581|View the project list and overview
+1582|View performance against NFRs
+1583|View sign-off record
+1584|View CHK results
+1585|View screen flows
+1586|View sign-off record history
+1587|View the traceability matrix
+1588|View the coverage matrix
+1589|View screens and wireframes
+1590|View the data model
+1591|View the threat model
+1592|View the deployment process
+1593|View release notes
+1594|View diagrams
+1595|View architecture diagrams
+1596|View progress
+1597|View agent progress
+1598|View FR to source code traceability
+1599|View the current gate status
+1600|View document
+1601|View vague words and numeric examples
+1602|View and edit documents
+1603|View authorisation
+1604|View change requests
+1605|View open items
+1606|View the API spec
+1607|Export DOCX
+1608|Export HTML
+1609|Export XLSX
+1610|Publish
+1611|Publishing failed
+1612|Publish documents
+1613|Export documents using the domain pack's template. The exported file states the version, status and commit.
+1614|Delete
+1615|Requirement
+1616|Unassigned requirements
+1617|Functional requirements
+1618|Functional requirements (FR)
+1619|Related requirements
+1620|Business requirements (BRQ)
+1621|Non-functional requirements (NFR)
+1622|Requesting a scan when the target system has no authorisation
+1623|Request a fix
+1624|Request a screen fix
+1625|Request a fix to one screen
+1626|Related change requests
+1627|Ask the agent for more options
+1628|Request more research
+1629|Assigned requirements
+1630|build 1.0.0-rc.3
+1631|parent
+1632|=
+1633|the signer must choose a resolution
+1634|gate 2 reopened, gate 8 awaiting sign-off
+1635|gate 8
+1636|=
+1637|=
+1638|times
+1639|submissions
+1640|previously 90 %
+1641|=
+1642|=
+1643|default, loading, empty, error, by permission
+1644|one flow per UC
+1645|the review agent's separate session
+1646|minutes
+1647|=
+1648|=
+1649|=
+1650|=
+1651|=
+1652|per the price table dated 20/11/2026
+1653|per the SRS SCR catalogue
+1654|Vietnamese, English
+1655|in requirement statements
+1656|of 13 items
+1657|of 28 CMPs
+1658|of 3 related items
+1659|of 48 cases
+1660|states
+1661|=
+1662|see stage 1
+1663|Apply
+1664|At least 1 valid code.
+1665|At least 1 model.
+1666|Stage tile with gate status
+1667|Meaning
+1668|Running
+1669|Running: infrastructure drafting agent · stage 7
+1670|An agent is running in this stage
+1671|In use
+1672|In progress
+1673|Open
+1674|Drafting
+1675|Drafting the deployment process (step 3 of 5)
+1676|Being fixed
+1677|Editing: 5. Business rules
+1678|In progress
+1679|Loading
+1680|Loading data
+1681|Walk through each step of the scenario on the UAT build and record the result. A failed step needs a comment so a defect can be logged.
+1682|Project navigation
+1683|Trigger condition
+1684|Raised when
+1685|Pass condition
+1686|Unchanged
+1687|Endpoint
+1688|Endpoints by API code
+1689|Flags
+1690|Flags to handle
+1691|Open items
+1692|Open item 14: the sample project is SDLC Studio itself
+1693|Open item 16: the specific open-source licence
+1694|Open item 54: choose Mantine
+1695|Undecided open items
+1696|Open items and decisions
+1697|Open items appear when the agent meets something you need to decide, or when you mark a question as undecided.
+1698|Phone
+1699|Phone 390 × 844
+1700|BRD assessment and Q&A
+1701|Assess the BRD, draft the SRS section by section
+1702|Meets
+1703|Ran
+1704|Accepted
+1705|Configured
+1706|Updated
+1707|Approved
+1708|Stopped
+1709|The usage quota is exhausted
+1710|Verified
+1711|Signed
+1712|Saved: •••• 7f3a
+1713|Accepted
+1714|Decided
+1715|Rolled back
+1716|Fixed
+1717|Fixed, awaiting verification
+1718|Deployed
+1719|Answered
+1720|Closed
+1721|Signed in
+1722|Changed
+1723|Changed in REL-1.0.0
+1724|Target
+1725|Closing a DEF before the finding TC has Passed on the build containing the fix
+1726|Close those DEFs
+1727|Output price (per million tokens)
+1728|Input price (per million tokens)
+1729|Input and output price by model
+1730|Business unit
+1731|Currency
+1732|The path does not exist or is not a git repo
+1733|Repo path
+1734|Path
+1735|Passed
+1736|Inputs
+1737|Spec
+1738|The detailed API spec is compared with the API catalogue and error codes of the SRS. Differences must be resolved by fixing the spec or by a CR on the SRS.
+1739|The API spec is invalid
+1740|API spec and comparison
+1741|To
+1742|Proposal
+1743|The address is outside the permitted scope
+1744|Target address
+1745|The target address belongs to production but the authorisation does not include production
+1746|Format
+1747|Export format
+1748|Read the TSD and the existing infrastructure description
+1749|Read the context pack
+1750|Audience
+1751|Sync the English version
+1752|Can be changed at any time in the top bar.
+1753|Change interface language
+1754|Change status
+1755|Rename or edit the existing alert
+1756|Run #7 · 1.0.0-rc.2 · sit-local
+1757|SIT run
+1758|Fully linked
+1759|All roles assigned
+1760|ran
+1761|was approved and affects 2 documents in this stage. Resubmit to the gate once they are fixed.
+1762|passed
+1763|Priority
+1764|Pros
+1765|Estimate
+1766|Screenshot
+1767|Screenshots
+1768|Screenshots of every screen in every state and size. Screenshots taken before the screen's latest change no longer count.
+1769|Screenshots to retake
+1770|Screenshots required
+1771|Current screenshots
+1772|User guide screenshots are taken from the real build, one set per interface language. Only captured on an environment with sample data.
+1773|Screenshots are taken from the build running on a sample-data environment, following the steps of each UG item.
+1774|Screenshots are taken from the prototype in every configured state and size.
+1775|screenshot of

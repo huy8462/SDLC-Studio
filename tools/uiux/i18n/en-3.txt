@@ -1,0 +1,400 @@
+1000|Users and roles
+1001|Signer
+1002|Approver
+1003|Decision maker
+1004|Author
+1005|The author is also the signer
+1006|Author is the signer
+1007|Performed by
+1008|Created by
+1009|Viewer
+1010|Threshold
+1011|Status badges: document, gate, CR, CHK, level
+1012|Cons
+1013|Accept
+1014|Existing branding
+1015|Accept or return
+1016|Accept or return the TSK
+1017|Comments
+1018|New comments
+1019|Comments on SCR-11
+1020|Import report
+1021|Enter result
+1022|Enter manual results
+1023|Enter manual result: TC-0215
+1024|Enter a reason
+1025|Re-enter the API key or sign in again
+1026|Enter another code
+1027|Enter a code: FR-S4-01, SCR-47...
+1028|Enter any code to see where it comes from and what depends on it.
+1029|Enter a comment
+1030|Enter content
+1031|Enter the idea brief and answer clarifying questions
+1032|Import findings from a report produced by a third party.
+1033|Enter technical constraints
+1034|Fill in the missing fields
+1035|Complete
+1036|Minor
+1037|=
+1038|Should have
+1039|Primary button
+1040|Danger button
+1041|Secondary button
+1042|Buttons: primary, secondary, danger, subtle; no-permission state
+1043|Used in
+1044|If that section needs fixing, request a separate rewrite
+1045|Page background
+1046|Content
+1047|What still needs research
+1048|Domain pack contents
+1049|Item content
+1050|Comment text
+1051|Other decision text
+1052|Change content
+1053|Violation details
+1054|Resubmit to the gate
+1055|Submit to the gate
+1056|Submit to gate 6
+1057|Submit to gate 7
+1058|Submitting to gate 7 while gate 8 is not Signed
+1059|Submitting to a gate while an earlier gate is Reopened
+1060|OPS-03 Restart the server
+1061|OPS-05 Restore from backup
+1062|=
+1063|PDF or image; up to 20 MB.
+1064|PDF, DOCX, XLSX, MD, TXT. Up to 20 MB per file.
+1065|Phase
+1066|UAT session
+1067|Version
+1068|Old version
+1069|New version
+1070|Idea brief
+1071|Findings
+1072|Security findings
+1073|Permissions
+1074|Permissions, states, messages
+1075|Minutes, greater than 0.
+1076|Minutes, from 1 to 240.
+1077|Method and path
+1078|Option
+1079|The option has not been fully assessed against the NFRs
+1080|The option hits a "Must not use" constraint
+1081|Chosen option
+1082|Scope
+1083|Change scope by FR
+1084|Scope by phase
+1085|Scope and feature list
+1086|Scope, environments and entry and exit criteria for SIT and UAT. The plan is approved before test cases are generated.
+1087|Must match the build running on the environment.
+1088|General software
+1089|Element
+1090|Depends on
+1091|=
+1092|=
+1093|SDLC Studio prototype
+1094|Clickable prototype of the SDLC Studio web platform, built from the signed SRS. Each screen carries its SCR code and has every design state. All data is sample data.
+1095|Prototype and comments
+1096|The prototype is built when the design agent finishes. You then click through it and leave comments right here.
+1097|Passed the gate first time
+1098|Passed first time
+1099|Entity relationship
+1100|Coding standards
+1101|Stage 4 process
+1102|Deployment process
+1103|Rule
+1104|Decision
+1105|Signer's decision
+1106|Other decision
+1107|Decide open items
+1108|Permission
+1109|System permission
+1110|The system permission decides which actions are allowed. The signing role decides which gates the person can sign.
+1111|Secret scan
+1112|A scan only runs when the target and the time fall within a valid authorisation. Rejected attempts are recorded too.
+1113|Rescan
+1114|Static code scan
+1115|Dependency scan
+1116|Scan for vague words and recalculate numeric examples
+1117|Defect management
+1118|Project admin
+1119|=
+1120|=
+1121|The first REL is created as Planned when stage 7 opens.
+1122|=
+1123|=
+1124|REL-1.0.0: contents
+1125|Trust boundary
+1126|=
+1127|Release notes for REL-1.0.0
+1128|Release notes for each release. FRs and DEFs in the release that are not mentioned are flagged.
+1129|Release notes are drafted for each release from its list of FRs and DEFs.
+1130|This repo is already tied to another project
+1131|The repo already belongs to another project
+1132|Agent review
+1133|=
+1134|Reviewed in a separate session on submission to the gate
+1135|Constraint
+1136|Technical constraints
+1137|Conflicting constraints
+1138|Known constraints
+1139|Empty
+1140|=
+1141|SCRs without a UG item
+1142|SCRs with TCs
+1143|SCRs that differ from the field table
+1144|Custom SCR
+1145|Changed SCRs
+1146|SCRs with all states
+1147|Changed SCRs, FRs and CMPs
+1148|=
+1149|SCR-50 Prototype and comments
+1150|=
+1151|SDLC Studio runs on your machine. Create a local user so your name is recorded in sign-off records and change history.
+1152|SDLC Studio calls Claude through the Claude Code installed on this machine. Project data is only sent to the models in the list below.
+1153|SDLC Studio does not ship with checking tools. You declare the project's command for each type; the system runs it and reads the result.
+1154|SDLC Studio neither receives nor stores sign-in credentials. If you are not signed in, open Claude Code and run the login command.
+1155|SDLC Studio, back to the project list
+1156|SDLC-STUDIO · repo C:\Du-an\sdlc-studio · branch main · commit 2bc4482
+1157|SRS overview
+1158|=
+1159|SRS-00 Core and web platform
+1160|=
+1161|SRS-04 UI/UX design and prototype
+1162|SRS-04 · section 4
+1163|SRS-04 · version 0.1 · commit 2bc4482
+1164|SRS-04. Stage 4: UI/UX design and prototype
+1165|SRS-06 SIT and UAT testing
+1166|No.
+1167|Go to the test case table
+1168|Go to screen flows
+1169|Go to security findings
+1170|Go to scope and feature list
+1171|Go to option comparison
+1172|Go to the pentest authorisation
+1173|Backup
+1174|After the start time.
+1175|Generate test cases with the agent
+1176|Generate and approve test cases
+1177|Compare two versions
+1178|Compare run #14 with run #13
+1179|Compare versions
+1180|Compare architecture options
+1181|Section-by-section comparison of two versions of the same document.
+1182|Compare and choose an architecture option
+1183|Compare scores between runs to see whether a change to a skill, template or model made the results better or worse.
+1184|Drafting the BRD before the market report has completed review
+1185|Draft the BRD and business case
+1186|Draft the DDD and compare the API with the SRS
+1187|Draft the SRS section by section
+1188|Draft the TSD and assign requirements to components
+1189|Draft with the agent
+1190|Draft the user guide and take screenshots from the build
+1191|Draft the rollback plan
+1192|Redraft with the agent
+1193|Draft the staging environment description
+1194|Draft release notes
+1195|Draft the operations document and alert handling items
+1196|Draft and approve the design tokens
+1197|Draft and approve the infrastructure description and CI/CD process
+1198|Diagram
+1199|Container diagram
+1200|Architecture diagram and CMPs
+1201|Stage 4 entity relationship diagram
+1202|Diagrams are rendered from text descriptions in the document. The agent adds diagrams when drafting process sections.
+1203|The diagram is rendered from a source description inside the document, so the picture and the text never drift apart.
+1204|Available
+1205|Number
+1206|BRQ count
+1207|DEFs fixed
+1208|FR count
+1209|TC count
+1210|Cases
+1211|Steps
+1212|Commits
+1213|Figures older than 90 days
+1214|Market figures older than this many days are flagged (BR-S1-05).
+1215|Runs
+1216|Submissions
+1217|Returns
+1218|Maximum age of figures in days
+1219|Nodes
+1220|Violations
+1221|Defect log and DEF details
+1222|The defect log is empty
+1223|Edit
+1224|1 row changed, 1 row added
+1225|Fix the steps of the UG item, or log a DEF if the product is wrong
+1226|Edit the price table
+1227|Editing the tokens after approval returns them to awaiting approval.
+1228|Edit the tokens on SCR-47 if needed
+1229|Fix the violations on SCR-10
+1230|Edit the plan
+1231|Fix the diagram description
+1232|Fix one of the two rows
+1233|Edit item
+1234|Fix the reported field
+1235|Edit document
+1236|Editing a Signed document without an Approved CR
+1237|Fix the file or change the format
+1238|Fix the file at the reported location
+1239|Edit the highlighted region
+1240|Edit the spec
+1241|=
+1242|Finding TC or UAT step
+1243|TC-0214: a 4-character comment is rejected
+1244|TC-0215 · BR-S4-23, ERR-S4-03 · run #7 · 1.0.0-rc.2 · sit-local
+1245|TC-0215 · step 2
+1246|=
+1247|The TSK has not been assigned
+1248|TSK-0137 · CMP-24 · FR-S4-09 · branch tsk/0137-design-comments
+1249|TSK-0137: comments on the prototype
+1250|=
+1251|Reference
+1252|Parameter
+1253|Prototype bar
+1254|Progress bar
+1255|Actions
+1256|Replace with a reference to the secret store
+1257|Supersede
+1258|Changes
+1259|Changes take effect immediately, with no restart. Each save is a commit and leaves a trail.
+1260|Code changes by file
+1261|Changes since the signed version
+1262|By BR
+1263|By FR
+1264|By SCR
+1265|By TC
+1266|Monitor and stop the agent
+1267|Track and close change requests
+1268|By stage
+1269|By agent type
+1270|By exit code
+1271|By level
+1272|By structured report file
+1273|Design
+1274|Design screens and build the prototype
+1275|Design by state
+1276|First-time setup
+1277|Missing
+1278|Missing BO
+1279|Missing source BRQ
+1280|Missing metric
+1281|Missing links
+1282|Missing information
+1283|Missing from the spec
+1284|=
+1285|UI/UX rationale
+1286|Standard terms
+1287|Attribute
+1288|DesignComment attributes
+1289|Component
+1290|Components (CMP)
+1291|Mantine component
+1292|Reusable components
+1293|Add
+1294|1 row added
+1295|Add feature
+1296|Adding or removing impact rows without a reason
+1297|Add size
+1298|Add the model on SCR-20
+1299|Add item
+1300|Add user
+1301|Add constraint
+1302|Add manually
+1303|Messages
+1304|User-facing message
+1305|Alerts: info, success, warning, error (with ERR code)
+1306|Information
+1307|General information
+1308|Project information
+1309|The authorisation details are not valid
+1310|Credentials are wrong or expired
+1311|Folder
+1312|Working directory
+1313|The folder is not a git repo
+1314|The folder must be a git repo that is not tied to another project.
+1315|Screenshot library
+1316|Low
+1317|Tabs switching content within a screen
+1318|Content card with a title
+1319|Market and BRD
+1320|Statistics
+1321|Time
+1322|UAT period
+1323|Duration
+1324|Timeout
+1325|Target time
+1326|Actual time
+1327|Time and usage are recorded from every agent run. Cost is only calculated for API key connections, using the configured price table.
+1328|Time
+1329|Start time
+1330|Approved at
+1331|End time
+1332|Deployed at
+1333|The requested time is outside the authorisation's time window
+1334|Manual
+1335|Executed top to bottom; drag to reorder
+1336|Retry; see the log
+1337|Run UAT
+1338|Entities, attributes and storage. For SDLC Studio, storage is files in the repo rather than database tables.
+1339|Exit criteria
+1340|Entry criteria
+1341|Entry and exit criteria
+1342|Keyboard focus
+1343|Title
+1344|Screen title, short description, action button group
+1345|Process
+1346|Progress
+1347|Agent progress
+1348|English
+1349|Vietnamese
+1350|Output tokens
+1351|Output tokens (millions)
+1352|Input tokens
+1353|Input tokens (millions)
+1354|Look up
+1355|Look up by code
+1356|Trace FRs to source code and create a CR from a TSK
+1357|Deployment failed
+1358|Deploy the right build to the environment
+1359|In the SRS
+1360|In the TSD
+1361|In the infrastructure description
+1362|In scope
+1363|In the detailed spec
+1364|Medium
+1365|FR to source code traceability
+1366|Traceability is built when the first TSK is accepted and merged into the main branch.
+1367|Responsibility
+1368|Submit to the Design lead for approval on SCR-47
+1369|Submitting for sign-off while a Blocking CHK has failed
+1370|Before Phase 4 this field is for the record only.
+1371|Field
+1372|Form field: label, required mark, hint, error message
+1373|Missing fields
+1374|Extra fields
+1375|BA lead
+1376|Test lead
+1377|Design lead
+1378|Status
+1379|ADR status
+1380|Approval status
+1381|Comment status
+1382|Empty state: title, explanation, start button
+1383|Design states
+1384|States present
+1385|Claude Code sign-in status
+1386|Return
+1387|Return the TSK or fix the code
+1388|Returning a TSK without a reason
+1389|Return the TSK so the agent updates the branch, or fix it by hand
+1390|Returning without a reason
+1391|Answer or mark as "undecided"
+1392|Sequence
+1393|Subscription account
+1394|Documents
+1395|The document has no content yet
+1396|The document may contain secrets
+1397|Stage documents
+1398|The new document only has the template's section outline. Run the drafting agent or write each section yourself.
+1399|The document only has one version

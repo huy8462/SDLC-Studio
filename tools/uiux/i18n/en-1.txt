@@ -1,0 +1,585 @@
+0|=
+1|0. Foundation
+2|=
+3|=
+4|1 FR has no TSK
+5|1 alert has no handling steps
+6|1 row is missing information
+7|1 threat has no mitigation
+8|1 item not mentioned
+9|1 agent running
+10|1 requirement unassigned
+11|1 to 100 characters.
+12|1 to 100 characters. This name appears in sign-off records.
+13|1 to 150 characters; must be unique.
+14|1. Scope
+15|1. Requirements
+16|=
+17|=
+18|=
+19|10 to 2,000 characters.
+20|10 to 2,000 characters; recorded in the "decision" part of the ADR.
+21|10 to 5,000 characters.
+22|12 TCs awaiting approval
+23|=
+24|14. UI/UX design
+25|=
+26|2 SCRs have no UG section
+27|2 rows need fixing
+28|2 differences
+29|2 sections have no valid result
+30|2 items unresolved
+31|2 traceability violations
+32|2. Build
+33|2. Existing tools
+34|2. Design
+35|229 runs
+36|279 of 296 TCs run
+37|=
+38|28/11/2026 · 4.2 seconds
+39|29 match
+40|=
+41|3 projects on this machine
+42|3 characters. The price table is only used to estimate cost.
+43|3 codes have no TC
+44|3 items need fixing
+45|3 to 150 characters; must be unique.
+46|3 to 20 characters: uppercase letters, digits, hyphens.
+47|3. Results by UC
+48|33 % of signed gates
+49|352 of 357 codes fully linked
+50|=
+51|4 fields
+52|4 open items undecided
+53|4. Open DEFs and decisions
+54|4. Functional requirements
+55|5 / 7 answered
+56|5 codes have no upward link
+57|5 to 2,000 characters. The SCR code is attached automatically.
+58|5. Conclusion
+59|6 / 8 complete
+60|7.2. Field tables
+61|8 / 9 components
+62|8 stages and gate status
+63|8 fixed sections plus the OPS sections. A procedure section needs steps, rollback steps and one passing dry run.
+64|All 8 items must be complete before submitting to gate 7. The "operations documentation" item takes its status from gate 8 and cannot be edited by hand.
+65|The 9 components of REL-1.0.0. Gate 7 cannot be submitted while any component is missing.
+66|A. Local modular monolith
+67|=
+68|An ADR is created when you choose an architecture option.
+69|ADR-010: React, Vite and Mantine for the UI
+70|=
+71|=
+72|APIs with TCs
+73|API-07: inputs and outputs
+74|Apache-2.0 (recommended)
+75|B. Desktop application
+76|=
+77|=
+78|BRs with TCs
+79|BR to unit tests
+80|Detailed BRDs
+81|The BRD has not been assessed
+82|BRD overview
+83|The BRD is signed; a change request is required
+84|=
+85|Parent BRQ
+86|Source BRQ
+87|BRQ-S4-17: missing information
+88|BRQ-S4-18: missing information
+89|=
+90|Three diagram levels: context, deployment, components. The CMP table states each component's responsibility.
+91|Boundary
+92|Drill record
+93|Rollback drill record
+94|The report has 5 sections and is the document signed at gate 6.
+95|Acceptance report
+96|The report is built from UAT results once every step of every UC has a result.
+97|Mitigation
+98|Unverified mitigations
+99|=
+100|Failed cases
+101|Security report
+102|The report has data after the first submission to a gate.
+103|Gate report
+104|Performance report
+105|The report uses data from agent runs. Data is available from the first run.
+106|Market report and sources
+107|Time and cost report
+108|Secrets
+109|Step
+110|Step 1
+111|Step 2
+112|Step 2 · FR-S4-09
+113|Step 3 · FR-S4-09
+114|Steps that could not be captured
+115|Rollback steps
+116|Steps to reproduce
+117|You do not have permission to perform this action
+118|You do not hold a signing role for this gate
+119|What should change on this screen?
+120|You are viewing with permission
+121|Build
+122|Running build
+123|The build running on the environment differs from the selected build
+124|This installation has one local user
+125|Draft
+126|Releases
+127|Working copy
+128|API and error code tables
+129|BO and BRQ tables
+130|FR, BR, NFR tables
+131|Data table
+132|Data table that scrolls horizontally inside its own frame
+133|API connection price table
+134|FR and NFR to CMP assignment
+135|The assignment table is built when the architecture agent drafts the TSD.
+136|This table is filled when the BRD drafting agent finishes.
+137|Comparison by NFR
+138|Test case table
+139|Glossary
+140|Field table
+141|Field table of SCR-50
+142|The tables are filled when the agent drafts the "Integration" and "Error codes" sections of the SRS.
+143|Click through the prototype as if using the real product. Comments attach to the screen you are viewing.
+144|Click-through
+145|Must have
+146|Must use
+147|Required when Failed.
+148|Required when Failed: 5 to 2,000 characters.
+149|Required when Failed: record the failed step and what happened.
+150|Required when moving to Deferred or Not a defect.
+151|Required when choosing "Won't fix": 5 to 1,000 characters.
+152|Required when choosing "Other decision": 5 to 2,000 characters.
+153|Required when choosing "Selected SCRs". End-user SCRs only.
+154|Required when choosing "Answered".
+155|Required when the result is not "Deployed".
+156|Required when returning: 10 to 2,000 characters.
+157|Required when returning: 10 to 5,000 characters. The reason is passed to the coding agent on the next run.
+158|Required when rejecting: 10 to 2,000 characters.
+159|Required for manually edited rows: 5 to 500 characters.
+160|Start
+161|Start run
+162|Evidence
+163|Returned by signer
+164|Superseded
+165|Remove row
+166|Drop a coded item
+167|Drop coded item
+168|Dropping a coded item without a reason
+169|Context
+170|These four answers are the research agent's only input. Write in your own words; it does not need to be complete yet.
+171|Add TSKs or fix dependencies
+172|Add the rating and reason
+173|Add the missing part
+174|Add the missing part, or change the type to reference
+175|Design tokens
+176|The design tokens have not been approved
+177|The evaluation suite measures agent output quality on sample problems. Run it once to set a baseline.
+178|Evaluation suite
+179|Removed
+180|C. Multi-tenant web service
+181|=
+182|Additional CHKs
+183|=
+184|CMPs with no requirement
+185|Related CMPs
+186|CMP-16 Web UI
+187|CMP-19 Browser automation
+188|CMP-24 Stage 4 package
+189|=
+190|The CR has no impact rows
+191|A CR is the only way to edit a signed document without losing signatures unintentionally.
+192|Open CRs
+193|CR-0007 · created by Thu Hà on 28/11/2026 from comment #12 on SCR-50
+194|CR-0007 in progress
+195|High
+196|The 8-item checklist is created when stage 7 opens.
+197|Go-live checklist
+198|Cost (USD)
+199|Estimated cost
+200|Details
+201|CR details
+202|TSK details
+203|Direction
+204|Height
+205|Height (pixels)
+206|Width
+207|Width (pixels)
+208|Move to Deferred
+209|Convert to CR
+211|Go to sign-off
+212|The evaluation suite has not been run
+213|Not dry-run yet
+214|No agent can run yet. Choose a connection method and at least one model.
+215|No domain pack installed
+216|None yet
+217|No ADRs yet
+218|No APIs or error codes yet
+219|No BOs or BRQs yet
+220|No FRs, BRs or NFRs yet
+221|No TC
+222|No TSK
+223|No mitigation
+224|No market report yet
+225|No handling steps
+226|No release yet
+227|No releases yet
+228|No design tokens yet
+229|No go-live checklist yet
+230|No clarifying questions yet
+231|No feature list yet
+232|No projects yet
+233|No user guide yet
+234|No sign-off records yet
+235|No work plan yet
+236|No test plan yet
+237|No rollback plan yet
+238|No passing retest result yet
+239|No UAT scenarios yet
+240|No performance scenarios yet
+241|No screen flows yet
+242|No agent runs yet
+243|No submissions to any gate yet
+244|No screens specified yet
+245|No source code linked to FRs yet
+246|No codes to trace yet
+247|No data model yet
+248|No threat model yet
+249|No procedure-type OPS sections yet
+250|No users yet
+251|No security findings yet
+252|No architecture options yet
+253|No prototype yet
+254|No deployment pipeline yet
+255|No release notes yet
+256|No technical constraints yet
+257|No architecture diagrams yet
+258|No diagrams yet
+259|No template for this format yet
+260|No test cases yet
+261|No test cases to compute coverage
+262|No screen designs yet
+263|No documents to publish yet
+264|No operations documentation yet
+265|No file yet
+266|No unit test
+267|No pentest authorisation yet
+268|No change requests yet
+269|No detailed API specification yet
+270|No SIT runs yet
+271|No screenshots yet
+272|No guide screenshots yet
+273|Not configured
+274|No check tools configured
+275|Claude connection not configured
+276|Not approved
+277|Requirements not assigned to components
+278|Incomplete
+279|Market report review not finished
+280|No alerts declared
+281|No environments declared
+282|Accessibility not checked yet
+283|Not started
+284|Acceptance report not drafted
+285|Evidence pack not built
+286|Not open
+287|This TSK cannot be accepted yet. Return it for the agent to fix, or fix the code on the branch yourself.
+288|Undecided
+289|Documents not scanned yet
+290|Unanswered
+291|Project configuration could not be read
+292|Run
+293|Run evaluation suite
+294|Run gate in CI
+295|Run git init in the folder or choose another folder
+296|Run performance test
+297|Run traceability check
+298|Checks run: 1 check failed
+299|Re-run the TC
+301|Run market research
+302|Run scan
+303|Run a scan within the scope of the authorisation, or import an external pentest report.
+304|Run a scan to find vague words in requirement statements and recompute numeric examples.
+307|Dry-run runbooks and record results
+308|Dry run passed
+309|Run agent
+311|Run the architecture agent to propose at least two options and rate them against each NFR.
+312|Run the research agent after answering the clarifying questions.
+313|Run the analysis agent to find missing information and contradictions in the signed BRD.
+314|Run drafting agent
+316|Run the drafting agent to create a first draft from the previous stage's signed documents.
+317|Run agents from a stage workspace. Step-by-step progress appears here.
+318|Run comparison
+320|Run SIT and enter manual results
+321|Accepted
+322|Blocking
+323|Only CMPs from the signed TSD.
+324|Screenshots can only be taken on an environment that uses sample data
+325|Only used with the API key method. The key lives in the operating system's secret store and is never written to the repo or logs.
+326|Name only
+327|Only signing roles the gate requires and you hold are shown.
+328|Only when dropping a coded item (5 to 500 characters).
+329|Metric
+330|Stat: label, value, note
+331|Measure
+332|Read-only
+334|Choose a build and an environment, then start the run. Automated test cases run immediately; manual ones wait for your results.
+335|Choose the FRs for this iteration and let the agent plan them into TSKs per component.
+336|Choose a resolution for each flag
+337|Choose domain pack and UI language
+338|Select codes
+339|Select a requirement code or create a CR
+340|Choose an environment that uses sample data, or mark the environment on SCR-65
+341|Choose another environment
+342|Choose another environment or obtain an authorisation that names production
+343|Choose what to export
+344|Choose option
+346|Choose another repo
+347|Choose file
+348|Choose another file
+349|Choose and create ADR
+350|Select at least one changed code so the system can find affected documents and gates.
+351|Choose an address in scope or obtain a new authorisation
+352|Choose another format or add a template
+353|Awaiting approval
+354|Wait for stage 7 to open and create a REL
+355|Wait for or stop the current run
+356|Wait for a new quota or change the connection method
+357|Awaiting retest
+358|Awaiting sign-off
+359|Awaiting acceptance
+360|Awaiting input
+361|Awaiting manual input
+362|Wait for the authorised window or obtain a new authorisation
+363|Waiting: gate 2 back to Signed to close the CR
+364|Capture
+365|Recapture
+366|Recapture all
+367|Take screenshots
+368|Take screenshots and check accessibility
+369|Functional
+370|Primary text
+371|Signatures
+372|Secondary text
+373|=
+374|=
+375|=
+376|=
+377|Installable in the user's infrastructure
+378|Steps
+379|Steps from commit to each environment. Steps highlighted in yellow need a person's approval; the machine does not pass them on its own.
+380|The tables are filled when the agent drafts the detailed SRS sections. The feature list must be approved first.
+381|Runs
+382|Locked buttons need permission
+383|Run mode
+384|How verified
+385|Connection method
+386|Group by
+387|View
+388|Resolution
+389|Resolution for each flag
+390|Resolution in the guide
+391|How results are read
+392|Sentence
+393|Question 1
+394|Question 2
+395|Question 3
+396|Questions
+397|Answer
+398|1 blocking check still failing
+399|There are unanswered questions
+400|Dependent work is not finished
+401|Valid
+402|Some checks have not passed
+403|Critical or High defects are still open
+404|Missing
+405|Some flags have no resolution
+406|Yes
+407|An earlier gate is reopened
+408|Tool
+409|The tool could not run
+412|Technology
+413|Task
+414|Warning
+415|Alerts and handling sections
+416|Declared alerts
+417|Settings
+418|Check tool settings
+419|Project settings
+420|Configure Claude connection
+421|Environment configuration
+422|Configure on SCR-20
+423|Choose a build and an environment
+424|Select at least one valid code
+425|Needs recapture
+426|Needs update
+427|The feature list must be approved first
+428|Record a requirement code or create a CR
+429|A reason is required
+430|A reason for not fixing is required
+431|A reason for not applicable is required
+432|A reason for returning is required
+433|A reason for rejecting is required
+434|A reason and a decision maker are required
+435|A comment is required for the failed step
+436|Comment text is required
+437|All 4 fields of the idea brief are required
+438|At least 2 options are needed to choose
+439|At least two versions are needed to compare. The version increases on each gate submission.
+440|Last updated
+441|Update documentation for a new release
+442|Gate
+443|Gate 1
+444|Gate 2
+445|Gate 2 moved to Reopened
+446|Gate 2 · submission #3 · 28/11/2026 19:00 · commit 2bc4482 · Minh An
+447|Gate 2 · submission #3 · commit 2bc4482. Signatures bind to exactly this commit.
+448|Gate 2 is reopened
+449|Gate 3
+450|Gate 4
+451|Gate 4 awaiting sign-off
+452|Gate 5
+453|Gate 6
+454|Gate 6 Signed
+455|Gate 7
+456|Gate 7 has not been signed
+457|Gate 8
+458|Gate 8 has not been signed
+459|Gate 8 is Awaiting sign-off
+460|Current gate
+461|Reopened gates
+462|This gate has no submissions yet
+463|Gates and traceability
+464|Gates signed
+465|Flags
+466|Size
+467|=
+468|Open DEFs
+469|=
+470|=
+471|Source list
+472|Vague word list
+473|API list
+474|CR list
+475|SCR list
+476|SCR list and design status
+477|The SCR list is built when the agent drafts the "Screens" section of the SRS.
+478|Feature list
+479|The feature list must be approved before the agent drafts the detailed SRS sections.
+480|Project list
+481|The list takes every SCR from the signed SRS. Run the design agent to build a design for each SCR.
+482|Allowed models
+483|List of labels and values
+484|Impact list
+485|Integrations and error codes of the SRS. Stage 3 compares the detailed API specification against these tables.
+486|Addresses in scope
+487|Run a rollback drill and complete the go-live checklist
+488|Approve
+489|Approve design tokens
+490|Approve feature list
+491|Approve plan
+492|Approve the plan on SCR-53
+493|Approve infrastructure description
+494|Approve test cases
+495|Approve on SCR-32
+496|Approve a change request
+497|Timeline: sign-off history, status history, agent steps
+498|Highlighted rows are requirements not yet ready for gate 2: FRs missing a source BRQ, NFRs missing a measure.
+499|Used for
+500|Uses sample data
+501|Used when choosing "Record as open item". Up to 500 characters.
+502|Try the prototype and leave comments
+503|Banner telling the user they lack permission for actions on the screen
+504|Content hash
+505|Translate and sync translations
+506|A service operated by the SDLC Studio project
+507|Stop
+508|Sourced fact
+509|Data
+510|Sample data
+511|Data stays on this machine
+512|Planned
+513|Project
+514|The project has no documents yet
+515|The project stores all documents, sign-off records and configuration in the git repo you choose.
+516|=
+517|EN* means the translation is behind the original
+518|=
+519|=
+520|=
+521|=
+522|FRs with TCs
+523|FRs in this iteration
+524|FRs of iteration 3
+525|Related FRs
+526|FR to source code
+527|FRs and DEFs not mentioned
+528|=
+529|=
+530|Log DEF
+531|Log DEF from the failed step
+532|Log a DEF from a failed test case or a failed UAT step.
+534|Notes
+535|Signer's note
+536|Design note: other error messages of this screen
+537|Record result
+538|Record dry-run result
+539|Record deployment result
+540|Record deployment result and release
+541|Record authorisation and run security scans
+542|Record a new authorisation
+543|Record the authorisation on SCR-68
+544|Record decision
+545|Record as open item
+546|Stage
+547|Stage 1
+548|Stage 1 is open. Fill in the idea brief so the agent can start market research.
+549|Stage 2
+550|Stage 2: business analysis and SRS. Input is the signed BRD; output is the SRS set passing gate 2.
+551|Stage 3
+552|Stage 4
+553|Stage 4: UI/UX design and prototype
+554|Stage 5
+555|Stage 6
+556|Stage 7
+557|Stage 8
+558|The stage has no documents yet
+559|The stage is not open
+560|Current stage
+561|Test phase
+562|Assign a TSK to the coding agent
+565|Reassigned to the coding agent via
+566|Assign
+567|Assign the task so the coding agent starts on its own branch. Code changes and check results will appear here.
+568|Value
+569|Measured value
+570|Monitoring
+571|Assumption
+572|Down 13 points
+573|Licence
+574|Assign
+575|Assign roles
+576|Evidence pack
+577|The evidence pack gathers the 9 components of a release into one file for the gate 7 signers.
+578|Domain pack
+579|A domain pack provides templates, a glossary and additional checks. Install domain packs from the command line.
+580|The domain pack determines document templates, standard terms and additional checks for the project. It is chosen when the project is created.
+581|Context pack
+582|Pack in use
+583|Flag
+584|Includes production
+585|Merge
+587|Rewrite suggestion
+588|Send
+589|Send to research agent
+590|=
+591|Showing 2 of 8 stages
+592|Showing 3 of 243 items
+593|Showing 3 of 31 DEFs
+594|Showing 3 of 318 TCs
+595|Showing 3 of 67 UCs
+596|Showing 4 of 67 flows
+597|Showing 4 of 7 CRs
+598|Showing 5 of 11 stage 4 requirements
+599|Showing 5 of 19 checks

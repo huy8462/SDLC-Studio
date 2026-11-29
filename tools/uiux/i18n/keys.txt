@@ -1,0 +1,1776 @@
+0
+0. Nền móng
+0.1 · 28/11/2026
+1
+1 FR chưa có TSK
+1 cảnh báo chưa có bước xử lý
+1 dòng thiếu thông tin
+1 mối đe dọa chưa có biện pháp
+1 mục chưa được nêu
+1 tác tử đang chạy
+1 yêu cầu chưa gán
+1 đến 100 ký tự.
+1 đến 100 ký tự. Tên này xuất hiện trong hồ sơ ký.
+1 đến 150 ký tự; không trùng.
+1. Phạm vi
+1. Yêu cầu
+1.0.0-rc.1 · 77b0c12
+1.0.0-rc.2 · a41c9e0
+1.0.0-rc.3
+10 đến 2.000 ký tự.
+10 đến 2.000 ký tự; ghi vào phần «quyết định» của ADR.
+10 đến 5.000 ký tự.
+12 TC chờ duyệt
+127.0.0.1
+14. Thiết kế UI/UX
+2
+2 SCR chưa có mục UG
+2 dòng cần sửa
+2 khác biệt
+2 mục chưa có kết quả hiệu lực
+2 mục chưa xử lý
+2 vi phạm truy vết
+2. Bản build
+2. Các công cụ hiện có
+2. Thiết kế
+229 lần chạy
+279 trên 296 TC đã chạy
+28/11/2026 18:30
+28/11/2026 · 4,2 giây
+29 khớp
+3
+3 dự án trên máy này
+3 ký tự. Bảng giá chỉ dùng để ước tính chi phí.
+3 mã chưa có TC
+3 mục cần sửa
+3 đến 150 ký tự; không trùng.
+3 đến 20 ký tự: chữ in hoa, chữ số, gạch nối.
+3. Kết quả theo UC
+33 % số cổng đã ký
+352 trên 357 mã có đủ liên kết
+4
+4 trường
+4 điểm chưa quyết định
+4. DEF còn mở và quyết định
+4. Yêu cầu chức năng
+5 / 7 đã trả lời
+5 mã chưa có liên kết lên tầng trên
+5 đến 2.000 ký tự. Mã SCR được gắn tự động.
+5. Kết luận
+6 / 8 hoàn thành
+7.2. Bảng trường
+8 / 9 thành phần
+8 giai đoạn và trạng thái cổng
+8 mục cố định và các mục OPS. Mục loại thao tác phải có các bước, bước quay lui và một lần chạy thử đạt.
+8 mục phải hoàn thành trước khi nộp vào cổng 7. Mục «tài liệu vận hành» lấy trạng thái từ cổng 8 và không sửa tay được.
+9 thành phần của REL-1.0.0. Thành phần nào thiếu thì chưa nộp được vào cổng 7.
+A. Monolith cục bộ theo mô-đun
+ADR
+ADR được tạo khi bạn chọn một phương án kiến trúc.
+ADR-010: React, Vite và Mantine cho giao diện
+AGPL-3.0
+API
+API có TC
+API-07: đầu vào và đầu ra
+Apache-2.0 (khuyến nghị)
+B. Ứng dụng máy bàn
+BO
+BR
+BR có TC
+BR tới unit test
+BRD chi tiết
+BRD chưa được đánh giá
+BRD tổng quan
+BRD đã ký; cần có yêu cầu thay đổi
+BRQ
+BRQ cha
+BRQ nguồn
+BRQ-S4-17: thiếu thông tin
+BRQ-S4-18: thiếu thông tin
+BRQ-S4-19
+Ba mức sơ đồ: ngữ cảnh, khối triển khai, thành phần. Bảng CMP nêu trách nhiệm của từng thành phần.
+Biên
+Biên bản diễn tập
+Biên bản diễn tập rollback
+Biên bản gồm 5 mục và là tài liệu được ký ở cổng 6.
+Biên bản nghiệm thu
+Biên bản được lập từ kết quả UAT khi mọi bước của mọi UC đã có kết quả.
+Biện pháp
+Biện pháp chưa kiểm chứng
+Build
+Bài không đạt
+Báo cáo bảo mật
+Báo cáo có số liệu sau lần nộp đầu tiên vào một cổng.
+Báo cáo cổng
+Báo cáo hiệu năng
+Báo cáo lấy số liệu từ các lần chạy tác tử. Số liệu có từ lần chạy đầu tiên.
+Báo cáo thị trường và nguồn
+Báo cáo thời gian và chi phí
+Bí mật
+Bước
+Bước 1
+Bước 2
+Bước 2 · FR-S4-09
+Bước 3 · FR-S4-09
+Bước không chụp được
+Bước quay lui
+Bước tái hiện
+Bạn không có quyền thực hiện thao tác này
+Bạn không giữ vai trò ký của cổng này
+Bạn thấy gì cần chỉnh ở màn hình này?
+Bạn đang xem với quyền
+Bản build
+Bản build đang chạy
+Bản build đang chạy trên môi trường khác bản build được chọn
+Bản cài đặt này có một người dùng cục bộ
+Bản nháp
+Bản phát hành
+Bản đang soạn
+Bảng API và mã lỗi
+Bảng BO và BRQ
+Bảng FR, BR, NFR
+Bảng dữ liệu
+Bảng dữ liệu cuộn ngang trong khung riêng
+Bảng giá của kết nối API
+Bảng gán FR, NFR vào CMP
+Bảng gán được lập khi tác tử kiến trúc soạn TSD.
+Bảng này được điền khi tác tử soạn BRD chạy xong.
+Bảng so sánh theo NFR
+Bảng test case
+Bảng thuật ngữ
+Bảng trường
+Bảng trường của SCR-50
+Bảng được điền khi tác tử soạn mục «Tích hợp» và «Mã lỗi» của SRS.
+Bấm qua prototype như dùng sản phẩm thật. Nhận xét gắn với màn hình đang xem.
+Bấm thử
+Bắt buộc
+Bắt buộc dùng
+Bắt buộc khi Không đạt.
+Bắt buộc khi Không đạt: 5 đến 2.000 ký tự.
+Bắt buộc khi Không đạt: ghi bước không đạt và hiện tượng.
+Bắt buộc khi chuyển sang Hoãn hoặc Không phải lỗi.
+Bắt buộc khi chọn «Không sửa»: 5 đến 1.000 ký tự.
+Bắt buộc khi chọn «Quyết định khác»: 5 đến 2.000 ký tự.
+Bắt buộc khi chọn «SCR tự chọn». Chỉ SCR dành cho người dùng cuối.
+Bắt buộc khi chọn «Đã trả lời».
+Bắt buộc khi kết quả không phải «Đã triển khai».
+Bắt buộc khi trả lại: 10 đến 2.000 ký tự.
+Bắt buộc khi trả lại: 10 đến 5.000 ký tự. Lý do được chuyển cho tác tử code ở lần chạy sau.
+Bắt buộc khi từ chối: 10 đến 2.000 ký tự.
+Bắt buộc với dòng sửa tay: 5 đến 500 ký tự.
+Bắt đầu
+Bắt đầu đợt chạy
+Bằng chứng
+Bị người ký trả lại
+Bị thay thế
+Bỏ dòng
+Bỏ một mục có mã
+Bỏ mục có mã
+Bỏ mục có mã mà không nhập lý do
+Bối cảnh
+Bốn câu trả lời này là đầu vào duy nhất của tác tử nghiên cứu. Viết bằng lời của bạn, chưa cần đầy đủ.
+Bổ sung TSK hoặc sửa phụ thuộc
+Bổ sung mức đáp ứng và lý do
+Bổ sung phần còn thiếu
+Bổ sung phần còn thiếu, hoặc đổi loại thành tham khảo
+Bộ quy chuẩn giao diện
+Bộ quy chuẩn giao diện chưa được duyệt
+Bộ đề đo chất lượng đầu ra của tác tử trên các bài toán mẫu. Chạy lần đầu để có mốc so sánh.
+Bộ đề đánh giá
+Bớt
+C. Dịch vụ web nhiều người thuê
+CHK
+CHK bổ sung
+CMP
+CMP chưa có yêu cầu
+CMP liên quan
+CMP-16 Giao diện web
+CMP-19 Tự động hóa trình duyệt
+CMP-24 Gói giai đoạn 4
+CR
+CR chưa có dòng tác động
+CR là cách duy nhất để sửa tài liệu đã ký mà không làm mất chữ ký ngoài ý muốn.
+CR đang mở
+CR-0007 · tạo bởi Thu Hà ngày 28/11/2026 từ nhận xét #12 trên SCR-50
+CR-0007 đang thực hiện
+Cao
+Checklist 8 mục được tạo khi giai đoạn 7 mở.
+Checklist go-live
+Chi phí (USD)
+Chi phí ước tính
+Chi tiết
+Chi tiết CR
+Chi tiết TSK
+Chiều
+Chiều cao
+Chiều cao (điểm ảnh)
+Chiều rộng
+Chiều rộng (điểm ảnh)
+Chuyển sang Hoãn
+Chuyển thành CR
+Chuyển trạng thái không có trong mục 2.3
+Chuyển tới ký duyệt
+Chưa chạy bộ đề đánh giá
+Chưa chạy thử
+Chưa chạy được tác tử nào. Chọn cách kết nối và ít nhất một mô hình.
+Chưa cài gói miền nào
+Chưa có
+Chưa có ADR nào
+Chưa có API và mã lỗi
+Chưa có BO và BRQ
+Chưa có FR, BR, NFR
+Chưa có TC
+Chưa có TSK
+Chưa có biện pháp
+Chưa có báo cáo thị trường
+Chưa có bước xử lý
+Chưa có bản phát hành
+Chưa có bản phát hành nào
+Chưa có bộ quy chuẩn giao diện
+Chưa có checklist go-live
+Chưa có câu hỏi làm rõ
+Chưa có danh sách chức năng
+Chưa có dự án nào
+Chưa có hướng dẫn sử dụng
+Chưa có hồ sơ ký nào
+Chưa có kế hoạch công việc
+Chưa có kế hoạch kiểm thử
+Chưa có kế hoạch rollback
+Chưa có kết quả kiểm thử lại đạt
+Chưa có kịch bản UAT
+Chưa có kịch bản hiệu năng
+Chưa có luồng màn hình
+Chưa có lần chạy tác tử nào
+Chưa có lần nộp nào vào cổng
+Chưa có màn hình nào được đặc tả
+Chưa có mã nguồn nào gắn với FR
+Chưa có mã nào để truy vết
+Chưa có mô hình dữ liệu
+Chưa có mô hình mối đe dọa
+Chưa có mục OPS loại thao tác
+Chưa có người dùng nào
+Chưa có phát hiện bảo mật
+Chưa có phương án kiến trúc
+Chưa có prototype
+Chưa có quy trình triển khai
+Chưa có release notes
+Chưa có ràng buộc kỹ thuật nào
+Chưa có sơ đồ kiến trúc
+Chưa có sơ đồ nào
+Chưa có template cho định dạng này
+Chưa có test case nào
+Chưa có test case để tính độ phủ
+Chưa có thiết kế màn hình nào
+Chưa có tài liệu nào để xuất bản
+Chưa có tài liệu vận hành
+Chưa có tệp
+Chưa có unit test
+Chưa có văn bản cho phép pentest
+Chưa có yêu cầu thay đổi nào
+Chưa có đặc tả API chi tiết
+Chưa có đợt chạy SIT nào
+Chưa có ảnh chụp nào
+Chưa có ảnh hướng dẫn nào
+Chưa cấu hình
+Chưa cấu hình công cụ kiểm tra nào
+Chưa cấu hình kết nối Claude
+Chưa duyệt
+Chưa gán yêu cầu vào thành phần
+Chưa hoàn thành
+Chưa hoàn tất rà soát báo cáo thị trường
+Chưa khai báo cảnh báo nào
+Chưa khai báo môi trường nào
+Chưa kiểm tra khả năng truy cập
+Chưa làm
+Chưa lập biên bản nghiệm thu
+Chưa lập gói bằng chứng
+Chưa mở
+Chưa nhận được TSK này. Trả lại để tác tử sửa, hoặc tự sửa mã trên nhánh.
+Chưa quyết định
+Chưa quét tài liệu
+Chưa trả lời
+Chưa đọc được cấu hình dự án
+Chạy
+Chạy bộ đề đánh giá
+Chạy cổng trong CI
+Chạy khởi tạo git trong thư mục hoặc chọn thư mục khác
+Chạy kiểm thử hiệu năng
+Chạy kiểm tra truy vết
+Chạy kiểm tra: 1 kiểm tra không đạt
+Chạy lại TC
+Chạy nghiên cứu hoặc soạn BRD khi còn câu hỏi làm rõ ở trạng thái chưa trả lời
+Chạy nghiên cứu thị trường
+Chạy quét
+Chạy quét trong phạm vi của văn bản cho phép, hoặc nhập báo cáo pentest do bên ngoài thực hiện.
+Chạy quét để tìm từ mơ hồ trong phát biểu yêu cầu và tính lại các ví dụ số.
+Chạy soạn mục chi tiết khi danh sách chức năng chưa duyệt
+Chạy thiết kế màn hình khi bộ quy chuẩn chưa được duyệt
+Chạy thử runbook và ghi kết quả
+Chạy thử đạt
+Chạy tác tử
+Chạy tác tử khi chưa cấu hình kết nối
+Chạy tác tử kiến trúc để nêu ít nhất hai phương án và đánh giá theo từng NFR.
+Chạy tác tử nghiên cứu sau khi trả lời xong câu hỏi làm rõ.
+Chạy tác tử phân tích để tìm chỗ thiếu thông tin và mâu thuẫn trong BRD đã ký.
+Chạy tác tử soạn
+Chạy tác tử soạn khi giai đoạn chưa mở
+Chạy tác tử soạn để tạo bản nháp đầu tiên từ tài liệu đã ký của giai đoạn trước.
+Chạy tác tử từ không gian làm việc của một giai đoạn. Tiến độ từng bước hiện ở đây.
+Chạy đối chiếu
+Chạy đợt SIT khi chưa khai báo bản build hoặc môi trường
+Chạy đợt SIT và nhập kết quả thủ công
+Chấp nhận
+Chặn
+Chỉ chọn CMP của TSD đã ký.
+Chỉ chụp ảnh trên môi trường dùng dữ liệu mẫu
+Chỉ dùng khi chọn khóa API. Khóa nằm trong kho bí mật của hệ điều hành, không ghi vào repo hay nhật ký.
+Chỉ ghi tên
+Chỉ hiện vai trò ký mà cổng yêu cầu và bạn đang giữ.
+Chỉ nhập khi bỏ một mục có mã (5 đến 500 ký tự).
+Chỉ số
+Chỉ số: nhãn, giá trị, ghi chú
+Chỉ tiêu đo
+Chỉ đọc
+Chọn "Không sửa" mà không có lý do
+Chọn bản build và môi trường rồi bắt đầu đợt chạy. Test case tự động chạy ngay; test case thủ công chờ bạn nhập kết quả.
+Chọn các FR của đợt rồi để tác tử lập kế hoạch chia thành TSK theo thành phần.
+Chọn cách xử lý cho từng điểm
+Chọn gói miền và ngôn ngữ giao diện
+Chọn mã
+Chọn mã yêu cầu hoặc tạo CR
+Chọn môi trường dùng dữ liệu mẫu hoặc đánh dấu môi trường trên SCR-65
+Chọn môi trường khác
+Chọn môi trường khác hoặc xin văn bản ghi rõ production
+Chọn nội dung xuất
+Chọn phương án
+Chọn phương án khi quyết định có dưới 2 phương án
+Chọn repo khác
+Chọn tệp
+Chọn tệp khác
+Chọn và tạo ADR
+Chọn ít nhất một mã bị thay đổi để hệ thống tìm tài liệu và cổng bị tác động.
+Chọn địa chỉ trong phạm vi hoặc xin văn bản mới
+Chọn định dạng khác hoặc bổ sung template
+Chờ duyệt
+Chờ giai đoạn 7 mở và tạo REL
+Chờ hoặc dừng lần đang chạy
+Chờ hạn mức mới hoặc đổi cách kết nối
+Chờ kiểm thử lại
+Chờ ký
+Chờ nhận
+Chờ nhập
+Chờ nhập thủ công
+Chờ tới thời gian được phép hoặc xin văn bản mới
+Chờ: cổng 2 về Đã ký để đóng CR
+Chụp
+Chụp lại
+Chụp lại tất cả
+Chụp ảnh
+Chụp ảnh và kiểm tra khả năng truy cập
+Chức năng
+Chữ chính
+Chữ ký
+Chữ phụ
+Claude Haiku
+Claude Opus
+Claude Sonnet
+Commit
+Cài trong hạ tầng người dùng
+Các bước
+Các bước từ commit tới từng môi trường. Bước tô vàng cần một người phê duyệt, máy không tự chạy qua.
+Các bảng được điền khi tác tử soạn mục chi tiết của SRS. Cần duyệt danh sách chức năng trước.
+Các lần chạy
+Các nút bị khóa cần quyền
+Cách chạy
+Cách kiểm
+Cách kết nối
+Cách nhóm
+Cách xem
+Cách xử lý
+Cách xử lý của từng điểm gắn cờ
+Cách xử lý trong hướng dẫn
+Cách đọc kết quả
+Câu
+Câu 1
+Câu 2
+Câu 3
+Câu hỏi
+Câu trả lời
+Còn 1 kiểm tra loại Chặn chưa đạt
+Còn câu hỏi chưa trả lời
+Còn công việc phụ thuộc chưa xong
+Còn hiệu lực
+Còn kiểm tra chưa đạt
+Còn lỗi mức Nghiêm trọng hoặc Cao chưa đóng
+Còn thiếu
+Còn điểm gắn cờ chưa có cách xử lý
+Có
+Có cổng phía trước đang mở lại
+Công cụ
+Công cụ không chạy được
+Công cụ kiểm thử tải hoặc công cụ quét chưa cấu hình hoặc không chạy được
+Công cụ kiểm tra chưa cấu hình, không chạy được hoặc quá thời gian chờ
+Công nghệ
+Công việc
+Cảnh báo
+Cảnh báo và mục xử lý
+Cảnh báo đã khai báo
+Cấu hình
+Cấu hình công cụ kiểm tra
+Cấu hình dự án
+Cấu hình kết nối Claude
+Cấu hình môi trường
+Cấu hình trên SCR-20
+Cần chọn bản build và môi trường
+Cần chọn ít nhất một mã hợp lệ
+Cần chụp lại
+Cần cập nhật
+Cần duyệt danh sách chức năng trước
+Cần ghi mã yêu cầu hoặc tạo CR
+Cần nhập lý do
+Cần nhập lý do không sửa
+Cần nhập lý do không áp dụng
+Cần nhập lý do trả lại
+Cần nhập lý do từ chối
+Cần nhập lý do và người quyết định
+Cần nhập nhận xét cho bước không đạt
+Cần nhập nội dung nhận xét
+Cần nhập đủ 4 trường của phiếu ý tưởng
+Cần ít nhất 2 phương án để chọn
+Cần ít nhất hai phiên bản để so sánh. Phiên bản tăng mỗi lần nộp vào cổng.
+Cập nhật gần nhất
+Cập nhật tài liệu theo bản phát hành mới
+Cổng
+Cổng 1
+Cổng 2
+Cổng 2 chuyển sang Mở lại
+Cổng 2 · lần nộp #3 · 28/11/2026 19:00 · commit 2bc4482 · Minh An
+Cổng 2 · lần nộp #3 · commit 2bc4482. Chữ ký gắn với đúng mã commit này.
+Cổng 2 đang mở lại
+Cổng 3
+Cổng 4
+Cổng 4 chờ ký
+Cổng 5
+Cổng 6
+Cổng 6 Đã ký
+Cổng 7
+Cổng 7 chưa được ký
+Cổng 8
+Cổng 8 chưa được ký
+Cổng 8 đang Chờ ký
+Cổng hiện tại
+Cổng mở lại
+Cổng này chưa có lần nộp nào
+Cổng và truy vết
+Cổng đã ký
+Cờ
+Cỡ
+DEF
+DEF còn mở
+DEF-0031
+DOCX
+Danh mục nguồn
+Danh mục từ mơ hồ
+Danh sách API
+Danh sách CR
+Danh sách SCR
+Danh sách SCR và trạng thái thiết kế
+Danh sách SCR được lập khi tác tử soạn mục «Màn hình» của SRS.
+Danh sách chức năng
+Danh sách chức năng phải được duyệt trước khi tác tử soạn các mục chi tiết của SRS.
+Danh sách dự án
+Danh sách lấy mọi SCR của SRS đã ký. Chạy tác tử thiết kế để dựng thiết kế cho từng SCR.
+Danh sách mô hình được dùng
+Danh sách nhãn và giá trị
+Danh sách tác động
+Danh sách tích hợp và mã lỗi của SRS. Giai đoạn 3 đối chiếu đặc tả API chi tiết với các bảng này.
+Danh sách địa chỉ trong phạm vi
+Diễn tập rollback và hoàn tất checklist go-live
+Duyệt
+Duyệt bộ quy chuẩn
+Duyệt danh sách chức năng
+Duyệt kế hoạch
+Duyệt kế hoạch trên SCR-53
+Duyệt mô tả hạ tầng
+Duyệt test case
+Duyệt trên SCR-32
+Duyệt yêu cầu thay đổi
+Dòng thời gian: lịch sử ký, lịch sử trạng thái, bước tác tử
+Dòng tô màu là yêu cầu chưa đủ điều kiện qua cổng 2: FR thiếu BRQ nguồn, NFR thiếu chỉ tiêu đo.
+Dùng cho
+Dùng dữ liệu mẫu
+Dùng khi chọn «Ghi thành điểm mở». Tối đa 500 ký tự.
+Dùng thử prototype và ghi nhận xét
+Dải báo người dùng không có quyền cho thao tác trên màn hình
+Dấu nội dung
+Dịch và đồng bộ bản dịch
+Dịch vụ do dự án SDLC Studio vận hành
+Dừng
+Dữ kiện có nguồn
+Dữ liệu
+Dữ liệu mẫu
+Dữ liệu nằm trên máy này
+Dự kiến
+Dự án
+Dự án chưa có tài liệu nào
+Dự án lưu toàn bộ tài liệu, hồ sơ ký và cấu hình trong repo git bạn chọn.
+EN
+EN* là bản dịch chưa cập nhật theo bản gốc
+ERR
+EVT
+English
+FR
+FR có TC
+FR của đợt
+FR của đợt 3
+FR liên quan
+FR tới mã nguồn
+FR và DEF chưa được nêu
+FR-S4-09
+FR-S4-14
+Ghi DEF
+Ghi DEF từ bước không đạt
+Ghi DEF từ một test case không đạt hoặc một bước UAT không đạt.
+Ghi bước Không đạt mà không có nhận xét
+Ghi chú
+Ghi chú của người ký
+Ghi chú thiết kế: các thông báo lỗi khác của màn hình này
+Ghi kết quả
+Ghi kết quả chạy thử
+Ghi kết quả triển khai
+Ghi kết quả triển khai và bản phát hành
+Ghi nhận văn bản cho phép và chạy quét bảo mật
+Ghi nhận văn bản mới
+Ghi nhận văn bản trên SCR-68
+Ghi quyết định
+Ghi thành điểm mở
+Giai đoạn
+Giai đoạn 1
+Giai đoạn 1 đã mở. Nhập phiếu ý tưởng để tác tử bắt đầu nghiên cứu thị trường.
+Giai đoạn 2
+Giai đoạn 2: phân tích nghiệp vụ và SRS. Đầu vào là BRD đã ký; đầu ra là bộ SRS qua cổng 2.
+Giai đoạn 3
+Giai đoạn 4
+Giai đoạn 4: thiết kế UI/UX và prototype
+Giai đoạn 5
+Giai đoạn 6
+Giai đoạn 7
+Giai đoạn 8
+Giai đoạn chưa có tài liệu
+Giai đoạn chưa mở
+Giai đoạn hiện tại
+Giai đoạn kiểm thử
+Giao TSK cho tác tử code
+Giao TSK khi còn TSK phụ thuộc chưa Đã nhận
+Giao TSK khi kế hoạch chưa duyệt
+Giao lại cho tác tử code qua
+Giao việc
+Giao việc để tác tử code bắt đầu trên một nhánh riêng. Thay đổi mã và kết quả kiểm tra sẽ hiện ở đây.
+Giá trị
+Giá trị đo
+Giám sát
+Giả định
+Giảm 13 điểm
+Giấy phép
+Gán
+Gán vai trò
+Gói bằng chứng
+Gói bằng chứng gom 9 thành phần của bản phát hành vào một tệp để người ký cổng 7 xem.
+Gói miền
+Gói miền cung cấp template, bảng thuật ngữ và kiểm tra bổ sung. Cài gói miền bằng dòng lệnh.
+Gói miền quyết định template tài liệu, thuật ngữ chuẩn và các kiểm tra bổ sung của dự án. Gói được chọn khi tạo dự án.
+Gói ngữ cảnh
+Gói đang dùng
+Gắn cờ
+Gồm môi trường production
+Gộp
+Gộp nhánh của TSK vào nhánh chính bị xung đột
+Gợi ý viết lại
+Gửi
+Gửi cho tác tử nghiên cứu
+HTML
+Hiện 2 trên 8 giai đoạn
+Hiện 3 trên 243 mục
+Hiện 3 trên 31 DEF
+Hiện 3 trên 318 TC
+Hiện 3 trên 67 UC
+Hiện 4 trên 67 luồng
+Hiện 4 trên 7 CR
+Hiện 5 trên 11 yêu cầu của giai đoạn 4
+Hiện 5 trên 19 kiểm tra
+Hiện 5 trên 399 mã
+Hiện 5 trên 77 SCR
+Hiện 5 yêu cầu và 3 trên 28 CMP
+Hiện tại
+Hiệu lực
+Hiệu năng theo NFR
+Hoàn thành
+Hoàn tất
+Hoàn tất TSK phụ thuộc
+Hoàn tất cổng 7
+Hoàn tất cổng 8
+Hoàn tất cổng còn thiếu
+Hoàn tất cổng đang mở lại
+Hoàn tất rà soát
+Hoàn tất rà soát trên SCR-27
+Hoãn
+Hoạt động gần đây
+Hàng bộ lọc và tìm kiếm phía trên bảng
+Hình vẽ: quy trình giai đoạn 4
+Hướng dẫn sử dụng
+Hạ tầng và go-live
+Hạng mục
+Hết hiệu lực
+Hết hạn mức của gói thuê bao hoặc của khóa API
+Hệ quả
+Hệ thống từ chối mọi lần quét nằm ngoài địa chỉ hoặc thời gian ghi trong văn bản.
+Hệ thống đích
+Họ tên và chức danh.
+Hỏi đáp làm rõ
+Hồ sơ của cổng 2 mất hiệu lực vì cổng mở lại theo CR-0007
+Hồ sơ ký của cổng 1 đến 6
+Hồ sơ ký sẽ ghi cờ này để người xem biết tài liệu chưa qua người thứ hai.
+Hồ sơ ký được ghi khi một người ký duyệt tại cổng.
+Hộp thoại xác nhận
+Hợp đồng API
+Hủy
+Khai báo các cảnh báo hệ thống có thể phát ra. Mỗi cảnh báo cần một mục OPS nêu bước xử lý.
+Khai báo công nghệ bắt buộc dùng, không được dùng và hạ tầng sẵn có trước khi tác tử nêu phương án kiến trúc.
+Khai báo cảnh báo
+Khai báo trên SCR-60
+Khai báo tại
+Khi chọn, bắt buộc có mã CR đề xuất bổ sung yêu cầu.
+Khi một bản phát hành mới đổi SCR, FR hoặc CMP, các mục OPS và UG liên quan sẽ hiện ở đây.
+Khi nào
+Khoảng cách
+Khung chờ khi đang tải
+Khung sơ đồ (Mermaid vẽ thành hình)
+Khung ứng dụng: thanh trên, thanh điều hướng trái, vùng nội dung
+Khuyến nghị
+Khuyến nghị cho điểm mở
+Khác
+Khác biệt với SRS
+Khác biệt với TSD
+Khóa API
+Không
+Không chuyển được trạng thái tài liệu
+Không chọn thì mọi lần quét vào production bị từ chối.
+Không chọn được production.
+Không chụp được
+Không chứa thông tin bí mật.
+Không còn hiện tại
+Không còn test case thủ công nào chờ nhập
+Không có mã nào khớp trong dự án. Kiểm tra lại định dạng, ví dụ FR-S4-09 hoặc SCR-50.
+Không có mục nào cần cập nhật
+Không có quyền
+Không có ràng buộc thì ghi «Không có».
+Không có tài liệu nào chờ bạn ký
+Không có điểm mở nào
+Không cần
+Không dùng
+Không ghi kết quả chạy thử trên production
+Không ghi được vào repo
+Không ghi được vào thư mục repo
+Không gian giai đoạn
+Không gian làm việc của giai đoạn
+Không gộp được do xung đột
+Không khớp
+Không kết nối được môi trường kiểm thử
+Không mở được
+Không mở được màn hình
+Không phải lỗi
+Không sửa
+Không sửa được sau khi tạo.
+Không tìm thấy mã
+Không tính lại được
+Không vẽ được sơ đồ
+Không xác thực được với Claude
+Không áp dụng
+Không được dùng
+Không đạt
+Không đọc được tệp báo cáo
+Không đọc được tệp nguồn
+Không đổi
+Không ổn định
+Khả năng cài đặt
+Khớp
+Kiểm thử SIT, UAT
+Kiểm thử hiệu năng và đối chiếu NFR
+Kiểm tra
+Kiểm tra chạy tự động trên từng màn hình của prototype theo WCAG 2.2 mức AA.
+Kiểm tra cấu hình công cụ
+Kiểm tra cấu hình trên SCR-56
+Kiểm tra của cổng
+Kiểm tra gần nhất
+Kiểm tra không chạy được
+Kiểm tra loại Chặn
+Kiểm tra lúc 28/11/2026 21:05 trên commit 9d1e2aa
+Kiểm tra lại
+Kiểm tra môi trường, chạy lại
+Kiểm tra mạng, chạy lại
+Kiểm tra prototype, chạy lại
+Kiểm tra quyền ghi của thư mục
+Kiểu
+Kiểu chữ
+Kích thước
+Kích thước màn hình để chụp ảnh
+Ký duyệt
+Ký duyệt hoặc trả lại
+Ký khi mã commit đã khác lần nộp
+Kế hoạch chưa hợp lệ
+Kế hoạch công việc chưa được duyệt
+Kế hoạch kiểm thử
+Kế hoạch kiểm thử mở ngay sau khi SRS được ký. Tác tử soạn bản nháp từ SRS.
+Kế hoạch quay về bản trước và biên bản các lần diễn tập. Không diễn tập trên production.
+Kế hoạch rollback
+Kế hoạch và bảng TSK
+Kế hoạch đợt 3
+Kết nối Claude
+Kết quả
+Kết quả CHK
+Kết quả chạy thử
+Kết quả chạy thử ghi cho các mục OPS loại thao tác trong tài liệu vận hành.
+Kết quả chạy thử runbook
+Kết quả khai báo
+Kết quả khả năng truy cập
+Kết quả kiểm tra
+Kết quả kiểm tra xuất hiện sau khi người soạn nộp tài liệu vào cổng.
+Kết quả lần chạy gần nhất
+Kết quả mong muốn
+Kết quả mong đợi
+Kết quả máy kiểm
+Kết quả review
+Kết quả tính lại
+Kịch bản
+Kịch bản UAT được lập theo từng UC của SRS khi phiên UAT mở.
+Kịch bản theo UC
+Kịch bản đạt
+Kỹ thuật: TSD, DDD
+Liên hệ Quản trị dự án
+Liên lạc
+Loại
+Loại khác biệt
+Loại kiểm thử
+Loại kiểm tra
+Loại mã
+Loại mục
+Loại sơ đồ
+Loại tài liệu
+Loại tác tử
+Loại vấn đề
+Loại yêu cầu
+Luồng màn hình
+Luồng màn hình của UC-14.4
+Luồng màn hình theo UC
+Lõi dùng chung và nền tảng web
+Lõi tách khỏi giao diện
+Lý do
+Lý do chọn
+Lý do không sửa
+Lý do không áp dụng
+Lý do thêm hoặc bớt dòng tác động
+Lý do trả lại
+Lý do từ chối
+Lưu
+Lưu DEF không có mã yêu cầu và không chọn "ngoài yêu cầu" kèm CR
+Lưu biên bản
+Lưu bảng gán
+Lưu câu trả lời
+Lưu cảnh báo
+Lưu cấu hình
+Lưu kết nối
+Lưu kết quả
+Lưu mục
+Lưu thay đổi
+Lưu và sang hỏi đáp làm rõ
+Lưu văn bản
+Lưu đồ
+Lần #13
+Lần #14
+Lần bị từ chối
+Lần chạy
+Lần chạy gần nhất
+Lần chạy thử gần nhất
+Lần kiểm tra gần nhất
+Lần nộp gần nhất
+Lần quét
+Lập biên bản nghiệm thu
+Lập gói
+Lập gói bằng chứng và nộp vào cổng 7
+Lập kế hoạch bằng tác tử
+Lập trình
+Lập và duyệt kế hoạch công việc
+Lập và duyệt phạm vi, danh sách chức năng
+Lập và rà soát báo cáo thị trường
+Lệch hành vi
+Lệnh
+Lệnh chạy
+Lịch sử chạy thử
+Lịch sử diễn tập
+Lịch sử hồ sơ ký
+Lịch sử lần quét và lần từ chối
+Lịch sử quyết định
+Lịch sử sửa kết quả mong đợi
+Lịch sử trạng thái
+Lọc theo trạng thái
+Lỗi
+Lỗi cú pháp
+Lỗi khi sinh tệp
+Lỗi lọt sau SIT: 1
+MIT
+Ma trận lấy mọi FR, BR, SCR, API của SRS và đếm test case của từng mã.
+Ma trận truy vết
+Ma trận được dựng từ các mã khai báo trong tài liệu. Hãy soạn BRD ở giai đoạn 1 trước.
+Ma trận độ phủ
+Migration
+Minh An
+Minh họa
+Màn hình
+Màn hình của giai đoạn 2
+Màn hình và wireframe
+Màn hình đã kiểm tra
+Màn hình đầu
+Màu
+Màu, phông chữ, logo của tổ chức. Không bắt buộc.
+Máy
+Máy chủ web chỉ nhận kết nối từ chính máy cài đặt. Không có tài khoản trực tuyến nào được tạo.
+Máy kiểm không đạt
+Máy tính
+Máy tính 1440 × 900
+Mâu thuẫn
+Mã
+Mã bị bỏ
+Mã bị thay đổi
+Mã chưa có test case bị tô đỏ và chặn cổng 6.
+Mã cần tra
+Mã dự án
+Mã dự án đã được dùng
+Mã lỗi
+Mã thiếu liên kết
+Mã thêm mới
+Mã yêu cầu
+Mã định danh bấm được (FR-S4-01, SCR-47...), phông mono
+Mô hình
+Mô hình cho tác tử soạn, tác tử review của từng giai đoạn
+Mô hình chưa được cho phép
+Mô hình dữ liệu
+Mô hình dữ liệu được lập khi tác tử thiết kế chi tiết soạn DDD.
+Mô hình không có trong danh sách đã cấu hình
+Mô hình mối đe dọa
+Mô tả
+Mô tả hạ tầng có thể chứa thông tin bí mật
+Mô tả hạ tầng của từng môi trường và chỗ khác với kiến trúc triển khai trong TSD. Mô tả không được chứa thông tin bí mật.
+Mô tả hạ tầng: staging
+Mô tả nguồn
+Mô tả sơ đồ sai cú pháp
+Mô tả thay đổi
+Môi trường
+Môi trường chạy
+Môi trường và mô tả hạ tầng
+Môi trường đang chạy bản build khác
+Mạng
+Mất hiệu lực
+Mất kết nối tới Claude
+Mẫu
+Mặc định
+Mọi lần quét bảo mật chủ động đều cần một văn bản cho phép còn hiệu lực, ghi rõ phạm vi địa chỉ và thời gian.
+Mọi màn hình chỉ dùng giá trị có tên trong bộ này. Giai đoạn 5 dùng lại đúng tệp tokens.json.
+Mọi test case thủ công của đợt chạy này đã có kết quả.
+Mối đe dọa
+Mối đe dọa và biện pháp
+Mỗi BRQ phải dẫn về một mục tiêu BO, có ưu tiên và pha. Dòng thiếu thông tin được tô để sửa trước khi nộp vào cổng 1.
+Mỗi FR dẫn tới TSK, tệp mã nguồn đã đổi và unit test. Mỗi BR phải có unit test ghi mã BR đó.
+Mỗi FR và NFR phải nằm ở ít nhất một CMP, và mỗi CMP phải có ít nhất một yêu cầu. Cổng 3 chặn khi còn ô trống.
+Mỗi NFR có ngưỡng đo được đối chiếu với giá trị đo trên một bản build và một cấu hình môi trường cụ thể.
+Mỗi SCR có wireframe, bảng trường, phân quyền, trạng thái và thông báo. Giai đoạn 4 dựng thiết kế từ chính các bảng này.
+Mỗi SCR cần đủ trạng thái: mặc định, đang tải, rỗng, lỗi và một trạng thái cho mỗi mức phân quyền. Trường trên thiết kế phải khớp bảng trường của SRS.
+Mỗi TSK thuộc một CMP, thực hiện một hoặc vài FR và có thứ tự phụ thuộc. Tác tử code chỉ được giao việc sau khi kế hoạch được duyệt.
+Mỗi bản phát hành ghi rõ FR và DEF nằm trong đó. Chỉ ghi được kết quả triển khai sau khi cổng 7 được ký.
+Mỗi câu trong báo cáo thuộc một trong ba loại và được tô màu riêng. Số liệu phải dẫn về một nguồn đã kiểm tra.
+Mỗi cảnh báo phải dẫn tới một mục OPS có bước xử lý. Cảnh báo chưa có bước xử lý chặn cổng 8.
+Mỗi dòng một tên miền hoặc một dải địa chỉ IP.
+Mỗi dòng đi từ yêu cầu nghiệp vụ xuống tới test case. Ô đỏ là mã chưa có liên kết ở tầng đó.
+Mỗi dự án gắn với một repo git. Trạng thái dưới đây đọc từ repo.
+Mỗi hồ sơ ký gắn với một mã commit. Hồ sơ mất hiệu lực khi tệp nguồn đổi sau khi ký.
+Mỗi loại kiểm tra cần một lệnh chạy. Loại chưa cấu hình sẽ có kết quả «không chạy được».
+Mỗi lỗi dẫn về test case phát hiện và mã yêu cầu. Lỗi ngoài yêu cầu phải kèm một CR bổ sung yêu cầu.
+Mỗi mối đe dọa phải có ít nhất một biện pháp. Dòng chưa có biện pháp bị gắn cờ ở cổng 3.
+Mỗi mục thao tác cần một lần chạy thử đạt trên bản build hiện tại. Kết quả trên bản build cũ không còn hiệu lực.
+Mỗi phương án được chấm theo từng NFR kèm lý do. Lựa chọn của bạn được ghi thành một ADR.
+Mỗi quyết định kiến trúc là một ADR: bối cảnh, các phương án, quyết định và hệ quả. ADR bị thay thế vẫn giữ lại để tra.
+Mỗi test case dẫn về mã yêu cầu. Kết quả mong đợi lấy từ SRS; sửa kết quả mong đợi luôn để lại lịch sử.
+Mỗi tệp tối đa 20 MB.
+Mỗi điểm mở có các phương án và một khuyến nghị. Quyết định của bạn được ghi lại kèm thời điểm và đưa vào BRD.
+Mỗi đơn vị công việc tác tử làm xong là một commit. Dừng tác tử không để lại tệp dở.
+Mỗi đợt chạy gắn với một bản build và một môi trường. Kết quả được tính theo test case và theo FR.
+Một bước của kịch bản chụp không thực hiện được sau 1 lần gọi lại
+Một dự án gắn với một repo git trên máy này. Tạo dự án đầu tiên để bắt đầu giai đoạn 1.
+Một luồng cho mỗi UC. Mỗi nút là một SCR, mỗi cạnh là một thao tác chuyển màn hình. Cổng 4 bấm thử từng luồng từ đầu tới cuối.
+Một phần
+Một số thao tác trên màn hình này cần quyền khác
+Một số thay đổi ngoài phạm vi đã bị loại
+Mới
+Mở
+Mở bảng test case
+Mở bộ quy chuẩn giao diện
+Mở cổng đang chờ ký
+Mở danh sách chức năng
+Mở giai đoạn
+Mở gói bằng chứng
+Mở hướng dẫn sử dụng
+Mở hỏi đáp làm rõ
+Mở kế hoạch kiểm thử
+Mở lại
+Mở màn hình có vi phạm
+Mở môi trường và mô tả hạ tầng
+Mở phiên UAT
+Mở phiếu ý tưởng
+Mở prototype
+Mở rollback
+Mở ràng buộc kỹ thuật
+Mở so sánh phương án
+Mở sổ lỗi
+Mở thanh điều hướng
+Mở thiết kế của SCR-49
+Mở thiết kế của SCR-50
+Mở tài liệu
+Mở tài liệu SRS
+Mở tài liệu vận hành
+Mở văn bản cho phép pentest
+Mở vị trí
+Mở đánh giá BRD
+Mở đặc tả
+Mở đặc tả SCR
+Mở đặc tả trong SRS
+Mở đợt chạy SIT
+Mục
+Mục OPS
+Mục OPS xử lý
+Mục OPS, UG cần cập nhật
+Mục UG
+Mục cần cập nhật
+Mục lục
+Mục lục theo vai trò và UC. Mỗi màn hình dành cho người dùng cuối phải có ít nhất một mục UG.
+Mục thao tác cần có các bước và bước quay lui
+Mục thay đổi
+Mục tiêu
+Mục tiêu nghiệp vụ (BO)
+Mục xử lý lỗi theo ERR
+Mục điều hướng, có nhóm theo giai đoạn
+Mục đích
+Mức
+Mức 1: ngữ cảnh
+Mức 2: khối triển khai
+Mức 3: thành phần
+Mức nghiêm trọng
+Mức nhạy cảm
+Mức rủi ro
+Mức sơ đồ
+Mức được coi là "cao"
+NFR
+NFR có ngưỡng đo
+Nghiêm trọng
+Nghiêm trọng, Cao còn mở
+Nghiệp vụ và SRS
+Ngoài phạm vi
+Ngoài thời gian được phép
+Ngoài yêu cầu
+Nguồn
+Nguồn phát
+Ngày
+Ngày chạy
+Ngày của số liệu
+Ngày diễn tập
+Ngày triển khai
+Ngày tạo
+Ngân hàng
+Ngôn ngữ
+Ngôn ngữ của tài liệu
+Ngôn ngữ giao diện
+Ngôn ngữ gốc
+Người cho phép
+Người chạy
+Người chịu trách nhiệm
+Người duyệt
+Người dùng
+Người dùng cục bộ
+Người dùng cục bộ được tạo ở bước thiết lập lần đầu.
+Người dùng dự kiến
+Người dùng khác chỉ để ghi tên vào vai trò ký. Đăng nhập nhiều người sẽ có ở pha sau.
+Người dùng không giữ vai trò ký mà cổng yêu cầu
+Người dùng và vai trò
+Người ký
+Người phê duyệt
+Người quyết định
+Người soạn
+Người soạn cũng là người ký
+Người soạn là người ký
+Người thực hiện
+Người tạo
+Người xem
+Ngưỡng
+Nhãn trạng thái: tài liệu, cổng, CR, CHK, mức
+Nhược điểm
+Nhận
+Nhận diện có sẵn
+Nhận hoặc trả lại
+Nhận hoặc trả lại TSK
+Nhận xét
+Nhận xét Mới
+Nhận xét cho SCR-11
+Nhập báo cáo
+Nhập kết quả
+Nhập kết quả thủ công
+Nhập kết quả thủ công: TC-0215
+Nhập lý do
+Nhập lại khóa API hoặc đăng nhập lại
+Nhập mã khác
+Nhập mã: FR-S4-01, SCR-47...
+Nhập một mã bất kỳ để xem nó sinh ra từ đâu và kéo theo những gì.
+Nhập nhận xét
+Nhập nội dung
+Nhập phiếu ý tưởng và trả lời câu hỏi làm rõ
+Nhập phát hiện từ báo cáo do bên ngoài thực hiện.
+Nhập ràng buộc kỹ thuật
+Nhập trường còn thiếu
+Nhập đủ
+Nhẹ
+Nuclei
+Nên có
+Nút chính
+Nút nguy hiểm
+Nút phụ
+Nút: chính, phụ, nguy hiểm, mờ; trạng thái không có quyền
+Nơi sử dụng
+Nếu cần sửa mục đó, yêu cầu viết lại riêng
+Nền trang
+Nội dung
+Nội dung cần tìm thêm
+Nội dung gói miền
+Nội dung mục
+Nội dung nhận xét
+Nội dung quyết định khác
+Nội dung thay đổi
+Nội dung vi phạm
+Nộp lại vào cổng
+Nộp vào cổng
+Nộp vào cổng 6
+Nộp vào cổng 7
+Nộp vào cổng 7 khi cổng 8 chưa Đã ký
+Nộp vào cổng khi có cổng phía trước ở Mở lại
+OPS-03 Khởi động lại máy chủ
+OPS-05 Khôi phục từ bản sao lưu
+OWASP ZAP
+PDF hoặc ảnh; tối đa 20 MB.
+PDF, DOCX, XLSX, MD, TXT. Mỗi tệp tối đa 20 MB.
+Pha
+Phiên UAT
+Phiên bản
+Phiên bản cũ
+Phiên bản mới
+Phiếu ý tưởng
+Phát hiện
+Phát hiện bảo mật
+Phân quyền
+Phân quyền, trạng thái, thông báo
+Phút, lớn hơn 0.
+Phút, từ 1 đến 240.
+Phương thức và đường dẫn
+Phương án
+Phương án chưa được đánh giá đủ theo NFR
+Phương án chạm ràng buộc «Không được dùng»
+Phương án được chọn
+Phạm vi
+Phạm vi thay đổi theo FR
+Phạm vi theo pha
+Phạm vi và danh sách chức năng
+Phạm vi, môi trường và tiêu chí vào, ra của SIT và UAT. Kế hoạch được duyệt trước khi sinh test case.
+Phải trùng bản build đang chạy trên môi trường.
+Phần mềm chung
+Phần tử
+Phụ thuộc
+Production
+Prototype
+Prototype SDLC Studio
+Prototype bấm được của nền tảng web SDLC Studio, dựng từ bộ SRS đã ký. Mỗi màn hình mang mã SCR và có đủ các trạng thái thiết kế. Toàn bộ dữ liệu là dữ liệu mẫu.
+Prototype và nhận xét
+Prototype được dựng khi tác tử thiết kế chạy xong. Sau đó bạn bấm thử và ghi nhận xét ngay tại đây.
+Qua cổng lần đầu
+Qua lần đầu
+Quan hệ thực thể
+Quy chuẩn mã
+Quy trình giai đoạn 4
+Quy trình triển khai
+Quy tắc
+Quyết định
+Quyết định của người ký
+Quyết định khác
+Quyết định điểm mở
+Quyền
+Quyền hệ thống
+Quyền hệ thống quyết định thao tác được làm. Vai trò ký quyết định cổng nào người đó được ký.
+Quét bí mật
+Quét chỉ chạy khi đích và thời điểm nằm trong một văn bản cho phép còn hiệu lực. Lần bị từ chối cũng được ghi lại.
+Quét lại
+Quét mã tĩnh
+Quét thư viện phụ thuộc
+Quét từ mơ hồ và tính lại ví dụ số
+Quản lý lỗi
+Quản trị dự án
+Quốc Bảo
+REL
+REL đầu tiên được tạo ở trạng thái Dự kiến khi giai đoạn 7 mở.
+REL-0.9.0
+REL-1.0.0
+REL-1.0.0: nội dung
+Ranh giới tin cậy
+Release notes
+Release notes của REL-1.0.0
+Release notes của từng bản phát hành. FR và DEF thuộc bản phát hành mà chưa được nêu sẽ bị gắn cờ.
+Release notes được soạn cho từng bản phát hành từ danh sách FR và DEF của bản đó.
+Repo này đã gắn với dự án khác
+Repo đã thuộc dự án khác
+Review của tác tử
+Rollback
+Rà soát trong phiên riêng khi nộp vào cổng
+Ràng buộc
+Ràng buộc kỹ thuật
+Ràng buộc mâu thuẫn
+Ràng buộc đã biết
+Rỗng
+SCR
+SCR chưa có mục UG
+SCR có TC
+SCR lệch bảng trường
+SCR tự chọn
+SCR đã đổi
+SCR đủ trạng thái
+SCR, FR, CMP đã đổi
+SCR-50
+SCR-50 Prototype và nhận xét
+SCR-51
+SDLC Studio chạy trên máy của bạn. Tạo người dùng cục bộ để ghi tên vào hồ sơ ký và lịch sử thay đổi.
+SDLC Studio gọi Claude qua Claude Code đã cài trên máy này. Dữ liệu dự án chỉ gửi tới các mô hình trong danh sách dưới đây.
+SDLC Studio không kèm sẵn công cụ kiểm tra. Bạn khai báo lệnh của dự án cho từng loại; hệ thống chạy và đọc kết quả.
+SDLC Studio không nhận và không lưu thông tin đăng nhập. Nếu chưa đăng nhập, mở Claude Code và chạy lệnh đăng nhập.
+SDLC Studio, về danh sách dự án
+SDLC-STUDIO · repo C:\Du-an\sdlc-studio · nhánh main · commit 2bc4482
+SRS tổng quan
+SRS-00
+SRS-00 Lõi và nền tảng web
+SRS-04
+SRS-04 Thiết kế UI/UX và prototype
+SRS-04 · mục 4
+SRS-04 · phiên bản 0.1 · commit 2bc4482
+SRS-04. Giai đoạn 4: thiết kế UI/UX và prototype
+SRS-06 Kiểm thử SIT, UAT
+STT
+Sang bảng test case
+Sang luồng màn hình
+Sang phát hiện bảo mật
+Sang phạm vi và danh sách chức năng
+Sang so sánh phương án
+Sang văn bản cho phép pentest
+Sao lưu
+Sau thời điểm bắt đầu.
+Sinh test case bằng tác tử
+Sinh và duyệt test case
+So sánh hai phiên bản
+So sánh lần #14 với lần #13
+So sánh phiên bản
+So sánh phương án kiến trúc
+So sánh theo mục giữa hai phiên bản của cùng một tài liệu.
+So sánh và chọn phương án kiến trúc
+So điểm giữa các lần chạy để biết một thay đổi về skill, template hay mô hình làm kết quả tốt lên hay xấu đi.
+Soạn BRD khi chưa có báo cáo thị trường đã hoàn tất rà soát
+Soạn BRD và business case
+Soạn DDD và đối chiếu API với SRS
+Soạn SRS theo từng mục
+Soạn TSD và gán yêu cầu vào thành phần
+Soạn bằng tác tử
+Soạn hướng dẫn sử dụng và chụp ảnh từ bản build
+Soạn kế hoạch rollback
+Soạn lại bằng tác tử
+Soạn mô tả môi trường staging
+Soạn release notes
+Soạn tài liệu vận hành và mục xử lý cảnh báo
+Soạn và duyệt bộ quy chuẩn giao diện
+Soạn và duyệt mô tả hạ tầng, quy trình CI/CD
+Sơ đồ
+Sơ đồ khối triển khai
+Sơ đồ kiến trúc và CMP
+Sơ đồ quan hệ thực thể của giai đoạn 4
+Sơ đồ được vẽ từ mô tả dạng văn bản trong tài liệu. Tác tử thêm sơ đồ khi soạn các mục quy trình.
+Sơ đồ được vẽ từ mô tả nguồn nằm ngay trong tài liệu, nên hình và chữ không lệch nhau.
+Sẵn có
+Số
+Số BRQ
+Số DEF đã sửa
+Số FR
+Số TC
+Số bài
+Số bước
+Số commit
+Số liệu quá 90 ngày
+Số liệu thị trường cũ hơn số ngày này bị gắn cờ (BR-S1-05).
+Số lần chạy
+Số lần nộp
+Số lần trả lại
+Số ngày tối đa của tuổi số liệu
+Số nút
+Số vi phạm
+Sổ lỗi và chi tiết DEF
+Sổ lỗi đang trống
+Sửa
+Sửa 1 dòng, thêm 1 dòng
+Sửa bước của mục UG, hoặc ghi DEF nếu sản phẩm sai
+Sửa bảng giá
+Sửa bộ quy chuẩn sau khi duyệt sẽ đưa nó về trạng thái chờ duyệt.
+Sửa bộ quy chuẩn trên SCR-47 nếu cần
+Sửa các vi phạm trên SCR-10
+Sửa kế hoạch
+Sửa mô tả sơ đồ
+Sửa một trong hai dòng
+Sửa mục
+Sửa trường được báo
+Sửa tài liệu
+Sửa tài liệu Đã ký khi không có CR Đã duyệt
+Sửa tệp hoặc đổi định dạng
+Sửa tệp theo vị trí được báo
+Sửa vùng đánh dấu
+Sửa đặc tả
+TC
+TC phát hiện hoặc bước UAT
+TC-0214: nhận xét 4 ký tự bị từ chối
+TC-0215 · BR-S4-23, ERR-S4-03 · đợt chạy #7 · 1.0.0-rc.2 · sit-local
+TC-0215 · bước 2
+TSK
+TSK chưa được giao
+TSK-0137 · CMP-24 · FR-S4-09 · nhánh tsk/0137-design-comments
+TSK-0137: nhận xét trên prototype
+Template
+Tham khảo
+Tham số
+Thanh prototype
+Thanh tiến độ
+Thao tác
+Thay bằng tham chiếu tới nơi lưu bí mật
+Thay thế
+Thay đổi
+Thay đổi có hiệu lực ngay, không cần khởi động lại. Mỗi lần lưu là một commit và có lưu vết.
+Thay đổi mã theo tệp
+Thay đổi so với bản đã ký
+Theo BR
+Theo FR
+Theo SCR
+Theo TC
+Theo dõi và dừng tác tử
+Theo dõi và đóng yêu cầu thay đổi
+Theo giai đoạn
+Theo loại tác tử
+Theo mã thoát
+Theo mức
+Theo tệp báo cáo có cấu trúc
+Thiết kế
+Thiết kế màn hình và dựng prototype
+Thiết kế theo trạng thái
+Thiết lập lần đầu
+Thiếu
+Thiếu BO
+Thiếu BRQ nguồn
+Thiếu chỉ tiêu
+Thiếu liên kết
+Thiếu thông tin
+Thiếu ở đặc tả
+Thu Hà
+Thuyết minh UI/UX
+Thuật ngữ chuẩn
+Thuộc tính
+Thuộc tính của DesignComment
+Thành phần
+Thành phần (CMP)
+Thành phần Mantine
+Thành phần dùng lại
+Thêm
+Thêm 1 dòng
+Thêm chức năng
+Thêm hoặc bớt dòng tác động không có lý do
+Thêm kích thước
+Thêm mô hình trên SCR-20
+Thêm mục
+Thêm người dùng
+Thêm ràng buộc
+Thêm tay
+Thông báo
+Thông báo cho người dùng
+Thông báo: thông tin, thành công, cảnh báo, lỗi (kèm mã ERR)
+Thông tin
+Thông tin chung
+Thông tin dự án
+Thông tin văn bản cho phép chưa hợp lệ
+Thông tin xác thực sai hoặc hết hạn
+Thư mục
+Thư mục chạy
+Thư mục không phải là một repo git
+Thư mục phải là một repo git và chưa gắn với dự án khác.
+Thư viện ảnh chụp
+Thấp
+Thẻ chuyển nội dung trong một màn hình
+Thẻ nội dung có tiêu đề
+Thị trường và BRD
+Thống kê
+Thời gian
+Thời gian UAT
+Thời gian chạy
+Thời gian chờ
+Thời gian mục tiêu
+Thời gian thực tế
+Thời gian và lượng sử dụng ghi từ mỗi lần chạy tác tử. Chi phí chỉ tính cho kết nối bằng khóa API, theo bảng giá đã cấu hình.
+Thời điểm
+Thời điểm bắt đầu
+Thời điểm duyệt
+Thời điểm kết thúc
+Thời điểm triển khai
+Thời điểm yêu cầu nằm ngoài khoảng thời gian của văn bản
+Thủ công
+Thứ tự thực hiện từ trên xuống; kéo để sắp lại
+Thử lại; xem nhật ký
+Thực hiện UAT
+Thực thể, thuộc tính và nơi lưu. Với SDLC Studio, nơi lưu là tệp trong repo chứ không phải bảng cơ sở dữ liệu.
+Tiêu chí ra
+Tiêu chí vào
+Tiêu chí vào và ra
+Tiêu điểm bàn phím
+Tiêu đề
+Tiêu đề màn hình, mô tả ngắn, nhóm nút thao tác
+Tiến trình
+Tiến độ
+Tiến độ tác tử
+Tiếng Anh
+Tiếng Việt
+Token ra
+Token ra (triệu)
+Token vào
+Token vào (triệu)
+Tra cứu
+Tra cứu theo mã
+Tra truy vết FR tới mã nguồn và tạo CR từ TSK
+Triển khai thất bại
+Triển khai đúng bản build lên môi trường
+Trong SRS
+Trong TSD
+Trong mô tả hạ tầng
+Trong phạm vi
+Trong đặc tả chi tiết
+Trung bình
+Truy vết FR tới mã nguồn
+Truy vết được dựng khi TSK đầu tiên được nhận và gộp vào nhánh chính.
+Trách nhiệm
+Trình Trưởng thiết kế duyệt trên SCR-47
+Trình ký khi có CHK Chặn không đạt
+Trước Pha 4 trường này chỉ để ghi nhận.
+Trường
+Trường biểu mẫu: nhãn, dấu bắt buộc, gợi ý, thông báo lỗi
+Trường thiếu
+Trường thừa
+Trưởng nhóm BA
+Trưởng nhóm kiểm thử
+Trưởng thiết kế
+Trạng thái
+Trạng thái ADR
+Trạng thái duyệt
+Trạng thái nhận xét
+Trạng thái rỗng: tiêu đề, giải thích, nút bắt đầu
+Trạng thái thiết kế
+Trạng thái đã có
+Trạng thái đăng nhập Claude Code
+Trả lại
+Trả lại TSK hoặc sửa mã
+Trả lại TSK không có lý do
+Trả lại TSK để tác tử cập nhật nhánh, hoặc sửa tay
+Trả lại không có lý do
+Trả lời hoặc đánh dấu "chưa quyết định"
+Tuần tự
+Tài khoản thuê bao
+Tài liệu
+Tài liệu chưa có nội dung
+Tài liệu có thể chứa thông tin bí mật
+Tài liệu của giai đoạn
+Tài liệu mới chỉ có khung mục của template. Chạy tác tử soạn hoặc tự viết từng mục.
+Tài liệu mới có một phiên bản
+Tài liệu tham khảo
+Tài liệu trình ký
+Tài liệu và phiên bản
+Tài liệu vận hành
+Tài liệu vận hành có chuỗi khớp mẫu thông tin bí mật
+Tài liệu xuất hiện ở đây khi cổng ở trạng thái Chờ ký và bạn giữ vai trò ký mà cổng yêu cầu.
+Tài liệu xuất hiện ở đây sau khi được tạo trong một giai đoạn.
+Tài liệu đã ký; cần có yêu cầu thay đổi được duyệt
+Tài liệu đã thay đổi sau khi nộp
+Tài liệu đã thay đổi từ lúc bạn mở
+Tài sản
+Tài sản và ranh giới tin cậy
+Tác tử
+Tác tử chỉ sửa màn hình này và giữ bộ quy chuẩn.
+Tác tử code
+Tác tử của giai đoạn
+Tác tử dịch
+Tác tử hạ tầng soạn các bước CI/CD cho từng môi trường sau khi mô tả hạ tầng được duyệt.
+Tác tử hạ tầng soạn kế hoạch rollback từ quy trình triển khai. Sau đó cần ít nhất một lần diễn tập đạt.
+Tác tử hạ tầng soạn mô tả hạ tầng cho từng môi trường từ kiến trúc triển khai của TSD.
+Tác tử hỏi những điểm phiếu ý tưởng chưa nói rõ. Câu nào chưa quyết thì đánh dấu, nó sẽ thành điểm mở trong BRD.
+Tác tử kiến trúc chỉ đề xuất phương án nằm trong các ràng buộc này và cảnh báo khi một phương án chạm công nghệ bị cấm.
+Tác tử kiến trúc lập bảng tài sản, ranh giới tin cậy và mối đe dọa khi soạn TSD.
+Tác tử kiến trúc vẽ sơ đồ và lập bảng thành phần sau khi phương án được chọn.
+Tác tử kiểm thử hiệu năng lập một kịch bản cho mỗi NFR có ngưỡng đo, rồi chạy trên staging.
+Tác tử phân tích
+Tác tử phân tích lập bảng phạm vi và danh sách chức năng sau khi các mục đánh giá BRD được xử lý.
+Tác tử review
+Tác tử sinh test case từ FR, BR, màn hình và API của SRS sau khi kế hoạch kiểm thử được duyệt.
+Tác tử soạn
+Tác tử soạn hướng dẫn sử dụng theo vai trò và UC, lấy bước từ SRS và ảnh từ bản build.
+Tác tử soạn hạ tầng đang chạy
+Tác tử soạn tài liệu vận hành từ TSD, DDD và mô tả hạ tầng. Giai đoạn 8 chạy song song với giai đoạn 7.
+Tác tử sửa bộ quy chuẩn hoặc màn hình khác khi được yêu cầu sửa một màn hình
+Tác tử sửa mục ngoài tập được phép khi viết lại một mục
+Tác tử thiết kế chi tiết soạn đặc tả API từ danh mục API của SRS.
+Tác tử thiết kế lập một luồng cho mỗi UC sau khi bộ quy chuẩn được duyệt.
+Tác tử và báo cáo
+Tác tử đang chạy
+Tác tử đặt câu hỏi sau khi đọc phiếu ý tưởng. Hãy lưu phiếu ý tưởng trước.
+Tác tử đọc BRD đã ký và nêu ba loại vấn đề. Mỗi mục cần một cách xử lý trước khi lập danh sách chức năng.
+Tách
+Tách BRD tổng quan và BRD chi tiết
+Tên
+Tên chức năng
+Tên công cụ hoặc thành phần phát cảnh báo.
+Tên công nghệ hoặc hạ tầng
+Tên cảnh báo
+Tên cảnh báo đã tồn tại
+Tên dự án
+Tên gói
+Tên hiển thị
+Tên kích thước
+Tên mức trong thang của công cụ.
+Tìm CMP
+Tìm FR
+Tìm SCR
+Tìm mã
+Tìm theo mã
+Tìm tài liệu
+Tình trạng
+Tích hợp
+Tùy chọn
+Tăng 5 điểm
+Tạo CR
+Tạo CR bổ sung yêu cầu
+Tạo CR khi cần sửa một tài liệu đã ký. Hệ thống tự tìm các tài liệu và cổng bị tác động.
+Tạo CR trên BRD
+Tạo CR trên SRS
+Tạo CR trên SRS từ giai đoạn 3
+Tạo CR trước khi sửa
+Tạo CR từ mã này
+Tạo DEF
+Tạo dự án
+Tạo yêu cầu thay đổi
+Tải lại, xem khác biệt rồi sửa lại
+Tải nhận diện có sẵn nếu có, rồi để tác tử thiết kế soạn bộ quy chuẩn. Màn hình chỉ được thiết kế sau khi bộ quy chuẩn được duyệt.
+Tải tệp
+Tất cả
+Tất cả SCR
+Tầng BRD
+Tầng bắt đầu
+Tầng dưới
+Tầng trên
+Tệp
+Tệp báo cáo pentest bên ngoài
+Tệp báo cáo pentest không đọc được theo định dạng đã cấu hình
+Tệp cấu hình trong thư mục .sdlc của repo chưa có. Lưu cấu hình để tạo tệp.
+Tệp không hợp lệ
+Tệp mã nguồn đã đổi
+Tệp nguồn sai cấu trúc, không đọc được
+Tệp nhận diện
+Tệp văn bản
+Tệp đã lập
+Tệp đã xuất
+Tệp đính kèm quá 20 MB hoặc sai định dạng
+Tối đa 1.000 ký tự.
+Tối đa 2.000 ký tự; ghi vào hồ sơ ký.
+Tối đa 500 ký tự.
+Tổng quan dự án
+Tổng số lần nộp
+Tổng thời gian tác tử
+Từ
+Từ Pha 4, mức rủi ro quyết định số cổng và vai trò ký.
+Từ chối
+Từ chối CR không có lý do
+Từ chối: ngoài phạm vi
+Từ mơ hồ
+Từ mơ hồ trong phát biểu yêu cầu chặn cổng 2. Ví dụ số được máy tính lại để chắc quy tắc và ví dụ khớp nhau.
+Từ mơ hồ và ví dụ số
+Tự động
+Tỷ lệ kết quả được nhận
+Tỷ lệ qua cổng lần đầu cho biết tài liệu do tác tử soạn đạt tới đâu trước khi con người sửa.
+Tỷ lệ truy vết
+Tỷ lệ đạt
+UC
+UC-14.4 · 2 / 5 bước
+UC-14.4: dùng thử prototype và ghi nhận xét
+UG-31 Ghi nhận xét trên prototype
+UI/UX và prototype
+Unit test
+Unit test ghi mã BR
+VI
+Vai trò
+Vai trò ký
+Vai trò ký của cổng 1
+Vai trò ký của cổng 2
+Vai trò ký của cổng 3
+Vai trò ký của cổng 4
+Vai trò ký của cổng 5
+Vai trò ký của cổng 6
+Vai trò ký của cổng 7
+Vai trò ký của cổng 8
+Vai trò ký của từng cổng
+Vi phạm khả năng truy cập
+Vi phạm nghiêm trọng
+Vi phạm truy vết
+Vi phạm và điểm gắn cờ
+Vi phạm ở hai mức cao nhất của công cụ là «nghiêm trọng» và chặn cổng 4.
+Viết bằng Markdown. Mã mới được cấp tự động khi lưu.
+Viết kịch bản tự động
+Viết lại bằng tác tử
+Viết lại một mục
+Viết mã và unit test
+Viền
+Việc làm
+Vì sao bị tác động
+Ví dụ
+Ví dụ số
+Ví dụ số chưa đủ thông tin để tính lại
+Ví dụ: tìm thêm số liệu về công cụ kiểm thử do tác tử chạy
+Vùng đọc tài liệu: mục lục bên trái, nội dung theo mục
+Văn bản cho phép pentest
+Văn bản không cho phép quét production
+Văn bản đã ghi nhận
+Vấn đề
+Vận hành
+Vận hành và hướng dẫn
+Vẽ được
+Về checklist go-live
+Về danh sách CR
+Về không gian giai đoạn
+Về kế hoạch và bảng TSK
+Về tài liệu
+Về tổng quan dự án
+Về đợt chạy SIT
+Vị trí
+Với Hoãn: người giữ vai trò ký của cổng 6.
+Với mỗi bản phát hành, hệ thống so SCR, FR, CMP đã đổi với tài liệu vận hành và hướng dẫn sử dụng để chỉ ra mục cần sửa.
+Vừa
+Wireframe của SCR-50
+XLSX
+Xem ADR
+Xem báo cáo cổng
+Xem báo cáo thời gian và chi phí
+Xem bản phát hành
+Xem bảng API và mã lỗi
+Xem bảng BO và BRQ
+Xem bảng FR, BR, NFR
+Xem bảng gán yêu cầu
+Xem danh sách SCR
+Xem danh sách và tổng quan dự án
+Xem hiệu năng theo NFR
+Xem hồ sơ ký
+Xem kết quả CHK
+Xem luồng màn hình
+Xem lịch sử hồ sơ ký
+Xem ma trận truy vết
+Xem ma trận độ phủ
+Xem màn hình và wireframe
+Xem mô hình dữ liệu
+Xem mô hình mối đe dọa
+Xem quy trình triển khai
+Xem release notes
+Xem sơ đồ
+Xem sơ đồ kiến trúc
+Xem tiến độ
+Xem tiến độ tác tử
+Xem truy vết FR tới mã nguồn
+Xem trạng thái hiện tại của cổng
+Xem tài liệu
+Xem từ mơ hồ và ví dụ số
+Xem và sửa tài liệu
+Xem văn bản cho phép
+Xem yêu cầu thay đổi
+Xem điểm mở
+Xem đặc tả API
+Xuất DOCX
+Xuất HTML
+Xuất XLSX
+Xuất bản
+Xuất bản không thành công
+Xuất bản tài liệu
+Xuất tài liệu theo template của gói miền. Tệp xuất ghi rõ phiên bản, trạng thái và mã commit.
+Xóa
+Yêu cầu
+Yêu cầu chưa gán
+Yêu cầu chức năng
+Yêu cầu chức năng (FR)
+Yêu cầu liên quan
+Yêu cầu nghiệp vụ (BRQ)
+Yêu cầu phi chức năng (NFR)
+Yêu cầu quét khi không có văn bản cho phép nào của hệ thống đích
+Yêu cầu sửa
+Yêu cầu sửa màn hình
+Yêu cầu sửa một màn hình
+Yêu cầu thay đổi liên quan
+Yêu cầu tác tử nêu thêm phương án
+Yêu cầu tìm thêm
+Yêu cầu đã gán
+bản build 1.0.0-rc.3
+cha
+critical, serious
+cần người ký chọn cách xử lý
+cổng 2 mở lại, cổng 8 chờ ký
+cổng 8
+dd/mm/yyyy
+dd/mm/yyyy hh:mm
+lần
+lần nộp
+lần trước 90 %
+minor
+moderate
+mặc định, đang tải, rỗng, lỗi, theo quyền
+mỗi UC một luồng
+phiên riêng của tác tử review
+phút
+production
+serious
+sit-local
+staging
+staging.sdlc.example
+theo bảng giá ngày 20/11/2026
+theo danh mục SCR của SRS
+tiếng Việt, tiếng Anh
+trong phát biểu yêu cầu
+trên 13 mục
+trên 28 CMP
+trên 3 mục liên quan
+trên 48 bài
+trạng thái
+uat-local
+xem ở giai đoạn 1
+Áp dụng
+Ít nhất 1 mã còn hiệu lực.
+Ít nhất 1 mô hình.
+Ô giai đoạn kèm trạng thái cổng
+Ý nghĩa
+Đang chạy
+Đang chạy: tác tử soạn hạ tầng · giai đoạn 7
+Đang có tác tử chạy ở giai đoạn này
+Đang dùng
+Đang làm
+Đang mở
+Đang soạn
+Đang soạn quy trình triển khai (bước 3 trên 5)
+Đang sửa
+Đang sửa: 5. Quy tắc nghiệp vụ
+Đang thực hiện
+Đang tải
+Đang tải dữ liệu
+Đi từng bước của kịch bản trên bản build UAT và ghi kết quả. Bước không đạt cần nhận xét để lập lỗi.
+Điều hướng dự án
+Điều kiện kích hoạt
+Điều kiện phát sinh
+Điều kiện đạt
+Điểm chung
+Điểm cuối
+Điểm cuối theo mã API
+Điểm gắn cờ
+Điểm gắn cờ cần xử lý
+Điểm mở
+Điểm mở 14: dự án mẫu là chính SDLC Studio
+Điểm mở 16: giấy phép mã nguồn mở cụ thể
+Điểm mở 54: chọn Mantine
+Điểm mở chưa quyết định
+Điểm mở và quyết định
+Điểm mở xuất hiện khi tác tử gặp chỗ cần bạn quyết định, hoặc khi bạn đánh dấu một câu hỏi là chưa quyết định.
+Điện thoại
+Điện thoại 390 × 844
+Đánh giá BRD và hỏi đáp
+Đánh giá BRD, soạn SRS theo từng mục
+Đáp ứng
+Đã chạy
+Đã chấp nhận
+Đã cấu hình
+Đã cập nhật
+Đã duyệt
+Đã dừng
+Đã hết hạn mức sử dụng
+Đã kiểm tra
+Đã ký
+Đã lưu: •••• 7f3a
+Đã nhận
+Đã quyết định
+Đã rollback
+Đã sửa
+Đã sửa, chờ kiểm chứng
+Đã triển khai
+Đã trả lời
+Đã đóng
+Đã đăng nhập
+Đã đổi
+Đã đổi trong REL-1.0.0
+Đích
+Đóng DEF khi TC phát hiện lỗi chưa chạy Đạt trên bản build chứa bản sửa
+Đóng các DEF đó
+Đơn giá ra (mỗi triệu token)
+Đơn giá vào (mỗi triệu token)
+Đơn giá vào, đơn giá ra theo mô hình
+Đơn vị nghiệp vụ
+Đơn vị tiền
+Đường dẫn không tồn tại hoặc không phải repo git
+Đường dẫn repo
+Đường đi
+Đạt
+Đầu vào
+Đặc tả
+Đặc tả API chi tiết được đối chiếu với danh mục API và mã lỗi của SRS. Khác biệt phải được giải quyết bằng sửa đặc tả hoặc CR trên SRS.
+Đặc tả API không hợp lệ
+Đặc tả API và đối chiếu
+Đến
+Đề xuất
+Địa chỉ không nằm trong phạm vi được phép
+Địa chỉ đích
+Địa chỉ đích thuộc production mà văn bản không ghi gồm production
+Định dạng
+Định dạng xuất
+Đọc TSD và mô tả hạ tầng hiện có
+Đọc gói ngữ cảnh
+Đối tượng
+Đồng bộ bản tiếng Anh
+Đổi lại được bất cứ lúc nào ở thanh trên.
+Đổi ngôn ngữ giao diện
+Đổi trạng thái
+Đổi tên hoặc sửa cảnh báo đã có
+Đợt chạy #7 · 1.0.0-rc.2 · sit-local
+Đợt chạy SIT
+Đủ liên kết
+Đủ vai trò
+đã chạy
+đã được duyệt và tác động tới 2 tài liệu của giai đoạn này. Sửa xong thì nộp lại vào cổng.
+đạt
+Ưu tiên
+Ưu điểm
+Ước tính
+Ảnh
+Ảnh chụp
+Ảnh chụp từng màn hình ở từng trạng thái và kích thước. Ảnh chụp trước lần sửa gần nhất của màn hình không còn được tính.
+Ảnh cần chụp lại
+Ảnh cần có
+Ảnh hiện tại
+Ảnh trong hướng dẫn sử dụng chụp từ bản build thật, mỗi ngôn ngữ giao diện một bộ. Chỉ chụp trên môi trường dùng dữ liệu mẫu.
+Ảnh được chụp từ bản build đang chạy trên môi trường dùng dữ liệu mẫu, theo các bước của từng mục UG.
+Ảnh được chụp từ prototype ở từng trạng thái và từng kích thước đã cấu hình.
+ảnh chụp của

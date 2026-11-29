@@ -1,0 +1,1931 @@
+# Sinh bằng tools/uiux/gen.py. Danh sách thiết kế theo cặp (SCR, trạng thái): thực thể ScreenDesign của DDD-04.
+screens:
+  - scr: SCR-01
+    state: default
+    file: prototype/SCR-01/default.html
+    fields: []
+    noDataLoad: true
+    noDataLoadReason: "Biểu mẫu thiết lập lần đầu: chưa có dữ liệu nào để tải"
+  - scr: SCR-01
+    state: error
+    file: prototype/SCR-01/error.html
+    fields: []
+    noDataLoad: true
+    noDataLoadReason: "Biểu mẫu thiết lập lần đầu: chưa có dữ liệu nào để tải"
+  - scr: SCR-01
+    state: role-lan-chay-dau
+    file: prototype/SCR-01/role-lan-chay-dau.html
+    fields: []
+    noDataLoad: true
+    noDataLoadReason: "Biểu mẫu thiết lập lần đầu: chưa có dữ liệu nào để tải"
+  - scr: SCR-02
+    state: default
+    file: prototype/SCR-02/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-02
+    state: loading
+    file: prototype/SCR-02/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-02
+    state: empty
+    file: prototype/SCR-02/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-02
+    state: error
+    file: prototype/SCR-02/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-02
+    state: role-moi-quyen
+    file: prototype/SCR-02/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-03
+    state: default
+    file: prototype/SCR-03/default.html
+    fields: ["Mã dự án", "Tên dự án", "Mô tả", "Đường dẫn repo", "Gói miền", "Ngôn ngữ gốc", "Mức rủi ro"]
+    noDataLoad: true
+    noDataLoadReason: "Biểu mẫu tạo mới: không tải dữ liệu của dự án nào"
+  - scr: SCR-03
+    state: error
+    file: prototype/SCR-03/error.html
+    fields: ["Mã dự án", "Tên dự án", "Mô tả", "Đường dẫn repo", "Gói miền", "Ngôn ngữ gốc", "Mức rủi ro"]
+    noDataLoad: true
+    noDataLoadReason: "Biểu mẫu tạo mới: không tải dữ liệu của dự án nào"
+  - scr: SCR-03
+    state: role-quan-tri-du-an
+    file: prototype/SCR-03/role-quan-tri-du-an.html
+    fields: ["Mã dự án", "Tên dự án", "Mô tả", "Đường dẫn repo", "Gói miền", "Ngôn ngữ gốc", "Mức rủi ro"]
+    noDataLoad: true
+    noDataLoadReason: "Biểu mẫu tạo mới: không tải dữ liệu của dự án nào"
+  - scr: SCR-04
+    state: default
+    file: prototype/SCR-04/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-04
+    state: loading
+    file: prototype/SCR-04/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-04
+    state: empty
+    file: prototype/SCR-04/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-04
+    state: error
+    file: prototype/SCR-04/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-04
+    state: role-moi-quyen
+    file: prototype/SCR-04/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-05
+    state: default
+    file: prototype/SCR-05/default.html
+    fields: ["Tên kích thước", "Chiều rộng", "Chiều cao", "Tên kích thước", "Chiều rộng", "Chiều cao"]
+    noDataLoad: false
+  - scr: SCR-05
+    state: loading
+    file: prototype/SCR-05/loading.html
+    fields: ["Tên kích thước", "Chiều rộng", "Chiều cao", "Tên kích thước", "Chiều rộng", "Chiều cao"]
+    noDataLoad: false
+  - scr: SCR-05
+    state: empty
+    file: prototype/SCR-05/empty.html
+    fields: ["Tên kích thước", "Chiều rộng", "Chiều cao", "Tên kích thước", "Chiều rộng", "Chiều cao"]
+    noDataLoad: false
+  - scr: SCR-05
+    state: error
+    file: prototype/SCR-05/error.html
+    fields: ["Tên kích thước", "Chiều rộng", "Chiều cao", "Tên kích thước", "Chiều rộng", "Chiều cao"]
+    noDataLoad: false
+  - scr: SCR-05
+    state: role-quan-tri-du-an
+    file: prototype/SCR-05/role-quan-tri-du-an.html
+    fields: ["Tên kích thước", "Chiều rộng", "Chiều cao", "Tên kích thước", "Chiều rộng", "Chiều cao"]
+    noDataLoad: false
+  - scr: SCR-06
+    state: default
+    file: prototype/SCR-06/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-06
+    state: loading
+    file: prototype/SCR-06/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-06
+    state: empty
+    file: prototype/SCR-06/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-06
+    state: error
+    file: prototype/SCR-06/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-06
+    state: role-nguoi-soan
+    file: prototype/SCR-06/role-nguoi-soan.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-06
+    state: role-nguoi-khac-chi-xem
+    file: prototype/SCR-06/role-nguoi-khac-chi-xem.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-07
+    state: default
+    file: prototype/SCR-07/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-07
+    state: loading
+    file: prototype/SCR-07/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-07
+    state: empty
+    file: prototype/SCR-07/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-07
+    state: error
+    file: prototype/SCR-07/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-07
+    state: role-nguoi-soan
+    file: prototype/SCR-07/role-nguoi-soan.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-08
+    state: default
+    file: prototype/SCR-08/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-08
+    state: loading
+    file: prototype/SCR-08/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-08
+    state: empty
+    file: prototype/SCR-08/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-08
+    state: error
+    file: prototype/SCR-08/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-08
+    state: role-moi-quyen
+    file: prototype/SCR-08/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-09
+    state: default
+    file: prototype/SCR-09/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-09
+    state: loading
+    file: prototype/SCR-09/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-09
+    state: empty
+    file: prototype/SCR-09/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-09
+    state: error
+    file: prototype/SCR-09/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-09
+    state: role-moi-quyen
+    file: prototype/SCR-09/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-10
+    state: default
+    file: prototype/SCR-10/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-10
+    state: loading
+    file: prototype/SCR-10/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-10
+    state: empty
+    file: prototype/SCR-10/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-10
+    state: error
+    file: prototype/SCR-10/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-10
+    state: role-moi-quyen
+    file: prototype/SCR-10/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-11
+    state: default
+    file: prototype/SCR-11/default.html
+    fields: ["Cách xử lý của từng điểm gắn cờ", "Cách xử lý của từng điểm gắn cờ", "Vai trò ký", "Ghi chú của người ký", "Lý do trả lại"]
+    noDataLoad: false
+  - scr: SCR-11
+    state: loading
+    file: prototype/SCR-11/loading.html
+    fields: ["Cách xử lý của từng điểm gắn cờ", "Cách xử lý của từng điểm gắn cờ", "Vai trò ký", "Ghi chú của người ký", "Lý do trả lại"]
+    noDataLoad: false
+  - scr: SCR-11
+    state: empty
+    file: prototype/SCR-11/empty.html
+    fields: ["Cách xử lý của từng điểm gắn cờ", "Cách xử lý của từng điểm gắn cờ", "Vai trò ký", "Ghi chú của người ký", "Lý do trả lại"]
+    noDataLoad: false
+  - scr: SCR-11
+    state: error
+    file: prototype/SCR-11/error.html
+    fields: ["Cách xử lý của từng điểm gắn cờ", "Cách xử lý của từng điểm gắn cờ", "Vai trò ký", "Ghi chú của người ký", "Lý do trả lại"]
+    noDataLoad: false
+  - scr: SCR-11
+    state: role-nguoi-ky
+    file: prototype/SCR-11/role-nguoi-ky.html
+    fields: ["Cách xử lý của từng điểm gắn cờ", "Cách xử lý của từng điểm gắn cờ", "Vai trò ký", "Ghi chú của người ký", "Lý do trả lại"]
+    noDataLoad: false
+  - scr: SCR-12
+    state: default
+    file: prototype/SCR-12/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-12
+    state: loading
+    file: prototype/SCR-12/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-12
+    state: empty
+    file: prototype/SCR-12/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-12
+    state: error
+    file: prototype/SCR-12/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-12
+    state: role-moi-quyen
+    file: prototype/SCR-12/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-13
+    state: default
+    file: prototype/SCR-13/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-13
+    state: loading
+    file: prototype/SCR-13/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-13
+    state: empty
+    file: prototype/SCR-13/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-13
+    state: error
+    file: prototype/SCR-13/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-13
+    state: role-moi-quyen
+    file: prototype/SCR-13/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-14
+    state: default
+    file: prototype/SCR-14/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-14
+    state: loading
+    file: prototype/SCR-14/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-14
+    state: empty
+    file: prototype/SCR-14/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-14
+    state: error
+    file: prototype/SCR-14/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-14
+    state: role-moi-quyen
+    file: prototype/SCR-14/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-15
+    state: default
+    file: prototype/SCR-15/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-15
+    state: loading
+    file: prototype/SCR-15/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-15
+    state: empty
+    file: prototype/SCR-15/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-15
+    state: error
+    file: prototype/SCR-15/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-15
+    state: role-moi-quyen
+    file: prototype/SCR-15/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-16
+    state: default
+    file: prototype/SCR-16/default.html
+    fields: ["Tiêu đề", "Mô tả thay đổi", "Mã bị thay đổi", "Lý do thêm hoặc bớt dòng tác động", "Lý do từ chối"]
+    noDataLoad: false
+  - scr: SCR-16
+    state: loading
+    file: prototype/SCR-16/loading.html
+    fields: ["Tiêu đề", "Mô tả thay đổi", "Mã bị thay đổi", "Lý do thêm hoặc bớt dòng tác động", "Lý do từ chối"]
+    noDataLoad: false
+  - scr: SCR-16
+    state: empty
+    file: prototype/SCR-16/empty.html
+    fields: ["Tiêu đề", "Mô tả thay đổi", "Mã bị thay đổi", "Lý do thêm hoặc bớt dòng tác động", "Lý do từ chối"]
+    noDataLoad: false
+  - scr: SCR-16
+    state: error
+    file: prototype/SCR-16/error.html
+    fields: ["Tiêu đề", "Mô tả thay đổi", "Mã bị thay đổi", "Lý do thêm hoặc bớt dòng tác động", "Lý do từ chối"]
+    noDataLoad: false
+  - scr: SCR-16
+    state: role-nguoi-soan-nguoi-ky
+    file: prototype/SCR-16/role-nguoi-soan-nguoi-ky.html
+    fields: ["Tiêu đề", "Mô tả thay đổi", "Mã bị thay đổi", "Lý do thêm hoặc bớt dòng tác động", "Lý do từ chối"]
+    noDataLoad: false
+  - scr: SCR-17
+    state: default
+    file: prototype/SCR-17/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-17
+    state: loading
+    file: prototype/SCR-17/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-17
+    state: empty
+    file: prototype/SCR-17/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-17
+    state: error
+    file: prototype/SCR-17/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-17
+    state: role-moi-quyen
+    file: prototype/SCR-17/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-18
+    state: default
+    file: prototype/SCR-18/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-18
+    state: loading
+    file: prototype/SCR-18/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-18
+    state: empty
+    file: prototype/SCR-18/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-18
+    state: error
+    file: prototype/SCR-18/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-18
+    state: role-moi-quyen
+    file: prototype/SCR-18/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-19
+    state: default
+    file: prototype/SCR-19/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-19
+    state: loading
+    file: prototype/SCR-19/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-19
+    state: empty
+    file: prototype/SCR-19/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-19
+    state: error
+    file: prototype/SCR-19/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-19
+    state: role-quan-tri-du-an
+    file: prototype/SCR-19/role-quan-tri-du-an.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-20
+    state: default
+    file: prototype/SCR-20/default.html
+    fields: ["Cách kết nối", "Trạng thái đăng nhập Claude Code", "Khóa API", "Danh sách mô hình được dùng", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn vị tiền"]
+    noDataLoad: false
+  - scr: SCR-20
+    state: loading
+    file: prototype/SCR-20/loading.html
+    fields: ["Cách kết nối", "Trạng thái đăng nhập Claude Code", "Khóa API", "Danh sách mô hình được dùng", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn vị tiền"]
+    noDataLoad: false
+  - scr: SCR-20
+    state: empty
+    file: prototype/SCR-20/empty.html
+    fields: ["Cách kết nối", "Trạng thái đăng nhập Claude Code", "Khóa API", "Danh sách mô hình được dùng", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn vị tiền"]
+    noDataLoad: false
+  - scr: SCR-20
+    state: error
+    file: prototype/SCR-20/error.html
+    fields: ["Cách kết nối", "Trạng thái đăng nhập Claude Code", "Khóa API", "Danh sách mô hình được dùng", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn vị tiền"]
+    noDataLoad: false
+  - scr: SCR-20
+    state: role-quan-tri-du-an
+    file: prototype/SCR-20/role-quan-tri-du-an.html
+    fields: ["Cách kết nối", "Trạng thái đăng nhập Claude Code", "Khóa API", "Danh sách mô hình được dùng", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn giá vào, đơn giá ra theo mô hình", "Đơn vị tiền"]
+    noDataLoad: false
+  - scr: SCR-21
+    state: default
+    file: prototype/SCR-21/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-21
+    state: loading
+    file: prototype/SCR-21/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-21
+    state: empty
+    file: prototype/SCR-21/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-21
+    state: error
+    file: prototype/SCR-21/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-21
+    state: role-moi-quyen
+    file: prototype/SCR-21/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-22
+    state: default
+    file: prototype/SCR-22/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-22
+    state: loading
+    file: prototype/SCR-22/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-22
+    state: empty
+    file: prototype/SCR-22/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-22
+    state: error
+    file: prototype/SCR-22/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-22
+    state: role-nguoi-soan
+    file: prototype/SCR-22/role-nguoi-soan.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-23
+    state: default
+    file: prototype/SCR-23/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-23
+    state: loading
+    file: prototype/SCR-23/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-23
+    state: empty
+    file: prototype/SCR-23/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-23
+    state: error
+    file: prototype/SCR-23/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-23
+    state: role-moi-quyen
+    file: prototype/SCR-23/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-25
+    state: default
+    file: prototype/SCR-25/default.html
+    fields: ["Vấn đề", "Người dùng dự kiến", "Kết quả mong muốn", "Ràng buộc đã biết", "Tài liệu tham khảo"]
+    noDataLoad: true
+    noDataLoadReason: "Biểu mẫu nhập phiếu ý tưởng: lần đầu chưa có dữ liệu để tải"
+  - scr: SCR-25
+    state: error
+    file: prototype/SCR-25/error.html
+    fields: ["Vấn đề", "Người dùng dự kiến", "Kết quả mong muốn", "Ràng buộc đã biết", "Tài liệu tham khảo"]
+    noDataLoad: true
+    noDataLoadReason: "Biểu mẫu nhập phiếu ý tưởng: lần đầu chưa có dữ liệu để tải"
+  - scr: SCR-25
+    state: role-nguoi-soan
+    file: prototype/SCR-25/role-nguoi-soan.html
+    fields: ["Vấn đề", "Người dùng dự kiến", "Kết quả mong muốn", "Ràng buộc đã biết", "Tài liệu tham khảo"]
+    noDataLoad: true
+    noDataLoadReason: "Biểu mẫu nhập phiếu ý tưởng: lần đầu chưa có dữ liệu để tải"
+  - scr: SCR-26
+    state: default
+    file: prototype/SCR-26/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-26
+    state: loading
+    file: prototype/SCR-26/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-26
+    state: empty
+    file: prototype/SCR-26/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-26
+    state: error
+    file: prototype/SCR-26/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-26
+    state: role-nguoi-soan
+    file: prototype/SCR-26/role-nguoi-soan.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-27
+    state: default
+    file: prototype/SCR-27/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-27
+    state: loading
+    file: prototype/SCR-27/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-27
+    state: empty
+    file: prototype/SCR-27/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-27
+    state: error
+    file: prototype/SCR-27/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-27
+    state: role-nguoi-soan
+    file: prototype/SCR-27/role-nguoi-soan.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-28
+    state: default
+    file: prototype/SCR-28/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-28
+    state: loading
+    file: prototype/SCR-28/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-28
+    state: empty
+    file: prototype/SCR-28/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-28
+    state: error
+    file: prototype/SCR-28/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-28
+    state: role-moi-quyen
+    file: prototype/SCR-28/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-29
+    state: default
+    file: prototype/SCR-29/default.html
+    fields: ["Phương án được chọn", "Nội dung quyết định khác", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-29
+    state: loading
+    file: prototype/SCR-29/loading.html
+    fields: ["Phương án được chọn", "Nội dung quyết định khác", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-29
+    state: empty
+    file: prototype/SCR-29/empty.html
+    fields: ["Phương án được chọn", "Nội dung quyết định khác", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-29
+    state: error
+    file: prototype/SCR-29/error.html
+    fields: ["Phương án được chọn", "Nội dung quyết định khác", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-29
+    state: role-nguoi-soan
+    file: prototype/SCR-29/role-nguoi-soan.html
+    fields: ["Phương án được chọn", "Nội dung quyết định khác", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-31
+    state: default
+    file: prototype/SCR-31/default.html
+    fields: ["Câu trả lời", "Cách xử lý", "Khuyến nghị cho điểm mở", "Câu trả lời", "Cách xử lý", "Khuyến nghị cho điểm mở"]
+    noDataLoad: false
+  - scr: SCR-31
+    state: loading
+    file: prototype/SCR-31/loading.html
+    fields: ["Câu trả lời", "Cách xử lý", "Khuyến nghị cho điểm mở", "Câu trả lời", "Cách xử lý", "Khuyến nghị cho điểm mở"]
+    noDataLoad: false
+  - scr: SCR-31
+    state: empty
+    file: prototype/SCR-31/empty.html
+    fields: ["Câu trả lời", "Cách xử lý", "Khuyến nghị cho điểm mở", "Câu trả lời", "Cách xử lý", "Khuyến nghị cho điểm mở"]
+    noDataLoad: false
+  - scr: SCR-31
+    state: error
+    file: prototype/SCR-31/error.html
+    fields: ["Câu trả lời", "Cách xử lý", "Khuyến nghị cho điểm mở", "Câu trả lời", "Cách xử lý", "Khuyến nghị cho điểm mở"]
+    noDataLoad: false
+  - scr: SCR-31
+    state: role-nguoi-soan
+    file: prototype/SCR-31/role-nguoi-soan.html
+    fields: ["Câu trả lời", "Cách xử lý", "Khuyến nghị cho điểm mở", "Câu trả lời", "Cách xử lý", "Khuyến nghị cho điểm mở"]
+    noDataLoad: false
+  - scr: SCR-32
+    state: default
+    file: prototype/SCR-32/default.html
+    fields: ["Tên chức năng", "Pha", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-32
+    state: loading
+    file: prototype/SCR-32/loading.html
+    fields: ["Tên chức năng", "Pha", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-32
+    state: empty
+    file: prototype/SCR-32/empty.html
+    fields: ["Tên chức năng", "Pha", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-32
+    state: error
+    file: prototype/SCR-32/error.html
+    fields: ["Tên chức năng", "Pha", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-32
+    state: role-nguoi-soan
+    file: prototype/SCR-32/role-nguoi-soan.html
+    fields: ["Tên chức năng", "Pha", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-33
+    state: default
+    file: prototype/SCR-33/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-33
+    state: loading
+    file: prototype/SCR-33/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-33
+    state: empty
+    file: prototype/SCR-33/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-33
+    state: error
+    file: prototype/SCR-33/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-33
+    state: role-moi-quyen
+    file: prototype/SCR-33/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-34
+    state: default
+    file: prototype/SCR-34/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-34
+    state: loading
+    file: prototype/SCR-34/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-34
+    state: empty
+    file: prototype/SCR-34/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-34
+    state: error
+    file: prototype/SCR-34/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-34
+    state: role-moi-quyen
+    file: prototype/SCR-34/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-35
+    state: default
+    file: prototype/SCR-35/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-35
+    state: loading
+    file: prototype/SCR-35/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-35
+    state: empty
+    file: prototype/SCR-35/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-35
+    state: error
+    file: prototype/SCR-35/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-35
+    state: role-moi-quyen
+    file: prototype/SCR-35/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-36
+    state: default
+    file: prototype/SCR-36/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-36
+    state: loading
+    file: prototype/SCR-36/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-36
+    state: empty
+    file: prototype/SCR-36/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-36
+    state: error
+    file: prototype/SCR-36/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-36
+    state: role-moi-quyen
+    file: prototype/SCR-36/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-37
+    state: default
+    file: prototype/SCR-37/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-37
+    state: loading
+    file: prototype/SCR-37/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-37
+    state: empty
+    file: prototype/SCR-37/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-37
+    state: error
+    file: prototype/SCR-37/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-37
+    state: role-moi-quyen
+    file: prototype/SCR-37/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-39
+    state: default
+    file: prototype/SCR-39/default.html
+    fields: ["Loại", "Tên công nghệ hoặc hạ tầng", "Phiên bản", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-39
+    state: loading
+    file: prototype/SCR-39/loading.html
+    fields: ["Loại", "Tên công nghệ hoặc hạ tầng", "Phiên bản", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-39
+    state: empty
+    file: prototype/SCR-39/empty.html
+    fields: ["Loại", "Tên công nghệ hoặc hạ tầng", "Phiên bản", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-39
+    state: error
+    file: prototype/SCR-39/error.html
+    fields: ["Loại", "Tên công nghệ hoặc hạ tầng", "Phiên bản", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-39
+    state: role-nguoi-soan
+    file: prototype/SCR-39/role-nguoi-soan.html
+    fields: ["Loại", "Tên công nghệ hoặc hạ tầng", "Phiên bản", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-40
+    state: default
+    file: prototype/SCR-40/default.html
+    fields: ["Phương án được chọn", "Lý do chọn"]
+    noDataLoad: false
+  - scr: SCR-40
+    state: loading
+    file: prototype/SCR-40/loading.html
+    fields: ["Phương án được chọn", "Lý do chọn"]
+    noDataLoad: false
+  - scr: SCR-40
+    state: empty
+    file: prototype/SCR-40/empty.html
+    fields: ["Phương án được chọn", "Lý do chọn"]
+    noDataLoad: false
+  - scr: SCR-40
+    state: error
+    file: prototype/SCR-40/error.html
+    fields: ["Phương án được chọn", "Lý do chọn"]
+    noDataLoad: false
+  - scr: SCR-40
+    state: role-nguoi-soan
+    file: prototype/SCR-40/role-nguoi-soan.html
+    fields: ["Phương án được chọn", "Lý do chọn"]
+    noDataLoad: false
+  - scr: SCR-41
+    state: default
+    file: prototype/SCR-41/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-41
+    state: loading
+    file: prototype/SCR-41/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-41
+    state: empty
+    file: prototype/SCR-41/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-41
+    state: error
+    file: prototype/SCR-41/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-41
+    state: role-moi-quyen
+    file: prototype/SCR-41/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-42
+    state: default
+    file: prototype/SCR-42/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-42
+    state: loading
+    file: prototype/SCR-42/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-42
+    state: empty
+    file: prototype/SCR-42/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-42
+    state: error
+    file: prototype/SCR-42/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-42
+    state: role-moi-quyen
+    file: prototype/SCR-42/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-43
+    state: default
+    file: prototype/SCR-43/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-43
+    state: loading
+    file: prototype/SCR-43/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-43
+    state: empty
+    file: prototype/SCR-43/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-43
+    state: error
+    file: prototype/SCR-43/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-43
+    state: role-nguoi-soan
+    file: prototype/SCR-43/role-nguoi-soan.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-44
+    state: default
+    file: prototype/SCR-44/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-44
+    state: loading
+    file: prototype/SCR-44/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-44
+    state: empty
+    file: prototype/SCR-44/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-44
+    state: error
+    file: prototype/SCR-44/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-44
+    state: role-moi-quyen
+    file: prototype/SCR-44/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-45
+    state: default
+    file: prototype/SCR-45/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-45
+    state: loading
+    file: prototype/SCR-45/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-45
+    state: empty
+    file: prototype/SCR-45/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-45
+    state: error
+    file: prototype/SCR-45/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-45
+    state: role-nguoi-soan
+    file: prototype/SCR-45/role-nguoi-soan.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-46
+    state: default
+    file: prototype/SCR-46/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-46
+    state: loading
+    file: prototype/SCR-46/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-46
+    state: empty
+    file: prototype/SCR-46/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-46
+    state: error
+    file: prototype/SCR-46/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-46
+    state: role-moi-quyen
+    file: prototype/SCR-46/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-47
+    state: default
+    file: prototype/SCR-47/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-47
+    state: loading
+    file: prototype/SCR-47/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-47
+    state: empty
+    file: prototype/SCR-47/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-47
+    state: error
+    file: prototype/SCR-47/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-47
+    state: role-nguoi-soan
+    file: prototype/SCR-47/role-nguoi-soan.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-47
+    state: role-truong-thiet-ke
+    file: prototype/SCR-47/role-truong-thiet-ke.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-48
+    state: default
+    file: prototype/SCR-48/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-48
+    state: loading
+    file: prototype/SCR-48/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-48
+    state: empty
+    file: prototype/SCR-48/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-48
+    state: error
+    file: prototype/SCR-48/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-48
+    state: role-moi-quyen
+    file: prototype/SCR-48/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-49
+    state: default
+    file: prototype/SCR-49/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-49
+    state: loading
+    file: prototype/SCR-49/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-49
+    state: empty
+    file: prototype/SCR-49/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-49
+    state: error
+    file: prototype/SCR-49/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-49
+    state: role-moi-quyen
+    file: prototype/SCR-49/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-50
+    state: default
+    file: prototype/SCR-50/default.html
+    fields: ["Nội dung nhận xét", "Cách xử lý", "Yêu cầu sửa màn hình", "Lý do không sửa"]
+    noDataLoad: false
+  - scr: SCR-50
+    state: loading
+    file: prototype/SCR-50/loading.html
+    fields: ["Nội dung nhận xét", "Cách xử lý", "Yêu cầu sửa màn hình", "Lý do không sửa"]
+    noDataLoad: false
+  - scr: SCR-50
+    state: empty
+    file: prototype/SCR-50/empty.html
+    fields: ["Nội dung nhận xét", "Cách xử lý", "Yêu cầu sửa màn hình", "Lý do không sửa"]
+    noDataLoad: false
+  - scr: SCR-50
+    state: error
+    file: prototype/SCR-50/error.html
+    fields: ["Nội dung nhận xét", "Cách xử lý", "Yêu cầu sửa màn hình", "Lý do không sửa"]
+    noDataLoad: false
+  - scr: SCR-50
+    state: role-nguoi-ky-nguoi-soan
+    file: prototype/SCR-50/role-nguoi-ky-nguoi-soan.html
+    fields: ["Nội dung nhận xét", "Cách xử lý", "Yêu cầu sửa màn hình", "Lý do không sửa"]
+    noDataLoad: false
+  - scr: SCR-50
+    state: role-nguoi-soan
+    file: prototype/SCR-50/role-nguoi-soan.html
+    fields: ["Nội dung nhận xét", "Cách xử lý", "Yêu cầu sửa màn hình", "Lý do không sửa"]
+    noDataLoad: false
+  - scr: SCR-51
+    state: default
+    file: prototype/SCR-51/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-51
+    state: loading
+    file: prototype/SCR-51/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-51
+    state: empty
+    file: prototype/SCR-51/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-51
+    state: error
+    file: prototype/SCR-51/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-51
+    state: role-nguoi-soan
+    file: prototype/SCR-51/role-nguoi-soan.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-52
+    state: default
+    file: prototype/SCR-52/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-52
+    state: loading
+    file: prototype/SCR-52/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-52
+    state: empty
+    file: prototype/SCR-52/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-52
+    state: error
+    file: prototype/SCR-52/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-52
+    state: role-nguoi-soan
+    file: prototype/SCR-52/role-nguoi-soan.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-53
+    state: default
+    file: prototype/SCR-53/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-53
+    state: loading
+    file: prototype/SCR-53/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-53
+    state: empty
+    file: prototype/SCR-53/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-53
+    state: error
+    file: prototype/SCR-53/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-53
+    state: role-nguoi-soan-giu-vai-tro-truong-nhom-ky-thuat
+    file: prototype/SCR-53/role-nguoi-soan-giu-vai-tro-truong-nhom-ky-thuat.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-54
+    state: default
+    file: prototype/SCR-54/default.html
+    fields: ["Lý do trả lại"]
+    noDataLoad: false
+  - scr: SCR-54
+    state: loading
+    file: prototype/SCR-54/loading.html
+    fields: ["Lý do trả lại"]
+    noDataLoad: false
+  - scr: SCR-54
+    state: empty
+    file: prototype/SCR-54/empty.html
+    fields: ["Lý do trả lại"]
+    noDataLoad: false
+  - scr: SCR-54
+    state: error
+    file: prototype/SCR-54/error.html
+    fields: ["Lý do trả lại"]
+    noDataLoad: false
+  - scr: SCR-54
+    state: role-nguoi-soan
+    file: prototype/SCR-54/role-nguoi-soan.html
+    fields: ["Lý do trả lại"]
+    noDataLoad: false
+  - scr: SCR-55
+    state: default
+    file: prototype/SCR-55/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-55
+    state: loading
+    file: prototype/SCR-55/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-55
+    state: empty
+    file: prototype/SCR-55/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-55
+    state: error
+    file: prototype/SCR-55/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-55
+    state: role-moi-quyen
+    file: prototype/SCR-55/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-56
+    state: default
+    file: prototype/SCR-56/default.html
+    fields: ["Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả", "Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả", "Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả", "Mức được coi là \"cao\"", "Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả"]
+    noDataLoad: false
+  - scr: SCR-56
+    state: loading
+    file: prototype/SCR-56/loading.html
+    fields: ["Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả", "Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả", "Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả", "Mức được coi là \"cao\"", "Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả"]
+    noDataLoad: false
+  - scr: SCR-56
+    state: empty
+    file: prototype/SCR-56/empty.html
+    fields: ["Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả", "Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả", "Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả", "Mức được coi là \"cao\"", "Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả"]
+    noDataLoad: false
+  - scr: SCR-56
+    state: error
+    file: prototype/SCR-56/error.html
+    fields: ["Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả", "Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả", "Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả", "Mức được coi là \"cao\"", "Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả"]
+    noDataLoad: false
+  - scr: SCR-56
+    state: role-quan-tri-du-an
+    file: prototype/SCR-56/role-quan-tri-du-an.html
+    fields: ["Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả", "Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả", "Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả", "Mức được coi là \"cao\"", "Lệnh chạy", "Thư mục chạy", "Thời gian chờ", "Cách đọc kết quả"]
+    noDataLoad: false
+  - scr: SCR-57
+    state: default
+    file: prototype/SCR-57/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-57
+    state: loading
+    file: prototype/SCR-57/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-57
+    state: empty
+    file: prototype/SCR-57/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-57
+    state: error
+    file: prototype/SCR-57/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-57
+    state: role-nguoi-soan
+    file: prototype/SCR-57/role-nguoi-soan.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-58
+    state: default
+    file: prototype/SCR-58/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-58
+    state: loading
+    file: prototype/SCR-58/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-58
+    state: empty
+    file: prototype/SCR-58/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-58
+    state: error
+    file: prototype/SCR-58/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-58
+    state: role-nguoi-soan
+    file: prototype/SCR-58/role-nguoi-soan.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-58
+    state: role-truong-nhom-kiem-thu
+    file: prototype/SCR-58/role-truong-nhom-kiem-thu.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-59
+    state: default
+    file: prototype/SCR-59/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-59
+    state: loading
+    file: prototype/SCR-59/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-59
+    state: empty
+    file: prototype/SCR-59/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-59
+    state: error
+    file: prototype/SCR-59/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-59
+    state: role-moi-quyen
+    file: prototype/SCR-59/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-60
+    state: default
+    file: prototype/SCR-60/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-60
+    state: loading
+    file: prototype/SCR-60/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-60
+    state: empty
+    file: prototype/SCR-60/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-60
+    state: error
+    file: prototype/SCR-60/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-60
+    state: role-nguoi-soan
+    file: prototype/SCR-60/role-nguoi-soan.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-61
+    state: default
+    file: prototype/SCR-61/default.html
+    fields: ["Kết quả", "Nhận xét", "Bằng chứng", "Kết quả", "Nhận xét", "Bằng chứng"]
+    noDataLoad: false
+  - scr: SCR-61
+    state: loading
+    file: prototype/SCR-61/loading.html
+    fields: ["Kết quả", "Nhận xét", "Bằng chứng", "Kết quả", "Nhận xét", "Bằng chứng"]
+    noDataLoad: false
+  - scr: SCR-61
+    state: empty
+    file: prototype/SCR-61/empty.html
+    fields: ["Kết quả", "Nhận xét", "Bằng chứng", "Kết quả", "Nhận xét", "Bằng chứng"]
+    noDataLoad: false
+  - scr: SCR-61
+    state: error
+    file: prototype/SCR-61/error.html
+    fields: ["Kết quả", "Nhận xét", "Bằng chứng", "Kết quả", "Nhận xét", "Bằng chứng"]
+    noDataLoad: false
+  - scr: SCR-61
+    state: role-nguoi-soan
+    file: prototype/SCR-61/role-nguoi-soan.html
+    fields: ["Kết quả", "Nhận xét", "Bằng chứng", "Kết quả", "Nhận xét", "Bằng chứng"]
+    noDataLoad: false
+  - scr: SCR-62
+    state: default
+    file: prototype/SCR-62/default.html
+    fields: ["Tiêu đề", "TC phát hiện hoặc bước UAT", "Mã yêu cầu", "Bản build", "Mức nghiêm trọng", "Ngoài yêu cầu", "Bước tái hiện", "Bằng chứng", "Lý do", "Người quyết định"]
+    noDataLoad: false
+  - scr: SCR-62
+    state: loading
+    file: prototype/SCR-62/loading.html
+    fields: ["Tiêu đề", "TC phát hiện hoặc bước UAT", "Mã yêu cầu", "Bản build", "Mức nghiêm trọng", "Ngoài yêu cầu", "Bước tái hiện", "Bằng chứng", "Lý do", "Người quyết định"]
+    noDataLoad: false
+  - scr: SCR-62
+    state: empty
+    file: prototype/SCR-62/empty.html
+    fields: ["Tiêu đề", "TC phát hiện hoặc bước UAT", "Mã yêu cầu", "Bản build", "Mức nghiêm trọng", "Ngoài yêu cầu", "Bước tái hiện", "Bằng chứng", "Lý do", "Người quyết định"]
+    noDataLoad: false
+  - scr: SCR-62
+    state: error
+    file: prototype/SCR-62/error.html
+    fields: ["Tiêu đề", "TC phát hiện hoặc bước UAT", "Mã yêu cầu", "Bản build", "Mức nghiêm trọng", "Ngoài yêu cầu", "Bước tái hiện", "Bằng chứng", "Lý do", "Người quyết định"]
+    noDataLoad: false
+  - scr: SCR-62
+    state: role-nguoi-soan
+    file: prototype/SCR-62/role-nguoi-soan.html
+    fields: ["Tiêu đề", "TC phát hiện hoặc bước UAT", "Mã yêu cầu", "Bản build", "Mức nghiêm trọng", "Ngoài yêu cầu", "Bước tái hiện", "Bằng chứng", "Lý do", "Người quyết định"]
+    noDataLoad: false
+  - scr: SCR-62
+    state: role-nguoi-ky
+    file: prototype/SCR-62/role-nguoi-ky.html
+    fields: ["Tiêu đề", "TC phát hiện hoặc bước UAT", "Mã yêu cầu", "Bản build", "Mức nghiêm trọng", "Ngoài yêu cầu", "Bước tái hiện", "Bằng chứng", "Lý do", "Người quyết định"]
+    noDataLoad: false
+  - scr: SCR-63
+    state: default
+    file: prototype/SCR-63/default.html
+    fields: ["Kết quả", "Nhận xét", "Bằng chứng", "Kết quả", "Nhận xét", "Bằng chứng"]
+    noDataLoad: false
+  - scr: SCR-63
+    state: loading
+    file: prototype/SCR-63/loading.html
+    fields: ["Kết quả", "Nhận xét", "Bằng chứng", "Kết quả", "Nhận xét", "Bằng chứng"]
+    noDataLoad: false
+  - scr: SCR-63
+    state: empty
+    file: prototype/SCR-63/empty.html
+    fields: ["Kết quả", "Nhận xét", "Bằng chứng", "Kết quả", "Nhận xét", "Bằng chứng"]
+    noDataLoad: false
+  - scr: SCR-63
+    state: error
+    file: prototype/SCR-63/error.html
+    fields: ["Kết quả", "Nhận xét", "Bằng chứng", "Kết quả", "Nhận xét", "Bằng chứng"]
+    noDataLoad: false
+  - scr: SCR-63
+    state: role-nguoi-giu-vai-tro-don-vi-nghiep-vu
+    file: prototype/SCR-63/role-nguoi-giu-vai-tro-don-vi-nghiep-vu.html
+    fields: ["Kết quả", "Nhận xét", "Bằng chứng", "Kết quả", "Nhận xét", "Bằng chứng"]
+    noDataLoad: false
+  - scr: SCR-64
+    state: default
+    file: prototype/SCR-64/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-64
+    state: loading
+    file: prototype/SCR-64/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-64
+    state: empty
+    file: prototype/SCR-64/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-64
+    state: error
+    file: prototype/SCR-64/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-64
+    state: role-moi-quyen
+    file: prototype/SCR-64/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-65
+    state: default
+    file: prototype/SCR-65/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-65
+    state: loading
+    file: prototype/SCR-65/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-65
+    state: empty
+    file: prototype/SCR-65/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-65
+    state: error
+    file: prototype/SCR-65/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-65
+    state: role-nguoi-soan-giu-vai-tro-van-hanh
+    file: prototype/SCR-65/role-nguoi-soan-giu-vai-tro-van-hanh.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-66
+    state: default
+    file: prototype/SCR-66/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-66
+    state: loading
+    file: prototype/SCR-66/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-66
+    state: empty
+    file: prototype/SCR-66/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-66
+    state: error
+    file: prototype/SCR-66/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-66
+    state: role-moi-quyen
+    file: prototype/SCR-66/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-67
+    state: default
+    file: prototype/SCR-67/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-67
+    state: loading
+    file: prototype/SCR-67/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-67
+    state: empty
+    file: prototype/SCR-67/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-67
+    state: error
+    file: prototype/SCR-67/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-67
+    state: role-nguoi-soan
+    file: prototype/SCR-67/role-nguoi-soan.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-68
+    state: default
+    file: prototype/SCR-68/default.html
+    fields: ["Hệ thống đích", "Danh sách địa chỉ trong phạm vi", "Gồm môi trường production", "Thời điểm bắt đầu", "Thời điểm kết thúc", "Người cho phép", "Tệp văn bản"]
+    noDataLoad: false
+  - scr: SCR-68
+    state: loading
+    file: prototype/SCR-68/loading.html
+    fields: ["Hệ thống đích", "Danh sách địa chỉ trong phạm vi", "Gồm môi trường production", "Thời điểm bắt đầu", "Thời điểm kết thúc", "Người cho phép", "Tệp văn bản"]
+    noDataLoad: false
+  - scr: SCR-68
+    state: empty
+    file: prototype/SCR-68/empty.html
+    fields: ["Hệ thống đích", "Danh sách địa chỉ trong phạm vi", "Gồm môi trường production", "Thời điểm bắt đầu", "Thời điểm kết thúc", "Người cho phép", "Tệp văn bản"]
+    noDataLoad: false
+  - scr: SCR-68
+    state: error
+    file: prototype/SCR-68/error.html
+    fields: ["Hệ thống đích", "Danh sách địa chỉ trong phạm vi", "Gồm môi trường production", "Thời điểm bắt đầu", "Thời điểm kết thúc", "Người cho phép", "Tệp văn bản"]
+    noDataLoad: false
+  - scr: SCR-68
+    state: role-nguoi-giu-vai-tro-an-toan-thong-tin
+    file: prototype/SCR-68/role-nguoi-giu-vai-tro-an-toan-thong-tin.html
+    fields: ["Hệ thống đích", "Danh sách địa chỉ trong phạm vi", "Gồm môi trường production", "Thời điểm bắt đầu", "Thời điểm kết thúc", "Người cho phép", "Tệp văn bản"]
+    noDataLoad: false
+  - scr: SCR-69
+    state: default
+    file: prototype/SCR-69/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-69
+    state: loading
+    file: prototype/SCR-69/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-69
+    state: empty
+    file: prototype/SCR-69/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-69
+    state: error
+    file: prototype/SCR-69/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-69
+    state: role-nguoi-giu-vai-tro-an-toan-thong-tin
+    file: prototype/SCR-69/role-nguoi-giu-vai-tro-an-toan-thong-tin.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-70
+    state: default
+    file: prototype/SCR-70/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-70
+    state: loading
+    file: prototype/SCR-70/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-70
+    state: empty
+    file: prototype/SCR-70/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-70
+    state: error
+    file: prototype/SCR-70/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-70
+    state: role-nguoi-soan
+    file: prototype/SCR-70/role-nguoi-soan.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-71
+    state: default
+    file: prototype/SCR-71/default.html
+    fields: ["Bản build", "Môi trường", "Ngày diễn tập", "Thời gian thực tế", "Kết quả", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-71
+    state: loading
+    file: prototype/SCR-71/loading.html
+    fields: ["Bản build", "Môi trường", "Ngày diễn tập", "Thời gian thực tế", "Kết quả", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-71
+    state: empty
+    file: prototype/SCR-71/empty.html
+    fields: ["Bản build", "Môi trường", "Ngày diễn tập", "Thời gian thực tế", "Kết quả", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-71
+    state: error
+    file: prototype/SCR-71/error.html
+    fields: ["Bản build", "Môi trường", "Ngày diễn tập", "Thời gian thực tế", "Kết quả", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-71
+    state: role-nguoi-soan
+    file: prototype/SCR-71/role-nguoi-soan.html
+    fields: ["Bản build", "Môi trường", "Ngày diễn tập", "Thời gian thực tế", "Kết quả", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-72
+    state: default
+    file: prototype/SCR-72/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-72
+    state: loading
+    file: prototype/SCR-72/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-72
+    state: empty
+    file: prototype/SCR-72/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-72
+    state: error
+    file: prototype/SCR-72/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-72
+    state: role-moi-quyen
+    file: prototype/SCR-72/role-moi-quyen.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-73
+    state: default
+    file: prototype/SCR-73/default.html
+    fields: ["Kết quả", "Thời điểm triển khai", "Người thực hiện", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-73
+    state: loading
+    file: prototype/SCR-73/loading.html
+    fields: ["Kết quả", "Thời điểm triển khai", "Người thực hiện", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-73
+    state: empty
+    file: prototype/SCR-73/empty.html
+    fields: ["Kết quả", "Thời điểm triển khai", "Người thực hiện", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-73
+    state: error
+    file: prototype/SCR-73/error.html
+    fields: ["Kết quả", "Thời điểm triển khai", "Người thực hiện", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-73
+    state: role-nguoi-giu-vai-tro-van-hanh
+    file: prototype/SCR-73/role-nguoi-giu-vai-tro-van-hanh.html
+    fields: ["Kết quả", "Thời điểm triển khai", "Người thực hiện", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-74
+    state: default
+    file: prototype/SCR-74/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-74
+    state: loading
+    file: prototype/SCR-74/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-74
+    state: empty
+    file: prototype/SCR-74/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-74
+    state: error
+    file: prototype/SCR-74/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-74
+    state: role-nguoi-soan
+    file: prototype/SCR-74/role-nguoi-soan.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-75
+    state: default
+    file: prototype/SCR-75/default.html
+    fields: ["Tên cảnh báo", "Ý nghĩa", "Mức", "Nguồn phát", "CMP liên quan"]
+    noDataLoad: false
+  - scr: SCR-75
+    state: loading
+    file: prototype/SCR-75/loading.html
+    fields: ["Tên cảnh báo", "Ý nghĩa", "Mức", "Nguồn phát", "CMP liên quan"]
+    noDataLoad: false
+  - scr: SCR-75
+    state: empty
+    file: prototype/SCR-75/empty.html
+    fields: ["Tên cảnh báo", "Ý nghĩa", "Mức", "Nguồn phát", "CMP liên quan"]
+    noDataLoad: false
+  - scr: SCR-75
+    state: error
+    file: prototype/SCR-75/error.html
+    fields: ["Tên cảnh báo", "Ý nghĩa", "Mức", "Nguồn phát", "CMP liên quan"]
+    noDataLoad: false
+  - scr: SCR-75
+    state: role-nguoi-giu-vai-tro-van-hanh
+    file: prototype/SCR-75/role-nguoi-giu-vai-tro-van-hanh.html
+    fields: ["Tên cảnh báo", "Ý nghĩa", "Mức", "Nguồn phát", "CMP liên quan"]
+    noDataLoad: false
+  - scr: SCR-76
+    state: default
+    file: prototype/SCR-76/default.html
+    fields: ["Mục OPS", "Người chạy", "Ngày chạy", "Môi trường", "Bản build", "Kết quả", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-76
+    state: loading
+    file: prototype/SCR-76/loading.html
+    fields: ["Mục OPS", "Người chạy", "Ngày chạy", "Môi trường", "Bản build", "Kết quả", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-76
+    state: empty
+    file: prototype/SCR-76/empty.html
+    fields: ["Mục OPS", "Người chạy", "Ngày chạy", "Môi trường", "Bản build", "Kết quả", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-76
+    state: error
+    file: prototype/SCR-76/error.html
+    fields: ["Mục OPS", "Người chạy", "Ngày chạy", "Môi trường", "Bản build", "Kết quả", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-76
+    state: role-nguoi-giu-vai-tro-van-hanh
+    file: prototype/SCR-76/role-nguoi-giu-vai-tro-van-hanh.html
+    fields: ["Mục OPS", "Người chạy", "Ngày chạy", "Môi trường", "Bản build", "Kết quả", "Ghi chú"]
+    noDataLoad: false
+  - scr: SCR-77
+    state: default
+    file: prototype/SCR-77/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-77
+    state: loading
+    file: prototype/SCR-77/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-77
+    state: empty
+    file: prototype/SCR-77/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-77
+    state: error
+    file: prototype/SCR-77/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-77
+    state: role-nguoi-soan
+    file: prototype/SCR-77/role-nguoi-soan.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-78
+    state: default
+    file: prototype/SCR-78/default.html
+    fields: ["Bản build", "Môi trường", "Phạm vi", "Danh sách SCR", "Ngôn ngữ giao diện"]
+    noDataLoad: false
+  - scr: SCR-78
+    state: loading
+    file: prototype/SCR-78/loading.html
+    fields: ["Bản build", "Môi trường", "Phạm vi", "Danh sách SCR", "Ngôn ngữ giao diện"]
+    noDataLoad: false
+  - scr: SCR-78
+    state: empty
+    file: prototype/SCR-78/empty.html
+    fields: ["Bản build", "Môi trường", "Phạm vi", "Danh sách SCR", "Ngôn ngữ giao diện"]
+    noDataLoad: false
+  - scr: SCR-78
+    state: error
+    file: prototype/SCR-78/error.html
+    fields: ["Bản build", "Môi trường", "Phạm vi", "Danh sách SCR", "Ngôn ngữ giao diện"]
+    noDataLoad: false
+  - scr: SCR-78
+    state: role-nguoi-soan
+    file: prototype/SCR-78/role-nguoi-soan.html
+    fields: ["Bản build", "Môi trường", "Phạm vi", "Danh sách SCR", "Ngôn ngữ giao diện"]
+    noDataLoad: false
+  - scr: SCR-79
+    state: default
+    file: prototype/SCR-79/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-79
+    state: loading
+    file: prototype/SCR-79/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-79
+    state: empty
+    file: prototype/SCR-79/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-79
+    state: error
+    file: prototype/SCR-79/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-79
+    state: role-nguoi-soan
+    file: prototype/SCR-79/role-nguoi-soan.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-80
+    state: default
+    file: prototype/SCR-80/default.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-80
+    state: loading
+    file: prototype/SCR-80/loading.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-80
+    state: empty
+    file: prototype/SCR-80/empty.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-80
+    state: error
+    file: prototype/SCR-80/error.html
+    fields: []
+    noDataLoad: false
+  - scr: SCR-80
+    state: role-nguoi-soan
+    file: prototype/SCR-80/role-nguoi-soan.html
+    fields: []
+    noDataLoad: false

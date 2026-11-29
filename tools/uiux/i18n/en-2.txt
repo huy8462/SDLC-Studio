@@ -1,0 +1,400 @@
+600|Showing 5 of 399 codes
+601|Showing 5 of 77 SCRs
+602|Showing 5 requirements and 3 of 28 CMPs
+603|Current
+604|Validity
+605|Performance against NFRs
+606|Completed
+607|Done
+608|Complete the dependent TSKs
+609|Complete gate 7
+610|Complete gate 8
+611|Complete the missing gates
+612|Complete the reopened gate
+613|Complete the review
+614|Complete the review on SCR-27
+615|Deferred
+616|Recent activity
+617|Filter and search row above the table
+618|Figure: stage 4 process
+619|User guide
+620|Infrastructure and go-live
+621|Item
+622|Expired
+623|The subscription plan or API key quota is exhausted
+624|Consequences
+625|The system rejects every scan outside the addresses or time window stated in the authorisation.
+626|Target system
+627|Full name and job title.
+628|Clarification Q&A
+629|The gate 2 sign-off record is void because the gate was reopened under CR-0007
+630|Sign-off records for gates 1 to 6
+631|The sign-off record carries this flag so viewers know the document was not checked by a second person.
+632|A sign-off record is written when someone signs off at a gate.
+633|Confirmation dialog
+634|API contract
+635|Cancel
+636|Declare the alerts the system can raise. Each alert needs an OPS item with handling steps.
+637|Declare the technologies that must be used, must not be used, and the infrastructure already available before the agent proposes architecture options.
+638|Declare alert
+639|Declare on SCR-60
+640|Declared at
+641|When selected, the code of a CR proposing the new requirement is mandatory.
+642|When a new release changes an SCR, FR or CMP, the related OPS and UG items appear here.
+643|When
+644|Spacing
+645|Skeleton while loading
+646|Diagram frame (Mermaid rendered as an image)
+647|App shell: top bar, left navigation, content area
+648|Recommendation
+649|Recommendation for the open item
+650|Other
+651|Differences from the SRS
+652|Differences from the TSD
+653|API key
+654|No
+655|Could not change the document status
+656|If not selected, every scan against production is rejected.
+657|Production cannot be selected.
+658|Could not capture
+659|Contains no secrets.
+660|No longer current
+661|No manual test cases are waiting for results
+662|No code in the project matches. Check the format, for example FR-S4-09 or SCR-50.
+663|No items need updating
+664|No permission
+665|If there are no constraints, enter "None".
+666|No documents are waiting for your sign-off
+667|No open items
+668|Not required
+669|Not used
+670|Dry-run results must not be recorded on production
+671|Could not write to the repo
+672|Could not write to the repo folder
+673|Stage workspace
+674|Stage workspace
+675|Could not merge because of conflicts
+676|Mismatch
+677|Could not connect to the test environment
+678|Could not open
+679|Could not open the screen
+680|Not a defect
+681|Won't fix
+682|Cannot be changed after creation.
+683|Code not found
+684|Could not recalculate
+685|Could not render the diagram
+686|Could not authenticate with Claude
+687|Not applicable
+688|Must not use
+689|Failed
+690|Could not read the report file
+691|Could not read the source file
+692|Unchanged
+693|Flaky
+694|Installability
+695|Match
+696|SIT and UAT testing
+697|Performance testing and NFR comparison
+698|Check
+699|Automated checks run on every prototype screen against WCAG 2.2 level AA.
+700|Check the tool configuration
+701|Check the configuration on SCR-56
+702|Gate checks
+703|Latest check
+704|The check could not run
+705|Blocking checks
+706|Checked at 28/11/2026 21:05 on commit 9d1e2aa
+707|Check again
+708|Check the environment, then rerun
+709|Check the network, then rerun
+710|Check the prototype, then rerun
+711|Check write permission on the folder
+712|Type
+713|Typography
+714|Sizes
+715|Screen sizes for screenshots
+716|Sign off
+717|Sign off or return
+718|Signing when the commit differs from the submitted one
+719|The plan is not valid yet
+720|The work plan has not been approved
+721|Test plan
+722|The test plan opens as soon as the SRS is signed. The agent drafts it from the SRS.
+723|The plan to return to the previous release and the records of each drill. No drills on production.
+724|Rollback plan
+725|Plan and TSK table
+726|Plan for batch 3
+727|Claude connection
+728|Result
+729|CHK results
+730|Dry-run results
+731|Dry-run results are recorded for the procedure-type OPS items in the operations document.
+732|Runbook dry-run results
+733|Declaration result
+734|Accessibility results
+735|Check results
+736|Check results appear after the author submits the document to the gate.
+737|Latest run result
+738|Desired outcome
+739|Expected result
+740|Machine check results
+741|Review results
+742|Recalculation result
+743|Scenario
+744|UAT scenarios are built for each UC of the SRS when the UAT session opens.
+745|Scenarios by UC
+746|Scenarios passed
+747|Engineering: TSD, DDD
+748|Contact the Project admin
+749|Communication
+750|Type
+751|Difference type
+752|Test type
+753|Check type
+754|Code type
+755|Item type
+756|Diagram type
+757|Document type
+758|Agent type
+759|Issue type
+760|Requirement type
+761|Screen flows
+762|Screen flow for UC-14.4
+763|Screen flows by UC
+764|Shared core and web platform
+765|Core separated from the UI
+766|Reason
+767|Rationale
+768|Reason for not fixing
+769|Reason for not applicable
+770|Reason for adding or removing impact rows
+771|Reason for return
+772|Reason for rejection
+773|Save
+774|Saving a DEF with no requirement code and without choosing "out of requirements" with a CR
+775|Save record
+776|Save assignments
+777|Save answer
+778|Save alert
+779|Save configuration
+780|Save connection
+781|Save result
+782|Save item
+783|Save changes
+784|Save and go to clarification Q&A
+785|Save authorisation
+786|Flowchart
+787|Run #13
+788|Run #14
+789|Rejected attempts
+790|Run
+791|Latest run
+792|Latest dry run
+793|Latest check
+794|Latest submission
+795|Scans
+796|Create the acceptance record
+797|Build pack
+798|Build the evidence pack and submit to gate 7
+799|Plan with the agent
+800|Development
+801|Create and approve the work plan
+802|Create and approve the scope and feature list
+803|Create and review the market report
+804|Behaviour mismatch
+805|Command
+806|Run command
+807|Dry-run history
+808|Drill history
+809|Sign-off record history
+810|History of scans and rejections
+811|Decision history
+812|Expected result edit history
+813|Status history
+814|Filter by status
+815|Error
+816|Syntax error
+817|Error while generating the file
+818|Defects escaped after SIT: 1
+819|=
+820|The matrix takes every FR, BR, SCR and API of the SRS and counts the test cases for each code.
+821|Traceability matrix
+822|The matrix is built from the codes declared in the documents. Draft the BRD in stage 1 first.
+823|Coverage matrix
+824|=
+825|=
+826|Illustration
+827|Screen
+828|Stage 2 screens
+829|Screens and wireframes
+830|Screens checked
+831|First screen
+832|Colour
+833|Your organisation's colours, fonts and logo. Optional.
+834|Machine
+835|The web server only accepts connections from the machine it is installed on. No online account is created.
+836|Machine check failed
+837|Desktop
+838|Desktop 1440 × 900
+839|Conflict
+840|Code
+841|Removed codes
+842|Changed codes
+843|Codes without a test case are marked red and block gate 6.
+844|Code to look up
+845|Project code
+846|The project code is already in use
+847|Error code
+848|Codes missing links
+849|Added codes
+850|Requirement code
+851|Clickable identifier (FR-S4-01, SCR-47...), mono font
+852|Model
+853|Model for the drafting agent and the review agent of each stage
+854|The model is not allowed
+855|Data model
+856|The data model is built when the detailed design agent drafts the DDD.
+857|The model is not in the configured list
+858|Threat model
+859|Description
+860|The infrastructure description may contain secrets
+861|Infrastructure description for each environment and where it differs from the deployment architecture in the TSD. The description must not contain secrets.
+862|Infrastructure description: staging
+863|Source description
+864|The diagram description has a syntax error
+865|Change description
+866|Environment
+867|Run environment
+868|Environments and infrastructure description
+869|The environment is running a different build
+870|Network
+871|Void
+872|Lost connection to Claude
+873|Template
+874|Default
+875|Every active security scan needs a valid authorisation that states the address scope and the time window.
+876|Every screen only uses values named in this set. Stage 5 reuses the same tokens.json file.
+877|Every manual test case in this run has a result.
+878|Threat
+879|Threats and mitigations
+880|Each BRQ must trace to a BO objective and have a priority and a phase. Rows with missing information are highlighted to fix before submitting to gate 1.
+881|Each FR leads to TSKs, changed source files and unit tests. Each BR must have a unit test that names that BR code.
+882|Each FR and NFR must sit in at least one CMP, and each CMP must have at least one requirement. Gate 3 blocks while any cell is empty.
+883|Each NFR has a measurable threshold compared with the value measured on a specific build and environment configuration.
+884|Each SCR has a wireframe, field table, permissions, states and messages. Stage 4 builds the design from these tables.
+885|Each SCR needs all states: default, loading, empty, error and one state per permission level. Fields in the design must match the SRS field table.
+886|Each TSK belongs to one CMP, implements one or more FRs and has a dependency order. The coding agent is only assigned work after the plan is approved.
+887|Each release states the FRs and DEFs it contains. Deployment results can only be recorded after gate 7 is signed.
+888|Each sentence in the report belongs to one of three types and has its own colour. Figures must trace to a verified source.
+889|Each alert must lead to an OPS item with handling steps. An alert without handling steps blocks gate 8.
+890|One domain name or one IP address range per line.
+891|Each row runs from the business requirement down to the test case. Red cells are codes with no link at that level.
+892|Each project is tied to one git repo. The status below is read from the repo.
+893|Each sign-off record is tied to a commit. The record becomes void when the source file changes after signing.
+894|Each check type needs a run command. An unconfigured type reports "could not run".
+895|Each defect traces to the test case that found it and to a requirement code. A defect outside the requirements must come with a CR adding the requirement.
+896|Each threat must have at least one mitigation. Rows without a mitigation are flagged at gate 3.
+897|Each procedure item needs a passed dry run on the current build. Results on an older build are no longer valid.
+898|Each option is scored against every NFR with a reason. Your choice is recorded as an ADR.
+899|Each architecture decision is an ADR: context, options, decision and consequences. Superseded ADRs are kept for reference.
+900|Each test case traces to a requirement code. The expected result comes from the SRS; editing it always leaves a history.
+901|Up to 20 MB per file.
+902|Each open item has options and a recommendation. Your decision is recorded with a timestamp and carried into the BRD.
+903|Each unit of work the agent finishes is one commit. Stopping the agent leaves no half-written files.
+904|Each run is tied to one build and one environment. Results are counted by test case and by FR.
+905|A step of the capture script could not be performed after 1 retry
+906|A project is tied to a git repo on this machine. Create your first project to start stage 1.
+907|One flow per UC. Each node is an SCR and each edge is an action that changes screen. Gate 4 clicks through every flow from start to end.
+908|Partial
+909|Some actions on this screen need a different permission
+910|Some out-of-scope changes were dropped
+911|New
+912|Open
+913|Open the test case table
+914|Open the design tokens
+915|Open the gate awaiting sign-off
+916|Open the feature list
+917|Open stage
+918|Open the evidence pack
+919|Open the user guide
+920|Open clarification Q&A
+921|Open the test plan
+922|Reopened
+923|Open the screen with violations
+924|Open environments and infrastructure description
+925|Open the UAT session
+926|Open the idea brief
+927|Open the prototype
+928|Open rollback
+929|Open technical constraints
+930|Open option comparison
+931|Open the defect log
+932|Open navigation
+933|Open the design of SCR-49
+934|Open the design of SCR-50
+935|Open document
+936|Open the SRS document
+937|Open the operations document
+938|Open the pentest authorisation
+939|Open location
+940|Open the BRD assessment
+941|Open spec
+942|Open the SCR spec
+943|Open the spec in the SRS
+944|Open the SIT run
+945|Item
+946|OPS item
+947|Handling OPS item
+948|OPS and UG items to update
+949|UG item
+950|Items to update
+951|Contents
+952|Contents by role and UC. Each end-user screen must have at least one UG item.
+953|A procedure item needs steps and rollback steps
+954|Changed items
+955|Objective
+956|Business objectives (BO)
+957|Error handling items by ERR
+958|Navigation item, grouped by stage
+959|Purpose
+960|Level
+961|Level 1: context
+962|Level 2: containers
+963|Level 3: components
+964|Severity
+965|Sensitivity
+966|Risk level
+967|Diagram level
+968|Level treated as "high"
+969|=
+970|NFRs with measurable thresholds
+971|Critical
+972|Critical and High still open
+973|Business and SRS
+974|Out of scope
+975|Outside the permitted time
+976|Out of requirements
+977|Source
+978|Raised by
+979|Date
+980|Run date
+981|Date of the figure
+982|Drill date
+983|Deployment date
+984|Created
+985|Banking
+986|Language
+987|Document language
+988|Interface language
+989|Source language
+990|Authorised by
+991|Run by
+992|Owner
+993|Approver
+994|User
+995|Local user
+996|The local user is created during first-time setup.
+997|Intended users
+998|Other users only exist so their names can be assigned to signing roles. Multi-user sign-in comes in a later phase.
+999|The user does not hold the signing role the gate requires
