@@ -124,9 +124,6 @@ describe('mô hình dữ liệu khớp openapi.yaml', () => {
     spec.ok ? (spec.value as { components: { schemas: Record<string, unknown> } }) : undefined
   )?.components.schemas;
 
-  /** Thuộc tính mà yêu cầu thay đổi số 10 đề xuất thêm, chưa có ở openapi.yaml. */
-  const proposed: Record<string, string[]> = { User: ['email'] };
-
   const cases: [string, { properties: object; required?: readonly string[] }][] = [
     ['Project', PROJECT_SCHEMA],
     ['GateConfig', GATE_CONFIG_SCHEMA],
@@ -141,10 +138,7 @@ describe('mô hình dữ liệu khớp openapi.yaml', () => {
     const theirs = schemas?.[name] as { properties: object; required?: string[] } | undefined;
     expect(theirs, name).toBeDefined();
     if (!theirs) return;
-    const extra = proposed[name] ?? [];
-    expect(Object.keys(ours.properties).filter((k) => !extra.includes(k))).toEqual(
-      Object.keys(theirs.properties),
-    );
+    expect(Object.keys(ours.properties)).toEqual(Object.keys(theirs.properties));
     expect([...(ours.required ?? [])].sort()).toEqual([...(theirs.required ?? [])].sort());
   });
 });

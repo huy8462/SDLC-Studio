@@ -5,7 +5,7 @@ type: DDD
 stage: 3
 title: DDD dự án SDLC Studio. Tổng quan
 language: vi
-version: "0.6"
+version: "0.7"
 ---
 # DDD dự án SDLC Studio. Tổng quan
 
@@ -14,8 +14,8 @@ Tài liệu thiết kế chi tiết (Detail Design Document)
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-SDLC-STUDIO |
-| Phiên bản | 0.6 |
-| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 cập nhật số lượng theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.4 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.5 theo yêu cầu thay đổi số 7 (kết quả chạy thử `sdlc migrate`, `sdlc check` ở mốc M0.2), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.6 theo yêu cầu thay đổi số 9 (kết quả làm TSK-013, TSK-014), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.7 |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 cập nhật số lượng theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.4 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.5 theo yêu cầu thay đổi số 7 (kết quả chạy thử `sdlc migrate`, `sdlc check` ở mốc M0.2), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.6 theo yêu cầu thay đổi số 9 (kết quả làm TSK-013, TSK-014), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.7 theo yêu cầu thay đổi số 10 (kết quả làm TSK-015 đến TSK-018), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -33,6 +33,7 @@ Tài liệu thiết kế chi tiết (Detail Design Document)
 | 0.3 | 29/11/2026 | Mục 4.5 (bước 3); DDD-00 lên bản 0.3 | Ghi nguyên tử bằng đổi tên đè phải thử lại khi hệ điều hành từ chối vì tệp đang mở | Yêu cầu thay đổi số 6; phép thử TSK-004 trên máy chủ sản phẩm | 0.4 |
 | 0.4 | 29/11/2026 | Mục 2.2 (đặt tên tệp, thư mục ngoài sổ loại tài liệu); mục 3.5 (khoảng mã); mục 3.9 (`sdlc migrate`); DDD-00 lên bản 0.4 | Tệp sẵn có giữ tên cũ thêm hậu tố ngôn ngữ; `docs/PLAN`, `docs/CR` ở ngoài chỉ mục trong Pha 0; khoảng mã chỉ mở ra các mã có khai báo; `sdlc migrate` chọn tài liệu của giai đoạn sớm nhất làm nơi khai báo và sửa địa chỉ liên kết tới tệp bị đổi tên | Yêu cầu thay đổi số 7; chạy thử TSK-012 trên bản sao repo SDLC Studio | 0.5 |
 | 0.5 | 29/11/2026 | Mục 4.5 (`commit` nhận `appends`); DDD-00 lên bản 0.5 | Hàm `commit` nhận thêm phần ghi thêm vào cuối tệp, đọc và ghi khi giữ khóa ghi, dùng cho dòng lưu vết; thao tác không đổi gì thì không có commit | Yêu cầu thay đổi số 9: kết quả làm TSK-013, TSK-014 | 0.6 |
+| 0.6 | 29/11/2026 | Mục 4.1 (quy tắc phụ thuộc); mục 4.8; DDD-00 lên bản 0.6 | `cli` được nhập `server` để lệnh `sdlc serve` khởi động CMP-15; `schemaVersion` mới hơn bản cài đặt trả SYS-08 ngay khi đọc, tệp sai lược đồ trả SYS-01 | Yêu cầu thay đổi số 10: kết quả làm TSK-015 đến TSK-018 | 0.7 |
 
 ## 1. Mục đích, phạm vi và cách đọc
 
@@ -272,7 +273,7 @@ packs/default/     gói miền mặc định: template, glossary.yaml, vague-wor
 evals/             bộ đề đánh giá của chính SDLC Studio
 ```
 
-Quy tắc phụ thuộc, kiểm bằng `eslint-plugin-boundaries` trong CI: `core` không nhập từ `stages`, `server`, `web`, `cli`; `stages/*` chỉ nhập từ `core`; một gói giai đoạn không nhập từ gói giai đoạn khác; `server` và `cli` nhập từ `core` và `stages`; `web` chỉ nhập kiểu dữ liệu sinh từ `openapi.yaml`.
+Quy tắc phụ thuộc, kiểm bằng `eslint-plugin-boundaries` trong CI: `core` không nhập từ `stages`, `server`, `web`, `cli`; `stages/*` chỉ nhập từ `core`; một gói giai đoạn không nhập từ gói giai đoạn khác; `server` và `cli` nhập từ `core` và `stages`; `cli` nhập thêm `server`, chỉ để lệnh `sdlc serve` khởi động CMP-15, còn `server` không nhập `cli`; `web` chỉ nhập kiểu dữ liệu sinh từ `openapi.yaml`.
 
 ### 4.2. Kiểu kết quả và lỗi
 
@@ -332,7 +333,7 @@ CMP-03 dựng chỉ mục trong bộ nhớ cho một commit: bảng mã, bảng 
 
 ### 4.8. Tương thích ngược của `.sdlc`
 
-`project.yaml` ghi `schemaVersion`. Khi bản cài đặt mới hơn đọc repo có `schemaVersion` cũ hơn, lệnh `sdlc migrate` chạy các bước chuyển đổi theo thứ tự và tạo một commit cho mỗi bước. Khi bản cài đặt cũ hơn đọc repo mới hơn, mọi thao tác ghi bị từ chối với SYS-08.
+`project.yaml` ghi `schemaVersion`. Khi bản cài đặt mới hơn đọc repo có `schemaVersion` cũ hơn, lệnh `sdlc migrate` chạy các bước chuyển đổi theo thứ tự và tạo một commit cho mỗi bước. Khi bản cài đặt cũ hơn đọc repo mới hơn, lần đọc `project.yaml` đã trả SYS-08 vì bản cài đặt cũ không hiểu được tệp mới; vì vậy mọi thao tác ghi đều bị từ chối với SYS-08. Tệp `.sdlc` sai lược đồ trả SYS-01 kèm tên tệp, đường dẫn tới trường sai và lý do.
 
 ## 5. Giao diện đăng ký của gói giai đoạn
 

@@ -80,7 +80,7 @@ export interface Project {
 }
 
 /**
- * Người dùng (`User`). `email` là đề xuất của yêu cầu thay đổi số 10 (chưa có ở DDD-00 bản 0.5):
+ * Người dùng (`User`). `email` thêm theo yêu cầu thay đổi số 10 (DDD-00 bản 0.6):
  * dùng làm địa chỉ tác giả của commit; thiếu thì dùng `<id>@localhost`.
  */
 export interface User {

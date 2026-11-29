@@ -55,7 +55,7 @@ const cases: [string, string, string, boolean][] = [
     "import '@sdlc-studio/core/kernel';\nimport '@sdlc-studio/stage-s3';",
     true,
   ],
-  // Lệnh `sdlc serve` khởi động CMP-15 (mục 5.17 của DDD-00); đề xuất của yêu cầu thay đổi số 10.
+  // Lệnh `sdlc serve` khởi động CMP-15 (mục 5.17 của DDD-00); theo yêu cầu thay đổi số 10.
   ['cli nhập server', 'packages/cli/src/x.ts', "import '@sdlc-studio/server';", true],
   ['web nhập core', 'packages/web/src/x.ts', "import '@sdlc-studio/core/kernel';", false],
   ['web nhập server', 'packages/web/src/x.ts', "import '@sdlc-studio/server';", false],

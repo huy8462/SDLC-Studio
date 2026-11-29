@@ -300,6 +300,13 @@ def expand_err(s):
     return out
 
 
+# Mã có phản hồi HTTP riêng (bảng mã phản hồi ở mục 7 của DDD tổng quan); mọi mã ERR khác là 422.
+FORBIDDEN_ERRORS = {'ERR-PRJ-05'}
+CONFLICT_ERRORS = {'ERR-DOC-02', 'ERR-GAT-07', 'ERR-AIC-06'}
+# Thao tác không cần cookie phiên: bước đổi mã khởi động lấy phiên (CR số 10).
+PUBLIC_OPS = {'exchangeToken'}
+
+
 def gen_openapi(ents, eps):
     names = {e['name'] for e in ents}
     schemas = {}
@@ -358,8 +365,17 @@ def gen_openapi(ents, eps):
         errs = expand_err(ep['err'])
         if errs:
             op['x-errors'] = errs
-            op['responses']['422'] = {'description': 'Vi phạm quy tắc nghiệp vụ: ' + ', '.join(errs), 'content': {'application/json': {'schema': {'$ref': '#/components/schemas/Error'}}}}
+            # Mỗi mã vào đúng phản hồi theo bảng mã phản hồi ở mục 7 của DDD tổng quan (CR số 10):
+            # ERR-PRJ-05 thuộc 403 (phản hồi Forbidden chung), mã xung đột thuộc 409, còn lại 422.
+            conflict = [e for e in errs if e in CONFLICT_ERRORS]
+            rule = [e for e in errs if e not in CONFLICT_ERRORS and e not in FORBIDDEN_ERRORS]
+            if rule:
+                op['responses']['422'] = {'description': 'Vi phạm quy tắc nghiệp vụ: ' + ', '.join(rule), 'content': {'application/json': {'schema': {'$ref': '#/components/schemas/Error'}}}}
+            if conflict:
+                op['responses']['409'] = {'description': 'Xung đột: ' + ', '.join(conflict), 'content': {'application/json': {'schema': {'$ref': '#/components/schemas/Error'}}}}
         op['responses']['403'] = {'$ref': '#/components/responses/Forbidden'}
+        if ep['op'] in PUBLIC_OPS:
+            op['security'] = []
         paths.setdefault('/api/v1' + ep['path'], {})[ep['method'].lower()] = op
     doc = {
         'openapi': '3.1.0',

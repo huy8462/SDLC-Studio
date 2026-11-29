@@ -35,6 +35,7 @@ describe('test hợp đồng: getSession, exchangeToken, completeSetup, runDocto
     expect(setup.json()).toEqual({
       id: 'nguyen-duc-huy',
       displayName: 'Nguyễn Đức Huy',
+      email: 'huy@example.invalid',
       uiLanguage: 'vi',
     });
     expect(matchesContract('completeSetup', 201, setup.json()).ok).toBe(true);

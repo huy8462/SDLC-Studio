@@ -118,7 +118,7 @@ export const USER_SCHEMA = {
   properties: {
     id: { type: 'string', pattern: '^[a-z0-9-]{3,40}$' },
     displayName: { type: 'string', minLength: 1, maxLength: 100 },
-    // Đề xuất của yêu cầu thay đổi số 10.
+    // Thêm theo yêu cầu thay đổi số 10.
     email: { type: 'string', minLength: 3, maxLength: 254, pattern: '^[^\\s<>@]+@[^\\s<>@]+$' },
     uiLanguage: { enum: LANGUAGES },
   },

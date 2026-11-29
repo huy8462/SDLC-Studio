@@ -65,6 +65,7 @@ viewports | list:Viewport | M | Ít nhất 1 | Kích thước màn hình để c
 ## User | Người dùng | `.sdlc/project/users.yaml` | CMP-05 |
 id | string | M | `^[a-z0-9-]{3,40}$`; duy nhất | Định danh
 displayName | string | M | 1..100 ký tự | Tên hiển thị
+email | string | O | 3..254 ký tự, dạng `tên@miền` | Địa chỉ thư dùng làm tác giả commit; không có thì dùng `<id>@localhost` (CR số 10)
 uiLanguage | enum[vi, en] | M | Mặc định vi | Ngôn ngữ giao diện
 ## RoleAssignment | Phân vai | `.sdlc/project/users.yaml` | CMP-05 |
 userId | ref:User | M | | Người dùng

@@ -1,7 +1,7 @@
 import { err } from '@sdlc-studio/core/kernel';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { specFor, loadSpec } from './app.js';
+import { loadSpec, PUBLIC_OPERATIONS, specFor } from './app.js';
 import { httpStatusOf } from './errors.js';
 import { createTestServer, type TestServer } from './__fixtures__/server.js';
 import { ROUTES } from './routes/index.js';
@@ -22,7 +22,8 @@ describe('khung Fastify từ openapi.yaml (mục 5.15 của DDD-00)', () => {
     const body = r.json<{ code: string; message: string; details: { fields: string } }>();
     expect(body.code).toBe('SYS-02');
     expect(body.message).toBe('Dữ liệu gửi lên không đúng định dạng');
-    expect(body.details.fields).toContain('body.email');
+    // `email` không bắt buộc (yêu cầu thay đổi số 10) nên thiếu nó không phải lỗi.
+    expect(body.details.fields).not.toContain('body.email');
     expect(body.details.fields).toContain('body.uiLanguage');
     expect(body.details.fields).toContain('body.thua');
   });
@@ -116,6 +117,24 @@ describe('khung Fastify từ openapi.yaml (mục 5.15 của DDD-00)', () => {
         'SYS-07',
       ].map(httpStatusOf),
     ).toEqual([400, 401, 403, 403, 404, 409, 409, 422, 500, 503, 503]);
+  });
+
+  it('thao tác không cần phiên khớp `security: []` và mã lỗi khớp phản hồi HTTP trong openapi.yaml', () => {
+    const ops = Object.values(loadSpec().paths).flatMap((methods) =>
+      Object.values(methods as Record<string, Record<string, unknown>>),
+    );
+    const isPublic = (op: Record<string, unknown>): boolean =>
+      Array.isArray(op['security']) && op['security'].length === 0;
+    expect(ops.filter(isPublic).map((op) => op['operationId'])).toEqual([...PUBLIC_OPERATIONS]);
+    // Mỗi mã trong `x-errors` phải có phản hồi đúng mã HTTP mà máy chủ trả (yêu cầu thay đổi số 10).
+    for (const op of ops) {
+      const responses = op['responses'] as Record<string, unknown>;
+      for (const code of (op['x-errors'] as string[] | undefined) ?? []) {
+        expect(Object.keys(responses), `${String(op['operationId'])} ${code}`).toContain(
+          String(httpStatusOf(code)),
+        );
+      }
+    }
   });
 
   it('specFor chỉ giữ điểm cuối đã làm', () => {

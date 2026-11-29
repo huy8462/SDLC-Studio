@@ -5,7 +5,7 @@
 | Mã | CR số 10 |
 | Ngày | 29/11/2026 |
 | Người đề xuất | Claude, khi làm TSK-015, TSK-016 (CMP-05), TSK-017 (CMP-15) và TSK-018 của mốc M0.3 |
-| Trạng thái | Chờ chủ sản phẩm duyệt. Mã nguồn đã làm theo đề xuất trên nhánh `tsk/TSK-015` đến `tsk/TSK-018`; tài liệu chưa sửa |
+| Trạng thái | Chủ sản phẩm duyệt theo đề xuất ngày 29/11/2026. Đã áp dụng: DDD-00 bản 0.6, DDD tổng quan bản 0.7, `openapi.yaml` sinh lại. Mã nguồn làm theo đề xuất trên nhánh `tsk/TSK-015` đến `tsk/TSK-018` |
 | Người soạn | Claude |
 | Căn cứ | Mục 4.1, 4.3, 4.8, 7 của DDD tổng quan; mục 3.2, 5.5, 5.14, 5.15, 5.17, 6, 7.1 của DDD-00; bảng trường SCR-01 ở mục 7.2 của SRS-00; TSK-015 đến TSK-018 của kế hoạch đợt P0 |
 

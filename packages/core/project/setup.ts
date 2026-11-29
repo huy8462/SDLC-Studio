@@ -9,7 +9,7 @@ import { USER_ID_PATTERN, type Language, type User } from './model.js';
 
 export interface SetupInput {
   readonly displayName: string;
-  /** Tùy chọn theo đề xuất của yêu cầu thay đổi số 10 (SCR-01 chỉ có hai trường). */
+  /** Không bắt buộc theo yêu cầu thay đổi số 10 (SCR-01 chỉ có hai trường). */
   readonly email?: string;
   readonly uiLanguage: Language;
 }

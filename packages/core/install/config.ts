@@ -35,8 +35,8 @@ export const DEFAULT_SERVER_PORT = 4680;
 export type UiLanguage = 'vi' | 'en';
 
 /**
- * Người dùng cục bộ (cùng thuộc tính với thực thể `User` của DDD-00, tạo ở SCR-01). `email` là đề
- * xuất của yêu cầu thay đổi số 10.
+ * Người dùng cục bộ (cùng thuộc tính với thực thể `User` của DDD-00, tạo ở SCR-01). `email` thêm
+ * theo yêu cầu thay đổi số 10.
  */
 export interface LocalUser {
   readonly id: string;

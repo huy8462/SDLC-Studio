@@ -5,17 +5,17 @@ type: DDD
 stage: 3
 title: DDD-00. Lõi và nền tảng web
 language: vi
-version: "0.5"
+version: "0.6"
 ---
 # DDD-00. Lõi và nền tảng web
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-00 |
-| Phiên bản | 0.5 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 7 (kết quả chạy thử ở mốc M0.2), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 9 (kết quả làm TSK-013, TSK-014), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.6 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 7 (kết quả chạy thử ở mốc M0.2), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 9 (kết quả làm TSK-013, TSK-014), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.6 theo yêu cầu thay đổi số 10 (kết quả làm TSK-015 đến TSK-018), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
-| Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.vi.md) bản 0.6 |
+| Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.vi.md) bản 0.7 |
 | SRS nguồn | [SRS-00](../SRS/SRS-00-loi-va-nen-tang-web.vi.md), đã ký 28/11/2026 |
 | Thành phần | CMP-01 đến CMP-20 |
 
@@ -29,6 +29,7 @@ version: "0.5"
 | 0.2 | 29/11/2026 | Mục 5.2; mục 5.6 (phần kết thúc); mục 5.7 | Lệnh git chạy với `core.longpaths=true`; dừng tác tử trên Windows bằng cách dừng cả cây tiến trình; bộ nối Claude chuẩn hóa đường dẫn về dạng dài, coi lệnh bị Claude Code từ chối quyền là lỗi, đọc `rate_limit_event`; ghi rõ vì sao `testConnection` chạy phiên thật | Yêu cầu thay đổi số 6: kết quả phép thử TSK-003, TSK-004 trên máy chủ sản phẩm | 0.3 |
 | 0.3 | 29/11/2026 | Mục 5.1 (`allocateCode`); mục 5.3 (bộ chuyển nạp mã, dựng chỉ mục, mã mồ côi, tỷ lệ phủ) | `allocateCode` ghi `counters.yaml` bằng commit riêng ngay khi cấp mã; bộ chuyển nạp mã TSK có từ Pha 0; khoảng mã chỉ mở ra các mã có khai báo; mã mồ côi và tỷ lệ phủ tính liên kết khai báo ở cả hai đầu | Yêu cầu thay đổi số 7: kết quả chạy thử TSK-012 và các điểm lệch thiết kế của TSK-007, TSK-008, TSK-010 | 0.4 |
 | 0.4 | 29/11/2026 | Mục 3.2 (`AuditRecord`); mục 5.13; mục 5.14; mục 5.17 | `AuditRecord` thêm `result` và `baseCommit`; bảng kiểm của `sdlc doctor` ghi rõ mục bắt buộc, phiên bản cần và mã thoát; lỗi đọc ghi `config.yaml` dùng SYS-01; dòng lưu vết đi vào commit qua phần ghi thêm của `commit`; chỉ 7 thao tác của NFR-15 có dòng lưu vết | Yêu cầu thay đổi số 9: kết quả làm TSK-013, TSK-014 | 0.5 |
+| 0.5 | 29/11/2026 | Mục 3.2 (`User`); mục 5.5; mục 5.15; mục 6 (`completeSetup`, `exchangeToken`, mã lỗi của `updateProject`, `saveGateConfig`, `addUser`, `assignRoles`); sơ đồ UC-1.1 ở mục 7.1 | `User` thêm `email` không bắt buộc, `completeSetup` bỏ bắt buộc `email`; `exchangeToken` không cần phiên; tạo dự án không ghi dòng lưu vết, mã sai mẫu trả SYS-02, HEAD tách rời trả ERR-PRJ-04; ghi rõ bố cục `users.yaml`, lỗi lược đồ của `project.yaml`, `users.yaml`, chỉ ghi dòng `denied` cho thao tác thuộc NFR-15; thêm ERR-DOC-02 (409) cho 4 điểm cuối sửa cấu hình; `openapi.yaml` xếp mỗi mã lỗi vào đúng phản hồi HTTP | Yêu cầu thay đổi số 10: kết quả làm TSK-015 đến TSK-018 | 0.6 |
 
 ## 1. Phạm vi
 
@@ -289,6 +290,7 @@ Nơi lưu: `.sdlc/project/users.yaml`. Thành phần quản lý: CMP-05.
 |---|---|---|---|---|
 | `id` | string | M | `^[a-z0-9-]{3,40}$`; duy nhất | Định danh |
 | `displayName` | string | M | 1..100 ký tự | Tên hiển thị |
+| `email` | string | O | 3..254 ký tự, dạng `tên@miền` | Địa chỉ thư dùng làm tác giả commit; không có thì dùng `<id>@localhost` (CR số 10) |
 | `uiLanguage` | enum[vi, en] | M | Mặc định vi | Ngôn ngữ giao diện |
 
 #### Phân vai (`RoleAssignment`)
@@ -1045,7 +1047,9 @@ Lệnh `sdlc gate <n>` gọi bước 4 trên commit đầu nhánh, in kết qu�
 
 ### 5.5. CMP-05 Dự án và phân quyền
 
-`createProject`: kiểm mã theo `^[A-Z0-9-]{3,20}$` và chưa có trong sổ đăng ký (ERR-PRJ-01); `checkRepo` (ERR-PRJ-02, ERR-PRJ-04); repo đã có `.sdlc/project/project.yaml` với mã khác, hoặc đường dẫn đã có trong sổ đăng ký (ERR-PRJ-03); tạo cây thư mục ở mục 2.2 của DDD tổng quan với tệp `.gitkeep`, `project.yaml`, `users.yaml` (người tạo giữ mọi quyền và mọi vai trò ký), `counters.yaml` rỗng; một commit `project.create`; thêm `ProjectRef` vào `config.yaml`. Repo đã có `.sdlc` với cùng mã thì chỉ đăng ký lại, không ghi (dùng khi chuyển máy).
+`createProject`: mã sai mẫu `^[A-Z0-9-]{3,20}$`, tên hay mô tả sai độ dài, gói miền không có thì trả SYS-02 kèm tên trường; mã đã có trong sổ đăng ký thì ERR-PRJ-01; `checkRepo` (ERR-PRJ-02, ERR-PRJ-04; repo có HEAD không trỏ vào nhánh nào cũng trả ERR-PRJ-04 kèm lý do `detached HEAD`, vì `mainBranch` là nhánh đang chọn lúc tạo); repo đã có `.sdlc/project/project.yaml` với mã khác, hoặc đường dẫn đã có trong sổ đăng ký (ERR-PRJ-03); tạo cây thư mục ở mục 2.2 của DDD tổng quan với tệp `.gitkeep`, `project.yaml`, `users.yaml` (người tạo giữ mọi quyền và mọi vai trò ký), `counters.yaml` rỗng; một commit `project.create` (tác giả là người tạo, có dòng `Sdlc-Action: project.create`; không có dòng lưu vết vì tạo dự án không thuộc 7 thao tác của NFR-15); thêm `ProjectRef` vào `config.yaml`. Repo đã có `.sdlc` với cùng mã thì chỉ đăng ký lại, không ghi (dùng khi chuyển máy).
+
+`users.yaml` có hai danh sách: `users` (`User`) và `roles` (`RoleAssignment`), cùng dạng với đầu ra của `listUsers`. Người dùng mới thêm chưa có phân vai thì không có quyền nào. `project.yaml`, `users.yaml` sai lược đồ thì trả SYS-01 kèm tên tệp, đường dẫn tới trường sai và lý do, như `config.yaml` ở mục 5.13; `schemaVersion` mới hơn bản cài đặt thì trả SYS-08 ngay khi đọc. `updateProject`, `saveGateConfig`, `addUser`, `assignRoles` ghi kèm mã băm blob lúc đọc; tệp đã đổi từ lúc đọc thì trả ERR-DOC-02 (409), không ghi.
 
 Bảng quyền. Quyền hệ thống: Quản trị dự án (`admin`), Người soạn (`author`), Người ký (`signer`), Người xem (`viewer`). Vai trò ký là danh sách riêng theo cổng và chỉ có nghĩa với người có quyền `signer`.
 
@@ -1062,7 +1066,7 @@ Bảng quyền. Quyền hệ thống: Quản trị dự án (`admin`), Người 
 | `eval.run` | Có | Có | | |
 | Thao tác riêng của giai đoạn | Theo bảng quyền ở mục 5 của từng DDD chi tiết | | | |
 
-Một người có thể giữ nhiều quyền. Ở Pha 0 đến Pha 2 chỉ có một người dùng cục bộ, được tạo ở SCR-01 và giữ cả bốn quyền (FR-PRJ-08); bảng quyền vẫn được kiểm trong mọi lời gọi để Pha 3 thêm người dùng mà không đổi lõi. Từ chối quyền trả ERR-PRJ-05 và ghi một dòng lưu vết.
+Một người có thể giữ nhiều quyền. Ở Pha 0 đến Pha 2 chỉ có một người dùng cục bộ, được tạo ở SCR-01 và giữ cả bốn quyền (FR-PRJ-08); bảng quyền vẫn được kiểm trong mọi lời gọi để Pha 3 thêm người dùng mà không đổi lõi. Từ chối quyền trả ERR-PRJ-05. Dòng lưu vết `denied` chỉ ghi khi thao tác thuộc 7 thao tác của NFR-15: sửa cấu hình dự án và cấu hình cổng, phân vai, đổi kết nối Claude, ký, trả lại, duyệt và từ chối CR.
 
 Mức rủi ro (FR-PRJ-10): trước Pha 4, `GateConfig.required` luôn là `true` và giao diện khóa trường này. Từ Pha 4, đổi mức rủi ro đặt lại `required` theo bảng của gói miền (`pack.yaml`, khóa `riskMatrix`), người quản trị sửa tiếp được.
 
@@ -1214,7 +1218,7 @@ Một bộ đề là một thư mục:
 
 ### 5.15. CMP-15 Máy chủ web
 
-Fastify với ba phần cắm: kiểm lược đồ từ `openapi.yaml` (`fastify-openapi-glue`), cookie phiên, phục vụ tệp tĩnh. Mỗi `operationId` ánh xạ tới đúng một hàm của lõi hoặc của gói giai đoạn; máy chủ không chứa quy tắc nghiệp vụ. Trình tự xử lý một yêu cầu: kiểm `Host` và `Origin`; kiểm phiên; kiểm lược đồ; nạp `Actor` từ `users.yaml` của dự án; gọi hàm; `Result` lỗi thì ánh xạ mã sang HTTP theo mục 7 của DDD tổng quan và điền thông báo; ghi thời gian xử lý vào nhật ký vận hành. Phiên nằm trong bộ nhớ; khởi động lại máy chủ thì người dùng mở lại địa chỉ có mã khởi động mới.
+Fastify với ba phần cắm: kiểm lược đồ từ `openapi.yaml` (`fastify-openapi-glue`), cookie phiên, phục vụ tệp tĩnh. Mỗi `operationId` ánh xạ tới đúng một hàm của lõi hoặc của gói giai đoạn; máy chủ không chứa quy tắc nghiệp vụ. Trình tự xử lý một yêu cầu: kiểm `Host` và `Origin`; kiểm phiên; kiểm lược đồ; nạp `Actor` từ `users.yaml` của dự án; gọi hàm; `Result` lỗi thì ánh xạ mã sang HTTP theo mục 7 của DDD tổng quan và điền thông báo; ghi thời gian xử lý vào nhật ký vận hành. Phiên nằm trong bộ nhớ; khởi động lại máy chủ thì người dùng mở lại địa chỉ có mã khởi động mới. Chỉ `exchangeToken` không cần phiên (`security: []` trong `openapi.yaml`), vì đó là bước đổi mã khởi động lấy phiên; mã sai, đã dùng hay hết hạn trả 403 ERR-PRJ-05.
 
 ### 5.16. CMP-16 Giao diện web
 
@@ -1256,7 +1260,7 @@ Bảng dưới sinh từ `tools/tsd-ddd/spec/endpoints.txt`; đặc tả đầy 
 | **Phiên và bản cài đặt** | | | | | | | | |
 | `GET /session` | `getSession` | Phiên hiện tại và trạng thái thiết lập | SCR-01, SCR-02 | FR-PRJ-08 | CMP-15 |  | `{user:User, uiLanguage:enum[vi, en]!, setupDone:boolean!, version:string!}` |  |
 | `POST /session/exchange` | `exchangeToken` | Đổi mã khởi động dùng một lần lấy cookie phiên |  | FR-PRJ-08 | CMP-15 | `{token:string!}` |  | ERR-PRJ-05 |
-| `POST /setup` | `completeSetup` | Tạo người dùng cục bộ ở lần chạy đầu | SCR-01 | FR-PRJ-08 | CMP-13 | `{displayName:string!, email:string!, uiLanguage:enum[vi, en]!}` | `User` |  |
+| `POST /setup` | `completeSetup` | Tạo người dùng cục bộ ở lần chạy đầu | SCR-01 | FR-PRJ-08 | CMP-13 | `{displayName:string!, email:string, uiLanguage:enum[vi, en]!}` | `User` |  |
 | `GET /doctor` | `runDoctor` | Kiểm tra các công cụ ngoài cần có và phiên bản của chúng | SCR-01 |  | CMP-13 |  | `{checks:list:object!}` |  |
 | `PUT /settings/ui-language` | `setUiLanguage` | Đổi ngôn ngữ giao diện | SCR-21 | FR-PUB-09 | CMP-13 | `{uiLanguage:enum[vi, en]!}` |  |  |
 | `GET /domain-packs` | `listDomainPacks` | Danh sách gói miền của bản cài đặt | SCR-21, SCR-03 | FR-PUB-08 | CMP-09 |  | `DomainPackInfo[]` |  |
@@ -1269,13 +1273,13 @@ Bảng dưới sinh từ `tools/tsd-ddd/spec/endpoints.txt`; đặc tả đầy 
 | `GET /projects` | `listProjects` | Danh sách dự án người dùng có quyền | SCR-02 | FR-PRJ-04 | CMP-05 |  | `ProjectSummary[]` |  |
 | `POST /projects` | `createProject` | Tạo dự án và cấu trúc thư mục trong repo | SCR-03 | FR-PRJ-01, FR-PRJ-02, FR-PRJ-03, FR-PRJ-10 | CMP-05 | `{code:string!, name:string!, description:text, repoPath:path!, riskLevel:enum[low, medium, high]!, domainPack:string!, sourceLanguage:enum[vi, en]!}` | `Project` | ERR-PRJ-01..04 |
 | `GET /projects/{projectId}` | `getProject` | Cấu hình dự án | SCR-05 | FR-PRJ-09 | CMP-05 |  | `Project` |  |
-| `PATCH /projects/{projectId}` | `updateProject` | Sửa tên, mô tả, mức rủi ro, pha hiện tại, tham số | SCR-05 | FR-PRJ-09, FR-PRJ-10 | CMP-05 | `{name:string, description:text, riskLevel:enum[low, medium, high], currentPhase:integer, params:ProjectParams}` | `Project` | ERR-PRJ-04 |
+| `PATCH /projects/{projectId}` | `updateProject` | Sửa tên, mô tả, mức rủi ro, pha hiện tại, tham số | SCR-05 | FR-PRJ-09, FR-PRJ-10 | CMP-05 | `{name:string, description:text, riskLevel:enum[low, medium, high], currentPhase:integer, params:ProjectParams}` | `Project` | ERR-PRJ-04, ERR-DOC-02 |
 | `GET /projects/{projectId}/overview` | `getProjectOverview` | 8 giai đoạn, trạng thái cổng, CR đang mở, lần chạy gần nhất | SCR-04 | FR-PRJ-05 | CMP-11 |  | `ProjectOverview` |  |
-| `PUT /projects/{projectId}/gate-config` | `saveGateConfig` | Sửa vai trò ký của từng cổng | SCR-05 | FR-PRJ-09, FR-PRJ-10 | CMP-05 | `{gates:list:GateConfig!}` | `Project` | ERR-PRJ-04 |
+| `PUT /projects/{projectId}/gate-config` | `saveGateConfig` | Sửa vai trò ký của từng cổng | SCR-05 | FR-PRJ-09, FR-PRJ-10 | CMP-05 | `{gates:list:GateConfig!}` | `Project` | ERR-PRJ-04, ERR-DOC-02 |
 | `PUT /projects/{projectId}/agent-models` | `saveAgentModels` | Chọn mô hình cho từng loại tác tử | SCR-05, SCR-20 | FR-AIC-04 | CMP-05 | `{agentModels:list:AgentModelConfig!}` | `Project` | ERR-AIC-04 |
 | `GET /projects/{projectId}/users` | `listUsers` | Người dùng và vai trò trong dự án | SCR-19 | FR-PRJ-06 | CMP-05 |  | `{users:list:User!, roles:list:RoleAssignment!}` |  |
-| `POST /projects/{projectId}/users` | `addUser` | Thêm người dùng vào dự án (từ Pha 3) | SCR-19 | FR-PRJ-06 | CMP-05 | `{displayName:string!, email:string!}` | `User` | ERR-PRJ-04 |
-| `PUT /projects/{projectId}/users/{userId}/roles` | `assignRoles` | Gán vai trò và vai trò ký | SCR-19 | FR-PRJ-06, FR-PRJ-07 | CMP-05 | `{roles:list:string!, signRoles:list:string!}` | `RoleAssignment` | ERR-PRJ-04 |
+| `POST /projects/{projectId}/users` | `addUser` | Thêm người dùng vào dự án (từ Pha 3) | SCR-19 | FR-PRJ-06 | CMP-05 | `{displayName:string!, email:string!}` | `User` | ERR-PRJ-04, ERR-DOC-02 |
+| `PUT /projects/{projectId}/users/{userId}/roles` | `assignRoles` | Gán vai trò và vai trò ký | SCR-19 | FR-PRJ-06, FR-PRJ-07 | CMP-05 | `{roles:list:string!, signRoles:list:string!}` | `RoleAssignment` | ERR-PRJ-04, ERR-DOC-02 |
 | `GET /projects/{projectId}/audit` | `listAudit` | Tra cứu bản ghi lưu vết theo khoảng thời gian | SCR-05 |  | CMP-14 | `{from:date, to:date, action:string}` | `AuditRecord[]` |  |
 | **Tài liệu** | | | | | | | | |
 | `GET /projects/{projectId}/stages/{stage}` | `getStageWorkspace` | Tài liệu, trạng thái cổng, lần chạy và thao tác của một giai đoạn | SCR-06 | FR-GAT-02, FR-DOC-04 | CMP-04 |  | `StageWorkspace` |  |
@@ -1345,7 +1349,9 @@ sequenceDiagram
     Web->>API: createProject
     API->>CMP05: createProject(actor, dữ liệu)
     CMP05->>CMP13: mã đã có trong sổ đăng ký?
-    alt mã trùng
+    alt mã sai mẫu, tên sai độ dài
+        CMP05-->>API: SYS-02
+    else mã trùng
         CMP05-->>API: ERR-PRJ-01
     else
         CMP05->>CMP02: checkRepo(repoPath)
@@ -1354,11 +1360,10 @@ sequenceDiagram
         else
             CMP05->>CMP02: commit cây thư mục, project.yaml, users.yaml
             CMP05->>CMP13: thêm ProjectRef
-            CMP05->>CMP14: audit project.create
             CMP05-->>API: Project
         end
     end
-    API-->>Web: 201 hoặc 422
+    API-->>Web: 201, 400 hoặc 422
     Web-->>ND: Mở SCR-04 hoặc hiện lỗi tại trường
 ```
 
