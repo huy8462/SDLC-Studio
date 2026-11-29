@@ -6,6 +6,7 @@ import { Command } from 'commander';
 import { registerCheck } from './commands/check.js';
 import { registerDoctor } from './commands/doctor.js';
 import { registerMigrate } from './commands/migrate.js';
+import { registerServe } from './commands/serve.js';
 import { processIo, type CliIo } from './output.js';
 
 interface PackageJson {
@@ -36,11 +37,13 @@ export function createProgram(options: ProgramOptions = {}): Command {
     ((code: number): void => {
       process.exitCode = code;
     });
+  const version = options.version ?? readVersion();
   const program = new Command('sdlc')
     .description('SDLC Studio: chạy quy trình SDLC tám giai đoạn cùng Claude')
-    .version(options.version ?? readVersion(), '-v, --version', 'In số phiên bản');
+    .version(version, '-v, --version', 'In số phiên bản');
   registerCheck(program, io, exit);
   registerMigrate(program, io, exit);
   registerDoctor(program, io, exit, options.doctorDeps);
+  registerServe(program, io, exit, version);
   return program;
 }

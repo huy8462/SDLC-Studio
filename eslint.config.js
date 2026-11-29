@@ -2,7 +2,8 @@
 // Quy tắc phụ thuộc theo mục 4.1 của DDD tổng quan:
 //   core không nhập từ stages, server, web, cli;
 //   stages/* chỉ nhập từ core, gói giai đoạn không nhập lẫn nhau;
-//   server và cli nhập từ core và stages;
+//   server và cli nhập từ core và stages; cli nhập thêm server để chạy `sdlc serve`
+//   (yêu cầu thay đổi số 10);
 //   web chỉ nhập kiểu dữ liệu sinh từ openapi.yaml (thêm khi có tệp sinh, TSK lớp frontend).
 import js from '@eslint/js';
 import boundaries from 'eslint-plugin-boundaries';
@@ -32,7 +33,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['packages/web/**/*.{ts,tsx}'],
+    files: ['packages/web/**/*.{ts,tsx}', 'packages/server/public/**/*.js'],
     languageOptions: { globals: { ...globals.browser } },
   },
   {
@@ -82,7 +83,7 @@ export default tseslint.config(
             },
             {
               from: { element: { type: 'cli' } },
-              allow: { to: { element: { types: ['core', 'stage', 'cli'] } } },
+              allow: { to: { element: { types: ['core', 'stage', 'server', 'cli'] } } },
             },
             {
               from: { element: { type: 'web' } },

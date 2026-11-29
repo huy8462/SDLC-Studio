@@ -2,12 +2,25 @@
 
 Tệp sinh tự động bằng `npm run licenses` từ `package-lock.json`; không sửa tay. Chính sách giấy phép theo ADR-022: thư viện liên kết vào sản phẩm chỉ mang MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0, CC0-1.0, Unlicense, BlueOak-1.0.0. SDLC Studio phát hành theo Apache-2.0 (tệp `LICENSE`).
 
-Tổng: 432 thư viện (120 liên kết vào sản phẩm, 312 công cụ phát triển). Theo giấy phép: MIT: 377; Apache-2.0: 17; ISC: 12; MPL-2.0: 12; BSD-2-Clause: 7; BSD-3-Clause: 4; BlueOak-1.0.0: 2; Python-2.0: 1.
+Tổng: 481 thư viện (174 liên kết vào sản phẩm, 307 công cụ phát triển). Theo giấy phép: MIT: 416; Apache-2.0: 17; ISC: 15; MPL-2.0: 12; BSD-2-Clause: 7; BSD-3-Clause: 7; BlueOak-1.0.0: 6; Python-2.0: 1.
 
 ## 1. Thư viện liên kết vào sản phẩm
 
 | Tên | Phiên bản | Giấy phép |
 |---|---|---|
+| @fastify/accept-negotiator | 2.1.2 | MIT |
+| @fastify/ajv-compiler | 4.0.8 | MIT |
+| @fastify/cookie | 11.1.5 | MIT |
+| @fastify/deepmerge | 3.2.4 | MIT |
+| @fastify/error | 4.3.0 | MIT |
+| @fastify/fast-json-stringify-compiler | 5.2.0 | MIT |
+| @fastify/forwarded | 3.1.2 | MIT |
+| @fastify/merge-json-schemas | 0.2.2 | MIT |
+| @fastify/proxy-addr | 5.1.3 | MIT |
+| @fastify/send | 4.2.1 | MIT |
+| @fastify/static | 10.1.11 | MIT |
+| @isaacs/nonrecursive-glob-match | 1.1.0 | BlueOak-1.0.0 |
+| @lukeed/ms | 2.0.2 | MIT |
 | @napi-rs/keyring | 2.1.2 | MIT |
 | @napi-rs/keyring-darwin-arm64 | 2.1.2 | MIT |
 | @napi-rs/keyring-darwin-x64 | 2.1.2 | MIT |
@@ -23,35 +36,61 @@ Tổng: 432 thư viện (120 liên kết vào sản phẩm, 312 công cụ phát
 | @napi-rs/keyring-win32-x64-msvc | 2.1.2 | MIT |
 | @pinojs/redact | 0.4.0 | MIT |
 | @sec-ant/readable-stream | 0.4.1 | MIT |
+| @seriousme/openapi-schema-validator | 2.12.0 | MIT |
 | @sindresorhus/merge-streams | 4.0.0 | MIT |
 | @types/debug | 4.1.13 | MIT |
 | @types/mdast | 4.0.4 | MIT |
 | @types/ms | 2.1.0 | MIT |
 | @types/unist | 3.0.3 | MIT |
+| abstract-logging | 2.0.1 | MIT |
 | ajv | 8.20.0 | MIT |
+| ajv-draft-04 | 1.0.0 | MIT |
 | ajv-formats | 3.0.1 | MIT |
 | atomic-sleep | 1.0.0 | MIT |
+| avvio | 9.3.1 | MIT |
 | bail | 2.0.2 | MIT |
+| balanced-match | 4.0.4 | MIT |
+| brace-expansion | 5.1.0 | MIT |
 | ccount | 2.0.1 | MIT |
 | character-entities | 2.0.2 | MIT |
 | commander | 14.0.3 | MIT |
+| content-disposition | 3.1.0 | MIT |
+| cookie | 2.0.2 | MIT |
 | debug | 4.4.3 | MIT |
 | decode-named-character-reference | 1.3.0 | MIT |
+| depd | 2.0.0 | MIT |
 | dequal | 2.0.3 | MIT |
 | devlop | 1.1.0 | MIT |
+| escape-html | 1.0.3 | MIT |
 | escape-string-regexp | 5.0.0 | MIT |
 | execa | 10.2.1 | MIT |
 | extend | 3.0.2 | MIT |
+| fast-decode-uri-component | 1.0.1 | MIT |
 | fast-deep-equal | 3.1.3 | MIT |
+| fast-json-stringify | 7.3.11 | MIT |
+| fast-querystring | 1.1.2 | MIT |
 | fast-uri | 3.1.9 | BSD-3-Clause |
+| fast-uri | 4.2.4 | BSD-3-Clause |
+| fastify | 5.12.8 | MIT |
+| fastify-openapi-glue | 4.12.0 | MIT |
+| fastify-plugin | 6.0.1 | MIT |
+| fastq | 1.20.3 | ISC |
 | figures | 6.1.0 | MIT |
+| find-my-way | 9.10.2 | MIT |
 | get-stream | 9.0.1 | MIT |
+| glob | 14.0.6 | BlueOak-1.0.0 |
+| http-errors | 2.0.1 | MIT |
 | human-signals | 8.0.1 | Apache-2.0 |
+| inherits | 2.0.4 | ISC |
+| ipaddr.js | 2.5.0 | MIT |
 | is-plain-obj | 4.1.0 | MIT |
 | is-stream | 4.0.1 | MIT |
 | is-unicode-supported | 2.1.0 | MIT |
+| json-schema-ref-resolver | 3.0.1 | MIT |
 | json-schema-traverse | 1.0.0 | MIT |
+| light-my-request | 6.8.1 | BSD-3-Clause |
 | longest-streak | 3.1.0 | MIT |
+| lru-cache | 11.5.4 | BlueOak-1.0.0 |
 | markdown-table | 3.1.0 | MIT |
 | mdast-util-find-and-replace | 3.0.5 | MIT |
 | mdast-util-from-markdown | 2.1.0 | MIT |
@@ -93,11 +132,15 @@ Tổng: 432 thư viện (120 liên kết vào sản phẩm, 312 công cụ phát
 | micromark-util-subtokenize | 2.1.0 | MIT |
 | micromark-util-symbol | 2.0.1 | MIT |
 | micromark-util-types | 2.0.3 | MIT |
+| mime | 3.0.0 | MIT |
+| minimatch | 11.0.9 | BlueOak-1.0.0 |
+| minipass | 7.1.3 | BlueOak-1.0.0 |
 | ms | 2.1.3 | MIT |
 | npm-run-path | 6.0.0 | MIT |
 | on-exit-leak-free | 2.1.2 | MIT |
 | parse-ms | 4.0.0 | MIT |
 | path-key | 4.0.0 | MIT |
+| path-scurry | 3.0.3 | BlueOak-1.0.0 |
 | pino | 10.4.0 | MIT |
 | pino-abstract-transport | 3.0.0 | MIT |
 | pino-std-serializers | 7.1.0 | MIT |
@@ -109,12 +152,23 @@ Tổng: 432 thư viện (120 liên kết vào sản phẩm, 312 công cụ phát
 | remark-parse | 11.0.0 | MIT |
 | remark-stringify | 11.0.0 | MIT |
 | require-from-string | 2.0.2 | MIT |
+| ret | 0.5.1 | MIT |
+| reusify | 1.1.0 | MIT |
+| rfdc | 1.4.1 | MIT |
+| safe-regex2 | 5.1.2 | MIT |
 | safe-stable-stringify | 2.5.0 | MIT |
+| secure-json-parse | 4.1.1 | BSD-3-Clause |
+| semver | 7.8.6 | ISC |
+| set-cookie-parser | 3.2.3 | MIT |
+| setprototypeof | 1.2.0 | ISC |
 | signal-exit | 4.1.0 | ISC |
 | sonic-boom | 4.2.1 | MIT |
 | split2 | 4.2.0 | ISC |
+| statuses | 2.0.2 | MIT |
 | strip-final-newline | 4.0.0 | MIT |
 | thread-stream | 4.2.1 | MIT |
+| toad-cache | 3.7.4 | MIT |
+| toidentifier | 1.0.1 | MIT |
 | trough | 2.2.0 | MIT |
 | unicorn-magic | 0.3.0 | MIT |
 | unified | 11.0.5 | MIT |
@@ -152,7 +206,6 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | @humanfs/types | 0.15.0 | Apache-2.0 |
 | @humanwhocodes/module-importer | 1.0.1 | Apache-2.0 |
 | @humanwhocodes/retry | 0.4.3 | Apache-2.0 |
-| @isaacs/nonrecursive-glob-match | 1.1.0 | BlueOak-1.0.0 |
 | @jridgewell/resolve-uri | 3.1.3 | MIT |
 | @jridgewell/sourcemap-codec | 1.6.0 | MIT |
 | @jridgewell/trace-mapping | 0.3.31 | MIT |
@@ -224,9 +277,7 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | async-function | 1.0.0 | MIT |
 | available-typed-arrays | 1.0.7 | MIT |
 | balanced-match | 1.0.2 | MIT |
-| balanced-match | 4.0.4 | MIT |
 | brace-expansion | 1.1.22 | MIT |
-| brace-expansion | 5.1.0 | MIT |
 | call-bind | 1.0.9 | MIT |
 | call-bind-apply-helpers | 1.0.2 | MIT |
 | call-bound | 1.0.4 | MIT |
@@ -359,7 +410,6 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | lodash.merge | 4.6.2 | MIT |
 | magic-string | 1.4.5 | MIT |
 | math-intrinsics | 1.1.0 | MIT |
-| minimatch | 11.0.9 | BlueOak-1.0.0 |
 | minimatch | 3.1.5 | ISC |
 | minimist | 1.2.8 | MIT |
 | nanoid | 3.3.20 | MIT |
@@ -399,7 +449,6 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | safe-push-apply | 1.0.0 | MIT |
 | safe-regex-test | 1.1.0 | MIT |
 | semver | 6.3.2 | ISC |
-| semver | 7.8.6 | ISC |
 | set-function-length | 1.2.2 | MIT |
 | set-function-name | 2.0.2 | MIT |
 | set-proto | 1.0.0 | MIT |

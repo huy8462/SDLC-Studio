@@ -13,6 +13,9 @@
     },
     {
       "path": "../stages/s5"
+    },
+    {
+      "path": "../server"
     }
   ]
 }
