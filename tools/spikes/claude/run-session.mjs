@@ -143,6 +143,10 @@ function makeSanitizer(replacements) {
 
 // Dòng `system/init` liệt kê máy chủ MCP, plugin, skill, lệnh của người dùng: không đưa vào repo.
 function redactEvent(ev) {
+  // Danh sách lệnh và skill của người dùng: không đưa vào repo.
+  if (ev && ev.type === 'system' && ev.subtype === 'commands_changed') {
+    return { ...ev, commands: [] };
+  }
   if (ev && ev.type === 'system' && ev.subtype === 'init') {
     const copy = { ...ev };
     for (const key of [
@@ -324,8 +328,10 @@ function summarize(run, sanitize) {
 // ---------------------------------------------------------------------------------------------
 // Tiện ích
 // ---------------------------------------------------------------------------------------------
+// Trả đường dẫn dài: trên Windows, %TEMP% có thể ở dạng tên ngắn 8.3 (ví dụ ADMINI~1) và Claude Code
+// chặn công cụ ghi vào đường dẫn tuyệt đối có tên ngắn, đòi người duyệt tay (lần chạy 29/11/2026).
 function tmpDir(label) {
-  return fs.mkdtempSync(path.join(os.tmpdir(), `sdlc-spike-${label}-`));
+  return fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), `sdlc-spike-${label}-`)));
 }
 
 function rmrf(p) {
@@ -702,7 +708,21 @@ const scenarios = {
         stop.trigger = trigger;
         stop.before = descendants(ctl.sub.pid);
         ctl.killedByUs = true;
-        ctl.sub.kill(); // SIGTERM; trên Windows là TerminateProcess với tiến trình trực tiếp
+        if (IS_WIN) {
+          // SIGTERM không dừng được claude.exe trên Windows (lần chạy 29/11/2026): dừng cả cây tiến trình.
+          stop.method = 'taskkill /T /F';
+          try {
+            execFileSync('taskkill.exe', ['/PID', String(ctl.sub.pid), '/T', '/F'], {
+              windowsHide: true,
+              stdio: 'ignore',
+            });
+          } catch {
+            /* đã thoát */
+          }
+        } else {
+          stop.method = 'SIGTERM';
+          ctl.sub.kill();
+        }
       };
       const run = await runClaude({
         args,
@@ -760,6 +780,7 @@ const scenarios = {
       const sum = summarize(run, sanitize);
       sum.stop = {
         trigger: stop.trigger,
+        method: stop.method,
         killToExitMs: stop.at ? exitAt - stop.at : null,
         childProcessesBeforeKill: stop.before.map((p) => p.name),
         survivorsAfter2s: stop.survivors.map((p) => p.name),
