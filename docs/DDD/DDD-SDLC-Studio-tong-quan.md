@@ -5,8 +5,8 @@ Tài liệu thiết kế chi tiết (Detail Design Document)
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-SDLC-STUDIO |
-| Phiên bản | 0.3 |
-| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 cập nhật số lượng theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.4 |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 cập nhật số lượng theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.4 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -20,6 +20,7 @@ Tài liệu thiết kế chi tiết (Detail Design Document)
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
 | 0.1 | 29/11/2026 | Mục 1.2 | Yêu cầu thay đổi số 3: DDD-05 lên bản 0.2, thêm sơ đồ tuần tự của UC-15.5; tổng số sơ đồ tuần tự từ 67 lên 68. Các quy ước chung không đổi | SRS-05 bản 0.2 | 0.2 |
 | 0.2 | 29/11/2026 | Mục 7 (mã phản hồi, tệp tĩnh), mục 8 | Giao diện web hiện ERR-PRJ-06 khi không tải được dữ liệu; thông báo lỗi so với SRS sau khi bỏ phần đuôi ", kèm …"; khung prototype cho chạy mã cục bộ; DDD-00 và DDD-04 lên bản 0.2 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.3 |
+| 0.3 | 29/11/2026 | Mục 4.5 (bước 3); DDD-00 lên bản 0.3 | Ghi nguyên tử bằng đổi tên đè phải thử lại khi hệ điều hành từ chối vì tệp đang mở | Yêu cầu thay đổi số 6; phép thử TSK-004 trên máy chủ sản phẩm | 0.4 |
 
 ## 1. Mục đích, phạm vi và cách đọc
 
@@ -293,7 +294,7 @@ Mọi thao tác ghi đi qua một hàm của CMP-02: `commit(repo, {files, delet
 
 1. Lấy khóa ghi của repo: tệp `<repo>/.git/sdlc.lock` tạo bằng cờ độc quyền, ghi mã tiến trình và thời điểm. Khóa cũ hơn 60 giây mà tiến trình không còn thì bị gỡ. Chờ tối đa 30 giây rồi trả SYS-06.
 2. Kiểm cây làm việc chính: nếu tệp sắp ghi có thay đổi chưa commit do bên ngoài tạo thì trả ERR-DOC-02.
-3. Ghi từng tệp ra tệp tạm cùng thư mục rồi đổi tên đè (ghi nguyên tử).
+3. Ghi từng tệp ra tệp tạm cùng thư mục rồi đổi tên đè (ghi nguyên tử). Trên Windows, đổi tên đè lên một tệp mà tiến trình khác đang mở (kể cả chỉ mở để đọc) bị từ chối với `EPERM`, `EBUSY` hoặc `EACCES`; khi đó thử lại mỗi 50 ms, tối đa 5 giây. Hết thời gian thì xóa tệp tạm và coi là lỗi ghi của bước này. Tiến trình của SDLC Studio không giữ tệp mở lâu hơn một lần đọc (yêu cầu thay đổi số 6).
 4. `git add` đúng các tệp đó và `git commit` với tác giả là người thực hiện, người commit là "SDLC Studio".
 5. Nếu bước 3 hoặc 4 lỗi: `git checkout -- <các tệp>` để trả cây làm việc về commit đầu nhánh; trả ERR-PRJ-04.
 6. Nhả khóa.
