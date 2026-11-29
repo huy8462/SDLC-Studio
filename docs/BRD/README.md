@@ -6,16 +6,16 @@ Chủ sản phẩm đã chốt toàn bộ bộ BRD ngày 29/11/2026 ở bản 1.
 
 | Tài liệu | Nội dung | Phiên bản | Trạng thái |
 |---|---|---|---|
-| [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) | Tầm nhìn, mục tiêu BO-01 đến BO-08, phạm vi, 41 yêu cầu mức cao, 15 quyết định đã chốt, điểm mở | 1.1 | Đã duyệt; bản 1.1 theo yêu cầu thay đổi số 8, chủ sản phẩm duyệt 29/11/2026 |
-| [BRD-00](BRD-00-loi-va-nen-tang-web.md) | Lõi dùng chung và nền tảng web: dự án, tài liệu, hệ mã, truy vết, cổng, ký duyệt, xuất bản, song ngữ, yêu cầu thay đổi, kết nối Claude | 1.1 | Đã duyệt; bản 1.1 theo yêu cầu thay đổi số 8, chủ sản phẩm duyệt 29/11/2026 |
-| [BRD-01](BRD-01-nghien-cuu-thi-truong-va-brd.md) | Giai đoạn 1: nghiên cứu thị trường, sản phẩm và BRD | 1.0 | Đã duyệt |
-| [BRD-02](BRD-02-phan-tich-nghiep-vu-va-srs.md) | Giai đoạn 2: phân tích nghiệp vụ và SRS | 1.0 | Đã duyệt |
-| [BRD-03](BRD-03-danh-gia-ky-thuat-tsd-ddd.md) | Giai đoạn 3: đánh giá kỹ thuật, TSD và DDD | 1.0 | Đã duyệt |
-| [BRD-04](BRD-04-thiet-ke-ui-ux-va-prototype.md) | Giai đoạn 4: thiết kế UI/UX và prototype | 1.0 | Đã duyệt |
-| [BRD-05](BRD-05-lap-trinh.md) | Giai đoạn 5: kế hoạch triển khai chi tiết, lập trình backend, frontend, tích hợp, API, database | 1.1 | Bản 1.0 và bản 1.1 đã duyệt 29/11/2026 |
-| [BRD-06](BRD-06-kiem-thu-sit-uat.md) | Giai đoạn 6: test case, SIT và UAT | 1.0 | Đã duyệt |
-| [BRD-07](BRD-07-ha-tang-performance-pentest-go-live.md) | Giai đoạn 7: hạ tầng, performance test, pentest và go-live | 1.0 | Đã duyệt |
-| [BRD-08](BRD-08-tai-lieu-van-hanh-va-huong-dan-su-dung.md) | Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng | 1.0 | Đã duyệt |
+| [BRD tổng quan](BRD-SDLC-Studio-tong-quan.vi.md) | Tầm nhìn, mục tiêu BO-01 đến BO-08, phạm vi, 41 yêu cầu mức cao, 15 quyết định đã chốt, điểm mở | 1.1 | Đã duyệt; bản 1.1 theo yêu cầu thay đổi số 8, chủ sản phẩm duyệt 29/11/2026 |
+| [BRD-00](BRD-00-loi-va-nen-tang-web.vi.md) | Lõi dùng chung và nền tảng web: dự án, tài liệu, hệ mã, truy vết, cổng, ký duyệt, xuất bản, song ngữ, yêu cầu thay đổi, kết nối Claude | 1.1 | Đã duyệt; bản 1.1 theo yêu cầu thay đổi số 8, chủ sản phẩm duyệt 29/11/2026 |
+| [BRD-01](BRD-01-nghien-cuu-thi-truong-va-brd.vi.md) | Giai đoạn 1: nghiên cứu thị trường, sản phẩm và BRD | 1.0 | Đã duyệt |
+| [BRD-02](BRD-02-phan-tich-nghiep-vu-va-srs.vi.md) | Giai đoạn 2: phân tích nghiệp vụ và SRS | 1.0 | Đã duyệt |
+| [BRD-03](BRD-03-danh-gia-ky-thuat-tsd-ddd.vi.md) | Giai đoạn 3: đánh giá kỹ thuật, TSD và DDD | 1.0 | Đã duyệt |
+| [BRD-04](BRD-04-thiet-ke-ui-ux-va-prototype.vi.md) | Giai đoạn 4: thiết kế UI/UX và prototype | 1.0 | Đã duyệt |
+| [BRD-05](BRD-05-lap-trinh.vi.md) | Giai đoạn 5: kế hoạch triển khai chi tiết, lập trình backend, frontend, tích hợp, API, database | 1.1 | Bản 1.0 và bản 1.1 đã duyệt 29/11/2026 |
+| [BRD-06](BRD-06-kiem-thu-sit-uat.vi.md) | Giai đoạn 6: test case, SIT và UAT | 1.0 | Đã duyệt |
+| [BRD-07](BRD-07-ha-tang-performance-pentest-go-live.vi.md) | Giai đoạn 7: hạ tầng, performance test, pentest và go-live | 1.0 | Đã duyệt |
+| [BRD-08](BRD-08-tai-lieu-van-hanh-va-huong-dan-su-dung.vi.md) | Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng | 1.0 | Đã duyệt |
 
 ## Cấu trúc chung của một BRD chi tiết
 
