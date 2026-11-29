@@ -1,2 +1,5 @@
-// Gói rỗng, dựng ở TSK-001. Nội dung được thêm ở các TSK sau theo kế hoạch đợt.
-export {};
+/**
+ * Lối vào của gói `@sdlc-studio/web` cho công cụ: chỉ xuất kiểu dữ liệu sinh từ openapi.yaml.
+ * Ứng dụng chạy trên trình duyệt bắt đầu ở `main.tsx` và được build bằng Vite thành `dist/`.
+ */
+export type { components, operations, paths } from './api/schema.js';

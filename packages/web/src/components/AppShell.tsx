@@ -1,0 +1,190 @@
+/**
+ * Khung trang theo prototype giai đoạn 4: thanh trên (logo về danh sách dự án, dự án đang mở,
+ * người dùng, đổi ngôn ngữ) và thanh điều hướng của dự án ở các màn hình trong một dự án.
+ *
+ * Thanh điều hướng chỉ liệt kê màn hình đã có ở bản đang chạy; màn hình của các mốc sau được thêm
+ * vào đây khi làm.
+ */
+import { Button } from '@mantine/core';
+import { useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link, NavLink, useLocation } from 'react-router';
+
+import type { DataStateName } from './DataState.js';
+import { changeLanguage, type Language } from '../i18n.js';
+
+export interface ShellUser {
+  readonly displayName: string;
+}
+
+export interface ShellProject {
+  readonly code: string;
+  readonly name?: string;
+}
+
+function initials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const letters = parts.length > 1 ? [parts[0], parts.at(-1)] : [parts[0]];
+  return letters
+    .map((p) => (p ?? '').charAt(0))
+    .join('')
+    .toUpperCase();
+}
+
+export function BrandMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect className="dg-box" x="2" y="2" width="20" height="20" rx="5" strokeWidth="0" />
+      <path className="dg-line" d="M7 8h10M7 12h6M7 16h8" strokeWidth="2" strokeLinecap="round" />
+      <circle className="dg-head" cx="17.5" cy="15.5" r="2.5" />
+    </svg>
+  );
+}
+
+export function LanguageToggle() {
+  const { t, i18n } = useTranslation();
+  const next: Language = i18n.language === 'en' ? 'vi' : 'en';
+  return (
+    <Button
+      size="compact-sm"
+      variant="default"
+      title={t('app.langToggleTitle')}
+      aria-label={t('app.langToggleTitle')}
+      onClick={() => void changeLanguage(i18n, next)}
+    >
+      {t('app.langToggle')}
+    </Button>
+  );
+}
+
+function ProjectNav({ project }: { readonly project: ShellProject }) {
+  const { t } = useTranslation();
+  const base = `/p/${encodeURIComponent(project.code)}`;
+  return (
+    <nav className="nav" aria-label={t('nav.label')}>
+      <h2>{t('nav.project')}</h2>
+      <ul>
+        <li>
+          <NavLink to={base} end>
+            <span>{t('nav.overview')}</span>
+          </NavLink>
+        </li>
+      </ul>
+      <h2>{t('nav.config')}</h2>
+      <ul>
+        <li>
+          <NavLink to={`${base}/settings`} end>
+            <span>{t('nav.settings')}</span>
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to={`${base}/settings/users`} end>
+            <span>{t('nav.users')}</span>
+          </NavLink>
+        </li>
+      </ul>
+    </nav>
+  );
+}
+
+export interface AppShellProps {
+  readonly user?: ShellUser | undefined;
+  readonly project?: ShellProject | undefined;
+  readonly children: ReactNode;
+}
+
+export function AppShell({ user, project, children }: AppShellProps) {
+  const { t } = useTranslation();
+  const [navOpen, setNavOpen] = useState(false);
+  const location = useLocation();
+  const [navPath, setNavPath] = useState(location.pathname);
+  if (navPath !== location.pathname) {
+    // Đổi màn hình thì đóng thanh điều hướng trên điện thoại.
+    setNavPath(location.pathname);
+    setNavOpen(false);
+  }
+  return (
+    <>
+      <header className="hdr">
+        {project ? (
+          <Button
+            className="burger"
+            size="compact-sm"
+            variant="default"
+            aria-expanded={navOpen}
+            aria-controls="project-nav"
+            onClick={() => setNavOpen((o) => !o)}
+          >
+            {t('app.menu')}
+          </Button>
+        ) : null}
+        <Link className="brand" to="/projects" aria-label={t('app.brandLabel')}>
+          <BrandMark />
+          <span>{t('app.name')}</span>
+        </Link>
+        {project ? (
+          <Link className="proj" to={`/p/${encodeURIComponent(project.code)}`}>
+            <span className="code">{project.code}</span>
+            {project.name ? <span>{project.name}</span> : null}
+          </Link>
+        ) : null}
+        <span className="grow" />
+        {user ? (
+          <span className="user">
+            <span className="avatar" aria-hidden="true">
+              {initials(user.displayName)}
+            </span>
+            <span className="uname">
+              {user.displayName} · <span className="dim">{t('app.allRoles')}</span>
+            </span>
+          </span>
+        ) : null}
+        <LanguageToggle />
+      </header>
+      <div className={project ? 'app' : 'app bare'} data-nav-open={navOpen ? 'true' : 'false'}>
+        {project ? (
+          <div id="project-nav" className="nav-wrap">
+            <ProjectNav project={project} />
+          </div>
+        ) : null}
+        {children}
+      </div>
+    </>
+  );
+}
+
+export interface ScreenProps {
+  readonly scr: string;
+  readonly state: DataStateName;
+  readonly narrow?: boolean;
+  readonly children: ReactNode;
+}
+
+/** Phần tử gốc của một màn hình: `data-scr` cho kiểm thử giao diện và chụp ảnh (DDD-00 5.16). */
+export function Screen({ scr, state, narrow = false, children }: ScreenProps) {
+  return (
+    <main data-scr={scr} data-state={state} className={narrow ? 'narrow' : undefined}>
+      <div className="inner">{children}</div>
+    </main>
+  );
+}
+
+export interface PageHeaderProps {
+  readonly title: string;
+  readonly sub?: ReactNode;
+  readonly crumbs?: ReactNode;
+  readonly actions?: ReactNode;
+}
+
+export function PageHeader({ title, sub, crumbs, actions }: PageHeaderProps) {
+  return (
+    <div className="ph">
+      <div>
+        {crumbs ? <div className="crumbs">{crumbs}</div> : null}
+        <h1>{title}</h1>
+        {sub ? <p className="sub">{sub}</p> : null}
+      </div>
+      {actions ? <div className="row">{actions}</div> : null}
+    </div>
+  );
+}

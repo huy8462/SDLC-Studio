@@ -11,3 +11,7 @@ package-lock.json
 # Dữ liệu ghi từ lần chạy thật của phép thử và dữ liệu phát lại: giữ nguyên dạng
 tools/spikes/**/results/
 **/__fixtures__/
+# Tệp sinh của giao diện web (tools/dev/tokens-to-theme.mjs, gen-web-api.mjs, web-locales.mjs)
+packages/web/src/**/*.generated.*
+packages/web/src/api/schema.d.ts
+packages/web/src/locales/en.json

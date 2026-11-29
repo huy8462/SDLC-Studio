@@ -12,7 +12,7 @@ export default defineConfig({
     resolve: { conditions: ['sdlc-source'] },
   },
   test: {
-    include: ['packages/**/*.test.ts', 'tools/**/*.test.{ts,mjs}'],
+    include: ['packages/**/*.test.{ts,tsx}', 'tools/**/*.test.{ts,mjs}'],
     exclude: ['**/node_modules/**', '**/dist/**'],
     environment: 'node',
     // Kiểm thử tích hợp gọi git nhiều lần; trên Windows mỗi lệnh git chậm hơn hẳn, và khi chạy cả

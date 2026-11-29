@@ -1,0 +1,268 @@
+{
+  "app": {
+    "name": "SDLC Studio",
+    "brandLabel": "SDLC Studio, back to the project list",
+    "langToggle": "VI / EN",
+    "langToggleTitle": "Change interface language",
+    "menu": "Menu",
+    "allRoles": "All roles assigned",
+    "notFound": "Page not found",
+    "backToProjects": "Back to the project list"
+  },
+  "session": {
+    "noSessionTitle": "No session yet",
+    "noSessionBody": "Open the address with the start-up code that sdlc serve printed.",
+    "exchangeFailed": "Could not exchange the start-up code. Run sdlc serve again."
+  },
+  "nav": {
+    "label": "Project navigation",
+    "project": "Project",
+    "overview": "Project overview",
+    "config": "Settings",
+    "settings": "Project settings",
+    "users": "Users and roles"
+  },
+  "state": {
+    "loading": "Loading data",
+    "retry": "Retry",
+    "resolution": "Resolution",
+    "saved": "Saved"
+  },
+  "errors": {
+    "ERR-PRJ-01": {
+      "message": "The project code is already in use",
+      "action": "Enter another code"
+    },
+    "ERR-PRJ-02": {
+      "message": "The folder is not a git repo",
+      "action": "Run git init in the folder or choose another folder"
+    },
+    "ERR-PRJ-03": {
+      "message": "This repo is already tied to another project",
+      "action": "Choose another repo"
+    },
+    "ERR-PRJ-04": {
+      "message": "Could not write to the repo folder",
+      "action": "Check write permission on the folder"
+    },
+    "ERR-PRJ-05": {
+      "message": "You do not have permission to perform this action",
+      "action": "Contact the Project admin"
+    },
+    "ERR-PRJ-06": {
+      "message": "Could not load data",
+      "action": "Click \"Retry\"; if it still fails, check that the SDLC Studio server is running"
+    },
+    "ERR-DOC-02": {
+      "message": "The document has changed since you opened it",
+      "action": "Reload, review the differences, then edit again"
+    },
+    "SYS-02": {
+      "message": "The submitted data is not in the expected format",
+      "action": "Check the highlighted fields"
+    }
+  },
+  "lang": {
+    "vi": "Vietnamese",
+    "en": "English"
+  },
+  "sourceLang": {
+    "vi": "Vietnamese",
+    "en": "English"
+  },
+  "risk": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High"
+  },
+  "pack": {
+    "default": "General software"
+  },
+  "stage": {
+    "1": "Market and BRD",
+    "2": "Business and SRS",
+    "3": "Engineering: TSD, DDD",
+    "4": "UI/UX and prototype",
+    "5": "Development",
+    "6": "SIT and UAT testing",
+    "7": "Infrastructure and go-live",
+    "8": "Operations and guide",
+    "numbered": "{{n}}. {{name}}",
+    "label": "Stage {{n}}"
+  },
+  "gate": {
+    "not_open": "Not open",
+    "drafting": "Drafting",
+    "check_failed": "Machine check failed",
+    "awaiting_sign": "Awaiting sign-off",
+    "signed": "Signed",
+    "reopened": "Reopened",
+    "label": "Gate {{n}}"
+  },
+  "permission": {
+    "admin": "Project admin",
+    "author": "Author",
+    "signer": "Signer",
+    "viewer": "Viewer"
+  },
+  "setup": {
+    "title": "First-time setup",
+    "sub": "SDLC Studio runs on your machine. Create a local user so your name is recorded in sign-off records and change history.",
+    "card": "Local user",
+    "displayName": "Display name",
+    "displayNameHint": "1 to 100 characters. This name appears in sign-off records.",
+    "displayNameError": "Enter 1 to 100 characters.",
+    "email": "Email",
+    "emailHint": "Optional. Used as the commit author; if empty, the user name with @localhost is used.",
+    "emailError": "Enter it as name@domain, 3 to 254 characters.",
+    "uiLanguage": "Interface language",
+    "uiLanguageHint": "Can be changed at any time in the top bar.",
+    "localTitle": "Data stays on this machine",
+    "localBody": "The web server only accepts connections from the machine it is installed on. No online account is created.",
+    "submit": "Start",
+    "doctorTitle": "Tool check",
+    "doctorSub": "External tools that SDLC Studio needs, as in the sdlc doctor command.",
+    "doctorTool": "Tool",
+    "doctorFound": "Version found",
+    "doctorRequired": "Version required",
+    "doctorMandatory": "Required",
+    "doctorResult": "Result",
+    "doctorNote": "Notes",
+    "yes": "Yes",
+    "no": "No",
+    "pass": "Passed",
+    "fail": "Failed",
+    "doctorItem": {
+      "node": "Node.js",
+      "git": "git",
+      "claude_code": "Claude Code",
+      "chromium": "Chromium",
+      "data_dir": "Data folder",
+      "secret_store": "Secret store"
+    }
+  },
+  "projects": {
+    "title": "Project list",
+    "sub": "Each project is tied to one git repo. The status below is read from the repo.",
+    "create": "Create project",
+    "colCode": "Project code",
+    "colName": "Project name",
+    "colStage": "Current stage",
+    "colGate": "Current gate",
+    "caption": "Projects on this machine: {{count}}",
+    "emptyTitle": "No projects yet",
+    "emptyBody": "A project is tied to a git repo on this machine. Create your first project to start stage 1."
+  },
+  "create": {
+    "title": "Create project",
+    "sub": "The project stores all documents, sign-off records and configuration in the git repo you choose.",
+    "card": "Project information",
+    "code": "Project code",
+    "codeHint": "3 to 20 characters: uppercase letters, digits, hyphens.",
+    "name": "Project name",
+    "nameHint": "1 to 100 characters.",
+    "description": "Description",
+    "descriptionHint": "Up to 1,000 characters.",
+    "repoPath": "Repo path",
+    "repoPathHint": "The folder must be a git repo that is not tied to another project.",
+    "repoPathError": "Enter the repo folder path.",
+    "domainPack": "Domain pack",
+    "domainPackHint": "Cannot be changed after creation.",
+    "sourceLanguage": "Source language",
+    "riskLevel": "Risk level",
+    "riskLevelHint": "Before Phase 4 this field is for the record only.",
+    "submit": "Create project",
+    "cancel": "Cancel"
+  },
+  "overview": {
+    "title": "Project overview",
+    "sub": "{{code}} · branch {{branch}}",
+    "trace": "Traceability rate",
+    "traceHint": "{{covered}} of {{total}} codes are linked to the level below",
+    "openCr": "Open CRs",
+    "openCrHint": "{{new}} new, {{approved}} approved, {{inProgress}} in progress",
+    "gatesSigned": "Gates signed",
+    "stagesTitle": "8 stages and gate status",
+    "coverageTitle": "Traceability rate by level",
+    "colUpper": "Upper level",
+    "colLower": "Lower level",
+    "colCovered": "Linked",
+    "colTotal": "Total codes",
+    "colPercent": "Rate",
+    "emptyTitle": "The project has no documents yet",
+    "emptyBody": "Stage 1 is open. Fill in the idea brief so the agent can start market research."
+  },
+  "settings": {
+    "title": "Project settings",
+    "sub": "Changes take effect immediately, with no restart. Each save is a commit and leaves a trail.",
+    "save": "Save configuration",
+    "general": "General information",
+    "code": "Project code",
+    "domainPack": "Domain pack",
+    "mainBranch": "Main branch",
+    "name": "Project name",
+    "nameError": "Enter 1 to 100 characters.",
+    "riskLevel": "Risk level",
+    "riskLevelHint": "From Phase 4, the risk level decides the number of gates and signing roles.",
+    "description": "Description",
+    "descriptionError": "Up to 1,000 characters.",
+    "gates": "Signing role for each gate",
+    "colGate": "Gate",
+    "colSignRoles": "Signing roles",
+    "gateRoles": "Signing roles for gate {{n}}",
+    "gateRolesError": "At least 1 signing role is needed; each role name is 1 to 50 characters, separated by commas.",
+    "params": "Parameters",
+    "maxDataAgeDays": "Maximum age of figures in days",
+    "maxDataAgeDaysHint": "Market figures older than this many days are flagged (BR-S1-05).",
+    "maxDataAgeDaysError": "Enter a whole number from 1 to 3,650.",
+    "saved": "Project settings saved.",
+    "audit": "Audit trail",
+    "auditSub": "Actions that changed the project's settings, roles and sign-offs.",
+    "colAt": "Time",
+    "colUser": "Performed by",
+    "colAction": "Action",
+    "colTarget": "Target",
+    "colResult": "Result",
+    "colOld": "Old value",
+    "colNew": "New value",
+    "auditEmpty": "No audit records yet.",
+    "auditResult": {
+      "ok": "Done",
+      "denied": "Denied"
+    },
+    "auditAction": {
+      "sign": "Sign off",
+      "return": "Return",
+      "cr_approve": "Approve CR",
+      "cr_reject": "Reject CR",
+      "project_config": "Change project settings",
+      "roles": "Assign roles",
+      "connection": "Change Claude connection"
+    }
+  },
+  "users": {
+    "title": "Users and roles",
+    "sub": "The system permission decides which actions are allowed. The signing role decides which gates the person can sign.",
+    "add": "Add user",
+    "localTitle": "This installation has one local user",
+    "localBody": "Other users only exist so their names can be assigned to signing roles. Multi-user sign-in comes in a later phase.",
+    "colUser": "User",
+    "colPermissions": "System permissions",
+    "colSignRoles": "Signing roles",
+    "colStatus": "Status",
+    "permissions": "System permissions of {{name}}",
+    "permissionsError": "Choose at least 1 permission.",
+    "signRoles": "Signing roles of {{name}}",
+    "inUse": "In use",
+    "nameOnly": "Name only",
+    "save": "Save changes",
+    "saved": "Roles saved.",
+    "emptyTitle": "No users yet",
+    "emptyBody": "The local user is created during first-time setup.",
+    "addTitle": "Add user",
+    "addName": "Display name",
+    "addEmail": "Email",
+    "addSubmit": "Add",
+    "addCancel": "Cancel"
+  }
+}
