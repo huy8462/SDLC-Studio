@@ -25,5 +25,5 @@ steps:
   verify: 'Test: sau khi lưu, ô khóa hiện `••••` kèm 4 ký tự cuối; kết quả kiểm tra hiện đúng thông báo của ERR-AIC-01, 02, 03, 05'
 doneCriteria: Lưu và kiểm tra kết nối bằng cả hai cách trên web; ô khóa API sau khi lưu chỉ hiện 4 ký tự cuối. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

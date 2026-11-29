@@ -40,5 +40,5 @@ steps:
   verify: Đọc rồi ghi lại một tệp mẫu cho kết quả giống từng byte
 doneCriteria: Mọi mã ERR của SRS-00 dùng ở Pha 0 và 8 mã SYS có thông báo ở hai ngôn ngữ; test so khóa hai tệp đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

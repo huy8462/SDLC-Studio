@@ -45,5 +45,5 @@ steps:
   verify: Test đạt, hoặc danh sách tệp không đọc được được ghi lại để TSK-012 xử lý bằng `sdlc migrate`
 doneCriteria: '`parseDocument` đọc được 100 % tệp `.md` hiện có trong `docs/` của repo SDLC-Studio mà không trả ERR-TRC-01. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

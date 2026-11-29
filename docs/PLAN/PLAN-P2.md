@@ -485,4 +485,4 @@ Không có.
 
 | Số bản | Ngày | Lý do | Người duyệt | TSK thay đổi |
 |---|---|---|---|---|
-| 1 | 29/11/2026 | Lập lần đầu | (chờ chủ sản phẩm ký) | TSK-090 đến TSK-111 |
+| 1 | 29/11/2026 | Lập lần đầu | (chưa duyệt) | TSK-090 đến TSK-111 |

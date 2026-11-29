@@ -42,5 +42,5 @@ steps:
   verify: 'Test: hai tệp ngôn ngữ cùng tập khóa; đổi ngôn ngữ đổi toàn bộ chuỗi của khung trang'
 doneCriteria: Trang khung chạy với máy chủ thật, đổi được ngôn ngữ, lỗi tải dữ liệu hiện ERR-PRJ-06 kèm nút 'Thử lại'. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

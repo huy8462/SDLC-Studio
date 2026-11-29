@@ -40,5 +40,5 @@ steps:
   verify: 'Test tích hợp với repo tạm: ghi tạo 1 commit; đọc lại đúng; `schemaVersion` 99 trả SYS-08'
 doneCriteria: Đọc, ghi `project.yaml` và `users.yaml` qua lược đồ; tệp sai lược đồ bị từ chối kèm tên trường. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

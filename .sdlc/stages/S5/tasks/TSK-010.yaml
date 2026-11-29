@@ -38,5 +38,5 @@ steps:
   verify: Hai lần chạy cho hai chuỗi JSON giống từng byte
 doneCriteria: Trên dự án mẫu có cài sẵn 1 mã trùng, 1 mã mồ côi, 1 tham chiếu tới mã không tồn tại, hàm báo đúng 3 vi phạm kèm vị trí; hai lần chạy cho kết quả giống từng byte. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

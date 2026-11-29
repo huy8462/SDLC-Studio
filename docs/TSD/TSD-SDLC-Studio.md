@@ -5,7 +5,7 @@ Tài liệu đặc tả kỹ thuật (Technical Specification Document)
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | TSD-SDLC-STUDIO |
-| Phiên bản | 0.4 |
+| Phiên bản | 0.5 |
 | Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.4 ghi nhận chủ sản phẩm chốt ngày 29/11/2026 Open item 33 |
 | Ngày lập | 29/11/2026 |
 | Chủ sản phẩm | Huy |
@@ -22,6 +22,7 @@ Tài liệu đặc tả kỹ thuật (Technical Specification Document)
 | 0.1 | 29/11/2026 | Mục 6 (CMP-25), 8.1, 11, 12.2, 14; sổ ADR (ADR-023); bảng gán yêu cầu | Yêu cầu thay đổi số 3: CMP-25 nhận thêm kế hoạch triển khai chi tiết, bảng phủ thiết kế, bản sửa đổi kế hoạch; thêm ADR-023; gán FR-S5-18 đến FR-S5-23 vào CMP-25; số FR từ 213 lên 219; ghi Open item 58. Kiến trúc và 28 thành phần không đổi | SRS-05 bản 0.2 | 0.2 |
 | 0.2 | 29/11/2026 | Mục 8 (Mantine), mục 11, mục 12.2 (Open item 54) | Đóng Open item 54: chủ sản phẩm xác nhận Mantine; ghi nhận yêu cầu thay đổi số 4 trên SRS và DDD | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.3 |
 | 0.3 | 29/11/2026 | Mục 12.1 | Open item 33 đã được chủ sản phẩm chốt | Chủ sản phẩm chốt Open item 33, 34, 35 ngày 29/11/2026 | 0.4 |
+| 0.4 | 29/11/2026 | Mục 2 (dòng 4), mục 6 (CMP-01, CMP-09) | Yêu cầu thay đổi số 5: chốt giấy phép Apache-2.0 (đóng Open item 16); đổi tên gói mã nguồn của CMP-01 thành `packages/core/docstore` và của CMP-09 thành `packages/core/i18n` cho khớp mục 4.1 của DDD tổng quan | Chủ sản phẩm đồng ý các đề xuất ở mục 12 của kế hoạch triển khai khi ký ngày 29/11/2026 | 0.5 |
 
 ## Cách đọc tài liệu
 
@@ -72,7 +73,7 @@ Theo FR-S3-01, mỗi ràng buộc thuộc một trong ba loại. Nguồn là quy
 | 1 | Bắt buộc dùng | Mô hình AI Claude | Các mô hình trong danh sách do người dùng cấu hình | Quyết định 9; NFR-01 |
 | 2 | Bắt buộc dùng | Git cục bộ | 2.40 trở lên | Quyết định 17; GD-07; API-02 |
 | 3 | Bắt buộc dùng | Giao diện web chạy trên trình duyệt | Chrome, Edge, Firefox, hai phiên bản mới nhất | Quyết định 2; NFR-17 |
-| 4 | Bắt buộc dùng | Giấy phép mã nguồn mở cho toàn bộ sản phẩm | Apache-2.0 (chờ xác nhận, Open item 16) | Quyết định 5; NFR-08 |
+| 4 | Bắt buộc dùng | Giấy phép mã nguồn mở cho toàn bộ sản phẩm | Apache-2.0 (chủ sản phẩm chốt ngày 29/11/2026, Open item 16 đã đóng) | Quyết định 5; NFR-08 |
 | 5 | Không được dùng | Mô hình AI của nhà cung cấp khác Anthropic | | Quyết định 9 |
 | 6 | Không được dùng | Dịch vụ do dự án SDLC Studio vận hành mà bản cài đặt phải gọi tới | | NFR-03; không vận hành SaaS |
 | 7 | Không được dùng | Thư viện liên kết có giấy phép ngoài danh sách ở ADR-022 | | NFR-07 |
@@ -270,7 +271,7 @@ Loại theo SRS-03 mục 6: nghiệp vụ, hoặc hạ tầng dùng chung (có A
 <!-- sdlc:table declares=CMP -->
 | Mã | Tên | Trách nhiệm | Loại | Gói mã nguồn | ADR | Pha đầu tiên |
 |---|---|---|---|---|---|---|
-| CMP-01 | Kho tài liệu | Đọc, phân tích và ghi tệp nguồn; mô hình tài liệu theo mục; cấp mã; phiên bản và bảng ghi nhận thay đổi; so sánh phiên bản; nhận biết trạng thái thông tin và điểm mở | Nghiệp vụ | `packages/core/docs` | ADR-003, ADR-004 | 0 |
+| CMP-01 | Kho tài liệu | Đọc, phân tích và ghi tệp nguồn; mô hình tài liệu theo mục; cấp mã; phiên bản và bảng ghi nhận thay đổi; so sánh phiên bản; nhận biết trạng thái thông tin và điểm mở | Nghiệp vụ | `packages/core/docstore` | ADR-003, ADR-004 | 0 |
 | CMP-02 | Cổng git | Mọi lệnh git: kiểm tra repo, đọc tệp tại commit, commit, lịch sử, khác biệt, cây làm việc phụ, khóa ghi theo repo | Hạ tầng dùng chung | `packages/core/git` | ADR-005 | 0 |
 | CMP-03 | Chỉ mục và kiểm tra truy vết | Lập chỉ mục mã, tham chiếu, liên kết; 4 loại vi phạm; tỷ lệ phủ; ma trận; tra cứu theo mã; duyệt chuỗi truy vết hai chiều | Nghiệp vụ | `packages/core/trace` | ADR-003, ADR-011 | 0 |
 | CMP-04 | Bộ máy cổng | Sổ đăng ký CHK; chạy CHK; lần nộp; trạng thái cổng và tài liệu; điểm gắn cờ; hồ sơ ký; hiệu lực chữ ký; mở giai đoạn | Nghiệp vụ | `packages/core/gate` | ADR-011 | 1 |
@@ -278,7 +279,7 @@ Loại theo SRS-03 mục 6: nghiệp vụ, hoặc hạ tầng dùng chung (có A
 | CMP-06 | Bộ điều phối tác tử | Lập đầu vào của phiên; cây làm việc của lần chạy; chạy, theo dõi, dừng; kiểm phạm vi ghi; commit từng đơn vị; bản ghi lần chạy và lượng sử dụng | Nghiệp vụ | `packages/core/agent` | ADR-008 | 0 |
 | CMP-07 | Bộ nối Claude | Kiểm tra kết nối; danh sách mô hình cho phép; chạy Claude Code; chuẩn hóa luồng diễn biến; gọi lại khi lỗi tạm thời | Hạ tầng dùng chung | `packages/core/claude` | ADR-006, ADR-007 | 0 |
 | CMP-08 | Trình xuất bản | Mô hình tài liệu trung gian; sinh DOCX, XLSX, HTML; nhãn "Bản nháp"; trang đầu; gói tệp nén | Nghiệp vụ | `packages/core/publish` | ADR-012 | 1 |
-| CMP-09 | Song ngữ và gói miền | Cặp bản gốc, bản dịch; đánh dấu "chưa cập nhật"; nạp gói miền: template, bảng thuật ngữ, danh mục từ mơ hồ, CHK bổ sung | Nghiệp vụ | `packages/core/locale` | ADR-019 | 1 |
+| CMP-09 | Song ngữ và gói miền | Cặp bản gốc, bản dịch; đánh dấu "chưa cập nhật"; nạp gói miền: template, bảng thuật ngữ, danh mục từ mơ hồ, CHK bổ sung | Nghiệp vụ | `packages/core/i18n` | ADR-019 | 1 |
 | CMP-10 | Quản lý thay đổi | CR; danh sách tác động; duyệt, từ chối; mở lại cổng; theo dõi và đóng CR | Nghiệp vụ | `packages/core/change` | ADR-004 | 1 |
 | CMP-11 | Báo cáo | Tổng quan dự án; tỷ lệ qua cổng lần đầu; thời gian, lượng sử dụng, chi phí | Nghiệp vụ | `packages/core/report` | ADR-004 | 0 |
 | CMP-12 | Bộ đề đánh giá | Nạp dự án mẫu, đáp án, lỗi cài sẵn; chạy; chấm; lưu và so sánh kết quả | Nghiệp vụ | `packages/core/eval` | ADR-011 | 0 |

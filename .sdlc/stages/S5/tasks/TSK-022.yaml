@@ -55,5 +55,5 @@ steps:
   verify: Test so byte đạt trên dự án mẫu cài 3 lỗi
 doneCriteria: Phản hồi của `checkTrace` giống từng byte với `sdlc check --format json` trên cùng commit (tiêu chí chấp nhận 2). Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

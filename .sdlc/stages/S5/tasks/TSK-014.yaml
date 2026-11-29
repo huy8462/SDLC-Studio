@@ -40,5 +40,5 @@ steps:
   verify: Test lọc theo khoảng thời gian trả đúng số dòng
 doneCriteria: Mỗi thao tác ghi của Pha 0 thêm một dòng vào `.sdlc/audit/<năm>-<tháng>.jsonl` trong chính commit của thao tác; không dòng nhật ký nào chứa giá trị bí mật. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

@@ -28,5 +28,5 @@ steps:
   verify: Test hợp đồng; test quét phản hồi và nhật ký không có chuỗi khóa đã nhập
 doneCriteria: Ba điểm cuối qua test hợp đồng; không phản hồi nào chứa khóa API. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

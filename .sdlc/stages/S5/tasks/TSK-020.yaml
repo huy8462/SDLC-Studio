@@ -31,5 +31,5 @@ steps:
   verify: Test bốn trạng thái dữ liệu; so ảnh chụp với prototype SCR-01, SCR-02 ở hai khung nhìn
 doneCriteria: Hai màn hình khớp prototype ở 1440 × 900 và 390 × 844, đủ bốn trạng thái dữ liệu, 0 vi phạm axe mức nghiêm trọng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

@@ -43,5 +43,5 @@ steps:
   verify: Sửa tên dự án rồi tải lại trang thấy tên mới và một dòng lưu vết; mã dự án và đường dẫn ở dạng chỉ đọc
 doneCriteria: Tạo dự án mẫu trên web trong tối đa 5 bước nhập liệu (tiêu chí chấp nhận 1); thông báo lỗi ERR-PRJ-01 đến 04 hiện đúng trường. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

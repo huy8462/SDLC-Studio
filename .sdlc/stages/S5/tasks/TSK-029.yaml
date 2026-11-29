@@ -40,5 +40,5 @@ steps:
   verify: Test hợp đồng đạt
 doneCriteria: '`sdlc eval evals` in tỷ lệ lỗi cài sẵn được phát hiện là 100,0 % cho phần truy vết và lưu `results/<runId>.yaml`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

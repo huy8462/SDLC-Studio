@@ -36,5 +36,5 @@ steps:
   verify: Test đạt; thêm thử chuỗi `claude-` vào một skill làm test đỏ
 doneCriteria: Thư mục skill của giai đoạn 2 có trong repo, không còn template ngân hàng nội bộ; test quét tên mô hình và tài liệu nội bộ đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

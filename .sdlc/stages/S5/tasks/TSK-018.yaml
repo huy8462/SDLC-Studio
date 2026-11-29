@@ -49,5 +49,5 @@ steps:
   verify: 'Test: dự án mẫu trả đủ 8 giai đoạn; tỷ lệ truy vết khớp `coverage` của CMP-03'
 doneCriteria: 10 điểm cuối qua test hợp đồng; tạo dự án qua HTTP cho cùng kết quả với gọi hàm lõi. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

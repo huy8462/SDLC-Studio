@@ -56,5 +56,5 @@ steps:
   verify: Test bằng bản giả cho đủ 5 giá trị `outcome`; chạy thật trên máy chủ sản phẩm cho `ok` ở cả hai cách kết nối
 doneCriteria: 'Tiêu chí chấp nhận 7 của SRS-00: kiểm tra kết nối đạt bằng thuê bao và bằng khóa API trên máy chủ sản phẩm; khóa API chỉ nằm ở kho bí mật. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

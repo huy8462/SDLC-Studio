@@ -52,5 +52,5 @@ steps:
   verify: 'Test: gán vai trò ký cho người dùng cục bộ rồi đọc lại đúng'
 doneCriteria: 'Tiêu chí chấp nhận 1 của SRS-00 đạt ở mức hàm: tạo dự án trên repo trống sinh đúng cây thư mục mục 6.2 trong 1 commit. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

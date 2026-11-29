@@ -1100,4 +1100,4 @@ Không có.
 
 | Số bản | Ngày | Lý do | Người duyệt | TSK thay đổi |
 |---|---|---|---|---|
-| 1 | 29/11/2026 | Lập lần đầu | (chờ chủ sản phẩm ký) | TSK-034 đến TSK-089 |
+| 1 | 29/11/2026 | Lập lần đầu | (chưa duyệt) | TSK-034 đến TSK-089 |

@@ -41,5 +41,5 @@ steps:
   verify: 'Test ghi mã BR-COR-05: sau khi bỏ, `allocateCode` không trả lại mã đó; mục vẫn còn trong tệp với ghi chú'
 doneCriteria: Ba hàm `saveSection`, `allocateCode`, `retireItem` đạt test tích hợp; mã đã bỏ không được cấp lại. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

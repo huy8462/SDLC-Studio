@@ -48,5 +48,5 @@ steps:
   verify: '`npm run licenses` đạt và sinh danh mục có tên, phiên bản, giấy phép của 100 % thư viện'
 doneCriteria: '`npm ci && npm run build && npm test && npm run lint` đạt trên máy chủ sản phẩm; `npx sdlc --version` in số phiên bản. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

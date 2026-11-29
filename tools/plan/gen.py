@@ -289,16 +289,18 @@ def dump(obj):
 
 def gen_sdlc(m, b, baseline, check):
     spec = m.batches[b]
-    plan = dict(batch=b, frCodes=m.batch_frs(b), defCodes=[], version=1, status='draft',
+    plan = dict(batch=b, frCodes=m.batch_frs(b), defCodes=[], version=1, status='approved' if spec.get('approved') else 'draft',
                 approach=spec['approach'].strip(), buildOrder=spec['buildOrder'],
                 milestones=[ms_label(spec, x['id']) for x in spec['milestones']],
                 risks=spec['risks'].strip(), baselineCommit=baseline,
                 deferred=[dict(ref=d['ref'], reason=d['reason']) for d in spec.get('deferred', [])], revisions=[])
+    if spec.get('approved'):
+        plan['approvedBy'] = spec['approved']['by']; plan['approvedAt'] = spec['approved']['at']
     write(f'.sdlc/stages/S5/plans/{b}.yaml', '# WorkPlan theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py từ tools/plan/spec; không sửa tay.\n' + dump(plan), check)
     for t in [t for t in m.tasks.values() if t['batch'] == b]:
         task = dict(code=t['code'], batch=b, description=desc_text(t), layer=t['layer'], milestone=ms_label(spec, t['ms']),
                     cmp=t['cmp'], frCodes=t['frCodes'], defCodes=[], designRefs=t['designRefs'], dependsOn=t['dependsOn'],
-                    steps=t['steps'], doneCriteria=done_text(t), needsReview=False, status='new', returnCount=0)
+                    steps=t['steps'], doneCriteria=done_text(t), needsReview=False, status='ready' if spec.get('approved') else 'new', returnCount=0)
         write(f'.sdlc/stages/S5/tasks/{t["code"]}.yaml', '# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.\n' + dump(task), check)
 
 
@@ -319,7 +321,9 @@ def gen_batch_md(m, b, baseline, check):
     A('| Thuộc tính | Giá trị |\n|---|---|')
     A(f'| Mã tài liệu | PLAN-{b} |')
     A(f'| Phiên bản | {VERSION} |')
-    if has_steps:
+    if spec.get('approved'):
+        A(f'| Trạng thái | Đã duyệt. Chủ sản phẩm ký ngày {spec["approved"]["date"]}; mọi TSK ở Sẵn sàng |')
+    elif has_steps:
         A('| Trạng thái | Chưa duyệt. Chờ chủ sản phẩm ký; ký xong thì kế hoạch chuyển Đã duyệt và mọi TSK chuyển Sẵn sàng |')
     else:
         A('| Trạng thái | Chưa duyệt. Bản này có danh sách TSK và bảng phủ thiết kế; bước thực hiện soạn khi mở đợt, sau đó mới trình chủ sản phẩm duyệt để giao TSK (BR-S5-08) |')
@@ -405,7 +409,7 @@ def gen_batch_md(m, b, baseline, check):
     A(spec['risks'].strip() + '\n')
     A('## 9. Lịch sử bản sửa đổi\n')
     A('| Số bản | Ngày | Lý do | Người duyệt | TSK thay đổi |\n|---|---|---|---|---|')
-    A(f'| 1 | {DATE} | Lập lần đầu | (chờ chủ sản phẩm ký) | {ts[0]["code"]} đến {ts[-1]["code"]} |')
+    A(f'| 1 | {DATE} | Lập lần đầu | {(spec['approved']['by'] + ', ' + spec['approved']['date']) if spec.get('approved') else '(chưa duyệt)'} | {ts[0]["code"]} đến {ts[-1]["code"]} |')
     A('')
     write(f'docs/PLAN/PLAN-{b}.md', '\n'.join(L), check)
     return dict(tasks=len(ts), pts=pts, frs=len(frs), total=total, pct=pct, weeks=spec['weeks'], steps=sum(len(t['steps']) for t in ts))

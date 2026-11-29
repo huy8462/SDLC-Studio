@@ -40,5 +40,5 @@ steps:
   verify: 'Test: lần chạy thứ hai chỉ phân tích lại tệp vừa đổi; kết quả có và không có bộ đệm giống nhau'
 doneCriteria: Chỉ mục của repo SDLC-Studio liệt kê đủ các mã FR, BR, SCR, API, CHK, ERR, CMP, ADR đã khai báo, kèm tệp, mục, dòng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

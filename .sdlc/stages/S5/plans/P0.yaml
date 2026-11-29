@@ -29,7 +29,7 @@ frCodes:
 - FR-TRC-05
 defCodes: []
 version: 1
-status: draft
+status: approved
 approach: 'Xây theo lát cắt dọc mỏng, mỗi tuần ra một bản chạy được trên máy Windows của chủ sản phẩm. Tuần đầu chỉ làm khung repo và ba phép thử rủi ro (chạy Claude Code theo thuê bao từ tiến trình Node, git và cây làm việc phụ trên Windows, kho bí mật của hệ điều hành); kết quả phép thử quyết định có phải mở CR trên TSD trước khi viết tiếp hay không. Sau đó đi từ trong ra ngoài: lõi tài liệu và truy vết chạy bằng dòng lệnh trước (không cần máy chủ, NFR-19), rồi máy chủ web và dự án, rồi xem và sửa tài liệu trên web, kết nối Claude, cuối cùng là bộ đề đánh giá và đo hiệu năng. Từ mốc M0.2, repo SDLC-Studio là dự án mẫu: lệnh `sdlc check` chạy trên chính bộ BRD, SRS, TSD, DDD đã ký. Mỗi TSK làm trên nhánh `tsk/<mã>`, do Claude Code viết theo các bước dưới đây, chủ sản phẩm nhận và gộp.'
 buildOrder:
 - other
@@ -52,3 +52,5 @@ deferred:
 - ref: AgentModelConfig
   reason: Nằm trong Project nhưng chỉ được ghi qua saveAgentModels (FR-AIC-04) của Pha 1; Pha 0 lưu danh sách rỗng
 revisions: []
+approvedBy: Huy
+approvedAt: '2026-11-29T02:35:52Z'

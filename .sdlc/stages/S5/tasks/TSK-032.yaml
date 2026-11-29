@@ -41,5 +41,5 @@ steps:
   verify: CI xanh có báo cáo Playwright đính kèm
 doneCriteria: 9 luồng UC của Pha 0 chạy xanh trên Chromium, Firefox, Edge; 0 vi phạm axe mức nghiêm trọng trên 8 SCR của Pha 0 (SCR-01 đến 05, 07, 19, 20). Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

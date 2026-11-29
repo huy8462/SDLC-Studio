@@ -41,5 +41,5 @@ steps:
   verify: 'Trên máy chủ sản phẩm: mọi dòng bắt buộc đạt; test với git giả phiên bản 2.30 báo không đạt'
 doneCriteria: '`sdlc doctor` in bảng kiểm Node.js, git, Claude Code, quyền ghi thư mục dữ liệu, kho bí mật trên máy chủ sản phẩm. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

@@ -34,5 +34,5 @@ steps:
   verify: '`sdlc check evals/library/repo` báo đúng 3 vi phạm trùng đáp án; quét bí mật trên `evals/` cho 0 phát hiện'
 doneCriteria: '`evals/` có một dự án mẫu với `expected.yaml` ghi 3 lỗi truy vết cài sẵn; mọi dữ liệu là dữ liệu mẫu. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

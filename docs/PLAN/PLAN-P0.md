@@ -4,7 +4,7 @@
 |---|---|
 | Mã tài liệu | PLAN-P0 |
 | Phiên bản | 0.1 |
-| Trạng thái | Chưa duyệt. Chờ chủ sản phẩm ký; ký xong thì kế hoạch chuyển Đã duyệt và mọi TSK chuyển Sẵn sàng |
+| Trạng thái | Đã duyệt. Chủ sản phẩm ký ngày 29/11/2026; mọi TSK ở Sẵn sàng |
 | Ngày lập | 29/11/2026 |
 | Đợt | P0, số bản 1 |
 | Mã commit cơ sở của thiết kế | `3133ff8` (nhánh `claude/project-thread-oeuomv`: SRS tổng quan 0.6, TSD 0.4, DDD tổng quan 0.3, prototype 0.2) |
@@ -825,4 +825,4 @@ Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 62 mụ
 
 | Số bản | Ngày | Lý do | Người duyệt | TSK thay đổi |
 |---|---|---|---|---|
-| 1 | 29/11/2026 | Lập lần đầu | (chờ chủ sản phẩm ký) | TSK-001 đến TSK-033 |
+| 1 | 29/11/2026 | Lập lần đầu | Huy, 29/11/2026 | TSK-001 đến TSK-033 |

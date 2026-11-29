@@ -29,5 +29,5 @@ steps:
   verify: Báo cáo có số tệp đã đổi, số mã lập chỉ mục được, danh sách vi phạm theo loại
 doneCriteria: '`sdlc check` chạy được trên repo SDLC-Studio sau khi chuyển đổi; danh sách vi phạm (nếu có) được chủ sản phẩm xem và quyết định sửa bằng CR. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

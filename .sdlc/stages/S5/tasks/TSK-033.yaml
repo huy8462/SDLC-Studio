@@ -38,5 +38,5 @@ steps:
   verify: Biên bản có kết quả đạt hoặc không đạt cho tiêu chí 1, 2, 7 kèm bằng chứng (lệnh, ảnh chụp)
 doneCriteria: Chủ sản phẩm cài bản đóng gói trên máy mình trong tối đa 10 lệnh, tạo dự án SDLC-Studio trên web, `sdlc check` và `sdlc eval` cho kết quả đúng; biên bản đóng pha ghi kết quả 3 tiêu chí chấp nhận. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

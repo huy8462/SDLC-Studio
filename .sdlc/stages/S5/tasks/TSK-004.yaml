@@ -35,5 +35,5 @@ steps:
   verify: Ba thao tác đạt; báo cáo ghi kết luận cho ba phép thử
 doneCriteria: 'Báo cáo `tools/spikes/windows/REPORT.md` kết luận về: độ dài đường dẫn tối đa an toàn, cách đặt thư mục cây làm việc phụ, kho bí mật dùng được trên máy chủ sản phẩm. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

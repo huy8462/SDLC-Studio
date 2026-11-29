@@ -42,5 +42,5 @@ steps:
   verify: Báo cáo có bảng đối chiếu tham số dự kiến và tham số thực tế; chủ sản phẩm đọc và xác nhận kết luận
 doneCriteria: 'Báo cáo ghi rõ với từng cách kết nối: chạy được hay không, lệnh đã dùng, phiên bản Claude Code, thời gian một phiên tối thiểu, cách nhận biết chưa đăng nhập và hết hạn mức. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

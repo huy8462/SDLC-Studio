@@ -38,5 +38,5 @@ steps:
   verify: P95 của 20 lần mở mỗi tài liệu tối đa 2 giây, hoặc ghi rõ con số và việc cần tối ưu
 doneCriteria: Mở SRS-00 (khoảng 300 mục) trên web trong tối đa 2 giây ở máy chủ sản phẩm; bảng, sơ đồ, mã định danh hiển thị đúng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

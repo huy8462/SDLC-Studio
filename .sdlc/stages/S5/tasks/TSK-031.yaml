@@ -28,5 +28,5 @@ steps:
   verify: Báo cáo có 3 con số P95 so với ngưỡng; không đạt thì có mục đề xuất mở ADR
 doneCriteria: 'Trên máy chủ sản phẩm: dựng lại toàn bộ chỉ mục 5.000 mã, 20.000 liên kết trong tối đa 10 giây; sau một lần lưu trong tối đa 2 giây; `sdlc check` trong tối đa 30 giây. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

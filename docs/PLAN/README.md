@@ -1,6 +1,6 @@
 # Kế hoạch triển khai chi tiết SDLC Studio (giai đoạn 5)
 
-Trạng thái: bản 0.1, lập 29/11/2026, chờ chủ sản phẩm ký. Chưa lập trình trước khi ký.
+Trạng thái: bản 0.1, lập và được chủ sản phẩm ký ngày 29/11/2026. Kế hoạch đợt P0 ở Đã duyệt, 33 TSK ở Sẵn sàng. Kế hoạch đợt P1, P2 được duyệt riêng khi mở đợt.
 
 | Tài liệu | Nội dung |
 |---|---|

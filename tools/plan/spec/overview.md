@@ -4,7 +4,7 @@
 |---|---|
 | Mã tài liệu | PLAN-TONG-QUAN |
 | Phiên bản | {{VERSION}} |
-| Trạng thái | Chờ chủ sản phẩm ký. Chưa lập trình trước khi kế hoạch được ký |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026: chủ sản phẩm chọn "Ký, đồng ý đề xuất mục 12". Kế hoạch đợt P0 ở Đã duyệt; kế hoạch đợt P1, P2 chờ soạn bước thực hiện rồi duyệt khi mở đợt |
 | Ngày lập | {{DATE}} |
 | Người soạn | Claude |
 | Người duyệt | Chủ sản phẩm (Huy), giữ vai trò trưởng nhóm kỹ thuật theo FR-S5-17 |
@@ -231,6 +231,8 @@ Giả định: chủ sản phẩm là người duy nhất nhận TSK; máy chủ
 
 ## 12. Điểm chờ chủ sản phẩm
 
+Chủ sản phẩm đồng ý cột "Đề xuất" của cả bảng khi ký ngày 29/11/2026. Dòng 2 và dòng 6 đã đưa vào TSD bản 0.5 (yêu cầu thay đổi số 5); dòng 5 đã thực hiện. Dòng 3 (tên gói), dòng 7 và dòng 8 được chốt theo hướng đề xuất, giá trị cụ thể của tên gói còn chọn trước khi đóng Pha 0.
+
 | STT | Nội dung | Đề xuất | Cần trước |
 |---|---|---|---|
 | 1 | Ký kế hoạch này và kế hoạch đợt P0 để bắt đầu lập trình | Ký | Bắt đầu Pha 0 |
@@ -246,4 +248,4 @@ Giả định: chủ sản phẩm là người duy nhất nhận TSK; máy chủ
 
 | Vai trò | Người | Ngày | Kết quả |
 |---|---|---|---|
-| Chủ sản phẩm, trưởng nhóm kỹ thuật | Huy | (chờ ký) | (chờ ký) |
+| Chủ sản phẩm, trưởng nhóm kỹ thuật | Huy | 29/11/2026 | Ký kế hoạch tổng quan và kế hoạch đợt P0; đồng ý các đề xuất ở mục 12 |

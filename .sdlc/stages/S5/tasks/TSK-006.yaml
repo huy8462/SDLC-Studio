@@ -40,5 +40,5 @@ steps:
   verify: 'Test: một lời gọi cho đúng 1 commit; tệp có thay đổi ngoài chưa commit trả ERR-DOC-02; lỗi giữa chừng không để lại tệp dở; khóa quá 30 giây trả SYS-06'
 doneCriteria: Bộ test tích hợp với repo tạm đạt trên 3 hệ điều hành; một lời gọi `commit` tạo đúng 1 commit có các dòng cuối `Sdlc-Action`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

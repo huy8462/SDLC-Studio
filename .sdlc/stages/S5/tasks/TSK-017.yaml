@@ -55,5 +55,5 @@ steps:
   verify: Test đạt và in số điểm cuối đã làm trên tổng 175
 doneCriteria: '`sdlc serve` in địa chỉ có mã khởi động, trình duyệt đổi mã lấy phiên; yêu cầu từ máy khác hoặc sai `Host`, `Origin` bị từ chối. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

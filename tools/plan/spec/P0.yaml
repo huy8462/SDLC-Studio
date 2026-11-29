@@ -3,6 +3,7 @@
 batch: P0
 name: "Pha 0. Nền móng"
 weeks: 6
+approved: {by: "Huy", at: "2026-11-29T02:35:52Z", date: "29/11/2026"}
 approach: >-
   Xây theo lát cắt dọc mỏng, mỗi tuần ra một bản chạy được trên máy Windows của chủ sản phẩm.
   Tuần đầu chỉ làm khung repo và ba phép thử rủi ro (chạy Claude Code theo thuê bao từ tiến trình Node,
