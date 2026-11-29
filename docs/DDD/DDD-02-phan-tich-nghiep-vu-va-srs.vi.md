@@ -5,14 +5,14 @@ type: DDD
 stage: 3
 title: "DDD-02. Gói giai đoạn 2: phân tích nghiệp vụ và SRS"
 language: vi
-version: "0.1"
+version: "0.2"
 ---
 # DDD-02. Gói giai đoạn 2: phân tích nghiệp vụ và SRS
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-02 |
-| Phiên bản | 0.1 |
+| Phiên bản | 0.2 |
 | Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.vi.md) bản 0.1 |
@@ -25,6 +25,7 @@ version: "0.1"
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
+| 0.1 | 29/11/2026 | Mục 2.1; mục 2.2 | SRS tổng quan chỉ khai báo NFR; skill của tác tử `compose`, `review` là hai thư mục gộp từ bộ skill SRS; ghi vị trí skill và template | Yêu cầu thay đổi số 12: kết quả làm TSK-030 | 0.2 |
 
 ## 1. Phạm vi
 
@@ -36,7 +37,7 @@ Thiết kế CMP-22, thực hiện 16 FR của nhóm S2, 11 kiểm tra CHK-S2 v�
 
 | Loại | Tệp trong `docs/SRS/` | Template | Mã khai báo |
 |---|---|---|---|
-| SRS tổng quan | `srs-tong-quan.<ngôn ngữ>.md` | `srs-overview@1` | NFR, UC (danh sách), SCR (danh sách), API (danh sách) |
+| SRS tổng quan | `srs-tong-quan.<ngôn ngữ>.md` | `srs-overview@1` | NFR. Danh sách UC, SCR, API ở đây không có chỉ thị khai báo, vì các mã đó khai báo ở SRS chi tiết (khai báo hai nơi là CHK-COR-02; yêu cầu thay đổi số 12) |
 | SRS chi tiết | `srs-<nn>-<tên>.<ngôn ngữ>.md` | `srs-detail@1` | FR, BR, UC, SCR, API, ERR, CHK |
 
 Tệp dữ liệu trong `docs/SRS/_data/`: `brd-review.yaml`, `functions.yaml`, `open-items.yaml`. Hồ sơ duyệt danh sách chức năng nằm ở `.sdlc/stages/S2/function-approval.yaml`.
@@ -47,11 +48,11 @@ Tệp dữ liệu trong `docs/SRS/_data/`: `brd-review.yaml`, `functions.yaml`, 
 |---|---|---|---|---|---|
 | `brd-review` | `skills/srs-writing-ba` (bước đánh giá BRD) | Bộ BRD đã ký | `brd-review.yaml` | Tài liệu | Cổng 1 Đã ký |
 | `scope` | `skills/srs-section-writing` (phạm vi) | BRD, `brd-review.yaml` | `functions.yaml`; mục phạm vi của SRS tổng quan | Tài liệu | Mọi dòng đánh giá khác trạng thái Mới |
-| `compose` | Bộ skill SRS: `srs-section-writing`, `srs-business-flow-rules`, `srs-screen-spec`, `srs-api-spec`, `srs-diagrams`, `srs-conventions` | BRD, `functions.yaml`, các mục SRS đã có | Tệp SRS | Mục | Danh sách chức năng đã duyệt (ERR-S2-01) |
+| `compose` | `skills/compose`: gộp phần soạn của bộ skill SRS (quy trình, quy ước, từng mục, quy tắc nghiệp vụ, màn hình, API) | BRD, `functions.yaml`, các mục SRS đã có | Tệp SRS | Mục | Danh sách chức năng đã duyệt (ERR-S2-01) |
 | `rewrite` | `skills/rewrite-section` | Mục được chọn, các mục tham chiếu tới nó, chỉ dẫn của người dùng | Các mục thuộc tập cho phép của BR-S2-22 | Tài liệu | Như `compose` |
-| `review` | `skills/srs-traceability-qa` | SRS tại commit lần nộp; CHK-S2-09, CHK-S2-10 | `review.json` | (không commit) | Do bộ máy cổng gọi |
+| `review` | `skills/review`: phần truy vết và rà soát của bộ skill SRS | SRS tại commit lần nộp; CHK-S2-09, CHK-S2-10 | `review.json` | (không commit) | Do bộ máy cổng gọi |
 
-Bộ skill SRS sẵn có được dùng lại sau khi thay template ngân hàng bằng template của gói miền (FR-S2-14). Việc chuyển đổi gồm: bỏ mọi tham chiếu tới template và thuật ngữ của một ngân hàng cụ thể; thay bước xuất DOCX, HTML của skill bằng lời gọi trình xuất bản của lõi; thêm chỉ thị `sdlc:table` và `sdlc:item` vào khung đầu ra. Tập lệnh Python của bộ skill không được lõi gọi (chờ xác nhận, Open item 56).
+Bộ skill SRS sẵn có được dùng lại sau khi thay template ngân hàng bằng template của gói miền (FR-S2-14). Việc chuyển đổi gồm: bỏ mọi tham chiếu tới template và thuật ngữ của một ngân hàng cụ thể; thay bước xuất DOCX, HTML của skill bằng lời gọi trình xuất bản của lõi; thêm chỉ thị `sdlc:table` và `sdlc:item` vào khung đầu ra. Tập lệnh Python của bộ skill không được lõi gọi (chờ xác nhận, Open item 56). Skill nằm ở `packages/stages/s2/skills/<loại tác tử>/SKILL.md` theo mục 4.1 của DDD tổng quan; template ở `packs/default/templates/<loại>/<tên>@<n>.<ngôn ngữ>.md` (yêu cầu thay đổi số 12).
 
 `compose` soạn lần lượt theo thứ tự cố định của template: mô tả chung, quy trình, use case, FR, BR, dữ liệu, SCR, API, ERR, CHK, tiêu chí chấp nhận, truy vết (FR-S2-15). Sau mỗi mục, bộ điều phối commit; nếu lần chạy dừng giữa chừng, lần chạy sau đọc danh sách mục đã có nội dung khác chữ mẫu và tiếp từ mục kế.
 

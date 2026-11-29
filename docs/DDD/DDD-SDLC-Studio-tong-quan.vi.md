@@ -5,7 +5,7 @@ type: DDD
 stage: 3
 title: DDD dự án SDLC Studio. Tổng quan
 language: vi
-version: "0.7"
+version: "0.8"
 ---
 # DDD dự án SDLC Studio. Tổng quan
 
@@ -14,7 +14,7 @@ Tài liệu thiết kế chi tiết (Detail Design Document)
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-SDLC-STUDIO |
-| Phiên bản | 0.7 |
+| Phiên bản | 0.8 |
 | Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 cập nhật số lượng theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.4 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.5 theo yêu cầu thay đổi số 7 (kết quả chạy thử `sdlc migrate`, `sdlc check` ở mốc M0.2), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.6 theo yêu cầu thay đổi số 9 (kết quả làm TSK-013, TSK-014), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.7 theo yêu cầu thay đổi số 10 (kết quả làm TSK-015 đến TSK-018), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Chủ sản phẩm | Huy |
@@ -34,6 +34,7 @@ Tài liệu thiết kế chi tiết (Detail Design Document)
 | 0.4 | 29/11/2026 | Mục 2.2 (đặt tên tệp, thư mục ngoài sổ loại tài liệu); mục 3.5 (khoảng mã); mục 3.9 (`sdlc migrate`); DDD-00 lên bản 0.4 | Tệp sẵn có giữ tên cũ thêm hậu tố ngôn ngữ; `docs/PLAN`, `docs/CR` ở ngoài chỉ mục trong Pha 0; khoảng mã chỉ mở ra các mã có khai báo; `sdlc migrate` chọn tài liệu của giai đoạn sớm nhất làm nơi khai báo và sửa địa chỉ liên kết tới tệp bị đổi tên | Yêu cầu thay đổi số 7; chạy thử TSK-012 trên bản sao repo SDLC Studio | 0.5 |
 | 0.5 | 29/11/2026 | Mục 4.5 (`commit` nhận `appends`); DDD-00 lên bản 0.5 | Hàm `commit` nhận thêm phần ghi thêm vào cuối tệp, đọc và ghi khi giữ khóa ghi, dùng cho dòng lưu vết; thao tác không đổi gì thì không có commit | Yêu cầu thay đổi số 9: kết quả làm TSK-013, TSK-014 | 0.6 |
 | 0.6 | 29/11/2026 | Mục 4.1 (quy tắc phụ thuộc); mục 4.8; DDD-00 lên bản 0.6 | `cli` được nhập `server` để lệnh `sdlc serve` khởi động CMP-15; `schemaVersion` mới hơn bản cài đặt trả SYS-08 ngay khi đọc, tệp sai lược đồ trả SYS-01 | Yêu cầu thay đổi số 10: kết quả làm TSK-015 đến TSK-018 | 0.7 |
+| 0.7 | 29/11/2026 | Mục 7 (dòng tệp tĩnh) | Thêm ngoại lệ CSP cho trang khung vẽ sơ đồ | Yêu cầu thay đổi số 12: kết quả làm TSK-022 đến TSK-033 (Pha 0) | 0.8 |
 
 ## 1. Mục đích, phạm vi và cách đọc
 
@@ -439,7 +440,7 @@ Thực hiện ADR-009 và ADR-020. Đặc tả đầy đủ ở [openapi.yaml](a
 | Sự kiện đẩy | `streamRunEvents` trả `text/event-stream`. Mỗi sự kiện có `id` là `seq`; trình duyệt nối lại bằng `Last-Event-ID` và máy chủ phát lại từ bộ đệm 500 sự kiện gần nhất của lần chạy. Mỗi 15 giây có một dòng chú thích giữ kết nối |
 | Danh sách | Không phân trang ở Pha 0 đến Pha 2: dữ liệu của một dự án nằm trong bộ nhớ và giao diện lọc tại chỗ. Điểm cuối `listAudit` và `listRuns` nhận khoảng thời gian để giới hạn |
 | Tệp tải lên | Tối đa 20 MB; lưu vào thư mục đích với tên do máy chủ sinh; tên gốc chỉ ghi trong siêu dữ liệu |
-| Tệp tĩnh | Giao diện web và prototype của giai đoạn 4 được phục vụ kèm tiêu đề `Content-Security-Policy: default-src 'self'`; prototype phục vụ dưới `/prototype/{projectId}/` với `sandbox` (`allow-scripts`, không có `allow-same-origin`) để mã cục bộ của prototype chạy được nhưng không gọi được `/api` |
+| Tệp tĩnh | Giao diện web và prototype của giai đoạn 4 được phục vụ kèm tiêu đề `Content-Security-Policy: default-src 'self'`; prototype phục vụ dưới `/prototype/{projectId}/` với `sandbox` (`allow-scripts`, không có `allow-same-origin`) để mã cục bộ của prototype chạy được nhưng không gọi được `/api`. Ngoại lệ duy nhất: trang khung vẽ sơ đồ `/mermaid-frame.html` nhận `style-src 'self' 'unsafe-inline'; frame-ancestors 'self'` và `X-Frame-Options: SAMEORIGIN`, vì `mermaid` chèn kiểu khi đo chữ; SVG trả về trang chính được làm sạch (mục 5.16 của DDD-00; yêu cầu thay đổi số 12) |
 
 ## 8. Hai ngôn ngữ giao diện
 

@@ -5,7 +5,7 @@ type: TSD
 stage: 3
 title: TSD dự án SDLC Studio
 language: vi
-version: "0.7"
+version: "0.8"
 ---
 # TSD dự án SDLC Studio
 
@@ -14,7 +14,7 @@ Tài liệu đặc tả kỹ thuật (Technical Specification Document)
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | TSD-SDLC-STUDIO |
-| Phiên bản | 0.7 |
+| Phiên bản | 0.8 |
 | Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.4 ghi nhận chủ sản phẩm chốt ngày 29/11/2026 Open item 33. Bản 0.5 theo yêu cầu thay đổi số 5 (giấy phép, tên gói mã nguồn), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.6 theo yêu cầu thay đổi số 7 (lệnh git chạy bằng `child_process.execFile`), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.7 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Chủ sản phẩm | Huy |
@@ -35,6 +35,7 @@ Tài liệu đặc tả kỹ thuật (Technical Specification Document)
 | 0.4 | 29/11/2026 | Mục 2 (dòng 4), mục 6 (CMP-01, CMP-09) | Yêu cầu thay đổi số 5: chốt giấy phép Apache-2.0 (đóng Open item 16); đổi tên gói mã nguồn của CMP-01 thành `packages/core/docstore` và của CMP-09 thành `packages/core/i18n` cho khớp mục 4.1 của DDD tổng quan | Chủ sản phẩm đồng ý các đề xuất ở mục 12 của kế hoạch triển khai khi ký ngày 29/11/2026 | 0.5 |
 | 0.5 | 29/11/2026 | Mục 7.1, bảng thư viện (dòng execa) | Ghi rõ lệnh git chạy bằng `child_process.execFile` như mục 5.2 của DDD-00 đã quy định; execa dùng cho Claude Code và công cụ | Yêu cầu thay đổi số 7, chủ sản phẩm duyệt ngày 29/11/2026 | 0.6 |
 | 0.6 | 29/11/2026 | Mục 6 (bảng thành phần); mục 11 | Thêm cột "FR được gán" chép từ mục 4 của bảng gán yêu cầu; viết "yêu cầu thay đổi số 4" thay cho mã CR | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.7 |
+| 0.7 | 29/11/2026 | Mục 7.1; mục 9.2; Open item 55 | Thêm react-markdown; bước cài dùng gói `sdlc-studio`; đề xuất đóng Open item 55 | Yêu cầu thay đổi số 12: kết quả làm TSK-022 đến TSK-033 (Pha 0) | 0.8 |
 
 ## Cách đọc tài liệu
 
@@ -336,6 +337,7 @@ Theo FR-S3-05 và BR-S3-04, mỗi công nghệ ghi tên, phiên bản, giấy ph
 | TanStack Query | 5 | MIT | Lưu đệm và làm mới dữ liệu từ máy chủ | ADR-010 |
 | i18next và react-i18next | 25 và 15 trở lên | MIT | Chuỗi giao diện hai ngôn ngữ | ADR-010 |
 | unified, remark-parse, remark-gfm | 11, 11, 4 | MIT | Phân tích Markdown ở lõi và ở giao diện bằng cùng một bộ | ADR-003 |
+| react-markdown | 10 | MIT | Dựng Markdown của tài liệu ở giao diện bằng remark-gfm, không hiện HTML thô (yêu cầu thay đổi số 12) | ADR-003, ADR-010 |
 | Mermaid | 11 | MIT | Vẽ sơ đồ từ mô tả dạng văn bản | ADR-003, ADR-012 |
 | yaml | 2 | ISC | Đọc, ghi YAML giữ thứ tự khóa để khác biệt giữa hai commit ổn định | ADR-003 |
 | commander | 14 | MIT | Phân tích tham số dòng lệnh | ADR-001 |
@@ -447,7 +449,7 @@ Trình tự trên máy trống, tính theo NFR-16:
 | 2 | Cài Node.js bản hỗ trợ dài hạn | 1 |
 | 3 | Cài Claude Code theo hướng dẫn của Anthropic | 1 |
 | 4 | Đăng nhập Claude Code bằng gói thuê bao (bỏ qua nếu dùng khóa API) | 1 |
-| 5 | `npm install -g <tên gói>` (tên gói: chờ xác nhận, Open item 55) | 1 |
+| 5 | `npm install -g sdlc-studio` (Pha 0 cài từ tệp `sdlc-studio-0.1.0.tgz` do `npm run package` tạo; yêu cầu thay đổi số 12) | 1 |
 | 6 | `sdlc doctor` để kiểm tra các điều kiện | 1 |
 | 7 | `sdlc serve`, trình duyệt mở SCR-01 | 1 |
 | 8 | Từ Pha 2: `sdlc setup browsers` để tải trình duyệt của Playwright | 1 |
@@ -554,7 +556,7 @@ Open item 23 (một người dùng cục bộ ở Pha 0), 33 (tiêu chí khả n
 |---|---|---|---|---|
 | 53 | Việc công bố SDLC Studio như một sản phẩm chạy Claude Code có cần thỏa thuận riêng với Anthropic không | Dùng trên máy của chủ sản phẩm thì theo ADR-006; trước khi công bố rộng, chủ sản phẩm hỏi Anthropic theo đường liên hệ nêu ở trang "Legal and compliance" | ADR-006; tài liệu cài đặt | Công bố mã nguồn |
 | 54 | Thư viện thành phần giao diện | Đã đóng ngày 29/11/2026: chủ sản phẩm xác nhận Mantine khi giai đoạn 4 lập bộ quy chuẩn giao diện | CMP-16; ADR-010 | Đã chốt |
-| 55 | Tên gói npm và tên lệnh | Lệnh `sdlc`; tên gói chọn sau khi kiểm tra tên còn trống trên kho npm, vì tên SDLC Studio trùng một dự án khác (quyết định 3) | Mục 9.2; tài liệu cài đặt | Pha 0 |
+| 55 | Tên gói npm và tên lệnh | Lệnh `sdlc`; tên gói `sdlc-studio`, còn trống trên kho npm ngày 29/11/2026 (đề xuất trong yêu cầu thay đổi số 12; đóng khi chủ sản phẩm duyệt). Chưa đăng lên kho npm | Mục 9.2; tài liệu cài đặt | Pha 0 |
 | 56 | Tập lệnh Python của bộ skill SRS | Giữ Python làm phụ thuộc tùy chọn của gói giai đoạn 2; phần lõi cần (tính lại ví dụ số, quét từ mơ hồ, sinh DOCX) viết lại bằng TypeScript | CMP-22; TR-03; NFR-16 | Pha 0 |
 | 57 | Mô hình Claude mặc định cho từng loại tác tử | Không đặt mặc định trong mã (FR-AIC-11); tài liệu cài đặt gợi ý: mô hình mạnh nhất của gói cho tác tử soạn và review, mô hình nhỏ hơn cho tác tử dịch | SCR-20 | Pha 1 |
 | 58 | Ngưỡng cảnh báo cỡ TSK và việc chỉ cảnh báo hay chặn duyệt kế hoạch (ghi ở mục 12 của SRS tổng quan) | Chỉ cảnh báo; hơn 10 bước hoặc hơn 15 tệp dự kiến | BR-S5-27; CMP-25 | Pha 3 |

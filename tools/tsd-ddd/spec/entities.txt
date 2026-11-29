@@ -91,7 +91,7 @@ parent | string | O | | docId của tài liệu cha
 status | enum[draft, awaiting_sign, signed, needs_update, retired] | M | Tính theo mục 4.2 của DDD-00 | Trạng thái
 contentCommit | commit | M | Giá trị tính | Commit gần nhất chạm tới tệp nguồn của tài liệu
 ## Section | Mục của tài liệu | Giá trị tính từ tệp nguồn | CMP-01 |
-id | string | M | Mã của mục nếu có, nếu không là đường dẫn tiêu đề đã chuẩn hóa | Định danh mục
+id | string | M | Đường dẫn tiêu đề đã chuẩn hóa (ví dụ `3/uc-1.1.-tao-du-an`), kể cả với mục có chỉ thị `sdlc:item`; mã của mục nằm ở `Declaration` (yêu cầu thay đổi số 12) | Định danh mục
 title | string | M | | Tiêu đề
 level | integer | M | 1..6 | Cấp tiêu đề
 lineStart | integer | M | | Dòng đầu trong tệp nguồn

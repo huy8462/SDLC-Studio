@@ -5,14 +5,14 @@ type: DDD
 stage: 3
 title: DDD-00. Lõi và nền tảng web
 language: vi
-version: "0.7"
+version: "0.8"
 ---
 # DDD-00. Lõi và nền tảng web
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-00 |
-| Phiên bản | 0.7 |
+| Phiên bản | 0.8 |
 | Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 7 (kết quả chạy thử ở mốc M0.2), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 9 (kết quả làm TSK-013, TSK-014), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.6 theo yêu cầu thay đổi số 10 (kết quả làm TSK-015 đến TSK-018), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.7 theo yêu cầu thay đổi số 11 (kết quả làm TSK-019 đến TSK-021), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.vi.md) bản 0.7 |
@@ -31,6 +31,7 @@ version: "0.7"
 | 0.4 | 29/11/2026 | Mục 3.2 (`AuditRecord`); mục 5.13; mục 5.14; mục 5.17 | `AuditRecord` thêm `result` và `baseCommit`; bảng kiểm của `sdlc doctor` ghi rõ mục bắt buộc, phiên bản cần và mã thoát; lỗi đọc ghi `config.yaml` dùng SYS-01; dòng lưu vết đi vào commit qua phần ghi thêm của `commit`; chỉ 7 thao tác của NFR-15 có dòng lưu vết | Yêu cầu thay đổi số 9: kết quả làm TSK-013, TSK-014 | 0.5 |
 | 0.5 | 29/11/2026 | Mục 3.2 (`User`); mục 5.5; mục 5.15; mục 6 (`completeSetup`, `exchangeToken`, mã lỗi của `updateProject`, `saveGateConfig`, `addUser`, `assignRoles`); sơ đồ UC-1.1 ở mục 7.1 | `User` thêm `email` không bắt buộc, `completeSetup` bỏ bắt buộc `email`; `exchangeToken` không cần phiên; tạo dự án không ghi dòng lưu vết, mã sai mẫu trả SYS-02, HEAD tách rời trả ERR-PRJ-04; ghi rõ bố cục `users.yaml`, lỗi lược đồ của `project.yaml`, `users.yaml`, chỉ ghi dòng `denied` cho thao tác thuộc NFR-15; thêm ERR-DOC-02 (409) cho 4 điểm cuối sửa cấu hình; `openapi.yaml` xếp mỗi mã lỗi vào đúng phản hồi HTTP | Yêu cầu thay đổi số 10: kết quả làm TSK-015 đến TSK-018 | 0.6 |
 | 0.6 | 29/11/2026 | Mục 3.2 (thêm `DoctorCheck`); mục 5.16; mục 6 (`runDoctor`) | Thêm thực thể `DoctorCheck` làm đầu ra của `runDoctor`; giao diện web nạp biến CSS và lớp toàn cục của Mantine bằng tệp CSS sinh sẵn từ `docs/UIUX/tokens.json`, `MantineProvider` chạy với `withCssVariables` và `withGlobalClasses` bằng false, không dùng thuộc tính kiểu theo khung nhìn | Yêu cầu thay đổi số 11: kết quả làm TSK-019 đến TSK-021; tiêu đề CSP `default-src 'self'` chặn thẻ `<style>` mà Mantine chèn | 0.7 |
+| 0.7 | 29/11/2026 | Mục 3.2 (`DocumentView`, `EvalRun`, `Section`); mục 5.1; mục 5.7; mục 5.9; mục 5.12; mục 5.16; mục 5.17; mục 6 (`saveConnection`, `testConnection`); sơ đồ UC-7.1 ở mục 7.7 | `DocumentView` thêm `source`, giao diện dựng Markdown; bộ nối Claude: thêm biến môi trường được truyền, kiểm tra kết nối trước khi ghi kho bí mật, mã lỗi và kết quả của hai điểm cuối kết nối, hướng dẫn đăng nhập thuê bao thay nút; `EvalRun` thêm `appVersion`, lược đồ bộ đề; template gói miền có hậu tố ngôn ngữ; sơ đồ vẽ trong khung riêng; `sdlc eval` bỏ trống bộ đề dùng bộ đề đi kèm | Yêu cầu thay đổi số 12: kết quả làm TSK-022 đến TSK-033 (Pha 0) | 0.8 |
 
 ## 1. Phạm vi
 
@@ -342,7 +343,7 @@ Nơi lưu: Giá trị tính từ tệp nguồn. Thành phần quản lý: CMP-01
 
 | Thuộc tính | Kiểu | Bắt buộc | Ràng buộc | Mô tả |
 |---|---|---|---|---|
-| `id` | string | M | Mã của mục nếu có, nếu không là đường dẫn tiêu đề đã chuẩn hóa | Định danh mục |
+| `id` | string | M | Đường dẫn tiêu đề đã chuẩn hóa (ví dụ `3/uc-1.1.-tao-du-an`), kể cả với mục có chỉ thị `sdlc:item`; mã của mục nằm ở `Declaration` (yêu cầu thay đổi số 12) | Định danh mục |
 | `title` | string | M |  | Tiêu đề |
 | `level` | integer | M | 1..6 | Cấp tiêu đề |
 | `lineStart` | integer | M |  | Dòng đầu trong tệp nguồn |
@@ -958,7 +959,7 @@ Giao diện công khai:
 
 `diffVersions`: tìm commit của từng phiên bản bằng cách duyệt lịch sử của tệp và đọc `version` ở phần đầu YAML; commit của phiên bản `v` là commit cuối cùng mà tệp mang `version = v`. Phân tích hai bản thành mục, ghép theo `sectionId`, trả từng mục với trạng thái `added`, `removed`, `changed`, `same` và khác biệt theo dòng (thư viện `diff`).
 
-Dựng HTML: `remark-rehype` rồi `rehype-sanitize` với danh sách thẻ cho phép; HTML thô trong Markdown bị loại, trừ chú thích chỉ thị. Khối `mermaid` được trả nguyên văn để giao diện vẽ.
+Dựng HTML: `getDocumentView` trả nguyên văn tệp nguồn (`DocumentView.source`) cùng danh sách mục; giao diện dựng Markdown bằng `react-markdown` với `remark-gfm`, cùng bộ đọc với lõi, và không hiện HTML thô trong Markdown (chú thích chỉ thị bị bỏ khi hiển thị). Khối `mermaid` được trả nguyên văn để giao diện vẽ (mục 5.16; yêu cầu thay đổi số 12).
 
 ### 5.2. CMP-02 Cổng git
 
@@ -1139,12 +1140,12 @@ Hai cách xác thực:
 
 | Cách | Bộ nối làm gì | SDLC Studio lưu gì |
 |---|---|---|
-| Thuê bao (`subscription`) | Chạy `claude` với biến môi trường không có `ANTHROPIC_API_KEY`. Claude Code dùng phiên đăng nhập mà người dùng đã tạo bằng chính Claude Code. Nút "Đăng nhập thuê bao" ở SCR-20 mở cửa sổ dòng lệnh chạy `claude` để người dùng tự đăng nhập; SDLC Studio không đọc, không nhận, không chuyển tiếp thông tin đăng nhập | Chỉ lưu `mode` |
+| Thuê bao (`subscription`) | Chạy `claude` với biến môi trường không có `ANTHROPIC_API_KEY`. Claude Code dùng phiên đăng nhập mà người dùng đã tạo bằng chính Claude Code. SCR-20 hướng dẫn người dùng tự mở cửa sổ dòng lệnh, chạy `claude` rồi gõ `/login` (nút mở sẵn cửa sổ dòng lệnh để sau Pha 0, yêu cầu thay đổi số 12); SDLC Studio không đọc, không nhận, không chuyển tiếp thông tin đăng nhập | Chỉ lưu `mode` |
 | Khóa API (`api_key`) | Đọc khóa từ kho bí mật của hệ điều hành ngay trước khi tạo tiến trình và truyền qua biến môi trường `ANTHROPIC_API_KEY` của riêng tiến trình con | Khóa ở kho bí mật; `config.yaml` chỉ có 4 ký tự cuối |
 
 Đây là điểm lệch số 1 với SRS (mục 11 của TSD): FR-AIC-03 nói hệ thống lưu thông tin đăng nhập ngoài repo; với thuê bao, hệ thống không lưu gì cả.
 
-Biến môi trường của tiến trình con lấy từ danh sách cho phép: `PATH`, `HOME` hoặc `USERPROFILE`, `APPDATA`, `LANG`, `TMP`, `TEMP`, các biến proxy, và `ANTHROPIC_API_KEY` khi dùng khóa API. Mọi biến khác của máy chủ không được truyền.
+Biến môi trường của tiến trình con lấy từ danh sách cho phép: `PATH`, `HOME` hoặc `USERPROFILE`, `APPDATA`, `LANG`, `TMP`, `TEMP`, các biến proxy (`HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY`, nhận cả chữ thường) cùng chứng chỉ của proxy (`NODE_EXTRA_CA_CERTS`, `SSL_CERT_FILE`), `CLAUDE_CONFIG_DIR` (thư mục Claude Code giữ phiên đăng nhập thuê bao), và `ANTHROPIC_API_KEY` khi dùng khóa API. Mọi biến khác của máy chủ không được truyền (yêu cầu thay đổi số 12).
 
 Chuẩn hóa luồng: mỗi dòng JSON của Claude Code được ánh xạ thành `StepEvent` (`step` cho lượt của mô hình và lời gọi công cụ, `file_written` cho công cụ ghi tệp, `usage` cho số token, `ended` cho dòng kết quả cuối). Dòng `rate_limit_event` cho biết mức đã dùng của cửa sổ hạn mức (`utilization`, `resetsAt`, `status`); bộ nối chuyển dòng này thành sự kiện `usage` của luồng, kèm mức đã dùng, để giao diện cảnh báo trước khi hết hạn mức; giá trị không được lưu vào hồ sơ, nên mô hình dữ liệu không đổi. Dòng `system/thinking_tokens` và `system/commands_changed` bị bỏ qua. Dữ liệu phát lại của các trường hợp này ở `packages/core/claude/__fixtures__/`. Nội dung hội thoại không được lưu; chỉ tên công cụ và đường dẫn tệp đi vào `message`.
 
@@ -1160,6 +1161,12 @@ Chuẩn hóa luồng: mỗi dòng JSON của Claude Code được ánh xạ thà
 | Dòng `system/permission_denied`, hoặc `permission_denials` của dòng kết quả không rỗng: Claude Code từ chối một lời gọi công cụ mà không có ai duyệt | ERR-PRJ-04 (không ghi được vào repo), kèm tên công cụ và đường dẫn bị từ chối; lần chạy kết thúc là lỗi dù dòng kết quả có `is_error: false` | Không |
 
 Gọi lại chỉ áp dụng khi phiên chưa ghi tệp nào; phiên đã ghi tệp mà mất kết nối thì kết thúc với ERR-AIC-05 và các đơn vị đã commit được giữ. `testConnection` chạy một phiên một lượt với câu lệnh cố định, không công cụ, thời gian chờ 30 giây, và ghi `ConnectionTestResult`. Không dùng `claude auth status` thay cho phiên thật: phép thử TSK-003 gặp trường hợp lệnh này báo đã đăng nhập trong khi phiên thật bị 401. Dấu hiệu nhận biết đã đo: chưa đăng nhập cho dòng `assistant` có `error: authentication_failed` và mã thoát 1; sai mô hình cho `error: model_not_found`, `api_error_status: 404`.
+
+Kiểm tra và lưu kết nối (yêu cầu thay đổi số 12):
+
+- `testConnection` dùng mô hình đầu tiên của `ClaudeConnection.models`, không gọi lại; dòng `ModelCallLog` của lần kiểm tra có `projectCode` là `-` và `stage` là 0. Điểm cuối trả `ConnectionTestResult` với mã 200 cho mọi kết quả (`ok`, `auth_failed`, `quota_exceeded`, `unreachable`, `claude_code_missing`); chỉ hai trường hợp là lỗi: chưa cấu hình (ERR-AIC-01) và Claude Code báo không có mô hình đầu tiên (ERR-AIC-04). Khóa API không còn trong kho bí mật cho kết quả `auth_failed`.
+- `saveConnection` kiểm dữ liệu (SYS-02 kèm tên trường), rồi kiểm tra kết nối dự kiến với khóa mới truyền qua biến môi trường của tiến trình con, trước khi ghi gì. Không đạt: trả ERR-AIC-01 đến ERR-AIC-05 tương ứng, kho bí mật, `config.yaml` và lưu vết không đổi. Đạt: ghi khóa vào kho bí mật, ghi `config.yaml` kèm `lastTest`, rồi ghi dòng lưu vết. Chuyển từ khóa API sang thuê bao thì xóa khóa khỏi kho bí mật; bỏ trống ô khóa khi đang dùng khóa API thì giữ khóa cũ. Khóa dài 20 đến 512 ký tự, không có khoảng trắng.
+- `file_written` phát khi công cụ ghi (Write, Edit, MultiEdit, NotebookEdit) trả kết quả thành công, không phát lúc gọi công cụ; lần ghi bị từ chối không thành `file_written`.
 
 Mỗi lần tạo tiến trình, bộ nối ghi một dòng `ModelCallLog` (NFR-01). Một kiểm thử tích hợp xác nhận rằng không có đường mã nào tạo tiến trình `claude` mà không qua hàm kiểm danh sách mô hình.
 
@@ -1186,7 +1193,7 @@ Gói miền là một thư mục trong bản cài đặt:
 ```text
 packs/<tên>/
   pack.yaml            tên, phiên bản, ngôn ngữ hỗ trợ, bảng mức rủi ro, CHK bổ sung dạng dữ liệu
-  templates/<loại>/<tên>@<n>.md          khung mục bắt buộc và chữ mẫu
+  templates/<loại>/<tên>@<n>.<ngôn ngữ>.md   khung mục bắt buộc và chữ mẫu, ở định dạng tệp nguồn
   templates/<loại>/template.docx.json    kiểu trình bày DOCX
   templates/<loại>/template.html.hbs     khung HTML
   glossary.yaml        thuật ngữ vi, en, từ không dùng
@@ -1221,7 +1228,7 @@ Một bộ đề là một thư mục:
   results/<runId>.yaml            kết quả từng lần chạy
 ```
 
-`runEval(suitePath, stages)`: với mỗi dự án mẫu, chép `repo/` vào thư mục tạm; với mỗi giai đoạn chạy `runGate`; lỗi cài sẵn được tính là phát hiện khi có vi phạm trùng `check` và `docId` và dòng lệch không quá 2. Với mỗi CR mẫu: chạy `previewImpact` và tính theo BR-COR-24: `E` là số dòng đáp án có trong danh sách hệ thống, `F` là số dòng đáp án, tỷ lệ `truncate1(E, F)`, số dòng thừa là số dòng hệ thống không có trong đáp án. Ví dụ `truncate1(11, 12) = 91,6` và 2 dòng thừa. Phần cần tác tử (đánh giá chất lượng skill) chỉ chạy khi có kết nối Claude; không có thì giai đoạn đó ghi "bỏ qua phần tác tử" và lệnh vẫn kết thúc với mã thoát 0. `EvalRun` ghi phiên bản bản cài đặt và mã băm của thư mục skill (FR-EVL-03).
+`runEval(suitePath, stages)`: với mỗi dự án mẫu, chép `repo/` vào thư mục tạm; với mỗi giai đoạn chạy `runGate`; lỗi cài sẵn được tính là phát hiện khi có vi phạm trùng `check` và `docId` và dòng lệch không quá 2. Với mỗi CR mẫu: chạy `previewImpact` và tính theo BR-COR-24: `E` là số dòng đáp án có trong danh sách hệ thống, `F` là số dòng đáp án, tỷ lệ `truncate1(E, F)`, số dòng thừa là số dòng hệ thống không có trong đáp án. Ví dụ `truncate1(11, 12) = 91,6` và 2 dòng thừa. Phần cần tác tử (đánh giá chất lượng skill) chỉ chạy khi có kết nối Claude; không có thì giai đoạn đó ghi "bỏ qua phần tác tử" và lệnh vẫn kết thúc với mã thoát 0. `EvalRun` ghi phiên bản bản cài đặt (`appVersion`) và mã băm của thư mục skill (FR-EVL-03). `suite.yaml` có `schemaVersion`, `name`, `version`, `projects`; `expected.yaml` có `schemaVersion`, `project`, `description` và danh sách `seeded` (giai đoạn, loại vi phạm hoặc mã CHK, tài liệu, dòng, mã, ghi chú). Ở Pha 0 giai đoạn 0 (lõi) chấm lỗi truy vết; lỗi cài sẵn của giai đoạn 1 đến 8 chỉ được đếm và ghi chú (yêu cầu thay đổi số 12).
 
 ### 5.13. CMP-13 Kho bí mật và cấu hình bản cài đặt
 
@@ -1245,6 +1252,8 @@ Soạn mục ở SCR-07 dùng ô văn bản Markdown với xem trước; không 
 
 Tiêu đề `Content-Security-Policy: default-src 'self'` (mục 7 của DDD tổng quan) chặn thẻ `<style>` mà `MantineProvider` chèn vào trang theo mặc định. Vì vậy biến CSS của chủ đề và lớp toàn cục của Mantine được sinh sẵn thành tệp CSS từ `docs/UIUX/tokens.json` bằng `tools/dev/tokens-to-theme.mjs` và nạp như tệp tĩnh; `MantineProvider` chạy với `withCssVariables` và `withGlobalClasses` bằng false; giao diện không dùng thuộc tính kiểu theo khung nhìn (responsive style props) của Mantine, vì thuộc tính đó cũng sinh thẻ `<style>`. CSP giữ nguyên (yêu cầu thay đổi số 11).
 
+Sơ đồ `mermaid` được vẽ trong một khung ẩn cùng nguồn `/mermaid-frame.html`, vì `mermaid` chèn thẻ `<style>` và thuộc tính `style` khi đo chữ. Riêng trang khung này nhận tiêu đề `Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'self'` và `X-Frame-Options: SAMEORIGIN`; trang chính giữ CSP của mục 7 DDD tổng quan. SVG trả về trang chính được làm sạch (bỏ `script`, `foreignObject`, thuộc tính `on*`, liên kết ngoài) và CSS của sơ đồ nạp qua CSSOM. Danh sách tài liệu theo giai đoạn ở `/p/:projectId/stage/:n` là phần tài liệu của SCR-06; ô giai đoạn trên SCR-04 dẫn tới đó. `Modal` của Mantine chạy với `lockScroll` bằng false vì phần khóa cuộn cũng chèn thẻ `<style>` (yêu cầu thay đổi số 12).
+
 ### 5.17. CMP-17 Giao diện dòng lệnh
 
 | Lệnh | Gọi | Cần máy chủ | Cần mạng |
@@ -1253,7 +1262,7 @@ Tiêu đề `Content-Security-Policy: default-src 'self'` (mục 7 của DDD t�
 | `sdlc check [repo] [--format table\|json] [--commit c]` | `checkTrace` (API-03) | Không | Không |
 | `sdlc gate <n> [repo] [--format ...]` | `runGate` (API-04) | Không | Không |
 | `sdlc collect <n> [repo]` | Bước thu thập của cổng n | Không | Có, tùy CHK |
-| `sdlc eval <bộ đề> [--stage n]` | `runEval` (API-05) | Không | Chỉ phần tác tử |
+| `sdlc eval [bộ đề] [--stage n] [--format table\|json]` | `runEval` (API-05); bỏ trống bộ đề thì dùng bộ đề đi kèm bản cài đặt (yêu cầu thay đổi số 12) | Không | Chỉ phần tác tử |
 | `sdlc migrate [repo]` | Chuyển định dạng tệp và lược đồ `.sdlc` | Không | Không |
 | `sdlc doctor [--format table\|json]` | `runDoctor`; mã thoát 0 khi mọi mục bắt buộc đạt, 1 khi có mục bắt buộc không đạt, 2 khi không chạy được | Không | Không |
 
@@ -1790,21 +1799,20 @@ sequenceDiagram
     ND->>Web: Chọn cách kết nối trên SCR-20
     alt khóa API
         ND->>Web: Nhập khóa, danh sách mô hình, đơn giá
-        Web->>API: saveConnection
-        API->>CMP07: saveConnection
-        CMP07->>CMP13: SecretStore.set(khóa)
     else thuê bao
-        ND->>Web: Bấm Đăng nhập thuê bao
-        Web-->>ND: Hướng dẫn chạy claude để tự đăng nhập
-        ND->>Web: Bấm Lưu
-        Web->>API: saveConnection(mode = subscription)
+        Web-->>ND: Hướng dẫn tự chạy claude và /login trong cửa sổ dòng lệnh
+        ND->>Web: Nhập danh sách mô hình
     end
-    CMP07->>CMP07: testConnection, tối đa 30 giây
-    alt không xác thực được, hết hạn mức, mất kết nối
-        CMP07-->>API: ERR-AIC-02, ERR-AIC-03 hoặc ERR-AIC-05
-    else
-        CMP07->>CMP13: ghi config.yaml (không có khóa)
-        CMP07->>CMP14: audit connection.update
+    ND->>Web: Bấm Lưu kết nối
+    Web->>API: saveConnection
+    API->>CMP07: saveConnection
+    CMP07->>CMP07: kiểm tra kết nối dự kiến, khóa mới qua biến môi trường, tối đa 30 giây
+    alt không đạt
+        CMP07-->>API: ERR-AIC-01 đến ERR-AIC-05, không ghi gì
+    else đạt
+        CMP07->>CMP13: SecretStore.set(khóa) khi dùng khóa API
+        CMP07->>CMP13: ghi config.yaml kèm lastTest (không có khóa)
+        CMP07->>CMP14: audit connection
         CMP07-->>API: ClaudeConnection với last4
     end
 ```
