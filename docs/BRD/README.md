@@ -6,8 +6,8 @@ Chủ sản phẩm đã chốt toàn bộ bộ BRD ngày 29/11/2026 ở bản 1.
 
 | Tài liệu | Nội dung | Phiên bản | Trạng thái |
 |---|---|---|---|
-| [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) | Tầm nhìn, mục tiêu BO-01 đến BO-08, phạm vi, 41 yêu cầu mức cao, 15 quyết định đã chốt, điểm mở | 1.0 | Đã duyệt |
-| [BRD-00](BRD-00-loi-va-nen-tang-web.md) | Lõi dùng chung và nền tảng web: dự án, tài liệu, hệ mã, truy vết, cổng, ký duyệt, xuất bản, song ngữ, yêu cầu thay đổi, kết nối Claude | 1.0 | Đã duyệt |
+| [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) | Tầm nhìn, mục tiêu BO-01 đến BO-08, phạm vi, 41 yêu cầu mức cao, 15 quyết định đã chốt, điểm mở | 1.1 | Đã duyệt; bản 1.1 theo yêu cầu thay đổi số 8, chủ sản phẩm duyệt 29/11/2026 |
+| [BRD-00](BRD-00-loi-va-nen-tang-web.md) | Lõi dùng chung và nền tảng web: dự án, tài liệu, hệ mã, truy vết, cổng, ký duyệt, xuất bản, song ngữ, yêu cầu thay đổi, kết nối Claude | 1.1 | Đã duyệt; bản 1.1 theo yêu cầu thay đổi số 8, chủ sản phẩm duyệt 29/11/2026 |
 | [BRD-01](BRD-01-nghien-cuu-thi-truong-va-brd.md) | Giai đoạn 1: nghiên cứu thị trường, sản phẩm và BRD | 1.0 | Đã duyệt |
 | [BRD-02](BRD-02-phan-tich-nghiep-vu-va-srs.md) | Giai đoạn 2: phân tích nghiệp vụ và SRS | 1.0 | Đã duyệt |
 | [BRD-03](BRD-03-danh-gia-ky-thuat-tsd-ddd.md) | Giai đoạn 3: đánh giá kỹ thuật, TSD và DDD | 1.0 | Đã duyệt |

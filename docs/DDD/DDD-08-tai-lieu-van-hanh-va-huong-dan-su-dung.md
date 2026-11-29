@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-08 |
-| Phiên bản | 0.1 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026 |
+| Phiên bản | 0.2 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026. Bản 0.2 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.md) bản 0.1 |
 | SRS nguồn | [SRS-08](../SRS/SRS-08-tai-lieu-van-hanh-va-huong-dan-su-dung.md), đã ký 28/11/2026 |
@@ -15,6 +15,7 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
+| 0.1 | 29/11/2026 | Mục 5.4 | Đặt mã ví dụ trong dấu huyền | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.2 |
 
 ## 1. Phạm vi
 
@@ -214,7 +215,7 @@ Bộ SRS hiện tại của SDLC Studio chưa có cột đánh dấu "màn hình
 5. Đánh dấu vùng: vẽ khung và số bước lên bản sao của ảnh tại tọa độ hộp (thư viện `sharp`), lưu vào `docs/UG/images/<REL>/<ngôn ngữ>/`; ảnh gốc và `highlight` lưu ở `.sdlc/stages/S8/screenshots/`.
 6. Một commit cho ảnh, chỉ mục và danh sách bước lỗi.
 
-Số ảnh cần có theo BR-S8-26: mỗi bước có ảnh của một mục UG cần đúng `n` ảnh với `n` là số ngôn ngữ giao diện, cùng `build`. Ví dụ của SRS: 2 ngôn ngữ, mục UG-03 có 4 bước có ảnh: cần 8 ảnh.
+Số ảnh cần có theo BR-S8-26: mỗi bước có ảnh của một mục UG cần đúng `n` ảnh với `n` là số ngôn ngữ giao diện, cùng `build`. Ví dụ của SRS: 2 ngôn ngữ, mục `UG-03` có 4 bước có ảnh: cần 8 ảnh.
 
 ### 5.5. Release notes (FR-S8-10, BR-S8-25)
 

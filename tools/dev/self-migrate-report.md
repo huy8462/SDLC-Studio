@@ -100,7 +100,7 @@ Phần đã hết nhờ CR số 7: 194 vị trí trùng của mã CHK (một nơ
 
 | STT | Việc | Ghi chú |
 |---|---|---|
-| 1 | Sửa nội dung cho 142 vi phạm còn lại | Đề xuất ở [CR số 8](../../docs/CR/CR-008-sua-noi-dung-cho-vi-pham-truy-vet.md), chờ chủ sản phẩm duyệt; chạy thử trên bản sao cho 0 vi phạm |
+| 1 | Sửa nội dung cho 142 vi phạm còn lại | Đã sửa theo [CR số 8](../../docs/CR/CR-008-sua-noi-dung-cho-vi-pham-truy-vet.md) (chủ sản phẩm duyệt 29/11/2026); chạy thử lại trên bản sao cho 0 vi phạm |
 | 2 | Chạy `sdlc migrate` trên repo thật | Trong cùng commit hoặc commit kế tiếp phải sửa tên tệp trong `tools/tsd-ddd/gen.py`, `tools/tsd-ddd/verify.py`, `tools/tsd-ddd/spec/`, `tools/plan/gen.py`, `tools/plan/spec/`: các tập lệnh sinh tài liệu này đang ghi và đọc tên tệp cũ (`.md`), `sdlc migrate` không sửa tập lệnh |
 | 3 | Bộ chuyển của mã CR, DEF, REL | Làm cùng CMP-10 và gói giai đoạn 6, 7 theo kế hoạch |
 

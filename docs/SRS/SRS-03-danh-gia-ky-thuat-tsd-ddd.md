@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-03 |
-| Phiên bản | 0.1 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026 |
+| Phiên bản | 0.2 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026. Bản 0.2 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.1; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.1 |
 | BRD nguồn | [BRD-03](../BRD/BRD-03-danh-gia-ky-thuat-tsd-ddd.md) bản 0.2: BRQ-S3-11 đến BRQ-S3-23, BR-S3-01 đến 06, CHK-S3-01 đến 12 |
@@ -15,6 +15,7 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-03 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
+| 0.1 | 29/11/2026 | FR-S3-01, FR-S3-03, FR-S3-05, FR-S3-06, FR-S3-09 | FR dẫn tới BR-S3-01 đến 06, BR-S3-22, BR-S3-24 | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.2 |
 
 Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Các chức năng dùng chung theo SRS-00. Mã FR-S3-01 đến FR-S3-13 ứng lần lượt với BRQ-S3-11 đến BRQ-S3-23.
 
@@ -117,15 +118,15 @@ flowchart TD
 
 | Mã | Yêu cầu | BRQ nguồn | Ưu tiên | Pha |
 |---|---|---|---|---|
-| FR-S3-01 | Người dùng nhập ràng buộc kỹ thuật thành danh sách có cấu trúc, mỗi dòng thuộc một trong ba loại: bắt buộc dùng, không được dùng, sẵn có | BRQ-S3-11 | Bắt buộc | 2 |
+| FR-S3-01 | Người dùng nhập ràng buộc kỹ thuật thành danh sách có cấu trúc, mỗi dòng thuộc một trong ba loại: bắt buộc dùng, không được dùng, sẵn có (BR-S3-06) | BRQ-S3-11 | Bắt buộc | 2 |
 | FR-S3-02 | Hệ thống nêu tối thiểu 2 và tối đa 3 phương án kiến trúc, kèm bảng so sánh mức đáp ứng từng NFR của SRS theo BR-S3-23 | BRQ-S3-12 | Bắt buộc | 2 |
-| FR-S3-03 | Mỗi quyết định kiến trúc được ghi thành một ADR có: mã, trạng thái (Đề xuất, Đã chọn, Bị thay thế), bối cảnh, quyết định, phương án đã loại, hệ quả, NFR liên quan | BRQ-S3-13 | Bắt buộc | 2 |
+| FR-S3-03 | Mỗi quyết định kiến trúc được ghi thành một ADR có: mã, trạng thái (Đề xuất, Đã chọn, Bị thay thế), bối cảnh, quyết định, phương án đã loại, hệ quả, NFR liên quan (BR-S3-05, BR-S3-22) | BRQ-S3-13 | Bắt buộc | 2 |
 | FR-S3-04 | TSD có sơ đồ kiến trúc ở 3 mức: ngữ cảnh hệ thống, khối triển khai, thành phần. Mỗi thành phần có mã CMP, tên và trách nhiệm | BRQ-S3-14 | Bắt buộc | 2 |
-| FR-S3-05 | Mỗi công nghệ được chọn ghi: tên, phiên bản, giấy phép, lý do chọn, mã ADR liên quan | BRQ-S3-15 | Bắt buộc | 2 |
-| FR-S3-06 | Hệ thống lập bảng gán mỗi FR và mỗi NFR của pha hiện tại vào ít nhất một CMP, và hiển thị số FR, NFR chưa gán cùng số CMP chưa có yêu cầu | BRQ-S3-16 | Bắt buộc | 2 |
+| FR-S3-05 | Mỗi công nghệ được chọn ghi: tên, phiên bản, giấy phép, lý do chọn, mã ADR liên quan (BR-S3-04) | BRQ-S3-15 | Bắt buộc | 2 |
+| FR-S3-06 | Hệ thống lập bảng gán mỗi FR và mỗi NFR của pha hiện tại vào ít nhất một CMP, và hiển thị số FR, NFR chưa gán cùng số CMP chưa có yêu cầu (BR-S3-01, BR-S3-02, BR-S3-24) | BRQ-S3-16 | Bắt buộc | 2 |
 | FR-S3-07 | DDD có mô hình dữ liệu gồm thực thể, thuộc tính, kiểu, ràng buộc, quan hệ, và sơ đồ quan hệ thực thể | BRQ-S3-17 | Bắt buộc | 2 |
 | FR-S3-08 | DDD có đặc tả API chi tiết ở định dạng máy đọc được. Mỗi API của SRS ứng với ít nhất một điểm cuối trong đặc tả, và điểm cuối đó ghi mã API của SRS | BRQ-S3-18 | Bắt buộc | 2 |
-| FR-S3-09 | Hệ thống đối chiếu đặc tả API chi tiết với đặc tả API của SRS về tên trường, kiểu, tính bắt buộc và mã lỗi theo BR-S3-21, và hiển thị từng khác biệt | BRQ-S3-19 | Bắt buộc | 2 |
+| FR-S3-09 | Hệ thống đối chiếu đặc tả API chi tiết với đặc tả API của SRS về tên trường, kiểu, tính bắt buộc và mã lỗi theo BR-S3-21, và hiển thị từng khác biệt (BR-S3-03) | BRQ-S3-19 | Bắt buộc | 2 |
 | FR-S3-10 | DDD có một sơ đồ tuần tự cho mỗi UC và một sơ đồ trạng thái cho mỗi đối tượng có trạng thái nêu trong SRS; mỗi sơ đồ ghi mã UC hoặc tên đối tượng | BRQ-S3-20 | Bắt buộc | 2 |
 | FR-S3-11 | Mô hình mối đe dọa liệt kê tài sản, ranh giới tin cậy, mối đe dọa và biện pháp. Mỗi biện pháp ghi mã của một NFR bảo mật hoặc một CMP (chờ xác nhận, Open item 32) | BRQ-S3-21 | Nên có | 2 |
 | FR-S3-12 | Với hệ thống đang chạy, tác tử đọc mã nguồn hiện có trong repo và ghi mục "kiến trúc hiện trạng" vào TSD trước khi đề xuất thay đổi | BRQ-S3-22 | Nên có | 2 |

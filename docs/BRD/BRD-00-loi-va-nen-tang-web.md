@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | BRD-00 |
-| Phiên bản | 1.0 |
-| Trạng thái | Đã duyệt. Chủ sản phẩm chốt ngày 29/11/2026 |
+| Phiên bản | 1.1 |
+| Trạng thái | Đã duyệt. Chủ sản phẩm chốt ngày 29/11/2026. Bản 1.1 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) bản 1.0 |
 | Yêu cầu nguồn | BRQ-COR-01 đến BRQ-COR-16; NFR-01 đến NFR-08 |
@@ -17,6 +17,7 @@
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chi tiết hóa BRD tổng quan | 0.1 |
 | 0.1 | 28/11/2026 | Phần đầu tài liệu, mục 10 | Chuyển hai giả định (dự án mẫu là chính SDLC Studio; nền tảng web tự cài trên máy của chủ sản phẩm) thành quyết định đã chốt | Chủ sản phẩm chốt quyết định 14 và 17 của BRD tổng quan | 0.2 |
 | 0.2 | 29/11/2026 | Phần đầu tài liệu | Ghi nhận chủ sản phẩm duyệt tài liệu. Nội dung không đổi so với bản 0.2 | Chủ sản phẩm chốt bộ BRD | 1.0 |
+| 1.0 | 29/11/2026 | Mục 3.2 | Đặt mã ví dụ trong dấu huyền để không bị đọc là tham chiếu | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 1.1 |
 
 ## Cách đọc tài liệu
 
@@ -54,7 +55,7 @@ Một dự án là một phần mềm đi qua 8 giai đoạn. Mỗi dự án g�
 
 ### 3.2. Tài liệu và mục
 
-Tài liệu là sản phẩm của một giai đoạn, ví dụ BRD, SRS, TSD. Tài liệu gồm các mục. Mỗi mục có thể khai báo mã định danh (ví dụ FR-BAL-03) và tham chiếu tới mã khác.
+Tài liệu là sản phẩm của một giai đoạn, ví dụ BRD, SRS, TSD. Tài liệu gồm các mục. Mỗi mục có thể khai báo mã định danh (ví dụ `FR-BAL-03`) và tham chiếu tới mã khác.
 
 Trạng thái của tài liệu:
 

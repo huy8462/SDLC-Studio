@@ -5,8 +5,8 @@ Tài liệu đặc tả kỹ thuật (Technical Specification Document)
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | TSD-SDLC-STUDIO |
-| Phiên bản | 0.6 |
-| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.4 ghi nhận chủ sản phẩm chốt ngày 29/11/2026 Open item 33. Bản 0.5 theo yêu cầu thay đổi số 5 (giấy phép, tên gói mã nguồn), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.6 theo yêu cầu thay đổi số 7 (lệnh git chạy bằng `child_process.execFile`), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.7 |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.4 ghi nhận chủ sản phẩm chốt ngày 29/11/2026 Open item 33. Bản 0.5 theo yêu cầu thay đổi số 5 (giấy phép, tên gói mã nguồn), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.6 theo yêu cầu thay đổi số 7 (lệnh git chạy bằng `child_process.execFile`), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.7 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -24,6 +24,7 @@ Tài liệu đặc tả kỹ thuật (Technical Specification Document)
 | 0.3 | 29/11/2026 | Mục 12.1 | Open item 33 đã được chủ sản phẩm chốt | Chủ sản phẩm chốt Open item 33, 34, 35 ngày 29/11/2026 | 0.4 |
 | 0.4 | 29/11/2026 | Mục 2 (dòng 4), mục 6 (CMP-01, CMP-09) | Yêu cầu thay đổi số 5: chốt giấy phép Apache-2.0 (đóng Open item 16); đổi tên gói mã nguồn của CMP-01 thành `packages/core/docstore` và của CMP-09 thành `packages/core/i18n` cho khớp mục 4.1 của DDD tổng quan | Chủ sản phẩm đồng ý các đề xuất ở mục 12 của kế hoạch triển khai khi ký ngày 29/11/2026 | 0.5 |
 | 0.5 | 29/11/2026 | Mục 7.1, bảng thư viện (dòng execa) | Ghi rõ lệnh git chạy bằng `child_process.execFile` như mục 5.2 của DDD-00 đã quy định; execa dùng cho Claude Code và công cụ | Yêu cầu thay đổi số 7, chủ sản phẩm duyệt ngày 29/11/2026 | 0.6 |
+| 0.6 | 29/11/2026 | Mục 6 (bảng thành phần); mục 11 | Thêm cột "FR được gán" chép từ mục 4 của bảng gán yêu cầu; viết "yêu cầu thay đổi số 4" thay cho mã CR | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.7 |
 
 ## Cách đọc tài liệu
 
@@ -270,36 +271,36 @@ Quy tắc phụ thuộc: lớp vỏ gọi lõi và gói giai đoạn; gói giai 
 Loại theo SRS-03 mục 6: nghiệp vụ, hoặc hạ tầng dùng chung (có ADR giải thích). Cột "Gói mã nguồn" theo ADR-002.
 
 <!-- sdlc:table declares=CMP -->
-| Mã | Tên | Trách nhiệm | Loại | Gói mã nguồn | ADR | Pha đầu tiên |
-|---|---|---|---|---|---|---|
-| CMP-01 | Kho tài liệu | Đọc, phân tích và ghi tệp nguồn; mô hình tài liệu theo mục; cấp mã; phiên bản và bảng ghi nhận thay đổi; so sánh phiên bản; nhận biết trạng thái thông tin và điểm mở | Nghiệp vụ | `packages/core/docstore` | ADR-003, ADR-004 | 0 |
-| CMP-02 | Cổng git | Mọi lệnh git: kiểm tra repo, đọc tệp tại commit, commit, lịch sử, khác biệt, cây làm việc phụ, khóa ghi theo repo | Hạ tầng dùng chung | `packages/core/git` | ADR-005 | 0 |
-| CMP-03 | Chỉ mục và kiểm tra truy vết | Lập chỉ mục mã, tham chiếu, liên kết; 4 loại vi phạm; tỷ lệ phủ; ma trận; tra cứu theo mã; duyệt chuỗi truy vết hai chiều | Nghiệp vụ | `packages/core/trace` | ADR-003, ADR-011 | 0 |
-| CMP-04 | Bộ máy cổng | Sổ đăng ký CHK; chạy CHK; lần nộp; trạng thái cổng và tài liệu; điểm gắn cờ; hồ sơ ký; hiệu lực chữ ký; mở giai đoạn | Nghiệp vụ | `packages/core/gate` | ADR-011 | 1 |
-| CMP-05 | Dự án và phân quyền | Dự án, người dùng, phân vai, cấu hình dự án, tham số; kiểm quyền cho mọi thao tác | Nghiệp vụ | `packages/core/project` | ADR-020 | 0 |
-| CMP-06 | Bộ điều phối tác tử | Lập đầu vào của phiên; cây làm việc của lần chạy; chạy, theo dõi, dừng; kiểm phạm vi ghi; commit từng đơn vị; bản ghi lần chạy và lượng sử dụng | Nghiệp vụ | `packages/core/agent` | ADR-008 | 0 |
-| CMP-07 | Bộ nối Claude | Kiểm tra kết nối; danh sách mô hình cho phép; chạy Claude Code; chuẩn hóa luồng diễn biến; gọi lại khi lỗi tạm thời | Hạ tầng dùng chung | `packages/core/claude` | ADR-006, ADR-007 | 0 |
-| CMP-08 | Trình xuất bản | Mô hình tài liệu trung gian; sinh DOCX, XLSX, HTML; nhãn "Bản nháp"; trang đầu; gói tệp nén | Nghiệp vụ | `packages/core/publish` | ADR-012 | 1 |
-| CMP-09 | Song ngữ và gói miền | Cặp bản gốc, bản dịch; đánh dấu "chưa cập nhật"; nạp gói miền: template, bảng thuật ngữ, danh mục từ mơ hồ, CHK bổ sung | Nghiệp vụ | `packages/core/i18n` | ADR-019 | 1 |
-| CMP-10 | Quản lý thay đổi | CR; danh sách tác động; duyệt, từ chối; mở lại cổng; theo dõi và đóng CR | Nghiệp vụ | `packages/core/change` | ADR-004 | 1 |
-| CMP-11 | Báo cáo | Tổng quan dự án; tỷ lệ qua cổng lần đầu; thời gian, lượng sử dụng, chi phí | Nghiệp vụ | `packages/core/report` | ADR-004 | 0 |
-| CMP-12 | Bộ đề đánh giá | Nạp dự án mẫu, đáp án, lỗi cài sẵn; chạy; chấm; lưu và so sánh kết quả | Nghiệp vụ | `packages/core/eval` | ADR-011 | 0 |
-| CMP-13 | Kho bí mật và cấu hình bản cài đặt | Sổ đăng ký dự án; người dùng cục bộ; kết nối Claude; bí mật; thư mục dữ liệu | Hạ tầng dùng chung | `packages/core/install` | ADR-013 | 0 |
-| CMP-14 | Lưu vết và nhật ký | Lưu vết thao tác; nhật ký gọi mô hình; nhật ký vận hành; che bí mật | Hạ tầng dùng chung | `packages/core/audit` | ADR-021 | 0 |
-| CMP-15 | Máy chủ web | Điểm cuối HTTP theo OpenAPI; SSE; phiên cục bộ; phục vụ tệp tĩnh; ánh xạ lỗi sang mã ERR | Hạ tầng dùng chung | `packages/server` | ADR-009, ADR-020 | 0 |
-| CMP-16 | Giao diện web | SCR-01 đến SCR-80; hai ngôn ngữ giao diện; hiển thị Markdown và sơ đồ | Nghiệp vụ | `packages/web` | ADR-010 | 0 |
-| CMP-17 | Giao diện dòng lệnh | Lệnh `sdlc check`, `sdlc gate`, `sdlc eval`, `sdlc serve`, `sdlc collect`; mã thoát; đầu ra dạng bảng và JSON | Nghiệp vụ | `packages/cli` | ADR-001 | 0 |
-| CMP-18 | Bộ chạy công cụ ngoài | Chạy lệnh có thời gian chờ; đọc mã thoát, SARIF, JSON; chuẩn hóa phát hiện | Hạ tầng dùng chung | `packages/core/tools` | ADR-016, ADR-017 | 3 |
-| CMP-19 | Tự động hóa trình duyệt | Mở trang, chạy bước, chụp ảnh, kiểm tra khả năng truy cập, vẽ sơ đồ thành hình | Hạ tầng dùng chung | `packages/core/browser` | ADR-015 | 1 |
-| CMP-20 | Bộ gọi HTTP ra ngoài | Gọi HTTP có danh sách đích cho phép, thời gian chờ, gọi lại; dùng cho kiểm tra đường dẫn và TC API | Hạ tầng dùng chung | `packages/core/http` | ADR-011 | 1 |
-| CMP-21 | Gói giai đoạn 1 | Phiếu ý tưởng, hỏi đáp, nguồn và số liệu, BO và BRQ, điểm mở; skill và CHK-S1 | Nghiệp vụ | `packages/stages/s1` | ADR-001 | 1 |
-| CMP-22 | Gói giai đoạn 2 | Đánh giá BRD, danh sách chức năng, soạn theo mục, viết lại một mục, từ mơ hồ, tính lại ví dụ số; skill và CHK-S2 | Nghiệp vụ | `packages/stages/s2` | ADR-001 | 0 |
-| CMP-23 | Gói giai đoạn 3 | Ràng buộc kỹ thuật, phương án, ADR, CMP, bảng gán, đối chiếu API; skill và CHK-S3 | Nghiệp vụ | `packages/stages/s3` | ADR-001, ADR-014 | 2 |
-| CMP-24 | Gói giai đoạn 4 | Bộ quy chuẩn, luồng màn hình, thiết kế và prototype, ảnh chụp, khả năng truy cập, nhận xét; skill và CHK-S4 | Nghiệp vụ | `packages/stages/s4` | ADR-001, ADR-015 | 2 |
-| CMP-25 | Gói giai đoạn 5 | Kế hoạch triển khai chi tiết và TSK (bước thực hiện, bảng phủ thiết kế, bản sửa đổi, dấu cần rà lại), gói ngữ cảnh, giao việc cho tác tử code, kiểm tra của TSK, nhận và gộp nhánh; skill và CHK-S5 | Nghiệp vụ | `packages/stages/s5` | ADR-001, ADR-007, ADR-023 | 3 |
-| CMP-26 | Gói giai đoạn 6 | Kế hoạch kiểm thử, TC, kịch bản tự động, đợt SIT, DEF, UAT, biên bản nghiệm thu; skill và CHK-S6 | Nghiệp vụ | `packages/stages/s6` | ADR-001 | 2 |
-| CMP-27 | Gói giai đoạn 7 | Môi trường, mô tả hạ tầng, hiệu năng, văn bản cho phép và quét bảo mật, checklist, rollback, gói bằng chứng, REL; skill và CHK-S7 | Nghiệp vụ | `packages/stages/s7` | ADR-001, ADR-017 | 4 |
-| CMP-28 | Gói giai đoạn 8 | Mục OPS, cảnh báo, chạy thử runbook, mục UG, ảnh theo bản build, release notes, mục cần cập nhật; skill và CHK-S8 | Nghiệp vụ | `packages/stages/s8` | ADR-001 | 4 |
+| Mã | Tên | Trách nhiệm | Loại | Gói mã nguồn | ADR | Pha đầu tiên | FR được gán |
+|---|---|---|---|---|---|---|---|
+| CMP-01 | Kho tài liệu | Đọc, phân tích và ghi tệp nguồn; mô hình tài liệu theo mục; cấp mã; phiên bản và bảng ghi nhận thay đổi; so sánh phiên bản; nhận biết trạng thái thông tin và điểm mở | Nghiệp vụ | `packages/core/docstore` | ADR-003, ADR-004 | 0 | FR-DOC-01 đến 09, FR-CHG-07 |
+| CMP-02 | Cổng git | Mọi lệnh git: kiểm tra repo, đọc tệp tại commit, commit, lịch sử, khác biệt, cây làm việc phụ, khóa ghi theo repo | Hạ tầng dùng chung | `packages/core/git` | ADR-005 | 0 | FR-PRJ-03, FR-DOC-03, FR-DOC-08, FR-GAT-16, FR-S5-05, FR-S5-06 |
+| CMP-03 | Chỉ mục và kiểm tra truy vết | Lập chỉ mục mã, tham chiếu, liên kết; 4 loại vi phạm; tỷ lệ phủ; ma trận; tra cứu theo mã; duyệt chuỗi truy vết hai chiều | Nghiệp vụ | `packages/core/trace` | ADR-003, ADR-011 | 0 | FR-TRC-01 đến 08, FR-CHG-02, FR-S5-20, FR-S5-22 |
+| CMP-04 | Bộ máy cổng | Sổ đăng ký CHK; chạy CHK; lần nộp; trạng thái cổng và tài liệu; điểm gắn cờ; hồ sơ ký; hiệu lực chữ ký; mở giai đoạn | Nghiệp vụ | `packages/core/gate` | ADR-011 | 1 | FR-DOC-04, FR-DOC-07, FR-GAT-01 đến 17, FR-CHG-05, FR-CHG-06 |
+| CMP-05 | Dự án và phân quyền | Dự án, người dùng, phân vai, cấu hình dự án, tham số; kiểm quyền cho mọi thao tác | Nghiệp vụ | `packages/core/project` | ADR-020 | 0 | FR-PRJ-01 đến 10, FR-AIC-04 |
+| CMP-06 | Bộ điều phối tác tử | Lập đầu vào của phiên; cây làm việc của lần chạy; chạy, theo dõi, dừng; kiểm phạm vi ghi; commit từng đơn vị; bản ghi lần chạy và lượng sử dụng | Nghiệp vụ | `packages/core/agent` | ADR-008 | 0 | FR-GAT-06, FR-GAT-07, FR-PUB-06, FR-PUB-10, FR-AIC-05 đến 07, FR-AIC-11, FR-S2-12, FR-S2-15, FR-S3-12, FR-S3-14, FR-S4-10, FR-S5-04, FR-S5-18 |
+| CMP-07 | Bộ nối Claude | Kiểm tra kết nối; danh sách mô hình cho phép; chạy Claude Code; chuẩn hóa luồng diễn biến; gọi lại khi lỗi tạm thời | Hạ tầng dùng chung | `packages/core/claude` | ADR-006, ADR-007 | 0 | FR-AIC-01, FR-AIC-02, FR-AIC-04, FR-AIC-10, FR-S1-15, FR-S5-04 |
+| CMP-08 | Trình xuất bản | Mô hình tài liệu trung gian; sinh DOCX, XLSX, HTML; nhãn "Bản nháp"; trang đầu; gói tệp nén | Nghiệp vụ | `packages/core/publish` | ADR-012 | 1 | FR-TRC-08, FR-PUB-01 đến 05, FR-S2-09, FR-S2-11, FR-S6-15, FR-S7-12, FR-S8-12 |
+| CMP-09 | Song ngữ và gói miền | Cặp bản gốc, bản dịch; đánh dấu "chưa cập nhật"; nạp gói miền: template, bảng thuật ngữ, danh mục từ mơ hồ, CHK bổ sung | Nghiệp vụ | `packages/core/i18n` | ADR-019 | 1 | FR-PUB-06 đến 08, FR-PUB-10 |
+| CMP-10 | Quản lý thay đổi | CR; danh sách tác động; duyệt, từ chối; mở lại cổng; theo dõi và đóng CR | Nghiệp vụ | `packages/core/change` | ADR-004 | 1 | FR-CHG-01 đến 09, FR-S5-22 |
+| CMP-11 | Báo cáo | Tổng quan dự án; tỷ lệ qua cổng lần đầu; thời gian, lượng sử dụng, chi phí | Nghiệp vụ | `packages/core/report` | ADR-004 | 0 | FR-PRJ-05, FR-GAT-17, FR-AIC-08, FR-AIC-09 |
+| CMP-12 | Bộ đề đánh giá | Nạp dự án mẫu, đáp án, lỗi cài sẵn; chạy; chấm; lưu và so sánh kết quả | Nghiệp vụ | `packages/core/eval` | ADR-011 | 0 | FR-EVL-01 đến 04 |
+| CMP-13 | Kho bí mật và cấu hình bản cài đặt | Sổ đăng ký dự án; người dùng cục bộ; kết nối Claude; bí mật; thư mục dữ liệu | Hạ tầng dùng chung | `packages/core/install` | ADR-013 | 0 | FR-PRJ-08, FR-PUB-09, FR-AIC-01, FR-AIC-03 |
+| CMP-14 | Lưu vết và nhật ký | Lưu vết thao tác; nhật ký gọi mô hình; nhật ký vận hành; che bí mật | Hạ tầng dùng chung | `packages/core/audit` | ADR-021 | 0 | FR-AIC-10 |
+| CMP-15 | Máy chủ web | Điểm cuối HTTP theo OpenAPI; SSE; phiên cục bộ; phục vụ tệp tĩnh; ánh xạ lỗi sang mã ERR | Hạ tầng dùng chung | `packages/server` | ADR-009, ADR-020 | 0 | FR-AIC-06, FR-S4-05 |
+| CMP-16 | Giao diện web | SCR-01 đến SCR-80; hai ngôn ngữ giao diện; hiển thị Markdown và sơ đồ | Nghiệp vụ | `packages/web` | ADR-010 | 0 | FR-DOC-02, FR-TRC-06, FR-PUB-09 |
+| CMP-17 | Giao diện dòng lệnh | Lệnh `sdlc check`, `sdlc gate`, `sdlc eval`, `sdlc serve`, `sdlc collect`; mã thoát; đầu ra dạng bảng và JSON | Nghiệp vụ | `packages/cli` | ADR-001 | 0 | FR-TRC-04, FR-GAT-15, FR-EVL-02 |
+| CMP-18 | Bộ chạy công cụ ngoài | Chạy lệnh có thời gian chờ; đọc mã thoát, SARIF, JSON; chuẩn hóa phát hiện | Hạ tầng dùng chung | `packages/core/tools` | ADR-016, ADR-017 | 3 | FR-S5-08 đến 10, FR-S7-04, FR-S7-05, FR-S7-07, FR-S7-14, FR-S7-16, FR-S7-20, FR-S8-14 |
+| CMP-19 | Tự động hóa trình duyệt | Mở trang, chạy bước, chụp ảnh, kiểm tra khả năng truy cập, vẽ sơ đồ thành hình | Hạ tầng dùng chung | `packages/core/browser` | ADR-015 | 1 | FR-S2-11, FR-S4-07, FR-S4-08, FR-S6-07, FR-S6-08, FR-S6-12, FR-S8-08, FR-S8-09, FR-S8-11, FR-S8-13 |
+| CMP-20 | Bộ gọi HTTP ra ngoài | Gọi HTTP có danh sách đích cho phép, thời gian chờ, gọi lại; dùng cho kiểm tra đường dẫn và TC API | Hạ tầng dùng chung | `packages/core/http` | ADR-011 | 1 | FR-S1-06, FR-S6-07, FR-S6-08, FR-S6-12 |
+| CMP-21 | Gói giai đoạn 1 | Phiếu ý tưởng, hỏi đáp, nguồn và số liệu, BO và BRQ, điểm mở; skill và CHK-S1 | Nghiệp vụ | `packages/stages/s1` | ADR-001 | 1 | FR-S1-01 đến 16 |
+| CMP-22 | Gói giai đoạn 2 | Đánh giá BRD, danh sách chức năng, soạn theo mục, viết lại một mục, từ mơ hồ, tính lại ví dụ số; skill và CHK-S2 | Nghiệp vụ | `packages/stages/s2` | ADR-001 | 0 | FR-S2-01 đến 16 |
+| CMP-23 | Gói giai đoạn 3 | Ràng buộc kỹ thuật, phương án, ADR, CMP, bảng gán, đối chiếu API; skill và CHK-S3 | Nghiệp vụ | `packages/stages/s3` | ADR-001, ADR-014 | 2 | FR-S3-01 đến 14 |
+| CMP-24 | Gói giai đoạn 4 | Bộ quy chuẩn, luồng màn hình, thiết kế và prototype, ảnh chụp, khả năng truy cập, nhận xét; skill và CHK-S4 | Nghiệp vụ | `packages/stages/s4` | ADR-001, ADR-015 | 2 | FR-S4-01 đến 13 |
+| CMP-25 | Gói giai đoạn 5 | Kế hoạch triển khai chi tiết và TSK (bước thực hiện, bảng phủ thiết kế, bản sửa đổi, dấu cần rà lại), gói ngữ cảnh, giao việc cho tác tử code, kiểm tra của TSK, nhận và gộp nhánh; skill và CHK-S5 | Nghiệp vụ | `packages/stages/s5` | ADR-001, ADR-007, ADR-023 | 3 | FR-S5-01 đến 23 |
+| CMP-26 | Gói giai đoạn 6 | Kế hoạch kiểm thử, TC, kịch bản tự động, đợt SIT, DEF, UAT, biên bản nghiệm thu; skill và CHK-S6 | Nghiệp vụ | `packages/stages/s6` | ADR-001 | 2 | FR-S6-01 đến 21 |
+| CMP-27 | Gói giai đoạn 7 | Môi trường, mô tả hạ tầng, hiệu năng, văn bản cho phép và quét bảo mật, checklist, rollback, gói bằng chứng, REL; skill và CHK-S7 | Nghiệp vụ | `packages/stages/s7` | ADR-001, ADR-017 | 4 | FR-S7-01 đến 21 |
+| CMP-28 | Gói giai đoạn 8 | Mục OPS, cảnh báo, chạy thử runbook, mục UG, ảnh theo bản build, release notes, mục cần cập nhật; skill và CHK-S8 | Nghiệp vụ | `packages/stages/s8` | ADR-001 | 4 | FR-S8-01 đến 17 |
 
 Đối chiếu với 11 thành phần logic ở mục 3.3 của SRS tổng quan: giao diện web là CMP-16 và CMP-15; kho tài liệu là CMP-01 và CMP-02; bộ kiểm tra truy vết là CMP-03; bộ máy cổng là CMP-04; bộ điều phối tác tử là CMP-06 và CMP-07; trình xuất bản là CMP-08; bộ quản lý thay đổi là CMP-10; gói miền là CMP-09; gói giai đoạn là CMP-21 đến CMP-28; giao diện dòng lệnh là CMP-17; bộ đề đánh giá là CMP-12.
 
@@ -517,7 +518,7 @@ Yêu cầu thay đổi số 3 không phải điểm lệch do TSD phát hiện m
 |---|---|---|---|---|
 | 3 | Thêm BRQ-S5-25 đến 29, BR-S5-08, BR-S5-09, CHK-S5-13, CHK-S5-14, FR-S5-18 đến 23, UC-15.5, BR-S5-25 đến 27, ERR-S5-08 đến 10. Sửa UC-15.1, UC-15.2, SCR-53, SCR-54, API-08, CHK-S5-12 | Kế hoạch công việc chỉ là danh sách TSK; mỗi TSK có mô tả và điều kiện hoàn thành dạng văn bản; khi duyệt chỉ kiểm mỗi FR có ít nhất một TSK; sau khi duyệt không sửa được | Không có bước lập kế hoạch triển khai chi tiết trước khi viết mã: cách làm từng TSK do tác tử code tự quyết trong phiên và không được người duyệt trước; một FR có thể có TSK backend mà thiếu TSK cho màn hình hay điểm cuối mà kế hoạch vẫn duyệt được; không có cách sửa kế hoạch đã duyệt; thiết kế đổi qua CR thì TSK chưa làm không được báo | Kế hoạch công việc thành kế hoạch triển khai chi tiết: phần tổng quan, lớp và bước thực hiện của từng TSK, bảng phủ thiết kế phải đạt 100,0 % khi duyệt, bản sửa đổi có duyệt lại, dấu cần rà lại khi thiết kế đổi (ADR-023) |
 
-Yêu cầu thay đổi số 4 đến từ giai đoạn 4: khi dựng thiết kế UI/UX có 5 đề xuất, chủ sản phẩm duyệt cả 5 khi ký giai đoạn 4 ngày 29/11/2026. Thay đổi nằm ở SRS-00 bản 0.4 (ERR-PRJ-06, bảng trường), SRS-04 bản 0.2 (ảnh chụp sinh lại được, CHK-S4-10), bảng trường ở SRS-01, 05, 06, 07, 08, DDD-04 bản 0.2, DDD-00 bản 0.2 và DDD tổng quan bản 0.3. Kiến trúc, danh sách CMP, ADR và hợp đồng API không đổi. Phiếu thay đổi ở [CR-004](../CR/CR-004-nam-de-xuat-cua-giai-doan-4.md).
+Yêu cầu thay đổi số 4 đến từ giai đoạn 4: khi dựng thiết kế UI/UX có 5 đề xuất, chủ sản phẩm duyệt cả 5 khi ký giai đoạn 4 ngày 29/11/2026. Thay đổi nằm ở SRS-00 bản 0.4 (ERR-PRJ-06, bảng trường), SRS-04 bản 0.2 (ảnh chụp sinh lại được, CHK-S4-10), bảng trường ở SRS-01, 05, 06, 07, 08, DDD-04 bản 0.2, DDD-00 bản 0.2 và DDD tổng quan bản 0.3. Kiến trúc, danh sách CMP, ADR và hợp đồng API không đổi. Phiếu thay đổi ở [yêu cầu thay đổi số 4](../CR/yêu cầu thay đổi số 4-nam-de-xuat-cua-giai-doan-4.md).
 
 ## 12. Open item
 

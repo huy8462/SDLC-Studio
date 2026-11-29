@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-06 |
-| Phiên bản | 0.3 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.4 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.2; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.2 |
 | BRD nguồn | [BRD-06](../BRD/BRD-06-kiem-thu-sit-uat.md) bản 0.2: BRQ-S6-11 đến BRQ-S6-27, BR-S6-01 đến 07, CHK-S6-01 đến 11 |
@@ -17,6 +17,7 @@
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-06 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
 | 0.1 | 28/11/2026 | Mục 1.2 | Bỏ ghi chú chờ xác nhận về việc phần thiết kế test mở sau cổng 2 | Chủ sản phẩm chốt ngày 28/11/2026 | 0.2 |
 | 0.2 | 29/11/2026 | Mục 7.2, mục 13 | Thêm bảng trường của SCR-60 (2 trường); đóng Open item 48 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.3 |
+| 0.3 | 29/11/2026 | FR-S6-06, FR-S6-08, FR-S6-10 đến 12 | FR dẫn tới BR-S6-01, BR-S6-02, BR-S6-06, BR-S6-07, BR-S6-24, BR-S6-25 | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.4 |
 
 Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Các chức năng dùng chung theo SRS-00. Mã FR-S6-01 đến FR-S6-17 ứng lần lượt với BRQ-S6-11 đến BRQ-S6-27.
 
@@ -154,13 +155,13 @@ flowchart TD
 | FR-S6-03 | Hệ thống tạo một TC cho mỗi ví dụ số của BR trong SRS, dùng đúng giá trị biến và kết quả của ví dụ | BRQ-S6-13 | Bắt buộc | 2 |
 | FR-S6-04 | Hệ thống sinh cho mỗi API các TC theo bảng đầu vào và bảng mã lỗi; cho mỗi SCR các TC theo quy tắc kiểm tra của từng trường, từng mức phân quyền và từng trạng thái | BRQ-S6-14 | Bắt buộc | 2 |
 | FR-S6-05 | Hệ thống sinh dữ liệu kiểm thử là dữ liệu giả; dữ liệu được đánh dấu "dữ liệu mẫu" và không lấy từ nguồn dữ liệu thật (NFR-02) | BRQ-S6-15 | Bắt buộc | 2 |
-| FR-S6-06 | Hệ thống hiển thị ma trận độ phủ: mỗi FR, BR, SCR, API có bao nhiêu TC và kết quả lần chạy gần nhất trên bản build đang chọn | BRQ-S6-16 | Bắt buộc | 2 |
+| FR-S6-06 | Hệ thống hiển thị ma trận độ phủ: mỗi FR, BR, SCR, API có bao nhiêu TC và kết quả lần chạy gần nhất trên bản build đang chọn (BR-S6-01) | BRQ-S6-16 | Bắt buộc | 2 |
 | FR-S6-07 | Tác tử viết kịch bản tự động điều khiển trình duyệt cho TC giao diện (API-07) và kịch bản gọi API cho TC API (API-10); mỗi kịch bản ghi mã TC | BRQ-S6-17 | Bắt buộc | 3 |
-| FR-S6-08 | Hệ thống chạy một đợt SIT trên một bản build xác định và lưu kết quả từng TC kèm bằng chứng: ảnh chụp với TC giao diện, nội dung yêu cầu và phản hồi với TC API | BRQ-S6-18 | Bắt buộc | 3 |
+| FR-S6-08 | Hệ thống chạy một đợt SIT trên một bản build xác định và lưu kết quả từng TC kèm bằng chứng: ảnh chụp với TC giao diện, nội dung yêu cầu và phản hồi với TC API (BR-S6-24) | BRQ-S6-18 | Bắt buộc | 3 |
 | FR-S6-09 | Người dùng nhập kết quả test thủ công trên web theo từng bước và đính kèm bằng chứng | BRQ-S6-19 | Bắt buộc | 3 |
-| FR-S6-10 | Mỗi DEF có: mã, TC phát hiện, mã yêu cầu, bản build, mức nghiêm trọng, bước tái hiện, bằng chứng, trạng thái (định nghĩa mức: chờ xác nhận, Open item 39) | BRQ-S6-20 | Bắt buộc | 3 |
-| FR-S6-11 | Hệ thống quản lý trạng thái DEF theo mục 6.2: Mới, Đang sửa, Chờ kiểm thử lại, Đã đóng, Không phải lỗi, Hoãn. Chuyển sang Hoãn hoặc Không phải lỗi bắt buộc có lý do và người quyết định | BRQ-S6-21 | Bắt buộc | 3 |
-| FR-S6-12 | Khi một DEF chuyển sang Chờ kiểm thử lại, hệ thống chạy lại TC phát hiện lỗi và mọi TC cùng mã yêu cầu trên bản build chứa bản sửa | BRQ-S6-22 | Bắt buộc | 3 |
+| FR-S6-10 | Mỗi DEF có: mã, TC phát hiện, mã yêu cầu, bản build, mức nghiêm trọng, bước tái hiện, bằng chứng, trạng thái (định nghĩa mức: chờ xác nhận, Open item 39) (BR-S6-02, BR-S6-25) | BRQ-S6-20 | Bắt buộc | 3 |
+| FR-S6-11 | Hệ thống quản lý trạng thái DEF theo mục 6.2: Mới, Đang sửa, Chờ kiểm thử lại, Đã đóng, Không phải lỗi, Hoãn. Chuyển sang Hoãn hoặc Không phải lỗi bắt buộc có lý do và người quyết định (BR-S6-06) | BRQ-S6-21 | Bắt buộc | 3 |
+| FR-S6-12 | Khi một DEF chuyển sang Chờ kiểm thử lại, hệ thống chạy lại TC phát hiện lỗi và mọi TC cùng mã yêu cầu trên bản build chứa bản sửa (BR-S6-07) | BRQ-S6-22 | Bắt buộc | 3 |
 | FR-S6-13 | Hệ thống lập một kịch bản UAT cho mỗi UC của đợt, viết bằng ngôn ngữ nghiệp vụ; mỗi bước ghi kết quả mong đợi và mã FR | BRQ-S6-23 | Bắt buộc | 3 |
 | FR-S6-14 | Người dùng nghiệp vụ ghi kết quả từng bước UAT trên web: Đạt hoặc Không đạt, kèm nhận xét. Bước Không đạt tạo một DEF | BRQ-S6-24 | Bắt buộc | 3 |
 | FR-S6-15 | Hệ thống lập biên bản nghiệm thu gồm 5 mục: phạm vi, bản build, kết quả theo UC, danh sách DEF còn mở và quyết định với từng DEF, kết luận; và xuất ra DOCX | BRQ-S6-25 | Bắt buộc | 3 |

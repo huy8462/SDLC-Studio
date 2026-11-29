@@ -27,7 +27,7 @@ def load_frs():
 def load_cmps():
     cmps = {}
     for line in rd('docs/TSD/TSD-SDLC-Studio.md').splitlines():
-        m = re.match(r'^\| (CMP-\d+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \| `([^`]+)` \| ([^|]+) \| (\d) \|$', line)
+        m = re.match(r'^\| (CMP-\d+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \| `([^`]+)` \| ([^|]+) \| (\d) \|(?: [^|]* \|)?$', line)
         if m: cmps[m.group(1)] = dict(code=m.group(1), name=m.group(2).strip(), pkg=m.group(5), phase=int(m.group(7)))
     return cmps
 

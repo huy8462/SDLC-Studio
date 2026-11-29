@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | TSD-GAN-YEU-CAU |
-| Phiên bản | 0.2 |
-| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 sinh lại theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026 |
+| Phiên bản | 0.3 |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 sinh lại theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [TSD SDLC Studio](TSD-SDLC-Studio.md) bản 0.2 |
 | SRS nguồn | SRS-00 đến SRS-08 (đã ký 28/11/2026) |
@@ -15,6 +15,7 @@
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Sinh bảng gán lần đầu | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
 | 0.1 | 29/11/2026 | Mục 1, 3, 4 | Sinh lại sau khi SRS-05 bản 0.2 thêm FR-S5-18 đến FR-S5-23; các FR này được gán vào CMP-25, riêng FR-S5-20 và FR-S5-22 thêm CMP-03, FR-S5-22 thêm CMP-10 | Yêu cầu thay đổi số 3 | 0.2 |
+| 0.2 | 29/11/2026 | Mục 3 | Sinh lại: câu phát biểu của một số FR có thêm mã BR, API dẫn tới | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.3 |
 
 ## 1. Mục đích và cách sinh
 
@@ -137,7 +138,7 @@ Theo BR-S3-24, cổng 3 chỉ tính FR và NFR có pha nhỏ hơn hoặc bằng 
 | FR-S1-13 | 1 | CMP-21 |  | Hệ thống soạn business case gồm chi phí dự kiến, lợi ích dự kiến, giả định tính toán. Mỗi con số ghi nguồn ... |
 | FR-S1-14 | 1 | CMP-21 |  | Hệ thống cho tách BRD thành một BRD tổng quan và nhiều BRD chi tiết. Mỗi BRQ chi tiết ghi mã BRQ cha ở BRD ... |
 | FR-S1-15 | 1 | CMP-21 | CMP-07 | Hệ thống chạy tác tử nghiên cứu có công cụ tìm kiếm và đọc trang web công khai qua kết nối Claude; tác tử ... |
-| FR-S1-16 | 1 | CMP-21 |  | Hệ thống tính tuổi của từng số liệu theo BR-S1-21 và gắn cờ số liệu quá tuổi cho người ký |
+| FR-S1-16 | 1 | CMP-21 |  | Hệ thống tính tuổi của từng số liệu theo BR-S1-21 và gắn cờ số liệu quá tuổi cho người ký (BR-S1-05) |
 
 ### SRS-02
 
@@ -146,7 +147,7 @@ Theo BR-S3-24, cổng 3 chỉ tính FR và NFR có pha nhỏ hơn hoặc bằng 
 | FR-S2-01 | 1 | CMP-22 |  | Trước khi soạn SRS, hệ thống lập báo cáo đánh giá BRD gồm: danh sách BRQ thiếu thông tin để viết FR, danh ... |
 | FR-S2-02 | 1 | CMP-22 |  | Từ một câu hỏi chỉ ra lỗi của BRD, người dùng bấm một nút để mở biểu mẫu CR đã điền sẵn mã BRQ liên quan ... |
 | FR-S2-03 | 1 | CMP-22 |  | SRS có bảng phạm vi theo pha và bảng danh sách chức năng. Mỗi FR ghi một pha có trong bảng phạm vi; mỗi UC ... |
-| FR-S2-04 | 1 | CMP-22 |  | Mỗi FR có: mã, phát biểu một ý với chủ thể và động từ, ít nhất một BRQ nguồn, pha, ưu tiên |
+| FR-S2-04 | 1 | CMP-22 |  | Mỗi FR có: mã, phát biểu một ý với chủ thể và động từ, ít nhất một BRQ nguồn, pha, ưu tiên (BR-S2-01) |
 | FR-S2-05 | 1 | CMP-22 |  | Mỗi BR có: phạm vi áp dụng, điều kiện KHI, hành vi THÌ, và NGOẠI LỆ nếu có. BR có công thức thì có ít nhất ... |
 | FR-S2-06 | 1 | CMP-22 |  | Hệ thống tính lại từng ví dụ số bằng bộ tính tất định, không gọi mô hình AI, và so kết quả với kết quả ghi ... |
 | FR-S2-07 | 1 | CMP-22 |  | Mỗi NFR có chỉ tiêu bằng số kèm đơn vị và cách kiểm chứng. Con số chưa chốt ghi "(đề xuất)" hoặc "(chờ xác ... |
@@ -168,7 +169,7 @@ Theo BR-S3-24, cổng 3 chỉ tính FR và NFR có pha nhỏ hơn hoặc bằng 
 | FR-S3-02 | 2 | CMP-23 |  | Hệ thống nêu tối thiểu 2 và tối đa 3 phương án kiến trúc, kèm bảng so sánh mức đáp ứng từng NFR của SRS ... |
 | FR-S3-03 | 2 | CMP-23 |  | Mỗi quyết định kiến trúc được ghi thành một ADR có: mã, trạng thái (Đề xuất, Đã chọn, Bị thay thế), bối ... |
 | FR-S3-04 | 2 | CMP-23 |  | TSD có sơ đồ kiến trúc ở 3 mức: ngữ cảnh hệ thống, khối triển khai, thành phần. Mỗi thành phần có mã CMP, ... |
-| FR-S3-05 | 2 | CMP-23 |  | Mỗi công nghệ được chọn ghi: tên, phiên bản, giấy phép, lý do chọn, mã ADR liên quan |
+| FR-S3-05 | 2 | CMP-23 |  | Mỗi công nghệ được chọn ghi: tên, phiên bản, giấy phép, lý do chọn, mã ADR liên quan (BR-S3-04) |
 | FR-S3-06 | 2 | CMP-23 |  | Hệ thống lập bảng gán mỗi FR và mỗi NFR của pha hiện tại vào ít nhất một CMP, và hiển thị số FR, NFR chưa ... |
 | FR-S3-07 | 2 | CMP-23 |  | DDD có mô hình dữ liệu gồm thực thể, thuộc tính, kiểu, ràng buộc, quan hệ, và sơ đồ quan hệ thực thể |
 | FR-S3-08 | 2 | CMP-23 |  | DDD có đặc tả API chi tiết ở định dạng máy đọc được. Mỗi API của SRS ứng với ít nhất một điểm cuối trong ... |
@@ -207,7 +208,7 @@ Theo BR-S3-24, cổng 3 chỉ tính FR và NFR có pha nhỏ hơn hoặc bằng 
 | FR-S5-04 | 3 | CMP-25 | CMP-06, CMP-07 | Hệ thống giao TSK cho tác tử code chạy trên Claude qua API-08, hiển thị tiến độ, và cho người dùng dừng tác tử |
 | FR-S5-05 | 3 | CMP-25 | CMP-02 | Mỗi TSK làm trên một nhánh riêng tạo từ nhánh chính. Thay đổi của TSK chỉ được gộp vào nhánh chính khi lập ... |
 | FR-S5-06 | 3 | CMP-25 | CMP-02 | Mỗi commit của TSK và commit gộp nhánh ghi mã TSK và ít nhất một mã FR hoặc DEF trong thông điệp commit; ... |
-| FR-S5-07 | 3 | CMP-25 |  | Tác tử code viết ít nhất một unit test cho mỗi BR mà TSK thực hiện; tên hoặc chú thích của test ghi mã BR |
+| FR-S5-07 | 3 | CMP-25 |  | Tác tử code viết ít nhất một unit test cho mỗi BR mà TSK thực hiện; tên hoặc chú thích của test ghi mã BR ... |
 | FR-S5-08 | 3 | CMP-25 | CMP-18 | Hệ thống chạy kiểm tra hợp đồng API: đối chiếu API thực tế của mã nguồn với đặc tả API trong DDD về điểm ... |
 | FR-S5-09 | 3 | CMP-25 | CMP-18 | Hệ thống đối chiếu cấu trúc dữ liệu do migration tạo ra với mô hình dữ liệu trong DDD về thực thể, thuộc ... |
 | FR-S5-10 | 3 | CMP-25 | CMP-18 | Hệ thống chạy quét mã tĩnh về bảo mật, quét thông tin bí mật và quét lỗ hổng của thư viện phụ thuộc bằng ... |
@@ -258,7 +259,7 @@ Theo BR-S3-24, cổng 3 chỉ tính FR và NFR có pha nhỏ hơn hoặc bằng 
 | FR-S7-01 | 4 | CMP-27 |  | Hệ thống soạn mô tả hạ tầng dạng mã cho từng môi trường của dự án, theo kiến trúc triển khai trong TSD ... |
 | FR-S7-02 | 4 | CMP-27 |  | Hệ thống soạn quy trình CI/CD gồm các bước: build, các kiểm tra của cổng 5, triển khai lên từng môi ... |
 | FR-S7-03 | 4 | CMP-27 |  | Hệ thống đối chiếu mô tả hạ tầng với danh sách CMP và công nghệ trong TSD và báo từng khác biệt |
-| FR-S7-04 | 4 | CMP-27 | CMP-18 | Mỗi NFR hiệu năng của SRS có ít nhất một kịch bản tải ghi mã NFR, tải mục tiêu và ngưỡng đạt |
+| FR-S7-04 | 4 | CMP-27 | CMP-18 | Mỗi NFR hiệu năng của SRS có ít nhất một kịch bản tải ghi mã NFR, tải mục tiêu và ngưỡng đạt (API-11) |
 | FR-S7-05 | 4 | CMP-27 | CMP-18 | Báo cáo hiệu năng ghi cho từng NFR: ngưỡng, giá trị đo, đạt hoặc không đạt theo BR-S7-23, bản build, cấu ... |
 | FR-S7-06 | 4 | CMP-27 |  | Hệ thống ghi nhận văn bản cho phép pentest gồm: hệ thống đích, phạm vi (danh sách địa chỉ), có gồm ... |
 | FR-S7-07 | 4 | CMP-27 | CMP-18 | Hệ thống chỉ chạy công cụ quét bảo mật chủ động khi có văn bản cho phép còn hiệu lực, địa chỉ đích nằm ... |
@@ -284,7 +285,7 @@ Theo BR-S3-24, cổng 3 chỉ tính FR và NFR có pha nhỏ hơn hoặc bằng 
 | FR-S8-01 | 4 | CMP-28 |  | Tài liệu vận hành gồm 8 mục cố định: tổng quan và sơ đồ triển khai; khởi động và dừng; cấu hình; sao lưu ... |
 | FR-S8-02 | 4 | CMP-28 |  | Mỗi mục runbook có mã OPS, loại (thao tác hoặc tham khảo), điều kiện áp dụng, các bước đánh số, kết quả ... |
 | FR-S8-03 | 4 | CMP-28 |  | Người giữ vai trò Vận hành khai báo danh sách cảnh báo trên web. Mỗi cảnh báo có một mục OPS ghi: ý nghĩa, ... |
-| FR-S8-04 | 4 | CMP-28 |  | Người dùng ghi kết quả chạy thử từng mục runbook: người chạy, ngày, môi trường, bản build, đạt hoặc không đạt |
+| FR-S8-04 | 4 | CMP-28 |  | Người dùng ghi kết quả chạy thử từng mục runbook: người chạy, ngày, môi trường, bản build, đạt hoặc không ... |
 | FR-S8-05 | 4 | CMP-28 |  | Mỗi mã ERR được đánh dấu "hiển thị cho người dùng cuối" trong SRS có một mục trong hướng dẫn sử dụng ghi ... |
 | FR-S8-06 | 4 | CMP-28 |  | Hướng dẫn sử dụng tổ chức theo UC; mỗi mục có mã UG, mục đích, điều kiện, các bước đánh số, và dẫn về các ... |
 | FR-S8-07 | 4 | CMP-28 |  | Hướng dẫn sử dụng tách thành từng phần theo vai trò người dùng nêu trong phần phân quyền của SRS; mỗi mục ... |

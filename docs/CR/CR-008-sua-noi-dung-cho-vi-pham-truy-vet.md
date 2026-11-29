@@ -5,7 +5,7 @@
 | Mã | CR số 8 |
 | Ngày | 29/11/2026 |
 | Người đề xuất | Claude, sau khi chạy thử lại `sdlc check` theo yêu cầu thay đổi số 7 |
-| Trạng thái | Chờ chủ sản phẩm duyệt. Chưa sửa tài liệu nào; mục 5 là kết quả chạy thử trên bản sao |
+| Trạng thái | Đã duyệt và đã áp dụng. Chủ sản phẩm duyệt "theo đề xuất" cho 5 điểm ở mục 2 ngày 29/11/2026 |
 | Người soạn | Claude |
 | Căn cứ | [Báo cáo chạy thử](../../tools/dev/self-migrate-report.md) mục 4 và 5; [CR số 7](CR-007-ket-qua-chay-thu-m02-kho-tai-lieu-truy-vet.md) mục 3 |
 
@@ -171,7 +171,7 @@ Trên một bản sao của repo tại commit của CR số 7: chạy `python3 t
 | Liên kết | 1.781 | 2.158 |
 | Tệp thay đổi | | 18 (17 tài liệu và `tools/plan/design.py`), 142 dòng thêm, 132 dòng bỏ |
 
-## 6. Cách áp dụng sau khi duyệt
+## 6. Cách đã áp dụng
 
 1. Chạy `tools/dev/cr-008-apply.py` trên repo, sinh lại bảng gán yêu cầu, tăng phiên bản và thêm dòng bảng ghi nhận thay đổi cho từng tài liệu ở mục 4, cập nhật mục lục README.
 2. Chạy `tools/tsd-ddd/verify.py`, `tools/plan/gen.py --check` và bộ test; commit cục bộ (cuối pha mới đẩy).

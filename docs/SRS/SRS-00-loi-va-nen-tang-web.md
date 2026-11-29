@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-00 |
-| Phiên bản | 0.4 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.5 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.5 |
 | BRD nguồn | [BRD-00](../BRD/BRD-00-loi-va-nen-tang-web.md) bản 0.2: BRQ-COR-21 đến BRQ-COR-59, BR-COR-01 đến 09, CHK-COR-01 đến 11 |
@@ -18,6 +18,7 @@
 | 0.1 | 28/11/2026 | FR-AIC-07, BR-COR-25 | Bỏ ghi chú chờ xác nhận: ghi lượng sử dụng từ Pha 1; thứ tự mở giai đoạn 6, 7, 8 và cổng 8 trước cổng 7 | Chủ sản phẩm chốt ngày 28/11/2026 | 0.2 |
 | 0.2 | 29/11/2026 | FR-AIC-01, FR-AIC-03, SCR-20 trường 3, API-01 dòng "Đầu vào", FR-DOC-07 | Với cách thuê bao, hệ thống không lưu thông tin đăng nhập, việc đăng nhập do người dùng làm trong Claude Code; số phiên bản và dòng ghi nhận thay đổi được ghi ở bước nộp vào cổng thay vì lúc ký | Hai đề xuất ở mục 11 của TSD (đóng Open item 24), chủ sản phẩm duyệt ngày 29/11/2026 | 0.3 |
 | 0.3 | 29/11/2026 | Mục 7.2, mục 9, mục 13 | Thêm bảng trường của SCR-01, SCR-05, SCR-07, SCR-08, SCR-09, SCR-19 (24 trường); thêm ERR-PRJ-06 là mã lỗi chung khi màn hình không tải được dữ liệu; đóng Open item 48 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.4 |
+| 0.4 | 29/11/2026 | FR-PRJ-02, FR-PUB-07, FR-GAT-13, FR-AIC-01, FR-AIC-05; bảng BR mục 5 | FR dẫn tới BR-COR-08, BR-COR-26, BR-COR-27, API-01, API-02; tách bảng BR: BR-COR-01, BR-COR-04 (làm rõ quy tắc của BRD-00) thành bảng tra | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.5 |
 
 Toàn bộ nội dung ở trạng thái (đề xuất), trừ các điểm thuộc quyết định của chủ sản phẩm ở mục 13.1 của BRD tổng quan. Phạm vi theo pha, hệ mã, NFR và Open item theo SRS tổng quan, không nhắc lại ở đây.
 
@@ -228,7 +229,7 @@ Mọi chuyển trạng thái ngoài bảng bị từ chối với ERR-DOC-01.
 | Mã | Yêu cầu | BRQ nguồn | Ưu tiên | Pha |
 |---|---|---|---|---|
 | FR-PRJ-01 | Hệ thống cho Quản trị dự án tạo dự án với các trường: mã, tên, mô tả, mức rủi ro, gói miền, ngôn ngữ gốc, đường dẫn repo git | BRQ-COR-21 | Bắt buộc | 0 |
-| FR-PRJ-02 | Khi tạo dự án, hệ thống kiểm tra đường dẫn repo: tồn tại, là repo git, có quyền ghi, và không thuộc dự án nào khác (BR-COR-09) | BRQ-COR-21 | Bắt buộc | 0 |
+| FR-PRJ-02 | Khi tạo dự án, hệ thống kiểm tra đường dẫn repo: tồn tại, là repo git, có quyền ghi, và không thuộc dự án nào khác (BR-COR-09, API-02) | BRQ-COR-21 | Bắt buộc | 0 |
 | FR-PRJ-03 | Khi tạo dự án, hệ thống tạo cấu trúc thư mục cố định ở mục 6.2 trong repo và commit | BRQ-COR-25 | Bắt buộc | 0 |
 | FR-PRJ-04 | Hệ thống hiển thị danh sách dự án mà người dùng có quyền, mỗi dòng gồm mã, tên, giai đoạn đang làm, trạng thái cổng của giai đoạn đó | BRQ-COR-24 | Bắt buộc | 0 |
 | FR-PRJ-05 | Màn hình tổng quan dự án hiển thị 8 giai đoạn, trạng thái cổng của từng giai đoạn, tỷ lệ truy vết của từng cặp tầng theo BR-COR-21, và số CR ở trạng thái Mới, Đã duyệt, Đang thực hiện | BRQ-COR-23 | Bắt buộc | 0 |
@@ -281,7 +282,7 @@ Mọi chuyển trạng thái ngoài bảng bị từ chối với ERR-DOC-01.
 | FR-GAT-10 | Mỗi lần duyệt, hệ thống ghi một hồ sơ ký gồm: người ký, vai trò ký, thời điểm, mã commit của tài liệu, phiên bản tài liệu, kết quả từng CHK, danh sách điểm gắn cờ và cách xử lý từng điểm | BRQ-COR-39 | Bắt buộc | 1 |
 | FR-GAT-11 | Hệ thống lưu hồ sơ ký thành tệp trong repo. Hệ thống không có chức năng sửa hoặc xóa hồ sơ ký; ký lại tạo hồ sơ mới | BRQ-COR-40 | Bắt buộc | 1 |
 | FR-GAT-12 | Khi người ký trùng với người đã tạo commit nội dung gần nhất của tài liệu, hệ thống ghi "người soạn và người ký là một" vào hồ sơ ký và hiển thị trên SCR-12 | BRQ-COR-41 | Bắt buộc | 1 |
-| FR-GAT-13 | Khi mọi vai trò ký mà cổng yêu cầu đã có hồ sơ ký trên cùng một lần nộp, hệ thống chuyển tài liệu và cổng sang Đã ký và mở các giai đoạn sau theo BR-COR-01 | BRQ-COR-35, BRQ-COR-38 | Bắt buộc | 1 |
+| FR-GAT-13 | Khi mọi vai trò ký mà cổng yêu cầu đã có hồ sơ ký trên cùng một lần nộp, hệ thống chuyển tài liệu và cổng sang Đã ký và mở các giai đoạn sau theo BR-COR-01 (BR-COR-26) | BRQ-COR-35, BRQ-COR-38 | Bắt buộc | 1 |
 | FR-GAT-14 | Hệ thống hiển thị lịch sử hồ sơ ký của từng cổng và truy xuất được theo mã dự án, mã cổng, phiên bản tài liệu | BRQ-COR-40 | Bắt buộc | 1 |
 | FR-GAT-15 | Lệnh chạy cổng (API-04) chạy mọi CHK loại Chặn và Thống kê của một cổng trên commit hiện tại, không chạy tác tử review, và trả mã thoát theo NFR-04 | BRQ-COR-36 | Bắt buộc | 1 |
 | FR-GAT-16 | Khi mã commit gần nhất chạm tới tệp nguồn của một tài liệu khác mã commit ghi trong lần nộp hoặc hồ sơ ký có hiệu lực, hệ thống áp dụng BR-COR-04: tài liệu về Nháp, cổng về Đang soạn, hồ sơ ký được đánh dấu hết hiệu lực. Thay đổi theo CR Đã duyệt không thuộc trường hợp này | BRQ-COR-27, BRQ-COR-40 | Bắt buộc | 1 |
@@ -297,7 +298,7 @@ Mọi chuyển trạng thái ngoài bảng bị từ chối với ERR-DOC-01.
 | FR-PUB-04 | Bản xuất của tài liệu chưa ở Đã ký mang nhãn "Bản nháp" trên mọi trang (DOCX), mọi trang tính (XLSX) và đầu trang (HTML) | BRQ-COR-44 | Bắt buộc | 1 |
 | FR-PUB-05 | Hệ thống không có chức năng nhập bản xuất đã sửa tay vào nguồn; mỗi lần xuất sinh lại toàn bộ tệp từ nguồn | BRQ-COR-43 | Bắt buộc | 1 |
 | FR-PUB-06 | Mỗi tài liệu có bản tiếng Việt và bản tiếng Anh. Người soạn chọn một bản làm bản gốc; hệ thống chạy tác tử dịch để tạo bản còn lại và đánh dấu đó là bản dịch | BRQ-COR-45 | Bắt buộc | 1 |
-| FR-PUB-07 | Khi một mục của bản gốc thay đổi, hệ thống đánh dấu mục tương ứng của bản dịch là "chưa cập nhật" cho tới khi mục đó được dịch lại hoặc được người soạn xác nhận không cần đổi | BRQ-COR-46 | Bắt buộc | 1 |
+| FR-PUB-07 | Khi một mục của bản gốc thay đổi, hệ thống đánh dấu mục tương ứng của bản dịch là "chưa cập nhật" cho tới khi mục đó được dịch lại hoặc được người soạn xác nhận không cần đổi (BR-COR-08) | BRQ-COR-46 | Bắt buộc | 1 |
 | FR-PUB-08 | Gói miền cung cấp: template của từng loại tài liệu, bảng thuật ngữ có cặp Việt, Anh, danh mục từ mơ hồ, danh sách CHK bổ sung. Quản trị dự án chọn gói miền khi tạo dự án | BRQ-COR-47 | Bắt buộc | 1 |
 | FR-PUB-09 | Giao diện web hiển thị bằng tiếng Việt hoặc tiếng Anh theo lựa chọn của từng người dùng; lựa chọn được giữ giữa các lần dùng | BRQ-COR-48 | Bắt buộc | 1 |
 | FR-PUB-10 | Tác tử dịch nhận bảng thuật ngữ của gói miền làm đầu vào bắt buộc; mã định danh, số liệu và tên riêng giữ nguyên giữa hai bản | BRQ-COR-45 | Bắt buộc | 1 |
@@ -320,11 +321,11 @@ Mọi chuyển trạng thái ngoài bảng bị từ chối với ERR-DOC-01.
 
 | Mã | Yêu cầu | BRQ nguồn | Ưu tiên | Pha |
 |---|---|---|---|---|
-| FR-AIC-01 | Quản trị dự án cấu hình kết nối Claude theo một trong hai cách: tài khoản thuê bao hoặc khóa API. Với cả hai cách, hệ thống chạy Claude Code nguyên bản do người dùng cài (ADR-006 của TSD) | BRQ-COR-52 | Bắt buộc | 0 |
+| FR-AIC-01 | Quản trị dự án cấu hình kết nối Claude theo một trong hai cách: tài khoản thuê bao hoặc khóa API. Với cả hai cách, hệ thống chạy Claude Code nguyên bản do người dùng cài (ADR-006 của TSD) (API-01) | BRQ-COR-52 | Bắt buộc | 0 |
 | FR-AIC-02 | Hệ thống kiểm tra kết nối khi lưu cấu hình và khi người dùng bấm "Kiểm tra", và báo kết quả: thành công, sai thông tin xác thực, hết hạn mức, không kết nối được | BRQ-COR-52 | Bắt buộc | 0 |
 | FR-AIC-03 | Hệ thống lưu khóa API ở ngoài repo; sau khi nhập, màn hình chỉ hiển thị 4 ký tự cuối. Với cách thuê bao, hệ thống không lưu thông tin đăng nhập hay mã phiên: người dùng đăng nhập trong Claude Code và Claude Code tự giữ phiên đăng nhập | BRQ-COR-53 | Bắt buộc | 0 |
 | FR-AIC-04 | Quản trị dự án chọn mô hình Claude cho tác tử soạn và tác tử review của từng giai đoạn, từ danh sách mô hình đã cấu hình | BRQ-COR-54 | Nên có | 1 |
-| FR-AIC-05 | Hệ thống chạy tác tử của một giai đoạn với đầu vào là skill của gói giai đoạn và các tài liệu Đã ký mà giai đoạn đó cần. Trên một giai đoạn của một dự án chỉ có tối đa một tác tử soạn chạy tại một thời điểm | BRQ-COR-55 | Bắt buộc | 1 |
+| FR-AIC-05 | Hệ thống chạy tác tử của một giai đoạn với đầu vào là skill của gói giai đoạn và các tài liệu Đã ký mà giai đoạn đó cần. Trên một giai đoạn của một dự án chỉ có tối đa một tác tử soạn chạy tại một thời điểm (BR-COR-27) | BRQ-COR-55 | Bắt buộc | 1 |
 | FR-AIC-06 | Hệ thống hiển thị tiến độ của tác tử đang chạy: bước hiện tại, tệp đã ghi, thời gian đã chạy. Người soạn dừng được tác tử; sau khi dừng, repo không còn tệp dở chưa commit trong thư mục tài liệu | BRQ-COR-55 | Bắt buộc | 1 |
 | FR-AIC-07 | Hệ thống ghi cho mỗi lần chạy tác tử: giai đoạn, loại tác tử, mô hình, thời điểm bắt đầu và kết thúc, lượng sử dụng, kết quả (hoàn thành, bị dừng, lỗi). Dữ liệu được ghi từ Pha 1 (chủ sản phẩm đã chốt ngày 28/11/2026); báo cáo chi phí ở Pha 3 | BRQ-COR-56 | Nên có | 1 |
 | FR-AIC-08 | Với kết nối API, hệ thống quy lượng sử dụng ra chi phí theo bảng giá do người dùng cấu hình (BR-COR-22). Với kết nối thuê bao, hệ thống chỉ báo lượng sử dụng, không quy ra tiền | BRQ-COR-56 | Nên có | 3 |
@@ -360,6 +361,11 @@ BR-COR-01 đến BR-COR-09 giữ nguyên mã và nội dung ở mục 6 của BR
 |---|---|---|---|
 | BR-COR-01 | Mở giai đoạn (làm rõ) | "Giai đoạn đứng ngay trước" của từng giai đoạn: GĐ2 là GĐ1; GĐ3 và GĐ4 là GĐ2; GĐ5 là GĐ3 và GĐ4; GĐ7 là GĐ6. Giai đoạn 6 và 8 theo BR-COR-25 | Thay cho cách đọc sơ đồ 6.1 của BRD tổng quan ở hai giai đoạn 6 và 8 |
 | BR-COR-04 | Hiệu lực chữ ký (làm rõ) | Phạm vi so sánh là các tệp nguồn của tài liệu thuộc cổng, ở cả hai ngôn ngữ. Commit chỉ thêm hồ sơ ký, kết quả lần nộp hoặc bản ghi lần chạy không tính là thay đổi | Thực hiện bởi FR-GAT-16 |
+
+Quy tắc bổ sung của SRS-00:
+
+| Mã | Quy tắc | Điều kiện, cách xử lý | Kết quả, ghi chú |
+|---|---|---|---|
 | BR-COR-21 | Tỷ lệ phủ giữa hai tầng | Phạm vi: mọi cặp tầng ở sơ đồ 6.2 của BRD tổng quan. Tỷ lệ phủ = A ÷ B × 100, với B là số mã còn hiệu lực ở tầng trên thuộc phạm vi đang xét, A là số mã trong B có ít nhất một liên kết tới tầng dưới. Kết quả cắt bỏ tới 1 chữ số thập phân, không làm tròn lên. KHI B = 0 THÌ hiển thị "Không áp dụng" | Mã ghi "Không áp dụng" không tính vào B. Ví dụ: 41 BRQ, 39 BRQ có FR: 39 ÷ 41 × 100 = 95,12, hiển thị 95,1 %. Ví dụ biên: 1.999 trên 2.000 = 99,95, hiển thị 99,9 %, không hiển thị 100 % |
 | BR-COR-22 | Quy chi phí của kết nối API | Phạm vi: lần chạy dùng kết nối API. Chi phí = token vào ÷ 1.000.000 × đơn giá vào + token ra ÷ 1.000.000 × đơn giá ra, với đơn giá của mô hình tại thời điểm chạy trong bảng giá do người dùng cấu hình. KHI mô hình chưa có đơn giá THÌ chi phí để trống và lần chạy được đánh dấu "chưa có đơn giá" | Ví dụ với đơn giá giả định do người dùng nhập là 3,00 và 15,00 cho 1.000.000 token: 120.000 token vào và 30.000 token ra cho 0,12 × 3,00 + 0,03 × 15,00 = 0,36 + 0,45 = 0,81 đơn vị tiền |
 | BR-COR-23 | Tỷ lệ qua cổng lần đầu | Phạm vi: một cổng hoặc cả dự án. Tỷ lệ = C ÷ D × 100, với D là số tài liệu đã có ít nhất một lần nộp, C là số tài liệu trong D mà lần nộp đầu tiên không có CHK Chặn không đạt và không bị người ký trả lại. Cắt bỏ tới 1 chữ số thập phân | Ví dụ: 8 tài liệu đã nộp, 6 tài liệu qua ngay lần đầu: 6 ÷ 8 × 100 = 75,0 % |

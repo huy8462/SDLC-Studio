@@ -5,8 +5,8 @@ Tài liệu đặc tả yêu cầu phần mềm (Software Requirement Specificat
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-SDLC-STUDIO |
-| Phiên bản | 0.7 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.6 ghi nhận chủ sản phẩm chốt ngày 29/11/2026 Open item 33, 34, 35; bản 0.7 ghi giấy phép Apache-2.0 đã chốt theo yêu cầu thay đổi số 5 (đóng Open item 16) |
+| Phiên bản | 0.8 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.6 ghi nhận chủ sản phẩm chốt ngày 29/11/2026 Open item 33, 34, 35; bản 0.7 ghi giấy phép Apache-2.0 đã chốt theo yêu cầu thay đổi số 5 (đóng Open item 16); bản 0.8 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -25,6 +25,7 @@ Tài liệu đặc tả yêu cầu phần mềm (Software Requirement Specificat
 | 0.4 | 29/11/2026 | Mục 8.1, mục 12 (Open item 48) | Yêu cầu thay đổi số 4: đóng Open item 48 (thêm bảng trường cho 16 màn hình, 40 dòng trường, ứng với 48 ô nhập trên prototype); SRS-00 lên bản 0.4 (thêm ERR-PRJ-06), SRS-04 lên bản 0.2 (ảnh chụp sinh lại được, CHK-S4-10), SRS-01 lên bản 0.2, SRS-05, SRS-06, SRS-07, SRS-08 lên bản 0.3. Tổng số mã lỗi: 82 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.5 |
 | 0.5 | 29/11/2026 | NFR-18, mục 11.2, mục 12 (Open item 33, 34, 35) | Chốt Open item 33, 34, 35 theo giá trị đề xuất; SRS-04 lên bản 0.3 | Chủ sản phẩm chốt Open item 33, 34, 35 ngày 29/11/2026 | 0.6 |
 | 0.6 | 29/11/2026 | NFR-08, mục 12 (Open item 16) | Ghi giấy phép Apache-2.0 đã chốt vào NFR-08 và đóng Open item 16; tệp LICENSE đã có ở gốc repo | Yêu cầu thay đổi số 5; chủ sản phẩm chốt Apache-2.0 ngày 29/11/2026; TSK-001 thêm tệp LICENSE | 0.7 |
+| 0.7 | 29/11/2026 | Bảng NFR | Tách bảng: NFR-01 đến 08 nêu lại từ BRD tổng quan thành bảng tra, NFR-09 đến 20 giữ khai báo; thêm cột "Nguồn" dẫn mỗi NFR về BRQ hoặc BO | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.8 |
 
 ## Cách đọc tài liệu
 
@@ -328,28 +329,33 @@ Toàn bộ trạng thái của một dự án dựng lại được từ repo (N
 
 NFR-01 đến NFR-08 lấy từ mục 8 của BRD tổng quan, bổ sung chỉ tiêu đo. NFR-09 trở đi là bổ sung của SRS. Mọi con số ở trạng thái (đề xuất); con số gắn với một Open item thì ghi rõ.
 
-| Mã | Yêu cầu | Chỉ tiêu đo | Cách kiểm chứng | Pha |
-|---|---|---|---|---|
-| NFR-01 | Dữ liệu của dự án chỉ được gửi tới mô hình Claude có trong danh sách mô hình đã cấu hình | 0 lần gọi tới mô hình ngoài danh sách trong nhật ký gọi mô hình; 100 % lần gọi có bản ghi | Rà nhật ký gọi mô hình trên dự án mẫu | 0 |
-| NFR-02 | Bộ đề đánh giá, ví dụ, tài liệu hướng dẫn và ảnh chụp chỉ dùng dữ liệu mẫu | 0 bản ghi dữ liệu thật trong repo tại mỗi bản phát hành | Rà soát repo trước mỗi bản phát hành | 0 |
-| NFR-03 | Nền tảng cài được trong hạ tầng của người dùng, không phụ thuộc dịch vụ do dự án SDLC Studio vận hành | 0 lần gọi mạng tới máy chủ của dự án SDLC Studio khi chạy dự án mẫu | Cài trên môi trường trống, chạy dự án mẫu, ghi lại kết nối mạng ra ngoài | 0 |
-| NFR-04 | Mọi cổng và lệnh kiểm tra truy vết chạy được trong CI | Mã thoát 0 khi đạt; khác 0 khi có ít nhất một vi phạm loại Chặn | Chạy trong CI trên dự án mẫu ở hai tình huống đạt và không đạt | 0, 1 |
-| NFR-05 | Tài liệu và giao diện có hai ngôn ngữ Việt, Anh; thuật ngữ theo bảng thuật ngữ của gói miền | 100 % tài liệu qua cổng có hai bản cùng tập mã và cùng số phiên bản; 100 % chuỗi giao diện có ở hai ngôn ngữ | CHK-COR-06; quét tệp chuỗi giao diện | 1 |
-| NFR-06 | Hồ sơ ký và kết quả cổng truy xuất được từ lịch sử repo | Truy xuất theo mã dự án, mã cổng, phiên bản tài liệu trả đúng 1 hồ sơ cho mỗi lần ký | Truy xuất thử trên dự án mẫu | 1 |
-| NFR-07 | Thành phần của bên thứ ba chỉ dùng khi giấy phép cho phép | 100 % thành phần có tên, phiên bản, giấy phép trong danh mục thành phần | Rà danh mục thành phần trong repo | 0 |
-| NFR-08 | Mã nguồn, skill, template, bộ đề đánh giá phát hành theo giấy phép mã nguồn mở Apache-2.0 (chủ sản phẩm chốt ngày 29/11/2026, Open item 16 đã đóng) | Có tệp LICENSE ở gốc repo; 0 tài liệu nội bộ của tổ chức khác trong repo | Rà soát repo | 0 |
-| NFR-09 | Thời gian phản hồi của màn hình xem | P95 tối đa 2 giây cho: danh sách dự án, tổng quan dự án, mở một tài liệu có tối đa 300 mục, trên máy tham chiếu (chờ xác nhận, Open item 25) | Đo trên dự án mẫu, 100 lần mỗi thao tác | 0 |
-| NFR-10 | Thời gian chạy kiểm tra truy vết | Tối đa 30 giây với dự án có 5.000 mã và 20.000 liên kết, trên máy tham chiếu (chờ xác nhận, Open item 25) | Đo trên bộ dữ liệu sinh sẵn | 0 |
-| NFR-11 | Tính tất định của máy kiểm | Hai lần chạy trên cùng một commit cho 0 khác biệt về danh sách vi phạm; web và dòng lệnh cho 0 khác biệt | So kết quả hai lần chạy và hai kênh chạy | 0 |
-| NFR-12 | Toàn vẹn khi ghi | Mỗi lần lưu là đúng 1 commit; sau khi dừng một tác tử, số tệp dở chưa commit trong thư mục tài liệu là 0 | Dừng tác tử ở 10 thời điểm khác nhau trên dự án mẫu | 0 |
-| NFR-13 | Bảo vệ thông tin bí mật | 0 khóa API hoặc thông tin đăng nhập trong repo, nhật ký, bản xuất; màn hình chỉ hiển thị 4 ký tự cuối | Quét bí mật trên repo và thư mục nhật ký | 0 |
-| NFR-14 | Giới hạn truy cập mạng của bản cài đặt | Ở Pha 0 đến Pha 4, máy chủ web mặc định chỉ nhận kết nối từ chính máy cài đặt | Thử kết nối từ máy khác trong cùng mạng: bị từ chối | 0 |
-| NFR-15 | Lưu vết | 100 % thao tác ký, trả lại, duyệt và từ chối CR, đổi cấu hình dự án, đổi kết nối Claude có bản ghi gồm người, thời điểm, giá trị cũ, giá trị mới | Đối chiếu bản ghi với 20 thao tác thử | 1 |
-| NFR-16 | Khả năng cài đặt | Cài trên môi trường trống theo tài liệu trong tối đa 30 phút và tối đa 10 lệnh; chạy trên Windows 10 trở lên, macOS, Linux (chờ xác nhận, Open item 26) | Một người chưa cài lần nào làm theo tài liệu | 0 |
-| NFR-17 | Trình duyệt hỗ trợ | Hai phiên bản mới nhất của Chrome, Edge, Firefox (chờ xác nhận, Open item 26) | Chạy bộ kịch bản giao diện trên từng trình duyệt | 0 |
-| NFR-18 | Khả năng truy cập của giao diện SDLC Studio | 0 vi phạm mức nghiêm trọng theo WCAG 2.2 mức AA trên mọi SCR (chủ sản phẩm chốt ngày 29/11/2026) | Công cụ kiểm tra tự động trên từng SCR (API-07) | 2 |
-| NFR-19 | Lõi tách khỏi giao diện | 100 % CHK loại Chặn, lệnh kiểm tra truy vết và bộ đề đánh giá chạy được từ dòng lệnh khi máy chủ web tắt | Tắt máy chủ web, chạy từng lệnh | 0 |
-| NFR-20 | Dựng lại trạng thái từ repo | Sao chép repo sang một bản cài đặt trống rồi mở dự án: 100 % tài liệu, trạng thái cổng, hồ sơ ký, CR hiển thị giống bản cũ; chỉ phải nhập lại kết nối Claude | Thử trên dự án mẫu | 1 |
+| Mã | Yêu cầu | Chỉ tiêu đo | Cách kiểm chứng | Pha | Nguồn |
+|---|---|---|---|---|---|
+| NFR-01 | Dữ liệu của dự án chỉ được gửi tới mô hình Claude có trong danh sách mô hình đã cấu hình | 0 lần gọi tới mô hình ngoài danh sách trong nhật ký gọi mô hình; 100 % lần gọi có bản ghi | Rà nhật ký gọi mô hình trên dự án mẫu | 0 | BRQ-COR-12 |
+| NFR-02 | Bộ đề đánh giá, ví dụ, tài liệu hướng dẫn và ảnh chụp chỉ dùng dữ liệu mẫu | 0 bản ghi dữ liệu thật trong repo tại mỗi bản phát hành | Rà soát repo trước mỗi bản phát hành | 0 | BRQ-COR-14 |
+| NFR-03 | Nền tảng cài được trong hạ tầng của người dùng, không phụ thuộc dịch vụ do dự án SDLC Studio vận hành | 0 lần gọi mạng tới máy chủ của dự án SDLC Studio khi chạy dự án mẫu | Cài trên môi trường trống, chạy dự án mẫu, ghi lại kết nối mạng ra ngoài | 0 | BRQ-COR-15 |
+| NFR-04 | Mọi cổng và lệnh kiểm tra truy vết chạy được trong CI | Mã thoát 0 khi đạt; khác 0 khi có ít nhất một vi phạm loại Chặn | Chạy trong CI trên dự án mẫu ở hai tình huống đạt và không đạt | 0, 1 | BRQ-COR-05 |
+| NFR-05 | Tài liệu và giao diện có hai ngôn ngữ Việt, Anh; thuật ngữ theo bảng thuật ngữ của gói miền | 100 % tài liệu qua cổng có hai bản cùng tập mã và cùng số phiên bản; 100 % chuỗi giao diện có ở hai ngôn ngữ | CHK-COR-06; quét tệp chuỗi giao diện | 1 | BRQ-COR-16 |
+| NFR-06 | Hồ sơ ký và kết quả cổng truy xuất được từ lịch sử repo | Truy xuất theo mã dự án, mã cổng, phiên bản tài liệu trả đúng 1 hồ sơ cho mỗi lần ký | Truy xuất thử trên dự án mẫu | 1 | BRQ-COR-06 |
+| NFR-07 | Thành phần của bên thứ ba chỉ dùng khi giấy phép cho phép | 100 % thành phần có tên, phiên bản, giấy phép trong danh mục thành phần | Rà danh mục thành phần trong repo | 0 | BO-07 |
+| NFR-08 | Mã nguồn, skill, template, bộ đề đánh giá phát hành theo giấy phép mã nguồn mở Apache-2.0 (chủ sản phẩm chốt ngày 29/11/2026, Open item 16 đã đóng) | Có tệp LICENSE ở gốc repo; 0 tài liệu nội bộ của tổ chức khác trong repo | Rà soát repo | 0 | BO-07 |
+
+NFR do SRS bổ sung:
+
+| Mã | Yêu cầu | Chỉ tiêu đo | Cách kiểm chứng | Pha | Nguồn |
+|---|---|---|---|---|---|
+| NFR-09 | Thời gian phản hồi của màn hình xem | P95 tối đa 2 giây cho: danh sách dự án, tổng quan dự án, mở một tài liệu có tối đa 300 mục, trên máy tham chiếu (chờ xác nhận, Open item 25) | Đo trên dự án mẫu, 100 lần mỗi thao tác | 0 | BRQ-COR-15 |
+| NFR-10 | Thời gian chạy kiểm tra truy vết | Tối đa 30 giây với dự án có 5.000 mã và 20.000 liên kết, trên máy tham chiếu (chờ xác nhận, Open item 25) | Đo trên bộ dữ liệu sinh sẵn | 0 | BRQ-COR-03 |
+| NFR-11 | Tính tất định của máy kiểm | Hai lần chạy trên cùng một commit cho 0 khác biệt về danh sách vi phạm; web và dòng lệnh cho 0 khác biệt | So kết quả hai lần chạy và hai kênh chạy | 0 | BRQ-COR-31 |
+| NFR-12 | Toàn vẹn khi ghi | Mỗi lần lưu là đúng 1 commit; sau khi dừng một tác tử, số tệp dở chưa commit trong thư mục tài liệu là 0 | Dừng tác tử ở 10 thời điểm khác nhau trên dự án mẫu | 0 | BRQ-COR-26 |
+| NFR-13 | Bảo vệ thông tin bí mật | 0 khóa API hoặc thông tin đăng nhập trong repo, nhật ký, bản xuất; màn hình chỉ hiển thị 4 ký tự cuối | Quét bí mật trên repo và thư mục nhật ký | 0 | BRQ-COR-53 |
+| NFR-14 | Giới hạn truy cập mạng của bản cài đặt | Ở Pha 0 đến Pha 4, máy chủ web mặc định chỉ nhận kết nối từ chính máy cài đặt | Thử kết nối từ máy khác trong cùng mạng: bị từ chối | 0 | BRQ-COR-15 |
+| NFR-15 | Lưu vết | 100 % thao tác ký, trả lại, duyệt và từ chối CR, đổi cấu hình dự án, đổi kết nối Claude có bản ghi gồm người, thời điểm, giá trị cũ, giá trị mới | Đối chiếu bản ghi với 20 thao tác thử | 1 | BO-04 |
+| NFR-16 | Khả năng cài đặt | Cài trên môi trường trống theo tài liệu trong tối đa 30 phút và tối đa 10 lệnh; chạy trên Windows 10 trở lên, macOS, Linux (chờ xác nhận, Open item 26) | Một người chưa cài lần nào làm theo tài liệu | 0 | BRQ-COR-15 |
+| NFR-17 | Trình duyệt hỗ trợ | Hai phiên bản mới nhất của Chrome, Edge, Firefox (chờ xác nhận, Open item 26) | Chạy bộ kịch bản giao diện trên từng trình duyệt | 0 | BRQ-COR-15 |
+| NFR-18 | Khả năng truy cập của giao diện SDLC Studio | 0 vi phạm mức nghiêm trọng theo WCAG 2.2 mức AA trên mọi SCR (chủ sản phẩm chốt ngày 29/11/2026) | Công cụ kiểm tra tự động trên từng SCR (API-07) | 2 | BRQ-COR-15 |
+| NFR-19 | Lõi tách khỏi giao diện | 100 % CHK loại Chặn, lệnh kiểm tra truy vết và bộ đề đánh giá chạy được từ dòng lệnh khi máy chủ web tắt | Tắt máy chủ web, chạy từng lệnh | 0 | BRQ-COR-31 |
+| NFR-20 | Dựng lại trạng thái từ repo | Sao chép repo sang một bản cài đặt trống rồi mở dự án: 100 % tài liệu, trạng thái cổng, hồ sơ ký, CR hiển thị giống bản cũ; chỉ phải nhập lại kết nối Claude | Thử trên dự án mẫu | 1 | BRQ-COR-02 |
 
 ## 8. Danh mục màn hình và tích hợp
 

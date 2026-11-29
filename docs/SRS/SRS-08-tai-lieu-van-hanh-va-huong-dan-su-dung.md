@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-08 |
-| Phiên bản | 0.3 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.4 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.2; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.2 |
 | BRD nguồn | [BRD-08](../BRD/BRD-08-tai-lieu-van-hanh-va-huong-dan-su-dung.md) bản 0.2: BRQ-S8-11 đến BRQ-S8-22, BR-S8-01 đến 06, CHK-S8-01 đến 10 |
@@ -17,6 +17,7 @@
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-08 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
 | 0.1 | 28/11/2026 | Mục 1.2 | Bỏ ghi chú chờ xác nhận về việc giai đoạn 8 chạy song song giai đoạn 7 và cổng 8 ký trước cổng 7 | Chủ sản phẩm chốt ngày 28/11/2026 | 0.2 |
 | 0.2 | 29/11/2026 | Mục 7.2, mục 13 | Thêm bảng trường của SCR-74, SCR-77, SCR-79, SCR-80 (7 trường); đóng Open item 48 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.3 |
+| 0.3 | 29/11/2026 | FR-S8-03 đến 06, FR-S8-08, FR-S8-10, FR-S8-12, FR-S8-16; BR-S8-21 đến 26 | FR dẫn tới BR-S8-01 đến 03, BR-S8-05, BR-S8-06, BR-S8-24 đến 26; mã ví dụ đặt trong dấu huyền | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.4 |
 
 Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Các chức năng dùng chung theo SRS-00. Mã FR-S8-01 đến FR-S8-12 ứng lần lượt với BRQ-S8-11 đến BRQ-S8-22.
 
@@ -127,20 +128,20 @@ flowchart TD
 |---|---|---|---|---|
 | FR-S8-01 | Tài liệu vận hành gồm 8 mục cố định: tổng quan và sơ đồ triển khai; khởi động và dừng; cấu hình; sao lưu và phục hồi; triển khai và rollback (gồm cài đặt lần đầu); công việc định kỳ; giám sát và cảnh báo; liên hệ và phân cấp xử lý | BRQ-S8-11 | Bắt buộc | 4 |
 | FR-S8-02 | Mỗi mục runbook có mã OPS, loại (thao tác hoặc tham khảo), điều kiện áp dụng, các bước đánh số, kết quả mong đợi của từng bước, và bước quay lui khi thất bại | BRQ-S8-12 | Bắt buộc | 4 |
-| FR-S8-03 | Người giữ vai trò Vận hành khai báo danh sách cảnh báo trên web. Mỗi cảnh báo có một mục OPS ghi: ý nghĩa, mức, cách kiểm tra, các bước xử lý, khi nào chuyển cấp (nguồn danh sách cảnh báo: chờ xác nhận, Open item 45) | BRQ-S8-13 | Bắt buộc | 4 |
-| FR-S8-04 | Người dùng ghi kết quả chạy thử từng mục runbook: người chạy, ngày, môi trường, bản build, đạt hoặc không đạt | BRQ-S8-14 | Bắt buộc | 4 |
-| FR-S8-05 | Mỗi mã ERR được đánh dấu "hiển thị cho người dùng cuối" trong SRS có một mục trong hướng dẫn sử dụng ghi thông báo, nguyên nhân và cách xử lý | BRQ-S8-15 | Bắt buộc | 4 |
-| FR-S8-06 | Hướng dẫn sử dụng tổ chức theo UC; mỗi mục có mã UG, mục đích, điều kiện, các bước đánh số, và dẫn về các SCR và FR liên quan | BRQ-S8-16 | Bắt buộc | 4 |
+| FR-S8-03 | Người giữ vai trò Vận hành khai báo danh sách cảnh báo trên web. Mỗi cảnh báo có một mục OPS ghi: ý nghĩa, mức, cách kiểm tra, các bước xử lý, khi nào chuyển cấp (nguồn danh sách cảnh báo: chờ xác nhận, Open item 45) (BR-S8-02) | BRQ-S8-13 | Bắt buộc | 4 |
+| FR-S8-04 | Người dùng ghi kết quả chạy thử từng mục runbook: người chạy, ngày, môi trường, bản build, đạt hoặc không đạt (BR-S8-05) | BRQ-S8-14 | Bắt buộc | 4 |
+| FR-S8-05 | Mỗi mã ERR được đánh dấu "hiển thị cho người dùng cuối" trong SRS có một mục trong hướng dẫn sử dụng ghi thông báo, nguyên nhân và cách xử lý (BR-S8-24) | BRQ-S8-15 | Bắt buộc | 4 |
+| FR-S8-06 | Hướng dẫn sử dụng tổ chức theo UC; mỗi mục có mã UG, mục đích, điều kiện, các bước đánh số, và dẫn về các SCR và FR liên quan (BR-S8-06) | BRQ-S8-16 | Bắt buộc | 4 |
 | FR-S8-07 | Hướng dẫn sử dụng tách thành từng phần theo vai trò người dùng nêu trong phần phân quyền của SRS; mỗi mục UG ghi các vai trò áp dụng | BRQ-S8-17 | Nên có | 4 |
-| FR-S8-08 | Hệ thống tự chụp ảnh màn hình từ bản build của bản phát hành bằng dữ liệu mẫu qua API-07; mỗi ảnh ghi mã SCR, mã bản build, ngôn ngữ giao diện | BRQ-S8-18 | Bắt buộc | 4 |
+| FR-S8-08 | Hệ thống tự chụp ảnh màn hình từ bản build của bản phát hành bằng dữ liệu mẫu qua API-07; mỗi ảnh ghi mã SCR, mã bản build, ngôn ngữ giao diện (BR-S8-03) | BRQ-S8-18 | Bắt buộc | 4 |
 | FR-S8-09 | Ảnh trong hướng dẫn sử dụng được đánh dấu vùng cần chú ý và đánh số theo bước của mục UG | BRQ-S8-19 | Nên có | 4 |
-| FR-S8-10 | Hệ thống soạn release notes cho mỗi REL gồm 4 phần: tính năng mới theo FR, lỗi đã sửa theo DEF, thay đổi ảnh hưởng tới người dùng, vấn đề đã biết (các DEF còn mở) | BRQ-S8-20 | Bắt buộc | 4 |
+| FR-S8-10 | Hệ thống soạn release notes cho mỗi REL gồm 4 phần: tính năng mới theo FR, lỗi đã sửa theo DEF, thay đổi ảnh hưởng tới người dùng, vấn đề đã biết (các DEF còn mở) (BR-S8-25) | BRQ-S8-20 | Bắt buộc | 4 |
 | FR-S8-11 | Khi có REL mới, hệ thống liệt kê các mục OPS và UG phải cập nhật theo BR-S8-22, và chụp lại ảnh của các SCR đã đổi | BRQ-S8-21 | Bắt buộc | 4 |
-| FR-S8-12 | Hướng dẫn sử dụng xuất ra HTML và DOCX ở hai ngôn ngữ; ảnh chụp có ở cả hai ngôn ngữ giao diện khi sản phẩm có hai ngôn ngữ giao diện | BRQ-S8-22 | Bắt buộc | 4 |
+| FR-S8-12 | Hướng dẫn sử dụng xuất ra HTML và DOCX ở hai ngôn ngữ; ảnh chụp có ở cả hai ngôn ngữ giao diện khi sản phẩm có hai ngôn ngữ giao diện (BR-S8-26) | BRQ-S8-22 | Bắt buộc | 4 |
 | FR-S8-13 | Hệ thống chỉ chụp ảnh trên môi trường được đánh dấu dùng dữ liệu mẫu và không được đánh dấu production (BR-S8-04, BR-S8-23) | BRQ-S8-18 | Bắt buộc | 4 |
 | FR-S8-14 | Mỗi mục OPS loại thao tác ghi lệnh hoặc thao tác cụ thể của từng bước; mục OPS không chứa thông tin bí mật của môi trường; hệ thống quét bí mật trên tài liệu vận hành mỗi lần lưu | BRQ-S8-12 | Bắt buộc | 4 |
 | FR-S8-15 | Hệ thống lưu mã băm nội dung của mục OPS cùng mỗi kết quả chạy thử và xác định kết quả còn hiệu lực theo BR-S8-21 | BRQ-S8-14 | Bắt buộc | 4 |
-| FR-S8-16 | Hệ thống báo các SCR dành cho người dùng cuối chưa có mục UG nào dẫn tới, và các mục UG dẫn tới SCR hoặc FR không còn tồn tại | BRQ-S8-16 | Bắt buộc | 4 |
+| FR-S8-16 | Hệ thống báo các SCR dành cho người dùng cuối chưa có mục UG nào dẫn tới, và các mục UG dẫn tới SCR hoặc FR không còn tồn tại (BR-S8-01, BR-S8-24) | BRQ-S8-16 | Bắt buộc | 4 |
 | FR-S8-17 | Cổng 8 có hai nhóm ký: người giữ vai trò Vận hành ký tài liệu vận hành và release notes; người giữ vai trò Đào tạo hoặc Đơn vị nghiệp vụ ký hướng dẫn sử dụng. Cổng 8 ở Đã ký khi cả hai nhóm đã ký | BRQ-S8-11, BRQ-S8-16 | Bắt buộc | 4 |
 
 ## 5. Quy tắc nghiệp vụ
@@ -149,12 +150,12 @@ BR-S8-01 đến BR-S8-06 giữ nguyên mã và nội dung ở mục 6 của BRD-
 
 | Mã | Quy tắc | Điều kiện, cách xử lý | Kết quả, ghi chú |
 |---|---|---|---|
-| BR-S8-21 | Hiệu lực của kết quả chạy thử | Một mục OPS loại thao tác có kết quả chạy thử đạt còn hiệu lực KHI kết quả chạy thử mới nhất của mục là Đạt và mã băm nội dung lưu cùng kết quả đó trùng mã băm nội dung hiện tại của mục. Mục OPS loại tham khảo không cần chạy thử | Ví dụ: OPS-05 chạy thử Đạt ngày 01/12/2026. Ngày 03/12/2026 sửa bước 4 của OPS-05: kết quả hết hiệu lực, CHK-S8-05 không đạt cho tới khi chạy thử lại. OPS-06 không sửa: kết quả Đạt của bản phát hành trước vẫn dùng được |
-| BR-S8-22 | Mục cần cập nhật theo bản phát hành | Danh sách đã đổi của một REL gồm: các FR trong REL; các SCR nối với các FR đó hoặc có đặc tả đổi từ REL trước; các CMP nối với các FR đó. Một mục UG cần cập nhật KHI nó dẫn tới ít nhất một SCR hoặc FR trong danh sách. Một mục OPS cần cập nhật KHI nó dẫn tới ít nhất một CMP trong danh sách, hoặc cảnh báo của nó đã đổi. Ở REL đầu tiên, mọi SCR được coi là đã đổi | Ví dụ: REL-1.1.0 có FR-ORD-03, nối với SCR-12. UG-03 và UG-07 dẫn tới SCR-12, UG-05 dẫn tới SCR-14: danh sách cần cập nhật gồm 2 mục UG-03, UG-07 và ảnh của SCR-12 được chụp lại |
+| BR-S8-21 | Hiệu lực của kết quả chạy thử | Một mục OPS loại thao tác có kết quả chạy thử đạt còn hiệu lực KHI kết quả chạy thử mới nhất của mục là Đạt và mã băm nội dung lưu cùng kết quả đó trùng mã băm nội dung hiện tại của mục. Mục OPS loại tham khảo không cần chạy thử | Ví dụ: `OPS-05` chạy thử Đạt ngày 01/12/2026. Ngày 03/12/2026 sửa bước 4 của `OPS-05`: kết quả hết hiệu lực, CHK-S8-05 không đạt cho tới khi chạy thử lại. `OPS-06` không sửa: kết quả Đạt của bản phát hành trước vẫn dùng được |
+| BR-S8-22 | Mục cần cập nhật theo bản phát hành | Danh sách đã đổi của một REL gồm: các FR trong REL; các SCR nối với các FR đó hoặc có đặc tả đổi từ REL trước; các CMP nối với các FR đó. Một mục UG cần cập nhật KHI nó dẫn tới ít nhất một SCR hoặc FR trong danh sách. Một mục OPS cần cập nhật KHI nó dẫn tới ít nhất một CMP trong danh sách, hoặc cảnh báo của nó đã đổi. Ở REL đầu tiên, mọi SCR được coi là đã đổi | Ví dụ: `REL-1.1`.0 có `FR-ORD-03`, nối với SCR-12. `UG-03` và `UG-07` dẫn tới SCR-12, `UG-05` dẫn tới SCR-14: danh sách cần cập nhật gồm 2 mục `UG-03`, `UG-07` và ảnh của SCR-12 được chụp lại |
 | BR-S8-23 | Môi trường chụp ảnh | KHI môi trường được chọn có đánh dấu production, hoặc không có đánh dấu "dùng dữ liệu mẫu" THÌ hệ thống không chụp (ERR-S8-03). Không có ngoại lệ | Thực hiện BR-S8-04 và NFR-02 |
 | BR-S8-24 | Mục dành cho người dùng cuối | Một SCR dành cho người dùng cuối KHI không có đánh dấu "màn hình nội bộ" trong SRS. Một ERR hiển thị cho người dùng cuối KHI có đánh dấu "hiển thị cho người dùng cuối" trong SRS. Chỉ các SCR và ERR của bản SRS ở Đã ký được tính | Dữ liệu kiểm của CHK-S8-01 và CHK-S8-02 |
 | BR-S8-25 | Độ phủ của release notes | Release notes của một REL đủ KHI mỗi mã FR và mỗi mã DEF trong danh sách của REL xuất hiện ít nhất một lần trong release notes | Ví dụ: REL có 5 FR và 3 DEF; release notes nêu 5 FR và 2 DEF: CHK-S8-06 không đạt với 1 vi phạm ghi mã DEF còn thiếu |
-| BR-S8-26 | Số ảnh theo ngôn ngữ | KHI sản phẩm có n ngôn ngữ giao diện (n bằng 1 hoặc 2) THÌ mỗi bước có ảnh của một mục UG cần đúng n ảnh, mỗi ngôn ngữ một ảnh, cùng mã bản build | Ví dụ: sản phẩm 2 ngôn ngữ, mục UG-03 có 4 bước có ảnh: cần 8 ảnh; có 7 ảnh thì CHK-S8-04 ghi 1 vi phạm cho SCR của bước thiếu |
+| BR-S8-26 | Số ảnh theo ngôn ngữ | KHI sản phẩm có n ngôn ngữ giao diện (n bằng 1 hoặc 2) THÌ mỗi bước có ảnh của một mục UG cần đúng n ảnh, mỗi ngôn ngữ một ảnh, cùng mã bản build | Ví dụ: sản phẩm 2 ngôn ngữ, mục `UG-03` có 4 bước có ảnh: cần 8 ảnh; có 7 ảnh thì CHK-S8-04 ghi 1 vi phạm cho SCR của bước thiếu |
 
 ## 6. Dữ liệu
 

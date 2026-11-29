@@ -5,8 +5,8 @@ Tài liệu yêu cầu nghiệp vụ (Business Requirement Document)
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | BRD-SDLC-STUDIO |
-| Phiên bản | 1.0 |
-| Trạng thái | Đã duyệt. Chủ sản phẩm chốt ngày 29/11/2026 |
+| Phiên bản | 1.1 |
+| Trạng thái | Đã duyệt. Chủ sản phẩm chốt ngày 29/11/2026. Bản 1.1 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -22,6 +22,7 @@ Tài liệu yêu cầu nghiệp vụ (Business Requirement Document)
 | 0.2 | 28/11/2026 | Mục 1, 4.2, 8, 9, 10, 13 | Đổi người dùng mục tiêu đầu tiên từ đội dự án ngân hàng thành chính chủ sản phẩm (mục 4.2, quyết định 1, 13); ghi rõ chỉ dùng Claude theo dạng thuê bao hoặc API (BRQ-COR-12, NFR-01, quyết định 9); đổi nội dung GD-06 sang điều khoản gói thuê bao; đóng Open item 18; sửa khuyến nghị của Open item 17 | Chủ sản phẩm trả lời lại 4 điểm, câu trả lời sau thay câu trả lời trước ở điểm 1 | 0.3 |
 | 0.3 | 28/11/2026 | Mục 1, 5.2, 5.3, 8, 9.2, 13 | Chuyển Open item 14 và 17 thành quyết định: dự án mẫu là chính SDLC Studio; nền tảng web do người dùng tự cài, chạy trước hết trên máy của chủ sản phẩm. Bỏ ghi chú chờ xác nhận ở NFR-03 và mục 5.2 | Chủ sản phẩm chốt hai giả định của bộ BRD chi tiết | 0.4 |
 | 0.4 | 29/11/2026 | Trang đầu, phần cách đọc, mục 14 | Ghi nhận chủ sản phẩm duyệt tài liệu. Nội dung không đổi so với bản 0.4 | Chủ sản phẩm chốt bộ BRD | 1.0 |
+| 1.0 | 29/11/2026 | Mục yêu cầu phi chức năng (bảng NFR-01 đến 08) | Thêm cột "Nguồn" dẫn NFR-01 đến 08 về BRQ hoặc BO | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 1.1 |
 
 ## Cách đọc tài liệu
 
@@ -344,16 +345,16 @@ Mã yêu cầu nghiệp vụ dùng dạng BRQ-<NHÓM>-nn (chủ sản phẩm đ�
 
 Toàn bộ ở trạng thái (đề xuất). Con số cụ thể sẽ chốt ở SRS.
 
-| Mã | Yêu cầu | Cách kiểm chứng |
-|---|---|---|
-| NFR-01 | Dữ liệu của dự án chỉ được gửi tới các mô hình AI mà tổ chức sử dụng đã phê duyệt. Danh sách mô hình là tham số cấu hình và chỉ gồm các mô hình Claude, kết nối bằng thuê bao hoặc API. Thông tin đăng nhập và khóa API không được lưu trong repo | Rà soát cấu hình; kiểm tra nhật ký gọi mô hình |
-| NFR-02 | Bộ đề đánh giá, ví dụ và tài liệu hướng dẫn chỉ dùng dữ liệu mẫu, không chứa dữ liệu khách hàng hay dữ liệu nội bộ thật | Rà soát repo trước mỗi bản phát hành |
-| NFR-03 | Nền tảng web cài đặt được trong hạ tầng của tổ chức sử dụng, không phụ thuộc dịch vụ do dự án SDLC Studio vận hành. Bản cài đặt đầu tiên chạy trên máy của chủ sản phẩm | Cài đặt trên một môi trường trống theo tài liệu hướng dẫn và chạy dự án mẫu |
-| NFR-04 | Mọi cổng chạy được trong CI và trả mã thoát 0 khi đạt, khác 0 khi không đạt | Chạy cổng trong CI trên dự án mẫu |
-| NFR-05 | Tài liệu sinh ra song ngữ tiếng Việt và tiếng Anh ngay từ pha 1. Mỗi ngôn ngữ dùng nhất quán bảng thuật ngữ của gói miền; bảng thuật ngữ có cặp Việt, Anh cho từng thuật ngữ. Giao diện web có hai ngôn ngữ | Rà soát bằng danh mục thuật ngữ; kiểm tra lệch mã và lệch phiên bản giữa hai bản |
-| NFR-06 | Mọi hồ sơ ký duyệt và kết quả cổng truy xuất lại được từ lịch sử repo theo mã dự án, mã cổng và phiên bản tài liệu | Truy xuất thử trên dự án mẫu |
-| NFR-07 | Mã nguồn và thành phần của bên thứ ba chỉ được tái sử dụng khi giấy phép cho phép; các dự án có giấy phép không thuộc danh mục chuẩn phải được đọc tệp LICENSE trước khi dùng | Danh mục thành phần kèm giấy phép trong repo |
-| NFR-08 | Toàn bộ mã nguồn, skill, template và bộ đề đánh giá của SDLC Studio được phát hành theo một giấy phép mã nguồn mở (giấy phép cụ thể chờ xác nhận, Open item 16) | Tệp LICENSE trong repo; rà soát repo không chứa tài liệu nội bộ của tổ chức nào |
+| Mã | Yêu cầu | Cách kiểm chứng | Nguồn |
+|---|---|---|---|
+| NFR-01 | Dữ liệu của dự án chỉ được gửi tới các mô hình AI mà tổ chức sử dụng đã phê duyệt. Danh sách mô hình là tham số cấu hình và chỉ gồm các mô hình Claude, kết nối bằng thuê bao hoặc API. Thông tin đăng nhập và khóa API không được lưu trong repo | Rà soát cấu hình; kiểm tra nhật ký gọi mô hình | BRQ-COR-12 |
+| NFR-02 | Bộ đề đánh giá, ví dụ và tài liệu hướng dẫn chỉ dùng dữ liệu mẫu, không chứa dữ liệu khách hàng hay dữ liệu nội bộ thật | Rà soát repo trước mỗi bản phát hành | BRQ-COR-14 |
+| NFR-03 | Nền tảng web cài đặt được trong hạ tầng của tổ chức sử dụng, không phụ thuộc dịch vụ do dự án SDLC Studio vận hành. Bản cài đặt đầu tiên chạy trên máy của chủ sản phẩm | Cài đặt trên một môi trường trống theo tài liệu hướng dẫn và chạy dự án mẫu | BRQ-COR-15 |
+| NFR-04 | Mọi cổng chạy được trong CI và trả mã thoát 0 khi đạt, khác 0 khi không đạt | Chạy cổng trong CI trên dự án mẫu | BRQ-COR-05 |
+| NFR-05 | Tài liệu sinh ra song ngữ tiếng Việt và tiếng Anh ngay từ pha 1. Mỗi ngôn ngữ dùng nhất quán bảng thuật ngữ của gói miền; bảng thuật ngữ có cặp Việt, Anh cho từng thuật ngữ. Giao diện web có hai ngôn ngữ | Rà soát bằng danh mục thuật ngữ; kiểm tra lệch mã và lệch phiên bản giữa hai bản | BRQ-COR-16 |
+| NFR-06 | Mọi hồ sơ ký duyệt và kết quả cổng truy xuất lại được từ lịch sử repo theo mã dự án, mã cổng và phiên bản tài liệu | Truy xuất thử trên dự án mẫu | BRQ-COR-06 |
+| NFR-07 | Mã nguồn và thành phần của bên thứ ba chỉ được tái sử dụng khi giấy phép cho phép; các dự án có giấy phép không thuộc danh mục chuẩn phải được đọc tệp LICENSE trước khi dùng | Danh mục thành phần kèm giấy phép trong repo | BO-07 |
+| NFR-08 | Toàn bộ mã nguồn, skill, template và bộ đề đánh giá của SDLC Studio được phát hành theo một giấy phép mã nguồn mở (giấy phép cụ thể chờ xác nhận, Open item 16) | Tệp LICENSE trong repo; rà soát repo không chứa tài liệu nội bộ của tổ chức nào | BO-07 |
 
 ## 9. Giả định, ràng buộc và phụ thuộc
 

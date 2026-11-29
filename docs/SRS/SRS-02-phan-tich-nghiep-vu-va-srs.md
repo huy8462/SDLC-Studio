@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-02 |
-| Phiên bản | 0.1 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026 |
+| Phiên bản | 0.2 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026. Bản 0.2 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.1; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.1 |
 | BRD nguồn | [BRD-02](../BRD/BRD-02-phan-tich-nghiep-vu-va-srs.md) bản 0.2: BRQ-S2-11 đến BRQ-S2-24, BR-S2-01 đến 06, CHK-S2-01 đến 11 |
@@ -15,6 +15,7 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-02 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
+| 0.1 | 29/11/2026 | FR-S2-02, FR-S2-04, FR-S2-06 đến 09, FR-S2-13; BR-S2-22 | FR dẫn tới BR-S2-01 đến 05, BR-S2-23; mã ví dụ ở BR-S2-22 đặt trong dấu huyền | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.2 |
 
 Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Các chức năng dùng chung theo SRS-00. Mã FR-S2-01 đến FR-S2-14 ứng lần lượt với BRQ-S2-11 đến BRQ-S2-24.
 
@@ -132,18 +133,18 @@ flowchart TD
 | Mã | Yêu cầu | BRQ nguồn | Ưu tiên | Pha |
 |---|---|---|---|---|
 | FR-S2-01 | Trước khi soạn SRS, hệ thống lập báo cáo đánh giá BRD gồm: danh sách BRQ thiếu thông tin để viết FR, danh sách chỗ mâu thuẫn, danh sách câu hỏi cho nghiệp vụ; mỗi dòng ghi mã BRQ liên quan | BRQ-S2-11 | Bắt buộc | 1 |
-| FR-S2-02 | Từ một câu hỏi chỉ ra lỗi của BRD, người dùng bấm một nút để mở biểu mẫu CR đã điền sẵn mã BRQ liên quan và nội dung câu hỏi | BRQ-S2-12 | Nên có | 1 |
+| FR-S2-02 | Từ một câu hỏi chỉ ra lỗi của BRD, người dùng bấm một nút để mở biểu mẫu CR đã điền sẵn mã BRQ liên quan và nội dung câu hỏi (BR-S2-05) | BRQ-S2-12 | Nên có | 1 |
 | FR-S2-03 | SRS có bảng phạm vi theo pha và bảng danh sách chức năng. Mỗi FR ghi một pha có trong bảng phạm vi; mỗi UC thuộc đúng một chức năng trong danh sách | BRQ-S2-13 | Bắt buộc | 1 |
-| FR-S2-04 | Mỗi FR có: mã, phát biểu một ý với chủ thể và động từ, ít nhất một BRQ nguồn, pha, ưu tiên | BRQ-S2-14 | Bắt buộc | 1 |
+| FR-S2-04 | Mỗi FR có: mã, phát biểu một ý với chủ thể và động từ, ít nhất một BRQ nguồn, pha, ưu tiên (BR-S2-01) | BRQ-S2-14 | Bắt buộc | 1 |
 | FR-S2-05 | Mỗi BR có: phạm vi áp dụng, điều kiện KHI, hành vi THÌ, và NGOẠI LỆ nếu có. BR có công thức thì có ít nhất một ví dụ số khai báo theo BR-S2-21 | BRQ-S2-15 | Bắt buộc | 1 |
-| FR-S2-06 | Hệ thống tính lại từng ví dụ số bằng bộ tính tất định, không gọi mô hình AI, và so kết quả với kết quả ghi trong SRS | BRQ-S2-16 | Bắt buộc | 1 |
-| FR-S2-07 | Mỗi NFR có chỉ tiêu bằng số kèm đơn vị và cách kiểm chứng. Con số chưa chốt ghi "(đề xuất)" hoặc "(chờ xác nhận, Open item n)" và có trong danh sách điểm mở | BRQ-S2-17 | Bắt buộc | 1 |
-| FR-S2-08 | Mỗi SCR có: mục đích, FR liên quan, wireframe mức bố cục vùng, bảng trường (tên, kiểu, bắt buộc, quy tắc kiểm tra), phân quyền, trạng thái, thông báo (chờ xác nhận, Open item 29) | BRQ-S2-18 | Bắt buộc | 1 |
-| FR-S2-09 | Mỗi API có: mục đích, FR liên quan, bảng đầu vào, bảng đầu ra, mã lỗi, quy định gọi lặp, thời gian chờ và gọi lại, ví dụ dữ liệu. Hệ thống xuất tệp đặc tả API ra XLSX | BRQ-S2-19 | Bắt buộc | 1 |
+| FR-S2-06 | Hệ thống tính lại từng ví dụ số bằng bộ tính tất định, không gọi mô hình AI, và so kết quả với kết quả ghi trong SRS (BR-S2-02) | BRQ-S2-16 | Bắt buộc | 1 |
+| FR-S2-07 | Mỗi NFR có chỉ tiêu bằng số kèm đơn vị và cách kiểm chứng. Con số chưa chốt ghi "(đề xuất)" hoặc "(chờ xác nhận, Open item n)" và có trong danh sách điểm mở (BR-S2-03) | BRQ-S2-17 | Bắt buộc | 1 |
+| FR-S2-08 | Mỗi SCR có: mục đích, FR liên quan, wireframe mức bố cục vùng, bảng trường (tên, kiểu, bắt buộc, quy tắc kiểm tra), phân quyền, trạng thái, thông báo (chờ xác nhận, Open item 29) (BR-S2-04) | BRQ-S2-18 | Bắt buộc | 1 |
+| FR-S2-09 | Mỗi API có: mục đích, FR liên quan, bảng đầu vào, bảng đầu ra, mã lỗi, quy định gọi lặp, thời gian chờ và gọi lại, ví dụ dữ liệu. Hệ thống xuất tệp đặc tả API ra XLSX (BR-S2-04) | BRQ-S2-19 | Bắt buộc | 1 |
 | FR-S2-10 | Mỗi mã lỗi ERR có: điều kiện phát sinh, thông báo cho người dùng, phản ứng của hệ thống, hành động khuyến nghị | BRQ-S2-20 | Bắt buộc | 1 |
 | FR-S2-11 | Hệ thống vẽ sơ đồ quy trình, tuần tự, trạng thái và use case từ mô tả dạng văn bản trong SRS, hiển thị trên web và chèn thành hình vào bản xuất DOCX, HTML | BRQ-S2-21 | Bắt buộc | 1 |
 | FR-S2-12 | Người dùng yêu cầu tác tử viết lại một mục bằng lời. Hệ thống chỉ nhận thay đổi ở mục đó và ở các mục tham chiếu trực tiếp tới mã của nó (BR-S2-22) | BRQ-S2-22 | Bắt buộc | 1 |
-| FR-S2-13 | Hệ thống quét từ mơ hồ theo danh mục của gói miền trong phần phát biểu FR, BR, NFR, và chỉ ra từng vị trí kèm gợi ý viết lại bằng chỉ tiêu đo được | BRQ-S2-23 | Bắt buộc | 1 |
+| FR-S2-13 | Hệ thống quét từ mơ hồ theo danh mục của gói miền trong phần phát biểu FR, BR, NFR, và chỉ ra từng vị trí kèm gợi ý viết lại bằng chỉ tiêu đo được (BR-S2-23) | BRQ-S2-23 | Bắt buộc | 1 |
 | FR-S2-14 | Gói giai đoạn 2 dùng lại bộ skill SRS sẵn có, sau khi thay template ngân hàng nội bộ bằng template tự xây giữ cấu trúc mục (chờ xác nhận, Open item 30) | BRQ-S2-24 | Bắt buộc | 0 |
 | FR-S2-15 | Hệ thống soạn SRS lần lượt theo từng mục, commit sau mỗi mục, và soạn tiếp được từ mục chưa có sau khi bị dừng | BRQ-S2-13 | Bắt buộc | 1 |
 | FR-S2-16 | Hệ thống chỉ chạy tác tử soạn mục chi tiết sau khi người dùng duyệt danh sách chức năng | BRQ-S2-13 | Bắt buộc | 1 |
@@ -155,7 +156,7 @@ BR-S2-01 đến BR-S2-06 giữ nguyên mã và nội dung ở mục 6 của BRD-
 | Mã | Quy tắc | Điều kiện, cách xử lý | Kết quả, ghi chú |
 |---|---|---|---|
 | BR-S2-21 | Khai báo và tính lại ví dụ số | Phạm vi: mọi BR có công thức. Mỗi ví dụ số khai báo 4 phần: biểu thức, giá trị của từng biến, quy tắc làm tròn (cắt bỏ hoặc làm tròn tới k chữ số thập phân), kết quả. KHI kết quả tính lại bằng bộ tính tất định khác kết quả khai báo THÌ CHK-S2-05 không đạt; chênh lệch cho phép là 0 | Ví dụ: biểu thức A ÷ B × 100, A = 39, B = 41, cắt bỏ tới 1 chữ số thập phân, kết quả khai báo 95,1. Tính lại: 95,1219 cắt bỏ thành 95,1: khớp. Nếu SRS ghi 95,2 thì không khớp |
-| BR-S2-22 | Phạm vi được sửa khi viết lại một mục | Phạm vi: FR-S2-12. Tập mục được phép sửa = mục được chọn + mọi mục có tham chiếu trực tiếp tới một mã khai báo trong mục được chọn. KHI tác tử sửa mục ngoài tập này THÌ hệ thống loại phần sửa đó | Ví dụ: viết lại FR-BAL-03; BR-BAL-02 và SCR-04 tham chiếu FR-BAL-03 nên thuộc tập; FR-BAL-04 không tham chiếu nên không thuộc |
+| BR-S2-22 | Phạm vi được sửa khi viết lại một mục | Phạm vi: FR-S2-12. Tập mục được phép sửa = mục được chọn + mọi mục có tham chiếu trực tiếp tới một mã khai báo trong mục được chọn. KHI tác tử sửa mục ngoài tập này THÌ hệ thống loại phần sửa đó | Ví dụ: viết lại `FR-BAL-03`; `BR-BAL-02` và SCR-04 tham chiếu `FR-BAL-03` nên thuộc tập; `FR-BAL-04` không tham chiếu nên không thuộc |
 | BR-S2-23 | Vị trí quét từ mơ hồ | KHI một từ của danh mục xuất hiện trong phần phát biểu của FR, BR, NFR THÌ CHK-COR-09 không đạt. NGOẠI LỆ: từ nằm trong phần trích dẫn nguyên văn BRD, trong bảng thuật ngữ, hoặc trong chính bảng danh mục từ mơ hồ | Giảm báo sai ở phần không phải yêu cầu |
 
 ## 6. Dữ liệu

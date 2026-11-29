@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-01 |
-| Phiên bản | 0.2 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.3 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.1; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.1 |
 | BRD nguồn | [BRD-01](../BRD/BRD-01-nghien-cuu-thi-truong-va-brd.md) bản 0.2: BRQ-S1-11 đến BRQ-S1-24, BR-S1-01 đến 05, CHK-S1-01 đến 10 |
@@ -16,6 +16,7 @@
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-01 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
 | 0.1 | 29/11/2026 | Mục 7.2, mục 13 | Thêm bảng trường của SCR-26 và SCR-27 (2 trường); đóng Open item 48 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.2 |
+| 0.2 | 29/11/2026 | FR-S1-04, FR-S1-06, FR-S1-12, FR-S1-16 | FR dẫn tới BR-S1-01, BR-S1-03 đến 05, BR-S1-22, BR-S1-23 | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.3 |
 
 Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Dự án, tài liệu, cổng, ký duyệt, xuất bản, song ngữ, yêu cầu thay đổi và chạy tác tử theo SRS-00. Mã FR-S1-01 đến FR-S1-14 ứng lần lượt với BRQ-S1-11 đến BRQ-S1-24.
 
@@ -135,19 +136,19 @@ flowchart TD
 | FR-S1-01 | Hệ thống cho người dùng nhập phiếu ý tưởng với 4 trường bắt buộc: vấn đề, người dùng dự kiến, kết quả mong muốn, ràng buộc đã biết; và đính kèm tài liệu tham khảo | BRQ-S1-11 | Bắt buộc | 1 |
 | FR-S1-02 | Hệ thống chạy tác tử để nêu câu hỏi làm rõ từ phiếu ý tưởng. Người dùng trả lời từng câu hoặc đánh dấu "chưa quyết định"; hệ thống ghi mỗi câu "chưa quyết định" thành một điểm mở | BRQ-S1-12 | Bắt buộc | 1 |
 | FR-S1-03 | Báo cáo thị trường gồm 7 mục: phạm vi khảo sát, phương pháp, nhóm đối thủ, bảng so sánh, khoảng trống, giới hạn của khảo sát, danh mục nguồn | BRQ-S1-13 | Bắt buộc | 1 |
-| FR-S1-04 | Mỗi số liệu trong báo cáo và trong BRD được ghi cùng: giá trị, nguồn (đường dẫn hoặc tên tài liệu), ngày lấy số liệu, và đoạn trích tối đa 500 ký tự của nguồn có chứa số liệu (chờ xác nhận, Open item 27) | BRQ-S1-14 | Bắt buộc | 1 |
+| FR-S1-04 | Mỗi số liệu trong báo cáo và trong BRD được ghi cùng: giá trị, nguồn (đường dẫn hoặc tên tài liệu), ngày lấy số liệu, và đoạn trích tối đa 500 ký tự của nguồn có chứa số liệu (chờ xác nhận, Open item 27) (BR-S1-01, BR-S1-22) | BRQ-S1-14 | Bắt buộc | 1 |
 | FR-S1-05 | Báo cáo đánh dấu mỗi đoạn nội dung là một trong ba loại: số liệu từ nguồn, nhận định của tác tử suy từ nguồn, phần chưa kiểm chứng. Mỗi nhận định ghi số thứ tự của các nguồn làm căn cứ | BRQ-S1-15 | Bắt buộc | 1 |
-| FR-S1-06 | Khi nộp vào cổng 1, hệ thống kiểm tra từng đường dẫn nguồn qua API-06 và lưu kết quả gồm thời điểm kiểm tra và mã phản hồi | BRQ-S1-16 | Bắt buộc | 1 |
+| FR-S1-06 | Khi nộp vào cổng 1, hệ thống kiểm tra từng đường dẫn nguồn qua API-06 và lưu kết quả gồm thời điểm kiểm tra và mã phản hồi (BR-S1-23) | BRQ-S1-16 | Bắt buộc | 1 |
 | FR-S1-07 | Người dùng đánh dấu một nguồn là "không dùng". Hệ thống đánh dấu mọi số liệu và nhận định dựa trên nguồn đó là "cần sửa" và hiển thị số mục cần sửa | BRQ-S1-17 | Nên có | 1 |
 | FR-S1-08 | Hệ thống soạn BRD theo template của gói miền với 14 mục: tóm tắt điều hành, bối cảnh và vấn đề, tầm nhìn và mục tiêu BO, bên liên quan, phạm vi trong và ngoài, quy trình tổng quan, yêu cầu nghiệp vụ BRQ, ràng buộc, giả định, rủi ro, tiêu chí thành công, thuật ngữ, điểm mở, phê duyệt | BRQ-S1-18 | Bắt buộc | 1 |
 | FR-S1-09 | Mỗi BO trong BRD có chỉ số đo, và có ngưỡng bằng số hoặc ghi cách và thời điểm đặt ngưỡng (BR-S1-02) | BRQ-S1-19 | Bắt buộc | 1 |
 | FR-S1-10 | Mỗi BRQ trong BRD ghi ít nhất một mã BO, một mức ưu tiên (Bắt buộc, Nên có, Tùy chọn) và một pha | BRQ-S1-20 | Bắt buộc | 1 |
 | FR-S1-11 | Mỗi nội dung trong BRD mang một trong ba trạng thái: đã xác nhận, "(đề xuất)", "(chờ xác nhận, Open item n)" với n là số của một điểm mở có trong BRD | BRQ-S1-21 | Bắt buộc | 1 |
-| FR-S1-12 | Màn hình điểm mở liệt kê từng điểm với phương án, khuyến nghị và mức chặn. Khi người dùng chọn phương án, hệ thống cập nhật BRD, tăng phiên bản và thêm dòng vào bảng ghi nhận thay đổi | BRQ-S1-22 | Bắt buộc | 1 |
+| FR-S1-12 | Màn hình điểm mở liệt kê từng điểm với phương án, khuyến nghị và mức chặn. Khi người dùng chọn phương án, hệ thống cập nhật BRD, tăng phiên bản và thêm dòng vào bảng ghi nhận thay đổi (BR-S1-03, BR-S1-04) | BRQ-S1-22 | Bắt buộc | 1 |
 | FR-S1-13 | Hệ thống soạn business case gồm chi phí dự kiến, lợi ích dự kiến, giả định tính toán. Mỗi con số ghi nguồn hoặc ghi là "ước tính của người dùng". Business case không bắt buộc (chờ xác nhận, Open item 28) | BRQ-S1-23 | Nên có | 1 |
 | FR-S1-14 | Hệ thống cho tách BRD thành một BRD tổng quan và nhiều BRD chi tiết. Mỗi BRQ chi tiết ghi mã BRQ cha ở BRD tổng quan | BRQ-S1-24 | Nên có | 1 |
 | FR-S1-15 | Hệ thống chạy tác tử nghiên cứu có công cụ tìm kiếm và đọc trang web công khai qua kết nối Claude; tác tử chỉ ghi số liệu mà nó đã đọc được trong nguồn | BRQ-S1-13 | Bắt buộc | 1 |
-| FR-S1-16 | Hệ thống tính tuổi của từng số liệu theo BR-S1-21 và gắn cờ số liệu quá tuổi cho người ký | BRQ-S1-14 | Bắt buộc | 1 |
+| FR-S1-16 | Hệ thống tính tuổi của từng số liệu theo BR-S1-21 và gắn cờ số liệu quá tuổi cho người ký (BR-S1-05) | BRQ-S1-14 | Bắt buộc | 1 |
 
 ## 5. Quy tắc nghiệp vụ
 

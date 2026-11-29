@@ -13,7 +13,7 @@ Thư mục này chứa tài liệu thiết kế chi tiết (DDD, Detail Design D
 | [DDD-05](DDD-05-lap-trinh.md) | Gói giai đoạn 5: kế hoạch triển khai chi tiết, TSK và bước thực hiện, tác tử code, kiểm tra và review; cổng 5 | SRS-05 | 0.2 | Bản 0.1 đã ký 29/11/2026; bản 0.2 đã ký 29/11/2026 (yêu cầu thay đổi số 3) |
 | [DDD-06](DDD-06-kiem-thu-sit-uat.md) | Gói giai đoạn 6: test case, SIT, UAT và lỗi; cổng 6 | SRS-06 | 0.1 | Đã ký 29/11/2026 |
 | [DDD-07](DDD-07-ha-tang-performance-pentest-go-live.md) | Gói giai đoạn 7: hạ tầng, performance test, pentest, go-live; cổng 7 | SRS-07 | 0.1 | Đã ký 29/11/2026 |
-| [DDD-08](DDD-08-tai-lieu-van-hanh-va-huong-dan-su-dung.md) | Gói giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng; cổng 8 | SRS-08 | 0.1 | Đã ký 29/11/2026 |
+| [DDD-08](DDD-08-tai-lieu-van-hanh-va-huong-dan-su-dung.md) | Gói giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng; cổng 8 | SRS-08 | 0.2 | Đã ký 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 8, chủ sản phẩm duyệt 29/11/2026 |
 | [api/openapi.yaml](api/openapi.yaml) | Hợp đồng HTTP của máy chủ: 175 điểm cuối, 104 thực thể (OpenAPI 3.1) | Toàn bộ | 0.2.0 | Bản 0.1.0 đã ký 29/11/2026; bản 0.2.0 đã ký 29/11/2026 |
 | [api/integrations.yaml](api/integrations.yaml) | Hợp đồng của 13 tích hợp API-01 đến API-13 | Toàn bộ | 0.2.0 | Bản 0.1.0 đã ký 29/11/2026; bản 0.2.0 đã ký 29/11/2026 |
 
