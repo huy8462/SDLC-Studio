@@ -27,6 +27,14 @@ export type CreateProjectBody = Body<'createProject'>;
 export type UpdateProjectBody = Body<'updateProject'>;
 export type SetupBody = Body<'completeSetup'>;
 
+export type DocumentMeta = Schemas['Document'];
+export type DocumentView = Schemas['DocumentView'];
+export type Section = Schemas['Section'];
+export type Violation = Schemas['Violation'];
+export type TraceReport = Schemas['TraceReport'];
+export type DocLanguage = 'vi' | 'en';
+export type SaveSectionResult = Ok<'saveSection'>;
+
 /** Một mục của `runDoctor` (`DoctorCheck` ở mục 3.2 của DDD-00). */
 export type DoctorCheck = Schemas['DoctorCheck'];
 
@@ -49,6 +57,10 @@ export const keys = {
   overview: (id: string) => ['project', id, 'overview'] as const,
   users: (id: string) => ['project', id, 'users'] as const,
   audit: (id: string) => ['project', id, 'audit'] as const,
+  documents: (id: string, stage?: number) => ['project', id, 'documents', stage ?? 'all'] as const,
+  document: (id: string, docId: string, lang: string) =>
+    ['project', id, 'document', docId, lang] as const,
+  trace: (id: string) => ['project', id, 'trace'] as const,
 };
 
 export const exchangeToken = (api: ApiClient, token: string) =>
@@ -188,5 +200,113 @@ export function useAudit(id: string): UseQueryResult<AuditRecord[], ApiError> {
   return useQuery({
     queryKey: keys.audit(id),
     queryFn: ({ signal }) => api.call('listAudit', `/projects/${enc(id)}/audit`, { signal }),
+  });
+}
+
+/** Tài liệu của dự án, lọc theo giai đoạn (`listDocuments`). */
+export function useDocuments(id: string, stage?: number): UseQueryResult<DocumentMeta[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.documents(id, stage),
+    queryFn: ({ signal }) =>
+      api.call('listDocuments', `/projects/${enc(id)}/documents`, {
+        signal,
+        query: { stage },
+      }),
+  });
+}
+
+/** Tài liệu để hiển thị (`getDocument`). */
+export function useDocument(
+  id: string,
+  docId: string,
+  lang: DocLanguage | undefined,
+): UseQueryResult<DocumentView, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.document(id, docId, lang ?? 'source'),
+    queryFn: ({ signal }) =>
+      api.call('getDocument', `/projects/${enc(id)}/documents/${enc(docId)}`, {
+        signal,
+        query: { language: lang },
+      }),
+  });
+}
+
+/** Kết quả kiểm tra truy vết tại đầu nhánh (`checkTrace`); dùng cho danh sách vi phạm. */
+export function useTraceReport(id: string, enabled = true): UseQueryResult<TraceReport, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.trace(id),
+    enabled,
+    queryFn: ({ signal }) =>
+      api.call('checkTrace', `/projects/${enc(id)}/trace/check`, {
+        method: 'POST',
+        body: {},
+        signal,
+      }),
+  });
+}
+
+/** Sau một lần ghi tài liệu: tải lại tài liệu, danh sách tài liệu, truy vết và tổng quan. */
+function invalidateDocs(qc: ReturnType<typeof useQueryClient>, id: string): Promise<void> {
+  return qc.invalidateQueries({ queryKey: ['project', id] });
+}
+
+export interface SaveSectionVars {
+  readonly docId: string;
+  readonly sectionId: string;
+  readonly content: string;
+  readonly baseHash: string;
+  readonly language: DocLanguage;
+}
+
+/** Lưu một mục (`saveSection`). */
+export function useSaveSection(
+  id: string,
+): UseMutationResult<SaveSectionResult, ApiError, SaveSectionVars> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ docId, sectionId, content, baseHash, language }) =>
+      api.call(
+        'saveSection',
+        `/projects/${enc(id)}/documents/${enc(docId)}/sections/${enc(sectionId)}`,
+        { method: 'PUT', body: { content, baseHash, language } },
+      ),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+/** Cấp mã kế tiếp (`allocateCode`). */
+export function useAllocateCode(
+  id: string,
+  docId: string,
+): UseMutationResult<Ok<'allocateCode'>, ApiError, string> {
+  const api = useApi();
+  return useMutation({
+    mutationFn: (prefix) =>
+      api.call('allocateCode', `/projects/${enc(id)}/documents/${enc(docId)}/codes`, {
+        method: 'POST',
+        body: { prefix },
+      }),
+  });
+}
+
+/** Bỏ một mục có mã (`retireItem`). */
+export function useRetireItem(
+  id: string,
+  docId: string,
+): UseMutationResult<Ok<'retireItem'>, ApiError, { code: string; reason: string }> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ code, reason }) =>
+      api.call(
+        'retireItem',
+        `/projects/${enc(id)}/documents/${enc(docId)}/items/${enc(code)}/retire`,
+        { method: 'POST', body: { reason } },
+      ),
+    onSuccess: () => invalidateDocs(qc, id),
   });
 }

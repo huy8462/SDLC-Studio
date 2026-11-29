@@ -8,7 +8,7 @@
  */
 import { Table } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 
 import {
   useOverview,
@@ -85,11 +85,16 @@ function OverviewBody({ data }: { readonly data: Overview }) {
         <h2>{t('overview.stagesTitle')}</h2>
         <div className="grid g4">
           {data.gates.map((g) => (
-            <div className="tile" key={g.gate} data-stage={g.gate}>
+            <Link
+              className="tile"
+              key={g.gate}
+              data-stage={g.gate}
+              to={`/p/${encodeURIComponent(data.project.code)}/stage/${g.gate}`}
+            >
               <span className="k">{t('stage.label', { n: g.gate })}</span>
               <span className="t">{t(`stage.${g.gate}`)}</span>
               <GateBadge status={g.status} />
-            </div>
+            </Link>
           ))}
         </div>
       </section>

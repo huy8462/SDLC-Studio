@@ -15,3 +15,5 @@ tools/spikes/**/results/
 packages/web/src/**/*.generated.*
 packages/web/src/api/schema.d.ts
 packages/web/src/locales/en.json
+test-results
+playwright-report

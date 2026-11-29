@@ -19,6 +19,13 @@ export default defineConfig({
     assetsInlineLimit: 0,
     sourcemap: false,
     chunkSizeWarningLimit: 1500,
+    // Khung vẽ sơ đồ mermaid là trang riêng (yêu cầu thay đổi số 12).
+    rollupOptions: {
+      input: {
+        main: `${import.meta.dirname}/index.html`,
+        mermaid: `${import.meta.dirname}/mermaid-frame.html`,
+      },
+    },
   },
   server: {
     proxy: { '/api': process.env['SDLC_API'] ?? 'http://127.0.0.1:4680' },

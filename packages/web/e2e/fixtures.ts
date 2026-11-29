@@ -1,0 +1,237 @@
+/**
+ * Bộ dựng của kiểm thử giao diện (TSK-032 bước 1): máy chủ `sdlc serve` thật với thư mục dữ liệu
+ * tạm, repo mẫu tạm, bộ nối Claude giả; theo dõi vi phạm CSP và lỗi trên trang.
+ */
+import { spawn, execFileSync, type ChildProcess } from 'node:child_process';
+import {
+  chmodSync,
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { delimiter, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import AxeBuilder from '@axe-core/playwright';
+import { test as base, expect, type APIRequestContext, type Page } from '@playwright/test';
+
+export const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
+const CLI = join(ROOT, 'packages', 'cli', 'bin', 'sdlc.js');
+const FIXTURES = join(ROOT, 'packages', 'core', 'trace', '__fixtures__');
+
+export interface Studio {
+  /** Địa chỉ gốc, ví dụ http://127.0.0.1:4685 */
+  readonly origin: string;
+  /** Địa chỉ có mã khởi động mà `sdlc serve` in ra. */
+  readonly bootUrl: string;
+  readonly home: string;
+  readonly tmp: string;
+  /** Cookie phiên đã đổi từ mã khởi động, dùng cho mọi trang của luồng. */
+  readonly storageState: Awaited<ReturnType<APIRequestContext['storageState']>>;
+  /** Tạo repo git tạm chứa một dự án mẫu (`broken`, `clean`) hoặc bản sao repo SDLC-Studio. */
+  repo(kind: 'broken' | 'clean' | 'self'): string;
+}
+
+function git(cwd: string, args: string[]): string {
+  return execFileSync('git', args, { cwd, encoding: 'utf8' });
+}
+
+function commitAll(dir: string): void {
+  git(dir, ['add', '-A']);
+  git(dir, [
+    '-c',
+    'user.name=Kiểm Thử',
+    '-c',
+    'user.email=thu@example.invalid',
+    'commit',
+    '-q',
+    '-m',
+    'TSK-032: dự án mẫu',
+  ]);
+}
+
+/** Tệp `claude` giả: in luồng JSON của một phiên thành công (TSK-025 dùng cho kiểm tra kết nối). */
+function fakeClaude(dir: string): void {
+  const js = join(dir, 'fake-claude.mjs');
+  writeFileSync(
+    js,
+    [
+      'const args = process.argv.slice(2);',
+      "if (args.includes('--version')) { console.log('2.1.332 (Claude Code)'); process.exit(0); }",
+      "const out = (o) => process.stdout.write(JSON.stringify(o) + '\\n');",
+      "out({ type: 'system', subtype: 'init', model: 'claude-sonnet-5-5', tools: [] });",
+      "out({ type: 'assistant', message: { content: [{ type: 'text', text: 'OK' }], usage: { input_tokens: 5, output_tokens: 1 } } });",
+      "out({ type: 'result', subtype: 'success', is_error: false, result: 'OK', usage: { input_tokens: 5, output_tokens: 1 }, permission_denials: [] });",
+    ].join('\n'),
+  );
+  if (process.platform === 'win32') {
+    writeFileSync(join(dir, 'claude.cmd'), `@echo off\r\n"${process.execPath}" "${js}" %*\r\n`);
+  } else {
+    const sh = join(dir, 'claude');
+    writeFileSync(sh, `#!/bin/sh\nexec "${process.execPath}" "${js}" "$@"\n`);
+    chmodSync(sh, 0o755);
+  }
+}
+
+async function startServer(
+  home: string,
+  binDir: string,
+): Promise<{ proc: ChildProcess; url: string }> {
+  const proc = spawn(process.execPath, [CLI, 'serve', '--no-open'], {
+    env: {
+      ...process.env,
+      SDLC_HOME: home,
+      PATH: `${binDir}${delimiter}${process.env['PATH'] ?? ''}`,
+      ANTHROPIC_API_KEY: '',
+    },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  const url = await new Promise<string>((resolve, reject) => {
+    let out = '';
+    const timer = setTimeout(() => reject(new Error(`sdlc serve không khởi động: ${out}`)), 30_000);
+    const onData = (b: Buffer) => {
+      out += b.toString('utf8');
+      const m = /http:\/\/127\.0\.0\.1:\d+\/#token=[A-Za-z0-9_-]+/.exec(out);
+      if (m) {
+        clearTimeout(timer);
+        resolve(m[0]);
+      }
+    };
+    proc.stdout?.on('data', onData);
+    proc.stderr?.on('data', onData);
+    proc.on('exit', (code) => reject(new Error(`sdlc serve thoát ${code}: ${out}`)));
+  });
+  return { proc, url };
+}
+
+export const test = base.extend<{ csp: string[] }, { studio: Studio }>({
+  storageState: async ({ studio }, use) => {
+    await use(studio.storageState);
+  },
+  studio: [
+    async ({ playwright }, use) => {
+      const tmp = mkdtempSync(join(tmpdir(), 'sdlc e2e '));
+      const home = join(tmp, 'home');
+      const bin = join(tmp, 'bin');
+      mkdirSync(home);
+      mkdirSync(bin);
+      fakeClaude(bin);
+      const { proc, url } = await startServer(home, bin);
+      const origin = new URL(url).origin;
+      const req = await playwright.request.newContext({ baseURL: origin });
+      const exchanged = await req.post('/api/v1/session/exchange', {
+        headers: { Origin: origin },
+        data: { token: new URL(url).hash.replace('#token=', '') },
+      });
+      if (exchanged.status() !== 204) throw new Error(`đổi mã khởi động: ${exchanged.status()}`);
+      const storageState = await req.storageState();
+      await req.dispose();
+      let n = 0;
+      const studio: Studio = {
+        origin,
+        bootUrl: url,
+        storageState,
+        home,
+        tmp,
+        repo(kind) {
+          n += 1;
+          const dir = join(tmp, `repo ${n} ${kind}`);
+          if (kind === 'self') {
+            git(tmp, ['clone', '-q', '--no-hardlinks', ROOT, dir]);
+            git(dir, ['checkout', '-q', '-B', 'main']);
+          } else {
+            mkdirSync(dir);
+            git(dir, ['init', '-q', '-b', 'main']);
+            for (const e of readdirSync(join(FIXTURES, kind))) {
+              cpSync(join(FIXTURES, kind, e), join(dir, e), { recursive: true });
+            }
+            commitAll(dir);
+          }
+          return dir;
+        },
+      };
+      await use(studio);
+      proc.kill();
+      await new Promise((r) => setTimeout(r, 300));
+      rmSync(tmp, { recursive: true, force: true, maxRetries: 5 });
+    },
+    { scope: 'worker' },
+  ],
+  // Mọi vi phạm CSP trên trang trong một luồng; luồng kết thúc phải không có vi phạm nào.
+  csp: async ({ page }, use) => {
+    const list: string[] = [];
+    await page.exposeFunction('__sdlcCsp', (v: string) => list.push(v));
+    await page.addInitScript(() => {
+      document.addEventListener('securitypolicyviolation', (e) => {
+        (window as unknown as { __sdlcCsp: (v: string) => void }).__sdlcCsp(
+          `${e.violatedDirective} ${e.blockedURI} ${e.sourceFile}:${e.lineNumber}`,
+        );
+      });
+    });
+    page.on('console', (m) => {
+      if (m.type() === 'error' && /Content Security Policy/i.test(m.text())) list.push(m.text());
+    });
+    await use(list);
+  },
+});
+
+export { expect };
+
+/** Gọi API với cookie phiên của trang. */
+export async function api(
+  page: Page,
+  studio: Studio,
+  method: 'GET' | 'POST' | 'PUT' | 'PATCH',
+  path: string,
+  data?: unknown,
+): Promise<unknown> {
+  const r = await page.request.fetch(`${studio.origin}/api/v1${path}`, {
+    method,
+    headers: { Origin: studio.origin },
+    ...(data === undefined ? {} : { data }),
+  });
+  const text = await r.text();
+  if (r.status() >= 400) throw new Error(`${method} ${path}: ${r.status()} ${text}`);
+  return text === '' ? undefined : JSON.parse(text);
+}
+
+/** Thiết lập lần đầu (nếu chưa) và đăng ký một dự án bằng API. */
+export async function ensureProject(
+  page: Page,
+  studio: Studio,
+  code: string,
+  repoPath: string,
+): Promise<void> {
+  const session = (await api(page, studio, 'GET', '/session')) as { setupDone: boolean };
+  if (!session.setupDone) {
+    await api(page, studio, 'POST', '/setup', {
+      displayName: 'Huy',
+      email: 'huy@example.invalid',
+      uiLanguage: 'vi',
+    });
+  }
+  await api(page, studio, 'POST', '/projects', {
+    code,
+    name: `Dự án ${code}`,
+    repoPath,
+    riskLevel: 'medium',
+    domainPack: 'default',
+    sourceLanguage: 'vi',
+  });
+}
+
+/** Kiểm axe-core trên phần tử gốc của màn hình; trả các vi phạm mức nghiêm trọng và cao. */
+export async function axeSerious(page: Page, scr: string): Promise<string[]> {
+  const result = await new AxeBuilder({
+    page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]['page'],
+  })
+    .include(`[data-scr="${scr}"]`)
+    .analyze();
+  return result.violations
+    .filter((v) => v.impact === 'critical' || v.impact === 'serious')
+    .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
+}

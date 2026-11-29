@@ -28,6 +28,14 @@ export const DEV_ONLY = Object.freeze({
 });
 
 /**
+ * Giấy phép của thư viện không khai báo trường `license` trong package.json, đọc từ tệp giấy phép
+ * kèm theo gói (khóa là tên@phiên bản). Chỉ thêm sau khi đã đọc tệp giấy phép trong gói.
+ */
+export const DECLARED = Object.freeze({
+  'khroma@2.1.0': 'MIT',
+});
+
+/**
  * Kiểm một biểu thức giấy phép SPDX đơn giản: "A", "(A OR B)", "A AND B".
  * Biểu thức OR đạt khi một vế đạt; AND đạt khi mọi vế đạt.
  * @param {string | undefined} expr
@@ -68,7 +76,10 @@ export function depsFromLock(lock) {
     const dev = entry.dev === true;
     const prev = map.get(key);
     if (prev) prev.dev = prev.dev && dev;
-    else map.set(key, { name, version, license: String(entry.license ?? ''), dev });
+    else {
+      const declared = /** @type {Record<string, string>} */ (DECLARED)[key];
+      map.set(key, { name, version, license: String(entry.license ?? declared ?? ''), dev });
+    }
   }
   return [...map.values()].sort(
     (a, b) => a.name.localeCompare(b.name, 'en') || a.version.localeCompare(b.version, 'en'),

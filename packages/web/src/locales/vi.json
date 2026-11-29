@@ -29,12 +29,18 @@
     "saved": "Đã lưu"
   },
   "errors": {
-    "ERR-PRJ-01": { "message": "Mã dự án đã được dùng", "action": "Nhập mã khác" },
+    "ERR-PRJ-01": {
+      "message": "Mã dự án đã được dùng",
+      "action": "Nhập mã khác"
+    },
     "ERR-PRJ-02": {
       "message": "Thư mục không phải là một repo git",
       "action": "Chạy khởi tạo git trong thư mục hoặc chọn thư mục khác"
     },
-    "ERR-PRJ-03": { "message": "Repo này đã gắn với dự án khác", "action": "Chọn repo khác" },
+    "ERR-PRJ-03": {
+      "message": "Repo này đã gắn với dự án khác",
+      "action": "Chọn repo khác"
+    },
     "ERR-PRJ-04": {
       "message": "Không ghi được vào thư mục repo",
       "action": "Kiểm tra quyền ghi của thư mục"
@@ -54,12 +60,36 @@
     "SYS-02": {
       "message": "Dữ liệu gửi lên không đúng định dạng",
       "action": "Kiểm tra các trường được đánh dấu"
+    },
+    "ERR-DOC-04": {
+      "message": "Cần nhập lý do không áp dụng",
+      "action": "Nhập lý do"
+    },
+    "ERR-DOC-03": {
+      "message": "Tài liệu đã ký; cần có yêu cầu thay đổi được duyệt",
+      "action": "Tạo CR trước khi sửa"
+    },
+    "ERR-TRC-01": {
+      "message": "Không đọc được tệp nguồn",
+      "action": "Sửa tệp theo vị trí được báo"
     }
   },
-  "lang": { "vi": "Tiếng Việt", "en": "English" },
-  "sourceLang": { "vi": "Tiếng Việt", "en": "Tiếng Anh" },
-  "risk": { "low": "Thấp", "medium": "Trung bình", "high": "Cao" },
-  "pack": { "default": "Phần mềm chung" },
+  "lang": {
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "sourceLang": {
+    "vi": "Tiếng Việt",
+    "en": "Tiếng Anh"
+  },
+  "risk": {
+    "low": "Thấp",
+    "medium": "Trung bình",
+    "high": "Cao"
+  },
+  "pack": {
+    "default": "Phần mềm chung"
+  },
   "stage": {
     "1": "Thị trường và BRD",
     "2": "Nghiệp vụ và SRS",
@@ -208,7 +238,10 @@
     "colOld": "Giá trị cũ",
     "colNew": "Giá trị mới",
     "auditEmpty": "Chưa có bản ghi lưu vết nào.",
-    "auditResult": { "ok": "Đã thực hiện", "denied": "Bị từ chối" },
+    "auditResult": {
+      "ok": "Đã thực hiện",
+      "denied": "Bị từ chối"
+    },
     "auditAction": {
       "sign": "Ký duyệt",
       "return": "Trả lại",
@@ -243,5 +276,62 @@
     "addEmail": "Thư điện tử",
     "addSubmit": "Thêm",
     "addCancel": "Hủy"
+  },
+  "docs": {
+    "title": "Tài liệu của giai đoạn",
+    "sub": "Tài liệu nguồn của giai đoạn tại đầu nhánh chính",
+    "emptyTitle": "Giai đoạn chưa có tài liệu",
+    "emptyBody": "Tài liệu xuất hiện ở đây khi có tệp nguồn của giai đoạn trong thư mục docs của repo.",
+    "colId": "Mã tài liệu",
+    "colTitle": "Tên",
+    "colLang": "Ngôn ngữ",
+    "colVersion": "Phiên bản",
+    "colCommit": "Commit"
+  },
+  "doc": {
+    "crumb": "Xem và sửa tài liệu",
+    "sub": "{{docId}} · phiên bản {{version}} · commit {{commit}}",
+    "languages": "Ngôn ngữ của tài liệu",
+    "toc": "Mục lục",
+    "emptyTitle": "Tài liệu trống",
+    "emptyBody": "Tệp nguồn chưa có mục nào.",
+    "tableRegion": "Bảng dữ liệu",
+    "diagram": "Sơ đồ",
+    "diagramLoading": "Đang vẽ sơ đồ",
+    "diagramFailed": "Không vẽ được sơ đồ; đây là mã nguồn của sơ đồ.",
+    "sectionViolations": "{{n}} vi phạm truy vết trong mục",
+    "violations": "{{n}} vi phạm truy vết",
+    "violationList": "Vi phạm truy vết của tài liệu",
+    "noViolations": "Tài liệu không có vi phạm truy vết.",
+    "goToSection": "Tới mục",
+    "goToLine": "Tới dòng {{line}}",
+    "editSection": "Sửa mục",
+    "editSectionNamed": "Sửa mục {{title}}",
+    "retire": "Bỏ mục có mã",
+    "retireNamed": "Bỏ mục có mã trong {{title}}",
+    "retireTitle": "Bỏ mục có mã",
+    "retireNoCodes": "Mục này không khai báo mã nào.",
+    "retireCode": "Mã",
+    "retireReason": "Lý do không áp dụng",
+    "retireReasonHint": "Từ 5 đến 500 ký tự. Mã được giữ lại kèm ghi chú Không áp dụng.",
+    "retireConfirm": "Bỏ mục",
+    "cancel": "Hủy",
+    "editing": "Đang sửa: {{title}}",
+    "write": "Soạn",
+    "preview": "Xem trước",
+    "content": "Nội dung mục",
+    "contentHint": "Viết bằng Markdown. Mã mới phải được cấp bằng nút Cấp mã trước khi lưu.",
+    "codePrefix": "Tiền tố mã",
+    "codePrefixInvalid": "Tiền tố gồm 2 đến 4 chữ in hoa, có thể thêm phần sau dấu gạch, ví dụ FR-DOC",
+    "allocate": "Cấp mã",
+    "save": "Lưu",
+    "savedAt": "Đã lưu · commit {{commit}}"
+  },
+  "violation": {
+    "bad_format": "Mã sai định dạng",
+    "duplicate": "Mã trùng",
+    "dangling": "Tham chiếu tới mã không tồn tại",
+    "orphan": "Mã mồ côi",
+    "rule": "Quy tắc"
   }
 }

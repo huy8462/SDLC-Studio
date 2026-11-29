@@ -60,6 +60,18 @@
     "SYS-02": {
       "message": "The submitted data is not in the expected format",
       "action": "Check the highlighted fields"
+    },
+    "ERR-DOC-04": {
+      "message": "A reason for not applicable is required",
+      "action": "Enter a reason"
+    },
+    "ERR-DOC-03": {
+      "message": "The document is signed; an approved change request is required",
+      "action": "Create a CR before editing"
+    },
+    "ERR-TRC-01": {
+      "message": "Could not read the source file",
+      "action": "Fix the file at the reported location"
     }
   },
   "lang": {
@@ -264,5 +276,62 @@
     "addEmail": "Email",
     "addSubmit": "Add",
     "addCancel": "Cancel"
+  },
+  "docs": {
+    "title": "Documents of the stage",
+    "sub": "Source documents of the stage at the head of the main branch",
+    "emptyTitle": "This stage has no documents yet",
+    "emptyBody": "Documents appear here once the stage has source files in the repository's docs folder.",
+    "colId": "Document ID",
+    "colTitle": "Title",
+    "colLang": "Language",
+    "colVersion": "Version",
+    "colCommit": "Commit"
+  },
+  "doc": {
+    "crumb": "View and edit document",
+    "sub": "{{docId}} · version {{version}} · commit {{commit}}",
+    "languages": "Document language",
+    "toc": "Table of contents",
+    "emptyTitle": "Empty document",
+    "emptyBody": "The source file has no sections yet.",
+    "tableRegion": "Data table",
+    "diagram": "Diagram",
+    "diagramLoading": "Drawing diagram",
+    "diagramFailed": "Could not draw the diagram; this is its source.",
+    "sectionViolations": "{{n}} traceability violations in this section",
+    "violations": "{{n}} traceability violations",
+    "violationList": "Traceability violations of this document",
+    "noViolations": "This document has no traceability violations.",
+    "goToSection": "Go to section",
+    "goToLine": "Go to line {{line}}",
+    "editSection": "Edit section",
+    "editSectionNamed": "Edit section {{title}}",
+    "retire": "Retire coded item",
+    "retireNamed": "Retire coded item in {{title}}",
+    "retireTitle": "Retire coded item",
+    "retireNoCodes": "This section declares no codes.",
+    "retireCode": "Code",
+    "retireReason": "Reason it no longer applies",
+    "retireReasonHint": "5 to 500 characters. The code is kept with a Not applicable note.",
+    "retireConfirm": "Retire item",
+    "cancel": "Cancel",
+    "editing": "Editing: {{title}}",
+    "write": "Write",
+    "preview": "Preview",
+    "content": "Section content",
+    "contentHint": "Write in Markdown. New codes must be allocated with Allocate code before saving.",
+    "codePrefix": "Code prefix",
+    "codePrefixInvalid": "A prefix has 2 to 4 capital letters, optionally followed by a dash part, e.g. FR-DOC",
+    "allocate": "Allocate code",
+    "save": "Save",
+    "savedAt": "Saved · commit {{commit}}"
+  },
+  "violation": {
+    "bad_format": "Malformed code",
+    "duplicate": "Duplicate code",
+    "dangling": "Reference to a missing code",
+    "orphan": "Orphan code",
+    "rule": "Rule"
   }
 }

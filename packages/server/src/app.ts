@@ -49,7 +49,7 @@ import openapiGlue from 'fastify-openapi-glue';
 import type { Logger } from 'pino';
 
 import { AppErrorResponse, errorBody, httpStatusOf } from './errors.js';
-import { checkRequestOrigin, SECURITY_HEADERS } from './security.js';
+import { checkRequestOrigin, securityHeadersFor } from './security.js';
 import { SESSION_COOKIE, SessionStore } from './session.js';
 import { registerStatic } from './static.js';
 
@@ -222,7 +222,8 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
   await app.register(fastifyCookie);
 
   app.addHook('onRequest', async (request, reply) => {
-    for (const [k, v] of Object.entries(SECURITY_HEADERS)) reply.header(k, v);
+    const path = request.url.split('?')[0] ?? '/';
+    for (const [k, v] of Object.entries(securityHeadersFor(path))) reply.header(k, v);
     const origin = request.headers.origin;
     if (!checkRequestOrigin(request.method, request.headers.host, origin, deps.port)) {
       return send(reply, appError('SYS-05', {}), 'vi');
