@@ -308,3 +308,4 @@ pre.src { overflow-x: auto; margin: 0; padding: var(--spacing-sm) var(--spacing-
 @media (max-width: 48rem) {
   .tbl-wrap .tbl { min-width: 38rem; }
 }
+.h3 { margin: var(--spacing-xs) 0 0; font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); color: var(--color-dimmed); }

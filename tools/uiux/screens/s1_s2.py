@@ -23,13 +23,13 @@ def scr26(c):
            row(badge("5 / 7 đã trả lời", "blue"), c.link("Chạy nghiên cứu thị trường", "SCR-27", cls="btn primary")))
     def q(n, text, ans, st):
         b = {"Đã trả lời": "green", "Chưa trả lời": "red", "Chưa quyết định": "yellow"}[st]
-        return card(f"Câu {n}", stack(p(text), field("Câu trả lời", "textarea", ans, srs="?"), row(btn("Lưu câu trả lời", sm=True), btn("Chưa quyết định", sm=True))), extra=badge(st, b), h=3)
+        return card(f"Câu {n}", stack(p(text), field("Câu trả lời", "textarea", ans, srs=True), row(btn("Lưu câu trả lời", sm=True), btn("Chưa quyết định", sm=True))), extra=badge(st, b), h=3)
     return stack(q(1, "Người dùng đầu tiên là cá nhân hay một nhóm? Có cần nhiều người cùng đăng nhập không?", "Một người, chạy trên máy cá nhân. Nhiều người để sau.", "Đã trả lời"),
                  q(2, "Sản phẩm thu tiền bằng cách nào, hay hoàn toàn miễn phí?", "", "Chưa quyết định"),
                  q(3, "Tài liệu cần những ngôn ngữ nào ngay từ bản đầu?", "", "Chưa trả lời"))
 
 
-@screen("SCR-27", sk="doc", err="ERR-PRJ-05",
+@screen("SCR-27", sk="doc", err="ERR-PRJ-06",
         empty=("Chưa có báo cáo thị trường", "Chạy tác tử nghiên cứu sau khi trả lời xong câu hỏi làm rõ.", ("Mở hỏi đáp làm rõ", "SCR-26")))
 def scr27(c):
     w = c.can("sửa")
@@ -44,11 +44,11 @@ def scr27(c):
                 [code("N-05"), "Khảo sát 24 repo SDLC agent", "27/11/2026", badge("Đã kiểm tra", "green"), ok(), c.btn("Không dùng", "subtle", verb="sửa", sm=True)],
                 [code("N-07"), "Bài blog về thị phần công cụ lập trình", "12/05/2026", badge("Số liệu quá 90 ngày", "yellow"), badge("Gắn cờ", "yellow"), c.btn("Không dùng", "subtle", verb="sửa", sm=True)],
                 [code("N-09"), "Báo cáo ngành (liên kết hỏng)", "", badge("Không mở được", "red"), ok(False), c.btn("Không dùng", "subtle", verb="sửa", sm=True)]]
-    more = card("Yêu cầu tìm thêm", form(field("Nội dung cần tìm thêm", "textarea", "", srs="?", ro=not w, ph="Ví dụ: tìm thêm số liệu về công cụ kiểm thử do tác tử chạy"), actions=c.btn("Gửi cho tác tử nghiên cứu", verb="sửa")))
+    more = card("Yêu cầu tìm thêm", form(field("Nội dung cần tìm thêm", "textarea", "", srs=True, ro=not w, ph="Ví dụ: tìm thêm số liệu về công cụ kiểm thử do tác tử chạy"), actions=c.btn("Gửi cho tác tử nghiên cứu", verb="sửa")))
     return stack(rep, card("Danh mục nguồn", table(["Mã", "Nguồn", "Ngày của số liệu", "Trạng thái", "Kết quả kiểm tra", ""], src_rows, rowcls={2: "flag", 3: "bad"}), flush=True), more)
 
 
-@screen("SCR-28", err="ERR-PRJ-05",
+@screen("SCR-28", err="ERR-PRJ-06",
         empty=("Chưa có BO và BRQ", "Bảng này được điền khi tác tử soạn BRD chạy xong.", ("Về không gian giai đoạn", "SCR-06")))
 def scr28(c):
     c.head("Mỗi BRQ phải dẫn về một mục tiêu BO, có ưu tiên và pha. Dòng thiếu thông tin được tô để sửa trước khi nộp vào cổng 1.", c.link("Xem điểm mở", "SCR-29"))
@@ -79,7 +79,7 @@ def scr29(c):
 
 # ---------------- Giai đoạn 2 ----------------
 
-@screen("SCR-31", err="ERR-PRJ-05",
+@screen("SCR-31", err="ERR-PRJ-06",
         empty=("BRD chưa được đánh giá", "Chạy tác tử phân tích để tìm chỗ thiếu thông tin và mâu thuẫn trong BRD đã ký.", ("Về không gian giai đoạn", "SCR-06")))
 def scr31(c):
     w = c.can("sửa")
@@ -95,7 +95,7 @@ def scr31(c):
                  item("BRQ-S4-18: thiếu thông tin", "Chưa nêu bộ tiêu chí khả năng truy cập và mức nào bị coi là nghiêm trọng.", "", ""))
 
 
-@screen("SCR-32", err="ERR-PRJ-05",
+@screen("SCR-32", err="ERR-PRJ-06",
         empty=("Chưa có danh sách chức năng", "Tác tử phân tích lập bảng phạm vi và danh sách chức năng sau khi các mục đánh giá BRD được xử lý.", ("Mở đánh giá BRD", "SCR-31")))
 def scr32(c):
     w = c.can("sửa")
@@ -109,7 +109,7 @@ def scr32(c):
     return stack(card("Phạm vi theo pha", scope, flush=True), card("Danh sách chức năng", fn, flush=True), add, row(c.link("Xem bảng FR, BR, NFR", "SCR-33")))
 
 
-@screen("SCR-33", err="ERR-PRJ-05",
+@screen("SCR-33", err="ERR-PRJ-06",
         empty=("Chưa có FR, BR, NFR", "Các bảng được điền khi tác tử soạn mục chi tiết của SRS. Cần duyệt danh sách chức năng trước.", ("Mở danh sách chức năng", "SCR-32")))
 def scr33(c):
     c.head("Dòng tô màu là yêu cầu chưa đủ điều kiện qua cổng 2: FR thiếu BRQ nguồn, NFR thiếu chỉ tiêu đo.", row(badge("2 dòng cần sửa", "red"), c.link("Mở tài liệu SRS", "SCR-07")))
@@ -124,7 +124,7 @@ def scr33(c):
     return stack(tabs([("FR", 213), ("BR", 96), ("NFR", 20)], 0, "Loại yêu cầu"), f, card("Yêu cầu chức năng (FR)", fr, flush=True), card("Yêu cầu phi chức năng (NFR)", nfr, flush=True))
 
 
-@screen("SCR-34", err="ERR-PRJ-05",
+@screen("SCR-34", err="ERR-PRJ-06",
         empty=("Chưa có màn hình nào được đặc tả", "Danh sách SCR được lập khi tác tử soạn mục «Màn hình» của SRS.", ("Xem bảng FR, BR, NFR", "SCR-33")))
 def scr34(c):
     c.head("Mỗi SCR có wireframe, bảng trường, phân quyền, trạng thái và thông báo. Giai đoạn 4 dựng thiết kế từ chính các bảng này.", c.link("Xem bảng API và mã lỗi", "SCR-35"))
@@ -137,7 +137,7 @@ def scr34(c):
     return stack(lst, grid(wf, st, cls="g2"), ft)
 
 
-@screen("SCR-35", err="ERR-PRJ-05",
+@screen("SCR-35", err="ERR-PRJ-06",
         empty=("Chưa có API và mã lỗi", "Bảng được điền khi tác tử soạn mục «Tích hợp» và «Mã lỗi» của SRS.", ("Xem màn hình và wireframe", "SCR-34")))
 def scr35(c):
     c.head("Danh sách tích hợp và mã lỗi của SRS. Giai đoạn 3 đối chiếu đặc tả API chi tiết với các bảng này.", btn("Xuất XLSX") + c.link("Xem sơ đồ", "SCR-36"))

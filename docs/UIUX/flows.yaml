@@ -258,7 +258,7 @@ flows:
       - {from: SCR-52, to: SCR-50, action: "Mở màn hình có vi phạm"}
       - {from: SCR-50, to: SCR-49, action: "Xem danh sách SCR"}
   - uc: UC-15.1
-    name: "Lập và duyệt kế hoạch công việc"
+    name: "Lập, duyệt và theo dõi kế hoạch triển khai chi tiết"
     nodes: [SCR-53]
     edges: []
   - uc: UC-15.2
@@ -278,6 +278,12 @@ flows:
     edges:
       - {from: SCR-55, to: SCR-54, action: "Mở TSK"}
       - {from: SCR-54, to: SCR-16, action: "Tạo CR"}
+  - uc: UC-15.5
+    name: "Sửa đổi kế hoạch sau khi duyệt và rà lại TSK bị ảnh hưởng"
+    nodes: [SCR-53, SCR-54, SCR-16]
+    edges:
+      - {from: SCR-53, to: SCR-54, action: "Mở TSK cần rà lại"}
+      - {from: SCR-54, to: SCR-16, action: "Xem yêu cầu thay đổi"}
   - uc: UC-16.1
     name: "Sinh và duyệt test case"
     nodes: [SCR-57, SCR-58, SCR-59]

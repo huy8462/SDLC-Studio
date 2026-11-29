@@ -40,7 +40,7 @@ def scr40(c):
     return stack(card("Bảng so sánh theo NFR", cmp_, flush=True), pc, pick)
 
 
-@screen("SCR-41", err="ERR-PRJ-05",
+@screen("SCR-41", err="ERR-PRJ-06",
         empty=("Chưa có ADR nào", "ADR được tạo khi bạn chọn một phương án kiến trúc.", ("Mở so sánh phương án", "SCR-40")))
 def scr41(c):
     c.head("Mỗi quyết định kiến trúc là một ADR: bối cảnh, các phương án, quyết định và hệ quả. ADR bị thay thế vẫn giữ lại để tra.", c.link("Xem sơ đồ kiến trúc", "SCR-42"))
@@ -52,7 +52,7 @@ def scr41(c):
     return split(stack(tabs([("Đã chấp nhận", 21), ("Đề xuất", 0), ("Bị thay thế", 1)], 0, "Trạng thái ADR"), lst), det, wide=True)
 
 
-@screen("SCR-42", err="ERR-PRJ-05",
+@screen("SCR-42", err="ERR-PRJ-06",
         empty=("Chưa có sơ đồ kiến trúc", "Tác tử kiến trúc vẽ sơ đồ và lập bảng thành phần sau khi phương án được chọn.", ("Mở so sánh phương án", "SCR-40")))
 def scr42(c):
     c.head("Ba mức sơ đồ: ngữ cảnh, khối triển khai, thành phần. Bảng CMP nêu trách nhiệm của từng thành phần.", c.link("Xem bảng gán yêu cầu", "SCR-43"))
@@ -65,7 +65,7 @@ def scr42(c):
     return stack(tabs(["Mức 1: ngữ cảnh", "Mức 2: khối triển khai", "Mức 3: thành phần"], 1, "Mức sơ đồ"), fig, card("Thành phần (CMP)", cmp_, flush=True), card("Công nghệ", tech, flush=True))
 
 
-@screen("SCR-43", err="ERR-PRJ-05",
+@screen("SCR-43", err="ERR-PRJ-06",
         empty=("Chưa gán yêu cầu vào thành phần", "Bảng gán được lập khi tác tử kiến trúc soạn TSD.", ("Xem sơ đồ kiến trúc", "SCR-42")))
 def scr43(c):
     w = c.can("sửa")
@@ -78,7 +78,7 @@ def scr43(c):
                  row(c.link("Xem mô hình dữ liệu", "SCR-44")))
 
 
-@screen("SCR-44", err="ERR-PRJ-05",
+@screen("SCR-44", err="ERR-PRJ-06",
         empty=("Chưa có mô hình dữ liệu", "Mô hình dữ liệu được lập khi tác tử thiết kế chi tiết soạn DDD.", ("Xem bảng gán yêu cầu", "SCR-43")))
 def scr44(c):
     c.head("Thực thể, thuộc tính và nơi lưu. Với SDLC Studio, nơi lưu là tệp trong repo chứ không phải bảng cơ sở dữ liệu.", c.link("Xem đặc tả API", "SCR-45"))
@@ -104,7 +104,7 @@ def scr45(c):
     return stack(grid(stat("Điểm cuối", "170"), stat("Tích hợp", "13"), stat("Khác biệt với SRS", "2"), cls="g4"), card("Điểm cuối theo mã API", ep, flush=True), card("Khác biệt với SRS", diff, flush=True), row(c.link("Xem mô hình mối đe dọa", "SCR-46")))
 
 
-@screen("SCR-46", err="ERR-PRJ-05",
+@screen("SCR-46", err="ERR-PRJ-06",
         empty=("Chưa có mô hình mối đe dọa", "Tác tử kiến trúc lập bảng tài sản, ranh giới tin cậy và mối đe dọa khi soạn TSD.", ("Xem sơ đồ kiến trúc", "SCR-42")))
 def scr46(c):
     c.head("Mỗi mối đe dọa phải có ít nhất một biện pháp. Dòng chưa có biện pháp bị gắn cờ ở cổng 3.", badge("1 mối đe dọa chưa có biện pháp", "red"))
@@ -119,7 +119,7 @@ def scr46(c):
 
 # ---------------- Giai đoạn 4 ----------------
 
-@screen("SCR-47", err="ERR-PRJ-05",
+@screen("SCR-47", err="ERR-PRJ-06",
         empty=("Chưa có bộ quy chuẩn giao diện", "Tải nhận diện có sẵn nếu có, rồi để tác tử thiết kế soạn bộ quy chuẩn. Màn hình chỉ được thiết kế sau khi bộ quy chuẩn được duyệt.", None))
 def scr47(c):
     w, a = c.can("sửa"), c.can("duyệt")
@@ -140,11 +140,11 @@ def scr47(c):
                                   row(badge("Đã ký", "green"), badge("Chờ ký", "yellow"), badge("Đang soạn", "blue"), badge("Máy kiểm không đạt", "red"), badge("Chưa mở", "gray"), badge("Tác tử đang chạy", "violet"), code("FR-S4-01"))))
     ap = card("Trạng thái duyệt", kv([("Trạng thái", badge("Đã duyệt", "green")), ("Người duyệt", "Quốc Bảo · " + t("Trưởng thiết kế")), ("Thời điểm", "26/11/2026 14:30"), ("Dấu nội dung", code("sha256:8c1f…e2a0"))])
               + note("Sửa bộ quy chuẩn sau khi duyệt sẽ đưa nó về trạng thái chờ duyệt."))
-    brand = card("Nhận diện có sẵn", form(field("Tệp nhận diện", "file", [], srs="?", ro=not w, hint="Màu, phông chữ, logo của tổ chức. Không bắt buộc.")))
+    brand = card("Nhận diện có sẵn", form(field("Tệp nhận diện", "file", [], srs=True, ro=not w, hint="Màu, phông chữ, logo của tổ chức. Không bắt buộc.")))
     return split(stack(colors, demo, ty, sp, comp), stack(ap, brand))
 
 
-@screen("SCR-48", err="ERR-PRJ-05",
+@screen("SCR-48", err="ERR-PRJ-06",
         empty=("Chưa có luồng màn hình", "Tác tử thiết kế lập một luồng cho mỗi UC sau khi bộ quy chuẩn được duyệt.", ("Mở bộ quy chuẩn giao diện", "SCR-47")))
 def scr48(c):
     c.head("Một luồng cho mỗi UC. Mỗi nút là một SCR, mỗi cạnh là một thao tác chuyển màn hình. Cổng 4 bấm thử từng luồng từ đầu tới cuối.", c.link("Xem danh sách SCR", "SCR-49"))
@@ -154,7 +154,7 @@ def scr48(c):
     return stack(lst, card("UC-14.4: dùng thử prototype và ghi nhận xét", fig + row(c.link("Mở thiết kế của SCR-50", "SCR-50", cls="btn sm"), c.link("Mở thiết kế của SCR-49", "SCR-49", cls="btn sm"))))
 
 
-@screen("SCR-49", err="ERR-PRJ-05",
+@screen("SCR-49", err="ERR-PRJ-06",
         empty=("Chưa có thiết kế màn hình nào", "Danh sách lấy mọi SCR của SRS đã ký. Chạy tác tử thiết kế để dựng thiết kế cho từng SCR.", ("Về không gian giai đoạn", "SCR-06")))
 def scr49(c):
     c.head("Mỗi SCR cần đủ trạng thái: mặc định, đang tải, rỗng, lỗi và một trạng thái cho mỗi mức phân quyền. Trường trên thiết kế phải khớp bảng trường của SRS.",

@@ -54,6 +54,7 @@ UC-15.1: SCR-53
 UC-15.2: SCR-53 >Mở TSK> SCR-54 >Xem tiến độ tác tử> SCR-22
 UC-15.3: SCR-54 >Xem kết quả CHK> SCR-10
 UC-15.4: SCR-55 >Mở TSK> SCR-54 >Tạo CR> SCR-16
+UC-15.5: SCR-53 >Mở TSK cần rà lại> SCR-54 >Xem yêu cầu thay đổi> SCR-16
 UC-16.1: SCR-57 >Sang bảng test case> SCR-58 >Xem ma trận độ phủ> SCR-59
 UC-16.2: SCR-58
 UC-16.3: SCR-59 >Mở đợt chạy SIT> SCR-60 >Nhập kết quả> SCR-61 >Về đợt chạy SIT> SCR-60

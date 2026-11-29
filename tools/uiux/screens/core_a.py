@@ -14,19 +14,19 @@ def docst(s):
     return badge(s, DOCST[s])
 
 
-@screen("SCR-01", shell="none", narrow=True, sk="form", err="ERR-PRJ-05",
+@screen("SCR-01", shell="none", narrow=True, sk="form", err="ERR-PRJ-06",
         nodata="Biểu mẫu thiết lập lần đầu: chưa có dữ liệu nào để tải")
 def scr01(c):
     c.head("SDLC Studio chạy trên máy của bạn. Tạo người dùng cục bộ để ghi tên vào hồ sơ ký và lịch sử thay đổi.")
     return card("Người dùng cục bộ", form(
-        field("Tên hiển thị", value="Minh An", req=True, srs="?", hint="1 đến 100 ký tự. Tên này xuất hiện trong hồ sơ ký."),
-        field("Ngôn ngữ giao diện", "radio", "Tiếng Việt", ["Tiếng Việt", "English"], req=True, srs="?",
+        field("Tên hiển thị", value="Minh An", req=True, srs=True, hint="1 đến 100 ký tự. Tên này xuất hiện trong hồ sơ ký."),
+        field("Ngôn ngữ giao diện", "radio", "Tiếng Việt", ["Tiếng Việt", "English"], req=True, srs=True,
               hint="Đổi lại được bất cứ lúc nào ở thanh trên."),
         alert("blue", "Dữ liệu nằm trên máy này", "Máy chủ web chỉ nhận kết nối từ chính máy cài đặt. Không có tài khoản trực tuyến nào được tạo."),
         actions=c.link("Bắt đầu", "SCR-02", cls="btn primary")))
 
 
-@screen("SCR-02", shell="global", err="ERR-PRJ-05",
+@screen("SCR-02", shell="global", err="ERR-PRJ-06",
         empty=("Chưa có dự án nào", "Một dự án gắn với một repo git trên máy này. Tạo dự án đầu tiên để bắt đầu giai đoạn 1.", ("Tạo dự án", "SCR-03")))
 def scr02(c):
     c.head("Mỗi dự án gắn với một repo git. Trạng thái dưới đây đọc từ repo.", c.link("Tạo dự án", "SCR-03", cls="btn primary"))
@@ -54,7 +54,7 @@ def scr03(c):
         actions=c.link("Tạo dự án", "SCR-04", cls="btn primary") + c.link("Hủy", "SCR-02")))
 
 
-@screen("SCR-04", sk="dash", err="ERR-PRJ-05",
+@screen("SCR-04", sk="dash", err="ERR-PRJ-06",
         empty=("Dự án chưa có tài liệu nào", "Giai đoạn 1 đã mở. Nhập phiếu ý tưởng để tác tử bắt đầu nghiên cứu thị trường.", ("Mở giai đoạn", "SCR-06")))
 def scr04(c):
     c.head("SDLC-STUDIO · repo C:\\Du-an\\sdlc-studio · nhánh main · commit 2bc4482",
@@ -79,22 +79,22 @@ def scr04(c):
         card("Hoạt động gần đây", acts))
 
 
-@screen("SCR-05", sk="form", err="ERR-PRJ-05",
+@screen("SCR-05", sk="form", err="ERR-PRJ-06",
         empty=("Chưa đọc được cấu hình dự án", "Tệp cấu hình trong thư mục .sdlc của repo chưa có. Lưu cấu hình để tạo tệp.", None))
 def scr05(c):
     c.head("Thay đổi có hiệu lực ngay, không cần khởi động lại. Mỗi lần lưu là một commit và có lưu vết.", btn("Lưu cấu hình", "primary"))
     gates = [("1", "Chủ sản phẩm"), ("2", "Đơn vị nghiệp vụ, Trưởng nhóm BA"), ("3", "Kiến trúc sư trưởng"), ("4", "Đơn vị nghiệp vụ, Trưởng thiết kế"),
              ("5", "Trưởng nhóm kỹ thuật"), ("6", "Trưởng nhóm kiểm thử, Đơn vị nghiệp vụ"), ("7", "Vận hành, An toàn thông tin"), ("8", "Vận hành, Đơn vị nghiệp vụ")]
-    grow = [[t("Cổng") + " " + n, field("Vai trò ký của cổng " + n, value=r, srs="?")] for n, r in gates]
+    grow = [[t("Cổng") + " " + n, field("Vai trò ký của cổng " + n, value=r, srs=True)] for n, r in gates]
     vp = [[field("Tên kích thước", value=n, req=True, srs=True), field("Chiều rộng", "number", w, req=True, srs=True),
            field("Chiều cao", "number", h, req=True, srs=True), btn("Xóa", "subtle", sm=True)] for n, w, h in [("Máy tính", 1440, 900), ("Điện thoại", 390, 844)]]
     return stack(
         card("Thông tin chung", form(
-            fgrid(field("Tên dự án", value="SDLC Studio", req=True, srs="?"), field("Mức rủi ro", "select", "Trung bình", ["Thấp", "Trung bình", "Cao"], req=True, srs="?",
+            fgrid(field("Tên dự án", value="SDLC Studio", req=True, srs=True), field("Mức rủi ro", "select", "Trung bình", ["Thấp", "Trung bình", "Cao"], req=True, srs=True,
                   hint="Từ Pha 4, mức rủi ro quyết định số cổng và vai trò ký.")),
-            field("Mô tả", "textarea", "Nền tảng web đi qua 8 giai đoạn phát triển phần mềm với tác tử Claude.", srs="?"))),
+            field("Mô tả", "textarea", "Nền tảng web đi qua 8 giai đoạn phát triển phần mềm với tác tử Claude.", srs=True))),
         card("Vai trò ký của từng cổng", table(["Cổng", "Vai trò ký"], grow), flush=True),
-        card("Tham số", form(field("Số ngày tối đa của tuổi số liệu", "number", 90, req=True, srs="?", hint="Số liệu thị trường cũ hơn số ngày này bị gắn cờ (BR-S1-05)."))),
+        card("Tham số", form(field("Số ngày tối đa của tuổi số liệu", "number", 90, req=True, srs=True, hint="Số liệu thị trường cũ hơn số ngày này bị gắn cờ (BR-S1-05)."))),
         card("Kích thước màn hình để chụp ảnh", table(["Tên kích thước", "Chiều rộng (điểm ảnh)", "Chiều cao (điểm ảnh)", ""], vp)
              + f'<div class="card-b">{btn("Thêm kích thước", sm=True)}</div>', flush=True))
 
@@ -150,20 +150,20 @@ def scr07(c):
     sec = card("4. Yêu cầu chức năng", table(["Mã", "Yêu cầu", "BRQ nguồn", "Ưu tiên", "Pha#"], frs, rowcls={2: "bad"}),
                extra=row(c.btn("Sửa mục", verb="sửa", sm=True), c.btn("Viết lại bằng tác tử", verb="sửa", sm=True), c.btn("Bỏ mục có mã", "danger", verb="sửa", sm=True)), flush=True)
     edit = card("Đang sửa: 5. Quy tắc nghiệp vụ", form(
-        field("Nội dung mục", "textarea", "| BR-S4-23 | Lý do không sửa | KHI một nhận xét chuyển sang Không sửa THÌ bắt buộc có lý do từ 5 đến 1.000 ký tự |", srs="?", ro=not w,
+        field("Nội dung mục", "textarea", "| BR-S4-23 | Lý do không sửa | KHI một nhận xét chuyển sang Không sửa THÌ bắt buộc có lý do từ 5 đến 1.000 ký tự |", srs=True, ro=not w,
               hint="Viết bằng Markdown. Mã mới được cấp tự động khi lưu."),
-        field("Lý do không áp dụng", value="", srs="?", ro=not w, hint="Chỉ nhập khi bỏ một mục có mã (5 đến 500 ký tự)."),
+        field("Lý do không áp dụng", value="", srs=True, ro=not w, hint="Chỉ nhập khi bỏ một mục có mã (5 đến 500 ký tự)."),
         actions=c.btn("Lưu", "primary", verb="sửa") + btn("Hủy")))
     return f'<div class="doc">{toc}<div class="stack">{lang}{sec}{edit}</div></div>'
 
 
-@screen("SCR-08", sk="doc", err="ERR-PRJ-05",
+@screen("SCR-08", sk="doc", err="ERR-PRJ-06",
         empty=("Tài liệu mới có một phiên bản", "Cần ít nhất hai phiên bản để so sánh. Phiên bản tăng mỗi lần nộp vào cổng.", ("Về tài liệu", "SCR-07")))
 def scr08(c):
     c.head("So sánh theo mục giữa hai phiên bản của cùng một tài liệu.", c.link("Về tài liệu", "SCR-07"))
-    pick = toolbar(field("Tài liệu", "select", "SRS-04", ["SRS-04", "SRS-00", "SRS tổng quan"], srs="?"),
-                   field("Phiên bản cũ", "select", "0.1 · 28/11/2026", ["0.1 · 28/11/2026"], srs="?"),
-                   field("Phiên bản mới", "select", "Bản đang soạn", ["Bản đang soạn", "0.1 · 28/11/2026"], srs="?"))
+    pick = toolbar(field("Tài liệu", "select", "SRS-04", ["SRS-04", "SRS-00", "SRS tổng quan"], srs=True),
+                   field("Phiên bản cũ", "select", "0.1 · 28/11/2026", ["0.1 · 28/11/2026"], srs=True),
+                   field("Phiên bản mới", "select", "Bản đang soạn", ["Bản đang soạn", "0.1 · 28/11/2026"], srs=True))
     summary = grid(stat("Mục thay đổi", "2", "trên 13 mục"), stat("Mã thêm mới", "1", "FR-S4-14"), stat("Mã bị bỏ", "0"), cls="g4")
     d1 = card("4. Yêu cầu chức năng", '<p><span class="diff-add">| FR-S4-14 | Mỗi nhận xét có một nhãn phân loại do người ghi chọn | BRQ-S4-19 | Nên có | 2 |</span></p>'
               , extra=badge("Thêm 1 dòng", "green"))
@@ -178,9 +178,9 @@ def scr08(c):
 def scr09(c):
     c.head("Xuất tài liệu theo template của gói miền. Tệp xuất ghi rõ phiên bản, trạng thái và mã commit.")
     f = card("Chọn nội dung xuất", form(
-        field("Tài liệu", "multi", ["SRS tổng quan 0.3", "SRS-04 0.1"], req=True, srs="?", ph="Tìm tài liệu"),
-        fgrid(field("Ngôn ngữ", "checks", ["Tiếng Việt"], ["Tiếng Việt", "Tiếng Anh"], req=True, srs="?"),
-              field("Định dạng", "radio", "DOCX", ["DOCX", "XLSX", "HTML"], req=True, srs="?")),
+        field("Tài liệu", "multi", ["SRS tổng quan 0.3", "SRS-04 0.1"], req=True, srs=True, ph="Tìm tài liệu"),
+        fgrid(field("Ngôn ngữ", "checks", ["Tiếng Việt"], ["Tiếng Việt", "Tiếng Anh"], req=True, srs=True),
+              field("Định dạng", "radio", "DOCX", ["DOCX", "XLSX", "HTML"], req=True, srs=True)),
         actions=btn("Xuất bản", "primary")))
     files = card("Tệp đã xuất", table(["Tệp", "Tài liệu", "Ngôn ngữ", "Thời điểm", "Commit", ""], [
         ["SRS-tong-quan-0.3-vi.docx", "SRS tổng quan 0.3", "VI", "28/11/2026 20:31", code("2bc4482"), btn("Tải tệp", sm=True)],
@@ -227,7 +227,7 @@ def scr11(c):
     return split(stack(docs, card("Điểm gắn cờ cần xử lý", table(["CHK", "Điểm gắn cờ", "Cách xử lý"], flags), flush=True)), sign, wide=True)
 
 
-@screen("SCR-12", err="ERR-PRJ-05",
+@screen("SCR-12", err="ERR-PRJ-06",
         empty=("Chưa có hồ sơ ký nào", "Hồ sơ ký được ghi khi một người ký duyệt tại cổng.", ("Về tổng quan dự án", "SCR-04")))
 def scr12(c):
     c.head("Mỗi hồ sơ ký gắn với một mã commit. Hồ sơ mất hiệu lực khi tệp nguồn đổi sau khi ký.")

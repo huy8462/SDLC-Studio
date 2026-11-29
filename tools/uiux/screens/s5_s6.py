@@ -19,30 +19,72 @@ def sev(s):
     return badge(s, SEV[s])
 
 
-@screen("SCR-53", err="ERR-S5-07", err_detail="FR-S4-14 chưa có TSK.",
-        empty=("Chưa có kế hoạch công việc", "Chọn các FR của đợt rồi để tác tử lập kế hoạch chia thành TSK theo thành phần.", None))
+@screen("SCR-53", err="ERR-S5-08", err_detail="Mục thiết kế chưa phủ: POST /s4/comments/{id}/resolve. TSK thiếu bước thực hiện: TSK-0139.",
+        empty=("Chưa có kế hoạch triển khai", "Chọn các FR của đợt rồi để tác tử lập kế hoạch soạn phần tổng quan, các TSK và bước thực hiện.", None))
 def scr53(c):
-    w, a = c.can("sửa"), c.can("duyệt")
-    c.head("Mỗi TSK thuộc một CMP, thực hiện một hoặc vài FR và có thứ tự phụ thuộc. Tác tử code chỉ được giao việc sau khi kế hoạch được duyệt.",
-           row(badge("Chưa duyệt", "yellow"), c.btn("Lập kế hoạch bằng tác tử", verb="sửa"), c.btn("Duyệt kế hoạch", "primary", verb="duyệt")))
-    pick = card("FR của đợt 3", form(field("FR của đợt", "multi", ["FR-S4-09", "FR-S4-10", "FR-S4-14", "FR-S4-07", "FR-S4-08"], srs="?", ro=not w, ph="Tìm FR")), extra=badge("1 FR chưa có TSK", "red"))
-    rows = [[c.clink("TSK-0137", "SCR-54", "Mở TSK"), "Nhận xét trên prototype: lưu và xử lý", code("CMP-24"), codes("FR-S4-09"), "", tsk("Chờ nhận"), row(c.btn("Tách", "subtle", verb="sửa", sm=True), c.btn("Gộp", "subtle", verb="sửa", sm=True))],
-            [code("TSK-0138"), "Sửa một màn hình bằng lời, giới hạn phạm vi ghi", code("CMP-24"), codes("FR-S4-10"), code("TSK-0137"), tsk("Mới"), row(c.btn("Tách", "subtle", verb="sửa", sm=True), c.btn("Gộp", "subtle", verb="sửa", sm=True))],
-            [code("TSK-0135"), "Chụp ảnh từng màn hình qua trình duyệt máy", code("CMP-19"), codes("FR-S4-07"), "", tsk("Đã nhận"), ""],
-            [code("TSK-0136"), "Kiểm tra khả năng truy cập bằng axe-core", code("CMP-19"), codes("FR-S4-08"), code("TSK-0135"), tsk("Đang làm"), ""]]
-    return stack(pick, table(["Mã", "Công việc", "CMP", "FR", "Phụ thuộc", "Trạng thái", ""], rows, caption="Thứ tự thực hiện từ trên xuống; kéo để sắp lại"),
-                 row(c.link("Xem truy vết FR tới mã nguồn", "SCR-55")))
+    w, a, r = c.can("sửa"), c.can("duyệt"), c.can("mở bản sửa đổi")
+    c.head("Kế hoạch triển khai chi tiết của đợt: cách tiếp cận, thứ tự xây theo lớp, các TSK và bước thực hiện. Tác tử code chỉ được giao việc sau khi kế hoạch được duyệt.",
+           row(badge("Bản 2 · Đã duyệt", "green"), c.btn("Lập kế hoạch bằng tác tử", verb="sửa"), c.btn("Duyệt kế hoạch", "primary", verb="duyệt"), c.btn("Mở bản sửa đổi", verb="mở bản sửa đổi")))
+    stats = grid(stat("TSK của đợt", "6", "2 Đã nhận, 1 Chờ nhận, 1 Đang làm, 2 Mới"), stat("Sẵn sàng đang chờ phụ thuộc", "1", "TSK-0138 chờ TSK-0137"),
+                 stat("Cần rà lại", "1", "do CR-0007", "yellow"), stat("Mục thiết kế đã phủ", "11 / 13", "1 chưa phủ, 1 để lại", "red"), cls="g4")
+    pick = card("FR của đợt 3", form(field("FR của đợt", "multi", ["FR-S4-09", "FR-S4-10", "FR-S4-14", "FR-S4-07", "FR-S4-08"], req=True, srs=True, ro=not w, ph="Tìm FR",
+                                           hint="Ít nhất 1 FR của bản SRS Đã ký. Khi duyệt, mỗi FR phải có ít nhất một TSK.")), extra=badge("1 FR chưa có TSK", "red"))
+    over = card("Tổng quan kế hoạch", form(
+        field("Cách tiếp cận", "textarea", "Xây lõi lưu nhận xét trước, rồi API, rồi màn hình SCR-50. Phần chụp ảnh và kiểm tra khả năng truy cập dùng chung trình duyệt máy của CMP-19 nên làm trước để các TSK giao diện có ảnh đối chiếu.",
+              req=True, srs=True, ro=not w, hint="50 đến 10.000 ký tự. Tác tử lập kế hoạch soạn, bạn sửa trước khi duyệt."),
+        fgrid(field("Thứ tự xây theo lớp", "multi", ["Cơ sở dữ liệu", "Backend", "API", "Frontend", "Tích hợp", "Khác"], req=True, srs=True, ro=not w, hint="Kéo để sắp lại. Phải có đủ mọi lớp đang có TSK."),
+              field("Mốc", "multi", ["M1: lưu và xử lý nhận xét", "M2: chụp ảnh và khả năng truy cập"], srs=True, ro=not w, hint="Mỗi tên 1 đến 100 ký tự, không trùng.")),
+        field("Rủi ro và giả định", "textarea", "Giả định: axe-core chạy được trong trình duyệt máy mà không cần mạng. Rủi ro: ảnh chụp toàn trang của màn hình dài làm repo phình.", srs=True, ro=not w, hint="Tối đa 10.000 ký tự."))
+        + kv([("Số bản", "2"), ("Mã commit cơ sở", code("2892531")), ("Tệp xuất", code("docs/PLAN/dot-3.md"))]))
+    act = lambda: row(c.btn("Tách", "subtle", verb="sửa", sm=True), c.btn("Gộp", "subtle", verb="sửa", sm=True))
+    rows = [[c.clink("TSK-0137", "SCR-54", "Mở TSK"), "Nhận xét trên prototype: lưu và xử lý", t("Backend"), "M1", code("CMP-24"), codes("FR-S4-09"), "", "4", tsk("Chờ nhận"), "", act()],
+            [c.clink("TSK-0138", "SCR-54", "Mở TSK cần rà lại"), "Sửa một màn hình bằng lời, giới hạn phạm vi ghi", t("Backend"), "M1", code("CMP-24"), codes("FR-S4-10"), code("TSK-0137"), "5", tsk("Mới"), badge("Cần rà lại", "yellow"), act()],
+            [code("TSK-0139"), "Màn hình SCR-50: khung xem và bảng nhận xét", t("Frontend"), "M1", code("CMP-24"), codes("FR-S4-09"), code("TSK-0137"), "12", tsk("Mới"), badge("Nên tách", "yellow"), act()],
+            [code("TSK-0135"), "Chụp ảnh từng màn hình qua trình duyệt máy", t("Tích hợp"), "M2", code("CMP-19"), codes("FR-S4-07"), "", "3", tsk("Đã nhận"), "", ""],
+            [code("TSK-0136"), "Kiểm tra khả năng truy cập bằng axe-core", t("Tích hợp"), "M2", code("CMP-19"), codes("FR-S4-08"), code("TSK-0135"), "3", tsk("Đang làm"), "", ""]]
+    tbl = table(["Mã", "Công việc", "Lớp", "Mốc", "CMP", "FR", "Phụ thuộc", "Số bước#", "Trạng thái", "Dấu", ""], rows, caption="Thứ tự thực hiện từ trên xuống; kéo để sắp lại", rowcls={1: "flag", 2: "flag"})
+    one = card("TSK-0138: lớp, mốc và bước thực hiện", form(
+        fgrid(field("Lớp", "select", "Backend", ["Cơ sở dữ liệu", "Backend", "API", "Frontend", "Tích hợp", "Khác"], req=True, srs=True, ro=not w),
+              field("Mốc", "select", "M1: lưu và xử lý nhận xét", ["M1: lưu và xử lý nhận xét", "M2: chụp ảnh và khả năng truy cập"], srs=True, ro=not w)),
+        field("Mục thiết kế phải hiện thực", "multi", ["DesignComment", "POST /s4/screens/{scr}/revise", "SCR-49"], srs=True, ro=not w, hint="Thực thể, điểm cuối, SCR, API có trong SRS và DDD."),
+        '<h3 class="h3">' + t("Bước 2 trên 5") + "</h3>",
+        field("Bước: việc làm", "textarea", "Viết reviseScreen: chỉ cho tác tử ghi vào thư mục của SCR được yêu cầu; từ chối khi thay đổi chạm tokens.json hoặc SCR khác.", req=True, srs=True, ro=not w, hint="10 đến 2.000 ký tự. Mỗi TSK cần ít nhất 1 bước."),
+        fgrid(field("Bước: tệp dự kiến", "multi", ["packages/stages/s4/revise.ts", "packages/stages/s4/revise.test.ts"], srs=True, ro=not w, hint="Đường dẫn trong repo, ngoài docs và .sdlc."),
+              field("Bước: mã BR của test", "multi", ["BR-S4-05"], srs=True, ro=not w)),
+        field("Bước: cách kiểm tra xong", "text", "Unit test BR-S4-05 đạt; yêu cầu sửa SCR-49 không đổi tệp nào ngoài prototype/SCR-49/.", req=True, srs=True, ro=not w, hint="1 đến 500 ký tự."),
+        actions=c.btn("Lưu TSK", "primary", verb="sửa")))
+    cov = card("Bảng phủ thiết kế", table(["Mục thiết kế", "Loại", "TSK hiện thực", "Tình trạng"],
+               [[code("DesignComment"), t("Thực thể"), codes("TSK-0137"), badge("Đã phủ", "green")], [code("POST /s4/comments"), t("Điểm cuối"), codes("TSK-0137"), badge("Đã phủ", "green")],
+                [code("POST /s4/comments/{id}/resolve"), t("Điểm cuối"), "", badge("Chưa phủ", "red")], [code("SCR-52"), "SCR", "", badge("Để lại", "gray")]], rowcls={2: "bad"})
+               + form(field("Lý do để lại", "text", "SCR-52 thuộc FR-S4-08, làm ở đợt 4 cùng báo cáo khả năng truy cập.", srs=True, ro=not w, hint="Bắt buộc khi ghi một mục là để lại: 10 đến 1.000 ký tự."),
+                      actions=c.btn("Ghi mục để lại", verb="sửa")), flush=False)
+    prog_ = card("Tiến độ theo lớp và theo mốc", table(["Nhóm", "Mới#", "Đang làm#", "Chờ nhận#", "Đã nhận#"],
+                 [[t("Backend"), "1", "0", "1", "1"], [t("Frontend"), "1", "0", "0", "0"], [t("Tích hợp"), "0", "1", "0", "1"], ["M1", "2", "0", "1", "1"], ["M2", "0", "1", "0", "1"]]), flush=True)
+    rev = card("Bản sửa đổi", table(["Bản", "Lý do", "Người duyệt", "Thời điểm", "TSK thay đổi"],
+               [["2", "CR-0007 đổi BR-S4-05: giới hạn phạm vi ghi khi sửa một màn hình", "Minh An", "28/11/2026 21:50", codes("TSK-0138")], ["1", t("Lần duyệt đầu"), "Minh An", "26/11/2026 10:05", ""]])
+               + form(field("Lý do sửa đổi", "textarea", "", srs=True, ro=not r, ph="Vì sao cần đổi kế hoạch đã duyệt", hint="Bắt buộc khi mở bản sửa đổi: 10 đến 5.000 ký tự. Mỗi kế hoạch có tối đa 1 bản sửa đổi chưa duyệt."),
+                      actions=c.btn("Mở bản sửa đổi", verb="mở bản sửa đổi")), flush=False)
+    return stack(stats, pick, over, tbl, one, grid(cov, stack(prog_, rev), cls="g2"), row(c.link("Xem truy vết FR tới mã nguồn", "SCR-55")))
 
 
-@screen("SCR-54", sk="doc", err="ERR-S5-06",
+@screen("SCR-54", sk="doc", err="ERR-S5-09", err_detail="Nguyên nhân: TSK mang dấu cần rà lại do CR-0007.",
         empty=("TSK chưa được giao", "Giao việc để tác tử code bắt đầu trên một nhánh riêng. Thay đổi mã và kết quả kiểm tra sẽ hiện ở đây.", ("Về kế hoạch và bảng TSK", "SCR-53")))
 def scr54(c):
     w = c.can("thao tác")
     c.head("TSK-0137 · CMP-24 · FR-S4-09 · nhánh tsk/0137-design-comments", row(tsk("Chờ nhận"), c.btn("Giao việc", verb="thao tác"), c.btn("Dừng", verb="thao tác"), c.link("Tạo CR", "SCR-16", ok=w)),
            title="TSK-0137: nhận xét trên prototype", crumbs=[c.link("Kế hoạch và bảng TSK", "SCR-53", cls=""), "TSK-0137"])
+    flag = alert("yellow", "Cần rà lại trước lần giao kế", raw=t("CR-0007 đã đổi BR-S4-06 mà TSK này tham chiếu. Xem thay đổi rồi xác nhận, hoặc sửa bước thực hiện bằng một bản sửa đổi kế hoạch.")
+                 + " " + row(c.link("Xem yêu cầu thay đổi", "SCR-16", cls="btn sm"), c.btn("Xác nhận đã rà", verb="thao tác", sm=True)))
+    steps = card("Bước thực hiện", table(["STT#", "Việc làm", "Tệp dự kiến", "BR của test", "Cách kiểm tra xong", "Kết quả"],
+                 [["1", "Thêm thực thể DesignComment và đọc, ghi comments.yaml", code("packages/stages/s4/comments.ts"), "", "Đọc lại đúng nhận xét vừa ghi", ok()],
+                  ["2", "addDesignComment: từ chối nội dung dưới 5 ký tự", code("packages/stages/s4/comments.ts"), codes("BR-S4-06"), "Unit test ERR-S4-02 đạt", ok()],
+                  ["3", "resolveDesignComment: Không sửa đòi lý do", code("packages/stages/s4/comments.ts"), codes("BR-S4-23"), "Unit test ERR-S4-03 đạt", ok()],
+                  ["4", "Nối SCR-50 với hai điểm cuối", code("packages/web/src/screens/Scr50.tsx"), "", "Ghi và xử lý một nhận xét trên bản build", ok(False)]], rowcls={3: "bad"}), flush=True)
+    design = card("Mục thiết kế phải hiện thực", row(code("DesignComment"), code("POST /s4/comments"), code("SCR-50")))
     ctx = card("Gói ngữ cảnh", table(["Nguồn", "Nội dung"], [["SRS-04", codes("FR-S4-09, BR-S4-05, BR-S4-06, BR-S4-23, ERR-S4-02, ERR-S4-03")], ["DDD-04", "DesignComment; addDesignComment, resolveDesignComment"],
                                                          ["UIUX", "tokens.json; " + t("ảnh chụp của") + " SCR-50"], ["TSD", codes("CMP-24, ADR-001")]]), flush=True)
-    files = card("Thay đổi mã theo tệp", table(["Tệp", "Thêm#", "Bớt#"], [[code("packages/stages/s4/comments.ts"), "+148", "-0"], [code("packages/stages/s4/comments.test.ts"), "+96", "-0"], [code("packages/web/src/screens/Scr50.tsx"), "+71", "-12"]]), flush=True)
+    files = card("Thay đổi mã theo tệp", table(["Tệp", "Thêm#", "Bớt#", "Ghi chú"], [[code("packages/stages/s4/comments.ts"), "+148", "-0", ""], [code("packages/stages/s4/comments.test.ts"), "+96", "-0", ""], [code("packages/web/src/screens/Scr50.tsx"), "+71", "-12", ""],
+                                                                              [code("packages/web/src/theme.ts"), "+4", "-1", badge("Ngoài danh sách dự kiến", "yellow")]], rowcls={3: "flag"}), flush=True)
     checks = card("Kết quả kiểm tra", table(["Kiểm tra", "Loại", "Kết quả", "Chi tiết"], [[t("Build"), t("Chặn"), ok(), ""], [t("Unit test"), t("Chặn"), ok(), "214 / 214"], [t("Quy chuẩn mã"), t("Chặn"), ok(), ""],
                                                                                         [t("Hợp đồng API"), t("Chặn"), ok(False), "addDesignComment: thiếu mã lỗi ERR-S4-02"], [t("Quét bí mật"), t("Chặn"), ok(), ""], [t("Review của tác tử"), t("Gắn cờ"), badge("Gắn cờ", "yellow"), "1 điểm"]], rowcls={3: "bad"}), flush=True)
     dec = card("Nhận hoặc trả lại", form(
@@ -51,10 +93,10 @@ def scr54(c):
         actions=c.btn("Nhận", "primary", verb="thao tác") + c.btn("Trả lại", "danger", verb="thao tác")))
     prog_ = card("Tiến độ tác tử", timeline([("green", t("Đọc gói ngữ cảnh"), "27/11/2026 15:40", ""), ("green", t("Viết mã và unit test") + " · " + code("3 commit"), "27/11/2026 16:02", ""), ("yellow", t("Chạy kiểm tra: 1 kiểm tra không đạt"), "27/11/2026 16:11", "")])
                  + row(c.link("Xem tiến độ tác tử", "SCR-22", cls="btn sm"), c.link("Xem kết quả CHK", "SCR-10", cls="btn sm")))
-    return split(stack(ctx, files, checks), stack(dec, prog_), wide=True)
+    return stack(flag, split(stack(steps, design, ctx, files, checks), stack(dec, prog_), wide=True))
 
 
-@screen("SCR-55", err="ERR-PRJ-05",
+@screen("SCR-55", err="ERR-PRJ-06",
         empty=("Chưa có mã nguồn nào gắn với FR", "Truy vết được dựng khi TSK đầu tiên được nhận và gộp vào nhánh chính.", ("Về kế hoạch và bảng TSK", "SCR-53")))
 def scr55(c):
     c.head("Mỗi FR dẫn tới TSK, tệp mã nguồn đã đổi và unit test. Mỗi BR phải có unit test ghi mã BR đó.", btn("Xuất XLSX"))
@@ -82,7 +124,7 @@ def scr56(c):
 
 # ---------------- Giai đoạn 6 ----------------
 
-@screen("SCR-57", sk="doc", err="ERR-PRJ-05",
+@screen("SCR-57", sk="doc", err="ERR-PRJ-06",
         empty=("Chưa có kế hoạch kiểm thử", "Kế hoạch kiểm thử mở ngay sau khi SRS được ký. Tác tử soạn bản nháp từ SRS.", ("Về không gian giai đoạn", "SCR-06")))
 def scr57(c):
     c.head("Phạm vi, môi trường và tiêu chí vào, ra của SIT và UAT. Kế hoạch được duyệt trước khi sinh test case.", row(badge("Đã duyệt", "green"), c.btn("Sửa kế hoạch", verb="sửa"), c.link("Sang bảng test case", "SCR-58", cls="btn primary")))
@@ -93,7 +135,7 @@ def scr57(c):
                  card("Trạng thái duyệt", kv([("Trạng thái", badge("Đã duyệt", "green")), ("Người duyệt", "Quốc Bảo · " + t("Trưởng nhóm kiểm thử")), ("Thời điểm", "26/11/2026 09:15")])))
 
 
-@screen("SCR-58", err="ERR-PRJ-05",
+@screen("SCR-58", err="ERR-PRJ-06",
         empty=("Chưa có test case nào", "Tác tử sinh test case từ FR, BR, màn hình và API của SRS sau khi kế hoạch kiểm thử được duyệt.", ("Mở kế hoạch kiểm thử", "SCR-57")))
 def scr58(c):
     w, a = c.can("sửa"), c.can("duyệt")
@@ -110,7 +152,7 @@ def scr58(c):
     return stack(f, table(["Mã", "Tên", "Mã yêu cầu", "Loại", "Cách chạy", "Ưu tiên", "Duyệt"], rows, caption="Hiện 3 trên 318 TC"), det, row(c.link("Xem ma trận độ phủ", "SCR-59")))
 
 
-@screen("SCR-59", err="ERR-PRJ-05",
+@screen("SCR-59", err="ERR-PRJ-06",
         empty=("Chưa có test case để tính độ phủ", "Ma trận lấy mọi FR, BR, SCR, API của SRS và đếm test case của từng mã.", ("Mở bảng test case", "SCR-58")))
 def scr59(c):
     c.head("Mã chưa có test case bị tô đỏ và chặn cổng 6.", row(badge("3 mã chưa có TC", "red"), btn("Xuất XLSX")))
@@ -126,7 +168,7 @@ def scr59(c):
 def scr60(c):
     w = c.can("chạy")
     c.head("Mỗi đợt chạy gắn với một bản build và một môi trường. Kết quả được tính theo test case và theo FR.", c.btn("Bắt đầu đợt chạy", "primary", verb="chạy"))
-    pick = toolbar(field("Bản build", "select", "1.0.0-rc.2 · a41c9e0", ["1.0.0-rc.2 · a41c9e0", "1.0.0-rc.1 · 77b0c12"], srs="?", ro=not w), field("Môi trường", "select", "sit-local", ["sit-local", "uat-local"], srs="?", ro=not w))
+    pick = toolbar(field("Bản build", "select", "1.0.0-rc.2 · a41c9e0", ["1.0.0-rc.2 · a41c9e0", "1.0.0-rc.1 · 77b0c12"], srs=True, ro=not w), field("Môi trường", "select", "sit-local", ["sit-local", "uat-local"], srs=True, ro=not w))
     rows = [[code("TC-0213"), codes("FR-S4-09"), t("Tự động"), ok(), "1,2 giây", btn("Bằng chứng", "subtle", sm=True)], [code("TC-0214"), codes("FR-S4-09"), t("Tự động"), ok(False), "0,9 giây", c.link("Ghi DEF", "SCR-62", cls="btn sm")],
             [code("TC-0215"), codes("BR-S4-23"), t("Thủ công"), badge("Chờ nhập", "yellow"), "", c.link("Nhập kết quả", "SCR-61", cls="btn sm")],
             [code("TC-0190"), codes("FR-GAT-04"), t("Tự động"), badge("Không ổn định", "yellow"), "3 lần: đạt, không đạt, đạt", btn("Bằng chứng", "subtle", sm=True)]]
@@ -185,7 +227,7 @@ def scr63(c):
     return split(stack(s1, s2, row(c.btn("Lưu kết quả", "primary", verb="ghi kết quả"), c.link("Ghi DEF từ bước không đạt", "SCR-62"))), card("Kịch bản theo UC", lst, flush=True), wide=True)
 
 
-@screen("SCR-64", sk="doc", err="ERR-PRJ-05",
+@screen("SCR-64", sk="doc", err="ERR-PRJ-06",
         empty=("Chưa lập biên bản nghiệm thu", "Biên bản được lập từ kết quả UAT khi mọi bước của mọi UC đã có kết quả.", ("Mở phiên UAT", "SCR-63")))
 def scr64(c):
     c.head("Biên bản gồm 5 mục và là tài liệu được ký ở cổng 6.", btn("Xuất DOCX") + c.link("Nộp vào cổng 6", "SCR-06", cls="btn primary"))

@@ -9,7 +9,7 @@ def crst(s):
     return badge(s, CRST[s])
 
 
-@screen("SCR-13", err="ERR-PRJ-05",
+@screen("SCR-13", err="ERR-PRJ-06",
         empty=("Chưa có mã nào để truy vết", "Ma trận được dựng từ các mã khai báo trong tài liệu. Hãy soạn BRD ở giai đoạn 1 trước.", ("Về tổng quan dự án", "SCR-04")))
 def scr13(c):
     c.head("Mỗi dòng đi từ yêu cầu nghiệp vụ xuống tới test case. Ô đỏ là mã chưa có liên kết ở tầng đó.",
@@ -27,7 +27,7 @@ def scr13(c):
                  f, table(["BRQ", "FR", "CMP", "SCR", "TSK", "TC"], rows, caption="Hiện 5 trên 11 yêu cầu của giai đoạn 4", rowcls={2: "flag", 4: "flag"}))
 
 
-@screen("SCR-14", err="ERR-PRJ-05",
+@screen("SCR-14", err="ERR-PRJ-06",
         empty=("Không tìm thấy mã", "Không có mã nào khớp trong dự án. Kiểm tra lại định dạng, ví dụ FR-S4-09 hoặc SCR-50.", None))
 def scr14(c):
     c.head("Nhập một mã bất kỳ để xem nó sinh ra từ đâu và kéo theo những gì.", c.link("Tạo CR từ mã này", "SCR-16", cls="btn primary"))
@@ -41,7 +41,7 @@ def scr14(c):
     return stack(q, info, grid(up, down, cls="g2"), card("Yêu cầu thay đổi liên quan", table(["CR", "Tiêu đề", "Trạng thái"], [[c.clink("CR-0007", "SCR-16"), "Thêm nhãn phân loại cho nhận xét trên prototype", crst("Đang thực hiện")]]), flush=True))
 
 
-@screen("SCR-15", err="ERR-PRJ-05",
+@screen("SCR-15", err="ERR-PRJ-06",
         empty=("Chưa có yêu cầu thay đổi nào", "Tạo CR khi cần sửa một tài liệu đã ký. Hệ thống tự tìm các tài liệu và cổng bị tác động.", ("Tạo CR", "SCR-16")))
 def scr15(c):
     c.head("CR là cách duy nhất để sửa tài liệu đã ký mà không làm mất chữ ký ngoài ý muốn.", c.link("Tạo CR", "SCR-16", cls="btn primary"))
@@ -77,7 +77,7 @@ def scr16(c):
     return split(stack(f, imp), stack(dec, hist))
 
 
-@screen("SCR-17", sk="dash", err="ERR-PRJ-05",
+@screen("SCR-17", sk="dash", err="ERR-PRJ-06",
         empty=("Chưa có lần chạy tác tử nào", "Báo cáo lấy số liệu từ các lần chạy tác tử. Số liệu có từ lần chạy đầu tiên.", ("Xem tiến độ tác tử", "SCR-22")))
 def scr17(c):
     c.head("Thời gian và lượng sử dụng ghi từ mỗi lần chạy tác tử. Chi phí chỉ tính cho kết nối bằng khóa API, theo bảng giá đã cấu hình.",
@@ -92,7 +92,7 @@ def scr17(c):
                  card("Theo loại tác tử", by_agent, flush=True))
 
 
-@screen("SCR-18", sk="dash", err="ERR-PRJ-05",
+@screen("SCR-18", sk="dash", err="ERR-PRJ-06",
         empty=("Chưa có lần nộp nào vào cổng", "Báo cáo có số liệu sau lần nộp đầu tiên vào một cổng.", ("Về tổng quan dự án", "SCR-04")))
 def scr18(c):
     c.head("Tỷ lệ qua cổng lần đầu cho biết tài liệu do tác tử soạn đạt tới đâu trước khi con người sửa.", btn("Xuất XLSX"))
@@ -109,15 +109,15 @@ def gate(s):
     return g(s)
 
 
-@screen("SCR-19", err="ERR-PRJ-05",
+@screen("SCR-19", err="ERR-PRJ-06",
         empty=("Chưa có người dùng nào", "Người dùng cục bộ được tạo ở bước thiết lập lần đầu.", None))
 def scr19(c):
     c.head("Quyền hệ thống quyết định thao tác được làm. Vai trò ký quyết định cổng nào người đó được ký.", btn("Thêm người dùng", "primary"))
     def sel(v):
-        return field("Quyền hệ thống", "checks", v, ["Quản trị dự án", "Người soạn", "Người ký", "Người xem"], srs="?")
-    rows = [["Minh An", sel(["Quản trị dự án", "Người soạn", "Người ký"]), field("Vai trò ký", "multi", ["Chủ sản phẩm", "Trưởng nhóm BA", "Trưởng thiết kế", "Vận hành"], srs="?"), badge("Đang dùng", "green")],
-            ["Thu Hà", sel(["Người soạn", "Người ký"]), field("Vai trò ký", "multi", ["Đơn vị nghiệp vụ"], srs="?"), badge("Chỉ ghi tên", "gray")],
-            ["Quốc Bảo", sel(["Người ký"]), field("Vai trò ký", "multi", ["Trưởng nhóm kiểm thử", "An toàn thông tin"], srs="?"), badge("Chỉ ghi tên", "gray")]]
+        return field("Quyền hệ thống", "checks", v, ["Quản trị dự án", "Người soạn", "Người ký", "Người xem"], srs=True)
+    rows = [["Minh An", sel(["Quản trị dự án", "Người soạn", "Người ký"]), field("Vai trò ký", "multi", ["Chủ sản phẩm", "Trưởng nhóm BA", "Trưởng thiết kế", "Vận hành"], srs=True), badge("Đang dùng", "green")],
+            ["Thu Hà", sel(["Người soạn", "Người ký"]), field("Vai trò ký", "multi", ["Đơn vị nghiệp vụ"], srs=True), badge("Chỉ ghi tên", "gray")],
+            ["Quốc Bảo", sel(["Người ký"]), field("Vai trò ký", "multi", ["Trưởng nhóm kiểm thử", "An toàn thông tin"], srs=True), badge("Chỉ ghi tên", "gray")]]
     return stack(alert("blue", "Bản cài đặt này có một người dùng cục bộ", "Người dùng khác chỉ để ghi tên vào vai trò ký. Đăng nhập nhiều người sẽ có ở pha sau."),
                  table(["Người dùng", "Quyền hệ thống", "Vai trò ký", "Tình trạng"], rows), row(btn("Lưu thay đổi", "primary")))
 
@@ -144,7 +144,7 @@ def scr20(c):
     return stack(conn, models, price)
 
 
-@screen("SCR-21", err="ERR-PRJ-05",
+@screen("SCR-21", err="ERR-PRJ-06",
         empty=("Chưa cài gói miền nào", "Gói miền cung cấp template, bảng thuật ngữ và kiểm tra bổ sung. Cài gói miền bằng dòng lệnh.", None))
 def scr21(c):
     c.head("Gói miền quyết định template tài liệu, thuật ngữ chuẩn và các kiểm tra bổ sung của dự án. Gói được chọn khi tạo dự án.")
@@ -172,7 +172,7 @@ def scr22(c):
     return stack(run, card("Đã chạy", table(["Lần chạy", "Tác tử", "Giai đoạn#", "Bắt đầu", "Thời gian#", "Kết quả", "Số commit#", ""], rows), extra=c.link("Xem báo cáo thời gian và chi phí", "SCR-17", cls="btn sm"), flush=True))
 
 
-@screen("SCR-23", err="ERR-PRJ-05",
+@screen("SCR-23", err="ERR-PRJ-06",
         empty=("Chưa chạy bộ đề đánh giá", "Bộ đề đo chất lượng đầu ra của tác tử trên các bài toán mẫu. Chạy lần đầu để có mốc so sánh.", None))
 def scr23(c):
     c.head("So điểm giữa các lần chạy để biết một thay đổi về skill, template hay mô hình làm kết quả tốt lên hay xấu đi.", btn("Chạy bộ đề đánh giá", "primary"))

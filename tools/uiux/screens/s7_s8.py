@@ -28,7 +28,7 @@ def scr65(c):
     return stack(card("Môi trường", envs, flush=True), grid(desc, diff, cls="g2"), row(c.link("Xem quy trình triển khai", "SCR-66")))
 
 
-@screen("SCR-66", err="ERR-PRJ-05",
+@screen("SCR-66", err="ERR-PRJ-06",
         empty=("Chưa có quy trình triển khai", "Tác tử hạ tầng soạn các bước CI/CD cho từng môi trường sau khi mô tả hạ tầng được duyệt.", ("Mở môi trường và mô tả hạ tầng", "SCR-65")))
 def scr66(c):
     c.head("Các bước từ commit tới từng môi trường. Bước tô vàng cần một người phê duyệt, máy không tự chạy qua.", c.link("Xem hiệu năng theo NFR", "SCR-67"))
@@ -74,8 +74,8 @@ def scr68(c):
 def scr69(c):
     w = c.can("chạy quét")
     c.head("Quét chỉ chạy khi đích và thời điểm nằm trong một văn bản cho phép còn hiệu lực. Lần bị từ chối cũng được ghi lại.", c.link("Xem văn bản cho phép", "SCR-68"))
-    run = card("Chạy quét", form(fgrid(field("Địa chỉ đích", "select", "staging.sdlc.example", ["staging.sdlc.example", "127.0.0.1"], srs="?", ro=not w), field("Công cụ", "select", "OWASP ZAP", ["OWASP ZAP", "Nuclei"], srs="?", ro=not w)),
-                                    field("Tệp báo cáo pentest bên ngoài", "file", [], srs="?", ro=not w, hint="Nhập phát hiện từ báo cáo do bên ngoài thực hiện."),
+    run = card("Chạy quét", form(fgrid(field("Địa chỉ đích", "select", "staging.sdlc.example", ["staging.sdlc.example", "127.0.0.1"], srs=True, ro=not w), field("Công cụ", "select", "OWASP ZAP", ["OWASP ZAP", "Nuclei"], srs=True, ro=not w)),
+                                    field("Tệp báo cáo pentest bên ngoài", "file", [], srs=True, ro=not w, hint="Nhập phát hiện từ báo cáo do bên ngoài thực hiện."),
                                     actions=c.btn("Chạy quét", "primary", verb="chạy quét") + c.btn("Nhập báo cáo", verb="chạy quét")))
     rows = [["SEC-012", "Thiếu tiêu đề Content-Security-Policy", sev_("Trung bình"), badge("Đã sửa, chờ kiểm chứng", "yellow"), code("CMP-16"), c.link("Tạo DEF", "SCR-62", cls="btn sm")],
             ["SEC-011", "Đường dẫn tệp không được chuẩn hóa ở điểm cuối xuất bản", sev_("Cao"), badge("Mở", "red"), code("CMP-12"), c.link("Tạo DEF", "SCR-62", cls="btn sm")], ["SEC-009", "Phiên bản thư viện có lỗ hổng đã công bố", sev_("Thấp"), badge("Đã đóng", "green"), code("CMP-01"), ""]]
@@ -89,7 +89,7 @@ def sev_(s):
     return sev(s)
 
 
-@screen("SCR-70", err="ERR-PRJ-05",
+@screen("SCR-70", err="ERR-PRJ-06",
         empty=("Chưa có checklist go-live", "Checklist 8 mục được tạo khi giai đoạn 7 mở.", ("Về không gian giai đoạn", "SCR-06")))
 def scr70(c):
     w = c.can("sửa")
@@ -103,7 +103,7 @@ def scr70(c):
     return stack(table(["Mục", "Người chịu trách nhiệm", "Trạng thái", "Ghi chú", ""], rows, rowcls={4: "flag", 7: "flag"}), row(c.link("Mở rollback", "SCR-71"), c.link("Mở gói bằng chứng", "SCR-72")))
 
 
-@screen("SCR-71", err="ERR-PRJ-05",
+@screen("SCR-71", err="ERR-PRJ-06",
         empty=("Chưa có kế hoạch rollback", "Tác tử hạ tầng soạn kế hoạch rollback từ quy trình triển khai. Sau đó cần ít nhất một lần diễn tập đạt.", ("Xem quy trình triển khai", "SCR-66")))
 def scr71(c):
     w = c.can("sửa")
@@ -118,7 +118,7 @@ def scr71(c):
     return stack(plan, grid(f, hist, cls="g2"))
 
 
-@screen("SCR-72", err="ERR-PRJ-05",
+@screen("SCR-72", err="ERR-PRJ-06",
         empty=("Chưa lập gói bằng chứng", "Gói bằng chứng gom 9 thành phần của bản phát hành vào một tệp để người ký cổng 7 xem.", ("Về checklist go-live", "SCR-70")))
 def scr72(c):
     c.head("9 thành phần của REL-1.0.0. Thành phần nào thiếu thì chưa nộp được vào cổng 7.", row(badge("8 / 9 thành phần", "yellow"), btn("Lập gói", "primary"), btn("Tải tệp")))
@@ -154,9 +154,9 @@ def scr74(c):
         ("1. Tổng quan hệ thống", "", "", ""), ("2. Cài đặt và cấu hình", "", "", ""), ("3. Khởi động và dừng", "", "", ""), ("OPS-03 Khởi động lại máy chủ", "lv2", ' aria-current="true"', badge("Đạt", "green", plain=True)),
         ("4. Sao lưu và khôi phục", "", "", ""), ("OPS-05 Khôi phục từ bản sao lưu", "lv2", "", badge("Chưa chạy thử", "red", plain=True)), ("5. Giám sát và cảnh báo", "", "", ""), ("6. Xử lý sự cố", "", "", ""), ("7. Nâng cấp và quay lui", "", "", ""), ("8. Liên hệ", "", "", "")]) + "</nav>")
     ed = card("OPS-03 Khởi động lại máy chủ", form(
-        fgrid(field("Loại mục", "radio", "Thao tác", ["Thao tác", "Tham khảo"], srs="?", ro=not w), field("CMP liên quan", "multi", ["CMP-15"], srs="?", ro=not w)),
-        field("Các bước", "textarea", "1. Chạy: sdlc stop\n2. Chờ lệnh báo «đã dừng»\n3. Chạy: sdlc start\n4. Mở http://127.0.0.1:4310 và kiểm tra trang danh sách dự án", srs="?", ro=not w),
-        field("Bước quay lui", "textarea", "Nếu máy chủ không lên: chạy sdlc doctor và làm theo OPS-07.", srs="?", ro=not w),
+        fgrid(field("Loại mục", "radio", "Thao tác", ["Thao tác", "Tham khảo"], srs=True, ro=not w), field("CMP liên quan", "multi", ["CMP-15"], srs=True, ro=not w)),
+        field("Các bước", "textarea", "1. Chạy: sdlc stop\n2. Chờ lệnh báo «đã dừng»\n3. Chạy: sdlc start\n4. Mở http://127.0.0.1:4310 và kiểm tra trang danh sách dự án", srs=True, ro=not w),
+        field("Bước quay lui", "textarea", "Nếu máy chủ không lên: chạy sdlc doctor và làm theo OPS-07.", srs=True, ro=not w),
         actions=c.btn("Lưu mục", "primary", verb="sửa") + c.btn("Viết lại bằng tác tử", verb="sửa")), extra=row(badge("Thao tác", "blue", plain=True), badge("Chạy thử đạt", "green")))
     return f'<div class="doc">{toc}<div class="stack">{ed}</div></div>'
 
@@ -191,7 +191,7 @@ def scr76(c):
     return stack(lst, grid(f, hist, cls="g2"))
 
 
-@screen("SCR-77", sk="doc", err="ERR-PRJ-05",
+@screen("SCR-77", sk="doc", err="ERR-PRJ-06",
         empty=("Chưa có hướng dẫn sử dụng", "Tác tử soạn hướng dẫn sử dụng theo vai trò và UC, lấy bước từ SRS và ảnh từ bản build.", ("Về không gian giai đoạn", "SCR-06")))
 def scr77(c):
     w = c.can("sửa")
@@ -200,7 +200,7 @@ def scr77(c):
         ("Người soạn", "", ""), ("UG-12 Nộp tài liệu vào cổng", "lv2", ""), ("UG-31 Ghi nhận xét trên prototype", "lv2", ' aria-current="true"'), ("Người ký", "", ""), ("UG-14 Ký duyệt hoặc trả lại", "lv2", ""),
         ("Xử lý lỗi", "", ""), ("UG-90 Thông báo lỗi và cách xử lý", "lv2", "")]) + "</nav>")
     ed = card("UG-31 Ghi nhận xét trên prototype", form(kv([("UC", code("UC-14.4")), ("Màn hình", code("SCR-50")), ("Vai trò", "Người soạn, Người ký")]),
-        field("Các bước", "textarea", "1. Mở Prototype và nhận xét từ giai đoạn 4\n2. Bấm tới màn hình cần nhận xét\n3. Nhập nội dung vào ô «Nhận xét» rồi bấm Gửi", srs="?", ro=not w),
+        field("Các bước", "textarea", "1. Mở Prototype và nhận xét từ giai đoạn 4\n2. Bấm tới màn hình cần nhận xét\n3. Nhập nội dung vào ô «Nhận xét» rồi bấm Gửi", srs=True, ro=not w),
         table(["Bước#", "Ảnh", "Bản build", "Ngôn ngữ"], [["1", code("SCR-50-vi-1.png"), code("1.0.0-rc.3"), "VI, EN"], ["3", code("SCR-50-vi-3.png"), code("1.0.0-rc.2"), badge("Cần chụp lại", "yellow")]]),
         actions=c.btn("Lưu mục", "primary", verb="sửa") + c.btn("Viết lại bằng tác tử", verb="sửa")))
     errs = card("Mục xử lý lỗi theo ERR", table(["ERR", "Thông báo", "Cách xử lý trong hướng dẫn"], [[code("ERR-S4-02"), "Cần nhập nội dung nhận xét", "Nhập ít nhất 5 ký tự"], [code("ERR-S4-03"), "Cần nhập lý do không sửa", "Nhập lý do rồi bấm lại"]]), flush=True)
@@ -231,20 +231,20 @@ def scr79(c):
     w = c.can("sửa")
     c.head("Release notes của từng bản phát hành. FR và DEF thuộc bản phát hành mà chưa được nêu sẽ bị gắn cờ.", row(badge("1 mục chưa được nêu", "red"), c.btn("Soạn bằng tác tử", verb="sửa"), c.link("Mục cần cập nhật", "SCR-80")))
     lst = table(["REL", "Trạng thái", "Release notes"], [[c.clink("REL-1.0.0", "SCR-73", "Mở bản phát hành"), badge("Dự kiến", "blue"), badge("Bản nháp", "gray")], [code("REL-0.9.0"), badge("Đã triển khai", "green"), badge("Đã ký", "green")]])
-    ed = card("Release notes của REL-1.0.0", form(field("Nội dung", "textarea", "## Tính năng mới\n- Ghi nhận xét trên từng màn hình của prototype (FR-S4-09)\n- Yêu cầu tác tử sửa một màn hình bằng lời (FR-S4-10)\n\n## Lỗi đã sửa\n- Nhận xét 4 ký tự vẫn được lưu (DEF-0030)", srs="?", ro=not w),
+    ed = card("Release notes của REL-1.0.0", form(field("Nội dung", "textarea", "## Tính năng mới\n- Ghi nhận xét trên từng màn hình của prototype (FR-S4-09)\n- Yêu cầu tác tử sửa một màn hình bằng lời (FR-S4-10)\n\n## Lỗi đã sửa\n- Nhận xét 4 ký tự vẫn được lưu (DEF-0030)", srs=True, ro=not w),
                                                    actions=c.btn("Lưu", "primary", verb="sửa")))
     miss = card("FR và DEF chưa được nêu", table(["Mã", "Loại", "Nội dung"], [[code("DEF-0031"), "DEF", "Chọn «Không sửa» không cần lý do"]], rowcls={0: "bad"}), flush=True)
     return split(stack(ed, miss), card("Bản phát hành", lst, flush=True))
 
 
-@screen("SCR-80", err="ERR-PRJ-05",
+@screen("SCR-80", err="ERR-PRJ-06",
         empty=("Không có mục nào cần cập nhật", "Khi một bản phát hành mới đổi SCR, FR hoặc CMP, các mục OPS và UG liên quan sẽ hiện ở đây.", ("Xem release notes", "SCR-79")))
 def scr80(c):
     w = c.can("đổi trạng thái")
     c.head("Với mỗi bản phát hành, hệ thống so SCR, FR, CMP đã đổi với tài liệu vận hành và hướng dẫn sử dụng để chỉ ra mục cần sửa.", toolbar(field("Bản phát hành", "select", "REL-1.0.0", ["REL-1.0.0", "REL-0.9.0"])))
     ch = table(["Đã đổi", "Loại", "Thay đổi"], [[code("SCR-50"), "SCR", "Thêm trường «Nhãn» (CR-0007)"], [code("FR-S4-14"), "FR", "Yêu cầu mới"], [code("CMP-24"), "CMP", "Thêm điểm cuối"]])
     def sel(v):
-        return field("Trạng thái", "select", v, ["Cần cập nhật", "Đã cập nhật", "Không cần"], srs="?", ro=not w)
+        return field("Trạng thái", "select", v, ["Cần cập nhật", "Đã cập nhật", "Không cần"], srs=True, ro=not w)
     upd = table(["Mục", "Loại", "Lý do", "Trạng thái", ""], [[code("UG-31"), "UG", "Dẫn tới SCR-50 đã đổi", sel("Cần cập nhật"), c.link("Mở hướng dẫn sử dụng", "SCR-77", cls="btn sm")],
                                                              [code("UG-90"), "UG", "Bảng ERR của SRS-04 đã đổi", sel("Đã cập nhật"), ""], [code("OPS-11"), "OPS", "Dẫn tới CMP-24 đã đổi", sel("Không cần"), c.link("Mở tài liệu vận hành", "SCR-74", cls="btn sm")]], rowcls={0: "flag"})
     shots = table(["Ảnh", "Mục UG", "Lý do", ""], [[code("SCR-50-vi-3.png"), code("UG-31"), "Chụp từ bản build 1.0.0-rc.2", c.link("Chụp lại", "SCR-78", cls="btn sm")]], rowcls={0: "flag"})
