@@ -5,7 +5,7 @@
 | Mã | CR số 12 |
 | Ngày | 29/11/2026 |
 | Người đề xuất | Claude, khi làm trọn phần còn lại của Pha 0 theo quy tắc "làm trọn một lần, duyệt một lần cho mỗi pha" |
-| Trạng thái | Đã áp dụng trên nhánh, chờ chủ sản phẩm duyệt cùng gói duyệt cuối Pha 0. Đã áp dụng: DDD-00 0.8, DDD tổng quan 0.8, DDD-02 0.2, TSD 0.8, `openapi.yaml` (`DocumentView.source`, `EvalRun.appVersion`, thân và mã lỗi của `saveConnection`, `testConnection`, mô tả `Section.id`) |
+| Trạng thái | Đã duyệt: chủ sản phẩm duyệt toàn bộ ngày 30/11/2026, chọn đóng Pha 0 và chuyển điểm 29 (NFR-09 với DDD-00 trên Windows) sang Pha 1. Đã áp dụng: DDD-00 0.8, DDD tổng quan 0.8, DDD-02 0.2, TSD 0.8, `openapi.yaml` (`DocumentView.source`, `EvalRun.appVersion`, thân và mã lỗi của `saveConnection`, `testConnection`, mô tả `Section.id`) |
 | Người soạn | Claude |
 | Căn cứ | Kế hoạch đợt P0 (TSK-022 đến TSK-033); mục 5.1, 5.7, 5.9, 5.12, 5.16, 5.17 của DDD-00; mục 7 của DDD tổng quan; mục 2 của DDD-02; mục 7.1, 9.2 và Open item 55 của TSD |
 

@@ -556,7 +556,7 @@ Open item 23 (một người dùng cục bộ ở Pha 0), 33 (tiêu chí khả n
 |---|---|---|---|---|
 | 53 | Việc công bố SDLC Studio như một sản phẩm chạy Claude Code có cần thỏa thuận riêng với Anthropic không | Dùng trên máy của chủ sản phẩm thì theo ADR-006; trước khi công bố rộng, chủ sản phẩm hỏi Anthropic theo đường liên hệ nêu ở trang "Legal and compliance" | ADR-006; tài liệu cài đặt | Công bố mã nguồn |
 | 54 | Thư viện thành phần giao diện | Đã đóng ngày 29/11/2026: chủ sản phẩm xác nhận Mantine khi giai đoạn 4 lập bộ quy chuẩn giao diện | CMP-16; ADR-010 | Đã chốt |
-| 55 | Tên gói npm và tên lệnh | Lệnh `sdlc`; tên gói `sdlc-studio`, còn trống trên kho npm ngày 29/11/2026 (đề xuất trong yêu cầu thay đổi số 12; đóng khi chủ sản phẩm duyệt). Chưa đăng lên kho npm | Mục 9.2; tài liệu cài đặt | Pha 0 |
+| 55 | Tên gói npm và tên lệnh | Lệnh `sdlc`; tên gói `sdlc-studio`, còn trống trên kho npm ngày 29/11/2026 (yêu cầu thay đổi số 12, chủ sản phẩm duyệt ngày 30/11/2026; đã đóng). Chưa đăng lên kho npm | Mục 9.2; tài liệu cài đặt | Pha 0 |
 | 56 | Tập lệnh Python của bộ skill SRS | Giữ Python làm phụ thuộc tùy chọn của gói giai đoạn 2; phần lõi cần (tính lại ví dụ số, quét từ mơ hồ, sinh DOCX) viết lại bằng TypeScript | CMP-22; TR-03; NFR-16 | Pha 0 |
 | 57 | Mô hình Claude mặc định cho từng loại tác tử | Không đặt mặc định trong mã (FR-AIC-11); tài liệu cài đặt gợi ý: mô hình mạnh nhất của gói cho tác tử soạn và review, mô hình nhỏ hơn cho tác tử dịch | SCR-20 | Pha 1 |
 | 58 | Ngưỡng cảnh báo cỡ TSK và việc chỉ cảnh báo hay chặn duyệt kế hoạch (ghi ở mục 12 của SRS tổng quan) | Chỉ cảnh báo; hơn 10 bước hoặc hơn 15 tệp dự kiến | BR-S5-27; CMP-25 | Pha 3 |
