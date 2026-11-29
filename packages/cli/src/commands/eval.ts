@@ -1,5 +1,5 @@
 /**
- * Lệnh `sdlc eval <bộ đề> [--stage n]... [--format table|json]` (API-05; mục 5.12, 5.17 của
+ * Lệnh `sdlc eval [bộ đề] [--stage n]... [--format table|json]` (API-05; mục 5.12, 5.17 của
  * DDD-00). Pha 0 chấm phần lỗi truy vết; kết quả lưu ở `<bộ đề>/results/<runId>.yaml` kèm phiên bản
  * bản cài đặt và mã băm thư mục skill. Mã thoát theo integrations.yaml: 0 chạy xong, 2 không chạy
  * được. Không cần máy chủ web, không cần mạng.
@@ -8,7 +8,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { runEval, type EvalRun } from '@sdlc-studio/core/eval';
+import { bundledSuiteDir, runEval, type EvalRun } from '@sdlc-studio/core/eval';
 import { systemClock } from '@sdlc-studio/core/kernel';
 import type { Command } from 'commander';
 
@@ -22,16 +22,23 @@ export interface EvalOptions {
   readonly stage?: readonly string[];
 }
 
-/** Thư mục `packages/stages/<giai đoạn>/skills` có trong bản cài đặt, theo tên `s<n>`. */
+/**
+ * Thư mục skill của các gói giai đoạn có trong bản cài đặt, theo tên `s<n>`. Trong repo là
+ * `packages/stages/s<n>/skills`; trong gói npm đã đóng (TSK-033) là
+ * `node_modules/@sdlc-studio/stage-s<n>/skills`. `packagesDir` là `packages/` hoặc
+ * `node_modules/@sdlc-studio/`, tức thư mục chứa gói cli.
+ */
 export function stageSkillDirs(
   packagesDir: string = fileURLToPath(new URL('../../../', import.meta.url)),
 ): Record<string, string> {
   const stagesDir = join(packagesDir, 'stages');
-  if (!existsSync(stagesDir)) return {};
+  const inRepo = existsSync(stagesDir);
+  const parent = inRepo ? stagesDir : packagesDir;
   const out: Record<string, string> = {};
-  for (const e of readdirSync(stagesDir, { withFileTypes: true })) {
-    const skills = join(stagesDir, e.name, 'skills');
-    if (e.isDirectory() && existsSync(skills)) out[e.name] = skills;
+  for (const e of readdirSync(parent, { withFileTypes: true })) {
+    const name = inRepo ? e.name : /^stage-(s\d+)$/.exec(e.name)?.[1];
+    const skills = join(parent, e.name, 'skills');
+    if (name !== undefined && e.isDirectory() && existsSync(skills)) out[name] = skills;
   }
   return out;
 }
@@ -102,14 +109,14 @@ export function registerEval(
   program
     .command('eval')
     .description('Chạy bộ đề đánh giá; Pha 0 chấm phần lỗi truy vết cài sẵn')
-    .argument('<suite>', 'Đường dẫn bộ đề (thư mục có suite.yaml)')
+    .argument('[suite]', 'Đường dẫn bộ đề (thư mục có suite.yaml); bỏ trống là bộ đề đi kèm')
     .option(
       '--stage <n>',
       'Giai đoạn cần chạy (1 đến 8), lặp lại được; bỏ trống là tất cả',
       (v: string, prev: string[] = []) => [...prev, v],
     )
     .option('--format <dạng>', 'Dạng đầu ra: table hoặc json', 'table')
-    .action(async (suite: string, options: EvalOptions) => {
-      exit(await runEvalCommand(suite, options, io, appVersion));
+    .action(async (suite: string | undefined, options: EvalOptions) => {
+      exit(await runEvalCommand(suite ?? bundledSuiteDir(), options, io, appVersion));
     });
 }

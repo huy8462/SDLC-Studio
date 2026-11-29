@@ -69,7 +69,7 @@ describe('listEvalRuns (TSK-029)', () => {
   });
 
   it('mặc định dùng bộ đề đi kèm bản cài đặt', async () => {
-    expect(DEFAULT_EVALS_DIR.replaceAll('\\', '/')).toMatch(/\/evals\/$/);
+    expect(DEFAULT_EVALS_DIR.replaceAll('\\', '/')).toMatch(/\/evals$/);
     await ready();
     const r = await server.call({ method: 'GET', url: '/api/v1/evals' });
     expect(r.statusCode).toBe(200);

@@ -3,16 +3,14 @@
  * đọc từ `results/` của bộ đề. Bỏ trống `suitePath` thì dùng bộ đề đi kèm bản cài đặt. Màn hình
  * SCR-23 và `startEvalRun` thuộc Pha 1.
  */
-import { fileURLToPath } from 'node:url';
-
-import { listEvalRuns } from '@sdlc-studio/core/eval';
+import { bundledSuiteDir, listEvalRuns } from '@sdlc-studio/core/eval';
 import { ok } from '@sdlc-studio/core/kernel';
 
 import { localUser } from '../actor.js';
 import type { RouteTable } from '../app.js';
 
-/** Bộ đề đi kèm bản cài đặt. */
-export const DEFAULT_EVALS_DIR = fileURLToPath(new URL('../../../../evals/', import.meta.url));
+/** Bộ đề đi kèm bản cài đặt (gốc repo, hoặc gốc gói npm đã đóng). */
+export const DEFAULT_EVALS_DIR = bundledSuiteDir();
 
 export const evalRoutes: RouteTable = {
   listEvalRuns: async (call) => {

@@ -1,4 +1,5 @@
 import { cp, mkdtemp, readdir, rm } from 'node:fs/promises';
+import { mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -58,6 +59,15 @@ describe('sdlc eval (API-05)', () => {
 
   it('tìm thư mục skill của các gói giai đoạn', () => {
     const dirs = stageSkillDirs();
+    expect(dirs['s2']).toMatch(/skills$/);
     for (const p of Object.values(dirs)) expect(p).toMatch(/skills$/);
+  });
+
+  it('tìm thư mục skill trong bố cục của gói npm đã đóng', () => {
+    const scope = join(dir, 'node_modules', '@sdlc-studio');
+    mkdirSync(join(scope, 'stage-s2', 'skills'), { recursive: true });
+    mkdirSync(join(scope, 'stage-s3'), { recursive: true });
+    mkdirSync(join(scope, 'cli'), { recursive: true });
+    expect(stageSkillDirs(scope)).toEqual({ s2: join(scope, 'stage-s2', 'skills') });
   });
 });

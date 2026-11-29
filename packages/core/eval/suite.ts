@@ -12,15 +12,24 @@
  * Thiếu tệp: SYS-03 kèm tên tệp và tên dự án mẫu. Tệp sai lược đồ: SYS-02 kèm tên tệp.
  */
 import { readFile, stat } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
-import { err, ok, parseYamlValue, type Result, type Validator } from '../kernel/index.js';
+import { err, findUp, ok, parseYamlValue, type Result, type Validator } from '../kernel/index.js';
 import { validateExpected, validateSuite, type EvalExpected, type EvalSuite } from './model.js';
 
 export const SUITE_FILE = 'suite.yaml';
 export const EXPECTED_FILE = 'expected.yaml';
 export const REPO_DIR = 'repo';
 export const RESULTS_DIR = 'results';
+
+/**
+ * Bộ đề đi kèm bản cài đặt: thư mục `evals/` ở gốc repo, hoặc ở gốc gói npm đã đóng (TSK-033).
+ * Không tìm thấy thì trả đường dẫn `evals` trong thư mục hiện tại để thông báo lỗi có tên tệp.
+ */
+export function bundledSuiteDir(): string {
+  const file = findUp(import.meta.url, join('evals', SUITE_FILE));
+  return file === undefined ? resolve('evals') : dirname(file);
+}
 
 /** Một dự án mẫu đã nạp. */
 export interface EvalProject {

@@ -31,6 +31,7 @@ import {
 } from '@sdlc-studio/core/install';
 import {
   appError,
+  findUp,
   isAppError,
   parseYamlValue,
   systemClock,
@@ -58,9 +59,9 @@ import { registerStatic } from './static.js';
 export const API_PREFIX = '/api/v1';
 
 /** Đặc tả của giao diện giữa trình duyệt và máy chủ, sinh từ tools/tsd-ddd. */
-export const OPENAPI_PATH = fileURLToPath(
-  new URL('../../../docs/DDD/api/openapi.yaml', import.meta.url),
-);
+export const OPENAPI_PATH =
+  findUp(import.meta.url, 'docs/DDD/api/openapi.yaml') ??
+  fileURLToPath(new URL('../../../docs/DDD/api/openapi.yaml', import.meta.url));
 
 /** Điểm cuối không cần phiên: chính bước đổi mã khởi động lấy phiên. */
 export const PUBLIC_OPERATIONS: readonly string[] = ['exchangeToken'];

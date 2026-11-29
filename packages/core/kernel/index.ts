@@ -13,3 +13,4 @@ export * from './yaml.js';
 export * from './schema.js';
 export * from './fs.js';
 export * from './json.js';
+export * from './find-up.js';
