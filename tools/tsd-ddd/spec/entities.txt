@@ -240,6 +240,8 @@ at | datetime | M | | Thời điểm
 userId | string | M | | Người thao tác
 action | enum[sign, return, cr_approve, cr_reject, project_config, roles, connection] | M | Danh sách của NFR-15 | Thao tác
 target | string | M | | Đối tượng: cổng, CR, trường cấu hình
+result | enum[ok, denied] | M | | Kết quả: thực hiện xong hoặc bị từ chối quyền
+baseCommit | commit | O | | Commit đầu nhánh trước thao tác
 oldValue | string | O | Bí mật thay bằng 4 ký tự cuối | Giá trị cũ
 newValue | string | O | Bí mật thay bằng 4 ký tự cuối | Giá trị mới
 ## ExportFile | Bản xuất | `<thư mục dữ liệu>/exports/`; không vào repo | CMP-08 |

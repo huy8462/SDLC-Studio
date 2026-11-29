@@ -5,7 +5,7 @@ type: DDD
 stage: 3
 title: DDD dự án SDLC Studio. Tổng quan
 language: vi
-version: "0.5"
+version: "0.6"
 ---
 # DDD dự án SDLC Studio. Tổng quan
 
@@ -14,8 +14,8 @@ Tài liệu thiết kế chi tiết (Detail Design Document)
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-SDLC-STUDIO |
-| Phiên bản | 0.5 |
-| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 cập nhật số lượng theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.4 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.5 theo yêu cầu thay đổi số 7 (kết quả chạy thử `sdlc migrate`, `sdlc check` ở mốc M0.2), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.6 |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 cập nhật số lượng theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.4 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.5 theo yêu cầu thay đổi số 7 (kết quả chạy thử `sdlc migrate`, `sdlc check` ở mốc M0.2), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.6 theo yêu cầu thay đổi số 9 (kết quả làm TSK-013, TSK-014), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -32,6 +32,7 @@ Tài liệu thiết kế chi tiết (Detail Design Document)
 | 0.2 | 29/11/2026 | Mục 7 (mã phản hồi, tệp tĩnh), mục 8 | Giao diện web hiện ERR-PRJ-06 khi không tải được dữ liệu; thông báo lỗi so với SRS sau khi bỏ phần đuôi ", kèm …"; khung prototype cho chạy mã cục bộ; DDD-00 và DDD-04 lên bản 0.2 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.3 |
 | 0.3 | 29/11/2026 | Mục 4.5 (bước 3); DDD-00 lên bản 0.3 | Ghi nguyên tử bằng đổi tên đè phải thử lại khi hệ điều hành từ chối vì tệp đang mở | Yêu cầu thay đổi số 6; phép thử TSK-004 trên máy chủ sản phẩm | 0.4 |
 | 0.4 | 29/11/2026 | Mục 2.2 (đặt tên tệp, thư mục ngoài sổ loại tài liệu); mục 3.5 (khoảng mã); mục 3.9 (`sdlc migrate`); DDD-00 lên bản 0.4 | Tệp sẵn có giữ tên cũ thêm hậu tố ngôn ngữ; `docs/PLAN`, `docs/CR` ở ngoài chỉ mục trong Pha 0; khoảng mã chỉ mở ra các mã có khai báo; `sdlc migrate` chọn tài liệu của giai đoạn sớm nhất làm nơi khai báo và sửa địa chỉ liên kết tới tệp bị đổi tên | Yêu cầu thay đổi số 7; chạy thử TSK-012 trên bản sao repo SDLC Studio | 0.5 |
+| 0.5 | 29/11/2026 | Mục 4.5 (`commit` nhận `appends`); DDD-00 lên bản 0.5 | Hàm `commit` nhận thêm phần ghi thêm vào cuối tệp, đọc và ghi khi giữ khóa ghi, dùng cho dòng lưu vết; thao tác không đổi gì thì không có commit | Yêu cầu thay đổi số 9: kết quả làm TSK-013, TSK-014 | 0.6 |
 
 ## 1. Mục đích, phạm vi và cách đọc
 
@@ -310,7 +311,7 @@ Lõi lấy thời gian qua giao diện `Clock.now()` và sinh khóa qua `Ids`; k
 
 ### 4.5. Ghi vào repo
 
-Mọi thao tác ghi đi qua một hàm của CMP-02: `commit(repo, {files, deletes, message, trailers, author})`. Trình tự:
+Mọi thao tác ghi đi qua một hàm của CMP-02: `commit(repo, {files, deletes, appends, message, trailers, author})`. `appends` là văn bản ghi thêm vào cuối tệp (dòng lưu vết của mục 9), được đọc và ghi ở bước 3 khi đang giữ khóa, để hai thao tác sát nhau không xóa dòng của nhau; khi `files` và `deletes` không đổi gì so với đầu nhánh thì phần ghi thêm cũng bị bỏ và không có commit (yêu cầu thay đổi số 9). Trình tự:
 
 1. Lấy khóa ghi của repo: tệp `<repo>/.git/sdlc.lock` tạo bằng cờ độc quyền, ghi mã tiến trình và thời điểm. Khóa cũ hơn 60 giây mà tiến trình không còn thì bị gỡ. Chờ tối đa 30 giây rồi trả SYS-06.
 2. Kiểm cây làm việc chính: nếu tệp sắp ghi có thay đổi chưa commit do bên ngoài tạo thì trả ERR-DOC-02.

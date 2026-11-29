@@ -5,15 +5,15 @@ type: TSD
 stage: 3
 title: TSD. Sổ quyết định kiến trúc (ADR) của SDLC Studio
 language: vi
-version: "0.4"
+version: "0.5"
 ---
 # TSD. Sổ quyết định kiến trúc (ADR) của SDLC Studio
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | TSD-ADR |
-| Phiên bản | 0.4 |
-| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 thêm ADR-023 theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 ghi giấy phép Apache-2.0 đã chốt ở ADR-022 theo yêu cầu thay đổi số 5. Bản 0.4 bổ sung ADR-005 và ADR-018 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.5 |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 thêm ADR-023 theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 ghi giấy phép Apache-2.0 đã chốt ở ADR-022 theo yêu cầu thay đổi số 5. Bản 0.4 bổ sung ADR-005 và ADR-018 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.5 sửa câu chữ ADR-013 theo yêu cầu thay đổi số 9, chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [TSD SDLC Studio](TSD-SDLC-Studio.vi.md) bản 0.2 |
 | SRS nguồn | [SRS tổng quan](../SRS/SRS-SDLC-Studio-tong-quan.vi.md) bản 0.2 và SRS-00 đến SRS-08 (đã ký 28/11/2026) |
@@ -27,6 +27,7 @@ version: "0.4"
 | 0.1 | 29/11/2026 | Bảng danh sách, ADR-023 | Thêm ADR-023 về kế hoạch triển khai chi tiết của giai đoạn 5. ADR-001 đến ADR-022 không đổi | Yêu cầu thay đổi số 3; SRS-05 bản 0.2 | 0.2 |
 | 0.2 | 29/11/2026 | ADR-022 (bối cảnh, quyết định) | Bỏ câu "chờ xác nhận, Open item 16": giấy phép Apache-2.0 đã chốt; tệp LICENSE đã có ở gốc repo | Yêu cầu thay đổi số 5; chủ sản phẩm chốt Apache-2.0 ngày 29/11/2026; TSK-001 | 0.3 |
 | 0.3 | 29/11/2026 | ADR-005 (quyết định), ADR-018 (quyết định, hệ quả) | Thêm `core.longpaths=true` vào cấu hình cố định của mọi lệnh git và vào cấu hình cục bộ của repo; ghi độ dài đường dẫn đã đo trên Windows | Yêu cầu thay đổi số 6; phép thử TSK-004 trên máy chủ sản phẩm | 0.4 |
+| 0.4 | 29/11/2026 | ADR-013 (quyết định) | Máy không có kho bí mật dùng được thì thao tác ghi bí mật trả SYS-07 kèm hướng dẫn, hệ thống không rơi về lưu tệp; khớp mục 5.13 của DDD-00 | Yêu cầu thay đổi số 9: kết quả làm TSK-013, TSK-014 | 0.5 |
 
 ## Cách đọc
 
@@ -203,7 +204,7 @@ Trong bản 0.1, mọi ADR ở trạng thái Đề xuất. Khi chủ sản phẩ
 |---|---|
 | Trạng thái | Đề xuất |
 | Bối cảnh | NFR-13: 0 khóa API hoặc thông tin đăng nhập trong repo, nhật ký, bản xuất; màn hình chỉ hiện 4 ký tự cuối. FR-AIC-03. API-10 và giai đoạn 8 cần lưu thông tin xác thực của môi trường và tài khoản mẫu ngoài repo |
-| Quyết định | CMP-13 lưu mọi bí mật (khóa API của Claude, thông tin xác thực môi trường SIT, tài khoản mẫu) trong kho bí mật của hệ điều hành: Windows Credential Manager, macOS Keychain, Secret Service trên Linux, qua thư viện `@napi-rs/keyring`. Tệp cấu hình của bản cài đặt chỉ giữ tên tham chiếu và 4 ký tự cuối. Khi hệ điều hành không có kho bí mật (máy Linux không giao diện), CMP-13 dùng tệp trong thư mục dữ liệu của bản cài đặt với quyền chỉ chủ sở hữu đọc được và ghi cảnh báo. Bộ ghi nhật ký che mọi giá trị đã đăng ký là bí mật trước khi ghi |
+| Quyết định | CMP-13 lưu mọi bí mật (khóa API của Claude, thông tin xác thực môi trường SIT, tài khoản mẫu) trong kho bí mật của hệ điều hành: Windows Credential Manager, macOS Keychain, Secret Service trên Linux, qua thư viện `@napi-rs/keyring`. Tệp cấu hình của bản cài đặt chỉ giữ tên tham chiếu và 4 ký tự cuối. Khi hệ điều hành không có kho bí mật dùng được (ví dụ máy Linux không giao diện), thao tác ghi bí mật trả SYS-07 kèm hướng dẫn; CMP-13 không rơi về lưu bí mật ra tệp (yêu cầu thay đổi số 9). Bộ ghi nhật ký che mọi giá trị đã đăng ký là bí mật trước khi ghi |
 | Phương án đã loại | Tệp `.env` trong repo có khai báo bỏ qua: dễ lọt vào commit. Mã hóa bằng mật khẩu chính do người dùng nhập mỗi lần khởi động: thêm thao tác cho một người dùng trên máy cá nhân |
 | Hệ quả | Sao chép repo sang máy khác phải nhập lại kết nối Claude, đúng NFR-20 |
 | NFR liên quan | NFR-13 |

@@ -5,17 +5,17 @@ type: DDD
 stage: 3
 title: DDD-00. Lõi và nền tảng web
 language: vi
-version: "0.4"
+version: "0.5"
 ---
 # DDD-00. Lõi và nền tảng web
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-00 |
-| Phiên bản | 0.4 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 7 (kết quả chạy thử ở mốc M0.2), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.5 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 7 (kết quả chạy thử ở mốc M0.2), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 9 (kết quả làm TSK-013, TSK-014), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
-| Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.vi.md) bản 0.5 |
+| Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.vi.md) bản 0.6 |
 | SRS nguồn | [SRS-00](../SRS/SRS-00-loi-va-nen-tang-web.vi.md), đã ký 28/11/2026 |
 | Thành phần | CMP-01 đến CMP-20 |
 
@@ -28,6 +28,7 @@ version: "0.4"
 | 0.1 | 29/11/2026 | Mục giao diện web (CMP-16) | Thư viện thành phần giao diện Mantine đã được chủ sản phẩm xác nhận (đóng Open item 54); giao diện web xử lý lỗi tải dữ liệu bằng ERR-PRJ-06 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.2 |
 | 0.2 | 29/11/2026 | Mục 5.2; mục 5.6 (phần kết thúc); mục 5.7 | Lệnh git chạy với `core.longpaths=true`; dừng tác tử trên Windows bằng cách dừng cả cây tiến trình; bộ nối Claude chuẩn hóa đường dẫn về dạng dài, coi lệnh bị Claude Code từ chối quyền là lỗi, đọc `rate_limit_event`; ghi rõ vì sao `testConnection` chạy phiên thật | Yêu cầu thay đổi số 6: kết quả phép thử TSK-003, TSK-004 trên máy chủ sản phẩm | 0.3 |
 | 0.3 | 29/11/2026 | Mục 5.1 (`allocateCode`); mục 5.3 (bộ chuyển nạp mã, dựng chỉ mục, mã mồ côi, tỷ lệ phủ) | `allocateCode` ghi `counters.yaml` bằng commit riêng ngay khi cấp mã; bộ chuyển nạp mã TSK có từ Pha 0; khoảng mã chỉ mở ra các mã có khai báo; mã mồ côi và tỷ lệ phủ tính liên kết khai báo ở cả hai đầu | Yêu cầu thay đổi số 7: kết quả chạy thử TSK-012 và các điểm lệch thiết kế của TSK-007, TSK-008, TSK-010 | 0.4 |
+| 0.4 | 29/11/2026 | Mục 3.2 (`AuditRecord`); mục 5.13; mục 5.14; mục 5.17 | `AuditRecord` thêm `result` và `baseCommit`; bảng kiểm của `sdlc doctor` ghi rõ mục bắt buộc, phiên bản cần và mã thoát; lỗi đọc ghi `config.yaml` dùng SYS-01; dòng lưu vết đi vào commit qua phần ghi thêm của `commit`; chỉ 7 thao tác của NFR-15 có dòng lưu vết | Yêu cầu thay đổi số 9: kết quả làm TSK-013, TSK-014 | 0.5 |
 
 ## 1. Phạm vi
 
@@ -601,6 +602,8 @@ Nơi lưu: `.sdlc/audit/<năm>-<tháng>.jsonl`; với kết nối Claude: `<thư
 | `userId` | string | M |  | Người thao tác |
 | `action` | enum[sign, return, cr_approve, cr_reject, project_config, roles, connection] | M | Danh sách của NFR-15 | Thao tác |
 | `target` | string | M |  | Đối tượng: cổng, CR, trường cấu hình |
+| `result` | enum[ok, denied] | M |  | Kết quả: thực hiện xong hoặc bị từ chối quyền |
+| `baseCommit` | commit | O |  | Commit đầu nhánh trước thao tác |
 | `oldValue` | string | O | Bí mật thay bằng 4 ký tự cuối | Giá trị cũ |
 | `newValue` | string | O | Bí mật thay bằng 4 ký tự cuối | Giá trị mới |
 
@@ -1203,11 +1206,11 @@ Một bộ đề là một thư mục:
 
 `config.yaml` được đọc và ghi qua một hàm duy nhất có khóa tệp; quyền tệp đặt 600 trên macOS và Linux. Bí mật đi qua giao diện `SecretStore` với ba hàm `get`, `set`, `delete`, khóa dạng `sdlc-studio/<loại>/<tên>`; bản thực hiện dùng `@napi-rs/keyring` (Windows Credential Manager, macOS Keychain, Secret Service trên Linux). Máy Linux không có Secret Service: `set` trả SYS-07 kèm hướng dẫn, hệ thống không rơi về lưu tệp thường. Không có điểm cuối nào trả giá trị bí mật; `getConnection` chỉ trả `last4`.
 
-`runDoctor` kiểm: phiên bản Node.js, git, Claude Code, Chromium của Playwright, quyền ghi thư mục dữ liệu, kho bí mật dùng được; mỗi mục trả tên, phiên bản thấy, phiên bản cần, đạt hay không.
+`runDoctor` kiểm: phiên bản Node.js, git, Claude Code, Chromium của Playwright, quyền ghi thư mục dữ liệu, kho bí mật dùng được; mỗi mục trả tên, phiên bản thấy, phiên bản cần, có bắt buộc không, đạt hay không. Mục bắt buộc: Node.js 24 trở lên, git 2.40 trở lên, Claude Code 2.1 trở lên (nhánh phiên bản đã thử ở TSK-003), quyền ghi thư mục dữ liệu. Mục không bắt buộc: Chromium của Playwright (cần từ giai đoạn 4), kho bí mật (chỉ cần khi kết nối bằng khóa API), và với mỗi dự án đã đăng ký, lịch sử lưu vết không có dòng bị sửa hoặc xóa (mục 9 của DDD tổng quan). Lỗi đọc hoặc ghi `config.yaml` (tệp hỏng, sai lược đồ, không ghi được) trả SYS-01 kèm tên tệp; lược đồ mới hơn bản cài đặt trả SYS-08 (yêu cầu thay đổi số 9).
 
 ### 5.14. CMP-14 Lưu vết và nhật ký
 
-`audit(actor, action, target, result, extra)` được gọi ở cuối mỗi hàm nghiệp vụ có tác dụng ghi, kể cả khi bị từ chối quyền. Với thao tác tạo commit, dòng lưu vết được thêm vào `.sdlc/audit/<năm>-<tháng>.jsonl` trong chính commit đó, nên lưu vết và thay đổi không tách rời. Với thao tác bị từ chối, dòng lưu vết được gom và ghi cùng commit kế tiếp của dự án, hoặc sau 60 giây bằng một commit `audit.flush`. Quy tắc che bí mật ở mục 9 của DDD tổng quan.
+`audit(actor, action, target, result, extra)` được gọi ở cuối mỗi hàm nghiệp vụ có tác dụng ghi thuộc danh sách thao tác của NFR-15 (thuộc tính `action` của `AuditRecord`), kể cả khi bị từ chối quyền. Thao tác trên tài liệu (lưu mục, cấp mã, bỏ mục, `sdlc migrate`) không có dòng lưu vết riêng: commit của chúng đã ghi tác giả và dòng `Sdlc-Action`. Với thao tác tạo commit, dòng lưu vết được thêm vào `.sdlc/audit/<năm>-<tháng>.jsonl` trong chính commit đó qua phần ghi thêm (`appends`) của hàm `commit` (mục 4.5 của DDD tổng quan), nên lưu vết và thay đổi không tách rời; thao tác không đổi gì thì không có commit và không có dòng lưu vết (yêu cầu thay đổi số 9). Với thao tác bị từ chối, dòng lưu vết được gom và ghi cùng commit kế tiếp của dự án, hoặc sau 60 giây bằng một commit `audit.flush`. Quy tắc che bí mật ở mục 9 của DDD tổng quan.
 
 ### 5.15. CMP-15 Máy chủ web
 
@@ -1229,7 +1232,7 @@ Soạn mục ở SCR-07 dùng ô văn bản Markdown với xem trước; không 
 | `sdlc collect <n> [repo]` | Bước thu thập của cổng n | Không | Có, tùy CHK |
 | `sdlc eval <bộ đề> [--stage n]` | `runEval` (API-05) | Không | Chỉ phần tác tử |
 | `sdlc migrate [repo]` | Chuyển định dạng tệp và lược đồ `.sdlc` | Không | Không |
-| `sdlc doctor` | `runDoctor` | Không | Không |
+| `sdlc doctor [--format table\|json]` | `runDoctor`; mã thoát 0 khi mọi mục bắt buộc đạt, 1 khi có mục bắt buộc không đạt, 2 khi không chạy được | Không | Không |
 
 `check`, `gate`, `eval` không đọc `config.yaml` của bản cài đặt và không cần dự án được đăng ký: chúng chỉ cần thư mục repo, để chạy được trong CI (NFR-19, UC-4.4). Mã thoát theo [integrations.yaml](api/integrations.yaml). Đầu ra `json` là đúng đối tượng mà điểm cuối tương ứng trả về, với khóa sắp theo thứ tự cố định; một kiểm thử so từng byte đầu ra của `sdlc check --format json` với phản hồi của `checkTrace` trên cùng commit (tiêu chí chấp nhận 2).
 

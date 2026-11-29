@@ -5,7 +5,7 @@
 | Mã | CR số 9 |
 | Ngày | 29/11/2026 |
 | Người đề xuất | Claude, khi làm TSK-013 (CMP-13) và TSK-014 (CMP-14) của mốc M0.3 |
-| Trạng thái | Chờ chủ sản phẩm duyệt. Mã nguồn trên nhánh `tsk/TSK-013`, `tsk/TSK-014` đã làm theo đề xuất; tài liệu thiết kế chưa sửa |
+| Trạng thái | Đã duyệt và đã áp dụng. Chủ sản phẩm duyệt "theo đề xuất" ngày 29/11/2026, gồm cả cách hiểu ở mục 2. Mã nguồn trên nhánh `tsk/TSK-013`, `tsk/TSK-014`; tài liệu sửa trên nhánh `cr/CR-009` |
 | Người soạn | Claude |
 | Căn cứ | Mục 2.3, 4.5, 9 của DDD tổng quan; mục 3.2, 5.13, 5.14, 5.17 của DDD-00; ADR-013; TSK-013, TSK-014 của kế hoạch đợt P0 |
 
@@ -35,7 +35,7 @@ Cách hiểu đề xuất: lưu vết áp dụng cho các thao tác của NFR-15
 | Kế hoạch triển khai | Không đổi TSK |
 | Mã nguồn | Đã làm theo đề xuất: `packages/core/install` (TSK-013), `packages/core/audit` (TSK-014), `appends` ở `packages/core/git/commit.ts`, lệnh `sdlc doctor`. Hàm ghi nguyên tử và khóa tệp chuyển từ `packages/core/git` về `packages/core/kernel/fs.ts` để CMP-13 dùng chung, hành vi không đổi. 395 test đạt |
 
-## 4. Tài liệu sẽ cập nhật khi được duyệt
+## 4. Tài liệu đã cập nhật
 
 | Tài liệu | Chỗ sửa | Phiên bản |
 |---|---|---|

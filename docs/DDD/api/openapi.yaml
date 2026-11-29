@@ -9108,6 +9108,16 @@ components:
         target:
           type: string
           description: 'Đối tượng: cổng, CR, trường cấu hình'
+        result:
+          type: string
+          enum:
+          - ok
+          - denied
+          description: 'Kết quả: thực hiện xong hoặc bị từ chối quyền'
+        baseCommit:
+          type: string
+          pattern: ^[0-9a-f]{40}$
+          description: Commit đầu nhánh trước thao tác
         oldValue:
           type: string
           description: 'Giá trị cũ Ràng buộc: Bí mật thay bằng 4 ký tự cuối'
@@ -9119,6 +9129,7 @@ components:
       - userId
       - action
       - target
+      - result
     ExportFile:
       type: object
       title: Bản xuất
