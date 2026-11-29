@@ -11,3 +11,4 @@ export * from './clock.js';
 export * from './ids.js';
 export * from './yaml.js';
 export * from './schema.js';
+export * from './fs.js';

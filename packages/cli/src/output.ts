@@ -34,6 +34,13 @@ export const KEY_ORDER: readonly string[] = [
   'total',
   'covered',
   'percent',
+  'checks',
+  'name',
+  'found',
+  'required',
+  'mandatory',
+  'ok',
+  'detail',
 ];
 
 function ordered(value: unknown): unknown {

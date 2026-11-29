@@ -14,19 +14,16 @@
  *
  * Một lời gọi tạo đúng một commit (NFR-12). Hàm không gọi push, rebase, amend, reset.
  */
-import { mkdir, open, rename, rm } from 'node:fs/promises';
-import { basename, dirname, join } from 'node:path';
+import { rm } from 'node:fs/promises';
+import { join } from 'node:path';
 
-import { err, ok, type Result } from '../kernel/index.js';
+import { err, ok, writeFileAtomic, type AtomicWriteOptions, type Result } from '../kernel/index.js';
 import { git, gitRaw, gitText } from './exec.js';
 import { acquireLock, type LockOptions } from './lock.js';
 import { headCommit, repoPath, type Repo } from './repo.js';
 
 export const COMMITTER_NAME = 'SDLC Studio';
 export const COMMITTER_EMAIL = 'sdlc-studio@localhost';
-
-export const RENAME_RETRY_MS = 50;
-export const RENAME_MAX_MS = 5_000;
 
 /** Thứ tự cố định của các dòng cuối thông điệp; dòng khác xếp sau theo bảng chữ cái. */
 export const TRAILER_ORDER: readonly string[] = [
@@ -57,12 +54,8 @@ export interface CommitInput {
   readonly author: CommitAuthor;
 }
 
-export interface CommitOptions {
+export interface CommitOptions extends Omit<AtomicWriteOptions, 'mode'> {
   readonly lock?: LockOptions;
-  /** Thay hàm đổi tên trong kiểm thử để giả lập tệp đang bị chương trình khác mở. */
-  readonly rename?: (from: string, to: string) => Promise<void>;
-  readonly renameRetryMs?: number;
-  readonly renameMaxMs?: number;
 }
 
 export interface CommitOutput {
@@ -72,50 +65,7 @@ export interface CommitOutput {
   readonly created: boolean;
 }
 
-const RETRYABLE = new Set(['EPERM', 'EBUSY', 'EACCES']);
-const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
-let tmpSeq = 0;
-
-/**
- * Ghi nguyên tử: ghi tệp tạm cùng thư mục, đẩy xuống đĩa, rồi đổi tên đè. Thất bại thì xóa tệp
- * tạm và ném lỗi; tệp đích hoặc còn nguyên bản cũ hoặc đã là bản mới, không có bản dở.
- */
-export async function writeFileAtomic(
-  file: string,
-  content: string | Uint8Array,
-  options: Pick<CommitOptions, 'rename' | 'renameRetryMs' | 'renameMaxMs'> = {},
-): Promise<void> {
-  const doRename = options.rename ?? rename;
-  const retryMs = options.renameRetryMs ?? RENAME_RETRY_MS;
-  const maxMs = options.renameMaxMs ?? RENAME_MAX_MS;
-  const dir = dirname(file);
-  await mkdir(dir, { recursive: true });
-  tmpSeq += 1;
-  const tmp = join(dir, `.${basename(file)}.sdlc-tmp-${process.pid}-${tmpSeq}`);
-  try {
-    const handle = await open(tmp, 'wx');
-    try {
-      await handle.writeFile(content);
-      await handle.sync();
-    } finally {
-      await handle.close();
-    }
-    const started = Date.now();
-    for (;;) {
-      try {
-        await doRename(tmp, file);
-        return;
-      } catch (e) {
-        const code = (e as NodeJS.ErrnoException).code ?? '';
-        if (!RETRYABLE.has(code) || Date.now() - started >= maxMs) throw e;
-        await sleep(retryMs);
-      }
-    }
-  } catch (e) {
-    await rm(tmp, { force: true }).catch(() => undefined);
-    throw e;
-  }
-}
+export { RENAME_MAX_MS, RENAME_RETRY_MS, writeFileAtomic } from '../kernel/index.js';
 
 /** Dựng thông điệp commit: nội dung, một dòng trống, rồi các dòng cuối theo thứ tự cố định. */
 export function formatCommitMessage(

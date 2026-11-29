@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs';
 
+import type { DoctorDeps } from '@sdlc-studio/core/install';
 import { Command } from 'commander';
 
 import { registerCheck } from './commands/check.js';
+import { registerDoctor } from './commands/doctor.js';
 import { registerMigrate } from './commands/migrate.js';
 import { processIo, type CliIo } from './output.js';
 
@@ -22,6 +24,8 @@ export interface ProgramOptions {
   readonly io?: CliIo;
   /** Nhận mã thoát của lệnh con. Mặc định đặt `process.exitCode`. */
   readonly exit?: (code: number) => void;
+  /** Phụ thuộc của `sdlc doctor`; kiểm thử thay bằng bản giả. */
+  readonly doctorDeps?: () => Promise<DoctorDeps>;
 }
 
 /** Dựng chương trình `sdlc` với các lệnh con (mục 5.17 của DDD-00). */
@@ -37,5 +41,6 @@ export function createProgram(options: ProgramOptions = {}): Command {
     .version(options.version ?? readVersion(), '-v, --version', 'In số phiên bản');
   registerCheck(program, io, exit);
   registerMigrate(program, io, exit);
+  registerDoctor(program, io, exit, options.doctorDeps);
   return program;
 }

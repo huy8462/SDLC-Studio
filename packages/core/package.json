@@ -24,6 +24,11 @@
       "types": "./dist/git/index.d.ts",
       "default": "./dist/git/index.js"
     },
+    "./install": {
+      "sdlc-source": "./install/index.ts",
+      "types": "./dist/install/index.d.ts",
+      "default": "./dist/install/index.js"
+    },
     "./i18n": {
       "sdlc-source": "./i18n/messages.ts",
       "types": "./dist/i18n/messages.d.ts",
@@ -44,8 +49,10 @@
     "dist"
   ],
   "dependencies": {
+    "@napi-rs/keyring": "2.1.2",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
+    "execa": "10.2.1",
     "remark-gfm": "4.0.1",
     "remark-parse": "11.0.0",
     "unified": "11.0.5",

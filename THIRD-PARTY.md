@@ -2,12 +2,27 @@
 
 Tệp sinh tự động bằng `npm run licenses` từ `package-lock.json`; không sửa tay. Chính sách giấy phép theo ADR-022: thư viện liên kết vào sản phẩm chỉ mang MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0, CC0-1.0, Unlicense, BlueOak-1.0.0. SDLC Studio phát hành theo Apache-2.0 (tệp `LICENSE`).
 
-Tổng: 389 thư viện (77 liên kết vào sản phẩm, 312 công cụ phát triển). Theo giấy phép: MIT: 337; Apache-2.0: 16; MPL-2.0: 12; ISC: 10; BSD-2-Clause: 7; BSD-3-Clause: 4; BlueOak-1.0.0: 2; Python-2.0: 1.
+Tổng: 419 thư viện (107 liên kết vào sản phẩm, 312 công cụ phát triển). Theo giấy phép: MIT: 365; Apache-2.0: 17; MPL-2.0: 12; ISC: 11; BSD-2-Clause: 7; BSD-3-Clause: 4; BlueOak-1.0.0: 2; Python-2.0: 1.
 
 ## 1. Thư viện liên kết vào sản phẩm
 
 | Tên | Phiên bản | Giấy phép |
 |---|---|---|
+| @napi-rs/keyring | 2.1.2 | MIT |
+| @napi-rs/keyring-darwin-arm64 | 2.1.2 | MIT |
+| @napi-rs/keyring-darwin-x64 | 2.1.2 | MIT |
+| @napi-rs/keyring-freebsd-x64 | 2.1.2 | MIT |
+| @napi-rs/keyring-linux-arm-gnueabihf | 2.1.2 | MIT |
+| @napi-rs/keyring-linux-arm64-gnu | 2.1.2 | MIT |
+| @napi-rs/keyring-linux-arm64-musl | 2.1.2 | MIT |
+| @napi-rs/keyring-linux-riscv64-gnu | 2.1.2 | MIT |
+| @napi-rs/keyring-linux-x64-gnu | 2.1.2 | MIT |
+| @napi-rs/keyring-linux-x64-musl | 2.1.2 | MIT |
+| @napi-rs/keyring-win32-arm64-msvc | 2.1.2 | MIT |
+| @napi-rs/keyring-win32-ia32-msvc | 2.1.2 | MIT |
+| @napi-rs/keyring-win32-x64-msvc | 2.1.2 | MIT |
+| @sec-ant/readable-stream | 0.4.1 | MIT |
+| @sindresorhus/merge-streams | 4.0.0 | MIT |
 | @types/debug | 4.1.13 | MIT |
 | @types/mdast | 4.0.4 | MIT |
 | @types/ms | 2.1.0 | MIT |
@@ -23,10 +38,16 @@ Tổng: 389 thư viện (77 liên kết vào sản phẩm, 312 công cụ phát 
 | dequal | 2.0.3 | MIT |
 | devlop | 1.1.0 | MIT |
 | escape-string-regexp | 5.0.0 | MIT |
+| execa | 10.2.1 | MIT |
 | extend | 3.0.2 | MIT |
 | fast-deep-equal | 3.1.3 | MIT |
 | fast-uri | 3.1.9 | BSD-3-Clause |
+| figures | 6.1.0 | MIT |
+| get-stream | 9.0.1 | MIT |
+| human-signals | 8.0.1 | Apache-2.0 |
 | is-plain-obj | 4.1.0 | MIT |
+| is-stream | 4.0.1 | MIT |
+| is-unicode-supported | 2.1.0 | MIT |
 | json-schema-traverse | 1.0.0 | MIT |
 | longest-streak | 3.1.0 | MIT |
 | markdown-table | 3.1.0 | MIT |
@@ -71,11 +92,18 @@ Tổng: 389 thư viện (77 liên kết vào sản phẩm, 312 công cụ phát 
 | micromark-util-symbol | 2.0.1 | MIT |
 | micromark-util-types | 2.0.3 | MIT |
 | ms | 2.1.3 | MIT |
+| npm-run-path | 6.0.0 | MIT |
+| parse-ms | 4.0.0 | MIT |
+| path-key | 4.0.0 | MIT |
+| pretty-ms | 9.3.1 | MIT |
 | remark-gfm | 4.0.1 | MIT |
 | remark-parse | 11.0.0 | MIT |
 | remark-stringify | 11.0.0 | MIT |
 | require-from-string | 2.0.2 | MIT |
+| signal-exit | 4.1.0 | ISC |
+| strip-final-newline | 4.0.0 | MIT |
 | trough | 2.2.0 | MIT |
+| unicorn-magic | 0.3.0 | MIT |
 | unified | 11.0.5 | MIT |
 | unist-util-is | 6.0.1 | MIT |
 | unist-util-stringify-position | 4.0.0 | MIT |
@@ -83,7 +111,9 @@ Tổng: 389 thư viện (77 liên kết vào sản phẩm, 312 công cụ phát 
 | unist-util-visit-parents | 6.1.0 | MIT |
 | vfile | 6.0.3 | MIT |
 | vfile-message | 4.0.4 | MIT |
+| which-command | 0.1.0 | MIT |
 | yaml | 2.9.1 | ISC |
+| yoctocolors | 2.2.0 | MIT |
 | zwitch | 2.0.4 | MIT |
 
 ## 2. Công cụ phát triển (không đóng gói cùng sản phẩm)
