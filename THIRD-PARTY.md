@@ -2,20 +2,89 @@
 
 Tệp sinh tự động bằng `npm run licenses` từ `package-lock.json`; không sửa tay. Chính sách giấy phép theo ADR-022: thư viện liên kết vào sản phẩm chỉ mang MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0, CC0-1.0, Unlicense, BlueOak-1.0.0. SDLC Studio phát hành theo Apache-2.0 (tệp `LICENSE`).
 
-Tổng: 322 thư viện (8 liên kết vào sản phẩm, 314 công cụ phát triển). Theo giấy phép: MIT: 270; Apache-2.0: 16; MPL-2.0: 12; ISC: 10; BSD-2-Clause: 7; BSD-3-Clause: 4; BlueOak-1.0.0: 2; Python-2.0: 1.
+Tổng: 389 thư viện (77 liên kết vào sản phẩm, 312 công cụ phát triển). Theo giấy phép: MIT: 337; Apache-2.0: 16; MPL-2.0: 12; ISC: 10; BSD-2-Clause: 7; BSD-3-Clause: 4; BlueOak-1.0.0: 2; Python-2.0: 1.
 
 ## 1. Thư viện liên kết vào sản phẩm
 
 | Tên | Phiên bản | Giấy phép |
 |---|---|---|
+| @types/debug | 4.1.13 | MIT |
+| @types/mdast | 4.0.4 | MIT |
+| @types/ms | 2.1.0 | MIT |
+| @types/unist | 3.0.3 | MIT |
 | ajv | 8.20.0 | MIT |
 | ajv-formats | 3.0.1 | MIT |
+| bail | 2.0.2 | MIT |
+| ccount | 2.0.1 | MIT |
+| character-entities | 2.0.2 | MIT |
 | commander | 14.0.3 | MIT |
+| debug | 4.4.3 | MIT |
+| decode-named-character-reference | 1.3.0 | MIT |
+| dequal | 2.0.3 | MIT |
+| devlop | 1.1.0 | MIT |
+| escape-string-regexp | 5.0.0 | MIT |
+| extend | 3.0.2 | MIT |
 | fast-deep-equal | 3.1.3 | MIT |
 | fast-uri | 3.1.9 | BSD-3-Clause |
+| is-plain-obj | 4.1.0 | MIT |
 | json-schema-traverse | 1.0.0 | MIT |
+| longest-streak | 3.1.0 | MIT |
+| markdown-table | 3.1.0 | MIT |
+| mdast-util-find-and-replace | 3.0.5 | MIT |
+| mdast-util-from-markdown | 2.1.0 | MIT |
+| mdast-util-gfm | 3.1.0 | MIT |
+| mdast-util-gfm-autolink-literal | 2.1.2 | MIT |
+| mdast-util-gfm-footnote | 2.1.0 | MIT |
+| mdast-util-gfm-strikethrough | 2.0.1 | MIT |
+| mdast-util-gfm-table | 2.0.1 | MIT |
+| mdast-util-gfm-task-list-item | 2.0.1 | MIT |
+| mdast-util-phrasing | 4.1.0 | MIT |
+| mdast-util-to-markdown | 2.2.5 | MIT |
+| mdast-util-to-string | 4.0.0 | MIT |
+| micromark | 4.0.3 | MIT |
+| micromark-core-commonmark | 2.0.4 | MIT |
+| micromark-extension-gfm | 3.0.0 | MIT |
+| micromark-extension-gfm-autolink-literal | 2.1.0 | MIT |
+| micromark-extension-gfm-footnote | 2.1.0 | MIT |
+| micromark-extension-gfm-strikethrough | 2.1.0 | MIT |
+| micromark-extension-gfm-table | 2.1.2 | MIT |
+| micromark-extension-gfm-tagfilter | 2.0.0 | MIT |
+| micromark-extension-gfm-task-list-item | 2.1.0 | MIT |
+| micromark-factory-destination | 2.0.1 | MIT |
+| micromark-factory-label | 2.0.1 | MIT |
+| micromark-factory-space | 2.1.0 | MIT |
+| micromark-factory-title | 2.0.1 | MIT |
+| micromark-factory-whitespace | 2.0.1 | MIT |
+| micromark-util-character | 2.1.1 | MIT |
+| micromark-util-chunked | 2.0.1 | MIT |
+| micromark-util-classify-character | 2.0.1 | MIT |
+| micromark-util-combine-extensions | 2.0.1 | MIT |
+| micromark-util-decode-numeric-character-reference | 2.0.2 | MIT |
+| micromark-util-decode-string | 2.0.1 | MIT |
+| micromark-util-edit-map | 1.0.0 | MIT |
+| micromark-util-encode | 2.0.1 | MIT |
+| micromark-util-html-tag-name | 2.0.1 | MIT |
+| micromark-util-normalize-identifier | 2.0.1 | MIT |
+| micromark-util-resolve-all | 2.0.1 | MIT |
+| micromark-util-sanitize-uri | 2.0.1 | MIT |
+| micromark-util-subtokenize | 2.1.0 | MIT |
+| micromark-util-symbol | 2.0.1 | MIT |
+| micromark-util-types | 2.0.3 | MIT |
+| ms | 2.1.3 | MIT |
+| remark-gfm | 4.0.1 | MIT |
+| remark-parse | 11.0.0 | MIT |
+| remark-stringify | 11.0.0 | MIT |
 | require-from-string | 2.0.2 | MIT |
+| trough | 2.2.0 | MIT |
+| unified | 11.0.5 | MIT |
+| unist-util-is | 6.0.1 | MIT |
+| unist-util-stringify-position | 4.0.0 | MIT |
+| unist-util-visit | 5.2.0 | MIT |
+| unist-util-visit-parents | 6.1.0 | MIT |
+| vfile | 6.0.3 | MIT |
+| vfile-message | 4.0.4 | MIT |
 | yaml | 2.9.1 | ISC |
+| zwitch | 2.0.4 | MIT |
 
 ## 2. Công cụ phát triển (không đóng gói cùng sản phẩm)
 
@@ -129,7 +198,6 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | data-view-byte-length | 1.0.2 | MIT |
 | data-view-byte-offset | 1.0.1 | MIT |
 | debug | 3.2.7 | MIT |
-| debug | 4.4.3 | MIT |
 | deep-is | 0.1.4 | MIT |
 | define-data-property | 1.1.4 | MIT |
 | define-properties | 1.2.1 | MIT |
@@ -251,7 +319,6 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | minimatch | 11.0.9 | BlueOak-1.0.0 |
 | minimatch | 3.1.5 | ISC |
 | minimist | 1.2.8 | MIT |
-| ms | 2.1.3 | MIT |
 | nanoid | 3.3.20 | MIT |
 | napi-postinstall | 0.3.8 | MIT |
 | napi-windows-process-start-time | 0.1.0 | MIT |
