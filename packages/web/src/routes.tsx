@@ -5,13 +5,21 @@
 import { Navigate, type RouteObject } from 'react-router';
 
 import { NotFound } from './screens/NotFound.js';
+import { ProjectCreate } from './screens/ProjectCreate.js';
 import { ProjectList } from './screens/ProjectList.js';
+import { ProjectOverview } from './screens/ProjectOverview.js';
+import { ProjectSettings } from './screens/ProjectSettings.js';
 import { Setup } from './screens/Setup.js';
+import { UsersRoles } from './screens/UsersRoles.js';
 
 /** Đường dẫn và màn hình tương ứng (cột SCR của bảng mục 5.16). */
 export const ROUTE_TABLE = [
   { path: '/setup', scr: 'SCR-01', element: <Setup /> },
   { path: '/projects', scr: 'SCR-02', element: <ProjectList /> },
+  { path: '/projects/new', scr: 'SCR-03', element: <ProjectCreate /> },
+  { path: '/p/:projectId', scr: 'SCR-04', element: <ProjectOverview /> },
+  { path: '/p/:projectId/settings', scr: 'SCR-05', element: <ProjectSettings /> },
+  { path: '/p/:projectId/settings/users', scr: 'SCR-19', element: <UsersRoles /> },
 ] as const;
 
 export const routes: RouteObject[] = [
