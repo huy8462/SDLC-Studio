@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | TSD-ADR |
-| Phiên bản | 0.2 |
-| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 thêm ADR-023 theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026 |
+| Phiên bản | 0.3 |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 thêm ADR-023 theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 ghi giấy phép Apache-2.0 đã chốt ở ADR-022 theo yêu cầu thay đổi số 5 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [TSD SDLC Studio](TSD-SDLC-Studio.md) bản 0.2 |
 | SRS nguồn | [SRS tổng quan](../SRS/SRS-SDLC-Studio-tong-quan.md) bản 0.2 và SRS-00 đến SRS-08 (đã ký 28/11/2026) |
@@ -15,6 +15,7 @@
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên gồm ADR-001 đến ADR-022 | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
 | 0.1 | 29/11/2026 | Bảng danh sách, ADR-023 | Thêm ADR-023 về kế hoạch triển khai chi tiết của giai đoạn 5. ADR-001 đến ADR-022 không đổi | Yêu cầu thay đổi số 3; SRS-05 bản 0.2 | 0.2 |
+| 0.2 | 29/11/2026 | ADR-022 (bối cảnh, quyết định) | Bỏ câu "chờ xác nhận, Open item 16": giấy phép Apache-2.0 đã chốt; tệp LICENSE đã có ở gốc repo | Yêu cầu thay đổi số 5; chủ sản phẩm chốt Apache-2.0 ngày 29/11/2026; TSK-001 | 0.3 |
 
 ## Cách đọc
 
@@ -289,8 +290,8 @@ Trong bản 0.1, mọi ADR ở trạng thái Đề xuất. Khi chủ sản phẩ
 | Mục | Nội dung |
 |---|---|
 | Trạng thái | Đề xuất |
-| Bối cảnh | Quyết định 5: mã nguồn mở toàn bộ. Open item 16: giấy phép cụ thể, khuyến nghị Apache-2.0. NFR-07: thành phần bên thứ ba chỉ dùng khi giấy phép cho phép. NFR-08: có tệp LICENSE. NFR-02: chỉ dữ liệu mẫu trong repo |
-| Quyết định | Phát hành mã nguồn, skill, template và bộ đề đánh giá theo Apache-2.0 (chờ xác nhận, Open item 16). Thư viện liên kết vào sản phẩm chỉ được mang một trong các giấy phép: MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0 (chỉ dùng nguyên bản, không sửa tệp nguồn của thư viện), CC0-1.0, Unlicense, BlueOak-1.0.0. Công cụ chạy như tiến trình ngoài và không đóng gói cùng sản phẩm (git, Claude Code, Semgrep, Gitleaks, k6, OWASP ZAP) được phép mang giấy phép khác, kể cả GPL, LGPL, AGPL và giấy phép thương mại; chúng được liệt kê riêng trong danh mục thành phần. Danh mục thành phần (tên, phiên bản, giấy phép) được sinh tự động từ tệp khóa phụ thuộc ở mỗi lần build; CI dừng khi có giấy phép ngoài danh sách. Trước mỗi bản phát hành, một bước CI quét repo tìm dữ liệu không phải dữ liệu mẫu theo danh sách mẫu nhận diện (NFR-02) |
+| Bối cảnh | Quyết định 5: mã nguồn mở toàn bộ. Open item 16: giấy phép cụ thể; chủ sản phẩm chốt Apache-2.0 ngày 29/11/2026 (Open item đã đóng). NFR-07: thành phần bên thứ ba chỉ dùng khi giấy phép cho phép. NFR-08: có tệp LICENSE. NFR-02: chỉ dữ liệu mẫu trong repo |
+| Quyết định | Phát hành mã nguồn, skill, template và bộ đề đánh giá theo Apache-2.0 (tệp LICENSE ở gốc repo). Thư viện liên kết vào sản phẩm chỉ được mang một trong các giấy phép: MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0 (chỉ dùng nguyên bản, không sửa tệp nguồn của thư viện), CC0-1.0, Unlicense, BlueOak-1.0.0. Công cụ chạy như tiến trình ngoài và không đóng gói cùng sản phẩm (git, Claude Code, Semgrep, Gitleaks, k6, OWASP ZAP) được phép mang giấy phép khác, kể cả GPL, LGPL, AGPL và giấy phép thương mại; chúng được liệt kê riêng trong danh mục thành phần. Danh mục thành phần (tên, phiên bản, giấy phép) được sinh tự động từ tệp khóa phụ thuộc ở mỗi lần build; CI dừng khi có giấy phép ngoài danh sách. Trước mỗi bản phát hành, một bước CI quét repo tìm dữ liệu không phải dữ liệu mẫu theo danh sách mẫu nhận diện (NFR-02) |
 | Phương án đã loại | MIT: ngắn hơn nhưng không có điều khoản cấp quyền sáng chế. AGPL-3.0: ngăn bên khác đóng mã khi cung cấp dịch vụ, nhưng cản trở việc dùng trong ngân hàng, là nhóm người dùng kế tiếp |
 | Hệ quả | Tệp NOTICE liệt kê thành phần Apache-2.0 và MPL-2.0. Claude Code không được đóng gói cùng; tài liệu cài đặt hướng dẫn người dùng tự cài |
 | NFR liên quan | NFR-02, NFR-07, NFR-08 |
