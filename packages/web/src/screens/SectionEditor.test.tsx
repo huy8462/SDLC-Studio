@@ -5,7 +5,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderScreen, SESSION } from '../test/render.js';
 import { DocumentView } from './DocumentView.js';
 
-vi.mock('../lib/mermaid-client.js', () => ({ renderMermaid: vi.fn(async () => '<svg></svg>') }));
+vi.mock('../lib/mermaid-client.js', () => ({
+  renderMermaid: vi.fn(async () => ({ svg: '<svg></svg>', css: '' })),
+}));
 
 afterEach(cleanup);
 

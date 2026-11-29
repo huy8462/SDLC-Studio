@@ -18,12 +18,12 @@ export function Mermaid({ code }: { readonly code: string }) {
     let cancelled = false;
     let release: () => void = () => undefined;
     renderMermaid(code)
-      .then((svg) => {
+      .then(({ svg, css }) => {
         const el = host.current;
         if (cancelled || !el) return;
         const safe = sanitizeSvg(svg);
         if (!safe) throw new Error('svg');
-        release = adoptCss(document, safe.css);
+        release = adoptCss(document, [css, safe.css].filter((c) => c.trim() !== '').join('\n'));
         safe.svg.setAttribute('role', 'img');
         safe.svg.setAttribute('aria-label', t('doc.diagram'));
         el.replaceChildren(document.importNode(safe.svg, true));

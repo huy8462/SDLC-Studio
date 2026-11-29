@@ -5,9 +5,12 @@
  * `Content-Security-Policy: default-src 'self'` nên chặn các thao tác đó. Vì vậy sơ đồ được vẽ trong
  * khung ẩn cùng nguồn này, là trang duy nhất mà máy chủ cho phép kiểu nội tuyến (`style-src 'self'
  * 'unsafe-inline'`; script vẫn chỉ từ chính máy chủ). Khung chỉ nhận tin từ trang cha cùng nguồn và
- * trả chuỗi SVG; trang cha làm sạch SVG trước khi gắn (`sanitizeSvg`).
+ * trả chuỗi SVG đã tách kiểu dáng (`extractStyles`) cùng CSS; trang cha làm sạch SVG trước khi gắn
+ * (`sanitizeSvg`).
  */
 import mermaid from 'mermaid';
+
+import { extractStyles } from './lib/svg-safe.js';
 
 export const FRAME_MESSAGE = 'sdlc-mermaid';
 
@@ -31,7 +34,15 @@ window.addEventListener('message', (e: MessageEvent) => {
   seq += 1;
   mermaid
     .render(`mmd${seq}`, data.code)
-    .then(({ svg }) => window.parent.postMessage({ type: FRAME_MESSAGE, id, svg }, location.origin))
+    .then(({ svg }) => {
+      // Tách kiểu dáng ở đây để trang chính không phải phân tích thuộc tính `style` (CSP).
+      const out = extractStyles(svg);
+      if (!out) throw new Error('svg');
+      window.parent.postMessage(
+        { type: FRAME_MESSAGE, id, svg: out.markup, css: out.css },
+        location.origin,
+      );
+    })
     .catch(() => {
       document.getElementById(`dmmd${seq}`)?.remove();
       window.parent.postMessage({ type: FRAME_MESSAGE, id, error: true }, location.origin);

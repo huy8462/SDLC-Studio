@@ -1,7 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { createTempRepo } from '../git/temp-repo.js';
-import { checkTrace } from './check.js';
+import { checkTrace, createReportMemo } from './check.js';
+import type { LoadStats } from '../docstore/index.js';
 import { createFixtureRepo } from './fixture-repo.js';
 import { violationCounts } from './summary.js';
 
@@ -149,5 +150,34 @@ describe('liên kết khai báo ở dòng của mã tầng trên (chiều xuốn
     } finally {
       t.dispose();
     }
+  });
+});
+
+describe('bộ nhớ kết quả theo commit (NFR-09)', () => {
+  let clean: Awaited<ReturnType<typeof createFixtureRepo>>;
+  let broken: Awaited<ReturnType<typeof createFixtureRepo>>;
+  beforeAll(async () => {
+    clean = await createFixtureRepo('clean');
+    broken = await createFixtureRepo('broken');
+  });
+  afterAll(() => {
+    clean.dispose();
+    broken.dispose();
+  });
+
+  it('bộ nhớ theo commit: lần gọi sau cùng commit không dựng lại chỉ mục (NFR-09)', async () => {
+    const reports = createReportMemo(1);
+    const stats: LoadStats = { parsed: 0, cached: 0 };
+    const first = await checkTrace({ repo: clean.repo, commit: 'HEAD' }, { reports, stats });
+    const parsed = stats.parsed;
+    expect(parsed).toBeGreaterThan(0);
+    const again = await checkTrace({ repo: clean.repo, commit: clean.head }, { reports, stats });
+    expect(stats.parsed).toBe(parsed);
+    expect(again.ok && first.ok && again.value).toBe(first.ok && first.value);
+    // Giữ tối đa 1 kết quả: commit khác đẩy kết quả cũ ra.
+    await checkTrace({ repo: broken.repo, commit: 'HEAD' }, { reports, stats });
+    const after = stats.parsed;
+    await checkTrace({ repo: clean.repo, commit: 'HEAD' }, { reports, stats });
+    expect(stats.parsed).toBeGreaterThan(after);
   });
 });

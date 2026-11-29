@@ -129,12 +129,46 @@ export function reportOf(index: Index): TraceReport {
 }
 
 /**
+ * Bộ nhớ kết quả kiểm tra theo commit trong một tiến trình (máy chủ web). Kết quả của một commit
+ * không đổi nên mở lại tổng quan hay tài liệu ở cùng commit không phải dựng lại chỉ mục (NFR-09).
+ * Nơi giữ bộ nhớ phải luôn gọi với cùng `loaders` và `sourceLanguage`.
+ */
+export interface ReportMemo {
+  get(key: string): TraceReport | undefined;
+  set(key: string, report: TraceReport): void;
+}
+
+/** Bộ nhớ giữ tối đa `limit` kết quả gần nhất. */
+export function createReportMemo(limit = 4): ReportMemo {
+  const map = new Map<string, TraceReport>();
+  return {
+    get(key) {
+      const hit = map.get(key);
+      if (hit !== undefined) {
+        map.delete(key);
+        map.set(key, hit);
+      }
+      return hit;
+    },
+    set(key, report) {
+      map.delete(key);
+      map.set(key, report);
+      while (map.size > limit) map.delete(map.keys().next().value as string);
+    },
+  };
+}
+
+export interface CheckOptions extends BuildOptions {
+  readonly reports?: ReportMemo;
+}
+
+/**
  * Kiểm tra truy vết của một commit (API-03). `snap.commit` nhận cả tên tham chiếu (`HEAD`, tên
  * nhánh); kết quả luôn ghi mã commit đầy đủ. Commit không có thì SYS-03.
  */
 export async function checkTrace(
   snap: Snapshot,
-  options: BuildOptions = {},
+  options: CheckOptions = {},
 ): Promise<Result<TraceReport>> {
   const resolved = await git(snap.repo.root, [
     'rev-parse',
@@ -144,6 +178,12 @@ export async function checkTrace(
   ]);
   if (!resolved.ok) return err('SYS-03', { commit: snap.commit }, resolved.error.cause);
   const commit = resolved.value.toString('utf8').trim();
+  const key = `${snap.repo.root}\0${commit}`;
+  const memo = options.reports?.get(key);
+  if (memo !== undefined) return ok(memo);
   const index = await buildIndex({ repo: snap.repo, commit }, options);
-  return index.ok ? ok(reportOf(index.value)) : index;
+  if (!index.ok) return index;
+  const report = reportOf(index.value);
+  options.reports?.set(key, report);
+  return ok(report);
 }

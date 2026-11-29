@@ -31,9 +31,20 @@ số đo chỉ để tham khảo).
 
 ### Máy chủ sản phẩm (Windows)
 
-Đo trong bước kiểm thử cuối Pha 0 (TSK-033); kết quả ghi vào đây khi chạy.
+Đo trong bước kiểm thử cuối Pha 0 (TSK-033), 29/11/2026. Máy Windows của chủ sản phẩm, Node.js
+24.21, git 2.55.
+
+| Phép đo | P50 | P95 | Ngưỡng | Kết quả |
+|---|---|---|---|---|
+| Dựng lại toàn bộ chỉ mục và kiểm tra | 2,16 giây | 2,69 giây | 10,00 giây | Đạt |
+| Sau một lần lưu (bộ đệm ấm, 1 tệp đổi) | 1,10 giây | 1,18 giây | 2,00 giây | Đạt |
+| Cả lệnh `sdlc check` | 7,21 giây | 8,89 giây | 30,00 giây | Đạt |
+
+Trên Windows mỗi lệnh git chậm hơn nhiều so với Linux nên số đo cao hơn máy đám mây 5 đến 10 lần,
+nhưng vẫn dưới ngưỡng ít nhất 1,7 lần (phép đo sau một lần lưu sát ngưỡng nhất).
 
 ## Kết luận
 
-Cả ba P95 thấp hơn ngưỡng hơn 10 lần trên máy đám mây. Không cần mở ADR thay ADR-004 (repo git là nguồn
-duy nhất, chỉ mục dựng lại được, không dùng cơ sở dữ liệu) nếu số đo trên máy chủ sản phẩm cũng đạt.
+Cả ba P95 đạt trên cả hai máy. Không cần mở ADR thay ADR-004 (repo git là nguồn duy nhất, chỉ mục
+dựng lại được, không dùng cơ sở dữ liệu). Phép đo sau một lần lưu trên Windows (P95 1,18 giây, ngưỡng
+2 giây) là chỗ cần theo dõi ở Pha 1 khi repo lớn dần.

@@ -49,6 +49,39 @@ export function sanitizeSvg(markup: string, doc: Document = document): SafeSvg |
   return { svg: root as unknown as SVGSVGElement, css: css.join('\n') };
 }
 
+export interface ExtractedSvg {
+  /** SVG không còn thẻ `<style>`, thuộc tính `style` đổi thành `data-sdlc-style`. */
+  readonly markup: string;
+  /** CSS của các thẻ `<style>` đã bỏ. */
+  readonly css: string;
+}
+
+/**
+ * Tách kiểu dáng khỏi SVG ngay trong khung vẽ, trang duy nhất được phép kiểu nội tuyến. Trang
+ * chính chỉ phân tích chuỗi đã tách: Chromium từ bản 159 áp CSP của trang cho cả tài liệu dựng bằng
+ * `DOMParser`, nên phân tích SVG còn thuộc tính `style` ở trang chính sinh vi phạm CSP.
+ */
+export function extractStyles(markup: string, doc: Document = document): ExtractedSvg | undefined {
+  const win = doc.defaultView ?? window;
+  const parsed = new win.DOMParser().parseFromString(markup, 'image/svg+xml');
+  const root = parsed.documentElement;
+  if (root.nodeName.toLowerCase() !== 'svg' || parsed.getElementsByTagName('parsererror').length) {
+    return undefined;
+  }
+  const css: string[] = [];
+  for (const el of [...root.querySelectorAll('style')]) {
+    css.push(el.textContent ?? '');
+    el.remove();
+  }
+  for (const el of [root, ...root.querySelectorAll('[style]')]) {
+    const style = el.getAttribute('style');
+    if (style === null) continue;
+    el.setAttribute(STYLE_DATA_ATTR, style);
+    el.removeAttribute('style');
+  }
+  return { markup: new win.XMLSerializer().serializeToString(root), css: css.join('\n') };
+}
+
 /** Gán lại kiểu dáng nội dòng đã tách, qua CSSOM (được phép dưới CSP). */
 export function restoreInlineStyles(host: Element): void {
   for (const el of host.querySelectorAll(`[${STYLE_DATA_ATTR}]`)) {

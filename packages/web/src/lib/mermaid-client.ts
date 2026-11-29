@@ -5,8 +5,14 @@
 const MESSAGE = 'sdlc-mermaid';
 export const FRAME_PATH = '/mermaid-frame.html';
 
+/** SVG nhận từ khung vẽ: đã tách kiểu dáng, chưa làm sạch; `css` là CSS của các thẻ `<style>`. */
+export interface RenderedSvg {
+  readonly svg: string;
+  readonly css: string;
+}
+
 interface Pending {
-  resolve: (svg: string) => void;
+  resolve: (out: RenderedSvg) => void;
   reject: (e: Error) => void;
 }
 
@@ -25,7 +31,13 @@ function ensureFrame(): Promise<Window> {
     const timer = setTimeout(() => reject(new Error('khung vẽ không phản hồi')), 30_000);
     window.addEventListener('message', (e: MessageEvent) => {
       if (e.origin !== location.origin || e.source !== el.contentWindow) return;
-      const d = e.data as { type?: string; ready?: boolean; id?: string; svg?: string };
+      const d = e.data as {
+        type?: string;
+        ready?: boolean;
+        id?: string;
+        svg?: string;
+        css?: string;
+      };
       if (d.type !== MESSAGE) return;
       if (d.ready && el.contentWindow) {
         clearTimeout(timer);
@@ -35,7 +47,7 @@ function ensureFrame(): Promise<Window> {
       const p = d.id === undefined ? undefined : pending.get(d.id);
       if (!p || d.id === undefined) return;
       pending.delete(d.id);
-      if (typeof d.svg === 'string') p.resolve(d.svg);
+      if (typeof d.svg === 'string') p.resolve({ svg: d.svg, css: d.css ?? '' });
       else p.reject(new Error('không vẽ được sơ đồ'));
     });
     document.body.appendChild(el);
@@ -43,12 +55,12 @@ function ensureFrame(): Promise<Window> {
   return frame;
 }
 
-/** Vẽ một sơ đồ; trả chuỗi SVG chưa làm sạch. */
-export async function renderMermaid(code: string): Promise<string> {
+/** Vẽ một sơ đồ; trả SVG đã tách kiểu dáng, chưa làm sạch. */
+export async function renderMermaid(code: string): Promise<RenderedSvg> {
   const win = await ensureFrame();
   next += 1;
   const id = String(next);
-  return new Promise<string>((resolve, reject) => {
+  return new Promise<RenderedSvg>((resolve, reject) => {
     pending.set(id, { resolve, reject });
     win.postMessage({ type: MESSAGE, id, code }, location.origin);
   });

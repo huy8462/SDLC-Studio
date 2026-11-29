@@ -28,8 +28,10 @@ import { err, ok, type Result } from '../kernel/index.js';
 import {
   checkTrace,
   createDiskCache,
+  createReportMemo,
   violationCounts,
   type BuildOptions,
+  type ReportMemo,
   type TraceReport,
   type Violation,
 } from '../trace/index.js';
@@ -40,12 +42,23 @@ import type { Actor } from './model.js';
 /** Bộ nạp mã của gói giai đoạn mà nơi gọi truyền vào, như của `sdlc check`. */
 export type TraceOptions = Pick<BuildOptions, 'loaders'>;
 
-/** Bộ đệm phân tích tệp nguồn của dự án trong thư mục dữ liệu (mục 4.7 của DDD tổng quan). */
+const memos = new Map<string, ReportMemo>();
+
+/**
+ * Bộ đệm phân tích tệp nguồn của dự án trong thư mục dữ liệu (mục 4.7 của DDD tổng quan), cộng bộ
+ * nhớ kết quả kiểm tra theo commit của dự án trong tiến trình.
+ */
 export function projectCache(
   ctx: Pick<ProjectContext, 'paths'>,
   opened: Pick<OpenedProject, 'ref'>,
-): LoadOptions {
-  return { cache: createDiskCache(join(ctx.paths.cacheDir, opened.ref.code)) };
+): LoadOptions & { readonly reports: ReportMemo } {
+  const dir = join(ctx.paths.cacheDir, opened.ref.code);
+  let reports = memos.get(dir);
+  if (reports === undefined) {
+    reports = createReportMemo();
+    memos.set(dir, reports);
+  }
+  return { cache: createDiskCache(dir), reports };
 }
 
 function author(actor: Actor): Author {
