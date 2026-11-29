@@ -33,20 +33,31 @@ các lệnh khác chạy bình thường). Cài gói `.tgz` vào một thư mụ
 
 ## 3. Kết quả trên máy chủ sản phẩm (Windows)
 
-Ghi ở bước kiểm thử cuối pha trên máy của chủ sản phẩm.
+Máy Windows của chủ sản phẩm, 30/11/2026 (giờ Việt Nam), Node.js 24.21, npm 11.19, git 2.55, Claude
+Code 2.1.332, Edge 158, Playwright 1.63 (Chromium 159). Mã nguồn chép vào `C:\SDLC Studio` (không phải
+repo git), chạy 4 lần; mỗi lần sửa lỗi lộ ra rồi chạy lại phần liên quan. Bảng ghi kết quả lần cuối.
 
 | Kiểm tra | Lệnh, cách làm | Kết quả |
 |---|---|---|
-| Cài gói, `sdlc --version` | | |
-| `sdlc doctor` | | |
-| `sdlc serve`, tạo dự án SDLC-Studio trên web | | |
-| `sdlc check` trên repo SDLC-Studio | | |
-| `sdlc eval` | | |
-| Hiệu năng (`node tools/dev/bench-trace.mjs 10`) | | |
-| Kiểm thử giao diện (`npm run e2e`, Chromium và Edge) | | |
-| Tiêu chí 1, 2, 7 | | |
+| Cài gói, `sdlc --version` | `npm run package`, `npm install -g --prefix <thư mục trống> sdlc-studio-0.1.0.tgz` | Đạt: 339 tệp, 1,4 MB; 165 gói; in 0.1.0 |
+| `sdlc doctor` | | Đạt mọi mục bắt buộc |
+| `sdlc serve`, tạo dự án SDLC-Studio trên web | Thiết lập lần đầu, tạo dự án mã SDLC trỏ tới bản git của repo | Đạt: trang 200, API không phiên 401; tổng quan khớp `sdlc check` |
+| `sdlc check` trên repo SDLC-Studio | Bản git của repo trong `%TEMP%` | Đạt: 0 vi phạm, mã thoát 0 |
+| `sdlc eval` | Bộ đề đi kèm | Đạt: 3 trên 3, 100,0 %; `skillVersions` có `s2`. Repo mẫu: 3 vi phạm, mã thoát 1 |
+| Build, lint, test | `npm run build`, `npm run lint`, `npm test` | Đạt: 80 tệp, 730 test đạt, 3 bỏ qua |
+| Hiệu năng truy vết (`node tools/dev/bench-trace.mjs 10`) | | Đạt: P95 2,69 / 1,18 / 8,89 giây (ngưỡng 10 / 2 / 30) |
+| Hiệu năng màn hình xem (NFR-09, `E2E_PERF=1`, Chromium, 20 lần) | `perf.spec.ts` | Tổng quan 1,06 giây đạt; SRS-00 1,87 giây đạt; DDD-00 2,26 giây vượt ngưỡng 2 giây (điểm 29 của CR số 12) |
+| Kiểm thử giao diện (`npm run e2e`, Chromium và Edge) | | Đạt: mỗi trình duyệt 10 đạt, 1 bỏ qua (đo hiệu năng), 0 vi phạm CSP |
+| Tiêu chí 1, 2, 7 | | 1 đạt; 2 đạt; 7 một phần như máy đám mây |
+
+Lỗi lộ ra khi test trên Windows và đã sửa: `pack.mjs` hỏng khi đường dẫn có dấu cách; tệp kiểu API
+của giao diện chưa sinh lại; Prettier quét thư mục riêng `git/`; kiểm thử giao diện cần thư mục mã
+nguồn là repo git; trang tổng quan không dùng bộ đệm; Chromium 159 báo 1.226 vi phạm CSP khi vẽ sơ đồ;
+mỗi lần mở trang chạy khoảng 45 lệnh git (nay khoảng 12).
 
 ## 4. Việc còn lại sau Pha 0
 
 - Thử kết nối bằng khóa API khi chủ sản phẩm có khóa (tiêu chí 7, phần khóa API).
 - Kết quả quét bí mật của CI sau lần đẩy cuối pha (tiêu chí 7, phần quét).
+- NFR-09 với DDD-00 trên Windows (2,26 giây so với ngưỡng 2 giây): giảm tiếp số lệnh git mỗi yêu cầu ở
+  Pha 1, chốt ngưỡng và máy tham chiếu ở Open item 25.

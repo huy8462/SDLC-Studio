@@ -43,8 +43,23 @@ số đo chỉ để tham khảo).
 Trên Windows mỗi lệnh git chậm hơn nhiều so với Linux nên số đo cao hơn máy đám mây 5 đến 10 lần,
 nhưng vẫn dưới ngưỡng ít nhất 1,7 lần (phép đo sau một lần lưu sát ngưỡng nhất).
 
+### Màn hình xem (NFR-09)
+
+`E2E_PERF=1 npx playwright test -c packages/web/e2e/playwright.config.ts perf.spec.ts`: mở mỗi trang 21
+lần trên Chromium, bỏ lần đầu (làm nóng bộ đệm), lấy P95 của 20 lần; repo SDLC-Studio.
+
+| Trang | Máy đám mây | Windows của chủ sản phẩm | Ngưỡng | Kết quả trên Windows |
+|---|---|---|---|---|
+| Tổng quan dự án (SCR-04) | 0,15 giây | 1,06 giây | 2 giây | Đạt |
+| SRS-00 (SCR-07) | 0,43 giây | 1,87 giây | 2 giây | Đạt, sát ngưỡng |
+| DDD-00 (SCR-07) | 0,60 giây | 2,26 giây | 2 giây | Vượt 0,26 giây |
+
+Trên Windows mỗi lệnh git tốn nhiều thời gian; mỗi lần mở trang đã giảm từ khoảng 45 xuống khoảng 12
+lệnh git (nhớ kết quả kiểm tra theo commit, nhớ commit gần nhất của từng tệp, mở repo bằng một lệnh,
+nhớ tệp cấu hình nhỏ). Phần còn lại là mở dự án ở mỗi yêu cầu; đề xuất xử lý ở Pha 1.
+
 ## Kết luận
 
-Cả ba P95 đạt trên cả hai máy. Không cần mở ADR thay ADR-004 (repo git là nguồn duy nhất, chỉ mục
+Ba P95 của kiểm tra truy vết đạt trên cả hai máy. Không cần mở ADR thay ADR-004 (repo git là nguồn duy nhất, chỉ mục
 dựng lại được, không dùng cơ sở dữ liệu). Phép đo sau một lần lưu trên Windows (P95 1,18 giây, ngưỡng
-2 giây) là chỗ cần theo dõi ở Pha 1 khi repo lớn dần.
+2 giây) và trang DDD-00 trên Windows là hai chỗ cần xử lý, theo dõi ở Pha 1.

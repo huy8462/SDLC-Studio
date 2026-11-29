@@ -16,7 +16,7 @@ Các điểm dưới đây là chỗ mã phải đi khác tài liệu đã ký. 
 | STT | TSK | Chỗ sửa | Trước | Sau | Lý do |
 |---|---|---|---|---|---|
 | 1 | 022 | `DocumentView`, mục 5.1 của DDD-00 | `getDocumentView` trả HTML đã dựng từng mục, nhưng lược đồ không có trường nội dung | Thêm `DocumentView.source` (nguyên văn tệp); giao diện dựng Markdown bằng `react-markdown` với `remark-gfm`, không hiện HTML thô | Kế hoạch TSK-023 dựng Markdown phía trình duyệt bằng cùng bộ remark; lược đồ cũ không có chỗ trả nội dung |
-| 2 | 023 | Mục 5.16 của DDD-00; mục 7 của DDD tổng quan | Không nói cách vẽ sơ đồ dưới CSP | Sơ đồ vẽ trong khung ẩn `/mermaid-frame.html`; riêng trang này nhận `style-src 'self' 'unsafe-inline'`; SVG trả về được làm sạch; trang chính giữ nguyên CSP | `mermaid` chèn `<style>` khi đo chữ; trang chính bị chặn 1.871 lần mỗi lần mở DDD-00 |
+| 2 | 023 | Mục 5.16 của DDD-00; mục 7 của DDD tổng quan | Không nói cách vẽ sơ đồ dưới CSP | Sơ đồ vẽ trong khung ẩn `/mermaid-frame.html`; riêng trang này nhận `style-src 'self' 'unsafe-inline'`; khung tách thẻ `<style>` và thuộc tính `style` trước khi gửi SVG; SVG trả về được làm sạch; trang chính giữ nguyên CSP | `mermaid` chèn `<style>` khi đo chữ; trang chính bị chặn 1.871 lần mỗi lần mở DDD-00. Test trên Windows cho thấy Chromium 159 áp CSP cho cả tài liệu `DOMParser` (1.226 vi phạm) nên bước tách kiểu dáng chuyển vào khung |
 | 3 | 025 | Sơ đồ UC-7.1, mục 5.7 | `SecretStore.set(khóa)` rồi mới `testConnection` | Kiểm tra kết nối với khóa mới truyền qua biến môi trường trước; không đạt thì không ghi gì (kho bí mật, `config.yaml`, lưu vết); đạt mới ghi | Khóa sai không bị ghi đè lên khóa đúng đang dùng |
 | 4 | 025 | Danh sách biến môi trường, mục 5.7 | `PATH`, `HOME`, `USERPROFILE`, `APPDATA`, `LANG`, `TMP`, `TEMP`, biến proxy | Thêm `NODE_EXTRA_CA_CERTS`, `SSL_CERT_FILE` (chứng chỉ của proxy) và `CLAUDE_CONFIG_DIR` (thư mục Claude Code giữ phiên thuê bao); biến proxy nhận cả chữ thường | Sau proxy có chứng chỉ riêng, thiếu hai biến đầu thì Claude Code không kết nối được; thiếu biến cuối thì người dùng đặt thư mục cấu hình riêng mất phiên đăng nhập |
 | 5 | 025, 026 | `saveConnection`, `testConnection` (mục 5.7, mục 6, `openapi.yaml`) | `saveConnection` trả ERR-AIC-02, 03, 05; `testConnection` trả ERR-AIC-01, 02, 03, 05 | `saveConnection` trả ERR-AIC-01 đến 05 (thêm 01 khi không tìm thấy `claude`, 04 khi không có mô hình đầu tiên) và SYS-02 kèm tên trường; `testConnection` trả 200 với `ConnectionTestResult` cho mọi kết quả, chỉ lỗi ERR-AIC-01 (chưa cấu hình) và ERR-AIC-04 | `ConnectionTestResult.outcome` đã chứa kết quả không đạt và SCR-20 hiện kết quả đó; mô hình sai không có giá trị `outcome` tương ứng |
@@ -49,7 +49,13 @@ Các điểm dưới đây là chỗ mã phải đi khác tài liệu đã ký. 
 | 27 | Bố cục gói npm | Các gói của workspace nằm trong `node_modules/@sdlc-studio/` của gói chính (bundleDependencies); mã đã build tìm `openapi.yaml`, bộ đề bằng `findUp`. Kết quả `sdlc eval` ghi vào `evals/results` của bản cài |
 | 28 | Phiên bản | Bản đóng Pha 0 là 0.1.0 |
 
-## 3. Thư viện mới
+## 3. Điểm còn mở sau test trên máy chủ sản phẩm
+
+| STT | Điểm | Số đo | Đề xuất |
+|---|---|---|---|
+| 29 | NFR-09 (P95 tối đa 2 giây cho màn hình xem; ngưỡng và máy tham chiếu còn chờ xác nhận ở Open item 25) trên máy Windows của chủ sản phẩm, repo SDLC-Studio, 20 lần mỗi trang | Tổng quan dự án 1,06 giây, đạt. SRS-00 1,87 giây, đạt sát ngưỡng. DDD-00 2,26 giây, vượt 0,26 giây. Trên máy đám mây cả ba dưới 0,7 giây | Chấp nhận đóng Pha 0 với số đo này; Pha 1 thêm việc giảm số lệnh git mỗi yêu cầu (gộp việc mở dự án, nhớ cấu hình theo commit) và đo lại; chốt ngưỡng, máy tham chiếu ở Open item 25 |
+
+## 4. Thư viện mới
 
 | Thư viện | Phiên bản | Giấy phép | Ghi chú |
 |---|---|---|---|
@@ -60,7 +66,7 @@ Các điểm dưới đây là chỗ mã phải đi khác tài liệu đã ký. 
 
 `npm run licenses -- --check`: 726 thư viện, 0 vi phạm.
 
-## 4. Phân tích tác động
+## 5. Phân tích tác động
 
 | Lớp | Kết quả |
 |---|---|
@@ -71,11 +77,11 @@ Các điểm dưới đây là chỗ mã phải đi khác tài liệu đã ký. 
 | Kế hoạch triển khai | Không thêm, bớt TSK; `tools/plan/gen.py --check` đạt |
 | Giao diện | Điểm 7 thay nút bằng hướng dẫn. Prototype SCR-20 và `strings.json` sửa ở lần cập nhật giai đoạn 4 kế tiếp |
 
-## 5. Tài liệu đã cập nhật
+## 6. Tài liệu đã cập nhật
 
 | Tài liệu | Chỗ sửa | Phiên bản |
 |---|---|---|
-| DDD-00 | Mục 3.2 (sinh), 5.1, 5.7, 5.9, 5.12, 5.16, 5.17, mục 6 (sinh), sơ đồ UC-7.1 | 0.7 lên 0.8 |
+| DDD-00 | Mục 3.2 (sinh), 5.1, 5.7, 5.9, 5.12, 5.16 (gồm bước tách kiểu dáng trong khung vẽ), 5.17, mục 6 (sinh), sơ đồ UC-7.1 | 0.7 lên 0.8 |
 | DDD tổng quan | Mục 7, dòng tệp tĩnh | 0.7 lên 0.8 |
 | DDD-02 | Mục 2.1, 2.2 | 0.1 lên 0.2 |
 | TSD | Mục 7.1, 9.2, Open item 55 | 0.7 lên 0.8 |
