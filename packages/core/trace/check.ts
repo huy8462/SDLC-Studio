@@ -79,13 +79,19 @@ export function findViolations(index: Index): Violation[] {
     });
   }
 
-  // CHK-COR-04: mã còn hiệu lực của tầng có liên kết lên bắt buộc mà không có liên kết nào tới
-  // loại cho phép. Xét trên bản ngôn ngữ gốc; mã sai định dạng đã bị báo ở CHK-COR-01.
+  // CHK-COR-04: mã còn hiệu lực của tầng có liên kết lên bắt buộc mà không có liên kết nào với
+  // loại cho phép. Liên kết được khai báo ở một trong hai đầu: dòng của mã tầng dưới dẫn mã tầng
+  // trên (chiều lên), hoặc dòng của mã tầng trên dẫn mã tầng dưới (chiều xuống); cả hai đều nối
+  // hai mã. Xét trên bản ngôn ngữ gốc; mã sai định dạng đã bị báo ở CHK-COR-01.
   const linked = new Map<string, Set<string>>();
+  const connect = (code: string, other: string): void => {
+    let kinds = linked.get(code);
+    if (!kinds) linked.set(code, (kinds = new Set()));
+    kinds.add(kindPrefixOf(other));
+  };
   for (const link of index.links) {
-    let kinds = linked.get(link.from);
-    if (!kinds) linked.set(link.from, (kinds = new Set()));
-    kinds.add(kindPrefixOf(link.to));
+    connect(link.from, link.to);
+    connect(link.to, link.from);
   }
   for (const c of first.values()) {
     if (c.language !== index.sourceLanguage || c.status !== 'active' || malformed.has(c)) continue;

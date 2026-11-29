@@ -1,8 +1,8 @@
 /**
  * Tỷ lệ phủ giữa hai tầng theo BR-COR-21 (FR-TRC-02; mục 5.3 của DDD-00).
  *
- * B là số mã còn hiệu lực của tầng trên trong phạm vi; A là số mã trong B có ít nhất một mã tầng
- * dưới liên kết tới. Tỷ lệ = A ÷ B × 100, cắt bỏ tới 1 chữ số thập phân, không làm tròn lên.
+ * B là số mã còn hiệu lực của tầng trên trong phạm vi; A là số mã trong B có ít nhất một liên kết
+ * với một mã tầng dưới. Tỷ lệ = A ÷ B × 100, cắt bỏ tới 1 chữ số thập phân, không làm tròn lên.
  * B = 0 thì không có tỷ lệ ("Không áp dụng").
  */
 import { kindPrefixOf } from '../docstore/index.js';
@@ -66,10 +66,15 @@ export function coverage(
       )
       .map((c) => c.code),
   );
+  // Liên kết nối hai mã dù được khai báo ở dòng của mã tầng dưới (chiều lên) hay ở dòng của mã
+  // tầng trên (chiều xuống).
   const covered = new Set<string>();
+  const pair = (up: string, low: string): void => {
+    if (uppers.has(up) && active.has(low) && lower.includes(kindPrefixOf(low))) covered.add(up);
+  };
   for (const link of index.links) {
-    if (!uppers.has(link.to) || !active.has(link.from)) continue;
-    if (lower.includes(kindPrefixOf(link.from))) covered.add(link.to);
+    pair(link.to, link.from);
+    pair(link.from, link.to);
   }
   const percent = truncate1(covered.size, uppers.size);
   return {

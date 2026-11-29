@@ -118,3 +118,36 @@ describe('checkTrace (FR-TRC-02, FR-TRC-03)', () => {
     }
   });
 });
+
+describe('liên kết khai báo ở dòng của mã tầng trên (chiều xuống)', () => {
+  it('BR được FR dẫn tới không bị báo mồ côi và được tính vào tỷ lệ phủ FR, BR', async () => {
+    const t = await createTempRepo();
+    try {
+      const head = await t.write({
+        'docs/SRS/srs-01.vi.md':
+          '---\nsdlc: 1\nid: SRS-01\ntype: SRS\nstage: 2\ntitle: T\nlanguage: vi\nversion: "0.1"\n---\n# T\n\n' +
+          '<!-- sdlc:table declares=BRQ -->\n| Mã | Yêu cầu |\n|---|---|\n| BRQ-01 | Gốc |\n\n' +
+          '<!-- sdlc:table declares=FR -->\n| Mã | Yêu cầu | Nguồn |\n|---|---|---|\n' +
+          '| FR-PRJ-01 | Tạo dự án theo BR-PRJ-01 | BRQ-01 |\n\n' +
+          '<!-- sdlc:table declares=BR -->\n| Mã | Quy tắc |\n|---|---|\n' +
+          '| BR-PRJ-01 | Tên duy nhất |\n| BR-PRJ-02 | Không ai dẫn tới |\n',
+      });
+      const report = await checkTrace({ repo: t.repo, commit: head });
+      if (!report.ok) throw new Error(report.error.code);
+      // BRQ-01 không có BO: mồ côi. BR-PRJ-02 không nối với FR nào: mồ côi. BR-PRJ-01 thì không.
+      expect(report.value.violations.map((v) => [v.kind, v.code])).toEqual([
+        ['orphan', 'BRQ-01'],
+        ['orphan', 'BR-PRJ-02'],
+      ]);
+      expect(report.value.coverage.find((c) => c.upper === 'FR' && c.lower === 'BR')).toEqual({
+        upper: 'FR',
+        lower: 'BR',
+        total: 1,
+        covered: 1,
+        percent: '100.0',
+      });
+    } finally {
+      t.dispose();
+    }
+  });
+});
