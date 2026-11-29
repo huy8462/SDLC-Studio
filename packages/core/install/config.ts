@@ -34,10 +34,14 @@ export const DEFAULT_SERVER_PORT = 4680;
 
 export type UiLanguage = 'vi' | 'en';
 
-/** Người dùng cục bộ (cùng thuộc tính với thực thể `User` của DDD-00, tạo ở SCR-01). */
+/**
+ * Người dùng cục bộ (cùng thuộc tính với thực thể `User` của DDD-00, tạo ở SCR-01). `email` là đề
+ * xuất của yêu cầu thay đổi số 10.
+ */
 export interface LocalUser {
   readonly id: string;
   readonly displayName: string;
+  readonly email?: string;
   readonly uiLanguage: UiLanguage;
 }
 
@@ -80,6 +84,7 @@ export const INSTALL_CONFIG_SCHEMA = {
       properties: {
         id: { type: 'string', pattern: '^[a-z0-9-]{3,40}$' },
         displayName: { type: 'string', minLength: 1, maxLength: 100 },
+        email: { type: 'string', minLength: 3, maxLength: 254, pattern: '^[^\\s<>@]+@[^\\s<>@]+$' },
         uiLanguage: { enum: ['vi', 'en'] },
       },
     },
