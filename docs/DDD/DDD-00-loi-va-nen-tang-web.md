@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-00 |
-| Phiên bản | 0.1 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026 |
+| Phiên bản | 0.2 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
-| Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.md) bản 0.1 |
+| Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.md) bản 0.3 |
 | SRS nguồn | [SRS-00](../SRS/SRS-00-loi-va-nen-tang-web.md), đã ký 28/11/2026 |
 | Thành phần | CMP-01 đến CMP-20 |
 
@@ -15,6 +15,7 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
+| 0.1 | 29/11/2026 | Mục giao diện web (CMP-16) | Thư viện thành phần giao diện Mantine đã được chủ sản phẩm xác nhận (đóng Open item 54); giao diện web xử lý lỗi tải dữ liệu bằng ERR-PRJ-06 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.2 |
 
 ## 1. Phạm vi
 
@@ -1201,7 +1202,7 @@ Fastify với ba phần cắm: kiểm lược đồ từ `openapi.yaml` (`fastif
 
 ### 5.16. CMP-16 Giao diện web
 
-React với Vite; định tuyến bằng React Router; dữ liệu máy chủ qua TanStack Query; kiểu dữ liệu và hàm gọi sinh từ `openapi.yaml` bằng `openapi-typescript`; thành phần giao diện Mantine (chờ xác nhận, Open item 54). Đường dẫn: `/setup` (SCR-01), `/projects` (SCR-02, SCR-03), `/p/:projectId` (SCR-04), `/p/:projectId/settings/*` (SCR-05, SCR-19, SCR-20, SCR-21), `/p/:projectId/stage/:n` (SCR-06 và màn hình của gói giai đoạn), `/p/:projectId/doc/:docId` (SCR-07, SCR-08, SCR-09), `/p/:projectId/gate/:n/*` (SCR-10, SCR-11, SCR-12), `/p/:projectId/trace/*` (SCR-13, SCR-14), `/p/:projectId/cr/*` (SCR-15, SCR-16), `/p/:projectId/reports/*` (SCR-17, SCR-18), `/p/:projectId/runs/*` (SCR-22), `/evals` (SCR-23).
+React với Vite; định tuyến bằng React Router; dữ liệu máy chủ qua TanStack Query; kiểu dữ liệu và hàm gọi sinh từ `openapi.yaml` bằng `openapi-typescript`; thành phần giao diện Mantine (chủ sản phẩm xác nhận ngày 29/11/2026, Open item 54 đã đóng). Mỗi màn hình có bốn trạng thái dữ liệu theo thiết kế giai đoạn 4: đang tải, rỗng, lỗi, có dữ liệu; trạng thái lỗi khi tải dữ liệu hiện ERR-PRJ-06 theo mục 7 của DDD tổng quan, trừ khi máy chủ trả một mã ERR riêng. Đường dẫn: `/setup` (SCR-01), `/projects` (SCR-02, SCR-03), `/p/:projectId` (SCR-04), `/p/:projectId/settings/*` (SCR-05, SCR-19, SCR-20, SCR-21), `/p/:projectId/stage/:n` (SCR-06 và màn hình của gói giai đoạn), `/p/:projectId/doc/:docId` (SCR-07, SCR-08, SCR-09), `/p/:projectId/gate/:n/*` (SCR-10, SCR-11, SCR-12), `/p/:projectId/trace/*` (SCR-13, SCR-14), `/p/:projectId/cr/*` (SCR-15, SCR-16), `/p/:projectId/reports/*` (SCR-17, SCR-18), `/p/:projectId/runs/*` (SCR-22), `/evals` (SCR-23).
 
 Soạn mục ở SCR-07 dùng ô văn bản Markdown với xem trước; không dùng trình soạn thảo trực quan ở Pha 0 đến Pha 2 để nội dung lưu đúng như người dùng gõ. Sơ đồ vẽ bằng `mermaid` phía trình duyệt với `securityLevel: 'strict'`. Mỗi màn hình đặt `data-scr="<mã SCR>"` ở phần tử gốc để kiểm thử giao diện và việc chụp ảnh của giai đoạn 8 tìm được. Thiết kế chi tiết từng màn hình thuộc giai đoạn 4.
 

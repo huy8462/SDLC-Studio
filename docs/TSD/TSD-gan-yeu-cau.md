@@ -189,7 +189,7 @@ Theo BR-S3-24, cổng 3 chỉ tính FR và NFR có pha nhỏ hơn hoặc bằng 
 | FR-S4-04 | 2 | CMP-24 |  | Hệ thống so tập trường trên thiết kế của từng SCR với bảng trường của SRS theo tên trường và báo trường ... |
 | FR-S4-05 | 2 | CMP-24 | CMP-15 | Prototype chạy trên trình duyệt, mở được từ nền tảng web của SDLC Studio, bấm chuyển màn hình theo sơ đồ ... |
 | FR-S4-06 | 2 | CMP-24 |  | Mỗi màn hình trong prototype mang mã SCR; trình xem prototype hiển thị mã đó cùng liên kết tới đặc tả SCR ... |
-| FR-S4-07 | 2 | CMP-24 | CMP-19 | Hệ thống chụp ảnh từng màn hình của prototype ở từng trạng thái và từng kích thước do dự án cấu hình, lưu ... |
+| FR-S4-07 | 2 | CMP-24 | CMP-19 | Hệ thống chụp ảnh từng màn hình của prototype ở từng trạng thái và từng kích thước do dự án cấu hình, và ... |
 | FR-S4-08 | 2 | CMP-24 | CMP-19 | Hệ thống chạy kiểm tra khả năng truy cập tự động trên từng màn hình và báo từng vi phạm gồm quy tắc, mức, ... |
 | FR-S4-09 | 2 | CMP-24 |  | Người dùng ghi nhận xét trên từng màn hình của prototype. Mỗi nhận xét có trạng thái: Mới, Đã sửa, Chuyển ... |
 | FR-S4-10 | 2 | CMP-24 | CMP-06 | Người dùng yêu cầu tác tử sửa một màn hình bằng lời. Hệ thống chỉ nhận thay đổi ở màn hình đó và loại mọi ... |

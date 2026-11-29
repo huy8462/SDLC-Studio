@@ -35,7 +35,7 @@ Thư mục này chứa tài liệu đặc tả yêu cầu phần mềm (SRS) c�
 
 | Tài liệu | FR | BR bổ sung | CHK được đặc tả | Use case | Màn hình | Mã lỗi |
 |---|---|---|---|---|---|---|
-| SRS-00 | 78 | 7 | 11 | 26 | 23 | 28 |
+| SRS-00 | 78 | 7 | 11 | 26 | 23 | 29 |
 | SRS-01 | 16 | 3 | 10 | 5 | 5 | 5 |
 | SRS-02 | 16 | 3 | 11 | 5 | 7 | 4 |
 | SRS-03 | 14 | 4 | 12 | 5 | 8 | 4 |
@@ -44,7 +44,7 @@ Thư mục này chứa tài liệu đặc tả yêu cầu phần mềm (SRS) c�
 | SRS-06 | 21 | 5 | 11 | 6 | 8 | 7 |
 | SRS-07 | 21 | 5 | 12 | 6 | 9 | 10 |
 | SRS-08 | 17 | 6 | 10 | 5 | 7 | 8 |
-| Tổng | 219 | 44 | 102 | 68 | 77 | 81 |
+| Tổng | 219 | 44 | 102 | 68 | 77 | 82 |
 
 Ngoài ra: 61 quy tắc BR của bộ BRD được giữ nguyên mã; NFR-01 đến NFR-20 và 13 tích hợp API-01 đến API-13 nằm ở SRS tổng quan.
 
@@ -63,4 +63,4 @@ Chủ sản phẩm đã chốt ngày 28/11/2026:
 - Lượng sử dụng Claude được ghi từ Pha 1; báo cáo chi phí ở Pha 3 (Open item 52).
 - Phải xin chủ sản phẩm ký tài liệu của giai đoạn hiện tại trước khi lập tài liệu giai đoạn kế tiếp. Bộ BRD và bộ SRS đã được ký chốt ngày 28/11/2026, nên TSD được phép lập (Open item 49).
 
-Wireframe và bảng trường của các màn hình chỉ xem sẽ bổ sung ở bản kế tiếp (Open item 48).
+Yêu cầu thay đổi số 4 (chủ sản phẩm duyệt ngày 29/11/2026 khi ký giai đoạn 4): SRS-00 bản 0.4, SRS-01 và SRS-04 bản 0.2, SRS-05 đến SRS-08 bản 0.3, SRS tổng quan bản 0.5. Bảng trường của 16 màn hình đã được bổ sung và Open item 48 đã đóng; prototype ở `docs/UIUX/prototype` thay cho wireframe. Phiếu thay đổi ở [CR-004](../CR/CR-004-nam-de-xuat-cua-giai-doan-4.md).

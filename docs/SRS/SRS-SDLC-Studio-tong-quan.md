@@ -5,8 +5,8 @@ Tài liệu đặc tả yêu cầu phần mềm (Software Requirement Specificat
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-SDLC-STUDIO |
-| Phiên bản | 0.4 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026 |
+| Phiên bản | 0.5 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -22,6 +22,7 @@ Tài liệu đặc tả yêu cầu phần mềm (Software Requirement Specificat
 | 0.1 | 28/11/2026 | Mục 2, 3.1, 12, Phụ lục A | Chuyển Open item 50, 51, 52 thành quyết định đã chốt; ghi nhận bộ BRD đã được ký và quy tắc ký tài liệu trước khi lập tài liệu giai đoạn kế tiếp (Open item 49); ghi nhận FR-S7-21 dẫn thẳng về BRQ-S7-05 đã được chốt | Chủ sản phẩm chốt ngày 28/11/2026 | 0.2 |
 | 0.2 | 29/11/2026 | Mục 12 (Open item 24) | Đóng Open item 24: gói thuê bao dùng được khi hệ thống chạy Claude Code nguyên bản và không lưu thông tin đăng nhập thuê bao; SRS-00 lên bản 0.3 (FR-AIC-01, FR-AIC-03, SCR-20, API-01, FR-DOC-07) | Hai đề xuất ở mục 11 của TSD, chủ sản phẩm duyệt ngày 29/11/2026 | 0.3 |
 | 0.3 | 29/11/2026 | Mục 1.1, 4.1, 5.1, 8.1, 12, 13, Phụ lục A | Yêu cầu thay đổi số 3: SRS-05 lên bản 0.2 (thêm FR-S5-18 đến FR-S5-23, UC-15.5, BR-S5-25 đến 27, ERR-S5-08 đến 10; BRD-05 bản 1.1 thêm BRQ-S5-25 đến 29, BR-S5-08, BR-S5-09, CHK-S5-13, CHK-S5-14). Cập nhật số lượng, dòng truy vết của BRQ-S5-01, tên SCR-53; thêm Open item 58 | Chủ sản phẩm yêu cầu bổ sung kế hoạch triển khai chi tiết ở giai đoạn 5 | 0.4 |
+| 0.4 | 29/11/2026 | Mục 8.1, mục 12 (Open item 48) | Yêu cầu thay đổi số 4: đóng Open item 48 (thêm bảng trường cho 16 màn hình, 40 dòng trường, ứng với 48 ô nhập trên prototype); SRS-00 lên bản 0.4 (thêm ERR-PRJ-06), SRS-04 lên bản 0.2 (ảnh chụp sinh lại được, CHK-S4-10), SRS-01 lên bản 0.2, SRS-05, SRS-06, SRS-07, SRS-08 lên bản 0.3. Tổng số mã lỗi: 82 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.5 |
 
 ## Cách đọc tài liệu
 
@@ -366,7 +367,7 @@ NFR-01 đến NFR-08 lấy từ mục 8 của BRD tổng quan, bổ sung chỉ t
 | SRS-07 | SCR-65 đến SCR-73 | 9 | Môi trường và hạ tầng; quy trình triển khai; hiệu năng theo NFR; văn bản cho phép pentest; phát hiện bảo mật; checklist go-live; rollback; gói bằng chứng; bản phát hành |
 | SRS-08 | SCR-74 đến SCR-80 | 7 | Tài liệu vận hành; cảnh báo và mục xử lý; chạy thử runbook; hướng dẫn sử dụng; thư viện ảnh theo bản build; release notes; mục cần cập nhật |
 
-Tổng cộng 77 màn hình. Bản 0.1 đặc tả bảng trường và kiểm tra dữ liệu cho các màn hình có nhập liệu; wireframe và bảng trường của màn hình chỉ xem bổ sung ở bản kế tiếp (Open item 48).
+Tổng cộng 77 màn hình. Bản 0.1 đặc tả bảng trường và kiểm tra dữ liệu cho các màn hình có nhập liệu; bản 0.5 bổ sung bảng trường cho 16 màn hình còn thiếu theo thiết kế giai đoạn 4 và đóng Open item 48; prototype ở `docs/UIUX/prototype` thay cho wireframe.
 
 ### 8.2. Danh mục tích hợp
 
@@ -486,7 +487,7 @@ Open item 15 và 16 giữ số của BRD tổng quan. Từ 21 trở đi là củ
 | 45 | Nguồn của danh sách cảnh báo | 08-1 | Người dùng khai báo trên web | FR-S8-03 | Pha 4 |
 | 46 | Trợ giúp nhúng trong sản phẩm | 08-2 | Không ở Pha 4 | SRS-08 mục 1 | Pha 4 |
 | 47 | Mục "câu hỏi thường gặp" sinh từ sổ lỗi và nhận xét UAT | 08-3 | Tùy chọn, chưa đặc tả | SRS-08 mục 1 | Pha 4 |
-| 48 | Wireframe và bảng trường của các màn hình chỉ xem | Mới | Bổ sung ở bản SRS kế tiếp, trước khi nộp cổng 2 (CHK-S2-08) | Mục 7 của mọi SRS chi tiết | Cổng 2 |
+| 48 | Wireframe và bảng trường của các màn hình chỉ xem | Mới | Đã đóng ngày 29/11/2026: thêm bảng trường cho 16 màn hình (SCR-01, 05, 07, 08, 09, 19, 26, 27, 47, 53, 60, 69, 74, 77, 79, 80) theo thiết kế giai đoạn 4; prototype của giai đoạn 4 thay cho wireframe | Mục 7 của SRS-00, 01, 04, 05, 06, 07, 08 | Đã chốt |
 | 49 | Chữ ký cho bộ BRD và bộ SRS trước khi lập TSD | Mới | Đã chốt ngày 28/11/2026: chủ sản phẩm ký chốt bộ BRD và bộ SRS, và đặt quy tắc phải xin chủ sản phẩm ký tài liệu của giai đoạn hiện tại trước khi lập tài liệu giai đoạn kế tiếp (đúng BR-COR-01) | TSD được phép lập | Đã chốt |
 | 50 | Thứ tự giữa cổng 7, cổng 8 và thời điểm tạo REL (mâu thuẫn trong BRD, Phụ lục A dòng 3) | Mới | Đã chốt ngày 28/11/2026: giai đoạn 8 mở sau cổng 6; cổng 8 ký trước cổng 7; REL tạo ở trạng thái Dự kiến khi mở giai đoạn 7 | BR-COR-25, FR-S7-13, SRS-08 | Đã chốt |
 | 51 | Phần thiết kế test của giai đoạn 6 mở trước cổng 5 (lệch với BR-COR-01, Phụ lục A dòng 2) | Mới | Đã chốt ngày 28/11/2026: mở khi cổng 2 Đã ký | BR-COR-25, SRS-06 | Đã chốt |

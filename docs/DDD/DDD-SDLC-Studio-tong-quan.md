@@ -5,8 +5,8 @@ Tài liệu thiết kế chi tiết (Detail Design Document)
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-SDLC-STUDIO |
-| Phiên bản | 0.2 |
-| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 cập nhật số lượng theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026 |
+| Phiên bản | 0.3 |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 cập nhật số lượng theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -19,6 +19,7 @@ Tài liệu thiết kế chi tiết (Detail Design Document)
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
 | 0.1 | 29/11/2026 | Mục 1.2 | Yêu cầu thay đổi số 3: DDD-05 lên bản 0.2, thêm sơ đồ tuần tự của UC-15.5; tổng số sơ đồ tuần tự từ 67 lên 68. Các quy ước chung không đổi | SRS-05 bản 0.2 | 0.2 |
+| 0.2 | 29/11/2026 | Mục 7 (mã phản hồi, tệp tĩnh), mục 8 | Giao diện web hiện ERR-PRJ-06 khi không tải được dữ liệu; thông báo lỗi so với SRS sau khi bỏ phần đuôi ", kèm …"; khung prototype cho chạy mã cục bộ; DDD-00 và DDD-04 lên bản 0.2 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.3 |
 
 ## 1. Mục đích, phạm vi và cách đọc
 
@@ -408,18 +409,18 @@ Thực hiện ADR-009 và ADR-020. Đặc tả đầy đủ ở [openapi.yaml](a
 | Phiên | `sdlc serve` in một địa chỉ có mã khởi động dùng một lần (32 byte ngẫu nhiên, hết hạn sau 5 phút). Trình duyệt gọi `exchangeToken`; máy chủ đặt cookie `sdlc_session` với `HttpOnly`, `SameSite=Strict`, `Path=/`, hết hạn sau 12 giờ không hoạt động. Thiếu cookie: SYS-04 |
 | Chống giả mạo yêu cầu | Mọi yêu cầu phải có tiêu đề `Host` là `127.0.0.1:<cổng>` hoặc `localhost:<cổng>`; yêu cầu có tác dụng ghi phải có `Origin` trùng. Sai: SYS-05. Thân yêu cầu chỉ nhận `application/json` hoặc `multipart/form-data` |
 | Kiểm dữ liệu vào | Fastify kiểm thân yêu cầu, tham số đường dẫn và tham số truy vấn theo lược đồ của `openapi.yaml`. Sai: 400 với SYS-02 và danh sách trường sai trong `details` |
-| Mã phản hồi | 200 đọc và thao tác trả kết quả; 201 tạo mới; 204 không có nội dung; 400 SYS-02; 401 SYS-04; 403 ERR-PRJ-05, SYS-05; 404 SYS-03; 409 ERR-DOC-02, ERR-GAT-07, ERR-AIC-06; 422 mọi mã ERR khác; 500 SYS-01; 503 SYS-06, SYS-07 |
+| Mã phản hồi | 200 đọc và thao tác trả kết quả; 201 tạo mới; 204 không có nội dung; 400 SYS-02; 401 SYS-04; 403 ERR-PRJ-05, SYS-05; 404 SYS-03; 409 ERR-DOC-02, ERR-GAT-07, ERR-AIC-06; 422 mọi mã ERR khác; 500 SYS-01; 503 SYS-06, SYS-07. Phía trình duyệt: khi một lời gọi đọc dữ liệu của màn hình không nhận được phản hồi trong 30 giây, mất kết nối, hoặc nhận 500 hay 503, giao diện web hiện trạng thái lỗi của màn hình với ERR-PRJ-06 và nút "Thử lại"; mã SYS chỉ ghi vào nhật ký |
 | Thân lỗi | Lược đồ `Error`: `code`, `message` theo ngôn ngữ giao diện, `details` |
 | Ngôn ngữ | Thông báo theo `uiLanguage` của bản cài đặt; tiêu đề `Accept-Language` không được dùng, để dòng lệnh và web cho cùng thông báo |
 | Chống ghi đè | Thao tác sửa nội dung nhận `baseHash` là mã băm của mục lúc mở. Lệch với hiện tại: ERR-DOC-02 |
 | Sự kiện đẩy | `streamRunEvents` trả `text/event-stream`. Mỗi sự kiện có `id` là `seq`; trình duyệt nối lại bằng `Last-Event-ID` và máy chủ phát lại từ bộ đệm 500 sự kiện gần nhất của lần chạy. Mỗi 15 giây có một dòng chú thích giữ kết nối |
 | Danh sách | Không phân trang ở Pha 0 đến Pha 2: dữ liệu của một dự án nằm trong bộ nhớ và giao diện lọc tại chỗ. Điểm cuối `listAudit` và `listRuns` nhận khoảng thời gian để giới hạn |
 | Tệp tải lên | Tối đa 20 MB; lưu vào thư mục đích với tên do máy chủ sinh; tên gốc chỉ ghi trong siêu dữ liệu |
-| Tệp tĩnh | Giao diện web và prototype của giai đoạn 4 được phục vụ kèm tiêu đề `Content-Security-Policy: default-src 'self'`; prototype phục vụ dưới `/prototype/{projectId}/` với `sandbox` để mã của prototype không gọi được `/api` |
+| Tệp tĩnh | Giao diện web và prototype của giai đoạn 4 được phục vụ kèm tiêu đề `Content-Security-Policy: default-src 'self'`; prototype phục vụ dưới `/prototype/{projectId}/` với `sandbox` (`allow-scripts`, không có `allow-same-origin`) để mã cục bộ của prototype chạy được nhưng không gọi được `/api` |
 
 ## 8. Hai ngôn ngữ giao diện
 
-Chuỗi giao diện nằm ở `packages/web/src/locales/{vi,en}.json`; thông báo của mã ERR và SYS nằm ở `packages/core/i18n/messages.{vi,en}.yaml` để dòng lệnh dùng chung. Khóa của thông báo lỗi là mã lỗi. Một kiểm thử đơn vị xác nhận: hai tệp ngôn ngữ có cùng tập khóa; mỗi mã ERR khai báo trong bộ SRS có thông báo ở cả hai ngôn ngữ; thông báo tiếng Việt trùng cột "Thông báo cho người dùng" của bảng mã lỗi trong SRS. Thuật ngữ trên giao diện lấy từ bảng thuật ngữ của gói miền (FR-PUB-08). Số hiển thị theo quy ước của ngôn ngữ: tiếng Việt dùng dấu chấm ngăn nghìn và dấu phẩy thập phân.
+Chuỗi giao diện nằm ở `packages/web/src/locales/{vi,en}.json`; thông báo của mã ERR và SYS nằm ở `packages/core/i18n/messages.{vi,en}.yaml` để dòng lệnh dùng chung. Khóa của thông báo lỗi là mã lỗi. Một kiểm thử đơn vị xác nhận: hai tệp ngôn ngữ có cùng tập khóa; mỗi mã ERR khai báo trong bộ SRS có thông báo ở cả hai ngôn ngữ; thông báo tiếng Việt trùng cột "Thông báo cho người dùng" của bảng mã lỗi trong SRS sau khi bỏ phần đuôi bắt đầu bằng ", kèm" (dữ liệu đi kèm nằm ở `details` của thân lỗi và hiện thành dòng riêng). Thuật ngữ trên giao diện lấy từ bảng thuật ngữ của gói miền (FR-PUB-08). Số hiển thị theo quy ước của ngôn ngữ: tiếng Việt dùng dấu chấm ngăn nghìn và dấu phẩy thập phân.
 
 ## 9. Nhật ký và lưu vết
 

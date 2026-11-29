@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-05 |
-| Phiên bản | 0.2 |
-| Trạng thái | Bản 0.1 đã ký ngày 28/11/2026. Bản 0.2 bổ sung kế hoạch triển khai chi tiết theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026 |
+| Phiên bản | 0.3 |
+| Trạng thái | Bản 0.1 đã ký ngày 28/11/2026. Bản 0.2 bổ sung kế hoạch triển khai chi tiết theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.4; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.1 |
 | BRD nguồn | [BRD-05](../BRD/BRD-05-lap-trinh.md) bản 1.1: BRQ-S5-11 đến BRQ-S5-29, BR-S5-01 đến 09, CHK-S5-01 đến 14 |
@@ -16,6 +16,7 @@
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-05 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
 | 0.1 | 29/11/2026 | Mục 1 đến 13 | Yêu cầu thay đổi số 3: kế hoạch công việc của đợt thành kế hoạch triển khai chi tiết. Thêm FR-S5-18 đến FR-S5-23, UC-15.5, BR-S5-25 đến BR-S5-27, ERR-S5-08 đến ERR-S5-10, đặc tả CHK-S5-13 và CHK-S5-14, tiêu chí chấp nhận 8 đến 10, Open item 58. Sửa: tên và FR của UC-15.1; điều kiện trước, luồng 4, 5 và luồng ngoại lệ của UC-15.2; SCR-53, SCR-54 và bảng trường; đầu vào của API-08; dữ liệu mục 6; thống kê của CHK-S5-12. FR-S5-01 đến FR-S5-17 giữ nguyên nội dung | BRD-05 bản 1.1 | 0.2 |
+| 0.2 | 29/11/2026 | Mục 7.2 (SCR-53), mục 13 | Thêm trường "FR của đợt" vào bảng trường của SCR-53; đóng Open item 48 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.3 |
 
 Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Các chức năng dùng chung theo SRS-00. Mã FR-S5-01 đến FR-S5-14 ứng lần lượt với BRQ-S5-11 đến BRQ-S5-24. FR-S5-18 đến FR-S5-23 thuộc bản 0.2, ứng với BRQ-S5-25 đến BRQ-S5-29, chủ sản phẩm đã ký ngày 29/11/2026.
 
@@ -220,6 +221,7 @@ SCR-53 Kế hoạch triển khai chi tiết, phần tổng quan, mục để l�
 | 4 | Rủi ro và giả định | Văn bản nhiều dòng | O | Do tác tử lập kế hoạch soạn | Tối đa 10.000 ký tự |
 | 5 | Lý do để lại | Văn bản | M khi ghi một mục thiết kế là để lại | (trống) | 10 đến 1.000 ký tự: ERR-S5-08 |
 | 6 | Lý do sửa đổi | Văn bản nhiều dòng | M khi mở bản sửa đổi | (trống) | 10 đến 5.000 ký tự: ERR-S5-10 |
+| 7 | FR của đợt | Chọn nhiều, tìm theo mã | M | FR thuộc pha hiện tại chưa nằm trong đợt nào đã duyệt | Ít nhất 1 FR; chỉ FR của bản SRS Đã ký; khi duyệt, mỗi FR của đợt phải có ít nhất một TSK (FR-S5-17) |
 
 SCR-53 Kế hoạch triển khai chi tiết, một TSK và các bước thực hiện của nó (bổ sung cho các trường mô tả, CMP, FR, phụ thuộc, điều kiện hoàn thành đã có):
 
@@ -362,4 +364,4 @@ Trên dự án mẫu, mã nguồn của chính SDLC Studio được viết qua g
 
 ## 13. Open item liên quan
 
-Xem mục 12 của SRS tổng quan: Open item 36, 37, 38, 48, 58.
+Xem mục 12 của SRS tổng quan: Open item 36, 37, 38, 58. Open item 48 đã đóng ở bản 0.3.

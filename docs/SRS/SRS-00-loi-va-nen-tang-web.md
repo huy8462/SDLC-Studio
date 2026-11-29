@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-00 |
-| Phiên bản | 0.3 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.4 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
-| Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.3 |
+| Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.5 |
 | BRD nguồn | [BRD-00](../BRD/BRD-00-loi-va-nen-tang-web.md) bản 0.2: BRQ-COR-21 đến BRQ-COR-59, BR-COR-01 đến 09, CHK-COR-01 đến 11 |
 | Chức năng | 1 đến 8 theo mục 5.2 của SRS tổng quan |
 
@@ -17,6 +17,7 @@
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-00 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
 | 0.1 | 28/11/2026 | FR-AIC-07, BR-COR-25 | Bỏ ghi chú chờ xác nhận: ghi lượng sử dụng từ Pha 1; thứ tự mở giai đoạn 6, 7, 8 và cổng 8 trước cổng 7 | Chủ sản phẩm chốt ngày 28/11/2026 | 0.2 |
 | 0.2 | 29/11/2026 | FR-AIC-01, FR-AIC-03, SCR-20 trường 3, API-01 dòng "Đầu vào", FR-DOC-07 | Với cách thuê bao, hệ thống không lưu thông tin đăng nhập, việc đăng nhập do người dùng làm trong Claude Code; số phiên bản và dòng ghi nhận thay đổi được ghi ở bước nộp vào cổng thay vì lúc ký | Hai đề xuất ở mục 11 của TSD (đóng Open item 24), chủ sản phẩm duyệt ngày 29/11/2026 | 0.3 |
+| 0.3 | 29/11/2026 | Mục 7.2, mục 9, mục 13 | Thêm bảng trường của SCR-01, SCR-05, SCR-07, SCR-08, SCR-09, SCR-19 (24 trường); thêm ERR-PRJ-06 là mã lỗi chung khi màn hình không tải được dữ liệu; đóng Open item 48 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.4 |
 
 Toàn bộ nội dung ở trạng thái (đề xuất), trừ các điểm thuộc quyết định của chủ sản phẩm ở mục 13.1 của BRD tổng quan. Phạm vi theo pha, hệ mã, NFR và Open item theo SRS tổng quan, không nhắc lại ở đây.
 
@@ -436,6 +437,60 @@ Bản tiếng Việt và bản tiếng Anh của một tài liệu nằm cùng t
 
 ### 7.2. Bảng trường của màn hình nhập liệu
 
+SCR-01 Thiết lập lần đầu:
+
+| STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
+|---|---|---|---|---|---|
+| 1 | Tên hiển thị | Văn bản | M | (trống) | 1 đến 100 ký tự; ghi vào hồ sơ ký và lịch sử thay đổi (FR-PRJ-08) |
+| 2 | Ngôn ngữ giao diện | Chọn một | M | Tiếng Việt | Tiếng Việt, tiếng Anh; đổi lại được ở mọi màn hình (FR-PUB-09) |
+
+SCR-05 Cấu hình dự án, phần thông tin chung, vai trò ký và tham số (phần kích thước chụp ảnh ở mục 7.2 của SRS-04):
+
+| STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
+|---|---|---|---|---|---|
+| 1 | Tên dự án | Văn bản | M | Giá trị đang lưu | 1 đến 100 ký tự (FR-PRJ-09) |
+| 2 | Mô tả | Văn bản nhiều dòng | O | Giá trị đang lưu | Tối đa 1.000 ký tự |
+| 3 | Mức rủi ro | Danh sách chọn | M | Trung bình | Thấp, Trung bình, Cao; trước Pha 4 trường này chỉ để ghi nhận (FR-PRJ-10) |
+| 4 | Vai trò ký của cổng 1 | Văn bản, nhiều vai trò cách nhau bằng dấu phẩy | M | Chủ sản phẩm | Ít nhất 1 vai trò ký; mỗi tên vai trò 1 đến 50 ký tự; mặc định theo mục 10 của SRS chi tiết của giai đoạn (FR-PRJ-10) |
+| 5 | Vai trò ký của cổng 2 | Văn bản, nhiều vai trò cách nhau bằng dấu phẩy | M | Đơn vị nghiệp vụ, Trưởng nhóm BA | Ít nhất 1 vai trò ký; mỗi tên vai trò 1 đến 50 ký tự; mặc định theo mục 10 của SRS chi tiết của giai đoạn (FR-PRJ-10) |
+| 6 | Vai trò ký của cổng 3 | Văn bản, nhiều vai trò cách nhau bằng dấu phẩy | M | Kiến trúc sư trưởng | Ít nhất 1 vai trò ký; mỗi tên vai trò 1 đến 50 ký tự; mặc định theo mục 10 của SRS chi tiết của giai đoạn (FR-PRJ-10) |
+| 7 | Vai trò ký của cổng 4 | Văn bản, nhiều vai trò cách nhau bằng dấu phẩy | M | Đơn vị nghiệp vụ, Trưởng thiết kế | Ít nhất 1 vai trò ký; mỗi tên vai trò 1 đến 50 ký tự; mặc định theo mục 10 của SRS chi tiết của giai đoạn (FR-PRJ-10) |
+| 8 | Vai trò ký của cổng 5 | Văn bản, nhiều vai trò cách nhau bằng dấu phẩy | M | Trưởng nhóm kỹ thuật | Ít nhất 1 vai trò ký; mỗi tên vai trò 1 đến 50 ký tự; mặc định theo mục 10 của SRS chi tiết của giai đoạn (FR-PRJ-10) |
+| 9 | Vai trò ký của cổng 6 | Văn bản, nhiều vai trò cách nhau bằng dấu phẩy | M | Trưởng nhóm kiểm thử, Đơn vị nghiệp vụ | Ít nhất 1 vai trò ký; mỗi tên vai trò 1 đến 50 ký tự; mặc định theo mục 10 của SRS chi tiết của giai đoạn (FR-PRJ-10) |
+| 10 | Vai trò ký của cổng 7 | Văn bản, nhiều vai trò cách nhau bằng dấu phẩy | M | Vận hành, An toàn thông tin | Ít nhất 1 vai trò ký; mỗi tên vai trò 1 đến 50 ký tự; mặc định theo mục 10 của SRS chi tiết của giai đoạn (FR-PRJ-10) |
+| 11 | Vai trò ký của cổng 8 | Văn bản, nhiều vai trò cách nhau bằng dấu phẩy | M | Vận hành, Đơn vị nghiệp vụ | Ít nhất 1 vai trò ký; mỗi tên vai trò 1 đến 50 ký tự; mặc định theo mục 10 của SRS chi tiết của giai đoạn (FR-PRJ-10) |
+| 12 | Số ngày tối đa của tuổi số liệu | Số nguyên | M | 90 | Từ 1 đến 3.650; dùng cho BR-S1-21 |
+
+SCR-07 Xem và sửa tài liệu, phần sửa mục:
+
+| STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
+|---|---|---|---|---|---|
+| 1 | Nội dung mục | Văn bản nhiều dòng (Markdown) | M khi sửa mục | Nội dung hiện tại của mục | Mã mới được cấp khi lưu (FR-DOC-05); tệp nguồn đã đổi từ lúc mở: ERR-DOC-02; tài liệu Đã ký không có CR Đã duyệt: ERR-DOC-03 |
+| 2 | Lý do không áp dụng | Văn bản | M khi bỏ một mục có mã | (trống) | 5 đến 500 ký tự; trống: ERR-DOC-04 |
+
+SCR-08 So sánh phiên bản:
+
+| STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
+|---|---|---|---|---|---|
+| 1 | Tài liệu | Danh sách chọn | M | Tài liệu đang xem nếu mở từ SCR-07 | Chỉ tài liệu của dự án |
+| 2 | Phiên bản cũ | Danh sách chọn | M | Phiên bản liền trước phiên bản mới | Phải khác phiên bản mới (FR-DOC-08) |
+| 3 | Phiên bản mới | Danh sách chọn | M | Bản đang soạn | Một phiên bản đã ghi nhận hoặc bản đang soạn |
+
+SCR-09 Xuất bản:
+
+| STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
+|---|---|---|---|---|---|
+| 1 | Tài liệu | Chọn nhiều, tìm theo tên | M | Tài liệu đang xem nếu mở từ SCR-07 | Ít nhất 1 tài liệu |
+| 2 | Ngôn ngữ | Chọn nhiều | M | Ngôn ngữ gốc của dự án | Tiếng Việt, tiếng Anh; ít nhất 1 |
+| 3 | Định dạng | Chọn một | M | DOCX | DOCX, XLSX, HTML; XLSX chỉ cho bảng đặc tả và ma trận (FR-PUB-02); gói miền chưa có template: ERR-PUB-01 |
+
+SCR-19 Người dùng và vai trò (lặp cho từng người dùng):
+
+| STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
+|---|---|---|---|---|---|
+| 1 | Quyền hệ thống | Chọn nhiều | M | (trống) | Quản trị dự án, Người soạn, Người ký, Người xem; ít nhất 1 quyền (FR-PRJ-06) |
+| 2 | Vai trò ký | Chọn nhiều | O | (trống) | Chỉ chọn trong các vai trò ký đã cấu hình cho các cổng trên SCR-05 |
+
 SCR-03 Tạo dự án:
 
 | STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
@@ -526,6 +581,7 @@ Tên lệnh, tên trường và định dạng do người soạn đề xuất; 
 | ERR-PRJ-03 | Repo đã thuộc dự án khác | Repo này đã gắn với dự án khác | Không tạo dự án | Chọn repo khác | SCR-03 |
 | ERR-PRJ-04 | Không ghi được vào repo | Không ghi được vào thư mục repo | Không thay đổi dữ liệu | Kiểm tra quyền ghi của thư mục | SCR-03, SCR-07 |
 | ERR-PRJ-05 | Người dùng không có quyền cho thao tác | Bạn không có quyền thực hiện thao tác này | Từ chối thao tác | Liên hệ Quản trị dự án | Mọi màn hình |
+| ERR-PRJ-06 | Màn hình không tải được dữ liệu: mất kết nối tới máy chủ, quá thời gian chờ hoặc máy chủ báo lỗi | Không tải được dữ liệu | Hiện trạng thái lỗi của màn hình; giữ nội dung người dùng đang nhập | Bấm "Thử lại"; nếu vẫn lỗi thì kiểm tra máy chủ SDLC Studio còn chạy | Mọi màn hình |
 | ERR-DOC-01 | Chuyển trạng thái không có trong mục 2.3 | Không chuyển được trạng thái tài liệu | Giữ trạng thái cũ | Xem trạng thái hiện tại của cổng | SCR-06, SCR-07 |
 | ERR-DOC-02 | Tệp nguồn đã đổi từ lúc mở để sửa | Tài liệu đã thay đổi từ lúc bạn mở | Không lưu; giữ nội dung đang sửa trên màn hình | Tải lại, xem khác biệt rồi sửa lại | SCR-07 |
 | ERR-DOC-03 | Sửa tài liệu Đã ký khi không có CR Đã duyệt | Tài liệu đã ký; cần có yêu cầu thay đổi được duyệt | Hỏi xác nhận; nếu người dùng vẫn lưu thì áp dụng BR-COR-04 | Tạo CR trước khi sửa | SCR-07 |
@@ -549,6 +605,8 @@ Tên lệnh, tên trường và định dạng do người soạn đề xuất; 
 | ERR-AIC-04 | Mô hình không có trong danh sách đã cấu hình | Mô hình chưa được cho phép | Không chạy | Thêm mô hình trên SCR-20 | SCR-06 |
 | ERR-AIC-05 | Mất kết nối sau 3 lần gọi lại | Mất kết nối tới Claude | Dừng lần chạy; ghi kết quả lỗi | Kiểm tra mạng, chạy lại | SCR-22 |
 | ERR-AIC-06 | Đã có tác tử soạn đang chạy trên giai đoạn | Đang có tác tử chạy ở giai đoạn này | Không chạy lần thứ hai | Chờ hoặc dừng lần đang chạy | SCR-06 |
+
+ERR-PRJ-06 là mã lỗi chung cho trạng thái lỗi của mọi màn hình khi tải dữ liệu. Màn hình có mã lỗi riêng cho một nguyên nhân cụ thể thì hiện mã riêng đó.
 
 ## 10. Đặc tả kiểm tra dùng chung của mọi cổng
 
@@ -633,4 +691,4 @@ Mỗi CHK chạy trên tệp nguồn tại mã commit của lần nộp. "Tài l
 
 ## 13. Open item liên quan
 
-Xem mục 12 của SRS tổng quan: Open item 21, 22, 23, 24, 25, 26, 48, 49, 50, 51, 52.
+Xem mục 12 của SRS tổng quan: Open item 21, 22, 23, 24, 25, 26, 49, 50, 51, 52. Open item 48 đã đóng ở bản 0.4.

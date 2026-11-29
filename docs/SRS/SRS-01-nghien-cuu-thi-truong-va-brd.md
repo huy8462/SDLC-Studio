@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-01 |
-| Phiên bản | 0.1 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026 |
+| Phiên bản | 0.2 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.1; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.1 |
 | BRD nguồn | [BRD-01](../BRD/BRD-01-nghien-cuu-thi-truong-va-brd.md) bản 0.2: BRQ-S1-11 đến BRQ-S1-24, BR-S1-01 đến 05, CHK-S1-01 đến 10 |
@@ -15,6 +15,7 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-01 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
+| 0.1 | 29/11/2026 | Mục 7.2, mục 13 | Thêm bảng trường của SCR-26 và SCR-27 (2 trường); đóng Open item 48 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.2 |
 
 Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Dự án, tài liệu, cổng, ký duyệt, xuất bản, song ngữ, yêu cầu thay đổi và chạy tác tử theo SRS-00. Mã FR-S1-01 đến FR-S1-14 ứng lần lượt với BRQ-S1-11 đến BRQ-S1-24.
 
@@ -205,6 +206,18 @@ SCR-29 Điểm mở và quyết định:
 | 2 | Nội dung quyết định khác | Văn bản nhiều dòng | M khi chọn "Quyết định khác" | (trống) | 5 đến 2.000 ký tự |
 | 3 | Ghi chú | Văn bản | O | (trống) | Tối đa 500 ký tự |
 
+SCR-26 Hỏi đáp làm rõ (lặp cho từng câu hỏi):
+
+| STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
+|---|---|---|---|---|---|
+| 1 | Câu trả lời | Văn bản nhiều dòng | M, trừ khi đánh dấu "chưa quyết định" | (trống) | 1 đến 5.000 ký tự; câu đánh dấu "chưa quyết định" được ghi thành một điểm mở (FR-S1-02) |
+
+SCR-27 Báo cáo thị trường và nguồn, phần yêu cầu tìm thêm:
+
+| STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
+|---|---|---|---|---|---|
+| 1 | Nội dung cần tìm thêm | Văn bản nhiều dòng | M khi gửi yêu cầu | (trống) | 10 đến 2.000 ký tự; gửi cho tác tử nghiên cứu (FR-S1-15) |
+
 ## 8. Tích hợp
 
 ### 8.1. API-06 Kiểm tra đường dẫn nguồn
@@ -292,4 +305,4 @@ Người ký kiểm tra nguồn của các số liệu làm căn cứ cho BO; SC
 
 ## 13. Open item liên quan
 
-Xem mục 12 của SRS tổng quan: Open item 27, 28, 48, 49.
+Xem mục 12 của SRS tổng quan: Open item 27, 28, 49. Open item 48 đã đóng ở bản 0.2.

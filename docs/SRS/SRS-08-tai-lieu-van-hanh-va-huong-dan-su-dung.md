@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-08 |
-| Phiên bản | 0.2 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026 |
+| Phiên bản | 0.3 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.2; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.2 |
 | BRD nguồn | [BRD-08](../BRD/BRD-08-tai-lieu-van-hanh-va-huong-dan-su-dung.md) bản 0.2: BRQ-S8-11 đến BRQ-S8-22, BR-S8-01 đến 06, CHK-S8-01 đến 10 |
@@ -16,6 +16,7 @@
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-08 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
 | 0.1 | 28/11/2026 | Mục 1.2 | Bỏ ghi chú chờ xác nhận về việc giai đoạn 8 chạy song song giai đoạn 7 và cổng 8 ký trước cổng 7 | Chủ sản phẩm chốt ngày 28/11/2026 | 0.2 |
+| 0.2 | 29/11/2026 | Mục 7.2, mục 13 | Thêm bảng trường của SCR-74, SCR-77, SCR-79, SCR-80 (7 trường); đóng Open item 48 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.3 |
 
 Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Các chức năng dùng chung theo SRS-00. Mã FR-S8-01 đến FR-S8-12 ứng lần lượt với BRQ-S8-11 đến BRQ-S8-22.
 
@@ -188,6 +189,33 @@ Giai đoạn 8 dùng chung SCR-06, SCR-07, SCR-09, SCR-10, SCR-11 của SRS-00.
 
 ### 7.2. Bảng trường của màn hình nhập liệu
 
+SCR-74 Tài liệu vận hành, trình soạn một mục OPS:
+
+| STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
+|---|---|---|---|---|---|
+| 1 | Loại mục | Chọn một | M | Thao tác | Thao tác, Tham khảo (FR-S8-02); mục loại Tham khảo không cần chạy thử (BR-S8-21) |
+| 2 | CMP liên quan | Chọn nhiều, tìm theo mã | O | (trống) | Chỉ mã CMP có trong TSD; dùng cho BR-S8-22 |
+| 3 | Các bước | Văn bản nhiều dòng, mỗi dòng một bước đánh số | M với mục loại Thao tác | Do tác tử soạn | Ít nhất 1 bước; sửa nội dung làm kết quả chạy thử hết hiệu lực (BR-S8-21) |
+| 4 | Bước quay lui | Văn bản nhiều dòng | M với mục loại Thao tác | Do tác tử soạn | 1 đến 5.000 ký tự (FR-S8-02) |
+
+SCR-77 Hướng dẫn sử dụng, trình soạn một mục UG:
+
+| STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
+|---|---|---|---|---|---|
+| 1 | Các bước | Văn bản nhiều dòng, mỗi dòng một bước đánh số | M | Do tác tử soạn | Ít nhất 1 bước; mỗi bước tối đa 1.000 ký tự |
+
+SCR-79 Release notes:
+
+| STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
+|---|---|---|---|---|---|
+| 1 | Nội dung | Văn bản nhiều dòng (Markdown) | M | Do tác tử soạn theo 4 phần của FR-S8-10 | Mã FR hoặc DEF của REL chưa được nêu thì bị gắn cờ (BR-S8-25) |
+
+SCR-80 Mục cần cập nhật (lặp cho từng mục OPS, UG):
+
+| STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
+|---|---|---|---|---|---|
+| 1 | Trạng thái | Danh sách chọn | M | Cần cập nhật | Cần cập nhật, Đã cập nhật, Không cần (FR-S8-11) |
+
 SCR-75 Cảnh báo:
 
 | STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
@@ -305,4 +333,4 @@ Ngoài CHK-COR-01 đến CHK-COR-11:
 
 ## 13. Open item liên quan
 
-Xem mục 12 của SRS tổng quan: Open item 45, 46, 47, 48, 50.
+Xem mục 12 của SRS tổng quan: Open item 45, 46, 47, 50. Open item 48 đã đóng ở bản 0.3.

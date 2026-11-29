@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-04 |
-| Phiên bản | 0.1 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026 |
+| Phiên bản | 0.2 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.1; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.1 |
 | BRD nguồn | [BRD-04](../BRD/BRD-04-thiet-ke-ui-ux-va-prototype.md) bản 0.2: BRQ-S4-11 đến BRQ-S4-21, BR-S4-01 đến 06, CHK-S4-01 đến 11 |
@@ -15,6 +15,7 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-04 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
+| 0.1 | 29/11/2026 | FR-S4-07, BR-S4-22, mục 6, mục 7.2, CHK-S4-08, CHK-S4-10, tiêu chí chấp nhận 5, mục 13 | Ảnh chụp là bằng chứng sinh lại được: repo chỉ lưu chỉ mục ảnh và ảnh của trạng thái mặc định, ảnh của trạng thái khác chụp lại khi cần; CHK-S4-10 so khớp thông báo lỗi sau khi bỏ phần đuôi ", kèm …"; thêm bảng trường của SCR-47 (1 trường); đóng Open item 48 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.2 |
 
 Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Các chức năng dùng chung theo SRS-00. Mã FR-S4-01 đến FR-S4-11 ứng lần lượt với BRQ-S4-11 đến BRQ-S4-21.
 
@@ -124,7 +125,7 @@ flowchart TD
 | FR-S4-04 | Hệ thống so tập trường trên thiết kế của từng SCR với bảng trường của SRS theo tên trường và báo trường thiếu, trường thừa | BRQ-S4-14 | Bắt buộc | 2 |
 | FR-S4-05 | Prototype chạy trên trình duyệt, mở được từ nền tảng web của SDLC Studio, bấm chuyển màn hình theo sơ đồ luồng, và chỉ dùng dữ liệu mẫu | BRQ-S4-15 | Bắt buộc | 2 |
 | FR-S4-06 | Mỗi màn hình trong prototype mang mã SCR; trình xem prototype hiển thị mã đó cùng liên kết tới đặc tả SCR và các FR liên quan | BRQ-S4-16 | Bắt buộc | 2 |
-| FR-S4-07 | Hệ thống chụp ảnh từng màn hình của prototype ở từng trạng thái và từng kích thước do dự án cấu hình, lưu vào repo kèm mã SCR, trạng thái, kích thước và mã commit của prototype (kích thước mặc định: chờ xác nhận, Open item 34) | BRQ-S4-17 | Bắt buộc | 2 |
+| FR-S4-07 | Hệ thống chụp ảnh từng màn hình của prototype ở từng trạng thái và từng kích thước do dự án cấu hình, và ghi mã SCR, trạng thái, kích thước, mã commit của prototype cho từng ảnh. Repo lưu chỉ mục ảnh và ảnh của trạng thái mặc định; ảnh của trạng thái khác là bằng chứng sinh lại được, hệ thống chụp lại từ prototype khi cần xem và khi nộp vào cổng, không lưu vào repo (BR-S4-22) (kích thước mặc định: chờ xác nhận, Open item 34) | BRQ-S4-17 | Bắt buộc | 2 |
 | FR-S4-08 | Hệ thống chạy kiểm tra khả năng truy cập tự động trên từng màn hình và báo từng vi phạm gồm quy tắc, mức, phần tử (bộ tiêu chí: chờ xác nhận, Open item 33) | BRQ-S4-18 | Bắt buộc | 2 |
 | FR-S4-09 | Người dùng ghi nhận xét trên từng màn hình của prototype. Mỗi nhận xét có trạng thái: Mới, Đã sửa, Chuyển thành CR, Không sửa | BRQ-S4-19 | Bắt buộc | 2 |
 | FR-S4-10 | Người dùng yêu cầu tác tử sửa một màn hình bằng lời. Hệ thống chỉ nhận thay đổi ở màn hình đó và loại mọi thay đổi vào bộ quy chuẩn | BRQ-S4-20 | Bắt buộc | 2 |
@@ -139,7 +140,7 @@ BR-S4-01 đến BR-S4-06 giữ nguyên mã và nội dung ở mục 6 của BRD-
 | Mã | Quy tắc | Điều kiện, cách xử lý | Kết quả, ghi chú |
 |---|---|---|---|
 | BR-S4-21 | Trạng thái bắt buộc của một SCR | Phạm vi: mọi SCR có pha nhỏ hơn hoặc bằng pha hiện tại. Tập trạng thái bắt buộc = 4 trạng thái chung (mặc định, đang tải, rỗng, lỗi) + một trạng thái cho mỗi mức phân quyền của SCR trong SRS. NGOẠI LỆ: SCR được đánh dấu "không tải dữ liệu" kèm lý do thì không cần "đang tải" và "rỗng" | Ví dụ: SCR có 2 mức phân quyền cần 4 + 2 = 6 trạng thái |
-| BR-S4-22 | Số ảnh chụp cần có | Số ảnh cần có của một SCR = số trạng thái bắt buộc × số kích thước đã cấu hình. KHI một ảnh có mã commit khác mã commit gần nhất chạm tới tệp của màn hình đó THÌ ảnh không được tính | Ví dụ: 6 trạng thái × 2 kích thước = 12 ảnh. Thiếu ảnh làm CHK-S4-08 không đạt |
+| BR-S4-22 | Số ảnh chụp cần có | Số ảnh cần có trong repo của một SCR = số kích thước đã cấu hình, là ảnh của trạng thái mặc định ở từng kích thước, kèm dòng tương ứng trong chỉ mục ảnh. KHI một ảnh có mã commit khác mã commit gần nhất chạm tới tệp của màn hình đó THÌ ảnh không được tính. Ảnh của các trạng thái khác (số trạng thái bắt buộc × số kích thước, trừ trạng thái mặc định) là bằng chứng sinh lại được: hệ thống chụp lại từ prototype tại mã commit của lần nộp khi tác tử review cần xem (CHK-S4-09) và khi người dùng mở SCR-51, không lưu vào repo | Ví dụ: SCR có 6 trạng thái, dự án cấu hình 2 kích thước: repo cần 2 ảnh; đủ bộ 12 ảnh được chụp lại khi cần. Thiếu 1 trong 2 ảnh của repo làm CHK-S4-08 không đạt |
 | BR-S4-23 | Lý do không sửa | KHI một nhận xét chuyển sang Không sửa THÌ bắt buộc có lý do từ 5 đến 1.000 ký tự | Lý do xuất hiện trong biên bản nhận xét |
 | BR-S4-24 | Mức nghiêm trọng của vi phạm khả năng truy cập | KHI công cụ kiểm tra xếp một vi phạm vào một trong hai mức cao nhất trong thang của nó THÌ vi phạm là "mức nghiêm trọng" và làm CHK-S4-06 không đạt | (chờ xác nhận, Open item 33) |
 
@@ -150,7 +151,7 @@ BR-S4-01 đến BR-S4-06 giữ nguyên mã và nội dung ở mục 6 của BRD-
 | Bộ quy chuẩn giao diện | Màu (tên, giá trị); kiểu chữ (tên, phông, cỡ, độ đậm); khoảng cách (tên, giá trị); thành phần dùng lại (tên, mô tả); trạng thái duyệt; người duyệt; thời điểm duyệt | Tên duy nhất trong từng nhóm |
 | Luồng màn hình | Mã UC; các nút (mã SCR); các cạnh (thao tác, nút đi, nút đến) | Mỗi nút là một SCR tồn tại |
 | Thiết kế màn hình | Mã SCR; trạng thái; tập trường hiển thị; tệp thiết kế trong prototype; đánh dấu "không tải dữ liệu" và lý do | Mỗi cặp (SCR, trạng thái) có tối đa 1 thiết kế |
-| Ảnh chụp | Mã SCR; trạng thái; kích thước; mã commit của prototype; tệp ảnh; thời điểm chụp | |
+| Ảnh chụp | Mã SCR; trạng thái; kích thước; mã commit của prototype; tệp ảnh; thời điểm chụp | Repo lưu chỉ mục ảnh và tệp ảnh của trạng thái mặc định (BR-S4-22) |
 | Vi phạm khả năng truy cập | Mã SCR; trạng thái; quy tắc; mức; phần tử; mã commit | |
 | Nhận xét | Mã SCR; nội dung; người ghi; thời điểm; trạng thái; mã CR; lý do không sửa | Trạng thái theo FR-S4-09 |
 | Cấu hình kích thước | Tên; chiều rộng; chiều cao (điểm ảnh) | Ít nhất 1 kích thước; chiều rộng từ 320 đến 3.840 |
@@ -167,10 +168,16 @@ Giai đoạn 4 dùng chung SCR-06, SCR-10, SCR-11 của SRS-00.
 | SCR-48 | Luồng màn hình | Sơ đồ theo từng UC; bấm một nút để mở thiết kế của SCR đó | FR-S4-02 | Mọi quyền |
 | SCR-49 | Danh sách SCR và trạng thái thiết kế | Mỗi dòng một SCR: số trạng thái đã có trên số bắt buộc; trường thiếu, trường thừa; số ảnh; số vi phạm khả năng truy cập; số nhận xét Mới | FR-S4-03, FR-S4-04 | Mọi quyền |
 | SCR-50 | Prototype và nhận xét | Khung chạy prototype; mã SCR và liên kết tới đặc tả, FR; ô nhận xét; danh sách nhận xét và cách xử lý; ô yêu cầu sửa màn hình | FR-S4-05, FR-S4-06, FR-S4-09, FR-S4-10 | Nhận xét: Người ký, Người soạn; xử lý: Người soạn |
-| SCR-51 | Thư viện ảnh chụp | Ảnh theo SCR, trạng thái, kích thước; đánh dấu ảnh không còn hiện tại; nút chụp lại | FR-S4-07 | Chụp lại: Người soạn |
+| SCR-51 | Thư viện ảnh chụp | Ảnh theo SCR, trạng thái, kích thước; ảnh của trạng thái khác mặc định được chụp lại khi mở; đánh dấu ảnh không còn hiện tại; nút chụp lại | FR-S4-07 | Chụp lại: Người soạn |
 | SCR-52 | Kết quả khả năng truy cập | Vi phạm theo SCR và theo mức; quy tắc; phần tử; nút kiểm tra lại | FR-S4-08 | Kiểm tra lại: Người soạn |
 
 ### 7.2. Bảng trường của màn hình nhập liệu
+
+SCR-47 Bộ quy chuẩn giao diện, phần nhận diện có sẵn:
+
+| STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
+|---|---|---|---|---|---|
+| 1 | Tệp nhận diện | Tệp, chọn nhiều | O | (trống) | Tệp ảnh PNG, JPG, SVG hoặc PDF chứa màu, phông chữ, logo của tổ chức; tối đa 20 MB mỗi tệp; tác tử thiết kế đọc khi soạn bộ quy chuẩn (FR-S4-01) |
 
 SCR-50 Prototype và nhận xét:
 
@@ -231,9 +238,9 @@ Ngoài CHK-COR-01 đến CHK-COR-11:
 | CHK-S4-05 | Chặn | Mọi giá trị màu, cỡ chữ, khoảng cách dùng trong từng màn hình | Mỗi giá trị có trong bộ quy chuẩn đã duyệt (BR-S4-04) | Mã SCR, giá trị, vị trí |
 | CHK-S4-06 | Chặn | Kết quả kiểm tra khả năng truy cập trên commit hiện tại | Không có vi phạm mức nghiêm trọng theo BR-S4-24 | Mã SCR, quy tắc, phần tử |
 | CHK-S4-07 | Chặn | Mọi nhận xét | Không có nhận xét ở trạng thái Mới (BR-S4-06) | Mã SCR, nội dung nhận xét |
-| CHK-S4-08 | Chặn | Ảnh chụp của từng SCR | Số ảnh được tính bằng số ảnh cần có theo BR-S4-22 | Mã SCR, trạng thái, kích thước còn thiếu |
-| CHK-S4-09 | Gắn cờ | Từng ảnh chụp | Tác tử review xem ảnh và không thấy chữ tràn, phần tử chồng nhau, nội dung bị cắt | Mã SCR, trạng thái, kích thước, mô tả lỗi |
-| CHK-S4-10 | Gắn cờ | Thông báo lỗi trên màn hình ở trạng thái lỗi | Khớp cột thông báo của bảng ERR trong SRS | Mã SCR, mã ERR, thông báo trên màn hình |
+| CHK-S4-08 | Chặn | Chỉ mục ảnh và tệp ảnh trạng thái mặc định của từng SCR trong repo | Số ảnh trạng thái mặc định được tính bằng số ảnh cần có trong repo theo BR-S4-22 | Mã SCR, kích thước còn thiếu |
+| CHK-S4-09 | Gắn cờ | Từng ảnh chụp, gồm ảnh trong repo và ảnh chụp lại của các trạng thái khác tại mã commit của lần nộp | Tác tử review xem ảnh và không thấy chữ tràn, phần tử chồng nhau, nội dung bị cắt | Mã SCR, trạng thái, kích thước, mô tả lỗi |
+| CHK-S4-10 | Gắn cờ | Thông báo lỗi trên màn hình ở trạng thái lỗi | Khớp cột thông báo của bảng ERR trong SRS sau khi bỏ phần đuôi bắt đầu bằng ", kèm" (phần đuôi mô tả dữ liệu đi kèm; giao diện hiện dữ liệu đó thành dòng riêng) | Mã SCR, mã ERR, thông báo trên màn hình |
 | CHK-S4-11 | Thống kê | Giai đoạn 4 | (không có điều kiện đạt) | Số màn hình, số trạng thái, số nhận xét theo trạng thái |
 
 ## 11. Tiêu chí chấp nhận
@@ -244,7 +251,7 @@ Ngoài CHK-COR-01 đến CHK-COR-11:
 | 2 | Prototype có cài sẵn 1 SCR thiếu màn hình, 1 màn hình thừa một trường và 1 màu ngoài bộ quy chuẩn bị cổng 4 chặn với đúng 3 vi phạm thuộc CHK-S4-01, CHK-S4-03, CHK-S4-05 | Cổng 4 |
 | 3 | Một người không tham gia thiết kế đi hết một luồng UC trên prototype mà không cần hướng dẫn ngoài màn hình | FR-S4-05 |
 | 4 | Nhận xét đòi thêm một trường được chuyển thành CR trên SRS; khi CR được duyệt, cổng 2 chuyển sang Mở lại | FR-S4-09, FR-CHG-05 |
-| 5 | SCR có 2 mức phân quyền và 2 kích thước cấu hình cần 12 ảnh; xóa 1 ảnh làm CHK-S4-08 không đạt | BR-S4-21, BR-S4-22 |
+| 5 | SCR có 2 mức phân quyền và 2 kích thước cấu hình cần 2 ảnh trạng thái mặc định trong repo, và hệ thống chụp lại được đủ 12 ảnh từ prototype; xóa 1 ảnh trong repo làm CHK-S4-08 không đạt | BR-S4-21, BR-S4-22 |
 | 6 | Yêu cầu sửa một màn hình không làm đổi tệp của bộ quy chuẩn và của màn hình khác | FR-S4-10 |
 | 7 | Chạy thiết kế khi bộ quy chuẩn chưa duyệt bị từ chối với ERR-S4-01 | FR-S4-12 |
 
@@ -272,4 +279,4 @@ Prototype của chính nền tảng web SDLC Studio, với 77 màn hình ở m�
 
 ## 13. Open item liên quan
 
-Xem mục 12 của SRS tổng quan: Open item 31, 33, 34, 35, 48.
+Xem mục 12 của SRS tổng quan: Open item 31, 33, 34, 35. Open item 48 đã đóng ở bản 0.2.

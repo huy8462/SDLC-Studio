@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-06 |
-| Phiên bản | 0.2 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026 |
+| Phiên bản | 0.3 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) bản 0.2; [SRS-00](SRS-00-loi-va-nen-tang-web.md) bản 0.2 |
 | BRD nguồn | [BRD-06](../BRD/BRD-06-kiem-thu-sit-uat.md) bản 0.2: BRQ-S6-11 đến BRQ-S6-27, BR-S6-01 đến 07, CHK-S6-01 đến 11 |
@@ -16,6 +16,7 @@
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-06 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
 | 0.1 | 28/11/2026 | Mục 1.2 | Bỏ ghi chú chờ xác nhận về việc phần thiết kế test mở sau cổng 2 | Chủ sản phẩm chốt ngày 28/11/2026 | 0.2 |
+| 0.2 | 29/11/2026 | Mục 7.2, mục 13 | Thêm bảng trường của SCR-60 (2 trường); đóng Open item 48 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.3 |
 
 Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Các chức năng dùng chung theo SRS-00. Mã FR-S6-01 đến FR-S6-17 ứng lần lượt với BRQ-S6-11 đến BRQ-S6-27.
 
@@ -233,6 +234,13 @@ Giai đoạn 6 dùng chung SCR-06, SCR-07, SCR-10, SCR-11 của SRS-00.
 
 ### 7.2. Bảng trường của màn hình nhập liệu
 
+SCR-60 Đợt chạy SIT:
+
+| STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
+|---|---|---|---|---|---|
+| 1 | Bản build | Danh sách chọn | M | Bản build mới nhất đã khai báo | Chưa chọn khi bấm chạy: ERR-S6-01 (FR-S6-08) |
+| 2 | Môi trường | Danh sách chọn | M | Môi trường SIT đã khai báo | Chưa chọn khi bấm chạy: ERR-S6-01; không truy cập được: ERR-S6-07 |
+
 SCR-62 Chi tiết DEF:
 
 | STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
@@ -347,4 +355,4 @@ Ngoài CHK-COR-01 đến CHK-COR-11:
 
 ## 13. Open item liên quan
 
-Xem mục 12 của SRS tổng quan: Open item 39, 40, 41, 48, 51.
+Xem mục 12 của SRS tổng quan: Open item 39, 40, 41, 51. Open item 48 đã đóng ở bản 0.3.

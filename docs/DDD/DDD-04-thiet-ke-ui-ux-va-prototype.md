@@ -3,11 +3,11 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-04 |
-| Phiên bản | 0.1 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026 |
+| Phiên bản | 0.2 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.md) bản 0.1 |
-| SRS nguồn | [SRS-04](../SRS/SRS-04-thiet-ke-ui-ux-va-prototype.md), đã ký 28/11/2026 |
+| SRS nguồn | [SRS-04](../SRS/SRS-04-thiet-ke-ui-ux-va-prototype.md), bản 0.2 |
 | Thành phần | CMP-24 (`packages/stages/s4`) |
 
 ## Bảng ghi nhận thay đổi
@@ -15,6 +15,7 @@
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
+| 0.1 | 29/11/2026 | Mục 2.1, 2.2, 3 (Ảnh chụp), 5.3, 8 (CHK-S4-08, CHK-S4-09, CHK-S4-10) | Cho phép prototype nạp thêm hai tệp cục bộ `proto.js` và `strings.en.js` để đổi ngôn ngữ ngay trên trang; ảnh chụp là bằng chứng sinh lại được, repo chỉ lưu `index.yaml` và ảnh trạng thái mặc định; CHK-S4-10 so khớp sau khi bỏ phần đuôi ", kèm …" | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.2 |
 
 ## 1. Phạm vi
 
@@ -34,13 +35,16 @@ Giai đoạn 4 không có tài liệu văn bản dài; nội dung được ký c
 | `prototype/index.html` | Trang mục lục của prototype |
 | `prototype/<SCR>/<trạng thái>.html` | Một tệp cho mỗi cặp (SCR, trạng thái) |
 | `prototype/assets/tokens.css` | Biến CSS sinh từ `tokens.json`; không sửa tay |
+| `prototype/assets/proto.css` | Kiểu trình bày dùng chung của prototype; chỉ dùng biến của `tokens.css` |
+| `prototype/assets/proto.js` | Mã cục bộ dùng chung: đổi ngôn ngữ hiển thị ngay trên trang; không gọi máy chủ |
+| `prototype/assets/strings.en.js` | Chuỗi tiếng Anh của prototype, sinh từ `strings.json`; không sửa tay |
 | `uiux.<ngôn ngữ>.md` | Tài liệu thuyết minh ngắn: nguyên tắc thiết kế, danh sách SCR, biên bản nhận xét; template `uiux@1` |
 
 Prototype nằm riêng trong `docs/UIUX/prototype` và không được giai đoạn 5 chép làm mã nguồn (FR-S4-13); gói ngữ cảnh của TSK có giao diện chỉ trỏ tới `tokens.json` và ảnh chụp.
 
 ### 2.2. Quy ước của một tệp màn hình
 
-Mỗi tệp `prototype/<SCR>/<trạng thái>.html` là HTML tĩnh tự đủ, chỉ nạp `../assets/tokens.css` và `../assets/proto.css`, không nạp tài nguyên từ mạng và không có mã gọi máy chủ. Quy ước bắt buộc:
+Mỗi tệp `prototype/<SCR>/<trạng thái>.html` là HTML tĩnh tự đủ, chỉ nạp bốn tệp cục bộ `../assets/tokens.css`, `../assets/proto.css`, `../assets/proto.js` và `../assets/strings.en.js`, không nạp tài nguyên từ mạng và không có mã gọi máy chủ. Hai tệp `.js` chỉ để đổi ngôn ngữ hiển thị ngay trên trang: không dùng `fetch`, `XMLHttpRequest`, `WebSocket` và không đọc ghi dữ liệu ngoài trang; khi tắt JavaScript trang vẫn hiện đủ nội dung tiếng Việt. Khung `sandbox` phục vụ prototype (mục 7 của DDD tổng quan) dùng `allow-scripts` và không có `allow-same-origin`. Quy ước bắt buộc:
 
 - Phần tử gốc `<main data-scr="SCR-nn" data-state="<trạng thái>">` (FR-S4-06).
 - Mỗi trường của bảng trường trong SRS là một phần tử có `data-field="<tên trường của SRS>"` (FR-S4-04).
@@ -231,7 +235,9 @@ Bộ quy chuẩn Đã duyệt khi `TokensApproval.tokensHash` bằng mã băm c�
 
 `captureScreens(screens?)`: máy chủ phục vụ `prototype/` tại commit nội dung hiện tại ở `http://127.0.0.1:<cổng>/prototype/<projectId>/`. Với mỗi cặp (SCR, trạng thái) và mỗi `Viewport`: gọi `browser.run` của CMP-19 với `job = screenshot`, rồi `job = a11y` một lần cho mỗi cặp ở kích thước đầu tiên. Ảnh lưu tại `.sdlc/stages/S4/screenshots/<SCR>/<trạng thái>@<tên kích thước>.png`; `index.yaml` ghi `commit` là commit gần nhất chạm tới thư mục `prototype/<SCR>/` hoặc `tokens.json`. Trang không mở được trong 30 giây: ERR-S4-04 cho cặp đó, các cặp khác vẫn chạy. Kết quả khả năng truy cập ghi vào `.sdlc/stages/S4/a11y/<commit>.yaml`.
 
-Số ảnh cần có của một SCR theo BR-S4-22: `|requiredStates(scr)| × số Viewport`. Một ảnh được tính khi `Screenshot.commit` bằng commit gần nhất chạm tới tệp của màn hình đó. Ví dụ của SRS: 6 trạng thái × 2 kích thước = 12 ảnh.
+Ảnh là bằng chứng sinh lại được (BR-S4-22). `captureScreens` ghi vào repo, trong cùng một commit, `index.yaml` và tệp ảnh của trạng thái `default` ở mọi `Viewport`. Ảnh của các trạng thái khác ghi vào thư mục đệm ngoài repo `<thư mục dữ liệu của bản cài đặt>/cache/<projectId>/s4/screenshots/<commit>/<SCR>/<trạng thái>@<tên kích thước>.png`; `listScreenshots` và tác tử review đọc từ đó, và khi thư mục đệm chưa có ảnh của commit nội dung hiện tại thì CMP-24 chụp lại trước khi trả kết quả. Xóa thư mục đệm không làm đổi kết quả của cổng.
+
+Số ảnh cần có trong repo của một SCR theo BR-S4-22: số `Viewport`. Một ảnh được tính khi có dòng trong `index.yaml` với `state = default`, tệp ảnh tồn tại và `Screenshot.commit` bằng commit gần nhất chạm tới tệp của màn hình đó. Ví dụ của SRS: 6 trạng thái × 2 kích thước thì repo cần 2 ảnh, đủ bộ 12 ảnh được chụp lại khi cần.
 
 Mức nghiêm trọng theo BR-S4-24: `impact` của axe-core là `critical` hoặc `serious` (chờ xác nhận, Open item 33).
 
@@ -396,9 +402,9 @@ sequenceDiagram
 | CHK-S4-05 | Chặn | Mục 5.5 không có vi phạm; `tokens.css` bằng kết quả sinh từ `tokens.json`; bộ quy chuẩn ở Đã duyệt |
 | CHK-S4-06 | Chặn | Cần dữ liệu `a11y`. Tệp kết quả của commit nội dung hiện tại không có vi phạm `critical` hoặc `serious` |
 | CHK-S4-07 | Chặn | Không có `DesignComment` với `status = new` |
-| CHK-S4-08 | Chặn | Với mỗi SCR: số ảnh được tính bằng số ảnh cần có theo mục 5.3 |
-| CHK-S4-09 | Gắn cờ | Tác tử review nhận từng ảnh và nêu điểm gắn cờ khi thấy chữ tràn, phần tử chồng nhau, nội dung bị cắt |
-| CHK-S4-10 | Gắn cờ | Với mỗi phần tử `data-err`: văn bản của phần tử bằng cột "Thông báo cho người dùng" của mã ERR đó trong SRS, sau khi chuẩn hóa khoảng trắng |
+| CHK-S4-08 | Chặn | Với mỗi SCR: số ảnh trạng thái `default` được tính trong repo bằng số ảnh cần có theo mục 5.3 |
+| CHK-S4-09 | Gắn cờ | Trước khi chạy, CMP-24 chụp lại vào thư mục đệm ảnh của mọi trạng thái tại commit của lần nộp (mục 5.3). Tác tử review nhận từng ảnh và nêu điểm gắn cờ khi thấy chữ tràn, phần tử chồng nhau, nội dung bị cắt |
+| CHK-S4-10 | Gắn cờ | Với mỗi phần tử `data-err`: văn bản của phần tử bằng cột "Thông báo cho người dùng" của mã ERR đó trong SRS, sau khi bỏ phần đuôi khớp biểu thức `,\s*kèm .*$` và chuẩn hóa khoảng trắng. Dữ liệu đi kèm (tên tệp, số cổng, mã CR) hiện ở phần tử riêng ngay sau phần tử `data-err` |
 | CHK-S4-11 | Thống kê | Số SCR, số thiết kế, số ảnh, số vi phạm khả năng truy cập theo mức, số nhận xét theo trạng thái |
 
 ## 9. Tích hợp API-07

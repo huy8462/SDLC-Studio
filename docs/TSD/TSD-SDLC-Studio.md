@@ -5,8 +5,8 @@ Tài liệu đặc tả kỹ thuật (Technical Specification Document)
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | TSD-SDLC-STUDIO |
-| Phiên bản | 0.2 |
-| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026 |
+| Phiên bản | 0.3 |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -20,6 +20,7 @@ Tài liệu đặc tả kỹ thuật (Technical Specification Document)
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ bộ SRS đã ký | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
 | 0.1 | 29/11/2026 | Mục 6 (CMP-25), 8.1, 11, 12.2, 14; sổ ADR (ADR-023); bảng gán yêu cầu | Yêu cầu thay đổi số 3: CMP-25 nhận thêm kế hoạch triển khai chi tiết, bảng phủ thiết kế, bản sửa đổi kế hoạch; thêm ADR-023; gán FR-S5-18 đến FR-S5-23 vào CMP-25; số FR từ 213 lên 219; ghi Open item 58. Kiến trúc và 28 thành phần không đổi | SRS-05 bản 0.2 | 0.2 |
+| 0.2 | 29/11/2026 | Mục 8 (Mantine), mục 11, mục 12.2 (Open item 54) | Đóng Open item 54: chủ sản phẩm xác nhận Mantine; ghi nhận yêu cầu thay đổi số 4 trên SRS và DDD | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.3 |
 
 ## Cách đọc tài liệu
 
@@ -316,7 +317,7 @@ Theo FR-S3-05 và BR-S3-04, mỗi công nghệ ghi tên, phiên bản, giấy ph
 | Ajv | 8 | MIT | Kiểm tra dữ liệu theo JSON Schema 2020-12 ở máy chủ và ở tệp YAML của `.sdlc` | ADR-014 |
 | React | 19 | MIT | Khung giao diện có nhiều thư viện thành phần đạt chuẩn truy cập | ADR-010 |
 | Vite | 7 trở lên | MIT | Build giao diện thành tệp tĩnh | ADR-010 |
-| Mantine | 8 | MIT | Thư viện thành phần giao diện có sẵn bảng, biểu mẫu, hỗ trợ bàn phím và trình đọc màn hình (chờ xác nhận, Open item 54) | ADR-010 |
+| Mantine | 8 | MIT | Thư viện thành phần giao diện có sẵn bảng, biểu mẫu, hỗ trợ bàn phím và trình đọc màn hình (chủ sản phẩm xác nhận ngày 29/11/2026, Open item 54 đã đóng) | ADR-010 |
 | React Router | 7 | MIT | Định tuyến màn hình theo đường dẫn | ADR-010 |
 | TanStack Query | 5 | MIT | Lưu đệm và làm mới dữ liệu từ máy chủ | ADR-010 |
 | i18next và react-i18next | 25 và 15 trở lên | MIT | Chuỗi giao diện hai ngôn ngữ | ADR-010 |
@@ -513,6 +514,8 @@ Yêu cầu thay đổi số 3 không phải điểm lệch do TSD phát hiện m
 |---|---|---|---|---|
 | 3 | Thêm BRQ-S5-25 đến 29, BR-S5-08, BR-S5-09, CHK-S5-13, CHK-S5-14, FR-S5-18 đến 23, UC-15.5, BR-S5-25 đến 27, ERR-S5-08 đến 10. Sửa UC-15.1, UC-15.2, SCR-53, SCR-54, API-08, CHK-S5-12 | Kế hoạch công việc chỉ là danh sách TSK; mỗi TSK có mô tả và điều kiện hoàn thành dạng văn bản; khi duyệt chỉ kiểm mỗi FR có ít nhất một TSK; sau khi duyệt không sửa được | Không có bước lập kế hoạch triển khai chi tiết trước khi viết mã: cách làm từng TSK do tác tử code tự quyết trong phiên và không được người duyệt trước; một FR có thể có TSK backend mà thiếu TSK cho màn hình hay điểm cuối mà kế hoạch vẫn duyệt được; không có cách sửa kế hoạch đã duyệt; thiết kế đổi qua CR thì TSK chưa làm không được báo | Kế hoạch công việc thành kế hoạch triển khai chi tiết: phần tổng quan, lớp và bước thực hiện của từng TSK, bảng phủ thiết kế phải đạt 100,0 % khi duyệt, bản sửa đổi có duyệt lại, dấu cần rà lại khi thiết kế đổi (ADR-023) |
 
+Yêu cầu thay đổi số 4 đến từ giai đoạn 4: khi dựng thiết kế UI/UX có 5 đề xuất, chủ sản phẩm duyệt cả 5 khi ký giai đoạn 4 ngày 29/11/2026. Thay đổi nằm ở SRS-00 bản 0.4 (ERR-PRJ-06, bảng trường), SRS-04 bản 0.2 (ảnh chụp sinh lại được, CHK-S4-10), bảng trường ở SRS-01, 05, 06, 07, 08, DDD-04 bản 0.2, DDD-00 bản 0.2 và DDD tổng quan bản 0.3. Kiến trúc, danh sách CMP, ADR và hợp đồng API không đổi. Phiếu thay đổi ở [CR-004](../CR/CR-004-nam-de-xuat-cua-giai-doan-4.md).
+
 ## 12. Open item
 
 ### 12.1. Open item của SRS được TSD trả lời
@@ -536,7 +539,7 @@ Open item 23 (một người dùng cục bộ ở Pha 0), 33 (tiêu chí khả n
 | Số | Nội dung | Đề xuất đang dùng | Ảnh hưởng | Chốt trước |
 |---|---|---|---|---|
 | 53 | Việc công bố SDLC Studio như một sản phẩm chạy Claude Code có cần thỏa thuận riêng với Anthropic không | Dùng trên máy của chủ sản phẩm thì theo ADR-006; trước khi công bố rộng, chủ sản phẩm hỏi Anthropic theo đường liên hệ nêu ở trang "Legal and compliance" | ADR-006; tài liệu cài đặt | Công bố mã nguồn |
-| 54 | Thư viện thành phần giao diện | Mantine; giai đoạn 4 xác nhận khi lập bộ quy chuẩn giao diện | CMP-16; ADR-010 | Cổng 4 |
+| 54 | Thư viện thành phần giao diện | Đã đóng ngày 29/11/2026: chủ sản phẩm xác nhận Mantine khi giai đoạn 4 lập bộ quy chuẩn giao diện | CMP-16; ADR-010 | Đã chốt |
 | 55 | Tên gói npm và tên lệnh | Lệnh `sdlc`; tên gói chọn sau khi kiểm tra tên còn trống trên kho npm, vì tên SDLC Studio trùng một dự án khác (quyết định 3) | Mục 9.2; tài liệu cài đặt | Pha 0 |
 | 56 | Tập lệnh Python của bộ skill SRS | Giữ Python làm phụ thuộc tùy chọn của gói giai đoạn 2; phần lõi cần (tính lại ví dụ số, quét từ mơ hồ, sinh DOCX) viết lại bằng TypeScript | CMP-22; TR-03; NFR-16 | Pha 0 |
 | 57 | Mô hình Claude mặc định cho từng loại tác tử | Không đặt mặc định trong mã (FR-AIC-11); tài liệu cài đặt gợi ý: mô hình mạnh nhất của gói cho tác tử soạn và review, mô hình nhỏ hơn cho tác tử dịch | SCR-20 | Pha 1 |

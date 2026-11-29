@@ -50,4 +50,4 @@ python3 tools/tsd-ddd/gen.py      # sinh lại các phần tự động
 python3 tools/tsd-ddd/verify.py   # rà soát theo các kiểm tra của cổng 3
 ```
 
-Kết quả rà soát ngày 29/11/2026, sau yêu cầu thay đổi số 3: đạt tất cả. 68 use case có đủ 68 sơ đồ tuần tự; 219 FR và 20 NFR đều được gán thành phần; 102 CHK và 81 ERR của SRS đều có trong DDD; 13 API đều có hợp đồng.
+Kết quả rà soát ngày 29/11/2026, sau yêu cầu thay đổi số 3 và số 4: đạt tất cả. 68 use case có đủ 68 sơ đồ tuần tự; 219 FR và 20 NFR đều được gán thành phần; 102 CHK và 82 ERR của SRS đều có trong DDD; 13 API đều có hợp đồng.
