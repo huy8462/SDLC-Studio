@@ -1,0 +1,10 @@
+# Tài liệu viết tay và tệp sinh tự động: không định dạng lại bằng Prettier
+docs/
+.sdlc/
+tools/plan/
+tools/tsd-ddd/
+tools/uiux/
+*.md
+package-lock.json
+**/dist/
+**/node_modules/
