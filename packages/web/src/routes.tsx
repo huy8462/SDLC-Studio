@@ -5,9 +5,14 @@
 import { Navigate, type RouteObject } from 'react-router';
 
 import { NotFound } from './screens/NotFound.js';
+import { ProjectList } from './screens/ProjectList.js';
+import { Setup } from './screens/Setup.js';
 
 /** Đường dẫn và màn hình tương ứng (cột SCR của bảng mục 5.16). */
-export const ROUTE_TABLE = [] as const;
+export const ROUTE_TABLE = [
+  { path: '/setup', scr: 'SCR-01', element: <Setup /> },
+  { path: '/projects', scr: 'SCR-02', element: <ProjectList /> },
+] as const;
 
 export const routes: RouteObject[] = [
   { path: '/', element: <Navigate to="/projects" replace /> },
