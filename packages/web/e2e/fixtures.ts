@@ -108,13 +108,17 @@ async function startServer(
   return { proc, url };
 }
 
-export const test = base.extend<{ csp: string[] }, { studio: Studio }>({
+export const test = base.extend<{ csp: string[] }, { studio: Studio; studioName: string }>({
+  // Tên máy chủ của tệp kiểm thử. Tệp nào cần máy chủ mới (chưa thiết lập lần đầu) đặt
+  // `test.use({ studioName: '<tên>' })`: giá trị khác làm Playwright mở tiến trình chạy mới, nên
+  // có `sdlc serve` và thư mục dữ liệu riêng.
+  studioName: ['chung', { scope: 'worker', option: true }],
   storageState: async ({ studio }, use) => {
     await use(studio.storageState);
   },
   studio: [
-    async ({ playwright }, use) => {
-      const tmp = mkdtempSync(join(tmpdir(), 'sdlc e2e '));
+    async ({ playwright, studioName }, use) => {
+      const tmp = mkdtempSync(join(tmpdir(), `sdlc e2e ${studioName} `));
       const home = join(tmp, 'home');
       const bin = join(tmp, 'bin');
       mkdirSync(home);

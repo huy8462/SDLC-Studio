@@ -42,6 +42,46 @@ jobs:
       - name: sdlc check trên dự án mẫu, tình huống đạt và không đạt (NFR-04)
         run: node tools/dev/check-sample.mjs
 
+  e2e:
+    name: Kiểm thử giao diện (${{ matrix.os }})
+    # TSK-032: luồng UC của Pha 0 và axe-core trên Chromium, Firefox, Edge (NFR-17, NFR-18).
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            browsers: chromium,firefox
+          - os: windows-latest
+            browsers: chromium,firefox,msedge
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # Luồng UC-2.1 nhân bản chính repo này làm dự án mẫu.
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Cài trình duyệt của Playwright
+        run: npx playwright install --with-deps chromium firefox
+      - name: Chạy kiểm thử giao diện
+        env:
+          E2E_BROWSERS: ${{ matrix.browsers }}
+        run: npm run e2e
+      - name: Lưu báo cáo Playwright
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.os }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+
   secrets:
     name: Quét bí mật (Gitleaks)
     runs-on: ubuntu-latest

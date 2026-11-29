@@ -21,7 +21,8 @@
     "test": "vitest run",
     "lint": "tsc -p tsconfig.check.json && eslint . && prettier --check .",
     "format": "prettier --write .",
-    "licenses": "node tools/dev/check-licenses.mjs"
+    "licenses": "node tools/dev/check-licenses.mjs",
+    "e2e": "playwright test -c packages/web/e2e/playwright.config.ts"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
