@@ -34,6 +34,11 @@
       "types": "./dist/install/index.d.ts",
       "default": "./dist/install/index.js"
     },
+    "./project": {
+      "sdlc-source": "./project/index.ts",
+      "types": "./dist/project/index.d.ts",
+      "default": "./dist/project/index.js"
+    },
     "./i18n": {
       "sdlc-source": "./i18n/messages.ts",
       "types": "./dist/i18n/messages.d.ts",
