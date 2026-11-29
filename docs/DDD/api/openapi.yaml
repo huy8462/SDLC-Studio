@@ -9511,12 +9511,17 @@ components:
           items:
             type: integer
           description: Số của các điểm mở trong tài liệu
+        source:
+          type: string
+          description: 'Nội dung Markdown để giao diện dựng và soạn mục (yêu cầu thay đổi số 12) Ràng buộc: Nguyên văn tệp nguồn tại lúc đọc,
+            kể cả phần đầu YAML; dòng đếm từ 1 như Section.lineStart'
       required:
       - document
       - sections
       - blob
       - violationCounts
       - openItems
+      - source
     CodeNeighbors:
       type: object
       title: Mã và các mã nối với nó

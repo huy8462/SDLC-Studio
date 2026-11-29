@@ -1,5 +1,5 @@
 /** Máy chủ kiểm thử: thư mục dữ liệu tạm, đồng hồ giả, bảng kiểm công cụ giả. */
-import { removeDir, tempDir } from '@sdlc-studio/core/testing';
+import { createTempRepo, removeDir, tempDir, type TempRepo } from '@sdlc-studio/core/testing';
 import { installPaths, MemorySecretStore, type InstallPaths } from '@sdlc-studio/core/install';
 import { FakeClock } from '@sdlc-studio/core/kernel';
 import { Ajv2020 } from 'ajv/dist/2020.js';
@@ -131,4 +131,37 @@ export function matchesContract(
   const validate = ajv.compile({ components: spec.components, ...(schema as object) });
   const ok = validate(body);
   return { ok, errors: ok ? '' : ajv.errorsText(validate.errors) };
+}
+
+/** Thiết lập lần đầu và tạo dự án `SDLC-STUDIO` trên một repo tạm chứa `files` (đã đăng nhập). */
+export async function setupProject(
+  server: TestServer,
+  files: Readonly<Record<string, string>>,
+  code = 'SDLC-STUDIO',
+): Promise<TempRepo> {
+  await server.login();
+  const setup = await server.call({
+    method: 'POST',
+    url: '/api/v1/setup',
+    payload: { displayName: 'Huy', email: 'huy@example.invalid', uiLanguage: 'vi' },
+  });
+  if (setup.statusCode !== 201 && setup.statusCode !== 409) {
+    throw new Error(`setup ${setup.statusCode} ${setup.body}`);
+  }
+  const t = await createTempRepo();
+  if (Object.keys(files).length > 0) await t.write(files);
+  const r = await server.call({
+    method: 'POST',
+    url: '/api/v1/projects',
+    payload: {
+      code,
+      name: 'SDLC Studio',
+      repoPath: t.repo.root,
+      riskLevel: 'medium',
+      domainPack: 'default',
+      sourceLanguage: 'vi',
+    },
+  });
+  if (r.statusCode !== 201) throw new Error(`createProject ${r.statusCode} ${r.body}`);
+  return t;
 }

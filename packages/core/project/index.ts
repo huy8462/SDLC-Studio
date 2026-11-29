@@ -8,3 +8,4 @@ export * from './create.js';
 export * from './setup.js';
 export * from './update.js';
 export * from './users.js';
+export * from './documents.js';

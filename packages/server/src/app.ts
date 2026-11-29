@@ -92,6 +92,11 @@ export interface Outcome {
   readonly body?: unknown;
   /** Mã phiên mới, đặt vào cookie `sdlc_session`. */
   readonly session?: string;
+  /**
+   * Thân JSON đã tuần tự hóa sẵn, gửi nguyên văn (không qua bộ tuần tự hóa theo lược đồ), để phản
+   * hồi giống từng byte với đầu ra `--format json` của dòng lệnh (mục 5.17 của DDD-00).
+   */
+  readonly json?: string;
 }
 
 /** Dữ liệu của một lời gọi điểm cuối. */
@@ -306,6 +311,9 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
             });
           }
           reply.code(out.status ?? 200);
+          if (out.json !== undefined) {
+            return reply.type('application/json; charset=utf-8').send(out.json);
+          }
           return out.body === undefined ? reply.send() : reply.send(out.body);
         },
       };

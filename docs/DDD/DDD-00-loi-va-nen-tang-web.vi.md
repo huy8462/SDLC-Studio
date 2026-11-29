@@ -749,6 +749,7 @@ Nơi lưu: Giá trị tính. Thành phần quản lý: CMP-01.
 | `blob` | hash | M | Mã băm của tệp tại lúc đọc; gửi lại khi lưu | Dấu phiên bản để phát hiện ERR-DOC-02 |
 | `violationCounts` | object | M | Khóa là Violation.kind | Số vi phạm truy vết theo loại |
 | `openItems` | list:integer | M |  | Số của các điểm mở trong tài liệu |
+| `source` | string | M | Nguyên văn tệp nguồn tại lúc đọc, kể cả phần đầu YAML; dòng đếm từ 1 như Section.lineStart | Nội dung Markdown để giao diện dựng và soạn mục (yêu cầu thay đổi số 12) |
 
 #### Mã và các mã nối với nó (`CodeNeighbors`)
 

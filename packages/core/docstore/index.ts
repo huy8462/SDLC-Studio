@@ -9,3 +9,4 @@ export * from './codes.js';
 export * from './save.js';
 export * from './retire.js';
 export * from './migrate.js';
+export * from './view.js';

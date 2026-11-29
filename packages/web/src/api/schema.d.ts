@@ -3300,6 +3300,8 @@ export interface components {
             violationCounts: Record<string, never>;
             /** @description Số của các điểm mở trong tài liệu */
             openItems: number[];
+            /** @description Nội dung Markdown để giao diện dựng và soạn mục (yêu cầu thay đổi số 12) Ràng buộc: Nguyên văn tệp nguồn tại lúc đọc, kể cả phần đầu YAML; dòng đếm từ 1 như Section.lineStart */
+            source: string;
         };
         /** Mã và các mã nối với nó */
         CodeNeighbors: {

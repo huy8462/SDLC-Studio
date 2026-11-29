@@ -1,0 +1,222 @@
+/**
+ * Thao tác trên tài liệu của một dự án đã mở (nhóm điểm cuối "Tài liệu", "Truy vết" ở mục 6 của
+ * DDD-00; TSK-022): ghép kiểm quyền của CMP-05 (bước 1 của `saveSection`), kho tài liệu CMP-01 và
+ * kiểm tra truy vết CMP-03 (bước 7 của `saveSection`, FR-TRC-05). Máy chủ web và dòng lệnh gọi các
+ * hàm này, không tự kiểm quyền.
+ *
+ * Bước 3 của `saveSection` (tài liệu Đã ký, ERR-DOC-03) cần bộ máy cổng CMP-04 của Pha 1; ở Pha 0
+ * mọi tài liệu là Nháp nên bước này chưa từ chối gì.
+ */
+import { join } from 'node:path';
+
+import {
+  allocateCode,
+  getDocumentView,
+  listDocuments,
+  loadDocument,
+  retireItem,
+  saveSection,
+  type Actor as Author,
+  type DocLanguage,
+  type Document,
+  type DocumentFilter,
+  type DocumentView,
+  type LoadOptions,
+} from '../docstore/index.js';
+import { headCommit } from '../git/index.js';
+import { err, ok, type Result } from '../kernel/index.js';
+import {
+  checkTrace,
+  createDiskCache,
+  violationCounts,
+  type BuildOptions,
+  type TraceReport,
+  type Violation,
+} from '../trace/index.js';
+import { authorize } from './authorize.js';
+import type { OpenedProject, ProjectContext } from './context.js';
+import type { Actor } from './model.js';
+
+/** Bộ nạp mã của gói giai đoạn mà nơi gọi truyền vào, như của `sdlc check`. */
+export type TraceOptions = Pick<BuildOptions, 'loaders'>;
+
+/** Bộ đệm phân tích tệp nguồn của dự án trong thư mục dữ liệu (mục 4.7 của DDD tổng quan). */
+export function projectCache(
+  ctx: Pick<ProjectContext, 'paths'>,
+  opened: Pick<OpenedProject, 'ref'>,
+): LoadOptions {
+  return { cache: createDiskCache(join(ctx.paths.cacheDir, opened.ref.code)) };
+}
+
+function author(actor: Actor): Author {
+  return { name: actor.displayName, email: actor.email };
+}
+
+/** Số vi phạm theo loại của một tài liệu: đủ 5 loại, không có khóa tổng. */
+export function documentCounts(report: TraceReport, docId: string): Record<string, number> {
+  const counts: Record<string, number> = {
+    ...violationCounts({ violations: violationsOf(report, docId) }),
+  };
+  delete counts['total'];
+  return counts;
+}
+
+/** Vi phạm thuộc một tài liệu. */
+export function violationsOf(report: Pick<TraceReport, 'violations'>, docId: string): Violation[] {
+  return report.violations.filter((v) => v.docId === docId);
+}
+
+/** Danh sách tài liệu tại đầu nhánh (`listDocuments`). Cần quyền đọc. */
+export async function listProjectDocuments(
+  ctx: Pick<ProjectContext, 'paths'>,
+  opened: OpenedProject,
+  actor: Actor,
+  filter: DocumentFilter = {},
+): Promise<Result<Document[]>> {
+  const allowed = authorize(actor, 'project.read');
+  if (!allowed.ok) return allowed;
+  const head = await headCommit(opened.repo);
+  if (!head.ok) return head;
+  return listDocuments(
+    { repo: opened.repo, commit: head.value },
+    filter,
+    projectCache(ctx, opened),
+  );
+}
+
+/**
+ * Tài liệu để hiển thị (`getDocument`) tại `commit` hoặc đầu nhánh, kèm số vi phạm theo loại của
+ * chính tài liệu đó trên cùng commit. Cần quyền đọc.
+ */
+export async function openDocumentView(
+  ctx: Pick<ProjectContext, 'paths'>,
+  opened: OpenedProject,
+  actor: Actor,
+  docId: string,
+  language: DocLanguage,
+  trace: TraceOptions,
+  commit?: string,
+): Promise<Result<DocumentView>> {
+  const allowed = authorize(actor, 'project.read');
+  if (!allowed.ok) return allowed;
+  const cache = projectCache(ctx, opened);
+  const report = await checkTrace(
+    { repo: opened.repo, commit: commit ?? 'HEAD' },
+    { ...trace, ...cache },
+  );
+  if (!report.ok) return report;
+  return getDocumentView(
+    { repo: opened.repo, commit: report.value.commit },
+    docId,
+    language,
+    documentCounts(report.value, docId),
+    cache,
+  );
+}
+
+/** Kết quả của `saveSection` ở điểm cuối: commit mới và vi phạm của tài liệu trên commit đó. */
+export interface SaveSectionResult {
+  readonly commit: string;
+  readonly violations: readonly Violation[];
+}
+
+/** Lưu một mục (bước 1 đến 7 của `saveSection` ở mục 5.1 của DDD-00). Cần quyền `document.edit`. */
+export async function saveDocumentSection(
+  ctx: Pick<ProjectContext, 'paths' | 'commitOptions'>,
+  opened: OpenedProject,
+  actor: Actor,
+  input: {
+    readonly docId: string;
+    readonly sectionId: string;
+    readonly content: string;
+    readonly baseHash: string;
+    readonly language: DocLanguage;
+  },
+  trace: TraceOptions,
+): Promise<Result<SaveSectionResult>> {
+  const allowed = authorize(actor, 'document.edit');
+  if (!allowed.ok) return allowed;
+  const saved = await saveSection(
+    opened.repo,
+    author(actor),
+    input.docId,
+    input.sectionId,
+    input.content,
+    input.baseHash,
+    { ...ctx.commitOptions, language: input.language },
+  );
+  if (!saved.ok) return saved;
+  const report = await checkTrace(
+    { repo: opened.repo, commit: saved.value.commit },
+    { ...trace, ...projectCache(ctx, opened) },
+  );
+  if (!report.ok) return report;
+  return ok({ commit: report.value.commit, violations: violationsOf(report.value, input.docId) });
+}
+
+/** Cấp mã kế tiếp cho tiền tố `prefix` trong tài liệu `docId`. Cần quyền `code.allocate`. */
+export async function allocateDocumentCode(
+  ctx: Pick<ProjectContext, 'paths' | 'commitOptions'>,
+  opened: OpenedProject,
+  actor: Actor,
+  docId: string,
+  prefix: string,
+): Promise<Result<{ code: string; commit: string }>> {
+  const allowed = authorize(actor, 'code.allocate');
+  if (!allowed.ok) return allowed;
+  const docs = await listProjectDocuments(ctx, opened, actor);
+  if (!docs.ok) return docs;
+  if (!docs.value.some((d) => d.docId === docId)) return err('SYS-03', { docId });
+  return allocateCode(opened.repo, author(actor), prefix, ctx.commitOptions);
+}
+
+/**
+ * Bỏ mục có mã `code` của tài liệu `docId` (ghi "Không áp dụng" kèm lý do) ở bản ngôn ngữ nguồn
+ * của dự án. Cần quyền `item.retire`; thiếu lý do thì ERR-DOC-04; mã không thuộc tài liệu thì SYS-03.
+ */
+export async function retireDocumentItem(
+  ctx: Pick<ProjectContext, 'paths' | 'commitOptions'>,
+  opened: OpenedProject,
+  actor: Actor,
+  docId: string,
+  code: string,
+  reason: string,
+): Promise<Result<{ commit: string }>> {
+  const allowed = authorize(actor, 'item.retire');
+  if (!allowed.ok) return allowed;
+  const language = opened.project.value.sourceLanguage;
+  const head = await headCommit(opened.repo);
+  if (!head.ok) return head;
+  const loaded = await loadDocument(
+    { repo: opened.repo, commit: head.value },
+    docId,
+    language,
+    projectCache(ctx, opened),
+  );
+  if (!loaded.ok) return loaded;
+  if (reason.trim() === '') return err('ERR-DOC-04', { code });
+  if (!loaded.value.file.parsed.declarations.some((d) => d.code === code)) {
+    return err('SYS-03', { docId, code });
+  }
+  const done = await retireItem(opened.repo, author(actor), code, reason, {
+    ...ctx.commitOptions,
+    language,
+  });
+  return done.ok ? ok({ commit: done.value.commit }) : done;
+}
+
+/** Kiểm tra truy vết (`checkTrace`) tại `commit` hoặc đầu nhánh. Cần quyền `trace.check`. */
+export async function checkProjectTrace(
+  ctx: Pick<ProjectContext, 'paths'>,
+  opened: OpenedProject,
+  actor: Actor,
+  trace: TraceOptions,
+  commit?: string,
+): Promise<Result<TraceReport>> {
+  const allowed = authorize(actor, 'trace.check');
+  if (!allowed.ok) return allowed;
+  return checkTrace(
+    { repo: opened.repo, commit: commit ?? 'HEAD' },
+    { ...trace, ...projectCache(ctx, opened) },
+  );
+}
