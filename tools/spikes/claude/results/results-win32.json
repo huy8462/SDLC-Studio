@@ -140,7 +140,11 @@
         "overageDisabledReason": "org_level_disabled",
         "isUsingOverage": false,
         "unifiedWindows": {
-          "seven_day": { "utilization": 0.52, "resetsAt": 1796108400, "status": "allowed" }
+          "seven_day": {
+            "utilization": 0.52,
+            "resetsAt": 1796108400,
+            "status": "allowed"
+          }
         }
       }
     ],
@@ -196,72 +200,15 @@
       }
     },
     "stderr": "",
-    "envNames": ["APPDATA", "PATH", "TEMP", "TMP", "USERPROFILE"],
+    "envNames": [
+      "APPDATA",
+      "PATH",
+      "TEMP",
+      "TMP",
+      "USERPROFILE"
+    ],
     "pass": true,
     "ranAt": "2026-11-29T04:57:27.188Z"
-  },
-  "write-file": {
-    "command": "claude -p --output-format stream-json --verbose --model haiku --allowedTools Read,Write,Edit,Glob,Grep --add-dir <INPUT_DIR> --permission-mode acceptEdits --append-system-prompt-file <SKILL_DIR>\\skill.md",
-    "exitCode": 0,
-    "signal": null,
-    "timedOut": false,
-    "spawnError": null,
-    "errorCode": null,
-    "durationMs": 15210,
-    "firstEventMs": 4318,
-    "lineCount": 21,
-    "nonJsonLines": [],
-    "typeCounts": {
-      "system/init": 1,
-      "system/commands_changed": 2,
-      "system/thinking_tokens": 7,
-      "assistant": 6,
-      "rate_limit_event": 1,
-      "user": 2,
-      "system/permission_denied": 1,
-      "result/success": 1
-    },
-    "toolUses": ["Read", "Write"],
-    "init": {
-      "claude_code_version": "2.1.319",
-      "model": "claude-haiku-5-5",
-      "apiKeySource": "none",
-      "permissionMode": "acceptEdits",
-      "toolCount": 27,
-      "mcpServerCount": 1
-    },
-    "result": {
-      "subtype": "success",
-      "is_error": false,
-      "api_error_status": null,
-      "terminal_reason": "completed",
-      "stop_reason": "end_turn",
-      "result": "Tôi chưa ghi được `out/ket-qua.md`. Lệnh ghi bị chặn vì đường dẫn tuyệt đối có dạng `<USER>` (tên ngắn 8.3 của Windows), và hệ thống yêu cầu bạn duyệt thủ công. Tôi không thử đường dẫn khác để vượt qua kiểm tra đó.\n\nTệp đầu vào có nội dung: \"Mã bí danh của phép thử là LUA-CHIN-2026.\"\n\nNội dung dự kiến của `out/ket-qua.md`:\n\n```markdown\n# Kết quả\n\nMã bí danh của phép thử là LUA-CHIN-2026.\n\nSPIKE-SKILL-OK\n```\n\nNếu bạn duyệt quyền ghi cho đường dẫn này, hoặc xác nhận để tôi ghi bằng đường dẫn tươ",
-      "duration_ms": 10957,
-      "duration_api_ms": 9211,
-      "num_turns": 3,
-      "total_cost_usd": 0.0046749,
-      "usage": {
-        "input_tokens": 6,
-        "output_tokens": 1556,
-        "cache_creation_input_tokens": 15608,
-        "cache_read_input_tokens": 77470
-      }
-    },
-    "stderr": "",
-    "checks": {
-      "fileWritten": false,
-      "contentHasToken": false,
-      "systemPromptFileApplied": false,
-      "gitStatus": "",
-      "fixtureHasWriteTool": true,
-      "fixtureHasReadOutsideCwd": true,
-      "fixtureHasUsage": true,
-      "fixtureHasResult": true
-    },
-    "fixture": "packages/core/claude/__fixtures__/session-write-file.jsonl",
-    "pass": false,
-    "ranAt": "2026-11-29T04:57:43.555Z"
   },
   "auth-failed": {
     "command": "claude -p --output-format stream-json --verbose --model haiku",
@@ -274,7 +221,11 @@
     "firstEventMs": 4094,
     "lineCount": 3,
     "nonJsonLines": [],
-    "typeCounts": { "system/init": 1, "assistant": 1, "result/success": 1 },
+    "typeCounts": {
+      "system/init": 1,
+      "assistant": 1,
+      "result/success": 1
+    },
     "toolUses": [],
     "init": {
       "claude_code_version": "2.1.319",
@@ -322,7 +273,11 @@
     "firstEventMs": 4133,
     "lineCount": 3,
     "nonJsonLines": [],
-    "typeCounts": { "system/init": 1, "assistant": 1, "result/success": 1 },
+    "typeCounts": {
+      "system/init": 1,
+      "assistant": 1,
+      "result/success": 1
+    },
     "toolUses": [],
     "init": {
       "claude_code_version": "2.1.319",
@@ -351,7 +306,74 @@
     "note": "Đạt nghĩa là tình huống lỗi xảy ra và ghi nhận được dấu hiệu.",
     "ranAt": "2026-11-29T04:57:56.541Z"
   },
-  "stopped": {
+  "_note": "Chép lại từ báo cáo của các lần chạy 29/11/2026 trên máy chủ sản phẩm (tệp gốc không đẩy theo quy tắc chỉ đẩy khi kết thúc pha); đã lược các mảng keys. *-first-run: lần chạy với tập lệnh chưa sửa (Claude Code 2.1.319); write-file, stopped: lần chạy lại với tập lệnh đã sửa (Claude Code 2.1.332).",
+  "write-file-first-run": {
+    "command": "claude -p --output-format stream-json --verbose --model haiku --allowedTools Read,Write,Edit,Glob,Grep --add-dir <INPUT_DIR> --permission-mode acceptEdits --append-system-prompt-file <SKILL_DIR>\\skill.md",
+    "exitCode": 0,
+    "signal": null,
+    "timedOut": false,
+    "spawnError": null,
+    "errorCode": null,
+    "durationMs": 15210,
+    "firstEventMs": 4318,
+    "lineCount": 21,
+    "nonJsonLines": [],
+    "typeCounts": {
+      "system/init": 1,
+      "system/commands_changed": 2,
+      "system/thinking_tokens": 7,
+      "assistant": 6,
+      "rate_limit_event": 1,
+      "user": 2,
+      "system/permission_denied": 1,
+      "result/success": 1
+    },
+    "toolUses": [
+      "Read",
+      "Write"
+    ],
+    "init": {
+      "claude_code_version": "2.1.319",
+      "model": "claude-haiku-5-5",
+      "apiKeySource": "none",
+      "permissionMode": "acceptEdits",
+      "toolCount": 27,
+      "mcpServerCount": 1
+    },
+    "result": {
+      "subtype": "success",
+      "is_error": false,
+      "api_error_status": null,
+      "terminal_reason": "completed",
+      "stop_reason": "end_turn",
+      "result": "Tôi chưa ghi được `out/ket-qua.md`. Lệnh ghi bị chặn vì đường dẫn tuyệt đối có dạng `<USER>` (tên ngắn 8.3 của Windows), và hệ thống yêu cầu bạn duyệt thủ công. Tôi không thử đường dẫn khác để vượt qua kiểm tra đó.\n\nTệp đầu vào có nội dung: \"Mã bí danh của phép thử là LUA-CHIN-2026.\"\n\nNội dung dự kiến của `out/ket-qua.md`:\n\n```markdown\n# Kết quả\n\nMã bí danh của phép thử là LUA-CHIN-2026.\n\nSPIKE-SKILL-OK\n```\n\nNếu bạn duyệt quyền ghi cho đường dẫn này, hoặc xác nhận để tôi ghi bằng đường dẫn tươ",
+      "duration_ms": 10957,
+      "duration_api_ms": 9211,
+      "num_turns": 3,
+      "total_cost_usd": 0.0046749,
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 1556,
+        "cache_creation_input_tokens": 15608,
+        "cache_read_input_tokens": 77470
+      }
+    },
+    "stderr": "",
+    "checks": {
+      "fileWritten": false,
+      "contentHasToken": false,
+      "systemPromptFileApplied": false,
+      "gitStatus": "",
+      "fixtureHasWriteTool": true,
+      "fixtureHasReadOutsideCwd": true,
+      "fixtureHasUsage": true,
+      "fixtureHasResult": true
+    },
+    "fixture": "packages/core/claude/__fixtures__/session-write-file.jsonl",
+    "pass": false,
+    "ranAt": "2026-11-29T04:57:43.555Z"
+  },
+  "stopped-first-run": {
     "command": "claude -p --output-format stream-json --verbose --model haiku --allowedTools Read,Write,Edit --permission-mode acceptEdits",
     "exitCode": null,
     "signal": "SIGTERM",
@@ -371,7 +393,16 @@
       "user": 8,
       "result/success": 1
     },
-    "toolUses": ["Write", "Write", "Write", "Write", "Write", "Write", "Write", "Write"],
+    "toolUses": [
+      "Write",
+      "Write",
+      "Write",
+      "Write",
+      "Write",
+      "Write",
+      "Write",
+      "Write"
+    ],
     "init": {
       "claude_code_version": "2.1.319",
       "model": "claude-haiku-5-5",
@@ -402,11 +433,28 @@
     "stop": {
       "trigger": "sau kết quả công cụ đầu tiên",
       "killToExitMs": 36822,
-      "childProcessesBeforeKill": ["conhost.exe", "claude.exe"],
+      "childProcessesBeforeKill": [
+        "conhost.exe",
+        "claude.exe"
+      ],
       "survivorsAfter2s": [],
       "neededForcedTreeKill": false,
-      "filesAtExit": ["bai-1.md", "bai-2.md", "bai-3.md", "bai-4.md", "bai-5.md", "bai-6.md"],
-      "filesAfter5s": ["bai-1.md", "bai-2.md", "bai-3.md", "bai-4.md", "bai-5.md", "bai-6.md"],
+      "filesAtExit": [
+        "bai-1.md",
+        "bai-2.md",
+        "bai-3.md",
+        "bai-4.md",
+        "bai-5.md",
+        "bai-6.md"
+      ],
+      "filesAfter5s": [
+        "bai-1.md",
+        "bai-2.md",
+        "bai-3.md",
+        "bai-4.md",
+        "bai-5.md",
+        "bai-6.md"
+      ],
       "keptWritingAfterKill": false,
       "hasResultLine": true
     },
@@ -415,5 +463,113 @@
     "note": "Đạt nghĩa là tiến trình dừng, không có dòng kết quả cuối, không ghi thêm tệp sau khi dừng.",
     "ranAt": "2026-11-29T04:58:52.325Z"
   },
-  "_note": "Bản chép lại từ báo cáo của lần chạy 29/11/2026 trên máy chủ sản phẩm; tệp gốc không được đẩy theo quy tắc chỉ đẩy khi kết thúc pha. Một số danh sách khóa (keys) lặp lại đã được lược bớt khi chép."
+  "write-file": {
+    "command": "claude -p --output-format stream-json --verbose --model haiku --allowedTools Read,Write,Edit,Glob,Grep --add-dir <INPUT_DIR> --permission-mode acceptEdits --append-system-prompt-file <SKILL_DIR>\\skill.md",
+    "exitCode": 0,
+    "signal": null,
+    "timedOut": false,
+    "durationMs": 10712,
+    "firstEventMs": 3803,
+    "lineCount": 14,
+    "typeCounts": {
+      "system/init": 1,
+      "system/thinking_tokens": 4,
+      "assistant": 5,
+      "rate_limit_event": 1,
+      "user": 2,
+      "result/success": 1
+    },
+    "toolUses": [
+      "Read",
+      "Write"
+    ],
+    "init": {
+      "claude_code_version": "2.1.332",
+      "model": "claude-haiku-5-5",
+      "apiKeySource": "none",
+      "permissionMode": "acceptEdits",
+      "toolCount": 28,
+      "mcpServerCount": 1
+    },
+    "result": {
+      "subtype": "success",
+      "is_error": false,
+      "terminal_reason": "completed",
+      "duration_ms": 7188,
+      "duration_api_ms": 5434,
+      "num_turns": 3,
+      "total_cost_usd": 0.00432578,
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 735,
+        "cache_creation_input_tokens": 15753,
+        "cache_read_input_tokens": 80708
+      }
+    },
+    "stderr": "",
+    "checks": {
+      "fileWritten": true,
+      "contentHasToken": true,
+      "systemPromptFileApplied": true,
+      "gitStatus": "?? out/",
+      "fixtureHasWriteTool": true,
+      "fixtureHasReadOutsideCwd": true,
+      "fixtureHasUsage": true,
+      "fixtureHasResult": true
+    },
+    "fixture": "packages/core/claude/__fixtures__/session-write-file.jsonl",
+    "pass": true,
+    "ranAt": "2026-11-29T06:57:48.207Z"
+  },
+  "stopped": {
+    "command": "claude -p --output-format stream-json --verbose --model haiku --allowedTools Read,Write,Edit --permission-mode acceptEdits",
+    "exitCode": 1,
+    "signal": null,
+    "timedOut": false,
+    "durationMs": 12593,
+    "firstEventMs": 3009,
+    "lineCount": 9,
+    "typeCounts": {
+      "system/init": 1,
+      "system/thinking_tokens": 3,
+      "assistant": 3,
+      "rate_limit_event": 1,
+      "user": 1
+    },
+    "toolUses": [
+      "Write"
+    ],
+    "init": {
+      "claude_code_version": "2.1.332",
+      "model": "claude-haiku-5-5",
+      "apiKeySource": "none",
+      "permissionMode": "acceptEdits",
+      "toolCount": 28,
+      "mcpServerCount": 1
+    },
+    "result": null,
+    "stderr": "",
+    "stop": {
+      "trigger": "sau kết quả công cụ đầu tiên",
+      "method": "taskkill /T /F",
+      "killToExitMs": 1535,
+      "childProcessesBeforeKill": [
+        "conhost.exe",
+        "claude.exe"
+      ],
+      "survivorsAfter2s": [],
+      "neededForcedTreeKill": false,
+      "filesAtExit": [
+        "bai-1.md"
+      ],
+      "filesAfter5s": [
+        "bai-1.md"
+      ],
+      "keptWritingAfterKill": false,
+      "hasResultLine": false
+    },
+    "fixture": "packages/core/claude/__fixtures__/session-stopped.jsonl",
+    "pass": true,
+    "ranAt": "2026-11-29T06:58:06.007Z"
+  }
 }
