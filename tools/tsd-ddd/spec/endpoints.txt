@@ -5,7 +5,7 @@
 GET /session | getSession | Phiên hiện tại và trạng thái thiết lập | SCR-01, SCR-02 | FR-PRJ-08 | CMP-15 | - | {user:User, uiLanguage:enum[vi, en]!, setupDone:boolean!, version:string!} | -
 POST /session/exchange | exchangeToken | Đổi mã khởi động dùng một lần lấy cookie phiên | - | FR-PRJ-08 | CMP-15 | {token:string!} | - | ERR-PRJ-05
 POST /setup | completeSetup | Tạo người dùng cục bộ ở lần chạy đầu | SCR-01 | FR-PRJ-08 | CMP-13 | {displayName:string!, email:string, uiLanguage:enum[vi, en]!} | User | -
-GET /doctor | runDoctor | Kiểm tra các công cụ ngoài cần có và phiên bản của chúng | SCR-01 | - | CMP-13 | - | {checks:list:object!} | -
+GET /doctor | runDoctor | Kiểm tra các công cụ ngoài cần có và phiên bản của chúng | SCR-01 | - | CMP-13 | - | {checks:list:DoctorCheck!} | -
 PUT /settings/ui-language | setUiLanguage | Đổi ngôn ngữ giao diện | SCR-21 | FR-PUB-09 | CMP-13 | {uiLanguage:enum[vi, en]!} | - | -
 GET /domain-packs | listDomainPacks | Danh sách gói miền của bản cài đặt | SCR-21, SCR-03 | FR-PUB-08 | CMP-09 | - | DomainPackInfo[] | -
 GET /domain-packs/{pack}/glossary | getGlossary | Bảng thuật ngữ của gói miền | SCR-21 | FR-PUB-08, FR-PUB-10 | CMP-09 | - | GlossaryTerm[] | -

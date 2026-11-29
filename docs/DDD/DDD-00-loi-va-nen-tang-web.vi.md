@@ -5,15 +5,15 @@ type: DDD
 stage: 3
 title: DDD-00. Lõi và nền tảng web
 language: vi
-version: "0.6"
+version: "0.7"
 ---
 # DDD-00. Lõi và nền tảng web
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-00 |
-| Phiên bản | 0.6 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 7 (kết quả chạy thử ở mốc M0.2), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 9 (kết quả làm TSK-013, TSK-014), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.6 theo yêu cầu thay đổi số 10 (kết quả làm TSK-015 đến TSK-018), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.7 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 7 (kết quả chạy thử ở mốc M0.2), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 9 (kết quả làm TSK-013, TSK-014), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.6 theo yêu cầu thay đổi số 10 (kết quả làm TSK-015 đến TSK-018), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.7 theo yêu cầu thay đổi số 11 (kết quả làm TSK-019 đến TSK-021), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.vi.md) bản 0.7 |
 | SRS nguồn | [SRS-00](../SRS/SRS-00-loi-va-nen-tang-web.vi.md), đã ký 28/11/2026 |
@@ -30,6 +30,7 @@ version: "0.6"
 | 0.3 | 29/11/2026 | Mục 5.1 (`allocateCode`); mục 5.3 (bộ chuyển nạp mã, dựng chỉ mục, mã mồ côi, tỷ lệ phủ) | `allocateCode` ghi `counters.yaml` bằng commit riêng ngay khi cấp mã; bộ chuyển nạp mã TSK có từ Pha 0; khoảng mã chỉ mở ra các mã có khai báo; mã mồ côi và tỷ lệ phủ tính liên kết khai báo ở cả hai đầu | Yêu cầu thay đổi số 7: kết quả chạy thử TSK-012 và các điểm lệch thiết kế của TSK-007, TSK-008, TSK-010 | 0.4 |
 | 0.4 | 29/11/2026 | Mục 3.2 (`AuditRecord`); mục 5.13; mục 5.14; mục 5.17 | `AuditRecord` thêm `result` và `baseCommit`; bảng kiểm của `sdlc doctor` ghi rõ mục bắt buộc, phiên bản cần và mã thoát; lỗi đọc ghi `config.yaml` dùng SYS-01; dòng lưu vết đi vào commit qua phần ghi thêm của `commit`; chỉ 7 thao tác của NFR-15 có dòng lưu vết | Yêu cầu thay đổi số 9: kết quả làm TSK-013, TSK-014 | 0.5 |
 | 0.5 | 29/11/2026 | Mục 3.2 (`User`); mục 5.5; mục 5.15; mục 6 (`completeSetup`, `exchangeToken`, mã lỗi của `updateProject`, `saveGateConfig`, `addUser`, `assignRoles`); sơ đồ UC-1.1 ở mục 7.1 | `User` thêm `email` không bắt buộc, `completeSetup` bỏ bắt buộc `email`; `exchangeToken` không cần phiên; tạo dự án không ghi dòng lưu vết, mã sai mẫu trả SYS-02, HEAD tách rời trả ERR-PRJ-04; ghi rõ bố cục `users.yaml`, lỗi lược đồ của `project.yaml`, `users.yaml`, chỉ ghi dòng `denied` cho thao tác thuộc NFR-15; thêm ERR-DOC-02 (409) cho 4 điểm cuối sửa cấu hình; `openapi.yaml` xếp mỗi mã lỗi vào đúng phản hồi HTTP | Yêu cầu thay đổi số 10: kết quả làm TSK-015 đến TSK-018 | 0.6 |
+| 0.6 | 29/11/2026 | Mục 3.2 (thêm `DoctorCheck`); mục 5.16; mục 6 (`runDoctor`) | Thêm thực thể `DoctorCheck` làm đầu ra của `runDoctor`; giao diện web nạp biến CSS và lớp toàn cục của Mantine bằng tệp CSS sinh sẵn từ `docs/UIUX/tokens.json`, `MantineProvider` chạy với `withCssVariables` và `withGlobalClasses` bằng false, không dùng thuộc tính kiểu theo khung nhìn | Yêu cầu thay đổi số 11: kết quả làm TSK-019 đến TSK-021; tiêu đề CSP `default-src 'self'` chặn thẻ `<style>` mà Mantine chèn | 0.7 |
 
 ## 1. Phạm vi
 
@@ -146,6 +147,7 @@ erDiagram
     CodeNeighbors }o--|| CodeEntry : entry
     CodeNeighbors }o--o{ CodeEntry : upper
     CodeNeighbors }o--o{ CodeEntry : lower
+    DoctorCheck
     ModelCallLog
     Link
     RunEvent
@@ -217,6 +219,19 @@ Nơi lưu: Trong `config.yaml`. Thành phần quản lý: CMP-07.
 |---|---|---|---|---|
 | `at` | datetime | M |  | Thời điểm kiểm tra |
 | `outcome` | enum[ok, auth_failed, quota_exceeded, unreachable, claude_code_missing] | M |  | Kết quả theo FR-AIC-02; giá trị cuối là kỹ thuật (ADR-006) |
+
+#### Mục kiểm tra công cụ (`DoctorCheck`)
+
+Nơi lưu: Giá trị tính, không lưu. Thành phần quản lý: CMP-13. Đầu ra của `runDoctor` (yêu cầu thay đổi số 11).
+
+| Thuộc tính | Kiểu | Bắt buộc | Ràng buộc | Mô tả |
+|---|---|---|---|---|
+| `name` | string | M |  | Tên mục kiểm tra (`node`, `git`, `claude_code`, `chromium`, `data_dir`, `secret_store`) |
+| `found` | string | O |  | Phiên bản hoặc giá trị thấy được; không thấy thì không có |
+| `required` | string | O |  | Phiên bản cần |
+| `mandatory` | boolean | M |  | Mục bắt buộc: không đạt thì bản cài đặt không chạy được |
+| `ok` | boolean | M |  | Đạt hay không |
+| `detail` | string | O |  | Lý do khi không đạt, hoặc ghi chú |
 
 #### Dòng nhật ký gọi mô hình (`ModelCallLog`)
 
@@ -1226,6 +1241,8 @@ React với Vite; định tuyến bằng React Router; dữ liệu máy chủ qu
 
 Soạn mục ở SCR-07 dùng ô văn bản Markdown với xem trước; không dùng trình soạn thảo trực quan ở Pha 0 đến Pha 2 để nội dung lưu đúng như người dùng gõ. Sơ đồ vẽ bằng `mermaid` phía trình duyệt với `securityLevel: 'strict'`. Mỗi màn hình đặt `data-scr="<mã SCR>"` ở phần tử gốc để kiểm thử giao diện và việc chụp ảnh của giai đoạn 8 tìm được. Thiết kế chi tiết từng màn hình thuộc giai đoạn 4.
 
+Tiêu đề `Content-Security-Policy: default-src 'self'` (mục 7 của DDD tổng quan) chặn thẻ `<style>` mà `MantineProvider` chèn vào trang theo mặc định. Vì vậy biến CSS của chủ đề và lớp toàn cục của Mantine được sinh sẵn thành tệp CSS từ `docs/UIUX/tokens.json` bằng `tools/dev/tokens-to-theme.mjs` và nạp như tệp tĩnh; `MantineProvider` chạy với `withCssVariables` và `withGlobalClasses` bằng false; giao diện không dùng thuộc tính kiểu theo khung nhìn (responsive style props) của Mantine, vì thuộc tính đó cũng sinh thẻ `<style>`. CSP giữ nguyên (yêu cầu thay đổi số 11).
+
 ### 5.17. CMP-17 Giao diện dòng lệnh
 
 | Lệnh | Gọi | Cần máy chủ | Cần mạng |
@@ -1261,7 +1278,7 @@ Bảng dưới sinh từ `tools/tsd-ddd/spec/endpoints.txt`; đặc tả đầy 
 | `GET /session` | `getSession` | Phiên hiện tại và trạng thái thiết lập | SCR-01, SCR-02 | FR-PRJ-08 | CMP-15 |  | `{user:User, uiLanguage:enum[vi, en]!, setupDone:boolean!, version:string!}` |  |
 | `POST /session/exchange` | `exchangeToken` | Đổi mã khởi động dùng một lần lấy cookie phiên |  | FR-PRJ-08 | CMP-15 | `{token:string!}` |  | ERR-PRJ-05 |
 | `POST /setup` | `completeSetup` | Tạo người dùng cục bộ ở lần chạy đầu | SCR-01 | FR-PRJ-08 | CMP-13 | `{displayName:string!, email:string, uiLanguage:enum[vi, en]!}` | `User` |  |
-| `GET /doctor` | `runDoctor` | Kiểm tra các công cụ ngoài cần có và phiên bản của chúng | SCR-01 |  | CMP-13 |  | `{checks:list:object!}` |  |
+| `GET /doctor` | `runDoctor` | Kiểm tra các công cụ ngoài cần có và phiên bản của chúng | SCR-01 |  | CMP-13 |  | `{checks:list:DoctorCheck!}` |  |
 | `PUT /settings/ui-language` | `setUiLanguage` | Đổi ngôn ngữ giao diện | SCR-21 | FR-PUB-09 | CMP-13 | `{uiLanguage:enum[vi, en]!}` |  |  |
 | `GET /domain-packs` | `listDomainPacks` | Danh sách gói miền của bản cài đặt | SCR-21, SCR-03 | FR-PUB-08 | CMP-09 |  | `DomainPackInfo[]` |  |
 | `GET /domain-packs/{pack}/glossary` | `getGlossary` | Bảng thuật ngữ của gói miền | SCR-21 | FR-PUB-08, FR-PUB-10 | CMP-09 |  | `GlossaryTerm[]` |  |

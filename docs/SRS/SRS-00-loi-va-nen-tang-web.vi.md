@@ -5,15 +5,15 @@ type: SRS
 stage: 2
 title: SRS-00. Lõi dùng chung và nền tảng web
 language: vi
-version: "0.5"
+version: "0.6"
 ---
 # SRS-00. Lõi dùng chung và nền tảng web
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-00 |
-| Phiên bản | 0.5 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.6 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.6 theo yêu cầu thay đổi số 11 (kết quả làm TSK-019 đến TSK-021), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.vi.md) bản 0.5 |
 | BRD nguồn | [BRD-00](../BRD/BRD-00-loi-va-nen-tang-web.vi.md) bản 0.2: BRQ-COR-21 đến BRQ-COR-59, BR-COR-01 đến 09, CHK-COR-01 đến 11 |
@@ -29,6 +29,7 @@ version: "0.5"
 | 0.2 | 29/11/2026 | FR-AIC-01, FR-AIC-03, SCR-20 trường 3, API-01 dòng "Đầu vào", FR-DOC-07 | Với cách thuê bao, hệ thống không lưu thông tin đăng nhập, việc đăng nhập do người dùng làm trong Claude Code; số phiên bản và dòng ghi nhận thay đổi được ghi ở bước nộp vào cổng thay vì lúc ký | Hai đề xuất ở mục 11 của TSD (đóng Open item 24), chủ sản phẩm duyệt ngày 29/11/2026 | 0.3 |
 | 0.3 | 29/11/2026 | Mục 7.2, mục 9, mục 13 | Thêm bảng trường của SCR-01, SCR-05, SCR-07, SCR-08, SCR-09, SCR-19 (24 trường); thêm ERR-PRJ-06 là mã lỗi chung khi màn hình không tải được dữ liệu; đóng Open item 48 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.4 |
 | 0.4 | 29/11/2026 | FR-PRJ-02, FR-PUB-07, FR-GAT-13, FR-AIC-01, FR-AIC-05; bảng BR mục 5 | FR dẫn tới BR-COR-08, BR-COR-26, BR-COR-27, API-01, API-02; tách bảng BR: BR-COR-01, BR-COR-04 (làm rõ quy tắc của BRD-00) thành bảng tra | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.5 |
+| 0.5 | 29/11/2026 | Mục 7.2 (bảng trường SCR-01) | Thêm trường 2 "Thư điện tử" không bắt buộc; ngôn ngữ giao diện thành trường 3 | Yêu cầu thay đổi số 11: kết quả làm TSK-020 | 0.6 |
 
 Toàn bộ nội dung ở trạng thái (đề xuất), trừ các điểm thuộc quyết định của chủ sản phẩm ở mục 13.1 của BRD tổng quan. Phạm vi theo pha, hệ mã, NFR và Open item theo SRS tổng quan, không nhắc lại ở đây.
 
@@ -469,7 +470,8 @@ SCR-01 Thiết lập lần đầu:
 | STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
 |---|---|---|---|---|---|
 | 1 | Tên hiển thị | Văn bản | M | (trống) | 1 đến 100 ký tự; ghi vào hồ sơ ký và lịch sử thay đổi (FR-PRJ-08) |
-| 2 | Ngôn ngữ giao diện | Chọn một | M | Tiếng Việt | Tiếng Việt, tiếng Anh; đổi lại được ở mọi màn hình (FR-PUB-09) |
+| 2 | Thư điện tử | Văn bản | O | (trống) | 3 đến 254 ký tự, dạng tên@miền; dùng làm thư điện tử tác giả của commit (yêu cầu thay đổi số 10, 11) |
+| 3 | Ngôn ngữ giao diện | Chọn một | M | Tiếng Việt | Tiếng Việt, tiếng Anh; đổi lại được ở mọi màn hình (FR-PUB-09) |
 
 SCR-05 Cấu hình dự án, phần thông tin chung, vai trò ký và tham số (phần kích thước chụp ảnh ở mục 7.2 của SRS-04):
 

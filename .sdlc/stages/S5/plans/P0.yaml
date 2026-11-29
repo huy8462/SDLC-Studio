@@ -45,7 +45,7 @@ milestones:
 - M0.4. Tài liệu trên web và kết nối Claude
 - M0.5. Bộ đề, hiệu năng, đóng Pha 0
 risks: '(1) Claude Code đổi tham số hoặc định dạng luồng JSON: cô lập ở `packages/core/claude/cli-flags.ts`, TSK-003 ghi lại luồng thật làm dữ liệu phát lại. (2) Điều khoản thuê bao: chỉ chạy tệp `claude` nguyên bản do chủ sản phẩm tự đăng nhập (ADR-006); nếu phép thử TSK-003 không chạy được bằng thuê bao thì Pha 0 tiếp tục bằng khóa API và mở CR. (3) Đường dẫn dài và hoa thường trên Windows: TSK-004 thử trước; CI chạy trên Windows. (4) Ước lượng 56,5 điểm, 6 tuần là phỏng đoán khi chưa có số đo; sau M0.2 tính lại theo tốc độ thực và mở bản sửa đổi kế hoạch nếu lệch hơn 1 tuần. Giả định: chủ sản phẩm làm toàn thời gian (khoảng 10 điểm mỗi tuần, 1 điểm là nửa ngày giao việc cho Claude Code, rà và nhận); làm bán thời gian thì số tuần gấp đôi; máy có Node.js 24, git 2.40 trở lên, Claude Code 2 trở lên; giấy phép Apache-2.0 và tên gói npm (Open item 16, 55) chốt trước M0.1.'
-baselineCommit: 3133ff847ca9b4f9f32883563b865b46aeaae359
+baselineCommit: 3133ff8
 deferred:
 - ref: GateState
   reason: Pha 0 chỉ khai báo kiểu và trả trạng thái Chưa mở cho 8 cổng trên SCR-04; quy tắc tính trạng thái cổng thuộc FR-GAT-01 của Pha 1

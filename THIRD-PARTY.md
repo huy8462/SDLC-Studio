@@ -1,13 +1,14 @@
 # Danh mục thành phần bên thứ ba
 
-Tệp sinh tự động bằng `npm run licenses` từ `package-lock.json`; không sửa tay. Chính sách giấy phép theo ADR-022: thư viện liên kết vào sản phẩm chỉ mang MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0, CC0-1.0, Unlicense, BlueOak-1.0.0. SDLC Studio phát hành theo Apache-2.0 (tệp `LICENSE`).
+Tệp sinh tự động bằng `npm run licenses` từ `package-lock.json`; không sửa tay. Chính sách giấy phép theo ADR-022: thư viện liên kết vào sản phẩm chỉ mang MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0, CC0-1.0, Unlicense, BlueOak-1.0.0, 0BSD. SDLC Studio phát hành theo Apache-2.0 (tệp `LICENSE`).
 
-Tổng: 481 thư viện (174 liên kết vào sản phẩm, 307 công cụ phát triển). Theo giấy phép: MIT: 416; Apache-2.0: 17; ISC: 15; MPL-2.0: 12; BSD-2-Clause: 7; BSD-3-Clause: 7; BlueOak-1.0.0: 6; Python-2.0: 1.
+Tổng: 581 thư viện (214 liên kết vào sản phẩm, 367 công cụ phát triển). Theo giấy phép: MIT: 505; Apache-2.0: 20; ISC: 18; MPL-2.0: 12; BSD-2-Clause: 9; BSD-3-Clause: 8; BlueOak-1.0.0: 6; (MIT OR CC0-1.0): 1; 0BSD: 1; Python-2.0: 1.
 
 ## 1. Thư viện liên kết vào sản phẩm
 
 | Tên | Phiên bản | Giấy phép |
 |---|---|---|
+| @babel/runtime | 7.29.16 | MIT |
 | @fastify/accept-negotiator | 2.1.2 | MIT |
 | @fastify/ajv-compiler | 4.0.8 | MIT |
 | @fastify/cookie | 11.1.5 | MIT |
@@ -19,8 +20,16 @@ Tổng: 481 thư viện (174 liên kết vào sản phẩm, 307 công cụ phát
 | @fastify/proxy-addr | 5.1.3 | MIT |
 | @fastify/send | 4.2.1 | MIT |
 | @fastify/static | 10.1.11 | MIT |
+| @floating-ui/core | 1.8.0 | MIT |
+| @floating-ui/dom | 1.8.0 | MIT |
+| @floating-ui/react | 0.27.20 | MIT |
+| @floating-ui/react-dom | 2.1.9 | MIT |
+| @floating-ui/utils | 0.2.12 | MIT |
 | @isaacs/nonrecursive-glob-match | 1.1.0 | BlueOak-1.0.0 |
 | @lukeed/ms | 2.0.2 | MIT |
+| @mantine/core | 8.3.18 | MIT |
+| @mantine/form | 8.3.18 | MIT |
+| @mantine/hooks | 8.3.18 | MIT |
 | @napi-rs/keyring | 2.1.2 | MIT |
 | @napi-rs/keyring-darwin-arm64 | 2.1.2 | MIT |
 | @napi-rs/keyring-darwin-x64 | 2.1.2 | MIT |
@@ -38,9 +47,12 @@ Tổng: 481 thư viện (174 liên kết vào sản phẩm, 307 công cụ phát
 | @sec-ant/readable-stream | 0.4.1 | MIT |
 | @seriousme/openapi-schema-validator | 2.12.0 | MIT |
 | @sindresorhus/merge-streams | 4.0.0 | MIT |
+| @tanstack/query-core | 5.108.4 | MIT |
+| @tanstack/react-query | 5.108.4 | MIT |
 | @types/debug | 4.1.13 | MIT |
 | @types/mdast | 4.0.4 | MIT |
 | @types/ms | 2.1.0 | MIT |
+| @types/react | 19.2.14 | MIT |
 | @types/unist | 3.0.3 | MIT |
 | abstract-logging | 2.0.1 | MIT |
 | ajv | 8.20.0 | MIT |
@@ -53,13 +65,17 @@ Tổng: 481 thư viện (174 liên kết vào sản phẩm, 307 công cụ phát
 | brace-expansion | 5.1.0 | MIT |
 | ccount | 2.0.1 | MIT |
 | character-entities | 2.0.2 | MIT |
+| clsx | 2.1.1 | MIT |
 | commander | 14.0.3 | MIT |
 | content-disposition | 3.1.0 | MIT |
+| cookie | 1.1.1 | MIT |
 | cookie | 2.0.2 | MIT |
+| csstype | 3.2.4 | MIT |
 | debug | 4.4.3 | MIT |
 | decode-named-character-reference | 1.3.0 | MIT |
 | depd | 2.0.0 | MIT |
 | dequal | 2.0.3 | MIT |
+| detect-node-es | 1.1.0 | MIT |
 | devlop | 1.1.0 | MIT |
 | escape-html | 1.0.3 | MIT |
 | escape-string-regexp | 5.0.0 | MIT |
@@ -77,10 +93,13 @@ Tổng: 481 thư viện (174 liên kết vào sản phẩm, 307 công cụ phát
 | fastq | 1.20.3 | ISC |
 | figures | 6.1.0 | MIT |
 | find-my-way | 9.10.2 | MIT |
+| get-nonce | 1.0.1 | MIT |
 | get-stream | 9.0.1 | MIT |
 | glob | 14.0.6 | BlueOak-1.0.0 |
+| html-parse-stringify | 4.0.1 | MIT |
 | http-errors | 2.0.1 | MIT |
 | human-signals | 8.0.1 | Apache-2.0 |
+| i18next | 27.2.7 | MIT |
 | inherits | 2.0.4 | ISC |
 | ipaddr.js | 2.5.0 | MIT |
 | is-plain-obj | 4.1.0 | MIT |
@@ -88,6 +107,7 @@ Tổng: 481 thư viện (174 liên kết vào sản phẩm, 307 công cụ phát
 | is-unicode-supported | 2.1.0 | MIT |
 | json-schema-ref-resolver | 3.0.1 | MIT |
 | json-schema-traverse | 1.0.0 | MIT |
+| klona | 2.0.6 | MIT |
 | light-my-request | 6.8.1 | BSD-3-Clause |
 | longest-streak | 3.1.0 | MIT |
 | lru-cache | 11.5.4 | BlueOak-1.0.0 |
@@ -147,6 +167,15 @@ Tổng: 481 thư viện (174 liên kết vào sản phẩm, 307 công cụ phát
 | pretty-ms | 9.3.1 | MIT |
 | process-warning | 5.1.1 | MIT |
 | quick-format-unescaped | 4.0.4 | MIT |
+| react | 19.2.9 | MIT |
+| react-dom | 19.2.9 | MIT |
+| react-i18next | 18.0.2 | MIT |
+| react-number-format | 5.4.5 | MIT |
+| react-remove-scroll | 2.7.2 | MIT |
+| react-remove-scroll-bar | 2.3.8 | MIT |
+| react-router | 7.18.6 | MIT |
+| react-style-singleton | 2.2.3 | MIT |
+| react-textarea-autosize | 8.5.9 | MIT |
 | real-require | 1.0.0 | MIT |
 | remark-gfm | 4.0.1 | MIT |
 | remark-parse | 11.0.0 | MIT |
@@ -157,8 +186,10 @@ Tổng: 481 thư viện (174 liên kết vào sản phẩm, 307 công cụ phát
 | rfdc | 1.4.1 | MIT |
 | safe-regex2 | 5.1.2 | MIT |
 | safe-stable-stringify | 2.5.0 | MIT |
+| scheduler | 0.27.0 | MIT |
 | secure-json-parse | 4.1.1 | BSD-3-Clause |
 | semver | 7.8.6 | ISC |
+| set-cookie-parser | 2.7.3 | MIT |
 | set-cookie-parser | 3.2.3 | MIT |
 | setprototypeof | 1.2.0 | ISC |
 | signal-exit | 4.1.0 | ISC |
@@ -166,16 +197,25 @@ Tổng: 481 thư viện (174 liên kết vào sản phẩm, 307 công cụ phát
 | split2 | 4.2.0 | ISC |
 | statuses | 2.0.2 | MIT |
 | strip-final-newline | 4.0.0 | MIT |
+| tabbable | 6.5.2 | MIT |
 | thread-stream | 4.2.1 | MIT |
 | toad-cache | 3.7.4 | MIT |
 | toidentifier | 1.0.1 | MIT |
 | trough | 2.2.0 | MIT |
+| tslib | 2.9.1 | 0BSD |
+| type-fest | 4.41.0 | (MIT OR CC0-1.0) |
+| typescript | 5.9.3 | Apache-2.0 |
 | unicorn-magic | 0.3.0 | MIT |
 | unified | 11.0.5 | MIT |
 | unist-util-is | 6.0.1 | MIT |
 | unist-util-stringify-position | 4.0.0 | MIT |
 | unist-util-visit | 5.2.0 | MIT |
 | unist-util-visit-parents | 6.1.0 | MIT |
+| use-callback-ref | 1.3.3 | MIT |
+| use-composed-ref | 1.4.0 | MIT |
+| use-isomorphic-layout-effect | 1.2.1 | MIT |
+| use-latest | 1.3.0 | MIT |
+| use-sidecar | 1.1.3 | MIT |
 | vfile | 6.0.3 | MIT |
 | vfile-message | 4.0.4 | MIT |
 | which-command | 0.1.0 | MIT |
@@ -185,10 +225,12 @@ Tổng: 481 thư viện (174 liên kết vào sản phẩm, 307 công cụ phát
 
 ## 2. Công cụ phát triển (không đóng gói cùng sản phẩm)
 
-Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: Python-2.0 (Giấy phép dễ dãi; gặp ở argparse, thư viện con của ESLint); CC-BY-4.0 (Dữ liệu (không phải mã); gặp ở caniuse-lite, thư viện con của công cụ build); 0BSD (Giấy phép dễ dãi tương đương công cộng).
+Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: Python-2.0 (Giấy phép dễ dãi; gặp ở argparse, thư viện con của ESLint); CC-BY-4.0 (Dữ liệu (không phải mã); gặp ở caniuse-lite, thư viện con của công cụ build).
 
 | Tên | Phiên bản | Giấy phép |
 |---|---|---|
+| @babel/code-frame | 7.29.7 | MIT |
+| @babel/helper-validator-identifier | 7.29.7 | MIT |
 | @boundaries/config | 1.0.3 | MIT |
 | @boundaries/elements | 3.3.4 | MIT |
 | @boundaries/policies | 1.1.0 | MIT |
@@ -201,6 +243,7 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | @eslint/js | 9.39.5 | MIT |
 | @eslint/object-schema | 2.1.7 | Apache-2.0 |
 | @eslint/plugin-kit | 0.4.1 | Apache-2.0 |
+| @exodus/bytes | 1.16.0 | MIT |
 | @humanfs/core | 0.19.2 | Apache-2.0 |
 | @humanfs/node | 0.16.8 | Apache-2.0 |
 | @humanfs/types | 0.15.0 | Apache-2.0 |
@@ -210,6 +253,9 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | @jridgewell/sourcemap-codec | 1.6.0 | MIT |
 | @jridgewell/trace-mapping | 0.3.31 | MIT |
 | @oxc-project/types | 0.160.0 | MIT |
+| @redocly/ajv | 8.11.2 | MIT |
+| @redocly/config | 0.22.0 | MIT |
+| @redocly/openapi-core | 1.34.24 | MIT |
 | @rolldown/binding-android-arm-eabi | 1.3.4 | MIT |
 | @rolldown/binding-android-arm64 | 1.3.4 | MIT |
 | @rolldown/binding-darwin-arm64 | 1.3.4 | MIT |
@@ -227,11 +273,16 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | @rolldown/binding-win32-arm64-msvc | 1.3.4 | MIT |
 | @rolldown/binding-win32-x64-msvc | 1.3.4 | MIT |
 | @rolldown/pluginutils | 1.1.1 | MIT |
+| @testing-library/dom | 10.4.1 | MIT |
+| @testing-library/react | 16.3.3 | MIT |
+| @testing-library/user-event | 14.6.13 | MIT |
+| @types/aria-query | 5.0.4 | MIT |
 | @types/chai | 5.2.3 | MIT |
 | @types/deep-eql | 4.0.2 | MIT |
 | @types/estree | 1.0.11 | MIT |
 | @types/json-schema | 7.0.15 | MIT |
 | @types/node | 24.19.4 | MIT |
+| @types/react-dom | 19.2.3 | MIT |
 | @typescript-eslint/eslint-plugin | 8.74.0 | MIT |
 | @typescript-eslint/parser | 8.74.0 | MIT |
 | @typescript-eslint/project-service | 8.74.0 | MIT |
@@ -263,13 +314,19 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | @unrs/resolver-binding-win32-arm64-msvc | 1.13.0 | MIT |
 | @unrs/resolver-binding-win32-ia32-msvc | 1.13.0 | MIT |
 | @unrs/resolver-binding-win32-x64-msvc | 1.13.0 | MIT |
+| @vitejs/plugin-react | 6.3.0 | MIT |
 | @vitest/mocker | 5.1.2 | MIT |
 | @vitest/spy | 5.1.2 | MIT |
 | acorn | 8.19.0 | MIT |
 | acorn-jsx | 5.3.2 | MIT |
+| agent-base | 7.1.4 | MIT |
 | ajv | 6.15.0 | MIT |
+| ansi-colors | 4.1.3 | MIT |
+| ansi-regex | 5.0.1 | MIT |
 | ansi-styles | 4.3.0 | MIT |
+| ansi-styles | 5.2.0 | MIT |
 | argparse | 2.0.1 | Python-2.0 |
+| aria-query | 5.3.0 | Apache-2.0 |
 | array-buffer-byte-length | 1.0.2 | MIT |
 | array.prototype.flatmap | 1.3.3 | MIT |
 | arraybuffer.prototype.slice | 1.0.4 | MIT |
@@ -277,26 +334,35 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | async-function | 1.0.0 | MIT |
 | available-typed-arrays | 1.0.7 | MIT |
 | balanced-match | 1.0.2 | MIT |
+| bcp-47 | 2.1.2 | MIT |
+| bcp-47-match | 2.0.3 | MIT |
 | brace-expansion | 1.1.22 | MIT |
+| brace-expansion | 2.1.8 | MIT |
 | call-bind | 1.0.9 | MIT |
 | call-bind-apply-helpers | 1.0.2 | MIT |
 | call-bound | 1.0.4 | MIT |
 | callsites | 3.1.0 | MIT |
 | chai | 6.3.0 | MIT |
 | chalk | 4.1.2 | MIT |
+| change-case | 5.4.4 | MIT |
 | color-convert | 2.0.1 | MIT |
 | color-name | 1.1.4 | MIT |
+| colorette | 1.4.0 | MIT |
 | concat-map | 0.0.1 | MIT |
 | cross-spawn | 7.1.1 | MIT |
+| data-urls | 8.0.0 | MIT |
 | data-view-buffer | 1.0.2 | MIT |
 | data-view-byte-length | 1.0.2 | MIT |
 | data-view-byte-offset | 1.0.1 | MIT |
 | debug | 3.2.7 | MIT |
+| decimal.js | 10.6.0 | MIT |
 | deep-is | 0.1.4 | MIT |
 | define-data-property | 1.1.4 | MIT |
 | define-properties | 1.2.1 | MIT |
 | detect-libc | 2.1.2 | Apache-2.0 |
+| dom-accessibility-api | 0.5.16 | MIT |
 | dunder-proto | 1.0.1 | MIT |
+| entities | 9.0.0 | BSD-2-Clause |
 | es-abstract | 1.24.2 | MIT |
 | es-abstract-get | 1.0.0 | MIT |
 | es-define-property | 1.0.1 | MIT |
@@ -355,11 +421,16 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | has-symbols | 1.1.0 | MIT |
 | has-tostringtag | 1.0.2 | MIT |
 | hasown | 2.0.4 | MIT |
+| html-encoding-sniffer | 7.0.0 | MIT |
+| https-proxy-agent | 7.0.6 | MIT |
 | ignore | 5.3.2 | MIT |
 | ignore | 7.0.17 | MIT |
 | import-fresh | 3.3.1 | MIT |
 | imurmurhash | 0.1.4 | MIT |
+| index-to-position | 1.2.0 | MIT |
 | internal-slot | 1.1.0 | MIT |
+| is-alphabetical | 2.0.1 | MIT |
+| is-alphanumerical | 2.0.1 | MIT |
 | is-array-buffer | 3.0.5 | MIT |
 | is-async-function | 2.1.1 | MIT |
 | is-bigint | 1.1.0 | MIT |
@@ -369,6 +440,7 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | is-core-module | 2.18.0 | MIT |
 | is-data-view | 1.0.2 | MIT |
 | is-date-object | 1.1.0 | MIT |
+| is-decimal | 2.0.1 | MIT |
 | is-document.all | 1.0.0 | MIT |
 | is-extglob | 2.1.1 | MIT |
 | is-finalizationregistry | 1.1.1 | MIT |
@@ -377,6 +449,7 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | is-map | 2.0.3 | MIT |
 | is-negative-zero | 2.0.3 | MIT |
 | is-number-object | 1.1.1 | MIT |
+| is-potential-custom-element-name | 1.0.1 | MIT |
 | is-regex | 1.2.1 | MIT |
 | is-set | 2.0.3 | MIT |
 | is-shared-array-buffer | 1.0.4 | MIT |
@@ -388,7 +461,10 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | is-weakset | 2.0.4 | MIT |
 | isarray | 2.0.5 | MIT |
 | isexe | 2.0.0 | ISC |
+| js-levenshtein | 1.1.6 | MIT |
+| js-tokens | 4.0.0 | MIT |
 | js-yaml | 4.3.2 | MIT |
+| jsdom | 31.0.1 | MIT |
 | json-buffer | 3.0.1 | MIT |
 | json-schema-traverse | 0.4.1 | MIT |
 | json-stable-stringify-without-jsonify | 1.0.1 | MIT |
@@ -408,9 +484,11 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | lightningcss-win32-x64-msvc | 1.33.0 | MPL-2.0 |
 | locate-path | 6.0.0 | MIT |
 | lodash.merge | 4.6.2 | MIT |
+| lz-string | 1.5.0 | MIT |
 | magic-string | 1.4.5 | MIT |
 | math-intrinsics | 1.1.0 | MIT |
 | minimatch | 3.1.5 | ISC |
+| minimatch | 5.1.9 | ISC |
 | minimist | 1.2.8 | MIT |
 | nanoid | 3.3.20 | MIT |
 | napi-postinstall | 0.3.8 | MIT |
@@ -423,21 +501,28 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | object.assign | 4.1.7 | MIT |
 | object.entries | 1.1.9 | MIT |
 | obug | 3.0.0 | MIT |
+| openapi-typescript | 7.13.0 | MIT |
 | optionator | 0.9.4 | MIT |
 | own-keys | 1.0.2 | MIT |
 | p-limit | 3.1.0 | MIT |
 | p-locate | 5.0.0 | MIT |
 | parent-module | 1.0.1 | MIT |
+| parse-json | 8.3.0 | MIT |
+| parse5 | 8.1.1 | MIT |
+| parse5-parser-stream | 8.1.1 | MIT |
 | path-exists | 4.0.0 | MIT |
 | path-key | 3.1.1 | MIT |
 | path-parse | 1.0.7 | MIT |
 | picocolors | 1.1.1 | ISC |
 | picomatch | 4.0.7 | MIT |
+| pluralize | 8.0.0 | MIT |
 | possible-typed-array-names | 1.1.0 | MIT |
 | postcss | 8.5.34 | MIT |
 | prelude-ls | 1.2.1 | MIT |
 | prettier | 3.10.1 | MIT |
+| pretty-format | 27.5.1 | MIT |
 | punycode | 2.3.1 | MIT |
+| react-is | 17.0.2 | MIT |
 | reflect.getprototypeof | 1.0.10 | MIT |
 | regexp.prototype.flags | 1.5.4 | MIT |
 | resolve | 1.22.14 | MIT |
@@ -448,6 +533,7 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | safe-array-concat | 1.1.4 | MIT |
 | safe-push-apply | 1.0.0 | MIT |
 | safe-regex-test | 1.1.0 | MIT |
+| saxes | 6.0.0 | ISC |
 | semver | 6.3.2 | ISC |
 | set-function-length | 1.2.2 | MIT |
 | set-function-name | 2.0.2 | MIT |
@@ -467,26 +553,36 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | string.prototype.trimend | 1.0.10 | MIT |
 | string.prototype.trimstart | 1.0.8 | MIT |
 | strip-json-comments | 3.1.1 | MIT |
+| supports-color | 10.2.2 | MIT |
 | supports-color | 7.2.0 | MIT |
 | supports-preserve-symlinks-flag | 1.0.0 | MIT |
 | tinybench | 6.2.5 | MIT |
 | tinyexec | 1.4.0 | MIT |
 | tinyglobby | 0.2.17 | MIT |
+| tldts | 7.6.3 | MIT |
+| tldts-core | 7.6.3 | MIT |
+| tough-cookie | 6.1.0 | BSD-3-Clause |
+| tr46 | 7.0.0 | MIT |
 | ts-api-utils | 2.5.0 | MIT |
 | type-check | 0.4.0 | MIT |
 | typed-array-buffer | 1.0.3 | MIT |
 | typed-array-byte-length | 1.0.3 | MIT |
 | typed-array-byte-offset | 1.0.5 | MIT |
 | typed-array-length | 1.0.8 | MIT |
-| typescript | 5.9.3 | Apache-2.0 |
 | typescript-eslint | 8.74.0 | MIT |
 | uglify-js | 3.19.3 | BSD-2-Clause |
 | unbox-primitive | 1.1.0 | MIT |
+| undici | 8.14.0 | MIT |
 | undici-types | 7.24.6 | MIT |
 | unrs-resolver | 1.13.0 | MIT |
 | uri-js | 4.4.1 | BSD-2-Clause |
+| uri-js-replace | 1.0.3 | MIT |
 | vite | 8.4.0 | MIT |
 | vitest | 5.1.2 | MIT |
+| w3c-xmlserializer | 6.0.0 | MIT |
+| webidl-conversions | 8.0.1 | BSD-2-Clause |
+| whatwg-mimetype | 5.0.0 | MIT |
+| whatwg-url | 17.3.0 | MIT |
 | which | 2.0.2 | ISC |
 | which-boxed-primitive | 1.1.1 | MIT |
 | which-builtin-type | 1.2.1 | MIT |
@@ -495,6 +591,10 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | why-is-node-running | 3.2.1 | MIT |
 | word-wrap | 1.2.5 | MIT |
 | wordwrap | 1.0.0 | MIT |
+| xml-name-validator | 5.0.0 | Apache-2.0 |
+| xmlchars | 2.2.0 | MIT |
+| yaml-ast-parser | 0.0.43 | Apache-2.0 |
+| yargs-parser | 21.1.1 | ISC |
 | yocto-queue | 0.1.0 | MIT |
 
 ## 3. Công cụ ngoài chạy như tiến trình riêng

@@ -27,18 +27,8 @@ export type CreateProjectBody = Body<'createProject'>;
 export type UpdateProjectBody = Body<'updateProject'>;
 export type SetupBody = Body<'completeSetup'>;
 
-/**
- * Một mục của `runDoctor`. openapi.yaml chỉ ghi `checks: object[]`; các trường dưới đây theo
- * `DoctorCheck` của mục 5.13 của DDD-00.
- */
-export interface DoctorCheck {
-  readonly name: string;
-  readonly found?: string;
-  readonly required?: string;
-  readonly mandatory: boolean;
-  readonly ok: boolean;
-  readonly detail?: string;
-}
+/** Một mục của `runDoctor` (`DoctorCheck` ở mục 3.2 của DDD-00). */
+export type DoctorCheck = Schemas['DoctorCheck'];
 
 const enc = encodeURIComponent;
 
@@ -79,7 +69,7 @@ export function useDoctor(enabled = true): UseQueryResult<readonly DoctorCheck[]
     enabled,
     queryFn: async ({ signal }) => {
       const r = await api.call('runDoctor', '/doctor', { signal });
-      return r.checks as unknown as DoctorCheck[];
+      return r.checks;
     },
   });
 }

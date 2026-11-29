@@ -5,7 +5,7 @@
 | Mã | CR số 11 |
 | Ngày | 29/11/2026 |
 | Người đề xuất | Claude, khi làm TSK-019 (khung giao diện web), TSK-020 (SCR-01, SCR-02), TSK-021 (SCR-03, SCR-04, SCR-05, SCR-19) của mốc M0.3 |
-| Trạng thái | Chờ chủ sản phẩm duyệt. Mã nguồn đã làm theo đề xuất trên nhánh `tsk/TSK-019` đến `tsk/TSK-021` |
+| Trạng thái | Đã duyệt: chủ sản phẩm duyệt toàn bộ ngày 29/11/2026. Đã áp dụng: sổ ADR 0.6, DDD-00 0.7, SRS-00 0.6, `openapi.yaml` có `DoctorCheck`, `tools/dev/licenses.mjs` có 0BSD |
 | Người soạn | Claude |
 | Căn cứ | ADR-010, ADR-022; mục 7 của TSD; mục 5.13, 5.16 của DDD-00; mục 7 của DDD tổng quan (tiêu đề `Content-Security-Policy`); bảng trường mục 7.2 của SRS-00; prototype SCR-01 đến SCR-05, SCR-19; TSK-019 đến TSK-021 của kế hoạch đợt P0 |
 
@@ -45,7 +45,7 @@ Theo mục 7 của TSD: React 19.2.9, Vite 8.4.0 (TSD ghi "7 trở lên"; Vitest
 | Kiến trúc | Điểm 2 làm rõ cách nạp chủ đề dưới CSP đã ký; không đổi CSP, không thêm thành phần |
 | Dữ liệu, API | Điểm 10 thêm một lược đồ vào `openapi.yaml` (không đổi hành vi máy chủ) |
 | Kế hoạch triển khai | Không đổi TSK. Nối ô giai đoạn của SCR-04 sang SCR-06 thuộc TSK-023 |
-| Mã nguồn | Đã làm theo đề xuất trên nhánh `tsk/TSK-019` đến `tsk/TSK-021`. Điểm 1 chưa đưa vào `tools/dev/licenses.mjs`: chờ duyệt, nên `npm run licenses -- --check` còn báo `tslib@2.9.1: 0BSD` |
+| Mã nguồn | Đã làm theo đề xuất trên nhánh `tsk/TSK-019` đến `tsk/TSK-021`. Điểm 1 đã đưa vào `tools/dev/licenses.mjs` sau khi được duyệt; `npm run licenses -- --check` đạt |
 
 ## 5. Tài liệu sẽ cập nhật khi được duyệt
 
@@ -56,5 +56,6 @@ Theo mục 7 của TSD: React 19.2.9, Vite 8.4.0 (TSD ghi "7 trở lên"; Vitest
 | `docs/DDD/api/openapi.yaml` | Lược đồ `DoctorCheck` cho `runDoctor` (sinh lại bằng `tools/tsd-ddd/gen.py`), rồi sinh lại kiểu của giao diện bằng `tools/dev/gen-web-api.mjs` | Theo DDD-00 |
 | SRS-00 | Bảng trường SCR-01 ở mục 7.2 (điểm 3) | 0.5 lên 0.6 |
 | `tools/dev/licenses.mjs`, `THIRD-PARTY.md` | Thêm 0BSD, sinh lại danh mục thành phần | |
+| `docs/PLAN/PLAN-P0.md`, PLAN tổng quan | Sinh lại bằng `tools/plan/gen.py`: thực thể `DoctorCheck` thêm vào mục thiết kế của TSK-013 (nơi đã viết `runDoctor`), tập mục thiết kế của đợt P0 từ 62 lên 63, tỷ lệ phủ vẫn 100,0 %. Không thêm, bớt TSK | |
 
 Prototype SCR-01 và `strings.json` (điểm 3, 9) sửa ở lần cập nhật giai đoạn 4 kế tiếp, không trong CR này. Sau khi sửa: chạy `python3 tools/tsd-ddd/verify.py`, `python3 tools/plan/gen.py --check`, `sdlc check` và `npm run licenses -- --check`.

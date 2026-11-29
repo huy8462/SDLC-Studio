@@ -15,6 +15,7 @@ export const ALLOWED = Object.freeze([
   'CC0-1.0',
   'Unlicense',
   'BlueOak-1.0.0',
+  '0BSD',
 ]);
 
 /**
@@ -24,7 +25,6 @@ export const ALLOWED = Object.freeze([
 export const DEV_ONLY = Object.freeze({
   'Python-2.0': 'Giấy phép dễ dãi; gặp ở argparse, thư viện con của ESLint',
   'CC-BY-4.0': 'Dữ liệu (không phải mã); gặp ở caniuse-lite, thư viện con của công cụ build',
-  '0BSD': 'Giấy phép dễ dãi tương đương công cộng',
 });
 
 /**

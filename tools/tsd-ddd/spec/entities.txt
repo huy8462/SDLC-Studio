@@ -28,6 +28,13 @@ outputPerMTok | decimal | M | Lớn hơn hoặc bằng 0; tối đa 4 chữ số
 ## ConnectionTestResult | Kết quả kiểm tra kết nối | Trong `config.yaml` | CMP-07 |
 at | datetime | M | | Thời điểm kiểm tra
 outcome | enum[ok, auth_failed, quota_exceeded, unreachable, claude_code_missing] | M | | Kết quả theo FR-AIC-02; giá trị cuối là kỹ thuật (ADR-006)
+## DoctorCheck | Mục kiểm tra công cụ | Giá trị tính, không lưu | CMP-13 | Đầu ra của `runDoctor` (yêu cầu thay đổi số 11).
+name | string | M | | Tên mục kiểm tra (`node`, `git`, `claude_code`, `chromium`, `data_dir`, `secret_store`)
+found | string | O | | Phiên bản hoặc giá trị thấy được; không thấy thì không có
+required | string | O | | Phiên bản cần
+mandatory | boolean | M | | Mục bắt buộc: không đạt thì bản cài đặt không chạy được
+ok | boolean | M | | Đạt hay không
+detail | string | O | | Lý do khi không đạt, hoặc ghi chú
 ## ModelCallLog | Dòng nhật ký gọi mô hình | `<thư mục dữ liệu>/logs/model-calls.jsonl` | CMP-14 | Chỉ ghi thêm; không chứa nội dung tài liệu.
 at | datetime | M | | Thời điểm gọi
 model | string | M | | Mô hình

@@ -5,15 +5,15 @@ type: TSD
 stage: 3
 title: TSD. Sổ quyết định kiến trúc (ADR) của SDLC Studio
 language: vi
-version: "0.5"
+version: "0.6"
 ---
 # TSD. Sổ quyết định kiến trúc (ADR) của SDLC Studio
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | TSD-ADR |
-| Phiên bản | 0.5 |
-| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 thêm ADR-023 theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 ghi giấy phép Apache-2.0 đã chốt ở ADR-022 theo yêu cầu thay đổi số 5. Bản 0.4 bổ sung ADR-005 và ADR-018 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.5 sửa câu chữ ADR-013 theo yêu cầu thay đổi số 9, chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.6 |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 thêm ADR-023 theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 ghi giấy phép Apache-2.0 đã chốt ở ADR-022 theo yêu cầu thay đổi số 5. Bản 0.4 bổ sung ADR-005 và ADR-018 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.5 sửa câu chữ ADR-013 theo yêu cầu thay đổi số 9, chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.6 thêm giấy phép 0BSD vào ADR-022 theo yêu cầu thay đổi số 11, chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [TSD SDLC Studio](TSD-SDLC-Studio.vi.md) bản 0.2 |
 | SRS nguồn | [SRS tổng quan](../SRS/SRS-SDLC-Studio-tong-quan.vi.md) bản 0.2 và SRS-00 đến SRS-08 (đã ký 28/11/2026) |
@@ -28,6 +28,7 @@ version: "0.5"
 | 0.2 | 29/11/2026 | ADR-022 (bối cảnh, quyết định) | Bỏ câu "chờ xác nhận, Open item 16": giấy phép Apache-2.0 đã chốt; tệp LICENSE đã có ở gốc repo | Yêu cầu thay đổi số 5; chủ sản phẩm chốt Apache-2.0 ngày 29/11/2026; TSK-001 | 0.3 |
 | 0.3 | 29/11/2026 | ADR-005 (quyết định), ADR-018 (quyết định, hệ quả) | Thêm `core.longpaths=true` vào cấu hình cố định của mọi lệnh git và vào cấu hình cục bộ của repo; ghi độ dài đường dẫn đã đo trên Windows | Yêu cầu thay đổi số 6; phép thử TSK-004 trên máy chủ sản phẩm | 0.4 |
 | 0.4 | 29/11/2026 | ADR-013 (quyết định) | Máy không có kho bí mật dùng được thì thao tác ghi bí mật trả SYS-07 kèm hướng dẫn, hệ thống không rơi về lưu tệp; khớp mục 5.13 của DDD-00 | Yêu cầu thay đổi số 9: kết quả làm TSK-013, TSK-014 | 0.5 |
+| 0.5 | 29/11/2026 | ADR-022 (quyết định) | Thêm 0BSD vào danh sách giấy phép được phép của thư viện liên kết vào sản phẩm | Yêu cầu thay đổi số 11: Mantine 8 (ADR-010) cần `tslib` mang giấy phép 0BSD, giấy phép còn thoáng hơn MIT và ISC | 0.6 |
 
 ## Cách đọc
 
@@ -303,7 +304,7 @@ Trong bản 0.1, mọi ADR ở trạng thái Đề xuất. Khi chủ sản phẩ
 |---|---|
 | Trạng thái | Đề xuất |
 | Bối cảnh | Quyết định 5: mã nguồn mở toàn bộ. Open item 16: giấy phép cụ thể; chủ sản phẩm chốt Apache-2.0 ngày 29/11/2026 (Open item đã đóng). NFR-07: thành phần bên thứ ba chỉ dùng khi giấy phép cho phép. NFR-08: có tệp LICENSE. NFR-02: chỉ dữ liệu mẫu trong repo |
-| Quyết định | Phát hành mã nguồn, skill, template và bộ đề đánh giá theo Apache-2.0 (tệp LICENSE ở gốc repo). Thư viện liên kết vào sản phẩm chỉ được mang một trong các giấy phép: MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0 (chỉ dùng nguyên bản, không sửa tệp nguồn của thư viện), CC0-1.0, Unlicense, BlueOak-1.0.0. Công cụ chạy như tiến trình ngoài và không đóng gói cùng sản phẩm (git, Claude Code, Semgrep, Gitleaks, k6, OWASP ZAP) được phép mang giấy phép khác, kể cả GPL, LGPL, AGPL và giấy phép thương mại; chúng được liệt kê riêng trong danh mục thành phần. Danh mục thành phần (tên, phiên bản, giấy phép) được sinh tự động từ tệp khóa phụ thuộc ở mỗi lần build; CI dừng khi có giấy phép ngoài danh sách. Trước mỗi bản phát hành, một bước CI quét repo tìm dữ liệu không phải dữ liệu mẫu theo danh sách mẫu nhận diện (NFR-02) |
+| Quyết định | Phát hành mã nguồn, skill, template và bộ đề đánh giá theo Apache-2.0 (tệp LICENSE ở gốc repo). Thư viện liên kết vào sản phẩm chỉ được mang một trong các giấy phép: MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0 (chỉ dùng nguyên bản, không sửa tệp nguồn của thư viện), CC0-1.0, Unlicense, BlueOak-1.0.0, 0BSD. Công cụ chạy như tiến trình ngoài và không đóng gói cùng sản phẩm (git, Claude Code, Semgrep, Gitleaks, k6, OWASP ZAP) được phép mang giấy phép khác, kể cả GPL, LGPL, AGPL và giấy phép thương mại; chúng được liệt kê riêng trong danh mục thành phần. Danh mục thành phần (tên, phiên bản, giấy phép) được sinh tự động từ tệp khóa phụ thuộc ở mỗi lần build; CI dừng khi có giấy phép ngoài danh sách. Trước mỗi bản phát hành, một bước CI quét repo tìm dữ liệu không phải dữ liệu mẫu theo danh sách mẫu nhận diện (NFR-02) |
 | Phương án đã loại | MIT: ngắn hơn nhưng không có điều khoản cấp quyền sáng chế. AGPL-3.0: ngăn bên khác đóng mã khi cung cấp dịch vụ, nhưng cản trở việc dùng trong ngân hàng, là nhóm người dùng kế tiếp |
 | Hệ quả | Tệp NOTICE liệt kê thành phần Apache-2.0 và MPL-2.0. Claude Code không được đóng gói cùng; tài liệu cài đặt hướng dẫn người dùng tự cài |
 | NFR liên quan | NFR-02, NFR-07, NFR-08 |

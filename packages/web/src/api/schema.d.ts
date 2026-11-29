@@ -2570,6 +2570,21 @@ export interface components {
              */
             outcome: "ok" | "auth_failed" | "quota_exceeded" | "unreachable" | "claude_code_missing";
         };
+        /** Mục kiểm tra công cụ */
+        DoctorCheck: {
+            /** @description Tên mục kiểm tra (`node`, `git`, `claude_code`, `chromium`, `data_dir`, `secret_store`) */
+            name: string;
+            /** @description Phiên bản hoặc giá trị thấy được; không thấy thì không có */
+            found?: string;
+            /** @description Phiên bản cần */
+            required?: string;
+            /** @description Mục bắt buộc: không đạt thì bản cài đặt không chạy được */
+            mandatory: boolean;
+            /** @description Đạt hay không */
+            ok: boolean;
+            /** @description Lý do khi không đạt, hoặc ghi chú */
+            detail?: string;
+        };
         /** Dòng nhật ký gọi mô hình */
         ModelCallLog: {
             /**
@@ -4505,7 +4520,7 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
-                        checks: Record<string, never>[];
+                        checks: components["schemas"]["DoctorCheck"][];
                     };
                 };
             };

@@ -16,7 +16,7 @@
 
 26 FR có cột Pha bằng 0 trong bảng gán yêu cầu của TSD: FR-AIC-01 đến 03, FR-AIC-10, FR-DOC-01 đến 03, FR-DOC-05, FR-DOC-06, FR-EVL-01, FR-EVL-04, FR-PRJ-01 đến 09, FR-S2-14, FR-TRC-01 đến 05.
 
-Đợt có 33 TSK, tổng 56,5 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 6 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 62 mục; tỷ lệ phủ 100,0 %.
+Đợt có 33 TSK, tổng 56,5 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 6 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 63 mục; tỷ lệ phủ 100,0 %.
 
 ## 2. Cách tiếp cận
 
@@ -327,7 +327,7 @@ Thứ tự là một sắp xếp tô-pô của đồ thị phụ thuộc. Cột 
 |---|---|
 | Lớp, mốc, thành phần | Cơ sở dữ liệu; M0.3. Máy chủ web và dự án; CMP-13 Kho bí mật và cấu hình bản cài đặt |
 | FR | FR-AIC-03, FR-PRJ-08 |
-| Mục thiết kế phải hiện thực | Thực thể: `InstallConfig`, `ProjectRef` |
+| Mục thiết kế phải hiện thực | Thực thể: `InstallConfig`, `ProjectRef`, `DoctorCheck` |
 | Phụ thuộc | TSK-005, TSK-004 |
 | Căn cứ thiết kế | Mục 2.3 của DDD tổng quan; mục 5.13 của DDD-00; ADR-013. |
 | Điều kiện hoàn thành | `sdlc doctor` in bảng kiểm Node.js, git, Claude Code, quyền ghi thư mục dữ liệu, kho bí mật trên máy chủ sản phẩm. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. |
@@ -736,11 +736,11 @@ Thứ tự là một sắp xếp tô-pô của đồ thị phụ thuộc. Cột 
 
 ## 6. Bảng phủ thiết kế
 
-Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 62 mục, được phủ 62 mục, tỷ lệ phủ 100,0 %.
+Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 63 mục, được phủ 63 mục, tỷ lệ phủ 100,0 %.
 
 | Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại |
 |---|---|---|---|---|
-| Thực thể | 26 | 24 | 0 | 2 |
+| Thực thể | 27 | 25 | 0 | 2 |
 | Điểm cuối | 24 | 24 | 0 | 0 |
 | Màn hình | 8 | 8 | 0 | 0 |
 | Tích hợp | 4 | 4 | 0 | 0 |
@@ -752,6 +752,7 @@ Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 62 mụ
 | Thực thể | `ClaudeConnection` (Kết nối Claude) | TSK-025 |  |
 | Thực thể | `ConnectionTestResult` (Kết quả kiểm tra kết nối) | TSK-025 |  |
 | Thực thể | `CoverageRow` (Tỷ lệ phủ của một cặp tầng) | TSK-009 |  |
+| Thực thể | `DoctorCheck` (Mục kiểm tra công cụ) | TSK-013 |  |
 | Thực thể | `Document` (Tài liệu) | TSK-007 |  |
 | Thực thể | `DocumentView` (Tài liệu để hiển thị) | TSK-022 |  |
 | Thực thể | `EvalRun` (Lần chạy bộ đề) | TSK-028 |  |

@@ -12,6 +12,7 @@ defCodes: []
 designRefs:
 - InstallConfig
 - ProjectRef
+- DoctorCheck
 dependsOn:
 - TSK-005
 - TSK-004

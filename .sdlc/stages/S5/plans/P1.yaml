@@ -102,6 +102,6 @@ milestones:
 - M1.6. Giai đoạn 1 trên web
 - M1.7. Giai đoạn 2 trên web, đóng Pha 1
 risks: '(1) Tác tử ghi ngoài phạm vi hoặc sai cấu trúc (rủi ro 6 của TSD): kiểm theo đơn vị nhỏ, loại đơn vị lỗi. (2) Chất lượng DOCX (rủi ro 3 của TSD): ở M1.4 so bản xuất SRS của dự án mẫu với bản do bộ skill SRS sinh; không đạt thì mở ADR thay ADR-012. (3) Lượng sử dụng gói thuê bao khi chạy tác tử soạn SRS theo từng mục: ghi lượng sử dụng từ lần chạy đầu (Open item 52) để ước lượng cho Pha 2. (4) Ước lượng theo điểm chưa có số đo; tính lại sau khi đóng Pha 0. Giả định: Pha 0 đã đóng; chủ sản phẩm chốt Open item 57 (mô hình mặc định) trước M1.3.'
-baselineCommit: 3133ff847ca9b4f9f32883563b865b46aeaae359
+baselineCommit: 3133ff8
 deferred: []
 revisions: []

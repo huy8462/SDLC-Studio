@@ -209,7 +209,7 @@ tasks:
     ms: M0.3
     cmp: CMP-13
     fr: [FR-PRJ-08, FR-AIC-03]
-    ent: [InstallConfig, ProjectRef]
+    ent: [InstallConfig, ProjectRef, DoctorCheck]
     deps: [kernel, spike-win]
     est: 1.5
     note: "Mục 2.3 của DDD tổng quan; mục 5.13 của DDD-00; ADR-013."

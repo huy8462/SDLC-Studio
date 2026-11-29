@@ -162,7 +162,7 @@ paths:
                   checks:
                     type: array
                     items:
-                      type: object
+                      $ref: '#/components/schemas/DoctorCheck'
                 additionalProperties: false
                 required:
                 - checks
@@ -8033,6 +8033,35 @@ components:
       required:
       - at
       - outcome
+    DoctorCheck:
+      type: object
+      title: Mục kiểm tra công cụ
+      x-ddd: DDD-00
+      x-cmp: CMP-13
+      x-store: Giá trị tính, không lưu
+      properties:
+        name:
+          type: string
+          description: Tên mục kiểm tra (`node`, `git`, `claude_code`, `chromium`, `data_dir`, `secret_store`)
+        found:
+          type: string
+          description: Phiên bản hoặc giá trị thấy được; không thấy thì không có
+        required:
+          type: string
+          description: Phiên bản cần
+        mandatory:
+          type: boolean
+          description: 'Mục bắt buộc: không đạt thì bản cài đặt không chạy được'
+        ok:
+          type: boolean
+          description: Đạt hay không
+        detail:
+          type: string
+          description: Lý do khi không đạt, hoặc ghi chú
+      required:
+      - name
+      - mandatory
+      - ok
     ModelCallLog:
       type: object
       title: Dòng nhật ký gọi mô hình
