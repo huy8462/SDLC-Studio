@@ -1,0 +1,289 @@
+{
+  "worktree": {
+    "pass": true,
+    "count": 20,
+    "git": "git version 2.55.0.windows.5",
+    "repoDirLength": 88,
+    "worktreeRootLength": 73,
+    "maxLengthWithoutLongpaths": 200,
+    "lengthProbe": [
+      {
+        "target": 200,
+        "nodeWrite": true,
+        "gitAdd": true,
+        "gitAddLongpaths": true,
+        "actualLength": 200
+      },
+      {
+        "target": 240,
+        "nodeWrite": true,
+        "gitAdd": false,
+        "gitAddLongpaths": true,
+        "actualLength": 240,
+        "gitAddError": "error: open(\"deep/dddddddddddddddddddddddddddddddddddddddd/dddddddddddddddddddddddddddddddddddddddd/dddddddddddddddddddddddddddddddddddddddd/fffffffffffffffffff"
+      },
+      {
+        "target": 248,
+        "nodeWrite": true,
+        "gitAdd": false,
+        "gitAddLongpaths": true,
+        "actualLength": 248,
+        "gitAddError": "error: open(\"deep/dddddddddddddddddddddddddddddddddddddddd/dddddddddddddddddddddddddddddddddddddddd/dddddddddddddddddddddddddddddddddddddddd/fffffffffffffffffff"
+      },
+      {
+        "target": 255,
+        "nodeWrite": true,
+        "gitAdd": false,
+        "gitAddLongpaths": true,
+        "actualLength": 255,
+        "gitAddError": "error: open(\"deep/dddddddddddddddddddddddddddddddddddddddd/dddddddddddddddddddddddddddddddddddddddd/dddddddddddddddddddddddddddddddddddddddd/fffffffffffffffffff"
+      },
+      {
+        "target": 259,
+        "nodeWrite": true,
+        "gitAdd": false,
+        "gitAddLongpaths": true,
+        "actualLength": 259,
+        "gitAddError": "warning: could not open directory 'deep/dddddddddddddddddddddddddddddddddddddddd/dddddddddddddddddddddddddddddddddddddddd/dddddddddddddddddddddddddddddddddddddd"
+      },
+      {
+        "target": 260,
+        "nodeWrite": true,
+        "gitAdd": false,
+        "gitAddLongpaths": true,
+        "actualLength": 260,
+        "gitAddError": "warning: could not open directory 'deep/dddddddddddddddddddddddddddddddddddddddd/dddddddddddddddddddddddddddddddddddddddd/dddddddddddddddddddddddddddddddddddddd"
+      },
+      {
+        "target": 261,
+        "nodeWrite": true,
+        "gitAdd": false,
+        "gitAddLongpaths": true,
+        "actualLength": 261,
+        "gitAddError": "warning: could not open directory 'deep/dddddddddddddddddddddddddddddddddddddddd/dddddddddddddddddddddddddddddddddddddddd/dddddddddddddddddddddddddddddddddddddd"
+      },
+      {
+        "target": 300,
+        "nodeWrite": true,
+        "gitAdd": false,
+        "gitAddLongpaths": true,
+        "actualLength": 300,
+        "gitAddError": "warning: could not open directory 'deep/dddddddddddddddddddddddddddddddddddddddd/dddddddddddddddddddddddddddddddddddddddd/dddddddddddddddddddddddddddddddddddddd"
+      },
+      {
+        "target": 400,
+        "nodeWrite": true,
+        "gitAdd": false,
+        "gitAddLongpaths": true,
+        "actualLength": 400,
+        "gitAddError": "warning: could not open directory 'deep/dddddddddddddddddddddddddddddddddddddddd/dddddddddddddddddddddddddddddddddddddddd/dddddddddddddddddddddddddddddddddddddd"
+      }
+    ],
+    "steps": [
+      {
+        "name": "Tạo repo trong thư mục có dấu tiếng Việt và khoảng trắng",
+        "pass": true,
+        "ms": 641
+      },
+      {
+        "name": "Đường dẫn repo đọc lại từ git đúng UTF-8",
+        "pass": true,
+        "ms": 288,
+        "toplevelLength": 93
+      },
+      {
+        "name": "Tạo 20 cây làm việc phụ",
+        "pass": true,
+        "ms": 9698,
+        "worktreePathLength": 81,
+        "example": "%APPDATA%\\sdlc-studio-spike-8124-mx1959du\\wt\\TSK-001"
+      },
+      {
+        "name": "Commit bằng tác giả tùy ý trong từng cây làm việc phụ",
+        "pass": true,
+        "ms": 14629
+      },
+      {
+        "name": "Dò độ dài đường dẫn tuyệt đối trong cây làm việc phụ",
+        "pass": true,
+        "ms": 4202,
+        "commitWithLongpaths": true,
+        "statusAfterCommitOk": true,
+        "systemLongPathsEnabled": false
+      },
+      {
+        "name": "Gộp tiến nhanh một nhánh tsk vào main (merge --ff-only)",
+        "pass": true,
+        "ms": 527
+      },
+      {
+        "name": "Gỡ các cây làm việc phụ",
+        "pass": true,
+        "ms": 4591
+      },
+      {
+        "name": "Không còn thư mục rác",
+        "pass": true,
+        "ms": 5,
+        "leftovers": 0
+      },
+      {
+        "name": "Xóa các nhánh tsk và dọn thư mục tạm",
+        "pass": true,
+        "ms": 3892
+      }
+    ],
+    "ranAt": "2026-11-29T03:01:34.126Z",
+    "node": "v24.21.0",
+    "platform": "win32",
+    "osRelease": "10.0.20348"
+  },
+  "lockRename": {
+    "pass": false,
+    "rounds": 50,
+    "procs": 2,
+    "lock2": {
+      "procs": 2,
+      "rounds": 50,
+      "exactlyOne": 50,
+      "none": 0,
+      "moreThanOne": 0,
+      "loseCodes": {
+        "EEXIST": 50
+      },
+      "ms": 21931,
+      "pass": true
+    },
+    "lock8": {
+      "procs": 8,
+      "rounds": 50,
+      "exactlyOne": 50,
+      "none": 0,
+      "moreThanOne": 0,
+      "loseCodes": {
+        "EEXIST": 350
+      },
+      "ms": 24798,
+      "pass": true
+    },
+    "staleLock": {
+      "lockFileRemainsAfterOwnerExit": true,
+      "ownerPidDetectedDead": true,
+      "pass": true
+    },
+    "renamePlain": {
+      "ok": true,
+      "attempts": 1,
+      "waitedMs": 2,
+      "tmpLeft": 0,
+      "pass": true
+    },
+    "renameWhileNodeReader": {
+      "ok": false,
+      "attempts": 1,
+      "waitedMs": 3,
+      "code": "EPERM",
+      "tmpLeft": 0,
+      "pass": false
+    },
+    "renameWhileLockedNoRetry": {
+      "ok": false,
+      "attempts": 1,
+      "waitedMs": 2,
+      "code": "EPERM",
+      "targetIntact": true,
+      "tmpLeft": 0,
+      "pass": true
+    },
+    "renameWhileLockedWithRetry": {
+      "ok": true,
+      "attempts": 30,
+      "waitedMs": 1529,
+      "tmpLeft": 0,
+      "pass": true
+    },
+    "renameWhileNotepad": {
+      "ok": true,
+      "attempts": 1,
+      "waitedMs": 3,
+      "tmpLeft": 0,
+      "pass": true
+    },
+    "cleaned": true,
+    "ranAt": "2026-11-29T03:02:34.760Z",
+    "node": "v24.21.0",
+    "platform": "win32",
+    "osRelease": "10.0.20348"
+  },
+  "keyring": {
+    "pass": true,
+    "version": "2.1.2",
+    "service": "sdlc-studio-spike",
+    "steps": [
+      {
+        "name": "Nạp thư viện @napi-rs/keyring (tệp nhị phân dựng sẵn cho máy này)",
+        "pass": true,
+        "ms": 33,
+        "version": "2.1.2",
+        "exports": [
+          "AsyncEntry",
+          "Entry",
+          "EntryTask",
+          "FindCredentials",
+          "LinuxStore",
+          "PasswordTask",
+          "SecretTask",
+          "findCredentials",
+          "findCredentialsAsync"
+        ]
+      },
+      {
+        "name": "Tạo mục",
+        "pass": true,
+        "ms": 0
+      },
+      {
+        "name": "Đọc khi chưa có: trả null",
+        "pass": true,
+        "ms": 3
+      },
+      {
+        "name": "Ghi",
+        "pass": true,
+        "ms": 7
+      },
+      {
+        "name": "Đọc lại đúng giá trị (108 ký tự)",
+        "pass": true,
+        "ms": 2,
+        "length": 108
+      },
+      {
+        "name": "Ghi đè bằng giá trị có dấu tiếng Việt và đọc lại",
+        "pass": true,
+        "ms": 8
+      },
+      {
+        "name": "Xóa",
+        "pass": true,
+        "ms": 1,
+        "returned": true
+      },
+      {
+        "name": "Đọc sau khi xóa: trả null",
+        "pass": true,
+        "ms": 0
+      },
+      {
+        "name": "Xóa lần hai không làm hỏng",
+        "pass": true,
+        "ms": 0,
+        "returned": false
+      }
+    ],
+    "ranAt": "2026-11-29T03:02:35.112Z",
+    "node": "v24.21.0",
+    "platform": "win32",
+    "osRelease": "10.0.20348"
+  }
+}
