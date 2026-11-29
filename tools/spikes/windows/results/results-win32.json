@@ -139,7 +139,7 @@
     "osRelease": "10.0.20348"
   },
   "lockRename": {
-    "pass": false,
+    "pass": true,
     "rounds": 50,
     "procs": 2,
     "lock2": {
@@ -151,7 +151,7 @@
       "loseCodes": {
         "EEXIST": 50
       },
-      "ms": 21931,
+      "ms": 21911,
       "pass": true
     },
     "lock8": {
@@ -163,7 +163,7 @@
       "loseCodes": {
         "EEXIST": 350
       },
-      "ms": 24798,
+      "ms": 24818,
       "pass": true
     },
     "staleLock": {
@@ -183,13 +183,21 @@
       "attempts": 1,
       "waitedMs": 3,
       "code": "EPERM",
+      "targetIntact": true,
       "tmpLeft": 0,
-      "pass": false
+      "pass": true
+    },
+    "renameWhileNodeReaderWithRetry": {
+      "ok": true,
+      "attempts": 52,
+      "waitedMs": 3044,
+      "tmpLeft": 0,
+      "pass": true
     },
     "renameWhileLockedNoRetry": {
       "ok": false,
       "attempts": 1,
-      "waitedMs": 2,
+      "waitedMs": 4,
       "code": "EPERM",
       "targetIntact": true,
       "tmpLeft": 0,
@@ -197,20 +205,20 @@
     },
     "renameWhileLockedWithRetry": {
       "ok": true,
-      "attempts": 30,
-      "waitedMs": 1529,
+      "attempts": 29,
+      "waitedMs": 1558,
       "tmpLeft": 0,
       "pass": true
     },
     "renameWhileNotepad": {
       "ok": true,
       "attempts": 1,
-      "waitedMs": 3,
+      "waitedMs": 4,
       "tmpLeft": 0,
       "pass": true
     },
     "cleaned": true,
-    "ranAt": "2026-11-29T03:02:34.760Z",
+    "ranAt": "2026-11-29T03:06:34.443Z",
     "node": "v24.21.0",
     "platform": "win32",
     "osRelease": "10.0.20348"
