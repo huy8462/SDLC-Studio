@@ -28,6 +28,11 @@
       "sdlc-source": "./i18n/messages.ts",
       "types": "./dist/i18n/messages.d.ts",
       "default": "./dist/i18n/messages.js"
+    },
+    "./trace": {
+      "sdlc-source": "./trace/index.ts",
+      "types": "./dist/trace/index.d.ts",
+      "default": "./dist/trace/index.js"
     }
   },
   "files": [
