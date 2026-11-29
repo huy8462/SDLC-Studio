@@ -2,7 +2,7 @@
 
 Tệp sinh tự động bằng `npm run licenses` từ `package-lock.json`; không sửa tay. Chính sách giấy phép theo ADR-022: thư viện liên kết vào sản phẩm chỉ mang MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0, CC0-1.0, Unlicense, BlueOak-1.0.0. SDLC Studio phát hành theo Apache-2.0 (tệp `LICENSE`).
 
-Tổng: 419 thư viện (107 liên kết vào sản phẩm, 312 công cụ phát triển). Theo giấy phép: MIT: 365; Apache-2.0: 17; MPL-2.0: 12; ISC: 11; BSD-2-Clause: 7; BSD-3-Clause: 4; BlueOak-1.0.0: 2; Python-2.0: 1.
+Tổng: 432 thư viện (120 liên kết vào sản phẩm, 312 công cụ phát triển). Theo giấy phép: MIT: 377; Apache-2.0: 17; ISC: 12; MPL-2.0: 12; BSD-2-Clause: 7; BSD-3-Clause: 4; BlueOak-1.0.0: 2; Python-2.0: 1.
 
 ## 1. Thư viện liên kết vào sản phẩm
 
@@ -21,6 +21,7 @@ Tổng: 419 thư viện (107 liên kết vào sản phẩm, 312 công cụ phát
 | @napi-rs/keyring-win32-arm64-msvc | 2.1.2 | MIT |
 | @napi-rs/keyring-win32-ia32-msvc | 2.1.2 | MIT |
 | @napi-rs/keyring-win32-x64-msvc | 2.1.2 | MIT |
+| @pinojs/redact | 0.4.0 | MIT |
 | @sec-ant/readable-stream | 0.4.1 | MIT |
 | @sindresorhus/merge-streams | 4.0.0 | MIT |
 | @types/debug | 4.1.13 | MIT |
@@ -29,6 +30,7 @@ Tổng: 419 thư viện (107 liên kết vào sản phẩm, 312 công cụ phát
 | @types/unist | 3.0.3 | MIT |
 | ajv | 8.20.0 | MIT |
 | ajv-formats | 3.0.1 | MIT |
+| atomic-sleep | 1.0.0 | MIT |
 | bail | 2.0.2 | MIT |
 | ccount | 2.0.1 | MIT |
 | character-entities | 2.0.2 | MIT |
@@ -93,15 +95,26 @@ Tổng: 419 thư viện (107 liên kết vào sản phẩm, 312 công cụ phát
 | micromark-util-types | 2.0.3 | MIT |
 | ms | 2.1.3 | MIT |
 | npm-run-path | 6.0.0 | MIT |
+| on-exit-leak-free | 2.1.2 | MIT |
 | parse-ms | 4.0.0 | MIT |
 | path-key | 4.0.0 | MIT |
+| pino | 10.4.0 | MIT |
+| pino-abstract-transport | 3.0.0 | MIT |
+| pino-std-serializers | 7.1.0 | MIT |
 | pretty-ms | 9.3.1 | MIT |
+| process-warning | 5.1.1 | MIT |
+| quick-format-unescaped | 4.0.4 | MIT |
+| real-require | 1.0.0 | MIT |
 | remark-gfm | 4.0.1 | MIT |
 | remark-parse | 11.0.0 | MIT |
 | remark-stringify | 11.0.0 | MIT |
 | require-from-string | 2.0.2 | MIT |
+| safe-stable-stringify | 2.5.0 | MIT |
 | signal-exit | 4.1.0 | ISC |
+| sonic-boom | 4.2.1 | MIT |
+| split2 | 4.2.0 | ISC |
 | strip-final-newline | 4.0.0 | MIT |
+| thread-stream | 4.2.1 | MIT |
 | trough | 2.2.0 | MIT |
 | unicorn-magic | 0.3.0 | MIT |
 | unified | 11.0.5 | MIT |

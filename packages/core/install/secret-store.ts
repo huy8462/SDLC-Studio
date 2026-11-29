@@ -6,9 +6,13 @@
  * `@napi-rs/keyring` (Windows Credential Manager, macOS Keychain, Secret Service trên Linux).
  * Máy không có kho bí mật dùng được (ví dụ Linux không có Secret Service): trả SYS-07 kèm hướng
  * dẫn; hệ thống không rơi về lưu tệp thường.
+ *
+ * Mọi giá trị đọc ra hoặc ghi vào được đăng ký với bộ che bí mật của CMP-14 (`registerSecret`), để
+ * không dòng nhật ký nào sau đó chứa giá trị này (ADR-013).
  */
 import { createRequire } from 'node:module';
 
+import { registerSecret } from '../audit/redact.js';
 import { err, ok, type Result } from '../kernel/index.js';
 
 export const SECRET_SERVICE = 'sdlc-studio';
@@ -63,12 +67,16 @@ export class MemorySecretStore implements SecretStore {
 
   async get(key: string): Promise<Result<string | undefined>> {
     const c = this.#check(key);
-    return c.ok ? ok(this.#values.get(key)) : c;
+    if (!c.ok) return c;
+    const value = this.#values.get(key);
+    if (value !== undefined) registerSecret(value);
+    return ok(value);
   }
 
   async set(key: string, value: string): Promise<Result<void>> {
     const c = this.#check(key);
     if (!c.ok) return c;
+    registerSecret(value);
     this.#values.set(key, value);
     return ok();
   }
@@ -117,7 +125,9 @@ export function createKeyringStore(load: () => KeyringModule = loadKeyring): Sec
       const e = entry(key);
       if (!e.ok) return e;
       try {
-        return ok(e.value.getPassword() ?? undefined);
+        const value = e.value.getPassword() ?? undefined;
+        if (value !== undefined) registerSecret(value);
+        return ok(value);
       } catch (cause) {
         return unavailable(cause);
       }
@@ -126,6 +136,7 @@ export function createKeyringStore(load: () => KeyringModule = loadKeyring): Sec
       const e = entry(key);
       if (!e.ok) return e;
       try {
+        registerSecret(value);
         e.value.setPassword(value);
         return ok();
       } catch (cause) {

@@ -5,6 +5,8 @@
  * Không cần máy chủ, không cần mạng. Mã thoát: 0 khi mọi mục bắt buộc đạt, 1 khi có mục bắt buộc
  * không đạt, 2 khi không chạy được.
  */
+import { checkAuditHistory } from '@sdlc-studio/core/audit';
+import { openRepo } from '@sdlc-studio/core/git';
 import {
   createKeyringStore,
   doctorPassed,
@@ -15,6 +17,7 @@ import {
   type DoctorCheck,
   type DoctorDeps,
   type DoctorReport,
+  type ProjectRef,
 } from '@sdlc-studio/core/install';
 import type { Command } from 'commander';
 
@@ -60,6 +63,36 @@ export function renderDoctor(report: DoctorReport): string {
   return table + summary;
 }
 
+/**
+ * Kiểm lịch sử lưu vết của từng dự án đã đăng ký: dòng lưu vết bị sửa hoặc xóa thì báo không đạt
+ * (mục 9 của DDD tổng quan). Không bắt buộc: bản cài đặt vẫn chạy được.
+ */
+export async function auditChecks(projects: readonly ProjectRef[]): Promise<DoctorCheck[]> {
+  const out: DoctorCheck[] = [];
+  for (const p of projects) {
+    const name = `audit:${p.code}`;
+    const repo = await openRepo(p.repoPath);
+    if (!repo.ok) {
+      out.push({ name, mandatory: false, ok: false, detail: `${repo.error.code}: ${p.repoPath}` });
+      continue;
+    }
+    const history = await checkAuditHistory(repo.value);
+    if (!history.ok) {
+      out.push({ name, mandatory: false, ok: false, detail: history.error.code });
+    } else if (history.value.ok) {
+      out.push({ name, mandatory: false, ok: true });
+    } else {
+      out.push({
+        name,
+        mandatory: false,
+        ok: false,
+        detail: `Dòng lưu vết bị sửa hoặc xóa trong lịch sử git: ${history.value.files.join(', ')}`,
+      });
+    }
+  }
+  return out;
+}
+
 /** Dựng phụ thuộc mặc định: thư mục dữ liệu, `claudePath` từ config.yaml, kho bí mật của máy. */
 export async function defaultDoctorDeps(): Promise<DoctorDeps> {
   const paths = installPaths(resolveDataDir());
@@ -78,7 +111,10 @@ export async function defaultDoctorDeps(): Promise<DoctorDeps> {
     dataDir: paths.root,
     secretStore: createKeyringStore(),
     ...(config.ok && config.value.claudePath ? { claudePath: config.value.claudePath } : {}),
-    extraChecks: async () => extra,
+    extraChecks: async () => [
+      ...extra,
+      ...(config.ok ? await auditChecks(config.value.projects) : []),
+    ],
   };
 }
 

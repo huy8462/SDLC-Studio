@@ -1,9 +1,13 @@
+import { join } from 'node:path';
+
+import { audit, commitWithAudit } from '@sdlc-studio/core/audit';
 import { MemorySecretStore, type DoctorDeps } from '@sdlc-studio/core/install';
-import { removeDir, tempDir } from '@sdlc-studio/core/testing';
+import { FakeClock } from '@sdlc-studio/core/kernel';
+import { createTempRepo, removeDir, TEST_AUTHOR, tempDir } from '@sdlc-studio/core/testing';
 import { afterAll, describe, expect, it } from 'vitest';
 
 import { createProgram } from '../program.js';
-import { checkLabel } from './doctor.js';
+import { auditChecks, checkLabel } from './doctor.js';
 
 const dir = tempDir('sdlc doctor cli ');
 afterAll(() => removeDir(dir));
@@ -75,5 +79,33 @@ describe('sdlc doctor', () => {
   it('tên hiển thị của mục lưu vết theo dự án', () => {
     expect(checkLabel('audit:SDLC')).toBe('Lưu vết của SDLC');
     expect(checkLabel('git')).toBe('git');
+  });
+
+  it('lưu vết của dự án đã đăng ký: đạt, bị sửa, repo không còn', async () => {
+    const t = await createTempRepo();
+    try {
+      await t.write({ 'README.md': 'x\n' });
+      await commitWithAudit(
+        t.repo,
+        { files: [{ path: 'a.yaml', content: 'a: 1\n' }], message: 'a', author: TEST_AUTHOR },
+        audit({ userId: 'huy' }, 'project_config', 'a', 'ok', {
+          clock: new FakeClock('2026-11-29T08:00:00Z'),
+        }),
+      );
+      const ref = { code: 'SDLC', repoPath: t.repo.root, addedAt: '2026-11-29T08:00:00Z' };
+      const missing = { code: 'MAT', repoPath: join(dir, 'khong-co'), addedAt: ref.addedAt };
+      const [good, gone] = await auditChecks([ref, missing]);
+      expect(good).toMatchObject({ name: 'audit:SDLC', ok: true, mandatory: false });
+      expect(gone).toMatchObject({ name: 'audit:MAT', ok: false });
+      expect(gone?.detail).toMatch(/^ERR-PRJ-02/);
+
+      const month = '2026-11';
+      await t.write({ [`.sdlc/audit/${month}.jsonl`]: '{}\n' }, 'sửa tay lưu vết');
+      const [bad] = await auditChecks([ref]);
+      expect(bad).toMatchObject({ ok: false });
+      expect(bad?.detail).toContain(`.sdlc/audit/${month}.jsonl`);
+    } finally {
+      t.dispose();
+    }
   });
 });

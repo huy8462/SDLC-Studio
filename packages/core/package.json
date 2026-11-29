@@ -14,6 +14,11 @@
       "types": "./dist/kernel/index.d.ts",
       "default": "./dist/kernel/index.js"
     },
+    "./audit": {
+      "sdlc-source": "./audit/index.ts",
+      "types": "./dist/audit/index.d.ts",
+      "default": "./dist/audit/index.js"
+    },
     "./docstore": {
       "sdlc-source": "./docstore/index.ts",
       "types": "./dist/docstore/index.d.ts",
@@ -53,6 +58,7 @@
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
     "execa": "10.2.1",
+    "pino": "10.4.0",
     "remark-gfm": "4.0.1",
     "remark-parse": "11.0.0",
     "unified": "11.0.5",

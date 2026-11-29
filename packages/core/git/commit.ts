@@ -14,7 +14,7 @@
  *
  * Một lời gọi tạo đúng một commit (NFR-12). Hàm không gọi push, rebase, amend, reset.
  */
-import { rm } from 'node:fs/promises';
+import { readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { err, ok, writeFileAtomic, type AtomicWriteOptions, type Result } from '../kernel/index.js';
@@ -41,6 +41,12 @@ export interface CommitFile {
   readonly baseBlobHash?: string;
 }
 
+/** Văn bản ghi thêm vào cuối một tệp (dòng lưu vết JSONL); đọc và ghi khi đang giữ khóa ghi. */
+export interface CommitAppend {
+  readonly path: string;
+  readonly text: string;
+}
+
 export interface CommitAuthor {
   readonly name: string;
   readonly email: string;
@@ -49,6 +55,12 @@ export interface CommitAuthor {
 export interface CommitInput {
   readonly files: readonly CommitFile[];
   readonly deletes?: readonly string[];
+  /**
+   * Ghi thêm vào cuối tệp, trong cùng commit (mục 5.14 của DDD-00: dòng lưu vết đi cùng commit
+   * của thao tác). Khi `files` và `deletes` không đổi gì so với đầu nhánh thì phần ghi thêm cũng
+   * bị bỏ và không có commit.
+   */
+  readonly appends?: readonly CommitAppend[];
   readonly message: string;
   readonly trailers?: Readonly<Record<string, string>>;
   readonly author: CommitAuthor;
@@ -132,8 +144,10 @@ export async function commit(
 ): Promise<Result<CommitOutput>> {
   const files = input.files.map((f) => ({ ...f, path: repoPath(f.path) }));
   const deletes = (input.deletes ?? []).map(repoPath);
-  const paths = [...new Set([...files.map((f) => f.path), ...deletes])];
-  if (paths.length !== files.length + deletes.length) {
+  const appends = (input.appends ?? []).map((a) => ({ ...a, path: repoPath(a.path) }));
+  const changed = [...files.map((f) => f.path), ...deletes];
+  const paths = [...new Set([...changed, ...appends.map((a) => a.path)])];
+  if (paths.length !== files.length + deletes.length + appends.length) {
     throw new TypeError('Một đường dẫn xuất hiện hai lần trong lời gọi commit');
   }
   if (paths.length === 0) throw new TypeError('Lời gọi commit không có tệp nào');
@@ -176,6 +190,16 @@ export async function commit(
     try {
       for (const f of files) await writeFileAtomic(join(repo.root, f.path), f.content, options);
       for (const p of deletes) await rm(join(repo.root, p), { force: true });
+      for (const a of appends) {
+        // Cây làm việc của tệp này trùng đầu nhánh (đã kiểm ở bước 2), nên đọc tệp là đọc đầu nhánh.
+        const file = join(repo.root, a.path);
+        const before = await readFile(file, 'utf8').catch((e: NodeJS.ErrnoException) => {
+          if (e.code === 'ENOENT') return '';
+          throw e;
+        });
+        const sep = before === '' || before.endsWith('\n') ? '' : '\n';
+        await writeFileAtomic(file, before + sep + a.text, options);
+      }
     } catch (e) {
       await rollback(repo, paths, tracked);
       return err('ERR-PRJ-04', { path: repo.root }, e);
@@ -186,10 +210,14 @@ export async function commit(
     };
     const added = await git(repo.root, ['add', '-A', '--', ...paths]);
     if (!added.ok) return await fail(added.error);
-    const staged = await gitRaw(repo.root, ['diff', '--cached', '--quiet', '--', ...paths]);
+    // Chỉ xét tệp ghi và tệp xóa; lời gọi chỉ có phần ghi thêm (audit.flush) thì xét phần đó.
+    const decisive = changed.length > 0 ? changed : paths;
+    const staged = await gitRaw(repo.root, ['diff', '--cached', '--quiet', '--', ...decisive]);
     if (!staged.ok) return await fail(staged.error);
     if (staged.value.code === 0) {
-      return head.ok ? ok({ commit: head.value, created: false }) : await fail('EMPTY_COMMIT');
+      if (!head.ok) return await fail('EMPTY_COMMIT');
+      if (appends.length > 0) await rollback(repo, paths, tracked);
+      return ok({ commit: head.value, created: false });
     }
     const committed = await git(
       repo.root,
