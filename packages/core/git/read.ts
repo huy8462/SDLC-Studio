@@ -100,7 +100,7 @@ export async function readFileAt(
 
 /**
  * Liệt kê mọi tệp dưới các thư mục `dirs` tại `commit`, kèm mã băm blob, sắp theo đường dẫn.
- * Thư mục không có trong commit thì không có dòng nào.
+ * Thư mục không có trong commit thì không có dòng nào. `dirs` rỗng thì liệt kê cả cây.
  */
 export async function listFiles(
   repo: Repo,

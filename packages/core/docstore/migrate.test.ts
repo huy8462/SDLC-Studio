@@ -126,6 +126,80 @@ describe('migrateSource (mục 3.9 của DDD tổng quan, FR-DOC-01)', () => {
   });
 });
 
+describe('planMigration theo CR-007: một nơi khai báo cho mỗi mã, sửa liên kết sang tên mới', () => {
+  const doc = (id: string, body: string): string =>
+    `# ${id}. Tài liệu\n\n| Thuộc tính | Giá trị |\n|---|---|\n| Mã tài liệu | ${id} |\n| Phiên bản | 0.1 |\n\n${body}`;
+  const chk =
+    '| Mã | Kiểm tra |\n|---|---|\n| CHK-COR-01 | Định dạng mã |\n| CHK-COR-02 | Mã trùng |\n';
+
+  it('tài liệu của giai đoạn sớm nhất là nơi khai báo; bảng lặp lại ở tài liệu sau vào danh sách không chắc', () => {
+    const plan = planMigration([
+      // Thứ tự đầu vào và thứ tự đường dẫn đều không quyết định: DDD đứng trước BRD theo bảng chữ cái... SRS sau BRD theo giai đoạn.
+      { path: 'docs/SRS/a.md', content: doc('SRS-01', chk) },
+      { path: 'docs/DDD/a.md', content: doc('DDD-01', `${chk}| CHK-COR-03 | Tham chiếu hỏng |\n`) },
+      { path: 'docs/BRD/z.md', content: doc('BRD-01', chk) },
+    ]);
+    const byPath = Object.fromEntries(
+      plan.outcomes.flatMap((o) => (o.kind === 'migrated' ? [[o.path, o]] : [])),
+    );
+    expect(byPath['docs/BRD/z.md']?.tables).toEqual([{ line: 8, declares: 'CHK', rows: 2 }]);
+    expect(byPath['docs/BRD/z.md']?.uncertain).toEqual([]);
+    expect(byPath['docs/SRS/a.md']?.tables).toEqual([]);
+    expect(byPath['docs/SRS/a.md']?.uncertain[0]?.reason).toMatch(
+      /mọi mã đã có nơi khai báo.*CHK-COR-01/,
+    );
+    // Bảng lặp một phần vẫn khai báo (CHK-COR-03 còn lại là của nó), kèm ghi chú về mã trùng.
+    expect(byPath['docs/DDD/a.md']?.tables).toEqual([{ line: 8, declares: 'CHK', rows: 3 }]);
+    expect(byPath['docs/DDD/a.md']?.uncertain[0]?.reason).toMatch(
+      /^bảng nhận chỉ thị, nhưng 2 trong 3 mã đã có nơi khai báo/,
+    );
+    const all = plan.writes.map((w) => w.content).join('\n');
+    expect(all.match(/sdlc:table declares=CHK/g)).toHaveLength(2);
+  });
+
+  it('bảng lặp lại mã trong cùng một tệp: bảng đầu là nơi khai báo', () => {
+    const out = migrateSource('docs/BRD/a.md', doc('BRD-01', `${chk}\nNhắc lại:\n\n${chk}`));
+    expect(out.kind === 'migrated' && [out.tables.length, out.uncertain.length]).toEqual([1, 1]);
+  });
+
+  it('sửa địa chỉ liên kết tới tệp bị đổi tên, kể cả trong tệp bị bỏ qua và tệp ngoài docs/; giữ neo, không đụng khối mã', () => {
+    const plan = planMigration([
+      {
+        path: 'docs/BRD/a.md',
+        content: doc('BRD-01', 'Xem [SRS](../SRS/b.md#1-yeu-cau) và [mục lục](README.md).\n'),
+      },
+      { path: 'docs/BRD/README.md', content: '# Bộ BRD\n\n- [BRD-01](a.md)\n- [BRD-01](./a.md)\n' },
+      { path: 'docs/SRS/b.md', content: doc('SRS-01', 'Nguồn: [BRD](../BRD/a.md).\n') },
+      {
+        path: 'README.md',
+        content:
+          '[BRD](docs/BRD/a.md), [ngoài](https://example.invalid/a.md), [khác](docs/BRD/khac.md)\n\n```\n[mã](docs/BRD/a.md)\n```\n',
+      },
+    ]);
+    expect(plan.links).toEqual([
+      { path: 'README.md', count: 1 },
+      { path: 'docs/BRD/README.md', count: 2 },
+      { path: 'docs/BRD/a.md', count: 1 },
+      { path: 'docs/SRS/b.md', count: 1 },
+    ]);
+    const content = (path: string): string =>
+      plan.writes.find((w) => w.path === path)?.content ?? '';
+    expect(content('README.md')).toBe(
+      '[BRD](docs/BRD/a.vi.md), [ngoài](https://example.invalid/a.md), [khác](docs/BRD/khac.md)\n\n```\n[mã](docs/BRD/a.md)\n```\n',
+    );
+    expect(content('docs/BRD/README.md')).toBe(
+      '# Bộ BRD\n\n- [BRD-01](a.vi.md)\n- [BRD-01](./a.vi.md)\n',
+    );
+    expect(content('docs/BRD/a.vi.md')).toContain(
+      '[SRS](../SRS/b.vi.md#1-yeu-cau) và [mục lục](README.md)',
+    );
+    expect(content('docs/SRS/b.vi.md')).toContain('[BRD](../BRD/a.vi.md)');
+    expect(plan.deletes).toEqual(['docs/BRD/a.md', 'docs/SRS/b.md']);
+    // Chạy lần hai trên kết quả: không còn gì để đổi.
+    expect(planMigration(plan.writes).writes).toEqual([]);
+  });
+});
+
 describe('sdlc migrate trên docs/ của repo SDLC Studio (TSK-012, TR-01, TR-02)', () => {
   const root = fileURLToPath(new URL('../../../', import.meta.url));
   const walk = (dir: string): string[] =>

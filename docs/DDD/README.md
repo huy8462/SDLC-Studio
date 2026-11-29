@@ -4,8 +4,8 @@ Thư mục này chứa tài liệu thiết kế chi tiết (DDD, Detail Design D
 
 | Tài liệu | Nội dung | SRS nguồn | Phiên bản | Trạng thái |
 |---|---|---|---|---|
-| [DDD tổng quan](DDD-SDLC-Studio-tong-quan.md) | Bố cục repo và thư mục `.sdlc`, định dạng tệp, bố cục mã nguồn, giao diện gói giai đoạn, khung kiểm tra CHK, quy ước HTTP, song ngữ, nhật ký, kiểm thử, danh mục sơ đồ trạng thái | SRS tổng quan 0.4 | 0.3 | Bản 0.1 đã ký 29/11/2026; bản 0.2 đã ký 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 4 và các điểm chủ sản phẩm chốt ngày 29/11/2026 |
-| [DDD-00](DDD-00-loi-va-nen-tang-web.md) | Lõi và nền tảng web: CMP-01 đến CMP-20, 26 sơ đồ tuần tự, 5 sơ đồ trạng thái, CHK-COR-01 đến 11 | SRS-00 | 0.2 | Đã ký 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 và các điểm chủ sản phẩm chốt ngày 29/11/2026 |
+| [DDD tổng quan](DDD-SDLC-Studio-tong-quan.md) | Bố cục repo và thư mục `.sdlc`, định dạng tệp, bố cục mã nguồn, giao diện gói giai đoạn, khung kiểm tra CHK, quy ước HTTP, song ngữ, nhật ký, kiểm thử, danh mục sơ đồ trạng thái | SRS tổng quan 0.4 | 0.5 | Bản 0.1 đã ký 29/11/2026; bản 0.2 đã ký 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 4 và các điểm chủ sản phẩm chốt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 6; bản 0.5 theo yêu cầu thay đổi số 7, chủ sản phẩm duyệt 29/11/2026 |
+| [DDD-00](DDD-00-loi-va-nen-tang-web.md) | Lõi và nền tảng web: CMP-01 đến CMP-20, 26 sơ đồ tuần tự, 5 sơ đồ trạng thái, CHK-COR-01 đến 11 | SRS-00 | 0.4 | Đã ký 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 và các điểm chủ sản phẩm chốt ngày 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 6; bản 0.4 theo yêu cầu thay đổi số 7, chủ sản phẩm duyệt 29/11/2026 |
 | [DDD-01](DDD-01-nghien-cuu-thi-truong-va-brd.md) | Gói giai đoạn 1: nghiên cứu, làm rõ và BRD; cổng 1 | SRS-01 | 0.1 | Đã ký 29/11/2026 |
 | [DDD-02](DDD-02-phan-tich-nghiep-vu-va-srs.md) | Gói giai đoạn 2: đánh giá BRD, danh sách chức năng và SRS; cổng 2 | SRS-02 | 0.1 | Đã ký 29/11/2026 |
 | [DDD-03](DDD-03-danh-gia-ky-thuat-tsd-ddd.md) | Gói giai đoạn 3: TSD, ADR, DDD và đối chiếu API; cổng 3 | SRS-03 | 0.1 | Đã ký 29/11/2026 |

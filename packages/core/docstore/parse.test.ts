@@ -231,6 +231,19 @@ describe('các hàm phụ của bộ đọc', () => {
     expect(codes('BRD-00, SRS-01 và CHK-COR-11.')).toEqual(['CHK-COR-11']);
   });
 
+  it('findCodeRefs đánh dấu mã nằm giữa hai đầu của khoảng, hai đầu thì không', () => {
+    expect(findCodeRefs('SCR-23 đến SCR-26')).toEqual([
+      { code: 'SCR-23', index: 0 },
+      { code: 'SCR-24', index: 0, ranged: true },
+      { code: 'SCR-25', index: 0, ranged: true },
+      { code: 'SCR-26', index: 0 },
+    ]);
+    expect(findCodeRefs('BO-01 đến 02')).toEqual([
+      { code: 'BO-01', index: 0 },
+      { code: 'BO-02', index: 0 },
+    ]);
+  });
+
   it('parseDirective nhận giá trị có khoảng trắng và giá trị trong dấu nháy', () => {
     expect(parseDirective('<!-- sdlc:diagram type=state ref=Hồ sơ ký -->')).toEqual({
       ok: true,

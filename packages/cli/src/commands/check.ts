@@ -8,7 +8,8 @@
 import { openRepo } from '@sdlc-studio/core/git';
 import { formatError } from '@sdlc-studio/core/i18n';
 import type { AppError } from '@sdlc-studio/core/kernel';
-import { checkTrace, type TraceReport } from '@sdlc-studio/core/trace';
+import { checkTrace, type CodeLoader, type TraceReport } from '@sdlc-studio/core/trace';
+import { loadTaskCodes } from '@sdlc-studio/stage-s5';
 import type { Command } from 'commander';
 
 import { formatPercent, renderTable, stableJson, type CliIo } from '../output.js';
@@ -16,6 +17,9 @@ import { formatPercent, renderTable, stableJson, type CliIo } from '../output.js
 export const EXIT_OK = 0;
 export const EXIT_VIOLATIONS = 1;
 export const EXIT_FAILED = 2;
+
+/** Bộ chuyển nạp mã khai báo bằng tệp YAML trong `.sdlc`; hiện có mã TSK của giai đoạn 5 (CR-007). */
+export const CODE_LOADERS: readonly CodeLoader[] = [loadTaskCodes];
 
 export const CHECK_FORMATS = ['table', 'json'] as const;
 export type CheckFormat = (typeof CHECK_FORMATS)[number];
@@ -91,7 +95,10 @@ export async function runCheck(
     io.err(describeError({ ...repo.error, params: { ...repo.error.params, path: repoPath } }));
     return EXIT_FAILED;
   }
-  const report = await checkTrace({ repo: repo.value, commit: options.commit ?? 'HEAD' });
+  const report = await checkTrace(
+    { repo: repo.value, commit: options.commit ?? 'HEAD' },
+    { loaders: CODE_LOADERS },
+  );
   if (!report.ok) {
     io.err(describeError(report.error));
     return EXIT_FAILED;

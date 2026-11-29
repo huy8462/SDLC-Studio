@@ -95,6 +95,24 @@ describe('buildIndex trên dự án mẫu nhỏ (FR-TRC-01)', () => {
   });
 });
 
+describe('khoảng mã chỉ mở ra các mã có khai báo (mục 3.5 của DDD tổng quan, CR-007)', () => {
+  it('mã nằm giữa hai đầu khoảng mà không có khai báo thì không thành tham chiếu; hai đầu vẫn được kiểm', async () => {
+    const t = await createFixtureRepo('clean');
+    try {
+      const srs = 'docs/SRS/srs-01.vi.md';
+      const text = readFileSync(new URL(`./__fixtures__/clean/${srs}`, import.meta.url), 'utf8');
+      // BRQ-COR-04 và 05 không có khai báo: 04 nằm giữa khoảng, 05 là đầu khoảng được viết ra.
+      const head = await t.write({ [srs]: `${text}\nXem BRQ-COR-02 đến BRQ-COR-05.\n` });
+      const built = await buildIndex({ repo: t.repo, commit: head });
+      if (!built.ok) throw new Error(built.error.code);
+      const added = built.value.refs.filter((r) => r.docId === 'SRS-01' && r.line > 36);
+      expect(added.map((r) => r.to)).toEqual(['BRQ-COR-02', 'BRQ-COR-03', 'BRQ-COR-05']);
+    } finally {
+      t.dispose();
+    }
+  });
+});
+
 describe('kiểu của chỉ mục khớp lược đồ trong openapi.yaml (điều kiện hoàn thành chung số 5)', () => {
   const openapi = parseYamlValue(
     readFileSync(new URL('../../../docs/DDD/api/openapi.yaml', import.meta.url), 'utf8'),

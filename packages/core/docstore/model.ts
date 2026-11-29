@@ -102,6 +102,8 @@ export interface Reference {
   readonly line: number;
   /** Mã có vùng khai báo chứa tham chiếu; tham chiếu trong văn xuôi thì không có. */
   readonly from?: string;
+  /** Mã nằm giữa hai đầu của một khoảng (`A đến B`), không được viết ra trong văn bản. */
+  readonly ranged?: true;
 }
 
 export const DIAGRAM_TYPES = [

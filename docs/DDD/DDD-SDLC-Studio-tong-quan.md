@@ -5,8 +5,8 @@ Tài liệu thiết kế chi tiết (Detail Design Document)
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-SDLC-STUDIO |
-| Phiên bản | 0.4 |
-| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 cập nhật số lượng theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.4 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.5 |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 cập nhật số lượng theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.4 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.5 theo yêu cầu thay đổi số 7 (kết quả chạy thử `sdlc migrate`, `sdlc check` ở mốc M0.2), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -21,6 +21,7 @@ Tài liệu thiết kế chi tiết (Detail Design Document)
 | 0.1 | 29/11/2026 | Mục 1.2 | Yêu cầu thay đổi số 3: DDD-05 lên bản 0.2, thêm sơ đồ tuần tự của UC-15.5; tổng số sơ đồ tuần tự từ 67 lên 68. Các quy ước chung không đổi | SRS-05 bản 0.2 | 0.2 |
 | 0.2 | 29/11/2026 | Mục 7 (mã phản hồi, tệp tĩnh), mục 8 | Giao diện web hiện ERR-PRJ-06 khi không tải được dữ liệu; thông báo lỗi so với SRS sau khi bỏ phần đuôi ", kèm …"; khung prototype cho chạy mã cục bộ; DDD-00 và DDD-04 lên bản 0.2 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.3 |
 | 0.3 | 29/11/2026 | Mục 4.5 (bước 3); DDD-00 lên bản 0.3 | Ghi nguyên tử bằng đổi tên đè phải thử lại khi hệ điều hành từ chối vì tệp đang mở | Yêu cầu thay đổi số 6; phép thử TSK-004 trên máy chủ sản phẩm | 0.4 |
+| 0.4 | 29/11/2026 | Mục 2.2 (đặt tên tệp, thư mục ngoài sổ loại tài liệu); mục 3.5 (khoảng mã); mục 3.9 (`sdlc migrate`); DDD-00 lên bản 0.4 | Tệp sẵn có giữ tên cũ thêm hậu tố ngôn ngữ; `docs/PLAN`, `docs/CR` ở ngoài chỉ mục trong Pha 0; khoảng mã chỉ mở ra các mã có khai báo; `sdlc migrate` chọn tài liệu của giai đoạn sớm nhất làm nơi khai báo và sửa địa chỉ liên kết tới tệp bị đổi tên | Yêu cầu thay đổi số 7; chạy thử TSK-012 trên bản sao repo SDLC Studio | 0.5 |
 
 ## 1. Mục đích, phạm vi và cách đọc
 
@@ -122,7 +123,9 @@ Hệ thống là bên duy nhất ghi vào `.sdlc/`. Tác tử không có quyền
 
 `.sdlc` giữ đủ 5 thư mục con của mục 6.2 trong SRS-00 và thêm `stages`, `audit`, `counters.yaml`. Tên thư mục `docs/RELEASE` và `docs/TEST` giữ theo đề xuất của SRS-00.
 
-Quy tắc đặt tên tệp tài liệu: `<mã tài liệu viết thường, không dấu>.<vi|en>.md`. Bộ BRD và bộ SRS hiện có (TR-01, TR-02) chưa có hậu tố ngôn ngữ; lệnh `sdlc migrate` đổi tên, thêm phần đầu YAML và chỉ thị, không đổi nội dung (mục 3.9).
+Quy tắc đặt tên tệp tài liệu: `<tên>.<vi|en>.md`. Tài liệu do SDLC Studio tạo mới lấy `<tên>` là mã tài liệu viết thường, không dấu. Tài liệu sẵn có (TR-01, TR-02) chưa có hậu tố ngôn ngữ: lệnh `sdlc migrate` giữ tên cũ và thêm hậu tố, ví dụ `SRS-00-loi-va-nen-tang-web.md` thành `SRS-00-loi-va-nen-tang-web.vi.md`, thêm phần đầu YAML và chỉ thị, sửa địa chỉ của liên kết tới tệp bị đổi tên; ngoài ra không đổi nội dung (mục 3.9). Mã tài liệu nằm ở trường `id` của phần đầu YAML nên không phụ thuộc tên tệp.
+
+Thư mục `docs/PLAN` và `docs/CR` của repo SDLC Studio nằm ngoài sổ loại tài liệu trong Pha 0: tệp ở đó không được lập chỉ mục và `sdlc migrate` không chuyển định dạng (chỉ sửa địa chỉ liên kết). Việc đưa hai thư mục này vào sổ được quyết định lại khi làm gói giai đoạn 5 và CMP-10.
 
 ### 2.3. Thư mục dữ liệu của bản cài đặt
 
@@ -196,7 +199,7 @@ Mọi chuỗi khớp biểu thức mã nằm ngoài cột đầu của bảng kh
 \b(BO|BRQ|FR|BR|NFR|UC|SCR|API|ERR|CHK|ADR|CMP|TSK|TC|DEF|REL|OPS|UG|CR)(-[A-Z0-9]{2,4})?-\d+(\.\d+)?\b
 ```
 
-Định dạng chính xác của từng loại (số chữ số, có nhóm hay không) do sổ loại mã quy định, mục 5.3 của DDD-00. Chuỗi dạng khoảng `FR-PRJ-01 đến 03` hoặc `FR-PRJ-01 đến FR-PRJ-03` (tiếng Anh: `to`) được mở thành từng mã. Chuỗi trong khối mã (ba dấu huyền) và trong mã nội dòng (một dấu huyền) không tính là tham chiếu.
+Định dạng chính xác của từng loại (số chữ số, có nhóm hay không) do sổ loại mã quy định, mục 5.3 của DDD-00. Chuỗi dạng khoảng `FR-PRJ-01 đến 03` hoặc `FR-PRJ-01 đến FR-PRJ-03` (tiếng Anh: `to`) được mở thành từng mã có khai báo: hai mã ở hai đầu khoảng được viết ra nên luôn là tham chiếu và được kiểm tra tồn tại; mã nằm giữa hai đầu chỉ thành tham chiếu khi có khai báo trong dự án. Nhờ vậy khoảng trùm qua số để dành (ví dụ khoảng mã SCR trùm qua ba số để dành nêu ở mục 4 của SRS tổng quan) không sinh vi phạm CHK-COR-03. Chuỗi trong khối mã (ba dấu huyền) và trong mã nội dòng (một dấu huyền) không tính là tham chiếu.
 
 Liên kết truy vết được suy ra, không khai báo riêng: mỗi mã B được tham chiếu bên trong vùng khai báo của mã A tạo một liên kết A tới B. Loại liên kết (lên tầng trên, xuống tầng dưới, cùng tầng) tính theo thứ tự tầng của hai loại mã ở sổ loại mã. Tham chiếu ngoài mọi vùng khai báo (văn xuôi) được kiểm tra tồn tại (CHK-COR-03) nhưng không tạo liên kết.
 
@@ -231,7 +234,14 @@ Bản gốc và bản dịch là hai tệp cùng tên, khác hậu tố `.vi.md`
 
 Hàm không đọc đĩa, không đọc đồng hồ và không phụ thuộc thứ tự gọi, nên cùng đầu vào cho cùng đầu ra (NFR-11). Mọi lỗi của hàm được trình bày thành ERR-TRC-01 kèm tên tệp và dòng.
 
-Lệnh `sdlc migrate <thư mục>` chuyển tệp Markdown sẵn có sang định dạng này: thêm phần đầu YAML từ bảng thuộc tính ở đầu tệp; thêm `sdlc:table` trước bảng có cột đầu tên "Mã" và mọi ô cột đầu khớp cùng một loại mã; thêm `sdlc:changelog`; in danh sách bảng nó không chắc để người dùng quyết định. Lệnh không sửa nội dung và tạo đúng một commit.
+Lệnh `sdlc migrate <thư mục>` chuyển tệp Markdown sẵn có sang định dạng này và tạo đúng một commit:
+
+1. Đổi tên tệp chưa có hậu tố ngôn ngữ thành `<tên cũ>.vi.md` (mục 2.2); thêm phần đầu YAML từ bảng thuộc tính ở đầu tệp; thêm `sdlc:changelog` trước bảng ghi nhận thay đổi.
+2. Thêm `sdlc:table` trước bảng có cột đầu tên "Mã" và mọi ô cột đầu khớp cùng một loại mã. Mỗi mã chỉ có một nơi khai báo: tệp được xét theo thứ tự giai đoạn của loại tài liệu (BRD, SRS, TSD, DDD, rồi các loại sau), cùng loại thì theo đường dẫn; tài liệu sớm nhất có bảng "Mã" chứa một mã là nơi khai báo của mã đó. Bảng mà mọi mã đều đã có nơi khai báo là bảng tra, không nhận chỉ thị; các mã trong bảng vẫn là tham chiếu và được kiểm tra tồn tại. Bảng chỉ lặp lại một phần số mã vẫn nhận chỉ thị, và các mã lặp bị CHK-COR-02 báo cho tới khi nội dung được sửa.
+3. Sửa địa chỉ của liên kết Markdown trỏ tới tệp bị đổi tên sang tên mới, trong mọi tệp Markdown của repo, kể cả tệp không được chuyển định dạng (README, `docs/PLAN`, `docs/CR`, tệp ngoài `docs/`). Chỉ phần tên tệp trong địa chỉ thay đổi; chữ của liên kết, neo sau dấu `#` và liên kết trong khối mã giữ nguyên.
+4. In danh sách tệp bị bỏ qua kèm lý do, số liên kết đã sửa ở từng tệp, và danh sách bảng nó không chắc (gồm bảng tra ở bước 2 và bảng lặp một phần) để người dùng quyết định.
+
+Ngoài phần đầu YAML, dòng chỉ thị và địa chỉ liên kết ở bước 3, lệnh không sửa nội dung. Chạy lần hai không đổi gì.
 
 ## 4. Bố cục mã nguồn và quy ước của lõi
 

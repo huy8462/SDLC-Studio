@@ -3,10 +3,10 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-00 |
-| Phiên bản | 0.3 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.4 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 7 (kết quả chạy thử ở mốc M0.2), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
-| Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.md) bản 0.3 |
+| Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.md) bản 0.5 |
 | SRS nguồn | [SRS-00](../SRS/SRS-00-loi-va-nen-tang-web.md), đã ký 28/11/2026 |
 | Thành phần | CMP-01 đến CMP-20 |
 
@@ -17,6 +17,7 @@
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
 | 0.1 | 29/11/2026 | Mục giao diện web (CMP-16) | Thư viện thành phần giao diện Mantine đã được chủ sản phẩm xác nhận (đóng Open item 54); giao diện web xử lý lỗi tải dữ liệu bằng ERR-PRJ-06 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.2 |
 | 0.2 | 29/11/2026 | Mục 5.2; mục 5.6 (phần kết thúc); mục 5.7 | Lệnh git chạy với `core.longpaths=true`; dừng tác tử trên Windows bằng cách dừng cả cây tiến trình; bộ nối Claude chuẩn hóa đường dẫn về dạng dài, coi lệnh bị Claude Code từ chối quyền là lỗi, đọc `rate_limit_event`; ghi rõ vì sao `testConnection` chạy phiên thật | Yêu cầu thay đổi số 6: kết quả phép thử TSK-003, TSK-004 trên máy chủ sản phẩm | 0.3 |
+| 0.3 | 29/11/2026 | Mục 5.1 (`allocateCode`); mục 5.3 (bộ chuyển nạp mã, dựng chỉ mục, mã mồ côi, tỷ lệ phủ) | `allocateCode` ghi `counters.yaml` bằng commit riêng ngay khi cấp mã; bộ chuyển nạp mã TSK có từ Pha 0; khoảng mã chỉ mở ra các mã có khai báo; mã mồ côi và tỷ lệ phủ tính liên kết khai báo ở cả hai đầu | Yêu cầu thay đổi số 7: kết quả chạy thử TSK-012 và các điểm lệch thiết kế của TSK-007, TSK-008, TSK-010 | 0.4 |
 
 ## 1. Phạm vi
 
@@ -921,7 +922,7 @@ Giao diện công khai:
 6. `commit` (mục 4.5 của DDD tổng quan) với `Sdlc-Action: document.save`; nếu tài liệu thuộc danh sách tác động của đúng một CR đang mở thì thêm `Sdlc-Cr`.
 7. Gọi `checkTrace` trên commit mới và trả danh sách vi phạm của tài liệu (FR-TRC-05).
 
-`allocateCode`: đọc `.sdlc/counters.yaml` (khóa là tiền tố đầy đủ, ví dụ `FR-PRJ`); số kế tiếp là số lớn nhất giữa giá trị trong tệp và số lớn nhất đang có trong chỉ mục, cộng 1; ghi lại `counters.yaml` trong commit lưu mục kế tiếp. Vì số đã cấp không giảm, mã bị bỏ không bao giờ được cấp lại.
+`allocateCode`: đọc `.sdlc/counters.yaml` (khóa là tiền tố đầy đủ, ví dụ `FR-PRJ`); số kế tiếp là số lớn nhất giữa giá trị trong tệp và số lớn nhất đang có trong chỉ mục, cộng 1; ghi lại `counters.yaml` ngay bằng một commit riêng qua `commit` (mục 4.5 của DDD tổng quan) với `Sdlc-Action: code.allocate`, trong cùng khóa ghi; gặp ERR-DOC-02 vì có lời gọi khác vừa ghi thì đọc lại và thử lại. Commit riêng làm số đã cấp bền ngay cả khi người dùng bỏ không lưu mục, và hai lời gọi liền nhau không bao giờ nhận cùng một số. Vì số đã cấp không giảm, mã bị bỏ không bao giờ được cấp lại.
 
 `diffVersions`: tìm commit của từng phiên bản bằng cách duyệt lịch sử của tệp và đọc `version` ở phần đầu YAML; commit của phiên bản `v` là commit cuối cùng mà tệp mang `version = v`. Phân tích hai bản thành mục, ghép theo `sectionId`, trả từng mục với trạng thái `added`, `removed`, `changed`, `same` và khác biệt theo dòng (thư viện `diff`).
 
@@ -973,13 +974,13 @@ Sổ loại mã. Thứ tự tầng dùng để xác định chiều liên kết;
 | CHK | `CHK-[A-Z0-9]{2,4}-\d{2}` | (ngoài chuỗi) | (không) |
 | CR | `CR-\d{2,}` | (ngoài chuỗi) | (không) |
 
-Mã TSK, DEF, REL, CR được khai báo bằng tệp YAML trong `.sdlc` chứ không bằng Markdown; chỉ mục nạp chúng qua bộ chuyển của gói giai đoạn (`codeKinds[].loader`). Cột cuối là mặc định; gói giai đoạn khai báo chính xác tầng mà cổng của mình chịu trách nhiệm qua `layers` (CHK-COR-04).
+Mã TSK, DEF, REL, CR được khai báo bằng tệp YAML trong `.sdlc` chứ không bằng Markdown; chỉ mục nạp chúng qua bộ chuyển của gói giai đoạn (`codeKinds[].loader`). Một bộ chuyển nhận ảnh chụp của commit và trả hai danh sách: mã khai báo (vị trí là đường dẫn tệp YAML và dòng của khóa) và tham chiếu từ mã đó tới mã khác; chỉ mục lập liên kết từ các tham chiếu này như với tham chiếu trong vùng khai báo. Mã nạp từ `.sdlc` không có bản dịch nên được ghi cho mọi ngôn ngữ có trong dự án. Bộ chuyển của mã TSK có từ Pha 0 (gói giai đoạn 5, `packages/stages/s5/src/task-codes.ts`): mỗi tệp `.sdlc/stages/S5/tasks/*.yaml` khai báo mã ở trường `code`, tham chiếu tới các mã ở `frCodes` và `cmp`; lệnh `sdlc check` và máy chủ dùng cùng danh sách bộ chuyển. Bộ chuyển của DEF, REL, CR làm cùng gói giai đoạn tương ứng và CMP-10; cho tới lúc đó tham chiếu tới các mã này bị CHK-COR-03 báo. Cột cuối là mặc định; gói giai đoạn khai báo chính xác tầng mà cổng của mình chịu trách nhiệm qua `layers` (CHK-COR-04).
 
 Dựng chỉ mục `buildIndex(snap) -> Index`:
 
 1. Với mỗi tệp trong `docs/` có đuôi `.vi.md` hoặc `.en.md`: lấy kết quả `parseDocument` từ bộ đệm theo mã băm blob, không có thì phân tích. Một tệp lỗi làm cả lần dựng dừng với ERR-TRC-01 kèm tên tệp và dòng.
-2. Nạp mã từ `.sdlc` qua bộ chuyển của các gói giai đoạn.
-3. Lập ba bảng: `codes` (khóa: mã và ngôn ngữ), `refs` (mã nguồn hoặc rỗng, mã đích, vị trí), `links` (mã nguồn, mã đích, chiều).
+2. Nạp mã và tham chiếu từ `.sdlc` qua bộ chuyển của các gói giai đoạn.
+3. Lập ba bảng: `codes` (khóa: mã và ngôn ngữ), `refs` (mã nguồn hoặc rỗng, mã đích, vị trí), `links` (mã nguồn, mã đích, chiều). Tham chiếu sinh ra do mở một khoảng mã mà mã đích nằm giữa hai đầu khoảng và không có trong `codes` thì bị bỏ (mục 3.5 của DDD tổng quan).
 4. Liên kết được lập trên bản ngôn ngữ gốc của dự án. Bản dịch chỉ dùng cho CHK-COR-06.
 
 Bốn loại vi phạm của `checkTrace` (FR-TRC-02), mỗi vi phạm có đủ trường của `Violation` (FR-TRC-03):
@@ -989,9 +990,9 @@ Bốn loại vi phạm của `checkTrace` (FR-TRC-02), mỗi vi phạm có đủ
 | Mã sai định dạng | CHK-COR-01 | Mã khai báo không khớp định dạng của loại ghi ở chỉ thị |
 | Mã trùng | CHK-COR-02 | Một mã có hai vị trí khai báo trong cùng ngôn ngữ |
 | Tham chiếu tới mã không tồn tại | CHK-COR-03 | Mã đích của một tham chiếu không có trong `codes` |
-| Mã mồ côi | CHK-COR-04 | Mã còn hiệu lực của tầng có liên kết lên bắt buộc mà không có liên kết nào tới loại cho phép |
+| Mã mồ côi | CHK-COR-04 | Mã còn hiệu lực của tầng có liên kết lên bắt buộc mà không có liên kết nào với mã thuộc loại cho phép. Liên kết được tính dù khai báo ở đầu nào: ở dòng của mã tầng dưới dẫn mã tầng trên, hoặc ở dòng của mã tầng trên dẫn mã tầng dưới |
 
-Tỷ lệ phủ `coverage(upper, lower, scope)` theo BR-COR-21: `B` là số mã còn hiệu lực của tầng trên trong phạm vi; `A` là số mã trong `B` có ít nhất một mã tầng dưới liên kết tới. `B = 0` trả `null` và giao diện hiện "Không áp dụng". Giá trị là `floor(A × 1000 ÷ B) ÷ 10`, tính bằng số nguyên để không có sai số dấu phẩy động. Ví dụ của SRS: `floor(39 × 1000 ÷ 41) ÷ 10 = floor(951,2) ÷ 10 = 95,1`. Hàm `truncate1(a, b)` này được dùng chung cho BR-COR-23 và BR-COR-24.
+Tỷ lệ phủ `coverage(upper, lower, scope)` theo BR-COR-21: `B` là số mã còn hiệu lực của tầng trên trong phạm vi; `A` là số mã trong `B` có ít nhất một liên kết với mã tầng dưới, khai báo ở đầu nào cũng tính. `B = 0` trả `null` và giao diện hiện "Không áp dụng". Giá trị là `floor(A × 1000 ÷ B) ÷ 10`, tính bằng số nguyên để không có sai số dấu phẩy động. Ví dụ của SRS: `floor(39 × 1000 ÷ 41) ÷ 10 = floor(951,2) ÷ 10 = 95,1`. Hàm `truncate1(a, b)` này được dùng chung cho BR-COR-23 và BR-COR-24.
 
 Ma trận truy vết (FR-TRC-06): mỗi dòng xuất phát từ một mã của tầng đầu tiên được chọn; các cột kế tiếp là tập mã của từng tầng đạt tới được qua liên kết xuống. Bộ lọc `onlyGaps` giữ dòng có ít nhất một cột rỗng. Bộ lọc `phase` giữ FR, NFR có pha nhỏ hơn hoặc bằng giá trị lọc.
 

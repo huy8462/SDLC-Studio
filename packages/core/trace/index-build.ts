@@ -16,8 +16,30 @@ import { readFileAt } from '../git/index.js';
 import { ok, parseYamlValue, type Result } from '../kernel/index.js';
 import type { CodeEntry, Index, IndexLink, IndexRef, LinkDirection } from './model.js';
 
-/** Bộ chuyển nạp mã khai báo bằng tệp YAML trong `.sdlc` (TSK, DEF, REL, CR); do gói giai đoạn đăng ký. */
-export type CodeLoader = (snap: Snapshot) => Promise<Result<CodeEntry[]>>;
+/** Một mã nạp từ tệp YAML trong `.sdlc`: vị trí khai báo là tệp YAML, không gắn với một ngôn ngữ. */
+export type LoadedCode = Omit<CodeEntry, 'language'>;
+
+/** Một tham chiếu từ mã nạp từ `.sdlc` tới mã khác (ví dụ `frCodes`, `cmp` của một task). */
+export interface LoadedRef {
+  readonly from: string;
+  readonly to: string;
+  readonly docId: string;
+  readonly sectionId: string;
+  readonly line: number;
+}
+
+export interface LoadedCodes {
+  readonly codes: readonly LoadedCode[];
+  readonly refs: readonly LoadedRef[];
+}
+
+/**
+ * Bộ chuyển nạp mã khai báo bằng tệp YAML trong `.sdlc` (TSK, DEF, REL, CR); do gói giai đoạn
+ * cung cấp (mục 5.3 của DDD-00).
+ */
+export type CodeLoader = (snap: Snapshot) => Promise<Result<LoadedCodes>>;
+
+export const NO_LOADED_CODES: LoadedCodes = { codes: [], refs: [] };
 
 export interface BuildOptions extends LoadOptions {
   /** Ngôn ngữ gốc. Bỏ trống thì đọc `sourceLanguage` ở `.sdlc/project/project.yaml`, mặc định `vi`. */
@@ -41,10 +63,18 @@ export function indexFromFiles(
   commit: string,
   files: readonly DocumentFile[],
   sourceLanguage: DocLanguage,
-  loaded: readonly CodeEntry[] = [],
+  loaded: LoadedCodes = NO_LOADED_CODES,
 ): Index {
-  const codes: CodeEntry[] = [...loaded];
-  const refs: IndexRef[] = [];
+  // Mã nạp từ `.sdlc` không có bản dịch: ghi một dòng cho mỗi ngôn ngữ có trong dự án để tham
+  // chiếu từ bản dịch cũng tìm thấy khai báo.
+  const languages = [...new Set([sourceLanguage, ...files.map((f) => f.meta.language)])].sort();
+  const codes: CodeEntry[] = languages.flatMap((language) =>
+    loaded.codes.map((c) => ({ ...c, language })),
+  );
+  const refs: IndexRef[] = languages.flatMap((language) =>
+    loaded.refs.map((r) => ({ ...r, language })),
+  );
+  const ranged = new Set<IndexRef>();
   for (const file of files) {
     const { id: docId, language } = file.meta;
     for (const d of file.parsed.declarations) {
@@ -61,15 +91,29 @@ export function indexFromFiles(
       });
     }
     for (const r of file.parsed.references) {
-      refs.push({
+      const ref: IndexRef = {
         ...(r.from === undefined ? {} : { from: r.from }),
         to: r.code,
         docId,
         language,
         sectionId: r.sectionId,
         line: r.line,
-      });
+      };
+      refs.push(ref);
+      if (r.ranged) ranged.add(ref);
     }
+  }
+  // Khoảng mã chỉ mở ra các mã có khai báo (mục 3.5 của DDD tổng quan): mã nằm giữa hai đầu của
+  // khoảng mà không có khai báo trong cùng ngôn ngữ thì không thành tham chiếu.
+  const declaredIn = new Map<string, Set<string>>();
+  for (const c of codes) {
+    let set = declaredIn.get(c.language);
+    if (!set) declaredIn.set(c.language, (set = new Set()));
+    set.add(c.code);
+  }
+  for (let i = refs.length - 1; i >= 0; i -= 1) {
+    const r = refs[i];
+    if (r && ranged.has(r) && !declaredIn.get(r.language)?.has(r.to)) refs.splice(i, 1);
   }
   codes.sort(
     (a, b) =>
@@ -129,12 +173,14 @@ export async function buildIndex(
 ): Promise<Result<Index>> {
   const files = await loadDocumentFiles(snap, options);
   if (!files.ok) return files;
-  const loaded: CodeEntry[] = [];
+  const codes: LoadedCode[] = [];
+  const refs: LoadedRef[] = [];
   for (const loader of options.loaders ?? []) {
     const entries = await loader(snap);
     if (!entries.ok) return entries;
-    loaded.push(...entries.value);
+    codes.push(...entries.value.codes);
+    refs.push(...entries.value.refs);
   }
   const language = options.sourceLanguage ?? (await projectLanguage(snap));
-  return ok(indexFromFiles(snap.commit, files.value, language, loaded));
+  return ok(indexFromFiles(snap.commit, files.value, language, { codes, refs }));
 }

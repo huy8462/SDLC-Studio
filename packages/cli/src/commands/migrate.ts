@@ -1,7 +1,8 @@
 /**
  * Lệnh `sdlc migrate [repo] [--dry-run]` (mục 5.17 của DDD-00; mục 3.9 của DDD tổng quan):
- * chuyển tệp Markdown trong `docs/` sang định dạng tệp nguồn, không sửa nội dung, tạo đúng một
- * commit. `--dry-run` chỉ in kế hoạch. Việc chuyển lược đồ `.sdlc` (mục 4.8) thuộc pha sau.
+ * chuyển tệp Markdown trong `docs/` sang định dạng tệp nguồn, tạo đúng một commit. Nội dung chỉ
+ * đổi ở địa chỉ của liên kết tới tệp bị đổi tên (CR-007); liên kết trong tệp Markdown ngoài
+ * `docs/` cũng được sửa. `--dry-run` chỉ in kế hoạch. Việc chuyển lược đồ `.sdlc` (mục 4.8) thuộc pha sau.
  */
 import { planMigration, type MigrationPlan } from '@sdlc-studio/core/docstore';
 import {
@@ -63,6 +64,15 @@ export function renderPlan(plan: MigrationPlan): string {
         skipped.map((o) => [o.path, o.reason]),
       );
   }
+  if (plan.links.length > 0) {
+    const total = plan.links.reduce((n, l) => n + l.count, 0);
+    out +=
+      `\nLiên kết tới tệp bị đổi tên được sửa sang tên mới: ${total}\n` +
+      renderTable(
+        ['TỆP', 'SỐ LIÊN KẾT'],
+        plan.links.map((l) => [l.path, String(l.count)]),
+      );
+  }
   if (uncertain.length > 0) {
     out +=
       '\nBảng có cột "Mã" mà lệnh không chắc, cần người quyết định\n' +
@@ -87,7 +97,8 @@ export async function runMigrate(
     io.err(describeError(head.error));
     return EXIT_FAILED;
   }
-  const listed = await listFiles(repo.value, head.value, ['docs']);
+  // Mọi tệp Markdown của repo: tệp ngoài docs/ chỉ được sửa liên kết tới tệp bị đổi tên.
+  const listed = await listFiles(repo.value, head.value, []);
   if (!listed.ok) {
     io.err(describeError(listed.error));
     return EXIT_FAILED;
@@ -127,14 +138,16 @@ export async function runMigrate(
     io.err(describeError(done.error));
     return EXIT_FAILED;
   }
-  io.out(`\nĐã chuyển ${plan.writes.length} tệp trong commit ${done.value.commit.slice(0, 12)}.\n`);
+  io.out(`\nĐã ghi ${plan.writes.length} tệp trong commit ${done.value.commit.slice(0, 12)}.\n`);
   return EXIT_OK;
 }
 
 export function registerMigrate(program: Command, io: CliIo, exit: (code: number) => void): void {
   program
     .command('migrate')
-    .description('Chuyển tệp Markdown trong docs/ sang định dạng tệp nguồn, không sửa nội dung')
+    .description(
+      'Chuyển tệp Markdown trong docs/ sang định dạng tệp nguồn, sửa liên kết sang tên tệp mới',
+    )
     .argument('[repo]', 'Đường dẫn repo của dự án', '.')
     .option('--dry-run', 'Chỉ in kế hoạch, không ghi vào repo')
     .action(async (repo: string, options: MigrateOptions) => {

@@ -5,8 +5,8 @@ Tài liệu đặc tả kỹ thuật (Technical Specification Document)
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | TSD-SDLC-STUDIO |
-| Phiên bản | 0.5 |
-| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.4 ghi nhận chủ sản phẩm chốt ngày 29/11/2026 Open item 33 |
+| Phiên bản | 0.6 |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.4 ghi nhận chủ sản phẩm chốt ngày 29/11/2026 Open item 33. Bản 0.5 theo yêu cầu thay đổi số 5 (giấy phép, tên gói mã nguồn), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.6 theo yêu cầu thay đổi số 7 (lệnh git chạy bằng `child_process.execFile`), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -23,6 +23,7 @@ Tài liệu đặc tả kỹ thuật (Technical Specification Document)
 | 0.2 | 29/11/2026 | Mục 8 (Mantine), mục 11, mục 12.2 (Open item 54) | Đóng Open item 54: chủ sản phẩm xác nhận Mantine; ghi nhận yêu cầu thay đổi số 4 trên SRS và DDD | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.3 |
 | 0.3 | 29/11/2026 | Mục 12.1 | Open item 33 đã được chủ sản phẩm chốt | Chủ sản phẩm chốt Open item 33, 34, 35 ngày 29/11/2026 | 0.4 |
 | 0.4 | 29/11/2026 | Mục 2 (dòng 4), mục 6 (CMP-01, CMP-09) | Yêu cầu thay đổi số 5: chốt giấy phép Apache-2.0 (đóng Open item 16); đổi tên gói mã nguồn của CMP-01 thành `packages/core/docstore` và của CMP-09 thành `packages/core/i18n` cho khớp mục 4.1 của DDD tổng quan | Chủ sản phẩm đồng ý các đề xuất ở mục 12 của kế hoạch triển khai khi ký ngày 29/11/2026 | 0.5 |
+| 0.5 | 29/11/2026 | Mục 7.1, bảng thư viện (dòng execa) | Ghi rõ lệnh git chạy bằng `child_process.execFile` như mục 5.2 của DDD-00 đã quy định; execa dùng cho Claude Code và công cụ | Yêu cầu thay đổi số 7, chủ sản phẩm duyệt ngày 29/11/2026 | 0.6 |
 
 ## Cách đọc tài liệu
 
@@ -327,7 +328,7 @@ Theo FR-S3-05 và BR-S3-04, mỗi công nghệ ghi tên, phiên bản, giấy ph
 | Mermaid | 11 | MIT | Vẽ sơ đồ từ mô tả dạng văn bản | ADR-003, ADR-012 |
 | yaml | 2 | ISC | Đọc, ghi YAML giữ thứ tự khóa để khác biệt giữa hai commit ổn định | ADR-003 |
 | commander | 14 | MIT | Phân tích tham số dòng lệnh | ADR-001 |
-| execa | 9 | MIT | Chạy tiến trình con (git, Claude Code, công cụ) với thời gian chờ | ADR-005 |
+| execa | 9 | MIT | Chạy tiến trình con (Claude Code, công cụ) với thời gian chờ. Lệnh git chạy bằng `child_process.execFile` có sẵn của Node.js theo mục 5.2 của DDD-00 | ADR-005 |
 | docx | 9 | MIT | Sinh DOCX từ mô hình tài liệu | ADR-012 |
 | exceljs | 4 | MIT | Sinh XLSX | ADR-012 |
 | yazl | 3 | MIT | Đóng gói bằng chứng thành một tệp nén | ADR-012 |

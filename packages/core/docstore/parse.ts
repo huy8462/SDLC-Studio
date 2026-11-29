@@ -31,7 +31,7 @@ import type {
 export const MAX_SOURCE_BYTES = 2 * 1024 * 1024;
 
 /** Tăng số này khi kết quả của `parseDocument` đổi dạng, để bộ đệm theo blob tự mất hiệu lực. */
-export const PARSER_VERSION = 1;
+export const PARSER_VERSION = 2;
 
 export interface ParseOptions {
   /** `optional` cho phép tệp chưa có phần đầu YAML; chỉ `sdlc migrate` dùng. Mặc định `required`. */
@@ -151,9 +151,13 @@ function expandRange(first: string, last: string): string[] {
   return out;
 }
 
-/** Các mã được tham chiếu trong một chuỗi văn bản, kèm vị trí ký tự của mã đầu mỗi cụm. */
-export function findCodeRefs(text: string): { code: string; index: number }[] {
-  const out: { code: string; index: number }[] = [];
+/**
+ * Các mã được tham chiếu trong một chuỗi văn bản, kèm vị trí ký tự của mã đầu mỗi cụm. Mã nằm
+ * giữa hai đầu của một khoảng (không được viết ra) có `ranged: true`: chỉ mục chỉ giữ tham chiếu
+ * này khi mã có khai báo (mục 3.5 của DDD tổng quan, CR-007).
+ */
+export function findCodeRefs(text: string): { code: string; index: number; ranged?: true }[] {
+  const out: { code: string; index: number; ranged?: true }[] = [];
   for (const m of text.matchAll(RANGE)) {
     const first = m[1] ?? '';
     const index = m.index;
@@ -164,7 +168,10 @@ export function findCodeRefs(text: string): { code: string; index: number }[] {
     }
     const expanded = last === undefined ? [] : expandRange(first, last);
     if (expanded.length > 0) {
-      for (const code of expanded) out.push({ code, index });
+      expanded.forEach((code, i) => {
+        const inner = i > 0 && i < expanded.length - 1;
+        out.push(inner ? { code, index, ranged: true } : { code, index });
+      });
     } else {
       out.push({ code: first, index });
       if (m[2] !== undefined) out.push({ code: m[2], index });
@@ -313,6 +320,7 @@ function parse(path: string, bytes: Uint8Array, options: ParseOptions): ParsedDo
           sectionId: sectionAt(line),
           line,
           ...(from === undefined ? {} : { from }),
+          ...(ref.ranged ? { ranged: true as const } : {}),
         });
       }
       for (const m of node.value.matchAll(PROPOSED)) {

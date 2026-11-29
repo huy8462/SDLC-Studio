@@ -1,2 +1,2 @@
-// Gói rỗng, dựng ở TSK-001. Nội dung được thêm ở các TSK sau theo kế hoạch đợt.
-export {};
+/** Gói giai đoạn 5. Ở Pha 0 mới có bộ chuyển nạp mã TSK cho chỉ mục truy vết (CR-007). */
+export * from './task-codes.js';

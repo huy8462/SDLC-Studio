@@ -52,7 +52,8 @@ describe('sdlc migrate (FR-DOC-01)', () => {
     t = await createTempRepo();
     await t.write({
       'docs/SRS/SRS-09-tai-lieu-cu.md': OLD,
-      'docs/SRS/README.md': '# Bộ SRS\n',
+      'docs/SRS/README.md': '# Bộ SRS\n\n[SRS-09](SRS-09-tai-lieu-cu.md)\n',
+      'README.md': '[SRS-09](docs/SRS/SRS-09-tai-lieu-cu.md#1-yeu-cau)\n',
       'docs/PLAN/PLAN-P0.md': OLD,
     });
   });
@@ -65,6 +66,7 @@ describe('sdlc migrate (FR-DOC-01)', () => {
     expect(run.out).toMatch(
       /docs\/SRS\/SRS-09-tai-lieu-cu\.md\s+SRS-09-tai-lieu-cu\.vi\.md\s+thêm\s+1\s+1/,
     );
+    expect(run.out).toContain('Liên kết tới tệp bị đổi tên được sửa sang tên mới: 2');
     expect(run.out).toContain('cần người quyết định');
     expect(run.out).toMatch(/docs\/SRS\/SRS-09-tai-lieu-cu\.md\s+14\s+cột "Mã" không chứa mã/);
     expect(run.out).toContain('--dry-run');
@@ -76,10 +78,17 @@ describe('sdlc migrate (FR-DOC-01)', () => {
     expect(run.code).toBe(0);
     expect(await count()).toBe(2);
     expect(await tracked()).toEqual([
+      'README.md',
       'docs/PLAN/PLAN-P0.md',
       'docs/SRS/README.md',
       'docs/SRS/SRS-09-tai-lieu-cu.vi.md',
     ]);
+    const show = async (path: string): Promise<string> => {
+      const text = await gitText(t.repo.root, ['show', `HEAD:${path}`]);
+      return text.ok ? text.value : '';
+    };
+    expect(await show('README.md')).toContain('(docs/SRS/SRS-09-tai-lieu-cu.vi.md#1-yeu-cau)');
+    expect(await show('docs/SRS/README.md')).toContain('(SRS-09-tai-lieu-cu.vi.md)');
     const action = await gitText(t.repo.root, [
       'log',
       '-1',
