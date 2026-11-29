@@ -20,7 +20,8 @@ export function scrub(value) {
       return t;
     }
     if (Array.isArray(v)) return v.map(walk);
-    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)]));
+    if (v && typeof v === 'object')
+      return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)]));
     return v;
   };
   return walk(value);
@@ -28,7 +29,11 @@ export function scrub(value) {
 
 export function saveResult(name, data) {
   let store = {};
-  try { store = JSON.parse(fs.readFileSync(RESULTS_FILE, 'utf8')); } catch { /* lần chạy đầu */ }
+  try {
+    store = JSON.parse(fs.readFileSync(RESULTS_FILE, 'utf8'));
+  } catch {
+    /* lần chạy đầu */
+  }
   store[name] = scrub({
     ...data,
     ranAt: new Date().toISOString(),

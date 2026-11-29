@@ -29,7 +29,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 if (argv[0] === '--child-lock') {
   // Chờ tới đúng mốc thời gian rồi thử lấy khóa; in kết quả một dòng.
   const [, lockFile, startAt] = argv;
-  while (Date.now() < Number(startAt)) { /* chờ bận để các tiến trình xuất phát sát nhau */ }
+  while (Date.now() < Number(startAt)) {
+    /* chờ bận để các tiến trình xuất phát sát nhau */
+  }
   try {
     const fd = fs.openSync(lockFile, 'wx');
     fs.writeSync(fd, JSON.stringify({ pid: process.pid, at: new Date().toISOString() }));
@@ -46,7 +48,10 @@ if (argv[0] === '--child-hold') {
   const [, file, ms] = argv;
   const fd = fs.openSync(file, 'r');
   process.stdout.write('HOLDING\n');
-  setTimeout(() => { fs.closeSync(fd); process.exit(0); }, Number(ms));
+  setTimeout(() => {
+    fs.closeSync(fd);
+    process.exit(0);
+  }, Number(ms));
 } else {
   await main();
 }
@@ -88,9 +93,21 @@ function tmpLeft(dir) {
 function waitLine(child, text, timeoutMs = 15_000) {
   return new Promise((resolve, reject) => {
     let buf = '';
-    const t = setTimeout(() => reject(new Error(`không thấy "${text}" sau ${timeoutMs} ms: ${buf}`)), timeoutMs);
-    child.stdout.on('data', (d) => { buf += d; if (buf.includes(text)) { clearTimeout(t); resolve(); } });
-    child.on('error', (e) => { clearTimeout(t); reject(e); });
+    const t = setTimeout(
+      () => reject(new Error(`không thấy "${text}" sau ${timeoutMs} ms: ${buf}`)),
+      timeoutMs,
+    );
+    child.stdout.on('data', (d) => {
+      buf += d;
+      if (buf.includes(text)) {
+        clearTimeout(t);
+        resolve();
+      }
+    });
+    child.on('error', (e) => {
+      clearTimeout(t);
+      reject(e);
+    });
   });
 }
 
@@ -98,7 +115,10 @@ function waitLine(child, text, timeoutMs = 15_000) {
 function holdExclusive(file, ms) {
   if (!IS_WIN) return null;
   const script = `$f=[System.IO.File]::Open('${file.replaceAll("'", "''")}','Open','Read','Read'); Write-Output 'HOLDING'; Start-Sleep -Milliseconds ${ms}; $f.Close()`;
-  return spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+  return spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], {
+    stdio: ['ignore', 'pipe', 'pipe'],
+    windowsHide: true,
+  });
 }
 
 async function main() {
@@ -116,32 +136,70 @@ async function main() {
     for (let r = 0; r < ROUNDS; r += 1) {
       const lock = path.join(dir, `run-${procs}-${r}.lock`);
       const startAt = Date.now() + 400;
-      const results = await Promise.all(Array.from({ length: procs }, () => new Promise((resolve) => {
-        const c = spawn(process.execPath, [SELF, '--child-lock', lock, String(startAt)], { stdio: ['ignore', 'pipe', 'inherit'], windowsHide: true });
-        let buf = '';
-        c.stdout.on('data', (d) => { buf += d; });
-        c.on('close', () => resolve(buf.trim()));
-      })));
+      const results = await Promise.all(
+        Array.from(
+          { length: procs },
+          () =>
+            new Promise((resolve) => {
+              const c = spawn(process.execPath, [SELF, '--child-lock', lock, String(startAt)], {
+                stdio: ['ignore', 'pipe', 'inherit'],
+                windowsHide: true,
+              });
+              let buf = '';
+              c.stdout.on('data', (d) => {
+                buf += d;
+              });
+              c.on('close', () => resolve(buf.trim()));
+            }),
+        ),
+      );
       const won = results.filter((x) => x === 'WON').length;
-      for (const x of results) if (x.startsWith('LOST')) loseCodes[x.slice(5)] = (loseCodes[x.slice(5)] || 0) + 1;
-      if (won === 1) winners[1] += 1; else if (won === 0) winners[0] += 1; else winners.many += 1;
+      for (const x of results)
+        if (x.startsWith('LOST')) loseCodes[x.slice(5)] = (loseCodes[x.slice(5)] || 0) + 1;
+      if (won === 1) winners[1] += 1;
+      else if (won === 0) winners[0] += 1;
+      else winners.many += 1;
       fs.rmSync(lock, { force: true });
     }
     const key = `lock${procs}`;
-    out[key] = { procs, rounds: ROUNDS, exactlyOne: winners[1], none: winners[0], moreThanOne: winners.many, loseCodes, ms: Date.now() - t0, pass: winners[1] === ROUNDS };
-    console.log(`  ${out[key].pass ? 'ĐẠT       ' : 'KHÔNG ĐẠT '} A. ${procs} tiến trình tranh khóa, ${ROUNDS} vòng: đúng một thắng ${winners[1]}, không ai ${winners[0]}, nhiều hơn một ${winners.many}; mã lỗi bên thua ${JSON.stringify(loseCodes)}`);
+    out[key] = {
+      procs,
+      rounds: ROUNDS,
+      exactlyOne: winners[1],
+      none: winners[0],
+      moreThanOne: winners.many,
+      loseCodes,
+      ms: Date.now() - t0,
+      pass: winners[1] === ROUNDS,
+    };
+    console.log(
+      `  ${out[key].pass ? 'ĐẠT       ' : 'KHÔNG ĐẠT '} A. ${procs} tiến trình tranh khóa, ${ROUNDS} vòng: đúng một thắng ${winners[1]}, không ai ${winners[0]}, nhiều hơn một ${winners.many}; mã lỗi bên thua ${JSON.stringify(loseCodes)}`,
+    );
   }
 
   // Khóa cũ còn lại sau khi tiến trình chết: tệp khóa không tự mất, phải có cách nhận biết.
   {
     const lock = path.join(dir, 'stale.lock');
-    const c = spawn(process.execPath, [SELF, '--child-lock', lock, String(Date.now())], { stdio: ['ignore', 'pipe', 'inherit'], windowsHide: true });
+    const c = spawn(process.execPath, [SELF, '--child-lock', lock, String(Date.now())], {
+      stdio: ['ignore', 'pipe', 'inherit'],
+      windowsHide: true,
+    });
     await new Promise((r) => c.on('close', r));
     const info = JSON.parse(fs.readFileSync(lock, 'utf8'));
     let ownerAlive = true;
-    try { process.kill(info.pid, 0); } catch (e) { ownerAlive = e.code === 'EPERM'; }
-    out.staleLock = { lockFileRemainsAfterOwnerExit: fs.existsSync(lock), ownerPidDetectedDead: !ownerAlive, pass: fs.existsSync(lock) && !ownerAlive };
-    console.log(`  ${out.staleLock.pass ? 'ĐẠT       ' : 'KHÔNG ĐẠT '} A. Khóa cũ: tệp khóa còn sau khi chủ thoát=${out.staleLock.lockFileRemainsAfterOwnerExit}, nhận biết chủ đã chết qua pid=${out.staleLock.ownerPidDetectedDead}`);
+    try {
+      process.kill(info.pid, 0);
+    } catch (e) {
+      ownerAlive = e.code === 'EPERM';
+    }
+    out.staleLock = {
+      lockFileRemainsAfterOwnerExit: fs.existsSync(lock),
+      ownerPidDetectedDead: !ownerAlive,
+      pass: fs.existsSync(lock) && !ownerAlive,
+    };
+    console.log(
+      `  ${out.staleLock.pass ? 'ĐẠT       ' : 'KHÔNG ĐẠT '} A. Khóa cũ: tệp khóa còn sau khi chủ thoát=${out.staleLock.lockFileRemainsAfterOwnerExit}, nhận biết chủ đã chết qua pid=${out.staleLock.ownerPidDetectedDead}`,
+    );
     fs.rmSync(lock, { force: true });
   }
 
@@ -154,17 +212,24 @@ async function main() {
     const r = await atomicWrite(target, 'bản 1\n');
     const ok = r.ok && fs.readFileSync(target, 'utf8') === 'bản 1\n' && tmpLeft(dir).length === 0;
     out.renamePlain = { ...r, tmpLeft: tmpLeft(dir).length, pass: ok };
-    console.log(`  ${ok ? 'ĐẠT       ' : 'KHÔNG ĐẠT '} B1. Đổi tên đè khi không ai mở: ${JSON.stringify(r)}`);
+    console.log(
+      `  ${ok ? 'ĐẠT       ' : 'KHÔNG ĐẠT '} B1. Đổi tên đè khi không ai mở: ${JSON.stringify(r)}`,
+    );
   }
 
   // B2: tiến trình Node khác đang mở để đọc
   {
-    const holder = spawn(process.execPath, [SELF, '--child-hold', target, '3000'], { stdio: ['ignore', 'pipe', 'inherit'], windowsHide: true });
+    const holder = spawn(process.execPath, [SELF, '--child-hold', target, '3000'], {
+      stdio: ['ignore', 'pipe', 'inherit'],
+      windowsHide: true,
+    });
     await waitLine(holder, 'HOLDING');
     const r = await atomicWrite(target, 'bản 2\n');
     const ok = r.ok && fs.readFileSync(target, 'utf8') === 'bản 2\n' && tmpLeft(dir).length === 0;
     out.renameWhileNodeReader = { ...r, tmpLeft: tmpLeft(dir).length, pass: ok };
-    console.log(`  ${ok ? 'ĐẠT       ' : 'KHÔNG ĐẠT '} B2. Đổi tên đè khi tiến trình Node khác đang mở đọc: ${JSON.stringify(r)}`);
+    console.log(
+      `  ${ok ? 'ĐẠT       ' : 'KHÔNG ĐẠT '} B2. Đổi tên đè khi tiến trình Node khác đang mở đọc: ${JSON.stringify(r)}`,
+    );
     await new Promise((res) => holder.on('close', res));
   }
 
@@ -178,9 +243,17 @@ async function main() {
       const after = fs.readFileSync(target, 'utf8');
       const left = tmpLeft(dir).length;
       // Mong đợi: thất bại rõ ràng (EPERM hoặc EBUSY), tệp đích nguyên vẹn, không còn tệp tạm.
-      const ok = (r.ok && after === 'bản 3\n' && left === 0) || (!r.ok && after === before && left === 0);
-      out.renameWhileLockedNoRetry = { ...r, targetIntact: after === before || r.ok, tmpLeft: left, pass: ok };
-      console.log(`  ${ok ? 'ĐẠT       ' : 'KHÔNG ĐẠT '} B3. Đổi tên đè khi tệp bị giữ, không thử lại: ${JSON.stringify(r)}; tệp đích nguyên vẹn=${after === before}; tệp tạm còn=${left}`);
+      const ok =
+        (r.ok && after === 'bản 3\n' && left === 0) || (!r.ok && after === before && left === 0);
+      out.renameWhileLockedNoRetry = {
+        ...r,
+        targetIntact: after === before || r.ok,
+        tmpLeft: left,
+        pass: ok,
+      };
+      console.log(
+        `  ${ok ? 'ĐẠT       ' : 'KHÔNG ĐẠT '} B3. Đổi tên đè khi tệp bị giữ, không thử lại: ${JSON.stringify(r)}; tệp đích nguyên vẹn=${after === before}; tệp tạm còn=${left}`,
+      );
       await new Promise((res) => holder.on('close', res));
     }
     {
@@ -189,7 +262,9 @@ async function main() {
       const r = await atomicWrite(target, 'bản 4\n', { retries: 100, delayMs: 50 });
       const ok = r.ok && fs.readFileSync(target, 'utf8') === 'bản 4\n' && tmpLeft(dir).length === 0;
       out.renameWhileLockedWithRetry = { ...r, tmpLeft: tmpLeft(dir).length, pass: ok };
-      console.log(`  ${ok ? 'ĐẠT       ' : 'KHÔNG ĐẠT '} B4. Đổi tên đè khi tệp bị giữ, thử lại mỗi 50 ms: ${JSON.stringify(r)}`);
+      console.log(
+        `  ${ok ? 'ĐẠT       ' : 'KHÔNG ĐẠT '} B4. Đổi tên đè khi tệp bị giữ, thử lại mỗi 50 ms: ${JSON.stringify(r)}`,
+      );
       await new Promise((res) => holder.on('close', res));
     }
     // B5: mở tệp bằng Notepad thật (Notepad đọc xong là nhả tệp) nếu có.
@@ -199,8 +274,17 @@ async function main() {
       const r = await atomicWrite(target, 'bản 5\n');
       const ok = r.ok && tmpLeft(dir).length === 0;
       out.renameWhileNotepad = { ...r, tmpLeft: tmpLeft(dir).length, pass: ok };
-      console.log(`  ${ok ? 'ĐẠT       ' : 'KHÔNG ĐẠT '} B5. Đổi tên đè khi tệp đang mở ở Notepad: ${JSON.stringify(r)}`);
-      try { execFileSync('taskkill.exe', ['/PID', String(np.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' }); } catch { /* đã đóng */ }
+      console.log(
+        `  ${ok ? 'ĐẠT       ' : 'KHÔNG ĐẠT '} B5. Đổi tên đè khi tệp đang mở ở Notepad: ${JSON.stringify(r)}`,
+      );
+      try {
+        execFileSync('taskkill.exe', ['/PID', String(np.pid), '/T', '/F'], {
+          windowsHide: true,
+          stdio: 'ignore',
+        });
+      } catch {
+        /* đã đóng */
+      }
     } catch (e) {
       out.renameWhileNotepad = { skipped: true, reason: String(e.message).slice(0, 200) };
     }
@@ -213,7 +297,9 @@ async function main() {
   await sleep(300);
   fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   out.cleaned = !fs.existsSync(dir);
-  const pass = Object.values(out).every((v) => !(v && typeof v === 'object' && v.pass === false)) && out.cleaned;
+  const pass =
+    Object.values(out).every((v) => !(v && typeof v === 'object' && v.pass === false)) &&
+    out.cleaned;
   saveResult('lockRename', { pass, ...out });
   console.log(pass ? '\nKẾT QUẢ: ĐẠT' : '\nKẾT QUẢ: KHÔNG ĐẠT');
   process.exit(pass ? 0 : 1);

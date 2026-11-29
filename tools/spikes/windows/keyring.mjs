@@ -26,7 +26,12 @@ function step(name, fn) {
     console.log(`  ĐẠT        ${name} (${Date.now() - t} ms)`);
     return true;
   } catch (e) {
-    steps.push({ name, pass: false, ms: Date.now() - t, error: String(e.message || e).slice(0, 400) });
+    steps.push({
+      name,
+      pass: false,
+      ms: Date.now() - t,
+      error: String(e.message || e).slice(0, 400),
+    });
     console.log(`  KHÔNG ĐẠT  ${name}: ${String(e.message || e).slice(0, 300)}`);
     return false;
   }
@@ -43,13 +48,17 @@ const loaded = step('Nạp thư viện @napi-rs/keyring (tệp nhị phân dựn
 if (loaded) {
   const { Entry } = keyring;
   let entry = null;
-  step('Tạo mục', () => { entry = new Entry(SERVICE, ACCOUNT); });
+  step('Tạo mục', () => {
+    entry = new Entry(SERVICE, ACCOUNT);
+  });
   if (entry) {
     step('Đọc khi chưa có: trả null', () => {
       const v = entry.getPassword();
       if (v !== null) throw new Error(`mong đợi null, nhận kiểu ${typeof v}`);
     });
-    step('Ghi', () => { entry.setPassword(SECRET); });
+    step('Ghi', () => {
+      entry.setPassword(SECRET);
+    });
     step('Đọc lại đúng giá trị (108 ký tự)', () => {
       const v = new Entry(SERVICE, ACCOUNT).getPassword();
       if (v !== SECRET) throw new Error('giá trị đọc lại khác giá trị đã ghi');
@@ -69,7 +78,11 @@ if (loaded) {
       if (v !== null) throw new Error('mục vẫn còn sau khi xóa');
     });
     step('Xóa lần hai không làm hỏng', () => {
-      try { return { returned: entry.deletePassword() }; } catch (e) { return { threw: String(e.message).slice(0, 120) }; }
+      try {
+        return { returned: entry.deletePassword() };
+      } catch (e) {
+        return { threw: String(e.message).slice(0, 120) };
+      }
     });
   }
 }
