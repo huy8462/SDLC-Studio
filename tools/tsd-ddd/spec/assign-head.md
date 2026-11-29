@@ -1,3 +1,12 @@
+---
+sdlc: 1
+id: TSD-GAN-YEU-CAU
+type: TSD
+stage: 3
+title: TSD. Bảng gán yêu cầu vào thành phần
+language: vi
+version: "0.3"
+---
 # TSD. Bảng gán yêu cầu vào thành phần
 
 | Thuộc tính | Giá trị |
@@ -6,11 +15,12 @@
 | Phiên bản | 0.3 |
 | Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 sinh lại theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
-| Tài liệu cha | [TSD SDLC Studio](TSD-SDLC-Studio.md) bản 0.2 |
+| Tài liệu cha | [TSD SDLC Studio](TSD-SDLC-Studio.vi.md) bản 0.2 |
 | SRS nguồn | SRS-00 đến SRS-08 (đã ký 28/11/2026) |
 
 ## Bảng ghi nhận thay đổi
 
+<!-- sdlc:changelog -->
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Sinh bảng gán lần đầu | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |

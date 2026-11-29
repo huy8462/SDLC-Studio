@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sinh các phần lặp lại của bộ TSD, DDD từ một nguồn:
 
-- docs/TSD/TSD-gan-yeu-cau.md  : bảng gán FR vào CMP, đọc bảng FR của docs/SRS
+- docs/TSD/TSD-gan-yeu-cau.vi.md  : bảng gán FR vào CMP, đọc bảng FR của docs/SRS
 - docs/DDD/api/openapi.yaml    : từ spec/entities.txt và spec/endpoints.txt
 - các khối <!-- GEN:xxx:BEGIN --> ... <!-- GEN:xxx:END --> trong docs/DDD/*.md
 
@@ -82,12 +82,12 @@ def assign(code):
 
 
 def cmp_names():
-    t = read(os.path.join(TSD, 'TSD-SDLC-Studio.md'))
+    t = read(os.path.join(TSD, 'TSD-SDLC-Studio.vi.md'))
     return {m.group(1): m.group(2) for m in re.finditer(r'^\| (CMP-\d\d) \| ([^|]+) \|', t, re.M)}
 
 
 def nfr_assign():
-    t = read(os.path.join(TSD, 'TSD-SDLC-Studio.md'))
+    t = read(os.path.join(TSD, 'TSD-SDLC-Studio.vi.md'))
     sec = t[t.index('### 8.2.'):t.index('## 9. ')]
     out = {}
     for m in re.finditer(r'^\| (NFR-\d\d) \| ([^|]+) \| ([^|]+) \|', sec, re.M):
@@ -135,7 +135,7 @@ def gen_assign():
         .replace('{{N_NFR}}', str(len(nfr))).replace('{{EMPTY}}', str(len(empty))) \
         .replace('{{BY_PHASE}}', '; '.join('Pha %s: %d FR' % (k, v) for k, v in sorted(by_phase.items()))) \
         .replace('{{FR_TABLE}}', '\n'.join(lines).strip()).replace('{{CMP_TABLE}}', '\n'.join(rev))
-    write(os.path.join(TSD, 'TSD-gan-yeu-cau.md'), body)
+    write(os.path.join(TSD, 'TSD-gan-yeu-cau.vi.md'), body)
     return frs, names, nfr, per_cmp, empty
 
 

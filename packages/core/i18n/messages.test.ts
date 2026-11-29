@@ -8,7 +8,7 @@ import { fillParams, formatError, formatMessage, LANGUAGES, loadMessages } from 
 /** Đọc bảng mã lỗi ở mục 9 của SRS-00: mã → cột "Thông báo cho người dùng". */
 function srs00Messages(): Map<string, string> {
   const text = readFileSync(
-    new URL('../../../docs/SRS/SRS-00-loi-va-nen-tang-web.md', import.meta.url),
+    new URL('../../../docs/SRS/SRS-00-loi-va-nen-tang-web.vi.md', import.meta.url),
     'utf8',
   );
   const lines = text.split(/\r?\n/);
