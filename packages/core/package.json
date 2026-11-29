@@ -13,9 +13,19 @@
       "sdlc-source": "./kernel/index.ts",
       "types": "./dist/kernel/index.d.ts",
       "default": "./dist/kernel/index.js"
+    },
+    "./i18n": {
+      "sdlc-source": "./i18n/messages.ts",
+      "types": "./dist/i18n/messages.d.ts",
+      "default": "./dist/i18n/messages.js"
     }
   },
   "files": [
     "dist"
-  ]
+  ],
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "yaml": "2.9.1"
+  }
 }

@@ -2,13 +2,20 @@
 
 Tệp sinh tự động bằng `npm run licenses` từ `package-lock.json`; không sửa tay. Chính sách giấy phép theo ADR-022: thư viện liên kết vào sản phẩm chỉ mang MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0, CC0-1.0, Unlicense, BlueOak-1.0.0. SDLC Studio phát hành theo Apache-2.0 (tệp `LICENSE`).
 
-Tổng: 316 thư viện (1 liên kết vào sản phẩm, 315 công cụ phát triển). Theo giấy phép: MIT: 266; Apache-2.0: 16; MPL-2.0: 12; ISC: 9; BSD-2-Clause: 7; BSD-3-Clause: 3; BlueOak-1.0.0: 2; Python-2.0: 1.
+Tổng: 322 thư viện (8 liên kết vào sản phẩm, 314 công cụ phát triển). Theo giấy phép: MIT: 270; Apache-2.0: 16; MPL-2.0: 12; ISC: 10; BSD-2-Clause: 7; BSD-3-Clause: 4; BlueOak-1.0.0: 2; Python-2.0: 1.
 
 ## 1. Thư viện liên kết vào sản phẩm
 
 | Tên | Phiên bản | Giấy phép |
 |---|---|---|
+| ajv | 8.20.0 | MIT |
+| ajv-formats | 3.0.1 | MIT |
 | commander | 14.0.3 | MIT |
+| fast-deep-equal | 3.1.3 | MIT |
+| fast-uri | 3.1.9 | BSD-3-Clause |
+| json-schema-traverse | 1.0.0 | MIT |
+| require-from-string | 2.0.2 | MIT |
+| yaml | 2.9.1 | ISC |
 
 ## 2. Công cụ phát triển (không đóng gói cùng sản phẩm)
 
@@ -156,7 +163,6 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | estree-walker | 3.0.3 | MIT |
 | esutils | 2.0.3 | BSD-2-Clause |
 | expect-type | 1.4.0 | Apache-2.0 |
-| fast-deep-equal | 3.1.3 | MIT |
 | fast-json-stable-stringify | 2.1.0 | MIT |
 | fast-levenshtein | 2.0.6 | MIT |
 | fdir | 6.5.0 | MIT |

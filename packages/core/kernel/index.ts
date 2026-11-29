@@ -1,9 +1,13 @@
 /**
- * Kiểu dùng chung của lõi (DDD tổng quan mục 4.1).
- *
- * TSK-001 chỉ dựng khung. Result, AppError, Clock, Ids và bảng thông báo lỗi
- * được thêm ở TSK-005.
+ * Kiểu dùng chung của lõi (DDD tổng quan mục 4.1): Result, AppError, Clock, Ids, đọc ghi YAML,
+ * kiểm lược đồ.
  */
 
 /** Tên sản phẩm, dùng trong thông báo và nhật ký. */
 export const PRODUCT_NAME = 'SDLC Studio';
+
+export * from './result.js';
+export * from './clock.js';
+export * from './ids.js';
+export * from './yaml.js';
+export * from './schema.js';

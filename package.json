@@ -16,7 +16,7 @@
     "packages/cli"
   ],
   "scripts": {
-    "build": "tsc -b",
+    "build": "tsc -b && node tools/dev/copy-assets.mjs",
     "clean": "tsc -b --clean",
     "test": "vitest run",
     "lint": "tsc -p tsconfig.check.json && eslint . && prettier --check .",
