@@ -1,0 +1,53 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-018
+batch: P0
+description: Điểm cuối nhóm dự án, người dùng, lưu vết, tổng quan. Bảng điểm cuối mục 6 của DDD-00. `getProjectOverview` (CMP-11) ở Pha 0 trả 8 giai đoạn với cổng Chưa mở, tỷ lệ truy vết từ `coverage`, số CR bằng 0.
+layer: api
+milestone: M0.3. Máy chủ web và dự án
+cmp: CMP-05
+frCodes:
+- FR-PRJ-01
+- FR-PRJ-02
+- FR-PRJ-03
+- FR-PRJ-04
+- FR-PRJ-05
+- FR-PRJ-06
+- FR-PRJ-07
+- FR-PRJ-09
+defCodes: []
+designRefs:
+- ProjectOverview
+- listProjects
+- createProject
+- getProject
+- updateProject
+- saveGateConfig
+- listUsers
+- addUser
+- assignRoles
+- listAudit
+- getProjectOverview
+dependsOn:
+- TSK-017
+- TSK-010
+steps:
+- order: 1
+  action: Nối 9 điểm cuối của nhóm dự án, người dùng, lưu vết tới hàm của lõi; nạp `Actor` từ `users.yaml`
+  files:
+  - packages/server/src/routes/projects.ts
+  - packages/server/src/actor.ts
+  - packages/server/src/routes/projects.test.ts
+  brCodes: []
+  verify: Test hợp đồng cho 9 điểm cuối; tạo dự án trùng mã nhận 422 ERR-PRJ-01
+- order: 2
+  action: 'Viết `getProjectOverview` ở `packages/core/report`: 8 giai đoạn, trạng thái cổng, tỷ lệ truy vết theo tầng, số CR theo trạng thái'
+  files:
+  - packages/core/report/overview.ts
+  - packages/core/report/overview.test.ts
+  - packages/server/src/routes/overview.ts
+  brCodes: []
+  verify: 'Test: dự án mẫu trả đủ 8 giai đoạn; tỷ lệ truy vết khớp `coverage` của CMP-03'
+doneCriteria: 10 điểm cuối qua test hợp đồng; tạo dự án qua HTTP cho cùng kết quả với gọi hàm lõi. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

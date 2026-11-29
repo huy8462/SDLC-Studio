@@ -1,0 +1,30 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-077
+batch: P1
+description: 'Giai đoạn 1: quy tắc nguồn và số liệu, BO, BRQ, điểm mở, tách BRD, 10 kiểm tra CHK-S1'
+layer: backend
+milestone: M1.6. Giai đoạn 1 trên web
+cmp: CMP-21
+frCodes:
+- FR-S1-01
+- FR-S1-04
+- FR-S1-05
+- FR-S1-06
+- FR-S1-07
+- FR-S1-09
+- FR-S1-10
+- FR-S1-11
+- FR-S1-12
+- FR-S1-14
+- FR-S1-16
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-076
+- TSK-042
+- TSK-075
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

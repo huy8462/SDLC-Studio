@@ -1,0 +1,32 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-026
+batch: P0
+description: Điểm cuối kết nối Claude. Bảng điểm cuối mục 6 của DDD-00; sơ đồ tuần tự UC-7.1.
+layer: api
+milestone: M0.4. Tài liệu trên web và kết nối Claude
+cmp: CMP-07
+frCodes:
+- FR-AIC-01
+- FR-AIC-02
+- FR-AIC-03
+- FR-AIC-10
+defCodes: []
+designRefs:
+- getConnection
+- saveConnection
+- testConnection
+dependsOn:
+- TSK-017
+- TSK-025
+steps:
+- order: 1
+  action: Nối `getConnection`, `saveConnection`, `testConnection` tới bộ nối Claude; đổi kết nối ghi lưu vết vào `logs/audit.jsonl` của bản cài đặt
+  files:
+  - packages/server/src/routes/connection.ts
+  - packages/server/src/routes/connection.test.ts
+  brCodes: []
+  verify: Test hợp đồng; test quét phản hồi và nhật ký không có chuỗi khóa đã nhập
+doneCriteria: Ba điểm cuối qua test hợp đồng; không phản hồi nào chứa khóa API. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

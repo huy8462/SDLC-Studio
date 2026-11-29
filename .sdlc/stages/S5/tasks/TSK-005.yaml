@@ -1,0 +1,44 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-005
+batch: P0
+description: 'Kiểu dùng chung của lõi: Result, AppError, Clock, Ids, bảng thông báo lỗi. Mục 4.2, 4.4 và 8 của DDD tổng quan.'
+layer: other
+milestone: M0.2. Lõi tài liệu và truy vết qua dòng lệnh
+cmp: CMP-01
+frCodes:
+- FR-DOC-01
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-001
+steps:
+- order: 1
+  action: Viết `Result<T, AppError>`, hàm `ok`, `err`, kiểu `AppError` có `code`, `params`, `cause`; giao diện `Clock`, `Ids` kèm bản giả cho kiểm thử
+  files:
+  - packages/core/kernel/result.ts
+  - packages/core/kernel/clock.ts
+  - packages/core/kernel/ids.ts
+  - packages/core/kernel/kernel.test.ts
+  brCodes: []
+  verify: Unit test đạt; thời gian sinh ra ở dạng RFC 3339 giờ UTC làm tròn tới giây
+- order: 2
+  action: Tạo bảng thông báo `messages.vi.yaml`, `messages.en.yaml` với khóa là mã lỗi, hàm `formatMessage(code, params, lang)`; tiếng Việt chép đúng cột 'Thông báo cho người dùng' của SRS-00 sau khi bỏ đuôi ', kèm …'
+  files:
+  - packages/core/i18n/messages.vi.yaml
+  - packages/core/i18n/messages.en.yaml
+  - packages/core/i18n/messages.ts
+  - packages/core/i18n/messages.test.ts
+  brCodes: []
+  verify: Test xác nhận hai tệp cùng tập khóa và mỗi mã ERR-PRJ, ERR-DOC, ERR-TRC, ERR-AIC của SRS-00 có thông báo trùng SRS
+- order: 3
+  action: Viết bộ đọc, ghi YAML giữ thứ tự khóa và bộ kiểm lược đồ bằng Ajv dùng chung cho tệp trong `.sdlc`
+  files:
+  - packages/core/kernel/yaml.ts
+  - packages/core/kernel/schema.ts
+  - packages/core/kernel/yaml.test.ts
+  brCodes: []
+  verify: Đọc rồi ghi lại một tệp mẫu cho kết quả giống từng byte
+doneCriteria: Mọi mã ERR của SRS-00 dùng ở Pha 0 và 8 mã SYS có thông báo ở hai ngôn ngữ; test so khóa hai tệp đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

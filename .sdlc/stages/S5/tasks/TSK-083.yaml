@@ -1,0 +1,28 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-083
+batch: P1
+description: 'Giai đoạn 2: quy tắc FR, BR, NFR, SCR, API, ERR; tính lại ví dụ số; quét từ mơ hồ; 11 kiểm tra CHK-S2'
+layer: backend
+milestone: M1.7. Giai đoạn 2 trên web, đóng Pha 1
+cmp: CMP-22
+frCodes:
+- FR-S2-03
+- FR-S2-04
+- FR-S2-05
+- FR-S2-06
+- FR-S2-07
+- FR-S2-08
+- FR-S2-09
+- FR-S2-10
+- FR-S2-13
+- FR-S2-16
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-082
+- TSK-042
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

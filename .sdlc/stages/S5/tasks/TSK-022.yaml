@@ -1,0 +1,59 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-022
+batch: P0
+description: Điểm cuối nhóm tài liệu và truy vết. Bảng điểm cuối mục 6 của DDD-00; sơ đồ tuần tự UC-2.1, UC-2.2, UC-2.4, UC-3.1. `saveSection` chạy kiểm tra truy vết sau khi lưu (FR-TRC-05).
+layer: api
+milestone: M0.4. Tài liệu trên web và kết nối Claude
+cmp: CMP-01
+frCodes:
+- FR-DOC-01
+- FR-DOC-02
+- FR-DOC-03
+- FR-DOC-05
+- FR-DOC-06
+- FR-TRC-01
+- FR-TRC-02
+- FR-TRC-03
+- FR-TRC-04
+- FR-TRC-05
+defCodes: []
+designRefs:
+- DocumentView
+- listDocuments
+- getDocument
+- saveSection
+- allocateCode
+- retireItem
+- checkTrace
+dependsOn:
+- TSK-017
+- TSK-008
+- TSK-010
+- TSK-011
+steps:
+- order: 1
+  action: 'Nối `listDocuments`, `getDocument` (trả `DocumentView`: mục lục, mục, mã, sơ đồ, mã băm mục) tới kho tài liệu'
+  files:
+  - packages/server/src/routes/documents.ts
+  - packages/core/docstore/view.ts
+  - packages/server/src/routes/documents.test.ts
+  brCodes: []
+  verify: Test hợp đồng; mở SRS-00 của repo SDLC-Studio trả đủ số mục đếm được trong tệp
+- order: 2
+  action: Nối `saveSection`, `allocateCode`, `retireItem`; sau `saveSection` gọi `checkTrace` và trả số vi phạm theo loại cùng mã commit
+  files:
+  - packages/server/src/routes/documents-write.ts
+  - packages/server/src/routes/documents-write.test.ts
+  brCodes: []
+  verify: 'Test: lưu một mục có tham chiếu tới mã không tồn tại trả về 1 vi phạm loại đó; 409 ERR-DOC-02 khi `baseHash` lệch'
+- order: 3
+  action: Nối `checkTrace`; viết test so từng byte với đầu ra của `sdlc check --format json`
+  files:
+  - packages/server/src/routes/trace.ts
+  - packages/server/src/routes/trace-parity.test.ts
+  brCodes: []
+  verify: Test so byte đạt trên dự án mẫu cài 3 lỗi
+doneCriteria: Phản hồi của `checkTrace` giống từng byte với `sdlc check --format json` trên cùng commit (tiêu chí chấp nhận 2). Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

@@ -1,0 +1,60 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-025
+batch: P0
+description: 'Bộ nối Claude: cấu hình kết nối, kiểm tra kết nối, danh sách mô hình (API-01). Mục 5.7 của DDD-00; hợp đồng API-01 trong integrations.yaml; ADR-006. Pha 0 làm `testConnection` và `runSession` ở mức đủ cho kiểm tra kết nối; điều phối tác tử thuộc Pha 1.'
+layer: integration
+milestone: M0.4. Tài liệu trên web và kết nối Claude
+cmp: CMP-07
+frCodes:
+- FR-AIC-01
+- FR-AIC-02
+- FR-AIC-03
+- FR-AIC-10
+defCodes: []
+designRefs:
+- ClaudeConnection
+- ModelPrice
+- ConnectionTestResult
+- API-01
+dependsOn:
+- TSK-003
+- TSK-013
+- TSK-014
+steps:
+- order: 1
+  action: Khai báo `ClaudeConnection`, `ModelPrice`, `ConnectionTestResult`; viết `saveConnection` (khóa API vào `SecretStore`, `config.yaml` chỉ giữ 4 ký tự cuối; thuê bao chỉ lưu `mode`) và `getConnection`
+  files:
+  - packages/core/claude/model.ts
+  - packages/core/claude/connection.ts
+  - packages/core/claude/connection.test.ts
+  brCodes: []
+  verify: 'Test: sau khi lưu, `config.yaml` không chứa khóa; `getConnection` chỉ trả `last4`'
+- order: 2
+  action: Viết `cli-flags.ts` (bảng tham số theo phiên bản Claude Code, lấy từ báo cáo TSK-003) và `runSession` chạy `claude` bằng execa với biến môi trường theo danh sách cho phép, chuẩn hóa từng dòng JSON thành `StepEvent`
+  files:
+  - packages/core/claude/cli-flags.ts
+  - packages/core/claude/session.ts
+  - packages/core/claude/normalize.ts
+  - packages/core/claude/normalize.test.ts
+  brCodes: []
+  verify: Test phát lại 3 tệp dữ liệu của TSK-003 cho đúng chuỗi sự kiện `step`, `file_written`, `usage`, `ended`
+- order: 3
+  action: Viết kiểm danh sách mô hình trước khi tạo tiến trình (ERR-AIC-04), ghi `ModelCallLog` cho mỗi lần tạo tiến trình, ánh xạ lỗi sang ERR-AIC-01, 02, 03, 05 và gọi lại 3 lần cách 5, 15, 45 giây
+  files:
+  - packages/core/claude/guard.ts
+  - packages/core/claude/errors.ts
+  - packages/core/claude/guard.test.ts
+  brCodes: []
+  verify: 'Test: mô hình ngoài danh sách không tạo tiến trình nào; mỗi lần tạo tiến trình có đúng 1 dòng nhật ký; test tĩnh xác nhận chỉ một nơi gọi `claude`'
+- order: 4
+  action: 'Viết `testConnection`: một phiên một lượt, không công cụ, thời gian chờ 30 giây, ghi `ConnectionTestResult`; kèm bản giả phát lại để kiểm thử'
+  files:
+  - packages/core/claude/test-connection.ts
+  - packages/core/claude/fake.ts
+  - packages/core/claude/test-connection.test.ts
+  brCodes: []
+  verify: Test bằng bản giả cho đủ 5 giá trị `outcome`; chạy thật trên máy chủ sản phẩm cho `ok` ở cả hai cách kết nối
+doneCriteria: 'Tiêu chí chấp nhận 7 của SRS-00: kiểm tra kết nối đạt bằng thuê bao và bằng khóa API trên máy chủ sản phẩm; khóa API chỉ nằm ở kho bí mật. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: new
+returnCount: 0

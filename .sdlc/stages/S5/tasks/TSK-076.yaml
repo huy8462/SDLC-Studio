@@ -1,0 +1,24 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-076
+batch: P1
+description: 'Giai đoạn 1: phiếu ý tưởng, câu hỏi, nguồn, số liệu, nhận định, điểm mở'
+layer: database
+milestone: M1.6. Giai đoạn 1 trên web
+cmp: CMP-21
+frCodes:
+- FR-S1-01
+- FR-S1-04
+defCodes: []
+designRefs:
+- IdeaBrief
+- ClarifyQuestion
+- Source
+- LinkCheck
+- DataPoint
+- Claim
+dependsOn: []
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

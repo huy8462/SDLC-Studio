@@ -1,0 +1,44 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-029
+batch: P0
+description: 'Lệnh `sdlc eval` phần lỗi truy vết (API-05) và điểm cuối `listEvalRuns`. Phần Pha 0 của FR-EVL-02: chỉ chấm lỗi truy vết; chấm theo cổng và CR mẫu thuộc Pha 1. SCR-23 thuộc Pha 1.'
+layer: integration
+milestone: M0.5. Bộ đề, hiệu năng, đóng Pha 0
+cmp: CMP-12
+frCodes:
+- FR-EVL-01
+- FR-EVL-04
+defCodes: []
+designRefs:
+- listEvalRuns
+- API-05
+dependsOn:
+- TSK-028
+- TSK-011
+- TSK-017
+steps:
+- order: 1
+  action: 'Viết `runEval(suitePath)` cho phần truy vết: chép `repo/` vào thư mục tạm, chạy `checkTrace`, tính lỗi cài sẵn là phát hiện khi trùng loại, tài liệu và dòng lệch không quá 2'
+  files:
+  - packages/core/eval/run.ts
+  - packages/core/eval/run.test.ts
+  brCodes: []
+  verify: 'Test: xóa một lỗi cài sẵn khỏi dự án mẫu làm tỷ lệ còn 66,6 %'
+- order: 2
+  action: Viết lệnh `sdlc eval <bộ đề>` với mã thoát theo integrations.yaml và lưu kết quả kèm phiên bản bản cài đặt
+  files:
+  - packages/cli/src/commands/eval.ts
+  - packages/cli/src/commands/eval.test.ts
+  brCodes: []
+  verify: 'Chạy trên `evals`: mã thoát 0, có tệp kết quả mới'
+- order: 3
+  action: Nối điểm cuối `listEvalRuns` đọc thư mục `results/`
+  files:
+  - packages/server/src/routes/eval.ts
+  - packages/server/src/routes/eval.test.ts
+  brCodes: []
+  verify: Test hợp đồng đạt
+doneCriteria: '`sdlc eval evals` in tỷ lệ lỗi cài sẵn được phát hiện là 100,0 % cho phần truy vết và lưu `results/<runId>.yaml`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: new
+returnCount: 0

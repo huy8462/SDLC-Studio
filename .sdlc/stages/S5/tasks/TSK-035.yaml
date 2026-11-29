@@ -1,0 +1,18 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-035
+batch: P1
+description: So sánh hai phiên bản theo mục
+layer: backend
+milestone: M1.1. Trạng thái tài liệu, phiên bản, ma trận truy vết
+cmp: CMP-01
+frCodes:
+- FR-DOC-08
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-034
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

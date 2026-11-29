@@ -1,0 +1,21 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-052
+batch: P1
+description: Bản ghi lần chạy tác tử, đơn vị, sự kiện, lượng sử dụng
+layer: database
+milestone: M1.3. Tác tử soạn và review
+cmp: CMP-06
+frCodes:
+- FR-AIC-07
+defCodes: []
+designRefs:
+- AgentRun
+- RunUnit
+- RunEvent
+- AgentModelConfig
+dependsOn: []
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

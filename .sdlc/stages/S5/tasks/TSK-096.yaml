@@ -1,0 +1,28 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-096
+batch: P2
+description: SCR-42 Sơ đồ kiến trúc và CMP, SCR-43 Bảng gán, SCR-44 Mô hình dữ liệu, SCR-45 Đặc tả API và đối chiếu, SCR-46 Mô hình mối đe dọa
+layer: frontend
+milestone: 'M2.2. Giai đoạn 3: mô hình dữ liệu, đối chiếu API, cổng 3'
+cmp: CMP-16
+frCodes:
+- FR-S3-04
+- FR-S3-06
+- FR-S3-07
+- FR-S3-09
+- FR-S3-11
+- FR-S3-13
+defCodes: []
+designRefs:
+- SCR-42
+- SCR-43
+- SCR-44
+- SCR-45
+- SCR-46
+dependsOn:
+- TSK-094
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

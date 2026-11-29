@@ -1,0 +1,21 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-093
+batch: P2
+description: 'Giai đoạn 3: skill soạn TSD, soạn DDD theo từng CMP, đọc mã nguồn hiện có'
+layer: other
+milestone: 'M2.2. Giai đoạn 3: mô hình dữ liệu, đối chiếu API, cổng 3'
+cmp: CMP-23
+frCodes:
+- FR-S3-04
+- FR-S3-05
+- FR-S3-12
+- FR-S3-14
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-091
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

@@ -1,0 +1,26 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-104
+batch: P2
+description: SCR-50 Prototype và nhận xét, SCR-51 Thư viện ảnh chụp, SCR-52 Kết quả khả năng truy cập
+layer: frontend
+milestone: 'M2.3. Giai đoạn 4: quy chuẩn, luồng, prototype, ảnh chụp, khả năng truy cập'
+cmp: CMP-16
+frCodes:
+- FR-S4-05
+- FR-S4-06
+- FR-S4-07
+- FR-S4-08
+- FR-S4-09
+- FR-S4-10
+defCodes: []
+designRefs:
+- SCR-50
+- SCR-51
+- SCR-52
+dependsOn:
+- TSK-102
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

@@ -1,0 +1,31 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-002
+batch: P0
+description: 'CI trên Windows, macOS, Ubuntu và quét bí mật. Phục vụ NFR-13 (tiêu chí chấp nhận 7: quét bí mật cho 0 phát hiện), NFR-16, ADR-018.'
+layer: other
+milestone: M0.1. Khung repo và phép thử rủi ro
+cmp: CMP-17
+frCodes:
+- FR-AIC-03
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-001
+steps:
+- order: 1
+  action: Viết quy trình GitHub Actions chạy build, lint, test, kiểm giấy phép trên ma trận windows-latest, macos-latest, ubuntu-latest với Node.js 24
+  files:
+  - .github/workflows/ci.yml
+  brCodes: []
+  verify: Lần chạy trên nhánh `tsk/TSK-002` xanh ở cả 3 hệ điều hành
+- order: 2
+  action: Thêm bước Gitleaks quét toàn bộ repo và tệp cấu hình loại trừ dữ liệu mẫu của bộ đề
+  files:
+  - .github/workflows/ci.yml
+  - .gitleaks.toml
+  brCodes: []
+  verify: Commit thử có chuỗi dạng khóa API làm bước quét đỏ; gỡ commit thì xanh
+doneCriteria: Một pull request thử chạy đủ 3 hệ điều hành và đạt; cố ý thêm một khóa giả thì bước quét bí mật không đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

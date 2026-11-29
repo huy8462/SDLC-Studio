@@ -1,0 +1,26 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-062
+batch: P1
+description: Điểm cuối xuất bản
+layer: api
+milestone: M1.4. Xuất bản, song ngữ, gói miền
+cmp: CMP-08
+frCodes:
+- FR-PUB-01
+- FR-PUB-02
+- FR-PUB-03
+- FR-PUB-04
+- FR-TRC-08
+defCodes: []
+designRefs:
+- createExport
+- listExports
+- downloadExport
+dependsOn:
+- TSK-060
+- TSK-061
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

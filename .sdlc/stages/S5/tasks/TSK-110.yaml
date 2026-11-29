@@ -1,0 +1,22 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-110
+batch: P2
+description: Kiểm thử giao diện của Pha 2 và kiểm tra khả năng truy cập
+layer: other
+milestone: M2.5. Đóng Pha 2
+cmp: CMP-16
+frCodes:
+- FR-S3-06
+- FR-S4-05
+- FR-S6-06
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-096
+- TSK-104
+- TSK-109
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

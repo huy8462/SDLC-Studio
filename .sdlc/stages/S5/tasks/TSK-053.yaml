@@ -1,0 +1,17 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-053
+batch: P1
+description: 'Cổng git: cây làm việc phụ của lần chạy'
+layer: integration
+milestone: M1.3. Tác tử soạn và review
+cmp: CMP-02
+frCodes:
+- FR-AIC-05
+defCodes: []
+designRefs: []
+dependsOn: []
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

@@ -1,0 +1,20 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-100
+batch: P2
+description: 'Giai đoạn 4: chụp ảnh từng màn hình, trạng thái, khung nhìn; kiểm tra khả năng truy cập'
+layer: backend
+milestone: 'M2.3. Giai đoạn 4: quy chuẩn, luồng, prototype, ảnh chụp, khả năng truy cập'
+cmp: CMP-24
+frCodes:
+- FR-S4-07
+- FR-S4-08
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-099
+- TSK-097
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

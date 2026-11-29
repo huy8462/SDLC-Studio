@@ -1,0 +1,26 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-088
+batch: P1
+description: Kiểm thử giao diện của Pha 1 và kiểm tra khả năng truy cập
+layer: other
+milestone: M1.7. Giai đoạn 2 trên web, đóng Pha 1
+cmp: CMP-16
+frCodes:
+- FR-AIC-06
+- FR-CHG-05
+- FR-GAT-05
+- FR-PUB-01
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-051
+- TSK-072
+- TSK-063
+- TSK-056
+- TSK-081
+- TSK-087
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

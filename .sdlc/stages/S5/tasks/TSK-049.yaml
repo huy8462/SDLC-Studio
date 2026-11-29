@@ -1,0 +1,19 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-049
+batch: P1
+description: Lệnh `sdlc gate` và `sdlc collect` (API-04)
+layer: integration
+milestone: M1.2. Cổng và ký duyệt
+cmp: CMP-17
+frCodes:
+- FR-GAT-15
+defCodes: []
+designRefs:
+- API-04
+dependsOn:
+- TSK-045
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

@@ -1,0 +1,22 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-059
+batch: P1
+description: 'Trình xuất bản: mô hình trung gian, HTML, trang đầu, nhãn Bản nháp'
+layer: backend
+milestone: M1.4. Xuất bản, song ngữ, gói miền
+cmp: CMP-08
+frCodes:
+- FR-PUB-01
+- FR-PUB-03
+- FR-PUB-04
+- FR-PUB-05
+defCodes: []
+designRefs:
+- ExportFile
+dependsOn:
+- TSK-043
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

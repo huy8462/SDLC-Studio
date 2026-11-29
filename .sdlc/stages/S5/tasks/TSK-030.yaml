@@ -1,0 +1,40 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-030
+batch: P0
+description: Đưa bộ skill SRS vào repo và template BRD, SRS của gói miền mặc định. TR-03; Open item 56 (tập lệnh Python là phụ thuộc tùy chọn); NFR-08 (0 tài liệu nội bộ của tổ chức). Chủ sản phẩm cung cấp bộ skill và xác nhận phần nào được công bố.
+layer: other
+milestone: M0.5. Bộ đề, hiệu năng, đóng Pha 0
+cmp: CMP-22
+frCodes:
+- FR-S2-14
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-001
+steps:
+- order: 1
+  action: Chép bộ skill SRS của chủ sản phẩm vào `packages/stages/s2/skills/`, thay template ngân hàng nội bộ bằng template tự xây, bỏ mọi tên tổ chức
+  files:
+  - packages/stages/s2/skills/compose/SKILL.md
+  - packages/stages/s2/skills/review/SKILL.md
+  - packages/stages/s2/skills/README.md
+  brCodes: []
+  verify: Chủ sản phẩm rà danh sách tệp và xác nhận không còn nội dung nội bộ
+- order: 2
+  action: Soạn template BRD (14 mục) và SRS của gói miền mặc định theo định dạng tệp nguồn, kèm `pack.yaml`
+  files:
+  - packs/default/pack.yaml
+  - packs/default/templates/brd.vi.md
+  - packs/default/templates/srs.vi.md
+  brCodes: []
+  verify: '`parseDocument` đọc được hai template; `sdlc check` trên template báo 0 vi phạm'
+- order: 3
+  action: 'Viết unit test quét thư mục skill: không có chuỗi `claude-`, `api key`, và không có từ trong danh sách tên tổ chức bị cấm'
+  files:
+  - packages/stages/s2/skills/skills.test.ts
+  brCodes: []
+  verify: Test đạt; thêm thử chuỗi `claude-` vào một skill làm test đỏ
+doneCriteria: Thư mục skill của giai đoạn 2 có trong repo, không còn template ngân hàng nội bộ; test quét tên mô hình và tài liệu nội bộ đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

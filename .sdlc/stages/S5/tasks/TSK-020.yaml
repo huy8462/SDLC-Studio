@@ -1,0 +1,35 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-020
+batch: P0
+description: SCR-01 Thiết lập lần đầu, SCR-02 Danh sách dự án. Prototype SCR-01, SCR-02 ở `docs/UIUX/prototype`; bảng trường mục 7.2 của SRS-00.
+layer: frontend
+milestone: M0.3. Máy chủ web và dự án
+cmp: CMP-16
+frCodes:
+- FR-PRJ-04
+- FR-PRJ-08
+defCodes: []
+designRefs:
+- SCR-01
+- SCR-02
+dependsOn:
+- TSK-019
+steps:
+- order: 1
+  action: 'Làm SCR-01: biểu mẫu tên hiển thị, thư điện tử, ngôn ngữ giao diện, bảng kết quả `runDoctor`; đặt `data-scr` ở phần tử gốc'
+  files:
+  - packages/web/src/screens/Setup.tsx
+  - packages/web/src/screens/Setup.test.tsx
+  brCodes: []
+  verify: 'Chạy với máy chủ thật: thiết lập xong chuyển sang danh sách dự án; mở lại `/setup` khi đã thiết lập thì chuyển hướng'
+- order: 2
+  action: 'Làm SCR-02: bảng dự án (mã, tên, giai đoạn đang làm, trạng thái cổng), trạng thái rỗng kèm nút tạo dự án'
+  files:
+  - packages/web/src/screens/ProjectList.tsx
+  - packages/web/src/screens/ProjectList.test.tsx
+  brCodes: []
+  verify: Test bốn trạng thái dữ liệu; so ảnh chụp với prototype SCR-01, SCR-02 ở hai khung nhìn
+doneCriteria: Hai màn hình khớp prototype ở 1440 × 900 và 390 × 844, đủ bốn trạng thái dữ liệu, 0 vi phạm axe mức nghiêm trọng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

@@ -1,0 +1,56 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-016
+batch: P0
+description: 'Dự án và phân quyền: tạo dự án, cấu hình, gán vai trò, kiểm quyền. Mục 5.5 của DDD-00; sơ đồ tuần tự UC-1.1 đến UC-1.4.'
+layer: backend
+milestone: M0.3. Máy chủ web và dự án
+cmp: CMP-05
+frCodes:
+- FR-PRJ-01
+- FR-PRJ-02
+- FR-PRJ-03
+- FR-PRJ-04
+- FR-PRJ-06
+- FR-PRJ-07
+- FR-PRJ-08
+- FR-PRJ-09
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-015
+- TSK-014
+steps:
+- order: 1
+  action: Viết `authorize(actor, action, resource)` theo bảng quyền ở mục 5.5 của DDD-00; từ chối trả ERR-PRJ-05 và ghi lưu vết
+  files:
+  - packages/core/project/authorize.ts
+  - packages/core/project/authorize.test.ts
+  brCodes: []
+  verify: 'Test bảng: mỗi ô của ma trận quyền có một ca; người chỉ xem gọi thao tác ghi nhận ERR-PRJ-05'
+- order: 2
+  action: 'Viết `createProject`: kiểm mã (ERR-PRJ-01), đường dẫn repo (ERR-PRJ-02), repo chưa thuộc dự án khác (ERR-PRJ-03, so không phân biệt hoa thường trên Windows), quyền ghi (ERR-PRJ-04); tạo cây thư mục `docs/`, `.sdlc/` và commit; đăng ký vào `config.yaml`'
+  files:
+  - packages/core/project/create.ts
+  - packages/core/project/create.test.ts
+  brCodes:
+  - BR-COR-09
+  verify: 'Test ghi mã BR-COR-09: tạo dự án thứ hai trên cùng repo trả ERR-PRJ-03; repo trống sau khi tạo có đủ thư mục và đúng 1 commit'
+- order: 3
+  action: Viết `completeSetup` tạo người dùng cục bộ giữ cả bốn quyền; `listProjects`, `getProject`, `updateProject` (mã và đường dẫn không sửa được), `saveGateConfig`
+  files:
+  - packages/core/project/setup.ts
+  - packages/core/project/update.ts
+  - packages/core/project/update.test.ts
+  brCodes: []
+  verify: 'Test: sửa tên tạo 1 commit và 1 dòng lưu vết có giá trị cũ, mới; cố sửa mã bị từ chối'
+- order: 4
+  action: Viết `listUsers`, `addUser`, `assignRoles` ghi `users.yaml`
+  files:
+  - packages/core/project/users.ts
+  - packages/core/project/users.test.ts
+  brCodes: []
+  verify: 'Test: gán vai trò ký cho người dùng cục bộ rồi đọc lại đúng'
+doneCriteria: 'Tiêu chí chấp nhận 1 của SRS-00 đạt ở mức hàm: tạo dự án trên repo trống sinh đúng cây thư mục mục 6.2 trong 1 commit. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: new
+returnCount: 0

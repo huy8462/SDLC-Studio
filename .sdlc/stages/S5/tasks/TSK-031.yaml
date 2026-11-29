@@ -1,0 +1,32 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-031
+batch: P0
+description: 'Đo hiệu năng kiểm tra truy vết trên bộ dữ liệu 5.000 mã. NFR-10 và rủi ro 4 ở mục 13 của TSD: không đạt thì mở ADR thay ADR-004.'
+layer: other
+milestone: M0.5. Bộ đề, hiệu năng, đóng Pha 0
+cmp: CMP-03
+frCodes:
+- FR-TRC-01
+- FR-TRC-05
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-010
+steps:
+- order: 1
+  action: Viết bộ sinh dự án có 5.000 mã và 20.000 liên kết chia trong khoảng 60 tệp nguồn
+  files:
+  - tools/dev/gen-perf-repo.mjs
+  brCodes: []
+  verify: Chạy xong, `sdlc check` trên repo sinh ra báo đúng 5.000 mã
+- order: 2
+  action: Viết tập lệnh đo 3 con số (dựng lại toàn bộ, sau một lần lưu, cả lệnh) lặp 10 lần và ghi vào báo cáo hiệu năng của Pha 0
+  files:
+  - tools/dev/bench-trace.mjs
+  - tools/dev/perf-report-p0.md
+  brCodes: []
+  verify: Báo cáo có 3 con số P95 so với ngưỡng; không đạt thì có mục đề xuất mở ADR
+doneCriteria: 'Trên máy chủ sản phẩm: dựng lại toàn bộ chỉ mục 5.000 mã, 20.000 liên kết trong tối đa 10 giây; sau một lần lưu trong tối đa 2 giây; `sdlc check` trong tối đa 30 giây. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: new
+returnCount: 0

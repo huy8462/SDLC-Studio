@@ -1,0 +1,22 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-080
+batch: P1
+description: SCR-25 Phiếu ý tưởng, SCR-26 Hỏi đáp làm rõ
+layer: frontend
+milestone: M1.6. Giai đoạn 1 trên web
+cmp: CMP-16
+frCodes:
+- FR-S1-01
+- FR-S1-02
+defCodes: []
+designRefs:
+- SCR-25
+- SCR-26
+dependsOn:
+- TSK-079
+- TSK-050
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

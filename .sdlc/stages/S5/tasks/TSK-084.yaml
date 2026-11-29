@@ -1,0 +1,22 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-084
+batch: P1
+description: 'Giai đoạn 2: skill đánh giá BRD, soạn SRS theo mục, viết lại một mục'
+layer: other
+milestone: M1.7. Giai đoạn 2 trên web, đóng Pha 1
+cmp: CMP-22
+frCodes:
+- FR-S2-01
+- FR-S2-02
+- FR-S2-12
+- FR-S2-15
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-054
+- TSK-083
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

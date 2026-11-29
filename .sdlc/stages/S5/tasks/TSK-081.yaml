@@ -1,0 +1,25 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-081
+batch: P1
+description: SCR-27 Báo cáo thị trường và nguồn, SCR-28 Bảng BO và BRQ, SCR-29 Điểm mở và quyết định
+layer: frontend
+milestone: M1.6. Giai đoạn 1 trên web
+cmp: CMP-16
+frCodes:
+- FR-S1-03
+- FR-S1-07
+- FR-S1-10
+- FR-S1-12
+defCodes: []
+designRefs:
+- SCR-27
+- SCR-28
+- SCR-29
+dependsOn:
+- TSK-079
+- TSK-050
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

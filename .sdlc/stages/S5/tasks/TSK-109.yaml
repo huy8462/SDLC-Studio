@@ -1,0 +1,24 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-109
+batch: P2
+description: SCR-57 Kế hoạch kiểm thử, SCR-58 Bảng test case, SCR-59 Ma trận độ phủ
+layer: frontend
+milestone: M2.4. Thiết kế test của giai đoạn 6
+cmp: CMP-16
+frCodes:
+- FR-S6-01
+- FR-S6-06
+- FR-S6-18
+- FR-S6-19
+defCodes: []
+designRefs:
+- SCR-57
+- SCR-58
+- SCR-59
+dependsOn:
+- TSK-108
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

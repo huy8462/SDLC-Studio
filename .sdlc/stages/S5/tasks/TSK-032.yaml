@@ -1,0 +1,45 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-032
+batch: P0
+description: Kiểm thử giao diện của Pha 0 bằng Playwright và axe-core. Mục 10 của DDD tổng quan; NFR-17, NFR-18. Luồng theo `docs/UIUX/flows.yaml` của UC-1.1 đến 1.4, 2.1, 2.2, 2.4, 3.1, 7.1.
+layer: other
+milestone: M0.5. Bộ đề, hiệu năng, đóng Pha 0
+cmp: CMP-16
+frCodes:
+- FR-AIC-02
+- FR-DOC-03
+- FR-PRJ-01
+- FR-TRC-04
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-021
+- TSK-024
+- TSK-027
+steps:
+- order: 1
+  action: Dựng Playwright khởi động `sdlc serve` với `SDLC_HOME` tạm, repo mẫu và bộ nối Claude giả; viết luồng UC-1.1 đến UC-1.4
+  files:
+  - packages/web/e2e/playwright.config.ts
+  - packages/web/e2e/fixtures.ts
+  - packages/web/e2e/project.spec.ts
+  brCodes: []
+  verify: 4 luồng xanh trên Chromium
+- order: 2
+  action: Viết luồng UC-2.1, UC-2.2, UC-2.4, UC-3.1, UC-7.1 và phép kiểm axe-core trên từng SCR tìm theo `data-scr`
+  files:
+  - packages/web/e2e/document.spec.ts
+  - packages/web/e2e/connection.spec.ts
+  - packages/web/e2e/a11y.spec.ts
+  brCodes: []
+  verify: Cả 9 luồng xanh trên 3 trình duyệt; axe báo 0 vi phạm critical và serious
+- order: 3
+  action: Thêm bước kiểm thử giao diện vào CI trên Ubuntu và Windows
+  files:
+  - .github/workflows/ci.yml
+  brCodes: []
+  verify: CI xanh có báo cáo Playwright đính kèm
+doneCriteria: 9 luồng UC của Pha 0 chạy xanh trên Chromium, Firefox, Edge; 0 vi phạm axe mức nghiêm trọng trên 8 SCR của Pha 0 (SCR-01 đến 05, 07, 19, 20). Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

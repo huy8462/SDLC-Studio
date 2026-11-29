@@ -1,0 +1,41 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-102
+batch: P2
+description: Điểm cuối giai đoạn 4
+layer: api
+milestone: 'M2.3. Giai đoạn 4: quy chuẩn, luồng, prototype, ảnh chụp, khả năng truy cập'
+cmp: CMP-24
+frCodes:
+- FR-S4-01
+- FR-S4-02
+- FR-S4-03
+- FR-S4-04
+- FR-S4-06
+- FR-S4-07
+- FR-S4-08
+- FR-S4-09
+- FR-S4-10
+- FR-S4-11
+- FR-S4-12
+defCodes: []
+designRefs:
+- getDesignTokens
+- approveDesignTokens
+- listScreenFlows
+- listScreenDesigns
+- reviseScreen
+- captureScreens
+- listScreenshots
+- listA11yViolations
+- listDesignComments
+- addDesignComment
+- resolveDesignComment
+- importDesign
+dependsOn:
+- TSK-100
+- TSK-101
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

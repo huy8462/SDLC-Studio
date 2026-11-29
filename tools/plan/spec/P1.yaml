@@ -1,0 +1,83 @@
+# Nguồn của kế hoạch đợt P1 (Pha 1. Yêu cầu). Chưa có bước thực hiện: soạn khi mở đợt, sau khi Pha 0 đóng.
+batch: P1
+name: "Pha 1. Yêu cầu"
+weeks: 12
+approach: >-
+  Dựng bộ máy cổng trước vì mọi giai đoạn đều nộp vào cổng: trạng thái tài liệu và phiên bản, ma trận truy vết, khung CHK, nộp, ký.
+  Tiếp theo là bộ điều phối tác tử trên cây làm việc phụ, vì tác tử review của cổng và tác tử soạn của giai đoạn 1, 2 đều chạy qua nó.
+  Sau đó là xuất bản, song ngữ, gói miền và yêu cầu thay đổi. Hai gói giai đoạn 1 và 2 làm sau cùng, dùng lại toàn bộ khung của lõi.
+  Từ mốc M1.2, mỗi tài liệu của chính dự án SDLC-Studio được nộp vào cổng trên sản phẩm; từ M1.5, thay đổi tài liệu đã ký đi qua CR trên sản phẩm thay cho phiếu CR viết tay ở `docs/CR`.
+  Bước thực hiện của từng TSK được soạn khi mở đợt, dựa trên mã nguồn thực tế của Pha 0, và chủ sản phẩm duyệt kế hoạch của đợt trước khi giao TSK đầu tiên.
+buildOrder: [database, backend, integration, api, frontend, other]
+milestones:
+  - {id: M1.1, week: 8, name: "Trạng thái tài liệu, phiên bản, ma trận truy vết", demo: "So sánh hai phiên bản của SRS-05 theo mục; ma trận BO tới FR của dự án SDLC-Studio; tra cứu một mã ra tầng trên, tầng dưới"}
+  - {id: M1.2, week: 10, name: "Cổng và ký duyệt", demo: "Nộp bộ SRS vào cổng 2: CHK chặn khi có vi phạm; hết vi phạm thì ký trên web, hồ sơ ký nằm trong repo; `sdlc gate 2` chạy trong CI"}
+  - {id: M1.3, week: 11, name: "Tác tử soạn và review", demo: "Chạy một tác tử trên cây làm việc phụ, xem tiến độ trực tiếp, dừng giữa chừng mà repo không còn tệp dở; tác tử review gắn cờ cho lần nộp"}
+  - {id: M1.4, week: 13, name: "Xuất bản, song ngữ, gói miền", demo: "Xuất SRS-00 ra DOCX, HTML và bảng FR ra XLSX; dịch một tài liệu sang tiếng Anh theo bảng thuật ngữ; đổi ngôn ngữ giao diện"}
+  - {id: M1.5, week: 14, name: "Yêu cầu thay đổi và bộ đề đầy đủ", demo: "Tạo CR trên một BO: danh sách tác động, duyệt, cổng mở lại, ký lại, CR đóng; `sdlc eval` chấm theo cổng và CR mẫu"}
+  - {id: M1.6, week: 16, name: "Giai đoạn 1 trên web", demo: "Từ phiếu ý tưởng của dự án mẫu tới BRD qua cổng 1: hỏi đáp, nguồn và số liệu, điểm mở"}
+  - {id: M1.7, week: 18, name: "Giai đoạn 2 trên web, đóng Pha 1", demo: "Dự án mẫu có BRD và SRS qua cổng, truy vết BO tới FR đạt 100 %; có số liệu nền cho BO-02, BO-05, BO-06"}
+risks: >-
+  (1) Tác tử ghi ngoài phạm vi hoặc sai cấu trúc (rủi ro 6 của TSD): kiểm theo đơn vị nhỏ, loại đơn vị lỗi.
+  (2) Chất lượng DOCX (rủi ro 3 của TSD): ở M1.4 so bản xuất SRS của dự án mẫu với bản do bộ skill SRS sinh; không đạt thì mở ADR thay ADR-012.
+  (3) Lượng sử dụng gói thuê bao khi chạy tác tử soạn SRS theo từng mục: ghi lượng sử dụng từ lần chạy đầu (Open item 52) để ước lượng cho Pha 2.
+  (4) Ước lượng theo điểm chưa có số đo; tính lại sau khi đóng Pha 0.
+  Giả định: Pha 0 đã đóng; chủ sản phẩm chốt Open item 57 (mô hình mặc định) trước M1.3.
+deferred: []
+tasks:
+  - {key: p1-docstate, title: "Trạng thái thông tin, phiên bản M.n, bảng ghi nhận thay đổi, điểm mở", layer: backend, ms: M1.1, cmp: CMP-01, fr: [FR-DOC-07, FR-DOC-09], est: 2}
+  - {key: p1-docdiff, title: "So sánh hai phiên bản theo mục", layer: backend, ms: M1.1, cmp: CMP-01, fr: [FR-DOC-08], deps: [p1-docstate], est: 1.5}
+  - {key: p1-apidoc, title: "Điểm cuối phiên bản, so sánh, điểm mở", layer: api, ms: M1.1, cmp: CMP-01, ops: [listVersions, compareVersions, listOpenItems], ent: [OpenItem], deps: [p1-docdiff], est: 1}
+  - {key: p1-webdiff, title: "SCR-08 So sánh phiên bản", layer: frontend, ms: M1.1, cmp: CMP-16, fr: [FR-DOC-08], scr: [SCR-08], deps: [p1-apidoc], est: 1.5}
+  - {key: p1-matrix, title: "Ma trận truy vết theo tầng, mã lân cận, tìm mã", layer: backend, ms: M1.1, cmp: CMP-03, fr: [FR-TRC-06, FR-TRC-07], ent: [CodeNeighbors], est: 2}
+  - {key: p1-apitrace, title: "Điểm cuối ma trận, mã lân cận, tìm mã", layer: api, ms: M1.1, cmp: CMP-03, ops: [getTraceMatrix, getCodeNeighbors, searchCodes], deps: [p1-matrix], est: 1}
+  - {key: p1-webtrace, title: "SCR-13 Ma trận truy vết, SCR-14 Tra cứu theo mã", layer: frontend, ms: M1.1, cmp: CMP-16, fr: [FR-TRC-06, FR-TRC-07], scr: [SCR-13, SCR-14], deps: [p1-apitrace], est: 2.5}
+  - {key: p1-gatedata, title: "Hồ sơ cổng: lần nộp, kết quả CHK, review, hồ sơ ký, bản ghi trả lại", layer: database, ms: M1.2, cmp: CMP-04, fr: [FR-GAT-10, FR-GAT-11], ent: [Submission, SubmittedDoc, CheckResult, Review, Flag, Signoff, ReturnRecord, GateState, StageWorkspace], est: 2}
+  - {key: p1-chkframe, title: "Khung CHK tất định: sổ đăng ký, bước thu thập, chạy CHK", layer: backend, ms: M1.2, cmp: CMP-04, fr: [FR-GAT-03], deps: [p1-gatedata], est: 2}
+  - {key: p1-gatestate, title: "Hàm tính trạng thái tài liệu và cổng, mở giai đoạn, hiệu lực chữ ký", layer: backend, ms: M1.2, cmp: CMP-04, fr: [FR-DOC-04, FR-GAT-01, FR-GAT-02, FR-GAT-13, FR-GAT-16], deps: [p1-gatedata, p1-docstate], est: 3}
+  - {key: p1-chkcor, title: "11 kiểm tra CHK-COR dùng chung", layer: backend, ms: M1.2, cmp: CMP-04, fr: [FR-GAT-04], deps: [p1-chkframe, p1-matrix], est: 2.5}
+  - {key: p1-submit, title: "Nộp vào cổng: chạy CHK, tăng phiên bản, chặn trình ký", layer: backend, ms: M1.2, cmp: CMP-04, fr: [FR-GAT-04, FR-GAT-05, FR-DOC-07], deps: [p1-chkcor, p1-gatestate], est: 2}
+  - {key: p1-sign, title: "Ký duyệt, trả lại, xử lý điểm gắn cờ, hồ sơ ký, lịch sử", layer: backend, ms: M1.2, cmp: CMP-04, fr: ["FR-GAT-08..14"], deps: [p1-submit], est: 2.5}
+  - {key: p1-gatereport, title: "Tỷ lệ qua cổng lần đầu và tổng quan dự án có trạng thái cổng thật", layer: backend, ms: M1.2, cmp: CMP-11, fr: [FR-GAT-17], deps: [p1-sign], est: 1}
+  - {key: p1-apigate, title: "Điểm cuối nhóm cổng và không gian làm việc của giai đoạn", layer: api, ms: M1.2, cmp: CMP-04, ops: [getStageWorkspace, listGates, submitToGate, listSubmissions, getSubmission, approveSubmission, returnSubmission, resolveFlag, listSignoffs, getGateReport], deps: [p1-sign, p1-gatereport], est: 2}
+  - {key: p1-cligate, title: "Lệnh `sdlc gate` và `sdlc collect` (API-04)", layer: integration, ms: M1.2, cmp: CMP-17, fr: [FR-GAT-15], api: [API-04], deps: [p1-submit], est: 1}
+  - {key: p1-webstage, title: "SCR-06 Không gian làm việc của giai đoạn", layer: frontend, ms: M1.2, cmp: CMP-16, fr: [FR-GAT-02, FR-GAT-04], scr: [SCR-06], deps: [p1-apigate], est: 2}
+  - {key: p1-webgate, title: "SCR-10 Kết quả CHK, SCR-11 Ký duyệt, SCR-12 Lịch sử hồ sơ ký, SCR-18 Báo cáo cổng", layer: frontend, ms: M1.2, cmp: CMP-16, fr: [FR-GAT-05, FR-GAT-08, FR-GAT-09, FR-GAT-14, FR-GAT-17], scr: [SCR-10, SCR-11, SCR-12, SCR-18], deps: [p1-apigate], est: 4}
+  - {key: p1-rundata, title: "Bản ghi lần chạy tác tử, đơn vị, sự kiện, lượng sử dụng", layer: database, ms: M1.3, cmp: CMP-06, fr: [FR-AIC-07], ent: [AgentRun, RunUnit, RunEvent, AgentModelConfig], est: 1.5}
+  - {key: p1-worktree, title: "Cổng git: cây làm việc phụ của lần chạy", layer: integration, ms: M1.3, cmp: CMP-02, fr: [FR-AIC-05], est: 1.5}
+  - {key: p1-orchestrator, title: "Bộ điều phối tác tử: lập phiên, kiểm phạm vi ghi, commit từng đơn vị, dừng", layer: backend, ms: M1.3, cmp: CMP-06, fr: [FR-AIC-04, FR-AIC-05, FR-AIC-06, FR-AIC-07, FR-AIC-11], deps: [p1-rundata, p1-worktree, p1-gatestate], est: 4}
+  - {key: p1-apirun, title: "Điểm cuối tác tử, kênh đẩy sự kiện SSE, chọn mô hình theo tác tử", layer: api, ms: M1.3, cmp: CMP-06, ops: [startRun, listRuns, getRun, streamRunEvents, stopRun, saveAgentModels], deps: [p1-orchestrator], est: 2}
+  - {key: p1-webrun, title: "SCR-22 Tiến độ tác tử; chọn mô hình trên SCR-05, SCR-20", layer: frontend, ms: M1.3, cmp: CMP-16, fr: [FR-AIC-04, FR-AIC-06], scr: [SCR-22], deps: [p1-apirun], est: 2}
+  - {key: p1-review, title: "Tác tử review của cổng: phiên riêng, điểm gắn cờ", layer: backend, ms: M1.3, cmp: CMP-04, fr: [FR-GAT-06, FR-GAT-07], ops: [runReview, getReview], deps: [p1-orchestrator, p1-submit], est: 2}
+  - {key: p1-browser, title: "Tự động hóa trình duyệt: vẽ sơ đồ thành hình, `sdlc setup browsers`", layer: integration, ms: M1.4, cmp: CMP-19, fr: [FR-S2-11], est: 1.5}
+  - {key: p1-pubmodel, title: "Trình xuất bản: mô hình trung gian, HTML, trang đầu, nhãn Bản nháp", layer: backend, ms: M1.4, cmp: CMP-08, fr: [FR-PUB-01, FR-PUB-03, FR-PUB-04, FR-PUB-05], ent: [ExportFile], deps: [p1-gatestate], est: 2}
+  - {key: p1-pubdocx, title: "Xuất DOCX theo template của gói miền", layer: backend, ms: M1.4, cmp: CMP-08, fr: [FR-PUB-01, FR-PUB-04], deps: [p1-pubmodel, p1-browser], est: 3}
+  - {key: p1-pubxlsx, title: "Xuất bảng đặc tả và ma trận truy vết ra XLSX, HTML", layer: backend, ms: M1.4, cmp: CMP-08, fr: [FR-PUB-02, FR-TRC-08], deps: [p1-pubmodel, p1-matrix], est: 1.5}
+  - {key: p1-apipub, title: "Điểm cuối xuất bản", layer: api, ms: M1.4, cmp: CMP-08, ops: [createExport, listExports, downloadExport], deps: [p1-pubdocx, p1-pubxlsx], est: 1}
+  - {key: p1-webpub, title: "SCR-09 Xuất bản", layer: frontend, ms: M1.4, cmp: CMP-16, fr: [FR-PUB-01, FR-PUB-02], scr: [SCR-09], deps: [p1-apipub], est: 1.5}
+  - {key: p1-locale, title: "Song ngữ và gói miền: cặp bản gốc, bản dịch, dấu chưa cập nhật, nạp gói miền", layer: backend, ms: M1.4, cmp: CMP-09, fr: [FR-PUB-06, FR-PUB-07, FR-PUB-08], ent: [DomainPackInfo, GlossaryTerm], est: 2.5}
+  - {key: p1-translate, title: "Tác tử dịch nhận bảng thuật ngữ", layer: backend, ms: M1.4, cmp: CMP-09, fr: [FR-PUB-10], deps: [p1-locale, p1-orchestrator], est: 1.5}
+  - {key: p1-apilocale, title: "Điểm cuối ngôn ngữ giao diện, gói miền, trạng thái dịch", layer: api, ms: M1.4, cmp: CMP-09, ops: [setUiLanguage, listDomainPacks, getGlossary, getTranslationStatus, translateDocument], deps: [p1-translate], est: 1}
+  - {key: p1-weblocale, title: "SCR-21 Gói miền; chuyển ngôn ngữ và dấu chưa cập nhật trên SCR-07; ngôn ngữ giao diện", layer: frontend, ms: M1.4, cmp: CMP-16, fr: [FR-PUB-06, FR-PUB-07, FR-PUB-09], scr: [SCR-21], deps: [p1-apilocale], est: 2}
+  - {key: p1-crdata, title: "Yêu cầu thay đổi: tệp CR, danh sách tác động, quyết định", layer: database, ms: M1.5, cmp: CMP-10, fr: [FR-CHG-01], ent: [Cr, ImpactLine, CrDecision], est: 1}
+  - {key: p1-crimpact, title: "Lập danh sách tác động từ chuỗi truy vết hai chiều", layer: backend, ms: M1.5, cmp: CMP-10, fr: [FR-CHG-01, FR-CHG-02, FR-CHG-03], deps: [p1-crdata, p1-matrix], est: 2}
+  - {key: p1-crflow, title: "Duyệt, từ chối CR; mở lại cổng; ký lại; đóng CR", layer: backend, ms: M1.5, cmp: CMP-10, fr: ["FR-CHG-04..09"], deps: [p1-crimpact, p1-sign], est: 3}
+  - {key: p1-apicr, title: "Điểm cuối nhóm thay đổi", layer: api, ms: M1.5, cmp: CMP-10, ops: [listCrs, previewImpact, createCr, getCr, editImpact, approveCr, rejectCr], deps: [p1-crflow], est: 1.5}
+  - {key: p1-webcr, title: "SCR-15 Danh sách CR, SCR-16 Chi tiết CR", layer: frontend, ms: M1.5, cmp: CMP-16, fr: [FR-CHG-03, FR-CHG-04, FR-CHG-09], scr: [SCR-15, SCR-16], deps: [p1-apicr], est: 3}
+  - {key: p1-eval, title: "Bộ đề đầy đủ: chấm theo cổng và CR mẫu, lưu và so sánh kết quả", layer: backend, ms: M1.5, cmp: CMP-12, fr: [FR-EVL-02, FR-EVL-03], ops: [startEvalRun, getEvalRun], api: [API-05], deps: [p1-cligate, p1-crimpact], est: 2.5}
+  - {key: p1-webeval, title: "SCR-23 Bộ đề đánh giá", layer: frontend, ms: M1.5, cmp: CMP-16, fr: [FR-EVL-02, FR-EVL-03], scr: [SCR-23], deps: [p1-eval], est: 1.5}
+  - {key: p1-http, title: "Bộ gọi HTTP ra ngoài có danh sách đích cho phép (API-06)", layer: integration, ms: M1.6, cmp: CMP-20, fr: [FR-S1-06], api: [API-06], est: 1.5}
+  - {key: p1-s1data, title: "Giai đoạn 1: phiếu ý tưởng, câu hỏi, nguồn, số liệu, nhận định, điểm mở", layer: database, ms: M1.6, cmp: CMP-21, fr: [FR-S1-01, FR-S1-04], ent: [IdeaBrief, ClarifyQuestion, Source, LinkCheck, DataPoint, Claim], est: 2}
+  - {key: p1-s1rules, title: "Giai đoạn 1: quy tắc nguồn và số liệu, BO, BRQ, điểm mở, tách BRD, 10 kiểm tra CHK-S1", layer: backend, ms: M1.6, cmp: CMP-21, fr: [FR-S1-01, "FR-S1-04..07", "FR-S1-09..12", FR-S1-14, FR-S1-16], deps: [p1-s1data, p1-chkframe, p1-http], est: 3.5}
+  - {key: p1-s1agents, title: "Giai đoạn 1: skill hỏi làm rõ, nghiên cứu thị trường, soạn BRD, business case", layer: other, ms: M1.6, cmp: CMP-21, fr: [FR-S1-02, FR-S1-03, FR-S1-08, FR-S1-13, FR-S1-15], deps: [p1-orchestrator, p1-s1rules], est: 3}
+  - {key: p1-apis1, title: "Điểm cuối giai đoạn 1", layer: api, ms: M1.6, cmp: CMP-21, ops: [getIdeaBrief, saveIdeaBrief, uploadIdeaAttachment, listClarifyQuestions, answerClarifyQuestion, listSources, markSource, checkSourceLinks, completeMarketReview, decideOpenItem, splitBrd], deps: [p1-s1rules], est: 2}
+  - {key: p1-webs1a, title: "SCR-25 Phiếu ý tưởng, SCR-26 Hỏi đáp làm rõ", layer: frontend, ms: M1.6, cmp: CMP-16, fr: [FR-S1-01, FR-S1-02], scr: [SCR-25, SCR-26], deps: [p1-apis1, p1-webstage], est: 2}
+  - {key: p1-webs1b, title: "SCR-27 Báo cáo thị trường và nguồn, SCR-28 Bảng BO và BRQ, SCR-29 Điểm mở và quyết định", layer: frontend, ms: M1.6, cmp: CMP-16, fr: [FR-S1-03, FR-S1-07, FR-S1-10, FR-S1-12], scr: [SCR-27, SCR-28, SCR-29], deps: [p1-apis1, p1-webstage], est: 3.5}
+  - {key: p1-s2data, title: "Giai đoạn 2: đánh giá BRD, danh sách chức năng, ví dụ số, từ mơ hồ", layer: database, ms: M1.7, cmp: CMP-22, fr: [FR-S2-01, FR-S2-03], ent: [BrdReviewLine, FunctionItem, FunctionListApproval, NumericExample, VagueWordHit], est: 1.5}
+  - {key: p1-s2rules, title: "Giai đoạn 2: quy tắc FR, BR, NFR, SCR, API, ERR; tính lại ví dụ số; quét từ mơ hồ; 11 kiểm tra CHK-S2", layer: backend, ms: M1.7, cmp: CMP-22, fr: ["FR-S2-03..10", FR-S2-13, FR-S2-16], deps: [p1-s2data, p1-chkframe], est: 4}
+  - {key: p1-s2agents, title: "Giai đoạn 2: skill đánh giá BRD, soạn SRS theo mục, viết lại một mục", layer: other, ms: M1.7, cmp: CMP-22, fr: [FR-S2-01, FR-S2-02, FR-S2-12, FR-S2-15], deps: [p1-orchestrator, p1-s2rules], est: 3}
+  - {key: p1-apis2, title: "Điểm cuối giai đoạn 2", layer: api, ms: M1.7, cmp: CMP-22, ops: [getBrdReview, answerBrdReviewLine, createCrFromReviewLine, listFunctions, saveFunctions, approveFunctions, rewriteSection, scanVagueWords, recomputeExamples, renderDiagram], deps: [p1-s2rules, p1-apicr, p1-browser], est: 2}
+  - {key: p1-webs2a, title: "SCR-31 Đánh giá BRD và hỏi đáp, SCR-32 Phạm vi và danh sách chức năng", layer: frontend, ms: M1.7, cmp: CMP-16, fr: [FR-S2-01, FR-S2-02, FR-S2-03, FR-S2-16], scr: [SCR-31, SCR-32], deps: [p1-apis2, p1-webstage], est: 2.5}
+  - {key: p1-webs2b, title: "SCR-33 Bảng FR, BR, NFR; SCR-34 Màn hình và wireframe; SCR-35 Bảng API và mã lỗi; SCR-36 Sơ đồ; SCR-37 Từ mơ hồ và ví dụ số", layer: frontend, ms: M1.7, cmp: CMP-16, fr: [FR-S2-06, FR-S2-08, FR-S2-09, FR-S2-11, FR-S2-12, FR-S2-13], scr: [SCR-33, SCR-34, SCR-35, SCR-36, SCR-37], deps: [p1-apis2, p1-webstage], est: 4.5}
+  - {key: p1-e2e, title: "Kiểm thử giao diện của Pha 1 và kiểm tra khả năng truy cập", layer: other, ms: M1.7, cmp: CMP-16, fr: [FR-GAT-05, FR-CHG-05, FR-PUB-01, FR-AIC-06], deps: [p1-webgate, p1-webcr, p1-webpub, p1-webrun, p1-webs1b, p1-webs2b], est: 3}
+  - {key: p1-close, title: "Đóng Pha 1: dự án mẫu qua cổng 1 và 2, số liệu nền, tiêu chí chấp nhận 3 đến 6 và 8 đến 10 của SRS-00", layer: other, ms: M1.7, cmp: CMP-17, fr: [FR-GAT-13, FR-EVL-02], deps: [p1-e2e, p1-eval, p1-s1agents, p1-s2agents], est: 2.5}

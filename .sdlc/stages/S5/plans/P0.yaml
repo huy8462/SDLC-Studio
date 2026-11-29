@@ -1,0 +1,54 @@
+# WorkPlan theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py từ tools/plan/spec; không sửa tay.
+batch: P0
+frCodes:
+- FR-AIC-01
+- FR-AIC-02
+- FR-AIC-03
+- FR-AIC-10
+- FR-DOC-01
+- FR-DOC-02
+- FR-DOC-03
+- FR-DOC-05
+- FR-DOC-06
+- FR-EVL-01
+- FR-EVL-04
+- FR-PRJ-01
+- FR-PRJ-02
+- FR-PRJ-03
+- FR-PRJ-04
+- FR-PRJ-05
+- FR-PRJ-06
+- FR-PRJ-07
+- FR-PRJ-08
+- FR-PRJ-09
+- FR-S2-14
+- FR-TRC-01
+- FR-TRC-02
+- FR-TRC-03
+- FR-TRC-04
+- FR-TRC-05
+defCodes: []
+version: 1
+status: draft
+approach: 'Xây theo lát cắt dọc mỏng, mỗi tuần ra một bản chạy được trên máy Windows của chủ sản phẩm. Tuần đầu chỉ làm khung repo và ba phép thử rủi ro (chạy Claude Code theo thuê bao từ tiến trình Node, git và cây làm việc phụ trên Windows, kho bí mật của hệ điều hành); kết quả phép thử quyết định có phải mở CR trên TSD trước khi viết tiếp hay không. Sau đó đi từ trong ra ngoài: lõi tài liệu và truy vết chạy bằng dòng lệnh trước (không cần máy chủ, NFR-19), rồi máy chủ web và dự án, rồi xem và sửa tài liệu trên web, kết nối Claude, cuối cùng là bộ đề đánh giá và đo hiệu năng. Từ mốc M0.2, repo SDLC-Studio là dự án mẫu: lệnh `sdlc check` chạy trên chính bộ BRD, SRS, TSD, DDD đã ký. Mỗi TSK làm trên nhánh `tsk/<mã>`, do Claude Code viết theo các bước dưới đây, chủ sản phẩm nhận và gộp.'
+buildOrder:
+- other
+- integration
+- database
+- backend
+- api
+- frontend
+milestones:
+- M0.1. Khung repo và phép thử rủi ro
+- M0.2. Lõi tài liệu và truy vết qua dòng lệnh
+- M0.3. Máy chủ web và dự án
+- M0.4. Tài liệu trên web và kết nối Claude
+- M0.5. Bộ đề, hiệu năng, đóng Pha 0
+risks: '(1) Claude Code đổi tham số hoặc định dạng luồng JSON: cô lập ở `packages/core/claude/cli-flags.ts`, TSK-003 ghi lại luồng thật làm dữ liệu phát lại. (2) Điều khoản thuê bao: chỉ chạy tệp `claude` nguyên bản do chủ sản phẩm tự đăng nhập (ADR-006); nếu phép thử TSK-003 không chạy được bằng thuê bao thì Pha 0 tiếp tục bằng khóa API và mở CR. (3) Đường dẫn dài và hoa thường trên Windows: TSK-004 thử trước; CI chạy trên Windows. (4) Ước lượng 56,5 điểm, 6 tuần là phỏng đoán khi chưa có số đo; sau M0.2 tính lại theo tốc độ thực và mở bản sửa đổi kế hoạch nếu lệch hơn 1 tuần. Giả định: chủ sản phẩm làm toàn thời gian (khoảng 10 điểm mỗi tuần, 1 điểm là nửa ngày giao việc cho Claude Code, rà và nhận); làm bán thời gian thì số tuần gấp đôi; máy có Node.js 24, git 2.40 trở lên, Claude Code 2 trở lên; giấy phép Apache-2.0 và tên gói npm (Open item 16, 55) chốt trước M0.1.'
+baselineCommit: 3133ff847ca9b4f9f32883563b865b46aeaae359
+deferred:
+- ref: GateState
+  reason: Pha 0 chỉ khai báo kiểu và trả trạng thái Chưa mở cho 8 cổng trên SCR-04; quy tắc tính trạng thái cổng thuộc FR-GAT-01 của Pha 1
+- ref: AgentModelConfig
+  reason: Nằm trong Project nhưng chỉ được ghi qua saveAgentModels (FR-AIC-04) của Pha 1; Pha 0 lưu danh sách rỗng
+revisions: []

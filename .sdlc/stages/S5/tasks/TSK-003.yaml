@@ -1,0 +1,46 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-003
+batch: P0
+description: 'Phép thử 1: chạy Claude Code theo thuê bao từ tiến trình Node. Rủi ro 1, 2 ở mục 13 của TSD. Kết quả là báo cáo ở `tools/spikes/claude/REPORT.md`; nếu không đạt thì dừng và mở CR trên ADR-006, ADR-007.'
+layer: integration
+milestone: M0.1. Khung repo và phép thử rủi ro
+cmp: CMP-07
+frCodes:
+- FR-AIC-01
+- FR-AIC-02
+defCodes: []
+designRefs:
+- API-01
+dependsOn:
+- TSK-001
+steps:
+- order: 1
+  action: Viết tập lệnh chạy `claude -p --output-format stream-json --verbose` bằng execa trên Windows với môi trường không có `ANTHROPIC_API_KEY`, đưa chỉ dẫn qua đầu vào chuẩn, đọc từng dòng JSON
+  files:
+  - tools/spikes/claude/run-session.mjs
+  brCodes: []
+  verify: 'Trên máy chủ sản phẩm đã đăng nhập thuê bao: tập lệnh in các sự kiện và kết thúc với mã 0'
+- order: 2
+  action: Chạy lại với `--allowedTools`, `--permission-mode acceptEdits`, `--add-dir`, `--append-system-prompt-file` trong một thư mục tạm là repo git, yêu cầu ghi một tệp; ghi luồng JSON thật vào tệp dữ liệu phát lại
+  files:
+  - tools/spikes/claude/run-session.mjs
+  - packages/core/claude/__fixtures__/session-write-file.jsonl
+  brCodes: []
+  verify: Tệp được ghi đúng thư mục; tệp dữ liệu phát lại có dòng công cụ ghi tệp, dòng số token và dòng kết quả cuối
+- order: 3
+  action: 'Thử ba tình huống lỗi: chưa đăng nhập, tên mô hình sai, dừng tiến trình giữa chừng; ghi lại mã thoát và dòng JSON nhận được'
+  files:
+  - packages/core/claude/__fixtures__/session-auth-failed.jsonl
+  - packages/core/claude/__fixtures__/session-stopped.jsonl
+  brCodes: []
+  verify: Mỗi tình huống có một tệp dữ liệu và một dòng mô tả dấu hiệu nhận biết trong báo cáo
+- order: 4
+  action: Chạy lại phiên tối thiểu bằng khóa API truyền qua biến môi trường của tiến trình con; viết báo cáo kết luận và so với bảng tham số ở mục 5.7 của DDD-00
+  files:
+  - tools/spikes/claude/REPORT.md
+  brCodes: []
+  verify: Báo cáo có bảng đối chiếu tham số dự kiến và tham số thực tế; chủ sản phẩm đọc và xác nhận kết luận
+doneCriteria: 'Báo cáo ghi rõ với từng cách kết nối: chạy được hay không, lệnh đã dùng, phiên bản Claude Code, thời gian một phiên tối thiểu, cách nhận biết chưa đăng nhập và hết hạn mức. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: new
+returnCount: 0

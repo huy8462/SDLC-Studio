@@ -1,0 +1,45 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-013
+batch: P0
+description: Cấu hình bản cài đặt, kho bí mật, `sdlc doctor`. Mục 2.3 của DDD tổng quan; mục 5.13 của DDD-00; ADR-013.
+layer: database
+milestone: M0.3. Máy chủ web và dự án
+cmp: CMP-13
+frCodes:
+- FR-AIC-03
+- FR-PRJ-08
+defCodes: []
+designRefs:
+- InstallConfig
+- ProjectRef
+dependsOn:
+- TSK-005
+- TSK-004
+steps:
+- order: 1
+  action: Khai báo `InstallConfig`, `ProjectRef`; viết hàm đọc, ghi `config.yaml` có khóa tệp; xác định thư mục dữ liệu theo hệ điều hành và biến `SDLC_HOME`
+  files:
+  - packages/core/install/config.ts
+  - packages/core/install/paths.ts
+  - packages/core/install/config.test.ts
+  brCodes: []
+  verify: 'Test với `SDLC_HOME` trỏ tới thư mục tạm: tạo, đọc lại đúng; hai tiến trình ghi đồng thời không làm hỏng tệp'
+- order: 2
+  action: Viết giao diện `SecretStore` (`get`, `set`, `delete`) với bản thực hiện bằng `@napi-rs/keyring` và bản trong bộ nhớ cho kiểm thử
+  files:
+  - packages/core/install/secret-store.ts
+  - packages/core/install/secret-store.test.ts
+  brCodes: []
+  verify: Test bằng bản trong bộ nhớ đạt; kho bí mật không dùng được trả SYS-07, không rơi về lưu tệp
+- order: 3
+  action: Viết `runDoctor()` và lệnh `sdlc doctor` kiểm phiên bản và quyền theo mục 5.13
+  files:
+  - packages/core/install/doctor.ts
+  - packages/cli/src/commands/doctor.ts
+  - packages/core/install/doctor.test.ts
+  brCodes: []
+  verify: 'Trên máy chủ sản phẩm: mọi dòng bắt buộc đạt; test với git giả phiên bản 2.30 báo không đạt'
+doneCriteria: '`sdlc doctor` in bảng kiểm Node.js, git, Claude Code, quyền ghi thư mục dữ liệu, kho bí mật trên máy chủ sản phẩm. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: new
+returnCount: 0

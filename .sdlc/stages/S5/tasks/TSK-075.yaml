@@ -1,0 +1,18 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-075
+batch: P1
+description: Bộ gọi HTTP ra ngoài có danh sách đích cho phép (API-06)
+layer: integration
+milestone: M1.6. Giai đoạn 1 trên web
+cmp: CMP-20
+frCodes:
+- FR-S1-06
+defCodes: []
+designRefs:
+- API-06
+dependsOn: []
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

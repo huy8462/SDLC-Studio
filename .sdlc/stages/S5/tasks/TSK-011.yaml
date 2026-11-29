@@ -1,0 +1,39 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-011
+batch: P0
+description: Lệnh `sdlc check` (API-03). Mục 5.17 của DDD-00; hợp đồng API-03 trong integrations.yaml; NFR-04, NFR-19.
+layer: integration
+milestone: M0.2. Lõi tài liệu và truy vết qua dòng lệnh
+cmp: CMP-17
+frCodes:
+- FR-TRC-04
+defCodes: []
+designRefs:
+- API-03
+dependsOn:
+- TSK-010
+steps:
+- order: 1
+  action: Viết lệnh `sdlc check [repo] [--format table|json] [--commit c]` gọi `checkTrace`; mã thoát theo integrations.yaml
+  files:
+  - packages/cli/src/commands/check.ts
+  - packages/cli/src/commands/check.test.ts
+  brCodes: []
+  verify: 'Test chạy tệp lệnh trên dự án mẫu cài 3 lỗi: mã thoát 1, đầu ra có 3 dòng vi phạm; dự án sạch: mã thoát 0'
+- order: 2
+  action: Viết bộ in bảng cho dòng lệnh và đầu ra JSON có khóa sắp theo thứ tự cố định
+  files:
+  - packages/cli/src/output.ts
+  - packages/cli/src/output.test.ts
+  brCodes: []
+  verify: Đầu ra JSON của hai lần chạy giống từng byte
+- order: 3
+  action: Thêm bước CI chạy `sdlc check` trên dự án mẫu ở hai tình huống đạt và không đạt (cách kiểm chứng của NFR-04)
+  files:
+  - .github/workflows/ci.yml
+  brCodes: []
+  verify: CI xanh; nhật ký của bước có mã thoát 0 và 1 đúng tình huống
+doneCriteria: '`sdlc check <repo>` chạy khi không có máy chủ web và không có `config.yaml`; mã thoát 0 khi không có vi phạm, 1 khi có. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: new
+returnCount: 0

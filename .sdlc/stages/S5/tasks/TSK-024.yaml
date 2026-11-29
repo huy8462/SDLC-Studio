@@ -1,0 +1,42 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-024
+batch: P0
+description: SCR-07 Sửa mục, cấp mã, bỏ mục, số vi phạm truy vết. Prototype SCR-07 các trạng thái sửa và lỗi; sơ đồ tuần tự UC-2.2, UC-2.4.
+layer: frontend
+milestone: M0.4. Tài liệu trên web và kết nối Claude
+cmp: CMP-16
+frCodes:
+- FR-DOC-03
+- FR-DOC-05
+- FR-DOC-06
+- FR-TRC-05
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-023
+steps:
+- order: 1
+  action: 'Thêm chế độ sửa một mục: ô văn bản Markdown kèm xem trước, nút Lưu gửi `baseHash`; xử lý 409 ERR-DOC-02 không mất nội dung đang gõ'
+  files:
+  - packages/web/src/screens/SectionEditor.tsx
+  - packages/web/src/screens/SectionEditor.test.tsx
+  brCodes: []
+  verify: 'Test: nhận 409 thì ô văn bản giữ nguyên nội dung và hiện thông báo ERR-DOC-02'
+- order: 2
+  action: Thêm nút cấp mã (chèn mã kế tiếp vào vị trí con trỏ) và thao tác bỏ mục có mã kèm ô lý do bắt buộc (ERR-DOC-04)
+  files:
+  - packages/web/src/screens/SectionEditor.tsx
+  - packages/web/src/components/RetireDialog.tsx
+  brCodes: []
+  verify: 'Bỏ một mục không nhập lý do: nút xác nhận bị khóa; nhập lý do: mục hiện ghi chú ''Không áp dụng'''
+- order: 3
+  action: Hiện số vi phạm truy vết theo 4 loại ở đầu SCR-07 sau mỗi lần lưu, bấm vào mở danh sách vi phạm kèm liên kết tới mục và dòng
+  files:
+  - packages/web/src/components/TraceBadge.tsx
+  - packages/web/src/components/ViolationList.tsx
+  brCodes: []
+  verify: 'Thêm một tham chiếu tới mã không tồn tại rồi lưu: số của loại đó tăng 1; bấm vào tới đúng mục'
+doneCriteria: Sửa một mục trên web tạo đúng 1 commit; số vi phạm theo loại cập nhật sau mỗi lần lưu; xung đột hiện ERR-DOC-02 và giữ nội dung đang gõ. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

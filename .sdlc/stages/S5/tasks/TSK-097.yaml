@@ -1,0 +1,19 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-097
+batch: P2
+description: 'Tự động hóa trình duyệt đầy đủ: mở trang, chạy bước, chụp ảnh, axe-core (API-07)'
+layer: integration
+milestone: 'M2.3. Giai đoạn 4: quy chuẩn, luồng, prototype, ảnh chụp, khả năng truy cập'
+cmp: CMP-19
+frCodes:
+- FR-S4-07
+- FR-S4-08
+defCodes: []
+designRefs:
+- API-07
+dependsOn: []
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

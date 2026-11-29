@@ -1,0 +1,24 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-036
+batch: P1
+description: Điểm cuối phiên bản, so sánh, điểm mở
+layer: api
+milestone: M1.1. Trạng thái tài liệu, phiên bản, ma trận truy vết
+cmp: CMP-01
+frCodes:
+- FR-DOC-07
+- FR-DOC-08
+- FR-DOC-09
+defCodes: []
+designRefs:
+- OpenItem
+- listVersions
+- compareVersions
+- listOpenItems
+dependsOn:
+- TSK-035
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

@@ -1,0 +1,19 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-044
+batch: P1
+description: 11 kiểm tra CHK-COR dùng chung
+layer: backend
+milestone: M1.2. Cổng và ký duyệt
+cmp: CMP-04
+frCodes:
+- FR-GAT-04
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-042
+- TSK-038
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

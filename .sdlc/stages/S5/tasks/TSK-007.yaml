@@ -1,0 +1,49 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-007
+batch: P0
+description: 'Kho tài liệu: đọc tệp nguồn thành mô hình tài liệu theo mục. Mục 3 của DDD tổng quan (định dạng tệp nguồn, thuật toán đọc tệp ở 3.9); mục 5.1 của DDD-00.'
+layer: database
+milestone: M0.2. Lõi tài liệu và truy vết qua dòng lệnh
+cmp: CMP-01
+frCodes:
+- FR-DOC-01
+- FR-DOC-02
+defCodes: []
+designRefs:
+- Document
+- Section
+dependsOn:
+- TSK-005
+steps:
+- order: 1
+  action: Khai báo kiểu `Document`, `Section` đúng bảng thuộc tính của DDD-00 mục 3.2 và sổ loại tài liệu, thư mục của từng giai đoạn
+  files:
+  - packages/core/docstore/model.ts
+  - packages/core/docstore/doc-types.ts
+  brCodes: []
+  verify: '`tsc` đạt; test so tên thuộc tính của hai kiểu với lược đồ `Document`, `Section` trong openapi.yaml'
+- order: 2
+  action: 'Viết `parseDocument`: phần đầu YAML, cây mục theo tiêu đề, chỉ thị `<!-- sdlc:... -->`, bảng khai báo mã, khối mermaid, vị trí dòng của từng mục; dùng unified, remark-parse, remark-gfm'
+  files:
+  - packages/core/docstore/parse.ts
+  - packages/core/docstore/directives.ts
+  - packages/core/docstore/parse.test.ts
+  brCodes: []
+  verify: Test trên 6 tệp mẫu (đúng, thiếu phần đầu YAML, chỉ thị sai, bảng lệch cột, mục lồng 4 cấp, tệp rỗng) cho đúng cây mục hoặc ERR-TRC-01 kèm tên tệp
+- order: 3
+  action: Viết `listDocuments(commit, stage)` và `loadDocument(docId, commit, language)` đọc qua cổng git, tính mã băm từng mục để chống ghi đè
+  files:
+  - packages/core/docstore/store.ts
+  - packages/core/docstore/store.test.ts
+  brCodes: []
+  verify: 'Test tích hợp với repo tạm: liệt kê đúng tài liệu theo thư mục giai đoạn; mã băm mục không đổi khi mục khác đổi'
+- order: 4
+  action: Chạy `parseDocument` trên toàn bộ `docs/` của repo SDLC-Studio trong một test dùng dữ liệu thật của repo
+  files:
+  - packages/core/docstore/self-docs.test.ts
+  brCodes: []
+  verify: Test đạt, hoặc danh sách tệp không đọc được được ghi lại để TSK-012 xử lý bằng `sdlc migrate`
+doneCriteria: '`parseDocument` đọc được 100 % tệp `.md` hiện có trong `docs/` của repo SDLC-Studio mà không trả ERR-TRC-01. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: new
+returnCount: 0

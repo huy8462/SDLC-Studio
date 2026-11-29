@@ -1,0 +1,39 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-004
+batch: P0
+description: 'Phép thử 2 và 3: git, cây làm việc phụ, kho bí mật trên Windows. Rủi ro 5 ở mục 13 của TSD; ADR-005, ADR-013, ADR-018.'
+layer: integration
+milestone: M0.1. Khung repo và phép thử rủi ro
+cmp: CMP-02
+frCodes:
+- FR-AIC-03
+- FR-DOC-03
+defCodes: []
+designRefs:
+- API-02
+dependsOn:
+- TSK-001
+steps:
+- order: 1
+  action: Viết tập lệnh tạo repo tạm trong thư mục có dấu tiếng Việt và khoảng trắng, tạo 20 cây làm việc phụ dưới `%APPDATA%`, commit bằng tác giả tùy ý, gỡ cây làm việc phụ
+  files:
+  - tools/spikes/windows/worktree.mjs
+  brCodes: []
+  verify: Chạy trên máy chủ sản phẩm (thư mục `C:\SDLC Studio`) không lỗi; không còn thư mục rác sau khi gỡ
+- order: 2
+  action: Thử khóa ghi bằng tệp tạo với cờ độc quyền và ghi nguyên tử bằng đổi tên đè khi tệp đang mở ở trình soạn thảo
+  files:
+  - tools/spikes/windows/lock-rename.mjs
+  brCodes: []
+  verify: 'Hai tiến trình cùng lấy khóa: đúng một tiến trình thắng; đổi tên đè không để lại tệp tạm'
+- order: 3
+  action: Thử `@napi-rs/keyring` ghi, đọc, xóa một mục trong Windows Credential Manager; viết báo cáo
+  files:
+  - tools/spikes/windows/keyring.mjs
+  - tools/spikes/windows/REPORT.md
+  brCodes: []
+  verify: Ba thao tác đạt; báo cáo ghi kết luận cho ba phép thử
+doneCriteria: 'Báo cáo `tools/spikes/windows/REPORT.md` kết luận về: độ dài đường dẫn tối đa an toàn, cách đặt thư mục cây làm việc phụ, kho bí mật dùng được trên máy chủ sản phẩm. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: new
+returnCount: 0

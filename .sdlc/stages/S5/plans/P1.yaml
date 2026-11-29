@@ -1,0 +1,107 @@
+# WorkPlan theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py từ tools/plan/spec; không sửa tay.
+batch: P1
+frCodes:
+- FR-AIC-04
+- FR-AIC-05
+- FR-AIC-06
+- FR-AIC-07
+- FR-AIC-11
+- FR-CHG-01
+- FR-CHG-02
+- FR-CHG-03
+- FR-CHG-04
+- FR-CHG-05
+- FR-CHG-06
+- FR-CHG-07
+- FR-CHG-08
+- FR-CHG-09
+- FR-DOC-04
+- FR-DOC-07
+- FR-DOC-08
+- FR-DOC-09
+- FR-EVL-02
+- FR-EVL-03
+- FR-GAT-01
+- FR-GAT-02
+- FR-GAT-03
+- FR-GAT-04
+- FR-GAT-05
+- FR-GAT-06
+- FR-GAT-07
+- FR-GAT-08
+- FR-GAT-09
+- FR-GAT-10
+- FR-GAT-11
+- FR-GAT-12
+- FR-GAT-13
+- FR-GAT-14
+- FR-GAT-15
+- FR-GAT-16
+- FR-GAT-17
+- FR-PUB-01
+- FR-PUB-02
+- FR-PUB-03
+- FR-PUB-04
+- FR-PUB-05
+- FR-PUB-06
+- FR-PUB-07
+- FR-PUB-08
+- FR-PUB-09
+- FR-PUB-10
+- FR-S1-01
+- FR-S1-02
+- FR-S1-03
+- FR-S1-04
+- FR-S1-05
+- FR-S1-06
+- FR-S1-07
+- FR-S1-08
+- FR-S1-09
+- FR-S1-10
+- FR-S1-11
+- FR-S1-12
+- FR-S1-13
+- FR-S1-14
+- FR-S1-15
+- FR-S1-16
+- FR-S2-01
+- FR-S2-02
+- FR-S2-03
+- FR-S2-04
+- FR-S2-05
+- FR-S2-06
+- FR-S2-07
+- FR-S2-08
+- FR-S2-09
+- FR-S2-10
+- FR-S2-11
+- FR-S2-12
+- FR-S2-13
+- FR-S2-15
+- FR-S2-16
+- FR-TRC-06
+- FR-TRC-07
+- FR-TRC-08
+defCodes: []
+version: 1
+status: draft
+approach: 'Dựng bộ máy cổng trước vì mọi giai đoạn đều nộp vào cổng: trạng thái tài liệu và phiên bản, ma trận truy vết, khung CHK, nộp, ký. Tiếp theo là bộ điều phối tác tử trên cây làm việc phụ, vì tác tử review của cổng và tác tử soạn của giai đoạn 1, 2 đều chạy qua nó. Sau đó là xuất bản, song ngữ, gói miền và yêu cầu thay đổi. Hai gói giai đoạn 1 và 2 làm sau cùng, dùng lại toàn bộ khung của lõi. Từ mốc M1.2, mỗi tài liệu của chính dự án SDLC-Studio được nộp vào cổng trên sản phẩm; từ M1.5, thay đổi tài liệu đã ký đi qua CR trên sản phẩm thay cho phiếu CR viết tay ở `docs/CR`. Bước thực hiện của từng TSK được soạn khi mở đợt, dựa trên mã nguồn thực tế của Pha 0, và chủ sản phẩm duyệt kế hoạch của đợt trước khi giao TSK đầu tiên.'
+buildOrder:
+- database
+- backend
+- integration
+- api
+- frontend
+- other
+milestones:
+- M1.1. Trạng thái tài liệu, phiên bản, ma trận truy vết
+- M1.2. Cổng và ký duyệt
+- M1.3. Tác tử soạn và review
+- M1.4. Xuất bản, song ngữ, gói miền
+- M1.5. Yêu cầu thay đổi và bộ đề đầy đủ
+- M1.6. Giai đoạn 1 trên web
+- M1.7. Giai đoạn 2 trên web, đóng Pha 1
+risks: '(1) Tác tử ghi ngoài phạm vi hoặc sai cấu trúc (rủi ro 6 của TSD): kiểm theo đơn vị nhỏ, loại đơn vị lỗi. (2) Chất lượng DOCX (rủi ro 3 của TSD): ở M1.4 so bản xuất SRS của dự án mẫu với bản do bộ skill SRS sinh; không đạt thì mở ADR thay ADR-012. (3) Lượng sử dụng gói thuê bao khi chạy tác tử soạn SRS theo từng mục: ghi lượng sử dụng từ lần chạy đầu (Open item 52) để ước lượng cho Pha 2. (4) Ước lượng theo điểm chưa có số đo; tính lại sau khi đóng Pha 0. Giả định: Pha 0 đã đóng; chủ sản phẩm chốt Open item 57 (mô hình mặc định) trước M1.3.'
+baselineCommit: 3133ff847ca9b4f9f32883563b865b46aeaae359
+deferred: []
+revisions: []

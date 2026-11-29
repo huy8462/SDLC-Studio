@@ -1,0 +1,26 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-051
+batch: P1
+description: SCR-10 Kết quả CHK, SCR-11 Ký duyệt, SCR-12 Lịch sử hồ sơ ký, SCR-18 Báo cáo cổng
+layer: frontend
+milestone: M1.2. Cổng và ký duyệt
+cmp: CMP-16
+frCodes:
+- FR-GAT-05
+- FR-GAT-08
+- FR-GAT-09
+- FR-GAT-14
+- FR-GAT-17
+defCodes: []
+designRefs:
+- SCR-10
+- SCR-11
+- SCR-12
+- SCR-18
+dependsOn:
+- TSK-048
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

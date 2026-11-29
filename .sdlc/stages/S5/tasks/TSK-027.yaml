@@ -1,0 +1,29 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-027
+batch: P0
+description: SCR-20 Kết nối Claude. Bảng trường mục 7.2 của SRS-00; prototype SCR-20. Phần chọn mô hình cho từng tác tử (FR-AIC-04) và bảng đơn giá dùng cho báo cáo thuộc Pha 1 và Pha 3.
+layer: frontend
+milestone: M0.4. Tài liệu trên web và kết nối Claude
+cmp: CMP-16
+frCodes:
+- FR-AIC-01
+- FR-AIC-02
+- FR-AIC-03
+defCodes: []
+designRefs:
+- SCR-20
+dependsOn:
+- TSK-019
+- TSK-026
+steps:
+- order: 1
+  action: 'Làm biểu mẫu SCR-20: chọn cách kết nối, ô khóa API (chỉ nhập, không hiện lại), danh sách mô hình, nút ''Kiểm tra'', hướng dẫn tự đăng nhập thuê bao bằng Claude Code'
+  files:
+  - packages/web/src/screens/ClaudeConnection.tsx
+  - packages/web/src/screens/ClaudeConnection.test.tsx
+  brCodes: []
+  verify: 'Test: sau khi lưu, ô khóa hiện `••••` kèm 4 ký tự cuối; kết quả kiểm tra hiện đúng thông báo của ERR-AIC-01, 02, 03, 05'
+doneCriteria: Lưu và kiểm tra kết nối bằng cả hai cách trên web; ô khóa API sau khi lưu chỉ hiện 4 ký tự cuối. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

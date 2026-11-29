@@ -1,0 +1,17 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-058
+batch: P1
+description: 'Tự động hóa trình duyệt: vẽ sơ đồ thành hình, `sdlc setup browsers`'
+layer: integration
+milestone: M1.4. Xuất bản, song ngữ, gói miền
+cmp: CMP-19
+frCodes:
+- FR-S2-11
+defCodes: []
+designRefs: []
+dependsOn: []
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

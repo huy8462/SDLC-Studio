@@ -1,0 +1,22 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-089
+batch: P1
+description: 'Đóng Pha 1: dự án mẫu qua cổng 1 và 2, số liệu nền, tiêu chí chấp nhận 3 đến 6 và 8 đến 10 của SRS-00'
+layer: other
+milestone: M1.7. Giai đoạn 2 trên web, đóng Pha 1
+cmp: CMP-17
+frCodes:
+- FR-EVL-02
+- FR-GAT-13
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-088
+- TSK-073
+- TSK-078
+- TSK-084
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

@@ -1,0 +1,22 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-057
+batch: P1
+description: 'Tác tử review của cổng: phiên riêng, điểm gắn cờ'
+layer: backend
+milestone: M1.3. Tác tử soạn và review
+cmp: CMP-04
+frCodes:
+- FR-GAT-06
+- FR-GAT-07
+defCodes: []
+designRefs:
+- runReview
+- getReview
+dependsOn:
+- TSK-054
+- TSK-045
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

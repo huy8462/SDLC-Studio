@@ -1,0 +1,29 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-087
+batch: P1
+description: SCR-33 Bảng FR, BR, NFR; SCR-34 Màn hình và wireframe; SCR-35 Bảng API và mã lỗi; SCR-36 Sơ đồ; SCR-37 Từ mơ hồ và ví dụ số
+layer: frontend
+milestone: M1.7. Giai đoạn 2 trên web, đóng Pha 1
+cmp: CMP-16
+frCodes:
+- FR-S2-06
+- FR-S2-08
+- FR-S2-09
+- FR-S2-11
+- FR-S2-12
+- FR-S2-13
+defCodes: []
+designRefs:
+- SCR-33
+- SCR-34
+- SCR-35
+- SCR-36
+- SCR-37
+dependsOn:
+- TSK-085
+- TSK-050
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

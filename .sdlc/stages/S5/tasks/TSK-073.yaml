@@ -1,0 +1,23 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-073
+batch: P1
+description: 'Bộ đề đầy đủ: chấm theo cổng và CR mẫu, lưu và so sánh kết quả'
+layer: backend
+milestone: M1.5. Yêu cầu thay đổi và bộ đề đầy đủ
+cmp: CMP-12
+frCodes:
+- FR-EVL-02
+- FR-EVL-03
+defCodes: []
+designRefs:
+- startEvalRun
+- getEvalRun
+- API-05
+dependsOn:
+- TSK-049
+- TSK-069
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

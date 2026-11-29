@@ -1,0 +1,21 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-045
+batch: P1
+description: 'Nộp vào cổng: chạy CHK, tăng phiên bản, chặn trình ký'
+layer: backend
+milestone: M1.2. Cổng và ký duyệt
+cmp: CMP-04
+frCodes:
+- FR-DOC-07
+- FR-GAT-04
+- FR-GAT-05
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-044
+- TSK-043
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

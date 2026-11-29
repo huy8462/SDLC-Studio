@@ -1,0 +1,27 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-041
+batch: P1
+description: 'Hồ sơ cổng: lần nộp, kết quả CHK, review, hồ sơ ký, bản ghi trả lại'
+layer: database
+milestone: M1.2. Cổng và ký duyệt
+cmp: CMP-04
+frCodes:
+- FR-GAT-10
+- FR-GAT-11
+defCodes: []
+designRefs:
+- Submission
+- SubmittedDoc
+- CheckResult
+- Review
+- Flag
+- Signoff
+- ReturnRecord
+- GateState
+- StageWorkspace
+dependsOn: []
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

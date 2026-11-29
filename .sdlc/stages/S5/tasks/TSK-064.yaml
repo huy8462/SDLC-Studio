@@ -1,0 +1,21 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-064
+batch: P1
+description: 'Song ngữ và gói miền: cặp bản gốc, bản dịch, dấu chưa cập nhật, nạp gói miền'
+layer: backend
+milestone: M1.4. Xuất bản, song ngữ, gói miền
+cmp: CMP-09
+frCodes:
+- FR-PUB-06
+- FR-PUB-07
+- FR-PUB-08
+defCodes: []
+designRefs:
+- DomainPackInfo
+- GlossaryTerm
+dependsOn: []
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

@@ -1,0 +1,20 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-056
+batch: P1
+description: SCR-22 Tiến độ tác tử; chọn mô hình trên SCR-05, SCR-20
+layer: frontend
+milestone: M1.3. Tác tử soạn và review
+cmp: CMP-16
+frCodes:
+- FR-AIC-04
+- FR-AIC-06
+defCodes: []
+designRefs:
+- SCR-22
+dependsOn:
+- TSK-055
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

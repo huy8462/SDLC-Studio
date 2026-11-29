@@ -1,0 +1,24 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-086
+batch: P1
+description: SCR-31 Đánh giá BRD và hỏi đáp, SCR-32 Phạm vi và danh sách chức năng
+layer: frontend
+milestone: M1.7. Giai đoạn 2 trên web, đóng Pha 1
+cmp: CMP-16
+frCodes:
+- FR-S2-01
+- FR-S2-02
+- FR-S2-03
+- FR-S2-16
+defCodes: []
+designRefs:
+- SCR-31
+- SCR-32
+dependsOn:
+- TSK-085
+- TSK-050
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

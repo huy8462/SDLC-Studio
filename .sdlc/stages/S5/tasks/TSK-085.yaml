@@ -1,0 +1,37 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-085
+batch: P1
+description: Điểm cuối giai đoạn 2
+layer: api
+milestone: M1.7. Giai đoạn 2 trên web, đóng Pha 1
+cmp: CMP-22
+frCodes:
+- FR-S2-01
+- FR-S2-02
+- FR-S2-03
+- FR-S2-06
+- FR-S2-11
+- FR-S2-12
+- FR-S2-13
+- FR-S2-16
+defCodes: []
+designRefs:
+- getBrdReview
+- answerBrdReviewLine
+- createCrFromReviewLine
+- listFunctions
+- saveFunctions
+- approveFunctions
+- rewriteSection
+- scanVagueWords
+- recomputeExamples
+- renderDiagram
+dependsOn:
+- TSK-083
+- TSK-071
+- TSK-058
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

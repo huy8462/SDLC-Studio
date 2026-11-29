@@ -1,0 +1,19 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-038
+batch: P1
+description: Ma trận truy vết theo tầng, mã lân cận, tìm mã
+layer: backend
+milestone: M1.1. Trạng thái tài liệu, phiên bản, ma trận truy vết
+cmp: CMP-03
+frCodes:
+- FR-TRC-06
+- FR-TRC-07
+defCodes: []
+designRefs:
+- CodeNeighbors
+dependsOn: []
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

@@ -1,0 +1,26 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-099
+batch: P2
+description: 'Giai đoạn 4: quy chuẩn, luồng theo UC, so trường với SRS, phục vụ prototype trong sandbox, 11 kiểm tra CHK-S4'
+layer: backend
+milestone: 'M2.3. Giai đoạn 4: quy chuẩn, luồng, prototype, ảnh chụp, khả năng truy cập'
+cmp: CMP-24
+frCodes:
+- FR-S4-01
+- FR-S4-02
+- FR-S4-03
+- FR-S4-04
+- FR-S4-05
+- FR-S4-06
+- FR-S4-09
+- FR-S4-12
+- FR-S4-13
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-098
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

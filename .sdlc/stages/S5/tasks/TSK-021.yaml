@@ -1,0 +1,47 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-021
+batch: P0
+description: SCR-03 Tạo dự án, SCR-04 Tổng quan, SCR-05 Cấu hình, SCR-19 Người dùng và vai trò. Bảng trường mục 7.2 của SRS-00; prototype SCR-03, 04, 05, 19.
+layer: frontend
+milestone: M0.3. Máy chủ web và dự án
+cmp: CMP-16
+frCodes:
+- FR-PRJ-01
+- FR-PRJ-05
+- FR-PRJ-06
+- FR-PRJ-09
+defCodes: []
+designRefs:
+- SCR-03
+- SCR-04
+- SCR-05
+- SCR-19
+dependsOn:
+- TSK-020
+- TSK-018
+steps:
+- order: 1
+  action: 'Làm SCR-03 theo bảng trường: mã, tên, mô tả, đường dẫn repo, gói miền, ngôn ngữ gốc, mức rủi ro; kiểm tại chỗ và hiện lỗi máy chủ theo trường'
+  files:
+  - packages/web/src/screens/ProjectCreate.tsx
+  - packages/web/src/screens/ProjectCreate.test.tsx
+  brCodes: []
+  verify: 'Test: mã sai định dạng không gửi được; ERR-PRJ-02 hiện dưới ô đường dẫn'
+- order: 2
+  action: 'Làm SCR-04: 8 ô giai đoạn kèm trạng thái cổng, tỷ lệ truy vết, số CR đang mở; lối vào danh sách tài liệu'
+  files:
+  - packages/web/src/screens/ProjectOverview.tsx
+  brCodes: []
+  verify: 'Trên dự án SDLC-Studio: 8 ô hiển thị, tỷ lệ truy vết trùng `sdlc check --format json`'
+- order: 3
+  action: Làm SCR-05 (tên, mô tả, mức rủi ro, vai trò ký của từng cổng, tham số, bảng lưu vết) và SCR-19 (bảng người dùng, quyền hệ thống, vai trò ký)
+  files:
+  - packages/web/src/screens/ProjectSettings.tsx
+  - packages/web/src/screens/UsersRoles.tsx
+  - packages/web/src/screens/ProjectSettings.test.tsx
+  brCodes: []
+  verify: Sửa tên dự án rồi tải lại trang thấy tên mới và một dòng lưu vết; mã dự án và đường dẫn ở dạng chỉ đọc
+doneCriteria: Tạo dự án mẫu trên web trong tối đa 5 bước nhập liệu (tiêu chí chấp nhận 1); thông báo lỗi ERR-PRJ-01 đến 04 hiện đúng trường. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

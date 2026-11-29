@@ -1,0 +1,26 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-098
+batch: P2
+description: 'Giai đoạn 4: bộ quy chuẩn, luồng màn hình, thiết kế theo trạng thái, ảnh chụp, vi phạm truy cập, nhận xét'
+layer: database
+milestone: 'M2.3. Giai đoạn 4: quy chuẩn, luồng, prototype, ảnh chụp, khả năng truy cập'
+cmp: CMP-24
+frCodes:
+- FR-S4-01
+- FR-S4-13
+defCodes: []
+designRefs:
+- DesignTokens
+- TokensApproval
+- ScreenFlow
+- FlowEdge
+- ScreenDesign
+- Screenshot
+- A11yViolation
+- DesignComment
+dependsOn: []
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

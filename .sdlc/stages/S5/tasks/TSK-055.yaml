@@ -1,0 +1,29 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-055
+batch: P1
+description: Điểm cuối tác tử, kênh đẩy sự kiện SSE, chọn mô hình theo tác tử
+layer: api
+milestone: M1.3. Tác tử soạn và review
+cmp: CMP-06
+frCodes:
+- FR-AIC-04
+- FR-AIC-05
+- FR-AIC-06
+- FR-AIC-07
+- FR-AIC-10
+- FR-AIC-11
+defCodes: []
+designRefs:
+- startRun
+- listRuns
+- getRun
+- streamRunEvents
+- stopRun
+- saveAgentModels
+dependsOn:
+- TSK-054
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

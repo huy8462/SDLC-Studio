@@ -1,0 +1,44 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-014
+batch: P0
+description: Lưu vết thao tác, nhật ký vận hành, che bí mật. Mục 9 của DDD tổng quan; mục 5.14 của DDD-00; NFR-13, NFR-15.
+layer: backend
+milestone: M0.3. Máy chủ web và dự án
+cmp: CMP-14
+frCodes:
+- FR-AIC-10
+defCodes: []
+designRefs:
+- AuditRecord
+- ModelCallLog
+dependsOn:
+- TSK-005
+- TSK-006
+steps:
+- order: 1
+  action: Khai báo `AuditRecord`, `ModelCallLog`; viết `audit(actor, action, target, result, extra)` trả dòng JSONL để hàm `commit` ghi kèm
+  files:
+  - packages/core/audit/audit.ts
+  - packages/core/audit/audit.test.ts
+  brCodes: []
+  verify: 'Test: commit của một thao tác chứa cả tệp thay đổi và dòng lưu vết'
+- order: 2
+  action: Viết bộ che bí mật theo tên khóa và theo mẫu khóa API của Anthropic; cấu hình pino ghi `logs/app.log` xoay vòng
+  files:
+  - packages/core/audit/redact.ts
+  - packages/core/audit/logger.ts
+  - packages/core/audit/redact.test.ts
+  brCodes: []
+  verify: 'Test: đối tượng có `apiKey`, `authorization`, và chuỗi dạng khóa API đều thành `***`'
+- order: 3
+  action: Viết `logModelCall` ghi `logs/model-calls.jsonl` và `listAudit(from, to, action)`
+  files:
+  - packages/core/audit/model-calls.ts
+  - packages/core/audit/query.ts
+  - packages/core/audit/query.test.ts
+  brCodes: []
+  verify: Test lọc theo khoảng thời gian trả đúng số dòng
+doneCriteria: Mỗi thao tác ghi của Pha 0 thêm một dòng vào `.sdlc/audit/<năm>-<tháng>.jsonl` trong chính commit của thao tác; không dòng nhật ký nào chứa giá trị bí mật. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

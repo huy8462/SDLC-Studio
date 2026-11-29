@@ -1,0 +1,42 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-010
+batch: P0
+description: 'Kiểm tra truy vết: 4 loại vi phạm và tỷ lệ phủ. Mục 5.3 của DDD-00; NFR-11 (tính tất định).'
+layer: backend
+milestone: M0.2. Lõi tài liệu và truy vết qua dòng lệnh
+cmp: CMP-03
+frCodes:
+- FR-TRC-02
+- FR-TRC-03
+- FR-TRC-05
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-009
+steps:
+- order: 1
+  action: 'Viết `checkTrace(commit)` trả `TraceReport`: mã sai định dạng, mã trùng, tham chiếu tới mã không tồn tại, mã mồ côi; mỗi vi phạm có loại, mã, tài liệu, mục, dòng; sắp theo thứ tự cố định'
+  files:
+  - packages/core/trace/check.ts
+  - packages/core/trace/check.test.ts
+  brCodes: []
+  verify: Test trên dự án mẫu cài 3 lỗi báo đúng 3 vi phạm với đúng tệp và dòng; dự án sạch báo 0
+- order: 2
+  action: Viết `coverage(upper, lower)` theo BR-COR-21 kèm phép cắt 1 chữ số thập phân; mỗi ví dụ số của SRS-00 là một test
+  files:
+  - packages/core/trace/coverage.ts
+  - packages/core/trace/coverage.test.ts
+  brCodes:
+  - BR-COR-21
+  verify: Test ghi mã BR-COR-21 cho đúng 95,1 % và 99,9 % như ví dụ của SRS-00
+- order: 3
+  action: Viết `violationCounts(report)` theo loại để hiển thị sau mỗi lần lưu; thêm test tính tất định chạy hai lần trên cùng commit
+  files:
+  - packages/core/trace/summary.ts
+  - packages/core/trace/determinism.test.ts
+  brCodes: []
+  verify: Hai lần chạy cho hai chuỗi JSON giống từng byte
+doneCriteria: Trên dự án mẫu có cài sẵn 1 mã trùng, 1 mã mồ côi, 1 tham chiếu tới mã không tồn tại, hàm báo đúng 3 vi phạm kèm vị trí; hai lần chạy cho kết quả giống từng byte. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

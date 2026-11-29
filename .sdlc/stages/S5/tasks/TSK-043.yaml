@@ -1,0 +1,23 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-043
+batch: P1
+description: Hàm tính trạng thái tài liệu và cổng, mở giai đoạn, hiệu lực chữ ký
+layer: backend
+milestone: M1.2. Cổng và ký duyệt
+cmp: CMP-04
+frCodes:
+- FR-DOC-04
+- FR-GAT-01
+- FR-GAT-02
+- FR-GAT-13
+- FR-GAT-16
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-041
+- TSK-034
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

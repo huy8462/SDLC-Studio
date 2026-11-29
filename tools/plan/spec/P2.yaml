@@ -1,0 +1,45 @@
+# Nguồn của kế hoạch đợt P2 (Pha 2. Thiết kế). Chưa có bước thực hiện: soạn khi mở đợt, sau khi Pha 1 đóng.
+batch: P2
+name: "Pha 2. Thiết kế"
+weeks: 7
+approach: >-
+  Không thêm chức năng lõi; ba gói giai đoạn dùng lại khung tài liệu, cổng, tác tử, CR của Pha 1.
+  Gói giai đoạn 3 làm trước, trong đó phần đối chiếu đặc tả API và bảng gán yêu cầu chuyển từ tập lệnh `tools/tsd-ddd` hiện có sang mã của sản phẩm.
+  Gói giai đoạn 4 cần bộ tự động hóa trình duyệt đầy đủ (chụp ảnh, kiểm tra khả năng truy cập); phần sinh prototype chuyển từ `tools/uiux`.
+  Cuối đợt là phần thiết kế test của giai đoạn 6. Kết thúc đợt, bộ TSD, DDD, UI/UX hiện có của SDLC-Studio được nộp lại vào cổng 3 và cổng 4 trên sản phẩm.
+buildOrder: [integration, database, backend, api, frontend, other]
+milestones:
+  - {id: M2.1, week: 19, name: "Giai đoạn 3: ràng buộc, phương án, ADR, bảng gán", demo: "Bảng gán 219 FR vào CMP của SDLC-Studio hiển thị trên web; chọn phương án kiến trúc sinh ADR"}
+  - {id: M2.2, week: 21, name: "Giai đoạn 3: mô hình dữ liệu, đối chiếu API, cổng 3", demo: "Bộ TSD, DDD của SDLC-Studio qua `sdlc gate 3`; đối chiếu openapi.yaml với SRS báo 0 lệch"}
+  - {id: M2.3, week: 23, name: "Giai đoạn 4: quy chuẩn, luồng, prototype, ảnh chụp, khả năng truy cập", demo: "Mở prototype 77 SCR trong sản phẩm, chụp ảnh và chạy axe trên từng màn hình, ghi nhận xét, sửa một màn hình bằng lời"}
+  - {id: M2.4, week: 24, name: "Thiết kế test của giai đoạn 6", demo: "Sinh test case từ BR của SRS-00, ma trận độ phủ, duyệt bộ test case"}
+  - {id: M2.5, week: 25, name: "Đóng Pha 2", demo: "Mỗi FR, NFR của dự án mẫu gán vào thành phần; mỗi SCR có prototype; cổng 3 và 4 ký trên sản phẩm"}
+risks: >-
+  (1) Chuyển hai bộ tập lệnh Python (`tools/tsd-ddd`, `tools/uiux`) sang TypeScript có thể cho kết quả lệch: giữ tập lệnh cũ làm đáp án so sánh cho tới khi hai bên cho cùng kết quả.
+  (2) Tải trình duyệt của Playwright làm bước cài đặt chậm: tách thành lệnh `sdlc setup browsers`.
+  (3) Chi tiết gọi công cụ ngoài có thể đổi theo phiên bản: rà lại bằng CR khi mở đợt (mục 1.4 của DDD tổng quan).
+  Giả định: Pha 1 đã đóng; số đo tốc độ của Pha 0 và Pha 1 dùng để tính lại số tuần.
+deferred: []
+tasks:
+  - {key: p2-s3data, title: "Giai đoạn 3: ràng buộc kỹ thuật, phương án kiến trúc, đánh giá NFR, kết quả đối chiếu API, số liệu gán", layer: database, ms: M2.1, cmp: CMP-23, fr: [FR-S3-01, FR-S3-02], ent: [TechConstraint, ArchOption, NfrRating, ApiDiff, AssignmentStats], est: 1.5}
+  - {key: p2-s3rules, title: "Giai đoạn 3: ràng buộc, phương án, ADR, CMP, công nghệ, bảng gán FR và NFR", layer: backend, ms: M2.1, cmp: CMP-23, fr: ["FR-S3-01..07", FR-S3-13], deps: [p2-s3data], est: 4}
+  - {key: p2-s3api, title: "Giai đoạn 3: kiểm định dạng đặc tả API (Spectral) và đối chiếu với SRS; sơ đồ tuần tự, trạng thái; 12 kiểm tra CHK-S3", layer: backend, ms: M2.2, cmp: CMP-23, fr: [FR-S3-08, FR-S3-09, FR-S3-10, FR-S3-11], deps: [p2-s3rules], est: 4}
+  - {key: p2-s3agents, title: "Giai đoạn 3: skill soạn TSD, soạn DDD theo từng CMP, đọc mã nguồn hiện có", layer: other, ms: M2.2, cmp: CMP-23, fr: [FR-S3-04, FR-S3-05, FR-S3-12, FR-S3-14], deps: [p2-s3rules], est: 3}
+  - {key: p2-apis3, title: "Điểm cuối giai đoạn 3", layer: api, ms: M2.2, cmp: CMP-23, ops: [listConstraints, saveConstraints, listArchOptions, saveOptionRatings, chooseArchOption, supersedeAdr, getAssignment, getDataModel, compareApiSpec, listThreats], deps: [p2-s3api], est: 2}
+  - {key: p2-webs3a, title: "SCR-39 Ràng buộc kỹ thuật, SCR-40 So sánh phương án kiến trúc, SCR-41 ADR", layer: frontend, ms: M2.2, cmp: CMP-16, fr: [FR-S3-01, FR-S3-02, FR-S3-03], scr: [SCR-39, SCR-40, SCR-41], deps: [p2-apis3], est: 3}
+  - {key: p2-webs3b, title: "SCR-42 Sơ đồ kiến trúc và CMP, SCR-43 Bảng gán, SCR-44 Mô hình dữ liệu, SCR-45 Đặc tả API và đối chiếu, SCR-46 Mô hình mối đe dọa", layer: frontend, ms: M2.2, cmp: CMP-16, fr: [FR-S3-04, FR-S3-06, FR-S3-07, FR-S3-09, FR-S3-11, FR-S3-13], scr: [SCR-42, SCR-43, SCR-44, SCR-45, SCR-46], deps: [p2-apis3], est: 4.5}
+  - {key: p2-browser, title: "Tự động hóa trình duyệt đầy đủ: mở trang, chạy bước, chụp ảnh, axe-core (API-07)", layer: integration, ms: M2.3, cmp: CMP-19, fr: [FR-S4-07, FR-S4-08], api: [API-07], est: 2.5}
+  - {key: p2-s4data, title: "Giai đoạn 4: bộ quy chuẩn, luồng màn hình, thiết kế theo trạng thái, ảnh chụp, vi phạm truy cập, nhận xét", layer: database, ms: M2.3, cmp: CMP-24, fr: [FR-S4-01, FR-S4-13], ent: [DesignTokens, TokensApproval, ScreenFlow, FlowEdge, ScreenDesign, Screenshot, A11yViolation, DesignComment], est: 2}
+  - {key: p2-s4rules, title: "Giai đoạn 4: quy chuẩn, luồng theo UC, so trường với SRS, phục vụ prototype trong sandbox, 11 kiểm tra CHK-S4", layer: backend, ms: M2.3, cmp: CMP-24, fr: ["FR-S4-01..06", FR-S4-09, FR-S4-12, FR-S4-13], deps: [p2-s4data], est: 4}
+  - {key: p2-s4capture, title: "Giai đoạn 4: chụp ảnh từng màn hình, trạng thái, khung nhìn; kiểm tra khả năng truy cập", layer: backend, ms: M2.3, cmp: CMP-24, fr: [FR-S4-07, FR-S4-08], deps: [p2-s4rules, p2-browser], est: 2}
+  - {key: p2-s4agents, title: "Giai đoạn 4: skill thiết kế màn hình, sửa một màn hình bằng lời, nhập và xuất thiết kế", layer: other, ms: M2.3, cmp: CMP-24, fr: [FR-S4-03, FR-S4-10, FR-S4-11], deps: [p2-s4rules], est: 3.5}
+  - {key: p2-apis4, title: "Điểm cuối giai đoạn 4", layer: api, ms: M2.3, cmp: CMP-24, ops: [getDesignTokens, approveDesignTokens, listScreenFlows, listScreenDesigns, reviseScreen, captureScreens, listScreenshots, listA11yViolations, listDesignComments, addDesignComment, resolveDesignComment, importDesign], deps: [p2-s4capture, p2-s4agents], est: 2}
+  - {key: p2-webs4a, title: "SCR-47 Bộ quy chuẩn giao diện, SCR-48 Luồng màn hình, SCR-49 Danh sách SCR và trạng thái thiết kế", layer: frontend, ms: M2.3, cmp: CMP-16, fr: [FR-S4-01, FR-S4-02, FR-S4-04, FR-S4-12], scr: [SCR-47, SCR-48, SCR-49], deps: [p2-apis4], est: 3}
+  - {key: p2-webs4b, title: "SCR-50 Prototype và nhận xét, SCR-51 Thư viện ảnh chụp, SCR-52 Kết quả khả năng truy cập", layer: frontend, ms: M2.3, cmp: CMP-16, fr: [FR-S4-05, FR-S4-06, FR-S4-07, FR-S4-08, FR-S4-09, FR-S4-10], scr: [SCR-50, SCR-51, SCR-52], deps: [p2-apis4], est: 3.5}
+  - {key: p2-s6data, title: "Giai đoạn 6 (thiết kế test): duyệt bộ test case, sửa kết quả mong đợi", layer: database, ms: M2.4, cmp: CMP-26, fr: [FR-S6-19], ent: [TestCaseApproval, ExpectedEdit], est: 1}
+  - {key: p2-s6rules, title: "Giai đoạn 6 (thiết kế test): cấu trúc TC, số TC tối thiểu cho mỗi BR, TC từ ví dụ số và từ API, dữ liệu giả, ma trận độ phủ, kiểm tra CHK-S6 phần thiết kế", layer: backend, ms: M2.4, cmp: CMP-26, fr: ["FR-S6-01..06", FR-S6-19], deps: [p2-s6data], est: 3.5}
+  - {key: p2-s6agents, title: "Giai đoạn 6 (thiết kế test): skill soạn kế hoạch kiểm thử và sinh test case", layer: other, ms: M2.4, cmp: CMP-26, fr: [FR-S6-02, FR-S6-18], deps: [p2-s6rules], est: 2}
+  - {key: p2-apis6, title: "Điểm cuối giai đoạn 6 phần thiết kế test", layer: api, ms: M2.4, cmp: CMP-26, ops: [getTestCaseApproval, approveTestCases, editExpectedResult, getTestCoverage], deps: [p2-s6rules], est: 1}
+  - {key: p2-webs6, title: "SCR-57 Kế hoạch kiểm thử, SCR-58 Bảng test case, SCR-59 Ma trận độ phủ", layer: frontend, ms: M2.4, cmp: CMP-16, fr: [FR-S6-01, FR-S6-06, FR-S6-18, FR-S6-19], scr: [SCR-57, SCR-58, SCR-59], deps: [p2-apis6], est: 3}
+  - {key: p2-e2e, title: "Kiểm thử giao diện của Pha 2 và kiểm tra khả năng truy cập", layer: other, ms: M2.5, cmp: CMP-16, fr: [FR-S3-06, FR-S4-05, FR-S6-06], deps: [p2-webs3b, p2-webs4b, p2-webs6], est: 2.5}
+  - {key: p2-close, title: "Đóng Pha 2: bộ TSD, DDD, UI/UX của SDLC-Studio qua cổng 3 và 4 trên sản phẩm", layer: other, ms: M2.5, cmp: CMP-17, fr: [FR-S3-06, FR-S4-03], deps: [p2-e2e, p2-s3agents, p2-s6agents], est: 2}

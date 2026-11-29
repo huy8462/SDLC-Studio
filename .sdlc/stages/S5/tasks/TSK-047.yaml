@@ -1,0 +1,18 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-047
+batch: P1
+description: Tỷ lệ qua cổng lần đầu và tổng quan dự án có trạng thái cổng thật
+layer: backend
+milestone: M1.2. Cổng và ký duyệt
+cmp: CMP-11
+frCodes:
+- FR-GAT-17
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-046
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

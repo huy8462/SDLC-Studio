@@ -1,0 +1,44 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-006
+batch: P0
+description: 'Cổng git: kiểm repo, đọc tệp tại commit, commit có khóa ghi. Mục 4.5 của DDD tổng quan, mục 5.2 của DDD-00; NFR-12.'
+layer: integration
+milestone: M0.2. Lõi tài liệu và truy vết qua dòng lệnh
+cmp: CMP-02
+frCodes:
+- FR-DOC-03
+- FR-PRJ-03
+defCodes: []
+designRefs:
+- API-02
+dependsOn:
+- TSK-005
+- TSK-004
+steps:
+- order: 1
+  action: Viết lớp chạy lệnh git bằng execa với danh sách tham số, thời gian chờ, kiểm phiên bản git từ 2.40; hàm `isRepo`, `canWrite`, `headCommit`
+  files:
+  - packages/core/git/exec.ts
+  - packages/core/git/repo.ts
+  - packages/core/git/repo.test.ts
+  brCodes: []
+  verify: Test với thư mục không phải repo, repo chỉ đọc và repo hợp lệ trả đúng ba kết quả
+- order: 2
+  action: Viết `readFileAt(commit, path)`, `listFiles(commit, dir)`, `log(path)`, `changedFiles(a, b)`, `blobHash(path)`
+  files:
+  - packages/core/git/read.ts
+  - packages/core/git/read.test.ts
+  brCodes: []
+  verify: Test đọc đúng nội dung tệp ở hai commit khác nhau của repo tạm
+- order: 3
+  action: 'Viết `commit(repo, {files, deletes, message, trailers, author})` theo 6 bước của mục 4.5: khóa `.git/sdlc.lock`, kiểm thay đổi ngoài, ghi nguyên tử, `git add` đúng tệp, hoàn tác khi lỗi, nhả khóa'
+  files:
+  - packages/core/git/commit.ts
+  - packages/core/git/lock.ts
+  - packages/core/git/commit.test.ts
+  brCodes: []
+  verify: 'Test: một lời gọi cho đúng 1 commit; tệp có thay đổi ngoài chưa commit trả ERR-DOC-02; lỗi giữa chừng không để lại tệp dở; khóa quá 30 giây trả SYS-06'
+doneCriteria: Bộ test tích hợp với repo tạm đạt trên 3 hệ điều hành; một lời gọi `commit` tạo đúng 1 commit có các dòng cuối `Sdlc-Action`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

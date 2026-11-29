@@ -1,0 +1,33 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-012
+batch: P0
+description: Lệnh `sdlc migrate` và đưa repo SDLC-Studio về định dạng tệp nguồn. TR-01, TR-02 của SRS tổng quan mục 10; mục 2.2 và 3.9 của DDD tổng quan. Việc đổi tên tệp trong `docs/` của repo SDLC-Studio làm trong một commit riêng do chủ sản phẩm chạy, có CR nếu `sdlc check` phát hiện lỗi nội dung.
+layer: other
+milestone: M0.2. Lõi tài liệu và truy vết qua dòng lệnh
+cmp: CMP-01
+frCodes:
+- FR-DOC-01
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-007
+- TSK-011
+steps:
+- order: 1
+  action: 'Viết lệnh `sdlc migrate [repo]`: thêm hậu tố ngôn ngữ `.vi.md`, thêm phần đầu YAML và chỉ thị khai báo mã, không đổi nội dung; chạy thử ở chế độ chỉ in kế hoạch (`--dry-run`)'
+  files:
+  - packages/cli/src/commands/migrate.ts
+  - packages/core/docstore/migrate.ts
+  - packages/core/docstore/migrate.test.ts
+  brCodes: []
+  verify: 'Test: sau chuyển đổi, nội dung từng mục giống trước từng ký tự; chạy lần hai không đổi gì'
+- order: 2
+  action: Chạy `sdlc migrate --dry-run` rồi chạy thật trên một bản sao của repo SDLC-Studio, sau đó chạy `sdlc check`; ghi kết quả vào báo cáo
+  files:
+  - tools/dev/self-migrate-report.md
+  brCodes: []
+  verify: Báo cáo có số tệp đã đổi, số mã lập chỉ mục được, danh sách vi phạm theo loại
+doneCriteria: '`sdlc check` chạy được trên repo SDLC-Studio sau khi chuyển đổi; danh sách vi phạm (nếu có) được chủ sản phẩm xem và quyết định sửa bằng CR. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: new
+returnCount: 0

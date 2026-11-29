@@ -1,0 +1,23 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-095
+batch: P2
+description: SCR-39 Ràng buộc kỹ thuật, SCR-40 So sánh phương án kiến trúc, SCR-41 ADR
+layer: frontend
+milestone: 'M2.2. Giai đoạn 3: mô hình dữ liệu, đối chiếu API, cổng 3'
+cmp: CMP-16
+frCodes:
+- FR-S3-01
+- FR-S3-02
+- FR-S3-03
+defCodes: []
+designRefs:
+- SCR-39
+- SCR-40
+- SCR-41
+dependsOn:
+- TSK-094
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

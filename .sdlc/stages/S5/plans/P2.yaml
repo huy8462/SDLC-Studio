@@ -1,0 +1,59 @@
+# WorkPlan theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py từ tools/plan/spec; không sửa tay.
+batch: P2
+frCodes:
+- FR-S3-01
+- FR-S3-02
+- FR-S3-03
+- FR-S3-04
+- FR-S3-05
+- FR-S3-06
+- FR-S3-07
+- FR-S3-08
+- FR-S3-09
+- FR-S3-10
+- FR-S3-11
+- FR-S3-12
+- FR-S3-13
+- FR-S3-14
+- FR-S4-01
+- FR-S4-02
+- FR-S4-03
+- FR-S4-04
+- FR-S4-05
+- FR-S4-06
+- FR-S4-07
+- FR-S4-08
+- FR-S4-09
+- FR-S4-10
+- FR-S4-11
+- FR-S4-12
+- FR-S4-13
+- FR-S6-01
+- FR-S6-02
+- FR-S6-03
+- FR-S6-04
+- FR-S6-05
+- FR-S6-06
+- FR-S6-18
+- FR-S6-19
+defCodes: []
+version: 1
+status: draft
+approach: Không thêm chức năng lõi; ba gói giai đoạn dùng lại khung tài liệu, cổng, tác tử, CR của Pha 1. Gói giai đoạn 3 làm trước, trong đó phần đối chiếu đặc tả API và bảng gán yêu cầu chuyển từ tập lệnh `tools/tsd-ddd` hiện có sang mã của sản phẩm. Gói giai đoạn 4 cần bộ tự động hóa trình duyệt đầy đủ (chụp ảnh, kiểm tra khả năng truy cập); phần sinh prototype chuyển từ `tools/uiux`. Cuối đợt là phần thiết kế test của giai đoạn 6. Kết thúc đợt, bộ TSD, DDD, UI/UX hiện có của SDLC-Studio được nộp lại vào cổng 3 và cổng 4 trên sản phẩm.
+buildOrder:
+- integration
+- database
+- backend
+- api
+- frontend
+- other
+milestones:
+- 'M2.1. Giai đoạn 3: ràng buộc, phương án, ADR, bảng gán'
+- 'M2.2. Giai đoạn 3: mô hình dữ liệu, đối chiếu API, cổng 3'
+- 'M2.3. Giai đoạn 4: quy chuẩn, luồng, prototype, ảnh chụp, khả năng truy cập'
+- M2.4. Thiết kế test của giai đoạn 6
+- M2.5. Đóng Pha 2
+risks: '(1) Chuyển hai bộ tập lệnh Python (`tools/tsd-ddd`, `tools/uiux`) sang TypeScript có thể cho kết quả lệch: giữ tập lệnh cũ làm đáp án so sánh cho tới khi hai bên cho cùng kết quả. (2) Tải trình duyệt của Playwright làm bước cài đặt chậm: tách thành lệnh `sdlc setup browsers`. (3) Chi tiết gọi công cụ ngoài có thể đổi theo phiên bản: rà lại bằng CR khi mở đợt (mục 1.4 của DDD tổng quan). Giả định: Pha 1 đã đóng; số đo tốc độ của Pha 0 và Pha 1 dùng để tính lại số tuần.'
+baselineCommit: 3133ff847ca9b4f9f32883563b865b46aeaae359
+deferred: []
+revisions: []

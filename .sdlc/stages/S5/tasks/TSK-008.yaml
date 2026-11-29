@@ -1,0 +1,45 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-008
+batch: P0
+description: 'Kho tài liệu: lưu mục, cấp mã, bỏ mục có mã. Mục 5.1 của DDD-00; `.sdlc/counters.yaml`.'
+layer: backend
+milestone: M0.2. Lõi tài liệu và truy vết qua dòng lệnh
+cmp: CMP-01
+frCodes:
+- FR-DOC-03
+- FR-DOC-05
+- FR-DOC-06
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-007
+- TSK-006
+steps:
+- order: 1
+  action: 'Viết `saveSection(actor, docId, sectionId, content, baseHash)`: thay nội dung đúng một mục trong tệp nguồn, kiểm `baseHash`, tạo đúng một commit ghi người sửa'
+  files:
+  - packages/core/docstore/save.ts
+  - packages/core/docstore/save.test.ts
+  brCodes: []
+  verify: 'Test: lưu tạo đúng 1 commit có tác giả là người sửa; `baseHash` lệch trả ERR-DOC-02 và không commit'
+- order: 2
+  action: Viết `allocateCode(prefix)` đọc và tăng `.sdlc/counters.yaml` trong cùng khóa ghi, theo định dạng của từng loại mã trong sổ loại mã
+  files:
+  - packages/core/docstore/codes.ts
+  - packages/core/docstore/code-kinds.ts
+  - packages/core/docstore/codes.test.ts
+  brCodes:
+  - BR-COR-05
+  verify: 'Test: hai lần cấp liên tiếp cho hai mã khác nhau, tăng dần; tiền tố không có trong sổ bị từ chối'
+- order: 3
+  action: 'Viết `retireItem(actor, code, reason)`: giữ mục, thêm ghi chú ''Không áp dụng'' kèm lý do; thiếu lý do trả ERR-DOC-04'
+  files:
+  - packages/core/docstore/retire.ts
+  - packages/core/docstore/retire.test.ts
+  brCodes:
+  - BR-COR-05
+  verify: 'Test ghi mã BR-COR-05: sau khi bỏ, `allocateCode` không trả lại mã đó; mục vẫn còn trong tệp với ghi chú'
+doneCriteria: Ba hàm `saveSection`, `allocateCode`, `retireItem` đạt test tích hợp; mã đã bỏ không được cấp lại. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

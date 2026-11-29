@@ -1,0 +1,22 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-072
+batch: P1
+description: SCR-15 Danh sách CR, SCR-16 Chi tiết CR
+layer: frontend
+milestone: M1.5. Yêu cầu thay đổi và bộ đề đầy đủ
+cmp: CMP-16
+frCodes:
+- FR-CHG-03
+- FR-CHG-04
+- FR-CHG-09
+defCodes: []
+designRefs:
+- SCR-15
+- SCR-16
+dependsOn:
+- TSK-071
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0

@@ -1,0 +1,23 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-090
+batch: P2
+description: 'Giai đoạn 3: ràng buộc kỹ thuật, phương án kiến trúc, đánh giá NFR, kết quả đối chiếu API, số liệu gán'
+layer: database
+milestone: 'M2.1. Giai đoạn 3: ràng buộc, phương án, ADR, bảng gán'
+cmp: CMP-23
+frCodes:
+- FR-S3-01
+- FR-S3-02
+defCodes: []
+designRefs:
+- TechConstraint
+- ArchOption
+- NfrRating
+- ApiDiff
+- AssignmentStats
+dependsOn: []
+steps: []
+doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+needsReview: false
+status: new
+returnCount: 0
