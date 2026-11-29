@@ -1285,8 +1285,8 @@ Bảng dưới sinh từ `tools/tsd-ddd/spec/endpoints.txt`; đặc tả đầy 
 | `GET /domain-packs/{pack}/glossary` | `getGlossary` | Bảng thuật ngữ của gói miền | SCR-21 | FR-PUB-08, FR-PUB-10 | CMP-09 |  | `GlossaryTerm[]` |  |
 | **Kết nối Claude** | | | | | | | | |
 | `GET /connection` | `getConnection` | Cấu hình kết nối Claude, không trả về khóa | SCR-20 | FR-AIC-01, FR-AIC-03 | CMP-07 |  | `ClaudeConnection` |  |
-| `PUT /connection` | `saveConnection` | Lưu cách kết nối, danh sách mô hình, bảng đơn giá; kiểm tra kết nối khi lưu | SCR-20 | FR-AIC-01, FR-AIC-02, FR-AIC-03, FR-AIC-10 | CMP-07 | `{mode:enum[subscription, api_key]!, apiKey:string, models:list:string!, prices:list:ModelPrice}` | `ClaudeConnection` | ERR-AIC-02, ERR-AIC-03, ERR-AIC-05 |
-| `POST /connection/test` | `testConnection` | Kiểm tra kết nối bằng một lần gọi tối thiểu | SCR-20 | FR-AIC-02 | CMP-07 |  | `ConnectionTestResult` | ERR-AIC-01, ERR-AIC-02, ERR-AIC-03, ERR-AIC-05 |
+| `PUT /connection` | `saveConnection` | Lưu cách kết nối, danh sách mô hình, bảng đơn giá; kiểm tra kết nối khi lưu | SCR-20 | FR-AIC-01, FR-AIC-02, FR-AIC-03, FR-AIC-10 | CMP-07 | `{mode:enum[subscription, api_key]!, apiKey:string, models:list:string!, prices:list:ModelPrice, currency:string}` | `ClaudeConnection` | ERR-AIC-01, ERR-AIC-02, ERR-AIC-03, ERR-AIC-04, ERR-AIC-05 |
+| `POST /connection/test` | `testConnection` | Kiểm tra kết nối bằng một lần gọi tối thiểu | SCR-20 | FR-AIC-02 | CMP-07 |  | `ConnectionTestResult` | ERR-AIC-01, ERR-AIC-04 |
 | **Dự án** | | | | | | | | |
 | `GET /projects` | `listProjects` | Danh sách dự án người dùng có quyền | SCR-02 | FR-PRJ-04 | CMP-05 |  | `ProjectSummary[]` |  |
 | `POST /projects` | `createProject` | Tạo dự án và cấu trúc thư mục trong repo | SCR-03 | FR-PRJ-01, FR-PRJ-02, FR-PRJ-03, FR-PRJ-10 | CMP-05 | `{code:string!, name:string!, description:text, repoPath:path!, riskLevel:enum[low, medium, high]!, domainPack:string!, sourceLanguage:enum[vi, en]!}` | `Project` | ERR-PRJ-01..04 |

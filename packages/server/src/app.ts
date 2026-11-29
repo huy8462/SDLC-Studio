@@ -20,6 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 import fastifyCookie from '@fastify/cookie';
 import { AuditBuffer } from '@sdlc-studio/core/audit';
+import type { ConnectionDeps } from '@sdlc-studio/core/claude';
 import { openRepo } from '@sdlc-studio/core/git';
 import type { Language } from '@sdlc-studio/core/i18n';
 import {
@@ -84,7 +85,14 @@ export interface ServerDeps {
   readonly projectContext?: Partial<ProjectContext>;
   /** Tắt bộ ghi hàng chờ lưu vết theo chu kỳ (kiểm thử gọi `flushAudit` trực tiếp). */
   readonly auditFlushTimer?: boolean;
+  /** Phần phụ thuộc của bộ nối Claude mà kiểm thử ghi đè (tiến trình giả, biến môi trường). */
+  readonly claude?: ClaudeOverrides;
 }
+
+/** Phần của `ConnectionDeps` mà kiểm thử ghi đè. */
+export type ClaudeOverrides = Partial<
+  Pick<ConnectionDeps, 'spawn' | 'env' | 'sleep' | 'tmpDir' | 'platform' | 'secretStore'>
+>;
 
 /** Kết quả thành công của một điểm cuối. */
 export interface Outcome {
@@ -102,11 +110,12 @@ export interface Outcome {
 /** Dữ liệu của một lời gọi điểm cuối. */
 export interface Call {
   readonly request: FastifyRequest;
-  readonly deps: Required<Pick<ServerDeps, 'paths' | 'version' | 'doctorDeps'>> & {
-    readonly clock: Clock;
-    readonly sessions: SessionStore;
-    readonly buffer: AuditBuffer;
-  };
+  readonly deps: Required<Pick<ServerDeps, 'paths' | 'version' | 'doctorDeps'>> &
+    Pick<ServerDeps, 'claude'> & {
+      readonly clock: Clock;
+      readonly sessions: SessionStore;
+      readonly buffer: AuditBuffer;
+    };
   readonly config: InstallConfig;
   readonly lang: Language;
   /** Bối cảnh cho các hàm của CMP-05. */

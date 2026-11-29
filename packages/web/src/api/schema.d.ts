@@ -4635,6 +4635,7 @@ export interface operations {
                     apiKey?: string;
                     models: string[];
                     prices?: components["schemas"]["ModelPrice"][];
+                    currency?: string;
                 };
             };
         };
@@ -4649,7 +4650,7 @@ export interface operations {
                 };
             };
             403: components["responses"]["Forbidden"];
-            /** @description Vi phạm quy tắc nghiệp vụ: ERR-AIC-02, ERR-AIC-03, ERR-AIC-05 */
+            /** @description Vi phạm quy tắc nghiệp vụ: ERR-AIC-01, ERR-AIC-02, ERR-AIC-03, ERR-AIC-04, ERR-AIC-05 */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -4679,7 +4680,7 @@ export interface operations {
                 };
             };
             403: components["responses"]["Forbidden"];
-            /** @description Vi phạm quy tắc nghiệp vụ: ERR-AIC-01, ERR-AIC-02, ERR-AIC-03, ERR-AIC-05 */
+            /** @description Vi phạm quy tắc nghiệp vụ: ERR-AIC-01, ERR-AIC-04 */
             422: {
                 headers: {
                     [name: string]: unknown;

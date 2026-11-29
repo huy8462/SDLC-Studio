@@ -312,6 +312,8 @@ paths:
                   type: array
                   items:
                     $ref: '#/components/schemas/ModelPrice'
+                currency:
+                  type: string
               additionalProperties: false
               required:
               - mode
@@ -324,7 +326,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ClaudeConnection'
         '422':
-          description: 'Vi phạm quy tắc nghiệp vụ: ERR-AIC-02, ERR-AIC-03, ERR-AIC-05'
+          description: 'Vi phạm quy tắc nghiệp vụ: ERR-AIC-01, ERR-AIC-02, ERR-AIC-03, ERR-AIC-04, ERR-AIC-05'
           content:
             application/json:
               schema:
@@ -332,8 +334,10 @@ paths:
         '403':
           $ref: '#/components/responses/Forbidden'
       x-errors:
+      - ERR-AIC-01
       - ERR-AIC-02
       - ERR-AIC-03
+      - ERR-AIC-04
       - ERR-AIC-05
   /api/v1/connection/test:
     post:
@@ -355,7 +359,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ConnectionTestResult'
         '422':
-          description: 'Vi phạm quy tắc nghiệp vụ: ERR-AIC-01, ERR-AIC-02, ERR-AIC-03, ERR-AIC-05'
+          description: 'Vi phạm quy tắc nghiệp vụ: ERR-AIC-01, ERR-AIC-04'
           content:
             application/json:
               schema:
@@ -364,9 +368,7 @@ paths:
           $ref: '#/components/responses/Forbidden'
       x-errors:
       - ERR-AIC-01
-      - ERR-AIC-02
-      - ERR-AIC-03
-      - ERR-AIC-05
+      - ERR-AIC-04
   /api/v1/projects:
     get:
       operationId: listProjects
