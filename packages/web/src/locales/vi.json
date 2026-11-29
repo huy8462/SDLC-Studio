@@ -20,7 +20,8 @@
     "overview": "Tổng quan dự án",
     "config": "Cấu hình",
     "settings": "Cấu hình dự án",
-    "users": "Người dùng và vai trò"
+    "users": "Người dùng và vai trò",
+    "claude": "Kết nối Claude"
   },
   "state": {
     "loading": "Đang tải dữ liệu",
@@ -72,6 +73,26 @@
     "ERR-TRC-01": {
       "message": "Không đọc được tệp nguồn",
       "action": "Sửa tệp theo vị trí được báo"
+    },
+    "ERR-AIC-01": {
+      "message": "Chưa cấu hình kết nối Claude",
+      "action": "Cài Claude Code trên máy này rồi cấu hình kết nối Claude"
+    },
+    "ERR-AIC-02": {
+      "message": "Không xác thực được với Claude",
+      "action": "Nhập lại khóa API hoặc đăng nhập lại trong Claude Code"
+    },
+    "ERR-AIC-03": {
+      "message": "Đã hết hạn mức sử dụng",
+      "action": "Chờ hạn mức mới hoặc đổi cách kết nối"
+    },
+    "ERR-AIC-04": {
+      "message": "Mô hình chưa được cho phép",
+      "action": "Kiểm tra tên mô hình trong danh sách mô hình được dùng"
+    },
+    "ERR-AIC-05": {
+      "message": "Mất kết nối tới Claude",
+      "action": "Kiểm tra mạng rồi thử lại"
     }
   },
   "lang": {
@@ -333,5 +354,51 @@
     "dangling": "Tham chiếu tới mã không tồn tại",
     "orphan": "Mã mồ côi",
     "rule": "Quy tắc"
+  },
+  "connection": {
+    "title": "Kết nối Claude",
+    "sub": "SDLC Studio gọi Claude qua Claude Code đã cài trên máy này. Dữ liệu dự án chỉ gửi tới các mô hình trong danh sách dưới đây.",
+    "save": "Lưu kết nối",
+    "modeTitle": "Cách kết nối",
+    "mode": "Cách kết nối",
+    "subscription": "Tài khoản thuê bao",
+    "apiKeyMode": "Khóa API",
+    "modeError": "Chọn cách kết nối.",
+    "apiKey": "Khóa API",
+    "apiKeyHint": "Chỉ dùng khi chọn khóa API. Khóa nằm trong kho bí mật của hệ điều hành, không ghi vào repo hay nhật ký.",
+    "apiKeySavedHint": "Đã có khóa {{tail}} trong kho bí mật. Để trống để giữ khóa này, hoặc nhập khóa mới để thay.",
+    "apiKeyRequired": "Nhập khóa API.",
+    "apiKeyError": "Khóa API dài từ 20 đến 512 ký tự, không có khoảng trắng.",
+    "savedKey": "Khóa đã lưu",
+    "loginStatus": "Trạng thái đăng nhập Claude Code",
+    "loginHint": "SDLC Studio không nhận và không lưu thông tin đăng nhập. Nếu chưa đăng nhập, mở cửa sổ dòng lệnh trên máy này, chạy lệnh sau rồi gõ lệnh đăng nhập và làm theo hướng dẫn:",
+    "notTested": "Chưa kiểm tra",
+    "lastTest": "Kiểm tra gần nhất: {{at}}",
+    "outcome": {
+      "ok": "Kết nối được",
+      "auth_failed": "Không xác thực được",
+      "quota_exceeded": "Hết hạn mức",
+      "unreachable": "Không kết nối được",
+      "claude_code_missing": "Không tìm thấy Claude Code"
+    },
+    "test": "Kiểm tra",
+    "testOk": "Kết nối Claude thành công.",
+    "checking": "Đang kiểm tra kết nối bằng một phiên Claude Code ngắn, có thể mất tới 30 giây.",
+    "saved": "Đã kiểm tra và lưu kết nối Claude.",
+    "claudeVersion": "Claude Code {{version}}",
+    "modelsTitle": "Mô hình",
+    "models": "Danh sách mô hình được dùng",
+    "modelsHint": "Ít nhất 1 mô hình. Gõ tên mô hình rồi nhấn Enter; lần kiểm tra kết nối dùng mô hình đầu tiên.",
+    "modelsError": "Cần ít nhất 1 mô hình; tên mô hình chỉ gồm chữ, số, dấu chấm, gạch nối.",
+    "pricesTitle": "Đơn giá theo mô hình",
+    "pricesSub": "Cho 1.000.000 token; chỉ áp dụng cho khóa API",
+    "colModel": "Mô hình",
+    "colInput": "Đơn giá vào",
+    "colOutput": "Đơn giá ra",
+    "priceIn": "Đơn giá vào của {{model}}",
+    "priceOut": "Đơn giá ra của {{model}}",
+    "priceError": "Nhập cả hai đơn giá: số lớn hơn hoặc bằng 0, tối đa 4 chữ số thập phân.",
+    "currency": "Đơn vị tiền",
+    "currencyError": "Đơn vị tiền gồm 3 chữ cái, ví dụ USD."
   }
 }

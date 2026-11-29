@@ -82,6 +82,11 @@ function ProjectNav({ project }: { readonly project: ShellProject }) {
             <span>{t('nav.users')}</span>
           </NavLink>
         </li>
+        <li>
+          <NavLink to={`${base}/settings/claude`} end>
+            <span>{t('nav.claude')}</span>
+          </NavLink>
+        </li>
       </ul>
     </nav>
   );

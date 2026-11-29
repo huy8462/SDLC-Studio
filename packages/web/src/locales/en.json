@@ -20,7 +20,8 @@
     "overview": "Project overview",
     "config": "Settings",
     "settings": "Project settings",
-    "users": "Users and roles"
+    "users": "Users and roles",
+    "claude": "Claude connection"
   },
   "state": {
     "loading": "Loading data",
@@ -72,6 +73,26 @@
     "ERR-TRC-01": {
       "message": "Could not read the source file",
       "action": "Fix the file at the reported location"
+    },
+    "ERR-AIC-01": {
+      "message": "Claude connection not configured",
+      "action": "Install Claude Code on this computer, then configure the Claude connection"
+    },
+    "ERR-AIC-02": {
+      "message": "Could not authenticate with Claude",
+      "action": "Enter the API key again or sign in again in Claude Code"
+    },
+    "ERR-AIC-03": {
+      "message": "The usage quota is exhausted",
+      "action": "Wait for a new quota or change the connection method"
+    },
+    "ERR-AIC-04": {
+      "message": "The model is not allowed",
+      "action": "Check the model name in the list of models in use"
+    },
+    "ERR-AIC-05": {
+      "message": "Lost connection to Claude",
+      "action": "Check the network and try again"
     }
   },
   "lang": {
@@ -333,5 +354,51 @@
     "dangling": "Reference to a missing code",
     "orphan": "Orphan code",
     "rule": "Rule"
+  },
+  "connection": {
+    "title": "Claude connection",
+    "sub": "SDLC Studio calls Claude through the Claude Code installed on this machine. Project data is only sent to the models in the list below.",
+    "save": "Save connection",
+    "modeTitle": "Connection method",
+    "mode": "Connection method",
+    "subscription": "Subscription account",
+    "apiKeyMode": "API key",
+    "modeError": "Choose a connection method.",
+    "apiKey": "API key",
+    "apiKeyHint": "Only used with the API key method. The key lives in the operating system's secret store and is never written to the repo or logs.",
+    "apiKeySavedHint": "A key {{tail}} is already in the secret store. Leave blank to keep it, or enter a new key to replace it.",
+    "apiKeyRequired": "Enter the API key.",
+    "apiKeyError": "The API key is 20 to 512 characters long, with no spaces.",
+    "savedKey": "Saved key",
+    "loginStatus": "Claude Code sign-in status",
+    "loginHint": "SDLC Studio does not receive or store sign-in details. If you are not signed in, open a terminal on this computer, run the command below, then type the login command and follow the instructions:",
+    "notTested": "Not checked",
+    "lastTest": "Last check: {{at}}",
+    "outcome": {
+      "ok": "Connected",
+      "auth_failed": "Authentication failed",
+      "quota_exceeded": "Quota exhausted",
+      "unreachable": "Could not connect",
+      "claude_code_missing": "Claude Code not found"
+    },
+    "test": "Check",
+    "testOk": "Claude connection succeeded.",
+    "checking": "Checking the connection with a short Claude Code session; this can take up to 30 seconds.",
+    "saved": "Claude connection checked and saved.",
+    "claudeVersion": "Claude Code {{version}}",
+    "modelsTitle": "Model",
+    "models": "Allowed models",
+    "modelsHint": "At least 1 model. Type a model name and press Enter; the connection check uses the first model.",
+    "modelsError": "At least 1 model is required; model names use only letters, digits, dots and hyphens.",
+    "pricesTitle": "Price per model",
+    "pricesSub": "Per 1,000,000 tokens; applies to API keys only",
+    "colModel": "Model",
+    "colInput": "Input price",
+    "colOutput": "Output price",
+    "priceIn": "Input price of {{model}}",
+    "priceOut": "Output price of {{model}}",
+    "priceError": "Enter both prices: a number of 0 or more, with at most 4 decimal places.",
+    "currency": "Currency",
+    "currencyError": "The currency has 3 letters, for example USD."
   }
 }

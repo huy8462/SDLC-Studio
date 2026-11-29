@@ -78,6 +78,8 @@ export interface RequestInit {
   readonly body?: unknown;
   readonly query?: Readonly<Record<string, string | number | boolean | undefined>>;
   readonly signal?: AbortSignal;
+  /** Thời gian chờ riêng của lời gọi (kiểm tra kết nối Claude cần tới 30 giây ở máy chủ). */
+  readonly timeoutMs?: number;
 }
 
 function errorFrom(status: number, body: unknown): ApiError {
@@ -108,7 +110,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
         ? `?${new URLSearchParams(query.map(([k, v]) => [k, String(v)])).toString()}`
         : '';
       const timeout = new AbortController();
-      const timer = setTimeout(() => timeout.abort(), timeoutMs);
+      const timer = setTimeout(() => timeout.abort(), init.timeoutMs ?? timeoutMs);
       const signal = init.signal ? AbortSignal.any([init.signal, timeout.signal]) : timeout.signal;
       let response: Response;
       try {

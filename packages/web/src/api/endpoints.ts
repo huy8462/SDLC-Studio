@@ -35,6 +35,11 @@ export type TraceReport = Schemas['TraceReport'];
 export type DocLanguage = 'vi' | 'en';
 export type SaveSectionResult = Ok<'saveSection'>;
 
+export type ClaudeConnection = Schemas['ClaudeConnection'];
+export type ConnectionTestResult = Schemas['ConnectionTestResult'];
+export type ModelPrice = Schemas['ModelPrice'];
+export type SaveConnectionBody = Body<'saveConnection'>;
+
 /** Một mục của `runDoctor` (`DoctorCheck` ở mục 3.2 của DDD-00). */
 export type DoctorCheck = Schemas['DoctorCheck'];
 
@@ -61,6 +66,7 @@ export const keys = {
   document: (id: string, docId: string, lang: string) =>
     ['project', id, 'document', docId, lang] as const,
   trace: (id: string) => ['project', id, 'trace'] as const,
+  connection: ['connection'] as const,
 };
 
 export const exchangeToken = (api: ApiClient, token: string) =>
@@ -308,5 +314,57 @@ export function useRetireItem(
         { method: 'POST', body: { reason } },
       ),
     onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+/** Thời gian chờ của lưu và kiểm tra kết nối: máy chủ chạy một phiên Claude Code tới 30 giây. */
+export const CONNECTION_TIMEOUT_MS = 60_000;
+
+/** Kết nối Claude đã lưu (`getConnection`); chưa cấu hình (404) thì `null`. */
+export function useConnection(): UseQueryResult<ClaudeConnection | null, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.connection,
+    queryFn: async ({ signal }) => {
+      try {
+        return await api.call('getConnection', '/connection', { signal });
+      } catch (e) {
+        if (e instanceof Error && (e as ApiError).status === 404) return null;
+        throw e;
+      }
+    },
+  });
+}
+
+/** Lưu kết nối (`saveConnection`); máy chủ kiểm tra kết nối trước khi lưu. */
+export function useSaveConnection(): UseMutationResult<
+  ClaudeConnection,
+  ApiError,
+  SaveConnectionBody
+> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) =>
+      api.call('saveConnection', '/connection', {
+        method: 'PUT',
+        body,
+        timeoutMs: CONNECTION_TIMEOUT_MS,
+      }),
+    onSuccess: (data) => qc.setQueryData(keys.connection, data),
+  });
+}
+
+/** Kiểm tra kết nối đã lưu (`testConnection`). */
+export function useTestConnection(): UseMutationResult<ConnectionTestResult, ApiError, void> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      api.call('testConnection', '/connection/test', {
+        method: 'POST',
+        timeoutMs: CONNECTION_TIMEOUT_MS,
+      }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.connection }),
   });
 }

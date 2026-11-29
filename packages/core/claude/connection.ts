@@ -16,6 +16,7 @@ import {
   DEFAULT_CURRENCY,
   MODEL_PATTERN,
   OUTCOME_ERROR,
+  PRICE_PATTERN,
   validateConnection,
   type ClaudeConnection,
   type ConnectionMode,
@@ -54,11 +55,11 @@ export async function getConnection(
   return validateConnection(config.value.connection, { code: 'SYS-01', file: paths.config });
 }
 
-/** Tối đa 4 chữ số thập phân, lớn hơn hoặc bằng 0. */
-export function isPrice(value: unknown): value is number {
-  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) return false;
-  const scaled = value * 10_000;
-  return Math.abs(scaled - Math.round(scaled)) < 1e-6;
+const PRICE_RE = new RegExp(PRICE_PATTERN);
+
+/** Đơn giá hợp lệ: chuỗi số thập phân lớn hơn hoặc bằng 0, tối đa 4 chữ số thập phân. */
+export function isPrice(value: unknown): value is string {
+  return typeof value === 'string' && PRICE_RE.test(value);
 }
 
 function invalid(field: string): Result<never> {

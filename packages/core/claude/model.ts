@@ -34,12 +34,18 @@ export const OUTCOME_ERROR: Readonly<Record<Exclude<TestOutcome, 'ok'>, string>>
   unreachable: 'ERR-AIC-05',
 };
 
-/** Đơn giá mô hình (`ModelPrice`), cho 1.000.000 token. */
+/**
+ * Đơn giá mô hình (`ModelPrice`), cho 1.000.000 token. Kiểu `decimal` của mô hình dữ liệu được giữ
+ * dạng chuỗi số thập phân (như lược đồ `ModelPrice` của openapi.yaml), để không mất độ chính xác.
+ */
 export interface ModelPrice {
   readonly model: string;
-  readonly inputPerMTok: number;
-  readonly outputPerMTok: number;
+  readonly inputPerMTok: string;
+  readonly outputPerMTok: string;
 }
+
+/** Số thập phân không âm, tối đa 4 chữ số sau dấu chấm. */
+export const PRICE_PATTERN = '^[0-9]{1,9}(\\.[0-9]{1,4})?$';
 
 /** Kết quả kiểm tra kết nối (`ConnectionTestResult`). */
 export interface ConnectionTestResult {
@@ -71,8 +77,8 @@ const PRICE_SCHEMA = {
   required: ['model', 'inputPerMTok', 'outputPerMTok'],
   properties: {
     model: { type: 'string', pattern: MODEL_PATTERN },
-    inputPerMTok: { type: 'number', minimum: 0 },
-    outputPerMTok: { type: 'number', minimum: 0 },
+    inputPerMTok: { type: 'string', pattern: PRICE_PATTERN },
+    outputPerMTok: { type: 'string', pattern: PRICE_PATTERN },
   },
 } as const;
 

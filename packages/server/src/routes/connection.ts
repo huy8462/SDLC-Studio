@@ -34,8 +34,8 @@ function priceList(value: unknown): ModelPrice[] | undefined {
   if (!Array.isArray(value)) return undefined;
   return value.map((p: Record<string, unknown>) => ({
     model: String(p['model'] ?? ''),
-    inputPerMTok: Number(p['inputPerMTok']),
-    outputPerMTok: Number(p['outputPerMTok']),
+    inputPerMTok: String(p['inputPerMTok'] ?? ''),
+    outputPerMTok: String(p['outputPerMTok'] ?? ''),
   }));
 }
 

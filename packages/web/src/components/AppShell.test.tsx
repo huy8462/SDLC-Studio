@@ -54,13 +54,14 @@ describe('khung trang', () => {
     expect(main?.getAttribute('data-state')).toBe('default');
   });
 
-  it('thanh điều hướng của dự án trỏ tới SCR-04, SCR-05, SCR-19', () => {
+  it('thanh điều hướng của dự án trỏ tới SCR-04, SCR-05, SCR-19, SCR-20', () => {
     renderScreen(<Shell />, { path: '/p/SDLC-STUDIO' });
     const hrefs = [...document.querySelectorAll('nav a')].map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual([
       '/p/SDLC-STUDIO',
       '/p/SDLC-STUDIO/settings',
       '/p/SDLC-STUDIO/settings/users',
+      '/p/SDLC-STUDIO/settings/claude',
     ]);
   });
 });

@@ -62,7 +62,7 @@ describe('điểm cuối kết nối Claude (TSK-026)', () => {
         mode: 'api_key',
         apiKey: KEY,
         models: ['claude-haiku-5-5'],
-        prices: [{ model: 'claude-haiku-5-5', inputPerMTok: 1, outputPerMTok: 5 }],
+        prices: [{ model: 'claude-haiku-5-5', inputPerMTok: '1', outputPerMTok: '5.25' }],
         currency: 'USD',
       },
       200,
@@ -72,6 +72,7 @@ describe('điểm cuối kết nối Claude (TSK-026)', () => {
       mode: 'api_key',
       last4: 'WXYZ',
       models: ['claude-haiku-5-5'],
+      prices: [{ model: 'claude-haiku-5-5', inputPerMTok: '1', outputPerMTok: '5.25' }],
     });
     expect(spawn.calls[0]?.env['ANTHROPIC_API_KEY']).toBe(KEY);
     expect(await store.get('sdlc-studio/claude/api-key')).toEqual({ ok: true, value: KEY });
