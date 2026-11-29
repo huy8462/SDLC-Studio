@@ -1,11 +1,25 @@
-import { createTempRepo, removeDir, tempDir, type TempRepo } from '@sdlc-studio/core/testing';
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+import {
+  createTempRepo,
+  fixtureFiles,
+  removeDir,
+  tempDir,
+  type TempRepo,
+} from '@sdlc-studio/core/testing';
 import { gitText } from '@sdlc-studio/core/git';
 import { installPaths } from '@sdlc-studio/core/install';
 import { FakeClock } from '@sdlc-studio/core/kernel';
 import { createProject, defaultGates } from '@sdlc-studio/core/project';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { createTestServer, matchesContract, type TestServer } from '../__fixtures__/server.js';
+import {
+  createTestServer,
+  matchesContract,
+  setupProject,
+  type TestServer,
+} from '../__fixtures__/server.js';
 
 let server: TestServer;
 const repos: TempRepo[] = [];
@@ -211,5 +225,14 @@ describe('điểm cuối nhóm dự án, người dùng, lưu vết, tổng quan
     });
     expect(r.statusCode).toBe(400);
     expect(r.json<{ code: string }>().code).toBe('SYS-02');
+  });
+
+  it('tổng quan ghi bộ đệm phân tích tệp nguồn của dự án, lần mở sau không phân tích lại (NFR-09)', async () => {
+    server = await createTestServer();
+    repos.push(await setupProject(server, fixtureFiles('clean')));
+    const cache = join(server.paths.cacheDir, 'SDLC-STUDIO');
+    expect(existsSync(cache)).toBe(false);
+    await call('getProjectOverview', 'GET', '/api/v1/projects/SDLC-STUDIO/overview', 200);
+    expect(readdirSync(cache).length).toBeGreaterThan(0);
   });
 });

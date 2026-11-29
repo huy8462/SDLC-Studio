@@ -13,6 +13,7 @@ import {
   getProject,
   listProjects,
   listUsers,
+  projectCache,
   saveGateConfig,
   updateProject,
   type CreateProjectInput,
@@ -79,8 +80,10 @@ export const projectRoutes: RouteTable = {
     const allowed = authorize(p.value.actor, 'project.read');
     if (!allowed.ok) return allowed;
     return body200(
+      // Dùng chung bộ đệm phân tích tệp nguồn với SCR-07: lần mở sau chỉ đọc lại tệp đã đổi (NFR-09).
       await getProjectOverview(p.value.opened.repo, p.value.opened.project.value, {
         loaders: CODE_LOADERS,
+        ...projectCache(call.ctx, p.value.opened),
       }),
     );
   },

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 import { afterAll, describe, expect, it } from 'vitest';
 
-import { PACKAGE_NAME, stage } from './pack.mjs';
+import { npmCommand, PACKAGE_NAME, stage } from './pack.mjs';
 
 const BUILT = existsSync(
   fileURLToPath(new URL('../../packages/web/dist/index.html', import.meta.url)),
@@ -40,5 +40,25 @@ describe.skipIf(!BUILT)('pack.mjs', () => {
     expect(existsSync(join(dir, 'node_modules/@sdlc-studio/stage-s2/skills/skills.test.ts'))).toBe(
       false,
     );
+  });
+});
+
+describe('npmCommand', () => {
+  it('Windows: chạy npm.cmd qua shell, bọc nháy đối số có dấu cách', () => {
+    expect(
+      npmCommand(['pack', '--pack-destination', 'C:\\SDLC Studio\\dist-pack'], 'win32'),
+    ).toEqual({
+      file: 'npm.cmd',
+      args: ['pack', '--pack-destination', '"C:\\SDLC Studio\\dist-pack"'],
+      shell: true,
+    });
+  });
+
+  it('Linux, macOS: không qua shell, giữ nguyên đối số', () => {
+    expect(npmCommand(['pack', '/tmp/a b'], 'linux')).toEqual({
+      file: 'npm',
+      args: ['pack', '/tmp/a b'],
+      shell: false,
+    });
   });
 });

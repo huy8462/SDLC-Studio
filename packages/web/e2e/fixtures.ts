@@ -6,6 +6,7 @@ import { spawn, execFileSync, type ChildProcess } from 'node:child_process';
 import {
   chmodSync,
   cpSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -22,6 +23,8 @@ import { test as base, expect, type APIRequestContext, type Page } from '@playwr
 export const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 const CLI = join(ROOT, 'packages', 'cli', 'bin', 'sdlc.js');
 const FIXTURES = join(ROOT, 'packages', 'core', 'trace', '__fixtures__');
+/** Phần của repo SDLC-Studio mà `repo('self')` cần khi ROOT không phải repo git. */
+const SELF_ENTRIES = ['.sdlc', 'docs', 'README.md', 'LICENSE'];
 
 export interface Studio {
   /** Địa chỉ gốc, ví dụ http://127.0.0.1:4685 */
@@ -144,9 +147,19 @@ export const test = base.extend<{ csp: string[] }, { studio: Studio; studioName:
         repo(kind) {
           n += 1;
           const dir = join(tmp, `repo ${n} ${kind}`);
-          if (kind === 'self') {
+          if (kind === 'self' && existsSync(join(ROOT, '.git'))) {
             git(tmp, ['clone', '-q', '--no-hardlinks', ROOT, dir]);
             git(dir, ['checkout', '-q', '-B', 'main']);
+          } else if (kind === 'self') {
+            // Bản mã nguồn không phải repo git (ví dụ thư mục chép tay trên máy chủ sản phẩm): dựng
+            // repo mới từ tài liệu nguồn của dự án.
+            mkdirSync(dir);
+            git(dir, ['init', '-q', '-b', 'main']);
+            for (const e of SELF_ENTRIES) {
+              if (existsSync(join(ROOT, e)))
+                cpSync(join(ROOT, e), join(dir, e), { recursive: true });
+            }
+            commitAll(dir);
           } else {
             mkdirSync(dir);
             git(dir, ['init', '-q', '-b', 'main']);

@@ -119,14 +119,20 @@ export function stage(out) {
   return dir;
 }
 
+/**
+ * Lệnh gọi npm cho `execFileSync`. Trên Windows `npm.cmd` phải chạy qua shell; shell ghép đối số
+ * bằng dấu cách nên đối số có dấu cách (ví dụ `C:\SDLC Studio\dist-pack`) được bọc nháy kép.
+ */
+export function npmCommand(args, platform = process.platform) {
+  if (platform !== 'win32') return { file: 'npm', args, shell: false };
+  const quote = (a) => (/[\s"]/.test(a) ? `"${a.replaceAll('"', '""')}"` : a);
+  return { file: 'npm.cmd', args: args.map(quote), shell: true };
+}
+
 /** Chạy `npm pack` trên thư mục gói; trả đường dẫn tệp `.tgz`. */
 export function pack(dir, out) {
-  const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-  const stdout = execFileSync(npm, ['pack', '--json', '--pack-destination', out], {
-    cwd: dir,
-    encoding: 'utf8',
-    shell: process.platform === 'win32',
-  });
+  const cmd = npmCommand(['pack', '--json', '--pack-destination', out]);
+  const stdout = execFileSync(cmd.file, cmd.args, { cwd: dir, encoding: 'utf8', shell: cmd.shell });
   const [info] = JSON.parse(stdout);
   return { file: join(out, info.filename), size: info.size, entries: info.entryCount };
 }

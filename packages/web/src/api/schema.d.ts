@@ -2731,7 +2731,7 @@ export interface components {
         };
         /** Mục của tài liệu */
         Section: {
-            /** @description Định danh mục Ràng buộc: Mã của mục nếu có, nếu không là đường dẫn tiêu đề đã chuẩn hóa */
+            /** @description Định danh mục Ràng buộc: Đường dẫn tiêu đề đã chuẩn hóa (ví dụ `3/uc-1.1.-tao-du-an`), kể cả với mục có chỉ thị `sdlc:item`; mã của mục nằm ở `Declaration` (yêu cầu thay đổi số 12) */
             id: string;
             /** @description Tiêu đề */
             title: string;
