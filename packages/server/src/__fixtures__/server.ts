@@ -130,5 +130,5 @@ export function matchesContract(
   }
   const validate = ajv.compile({ components: spec.components, ...(schema as object) });
   const ok = validate(body);
-  return { ok, errors: ajv.errorsText(validate.errors) };
+  return { ok, errors: ok ? '' : ajv.errorsText(validate.errors) };
 }

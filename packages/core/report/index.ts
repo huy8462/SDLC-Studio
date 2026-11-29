@@ -1,0 +1,2 @@
+/** CMP-11 Báo cáo (mục 5.11 của DDD-00). */
+export * from './overview.js';

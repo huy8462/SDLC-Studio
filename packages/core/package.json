@@ -39,6 +39,11 @@
       "types": "./dist/project/index.d.ts",
       "default": "./dist/project/index.js"
     },
+    "./report": {
+      "sdlc-source": "./report/index.ts",
+      "types": "./dist/report/index.d.ts",
+      "default": "./dist/report/index.js"
+    },
     "./i18n": {
       "sdlc-source": "./i18n/messages.ts",
       "types": "./dist/i18n/messages.d.ts",
