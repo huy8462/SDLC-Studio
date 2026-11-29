@@ -33,6 +33,11 @@
       "sdlc-source": "./trace/index.ts",
       "types": "./dist/trace/index.d.ts",
       "default": "./dist/trace/index.js"
+    },
+    "./testing": {
+      "sdlc-source": "./testing/index.ts",
+      "types": "./dist/testing/index.d.ts",
+      "default": "./dist/testing/index.js"
     }
   },
   "files": [

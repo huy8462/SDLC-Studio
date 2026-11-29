@@ -2,6 +2,9 @@ import { readFileSync } from 'node:fs';
 
 import { Command } from 'commander';
 
+import { registerCheck } from './commands/check.js';
+import { processIo, type CliIo } from './output.js';
+
 interface PackageJson {
   version: string;
 }
@@ -13,9 +16,24 @@ export function readVersion(): string {
   return pkg.version;
 }
 
-/** Dựng chương trình `sdlc`. Các lệnh con được thêm ở các TSK sau. */
-export function createProgram(version: string = readVersion()): Command {
-  return new Command('sdlc')
+export interface ProgramOptions {
+  readonly version?: string;
+  readonly io?: CliIo;
+  /** Nhận mã thoát của lệnh con. Mặc định đặt `process.exitCode`. */
+  readonly exit?: (code: number) => void;
+}
+
+/** Dựng chương trình `sdlc` với các lệnh con (mục 5.17 của DDD-00). */
+export function createProgram(options: ProgramOptions = {}): Command {
+  const io = options.io ?? processIo;
+  const exit =
+    options.exit ??
+    ((code: number): void => {
+      process.exitCode = code;
+    });
+  const program = new Command('sdlc')
     .description('SDLC Studio: chạy quy trình SDLC tám giai đoạn cùng Claude')
-    .version(version, '-v, --version', 'In số phiên bản');
+    .version(options.version ?? readVersion(), '-v, --version', 'In số phiên bản');
+  registerCheck(program, io, exit);
+  return program;
 }
