@@ -1,0 +1,13 @@
+# Cấu hình Gitleaks của SDLC Studio (TSK-002).
+# Dùng toàn bộ luật mặc định; chỉ loại trừ dữ liệu mẫu cố ý chứa chuỗi giống bí mật.
+# Thêm đường dẫn vào đây phải nêu lý do trong commit và chỉ dành cho dữ liệu mẫu (NFR-02).
+title = "SDLC Studio"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Dữ liệu mẫu của bộ đề đánh giá"
+paths = [
+  '''^evals/.*/fixtures/''',
+]
