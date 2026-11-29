@@ -6,7 +6,7 @@ Tài liệu thiết kế chi tiết (Detail Design Document)
 |---|---|
 | Mã tài liệu | DDD-SDLC-STUDIO |
 | Phiên bản | 0.2 |
-| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 cập nhật số lượng theo yêu cầu thay đổi số 3, chờ chủ sản phẩm ký phần thay đổi |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 cập nhật số lượng theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -472,4 +472,4 @@ DDD không mở thêm điểm mở ngoài danh sách ở mục 12 của TSD. Hai
 
 | Vai trò | Họ tên | Ngày | Kết quả |
 |---|---|---|---|
-| Chủ sản phẩm (giữ vai trò Kiến trúc sư và An toàn thông tin ở dự án mẫu) | Huy | (chưa ký) | Chờ duyệt bộ TSD và DDD bản 0.1 |
+| Chủ sản phẩm (giữ vai trò Kiến trúc sư và An toàn thông tin ở dự án mẫu) | Huy | 29/11/2026 | Đã ký bộ TSD và DDD bản 0.1; đã ký phần thay đổi của bản 0.2 (yêu cầu thay đổi số 3) |

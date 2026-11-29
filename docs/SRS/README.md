@@ -4,13 +4,13 @@ Thư mục này chứa tài liệu đặc tả yêu cầu phần mềm (SRS) c�
 
 | Tài liệu | Nội dung | BRD nguồn | Phiên bản | Trạng thái |
 |---|---|---|---|---|
-| [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) | Phạm vi theo pha, quy trình tổng thể, hệ mã, danh sách chức năng, mô hình dữ liệu, NFR-01 đến NFR-20, danh mục 77 màn hình và 13 tích hợp, Open item, truy vết BRQ mức cao tới FR, đánh giá bộ BRD đầu vào | BRD tổng quan 0.4 | 0.4 | Đã ký 28/11/2026; bản 0.3 duyệt 29/11/2026; bản 0.4 chờ ký |
+| [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) | Phạm vi theo pha, quy trình tổng thể, hệ mã, danh sách chức năng, mô hình dữ liệu, NFR-01 đến NFR-20, danh mục 77 màn hình và 13 tích hợp, Open item, truy vết BRQ mức cao tới FR, đánh giá bộ BRD đầu vào | BRD tổng quan 0.4 | 0.4 | Đã ký 28/11/2026; bản 0.3 duyệt 29/11/2026; bản 0.4 đã ký 29/11/2026 |
 | [SRS-00](SRS-00-loi-va-nen-tang-web.md) | Lõi dùng chung và nền tảng web: dự án, tài liệu, hệ mã, truy vết, cổng, ký duyệt, xuất bản, song ngữ, yêu cầu thay đổi, kết nối Claude, bộ đề đánh giá | BRD-00 | 0.3 | Đã ký 28/11/2026; bản 0.3 duyệt 29/11/2026 |
 | [SRS-01](SRS-01-nghien-cuu-thi-truong-va-brd.md) | Giai đoạn 1: nghiên cứu thị trường, sản phẩm và BRD; cổng 1 | BRD-01 | 0.1 | Đã ký 28/11/2026 |
 | [SRS-02](SRS-02-phan-tich-nghiep-vu-va-srs.md) | Giai đoạn 2: phân tích nghiệp vụ và SRS; cổng 2 | BRD-02 | 0.1 | Đã ký 28/11/2026 |
 | [SRS-03](SRS-03-danh-gia-ky-thuat-tsd-ddd.md) | Giai đoạn 3: đánh giá kỹ thuật, TSD và DDD; cổng 3 | BRD-03 | 0.1 | Đã ký 28/11/2026 |
 | [SRS-04](SRS-04-thiet-ke-ui-ux-va-prototype.md) | Giai đoạn 4: thiết kế UI/UX và prototype; cổng 4 | BRD-04 | 0.1 | Đã ký 28/11/2026 |
-| [SRS-05](SRS-05-lap-trinh.md) | Giai đoạn 5: kế hoạch triển khai chi tiết và lập trình; cổng 5 | BRD-05 | 0.2 | Bản 0.1 đã ký 28/11/2026; bản 0.2 chờ ký (yêu cầu thay đổi số 3) |
+| [SRS-05](SRS-05-lap-trinh.md) | Giai đoạn 5: kế hoạch triển khai chi tiết và lập trình; cổng 5 | BRD-05 | 0.2 | Bản 0.1 đã ký 28/11/2026; bản 0.2 đã ký 29/11/2026 (yêu cầu thay đổi số 3) |
 | [SRS-06](SRS-06-kiem-thu-sit-uat.md) | Giai đoạn 6: test case, SIT và UAT; cổng 6 | BRD-06 | 0.2 | Đã ký 28/11/2026 |
 | [SRS-07](SRS-07-ha-tang-performance-pentest-go-live.md) | Giai đoạn 7: hạ tầng, performance test, pentest và go-live; cổng 7 | BRD-07 | 0.2 | Đã ký 28/11/2026 |
 | [SRS-08](SRS-08-tai-lieu-van-hanh-va-huong-dan-su-dung.md) | Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng; cổng 8 | BRD-08 | 0.2 | Đã ký 28/11/2026 |
@@ -54,7 +54,7 @@ Cả 41 yêu cầu mức cao và 153 yêu cầu chi tiết của bộ BRD đều
 
 ## Trạng thái ký và các điểm đã chốt
 
-Chủ sản phẩm đã ký chốt cả bộ SRS ngày 28/11/2026. SRS-05 bản 0.2 và SRS tổng quan bản 0.4 (yêu cầu thay đổi số 3: bổ sung kế hoạch triển khai chi tiết ở giai đoạn 5) chờ chủ sản phẩm ký phần thay đổi. Các Open item còn mở (15, 16 và 21 đến 48, ở mục 12 của SRS tổng quan) dùng giá trị đề xuất cho tới khi chốt riêng.
+Chủ sản phẩm đã ký chốt cả bộ SRS ngày 28/11/2026. SRS-05 bản 0.2 và SRS tổng quan bản 0.4 (yêu cầu thay đổi số 3: bổ sung kế hoạch triển khai chi tiết ở giai đoạn 5) chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Các Open item còn mở (15, 16 và 21 đến 48, ở mục 12 của SRS tổng quan) dùng giá trị đề xuất cho tới khi chốt riêng.
 
 Chủ sản phẩm đã chốt ngày 28/11/2026:
 

@@ -4,10 +4,10 @@
 |---|---|
 | Mã tài liệu | DDD-05 |
 | Phiên bản | 0.2 |
-| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 bổ sung kế hoạch triển khai chi tiết theo yêu cầu thay đổi số 3, chờ chủ sản phẩm ký phần thay đổi |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 bổ sung kế hoạch triển khai chi tiết theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.md) bản 0.2 |
-| SRS nguồn | [SRS-05](../SRS/SRS-05-lap-trinh.md) bản 0.2 (bản 0.1 đã ký 28/11/2026; bản 0.2 chờ ký) |
+| SRS nguồn | [SRS-05](../SRS/SRS-05-lap-trinh.md) bản 0.2 (bản 0.1 đã ký 28/11/2026; bản 0.2 đã ký 29/11/2026) |
 | Thành phần | CMP-25 (`packages/stages/s5`) |
 
 ## Bảng ghi nhận thay đổi

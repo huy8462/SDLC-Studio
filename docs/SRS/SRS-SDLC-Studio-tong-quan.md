@@ -6,7 +6,7 @@ Tài liệu đặc tả yêu cầu phần mềm (Software Requirement Specificat
 |---|---|
 | Mã tài liệu | SRS-SDLC-STUDIO |
 | Phiên bản | 0.4 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chờ chủ sản phẩm ký phần thay đổi |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |

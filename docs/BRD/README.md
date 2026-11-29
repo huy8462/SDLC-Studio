@@ -2,7 +2,7 @@
 
 Thư mục này chứa tài liệu yêu cầu nghiệp vụ (BRD) của dự án SDLC Studio. Đọc BRD tổng quan trước, sau đó BRD-00, rồi tới các giai đoạn.
 
-Chủ sản phẩm đã chốt toàn bộ bộ BRD ngày 29/11/2026 ở bản 1.0. BRD-05 lên bản 1.1 theo yêu cầu thay đổi số 3 (bổ sung kế hoạch triển khai chi tiết ở giai đoạn 5), chờ chủ sản phẩm duyệt phần thay đổi.
+Chủ sản phẩm đã chốt toàn bộ bộ BRD ngày 29/11/2026 ở bản 1.0. BRD-05 lên bản 1.1 theo yêu cầu thay đổi số 3 (bổ sung kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã duyệt phần thay đổi ngày 29/11/2026.
 
 | Tài liệu | Nội dung | Phiên bản | Trạng thái |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Chủ sản phẩm đã chốt toàn bộ bộ BRD ngày 29/11/2026 ở bản 1.
 | [BRD-02](BRD-02-phan-tich-nghiep-vu-va-srs.md) | Giai đoạn 2: phân tích nghiệp vụ và SRS | 1.0 | Đã duyệt |
 | [BRD-03](BRD-03-danh-gia-ky-thuat-tsd-ddd.md) | Giai đoạn 3: đánh giá kỹ thuật, TSD và DDD | 1.0 | Đã duyệt |
 | [BRD-04](BRD-04-thiet-ke-ui-ux-va-prototype.md) | Giai đoạn 4: thiết kế UI/UX và prototype | 1.0 | Đã duyệt |
-| [BRD-05](BRD-05-lap-trinh.md) | Giai đoạn 5: kế hoạch triển khai chi tiết, lập trình backend, frontend, tích hợp, API, database | 1.1 | Bản 1.0 đã duyệt; bản 1.1 chờ duyệt |
+| [BRD-05](BRD-05-lap-trinh.md) | Giai đoạn 5: kế hoạch triển khai chi tiết, lập trình backend, frontend, tích hợp, API, database | 1.1 | Bản 1.0 và bản 1.1 đã duyệt 29/11/2026 |
 | [BRD-06](BRD-06-kiem-thu-sit-uat.md) | Giai đoạn 6: test case, SIT và UAT | 1.0 | Đã duyệt |
 | [BRD-07](BRD-07-ha-tang-performance-pentest-go-live.md) | Giai đoạn 7: hạ tầng, performance test, pentest và go-live | 1.0 | Đã duyệt |
 | [BRD-08](BRD-08-tai-lieu-van-hanh-va-huong-dan-su-dung.md) | Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng | 1.0 | Đã duyệt |

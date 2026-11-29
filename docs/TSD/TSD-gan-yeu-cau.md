@@ -4,7 +4,7 @@
 |---|---|
 | Mã tài liệu | TSD-GAN-YEU-CAU |
 | Phiên bản | 0.2 |
-| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 sinh lại theo yêu cầu thay đổi số 3, chờ chủ sản phẩm ký phần thay đổi |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 sinh lại theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [TSD SDLC Studio](TSD-SDLC-Studio.md) bản 0.2 |
 | SRS nguồn | SRS-00 đến SRS-08 (đã ký 28/11/2026) |

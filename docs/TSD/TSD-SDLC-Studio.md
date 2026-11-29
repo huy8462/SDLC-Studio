@@ -6,7 +6,7 @@ Tài liệu đặc tả kỹ thuật (Technical Specification Document)
 |---|---|
 | Mã tài liệu | TSD-SDLC-STUDIO |
 | Phiên bản | 0.2 |
-| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chờ chủ sản phẩm ký phần thay đổi |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -507,7 +507,7 @@ Trong lúc lập TSD và DDD có 2 chỗ SRS không khả thi nguyên văn. Theo
 | 1 | FR-AIC-03, SCR-20 trường 3, API-01 dòng "Đầu vào" | Hệ thống lưu thông tin đăng nhập thuê bao ở ngoài repo; SCR-20 có nút "Đăng nhập thuê bao" | Điều khoản của Anthropic không cho ứng dụng bên thứ ba tự làm đăng nhập Claude.ai hay lưu thông tin đăng nhập, mã phiên của gói thuê bao (ADR-006) | Sửa FR-AIC-03: với cách thuê bao, hệ thống không lưu thông tin đăng nhập; việc đăng nhập do người dùng làm trong Claude Code. Sửa trường 3 của SCR-20 thành "Trạng thái đăng nhập Claude Code" kèm nút "Kiểm tra" và hướng dẫn đăng nhập |
 | 2 | FR-DOC-07 | Khi tài liệu chuyển sang Đã ký, hệ thống tăng số phiên bản và thêm một dòng vào bảng ghi nhận thay đổi | Ghi vào tệp nguồn sau khi máy kiểm chạy làm mã commit của tài liệu khác mã commit đã kiểm, trái BR-COR-04 và làm CHK-COR-08 không kiểm được trước khi ký | Tăng số phiên bản và thêm dòng vào bảng ở bước nộp vào cổng, trong một commit trước khi chạy CHK; số phiên bản đó có hiệu lực khi đủ chữ ký. Bị trả lại rồi nộp lại thì không tăng thêm |
 
-Yêu cầu thay đổi số 3 không phải điểm lệch do TSD phát hiện mà do chủ sản phẩm yêu cầu ngày 29/11/2026: bổ sung kế hoạch triển khai chi tiết ở giai đoạn 5. Thay đổi đi từ BRD xuống: BRD-05 bản 1.1, SRS-05 bản 0.2, SRS tổng quan bản 0.4, TSD bản 0.2 và DDD-05 bản 0.2; các bản này chờ chủ sản phẩm ký phần thay đổi.
+Yêu cầu thay đổi số 3 không phải điểm lệch do TSD phát hiện mà do chủ sản phẩm yêu cầu ngày 29/11/2026: bổ sung kế hoạch triển khai chi tiết ở giai đoạn 5. Thay đổi đi từ BRD xuống: BRD-05 bản 1.1, SRS-05 bản 0.2, SRS tổng quan bản 0.4, TSD bản 0.2 và DDD-05 bản 0.2; các bản này chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026.
 
 | STT | Mã bị ảnh hưởng | Nội dung trước thay đổi | Vấn đề | Thay đổi |
 |---|---|---|---|---|
@@ -559,4 +559,4 @@ Open item 23 (một người dùng cục bộ ở Pha 0), 33 (tiêu chí khả n
 | Vai trò | Họ tên | Ngày | Kết quả |
 |---|---|---|---|
 | Chủ sản phẩm (giữ vai trò Kiến trúc sư và An toàn thông tin ở dự án mẫu) | Huy | 29/11/2026 | Đã ký bộ TSD và DDD bản 0.1 |
-| Chủ sản phẩm | Huy | (chưa ký) | Chờ ký phần thay đổi của TSD bản 0.2 và DDD-05 bản 0.2 (yêu cầu thay đổi số 3) |
+| Chủ sản phẩm | Huy | 29/11/2026 | Đã ký phần thay đổi của TSD bản 0.2 và DDD-05 bản 0.2 (yêu cầu thay đổi số 3) |

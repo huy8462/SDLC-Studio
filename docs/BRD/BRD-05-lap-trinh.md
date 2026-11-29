@@ -4,7 +4,7 @@
 |---|---|
 | Mã tài liệu | BRD-05 |
 | Phiên bản | 1.1 |
-| Trạng thái | Bản 1.0 đã duyệt ngày 29/11/2026. Bản 1.1 bổ sung kế hoạch triển khai chi tiết theo yêu cầu thay đổi số 3, chờ chủ sản phẩm duyệt phần thay đổi |
+| Trạng thái | Bản 1.0 đã duyệt ngày 29/11/2026. Bản 1.1 bổ sung kế hoạch triển khai chi tiết theo yêu cầu thay đổi số 3, chủ sản phẩm đã duyệt phần thay đổi ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [BRD tổng quan](BRD-SDLC-Studio-tong-quan.md) bản 1.0; [BRD-00](BRD-00-loi-va-nen-tang-web.md) bản 1.0 |
 | Yêu cầu nguồn | BRQ-S5-01 đến BRQ-S5-03 |
@@ -19,7 +19,7 @@
 | 0.2 | 29/11/2026 | Phần đầu tài liệu | Ghi nhận chủ sản phẩm duyệt tài liệu. Nội dung không đổi so với bản 0.2 | Chủ sản phẩm chốt bộ BRD | 1.0 |
 | 1.0 | 29/11/2026 | Mục 1 đến 10 | Yêu cầu thay đổi số 3: nâng kế hoạch công việc của đợt thành kế hoạch triển khai chi tiết. Thêm BRQ-S5-25 đến BRQ-S5-29, BR-S5-08, BR-S5-09, CHK-S5-13, CHK-S5-14, điểm mở 05-4; sửa CHK-S5-12 (thêm một số thống kê), quy trình bước 1 đến 3, đầu ra, màn hình, tiêu chí nghiệm thu 5 và 6. Các mã đã có giữ nguyên nội dung | Chủ sản phẩm yêu cầu bổ sung kế hoạch triển khai chi tiết ở giai đoạn 5 | 1.1 |
 
-Chủ sản phẩm đã duyệt tài liệu này ở bản 1.0; phần bổ sung của bản 1.1 chờ duyệt. Các điểm mở riêng ở mục 10 chưa được quyết định từng điểm; khuyến nghị đi kèm là phương án mặc định cho tới khi có quyết định khác. Các năng lực dùng chung theo BRD-00. Mã yêu cầu chi tiết đánh từ số 11; cột "Cha" ghi mã ở BRD tổng quan.
+Chủ sản phẩm đã duyệt tài liệu này ở bản 1.0; phần bổ sung của bản 1.1 được duyệt ngày 29/11/2026. Các điểm mở riêng ở mục 10 chưa được quyết định từng điểm; khuyến nghị đi kèm là phương án mặc định cho tới khi có quyết định khác. Các năng lực dùng chung theo BRD-00. Mã yêu cầu chi tiết đánh từ số 11; cột "Cha" ghi mã ở BRD tổng quan.
 
 ---
 

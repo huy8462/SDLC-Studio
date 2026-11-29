@@ -7,7 +7,7 @@
 | Người đề xuất | Chủ sản phẩm (Huy) |
 | Nguyên văn | "Đánh giá bổ sung kế hoạch triển khai chi tiết ở giai đoạn 5 lập trình và cập nhật các tài liệu BRD, SRS, TSD, DDD liên quan" |
 | Mức ưu tiên | Bắt buộc, Pha 3 |
-| Trạng thái | Chờ duyệt. Các tài liệu đã được cập nhật trên nhánh `claude/project-thread-oeuomv`; bản đã ký ở thư mục dự án và trên máy của chủ sản phẩm chưa bị thay |
+| Trạng thái | Đã duyệt và đã áp dụng. Chủ sản phẩm chọn "Ký, đồng ý toàn bộ" ngày 29/11/2026. Tài liệu ở nhánh `claude/project-thread-oeuomv`, thư mục dự án và máy của chủ sản phẩm |
 | Người soạn | Claude |
 
 ## 1. Cách hiểu yêu cầu
@@ -115,6 +115,6 @@ Kết quả rà soát bằng `tools/tsd-ddd/verify.py` sau thay đổi: đạt c
 
 ## 7. Điểm chờ chủ sản phẩm
 
-1. Duyệt yêu cầu thay đổi này và ký phần thay đổi của BRD-05 bản 1.1, SRS-05 bản 0.2, SRS tổng quan bản 0.4, TSD bản 0.2, DDD-05 bản 0.2. Sau khi ký, các bản mới được chép sang thư mục dự án và máy của chủ sản phẩm, thay cho bản đã ký trước.
+1. Đã xong ngày 29/11/2026: chủ sản phẩm duyệt yêu cầu thay đổi này và ký phần thay đổi của BRD-05 bản 1.1, SRS-05 bản 0.2, SRS tổng quan bản 0.4, TSD bản 0.2, DDD-05 bản 0.2.
 2. Open item 58: ngưỡng cảnh báo cỡ TSK (đề xuất: hơn 10 bước hoặc hơn 15 tệp dự kiến, chỉ cảnh báo, không chặn duyệt).
 3. Các điểm do người soạn tự đề xuất, cần chủ sản phẩm biết: sáu lớp của TSK (BR-S5-25); tỷ lệ phủ thiết kế phải bằng 100,0 % mới duyệt được, với ngoại lệ "để lại kèm lý do" (BR-S5-26); CHK-S5-14 là loại Gắn cờ chứ không Chặn; FR-S5-23 (tiến độ) ở mức Nên có.
