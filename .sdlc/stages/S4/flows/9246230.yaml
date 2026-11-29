@@ -1,6 +1,6 @@
 # Kết quả bấm thử luồng màn hình (CHK-S4-04). Sinh bằng tools/uiux/capture.js.
-checkedAt: "2026-11-28T18:59:30.793Z"
-commit: 6aff4ad
+checkedAt: "2026-11-29T01:51:54.674Z"
+commit: 9246230
 flows:
   - {uc: UC-1.1, steps: 2, pass: true}
   - {uc: UC-1.2, steps: 1, pass: true}
@@ -52,6 +52,7 @@ flows:
   - {uc: UC-15.2, steps: 2, pass: true}
   - {uc: UC-15.3, steps: 1, pass: true}
   - {uc: UC-15.4, steps: 2, pass: true}
+  - {uc: UC-15.5, steps: 2, pass: true}
   - {uc: UC-16.1, steps: 2, pass: true}
   - {uc: UC-16.2, steps: 0, pass: true}
   - {uc: UC-16.3, steps: 3, pass: true}

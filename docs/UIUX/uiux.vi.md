@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | UIUX |
-| Phiên bản | 0.1 |
+| Phiên bản | 0.2 |
 | Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | SRS nguồn | [SRS tổng quan](../SRS/SRS-SDLC-Studio-tong-quan.md) bản 0.3, [SRS-00](../SRS/SRS-00-loi-va-nen-tang-web.md) bản 0.3, SRS-01 đến SRS-08 bản 0.2 |
@@ -16,6 +16,7 @@
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ | Lập bản đầu tiên cùng bộ quy chuẩn giao diện, prototype 77 màn hình và 67 luồng | Chủ sản phẩm ký TSD, DDD, xác nhận Mantine và yêu cầu làm giai đoạn 4 | 0.1 |
 | 0.1 | 29/11/2026 | Thuộc tính, mục 7, 8, 11 | Ghi nhận chủ sản phẩm ký chốt giai đoạn 4 và duyệt các đề xuất ở mục 8; ảnh chụp là bằng chứng sinh lại được | Chủ sản phẩm ký ngày 29/11/2026 | 0.1 (đã ký) |
+| 0.1 | 29/11/2026 | Mục 1, 6, 7, 8 và prototype | Dựng lại prototype theo SRS sau hai yêu cầu thay đổi đã duyệt: 48 trường đề xuất thành trường của SRS; trạng thái lỗi tải dữ liệu dùng ERR-PRJ-06; SCR-53, SCR-54 thiết kế lại theo kế hoạch triển khai chi tiết; thêm luồng UC-15.5 | Yêu cầu thay đổi số 3 và số 4, chủ sản phẩm duyệt ngày 29/11/2026 | 0.2 |
 
 ## 1. Phạm vi và kết quả
 
@@ -26,8 +27,8 @@ Giai đoạn 4 thiết kế giao diện cho toàn bộ 77 màn hình (SCR) trong
 | Bộ quy chuẩn giao diện | 1 bộ, 7 nhóm giá trị, 23 thành phần dùng lại | `docs/UIUX/tokens.json` |
 | Màn hình đã thiết kế | 77 trên 77 SCR | `docs/UIUX/prototype/<SCR>/` |
 | Thiết kế theo trạng thái | 384 | `docs/UIUX/screens.yaml` |
-| Luồng màn hình | 67, mỗi UC một luồng, 106 thao tác chuyển màn hình | `docs/UIUX/flows.yaml` |
-| Chuỗi giao diện | 1776, đủ tiếng Việt và tiếng Anh | `docs/UIUX/strings.json` |
+| Luồng màn hình | 68, mỗi UC một luồng, 108 thao tác chuyển màn hình | `docs/UIUX/flows.yaml` |
+| Chuỗi giao diện | 1859, đủ tiếng Việt và tiếng Anh | `docs/UIUX/strings.json` |
 | Ảnh chụp | 154 (trạng thái mặc định của 77 SCR ở 2 kích thước) | `.sdlc/stages/S4/screenshots/` |
 
 Prototype là HTML và CSS tĩnh, mở trực tiếp `docs/UIUX/prototype/index.html` bằng trình duyệt, không cần mạng và không cần cài gì. Toàn bộ dữ liệu trên màn hình là dữ liệu mẫu (NFR-02): dự án mẫu là chính SDLC Studio, ba người dùng mẫu là Minh An, Thu Hà, Quốc Bảo.
@@ -109,7 +110,7 @@ Thanh đen trên cùng của mỗi trang là thanh prototype, không thuộc s�
 
 ## 6. Luồng màn hình
 
-`flows.yaml` có 67 luồng, đúng một luồng cho mỗi UC của bộ SRS. Mỗi nút là một SCR, mỗi cạnh là một thao tác có thật trên prototype. Trang mục lục của prototype liệt kê các luồng để bấm thử.
+`flows.yaml` có 68 luồng, đúng một luồng cho mỗi UC của bộ SRS. Mỗi nút là một SCR, mỗi cạnh là một thao tác có thật trên prototype. Trang mục lục của prototype liệt kê các luồng để bấm thử.
 
 ## 7. Kết quả kiểm tra của cổng 4
 
@@ -119,25 +120,27 @@ Kiểm tra bằng `tools/uiux/verify.py` (đọc tệp) và `tools/uiux/capture.
 |---|---|---|---|
 | CHK-S4-01 | Chặn | Mỗi SCR có màn hình trong prototype với đủ trạng thái của BR-S4-21 | Đạt: 77 trên 77 SCR, 384 thiết kế |
 | CHK-S4-02 | Chặn | Mỗi màn hình mang một mã SCR có trong SRS và SCR đó ghi ít nhất một FR | Đạt |
-| CHK-S4-03 | Chặn | Tập trường của thiết kế bằng bảng trường của SCR | Đạt (xem đề xuất 2 ở mục 8) |
-| CHK-S4-04 | Chặn | Trình duyệt bấm được từng luồng từ nút đầu tới nút cuối | Đạt: 67 trên 67 |
+| CHK-S4-03 | Chặn | Tập trường của thiết kế bằng bảng trường của SCR | Đạt: mọi trường khớp bảng trường của SRS sau yêu cầu thay đổi số 4, không còn trường đề xuất |
+| CHK-S4-04 | Chặn | Trình duyệt bấm được từng luồng từ nút đầu tới nút cuối | Đạt: 68 trên 68 |
 | CHK-S4-05 | Chặn | Màu, cỡ chữ, khoảng cách chỉ dùng giá trị của bộ quy chuẩn | Đạt |
 | CHK-S4-06 | Chặn | Không có vi phạm khả năng truy cập mức nghiêm trọng (WCAG 2.2 AA) | Đạt: 0 critical, 0 serious, 0 moderate, 0 minor trên 384 thiết kế |
 | CHK-S4-07 | Chặn | Không có nhận xét ở trạng thái Mới | Đạt: chưa có nhận xét nào; nhận xét của chủ sản phẩm khi dùng thử sẽ được ghi và xử lý trước khi ký |
-| CHK-S4-08 | Chặn | Đủ ảnh chụp: số trạng thái × số kích thước | **Chưa đạt**: có 154 trên 768 ảnh cần có (trạng thái mặc định của 77 SCR ở 1440 × 900 và 390 × 844); xem điểm 5 ở mục 8 |
+| CHK-S4-08 | Chặn | Đủ ảnh chụp: số trạng thái × số kích thước | Đạt theo SRS-04 bản 0.2: repo lưu `index.yaml` và 154 ảnh trạng thái mặc định ở 1440 × 900 và 390 × 844; ảnh các trạng thái khác sinh lại bằng `capture.js --shots all` |
 | CHK-S4-09 | Gắn cờ | Ảnh không có chữ tràn, phần tử chồng nhau, nội dung bị cắt | Đã xem tay một số ảnh, chưa xem hết; máy xác nhận 0 trang tràn ngang |
 | CHK-S4-10 | Gắn cờ | Thông báo lỗi khớp bảng ERR của SRS | Đạt (xem điểm 4 ở mục 8) |
-| CHK-S4-11 | Thống kê | Số liệu thiết kế | 77 SCR, 384 thiết kế, 67 luồng, 106 cạnh |
+| CHK-S4-11 | Thống kê | Số liệu thiết kế | 77 SCR, 384 thiết kế, 68 luồng, 108 cạnh |
 
-Ngoài ra: 0 trang tràn ngang ở cả hai kích thước; 1776 trên 1776 chuỗi có tiếng Anh. Kiểm tra khả năng truy cập là kiểm tra tự động; nó không thay cho việc dùng thử bằng bàn phím và trình đọc màn hình.
+Ngoài ra: 0 trang tràn ngang ở cả hai kích thước; 1859 trên 1859 chuỗi có tiếng Anh. Kiểm tra khả năng truy cập là kiểm tra tự động; nó không thay cho việc dùng thử bằng bàn phím và trình đọc màn hình.
 
-Bằng chứng của commit `6aff4ad` nằm ở `.sdlc/stages/S4/`: `screenshots/index.yaml` cùng 154 ảnh, `a11y/6aff4ad.yaml`, `flows/6aff4ad.yaml`.
+Bằng chứng của commit `9246230` nằm ở `.sdlc/stages/S4/`: `screenshots/index.yaml` cùng 154 ảnh, `a11y/9246230.yaml`, `flows/9246230.yaml`.
 
-Kết luận: 7 trên 8 kiểm tra loại Chặn đạt. CHK-S4-08 không đạt theo quy tắc hiện tại của SRS-04; chủ sản phẩm đã quyết định đổi quy tắc ngày 29/11/2026 (điểm 5 mục 8), theo quy tắc mới thì 154 ảnh hiện có là đủ.
+Kết luận: 8 trên 8 kiểm tra loại Chặn đạt theo bộ SRS hiện hành (SRS-04 bản 0.2).
 
 ## 8. Điểm lệch và đề xuất thay đổi
 
 Khi dựng thiết kế phát sinh các điểm dưới đây. **Quyết định ngày 29/11/2026:** chủ sản phẩm duyệt các đề xuất 1 đến 5. Với điểm 5, chọn phương án (a): ảnh chụp là bằng chứng sinh lại được, repo chỉ lưu `index.yaml` và ảnh trạng thái mặc định. Các thay đổi tương ứng trên SRS-00, SRS-04, DDD-04 và bảng trường của 16 SCR được cập nhật vào bản kế tiếp của các tài liệu đó. Điểm 6 giữ nguyên hiện trạng.
+
+**Đã áp dụng (bản 0.2):** yêu cầu thay đổi số 4 đã đưa các điểm 1 đến 5 vào SRS-00 bản 0.4, SRS-04 bản 0.2, DDD-04 bản 0.2 và bảng trường của 16 SCR. Prototype đã dựng lại theo đó: không còn trường `data-field-proposed`, trạng thái lỗi tải dữ liệu dùng ERR-PRJ-06. Cột "Hiện trạng trong prototype" dưới đây là hiện trạng của bản 0.1, giữ lại để truy vết.
 
 | # | Điểm | Hiện trạng trong prototype | Đề xuất |
 |---|---|---|---|

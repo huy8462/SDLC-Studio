@@ -1,6 +1,6 @@
 # Thực thể A11yViolation của DDD-04. axe-core, thẻ wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa. Kiểm 384 thiết kế ở kích thước 1440 x 900.
-checkedAt: "2026-11-28T18:59:30.793Z"
-commit: 6aff4ad
+checkedAt: "2026-11-29T01:51:54.674Z"
+commit: 9246230
 checked: 384
 summary: {critical: 0, serious: 0, moderate: 0, minor: 0}
 violations: []
