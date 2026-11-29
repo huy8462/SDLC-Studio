@@ -8,3 +8,6 @@ tools/uiux/
 package-lock.json
 **/dist/
 **/node_modules/
+# Dữ liệu ghi từ lần chạy thật của phép thử và dữ liệu phát lại: giữ nguyên dạng
+tools/spikes/**/results/
+**/__fixtures__/

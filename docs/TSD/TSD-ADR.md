@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | TSD-ADR |
-| Phiên bản | 0.3 |
-| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 thêm ADR-023 theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 ghi giấy phép Apache-2.0 đã chốt ở ADR-022 theo yêu cầu thay đổi số 5 |
+| Phiên bản | 0.4 |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 thêm ADR-023 theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 ghi giấy phép Apache-2.0 đã chốt ở ADR-022 theo yêu cầu thay đổi số 5. Bản 0.4 bổ sung ADR-005 và ADR-018 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [TSD SDLC Studio](TSD-SDLC-Studio.md) bản 0.2 |
 | SRS nguồn | [SRS tổng quan](../SRS/SRS-SDLC-Studio-tong-quan.md) bản 0.2 và SRS-00 đến SRS-08 (đã ký 28/11/2026) |
@@ -16,6 +16,7 @@
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên gồm ADR-001 đến ADR-022 | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
 | 0.1 | 29/11/2026 | Bảng danh sách, ADR-023 | Thêm ADR-023 về kế hoạch triển khai chi tiết của giai đoạn 5. ADR-001 đến ADR-022 không đổi | Yêu cầu thay đổi số 3; SRS-05 bản 0.2 | 0.2 |
 | 0.2 | 29/11/2026 | ADR-022 (bối cảnh, quyết định) | Bỏ câu "chờ xác nhận, Open item 16": giấy phép Apache-2.0 đã chốt; tệp LICENSE đã có ở gốc repo | Yêu cầu thay đổi số 5; chủ sản phẩm chốt Apache-2.0 ngày 29/11/2026; TSK-001 | 0.3 |
+| 0.3 | 29/11/2026 | ADR-005 (quyết định), ADR-018 (quyết định, hệ quả) | Thêm `core.longpaths=true` vào cấu hình cố định của mọi lệnh git và vào cấu hình cục bộ của repo; ghi độ dài đường dẫn đã đo trên Windows | Yêu cầu thay đổi số 6; phép thử TSK-004 trên máy chủ sản phẩm | 0.4 |
 
 ## Cách đọc
 
@@ -104,7 +105,7 @@ Trong bản 0.1, mọi ADR ở trạng thái Đề xuất. Khi chủ sản phẩ
 |---|---|
 | Trạng thái | Đề xuất |
 | Bối cảnh | GD-07 giả định máy cài đặt có git. API-02 cần: kiểm tra repo, đọc tệp tại một commit, ghi tệp và commit, lấy commit gần nhất chạm tới một tập tệp, lấy khác biệt, và cây làm việc phụ (ADR-008) |
-| Quyết định | CMP-02 gọi tệp chạy `git` của máy cài đặt qua tiến trình con, dùng các lệnh mức thấp có đầu ra ổn định (`rev-parse`, `ls-tree`, `cat-file --batch`, `log --format`, `diff --name-status`, `commit`, `worktree`, `merge --ff-only`). Mọi lệnh chạy với cấu hình cố định: không dùng trình phân trang, đầu ra UTF-8, không chạy hook của người dùng khi commit hồ sơ. Hệ thống không gọi `push`, `fetch`, `rebase` trên nhánh chính, `reset --hard` hay bất kỳ lệnh nào viết lại lịch sử |
+| Quyết định | CMP-02 gọi tệp chạy `git` của máy cài đặt qua tiến trình con, dùng các lệnh mức thấp có đầu ra ổn định (`rev-parse`, `ls-tree`, `cat-file --batch`, `log --format`, `diff --name-status`, `commit`, `worktree`, `merge --ff-only`). Mọi lệnh chạy với cấu hình cố định: không dùng trình phân trang, đầu ra UTF-8, `core.longpaths=true`, không chạy hook của người dùng khi commit hồ sơ. Khi tạo dự án và khi tạo cây làm việc phụ, CMP-02 ghi thêm `core.longpaths=true` vào cấu hình cục bộ của repo, vì tác tử code (ADR-007) tự gọi git trong cây làm việc phụ mà không qua CMP-02 (yêu cầu thay đổi số 6). Hệ thống không gọi `push`, `fetch`, `rebase` trên nhánh chính, `reset --hard` hay bất kỳ lệnh nào viết lại lịch sử |
 | Phương án đã loại | Thư viện git thuần JavaScript: không cần cài git nhưng thiếu cây làm việc phụ và chậm hơn với repo lớn. Thư viện liên kết libgit2: phải biên dịch riêng cho từng hệ điều hành, ảnh hưởng NFR-16 |
 | Hệ quả | Hành vi giống hệt git mà người dùng chạy tay. Phiên bản git tối thiểu được kiểm tra khi khởi động; thiếu git thì báo lỗi kèm hướng dẫn cài |
 | NFR liên quan | NFR-12, NFR-20 |
@@ -247,7 +248,7 @@ Trong bản 0.1, mọi ADR ở trạng thái Đề xuất. Khi chủ sản phẩ
 |---|---|
 | Trạng thái | Đề xuất |
 | Bối cảnh | Open item 26. NFR-16: Windows 10 trở lên, macOS, Linux. NFR-17: hai phiên bản mới nhất của Chrome, Edge, Firefox |
-| Quyết định | Giữ danh sách của SRS. Hệ điều hành được kiểm trong CI: Windows Server bản mới nhất của GitHub Actions (đại diện Windows 10 và 11), macOS bản mới nhất, Ubuntu LTS bản mới nhất. Quy ước để chạy được trên cả ba: đường dẫn trong repo luôn dùng dấu `/` và lưu dạng tương đối; tên tệp chỉ gồm chữ không dấu, chữ số, gạch nối, dấu chấm; so sánh tên tệp không phân biệt hoa thường khi kiểm tra trùng; xuống dòng LF được ép bằng tệp `.gitattributes` do hệ thống tạo khi tạo dự án; đường dẫn cây làm việc phụ ngắn để tránh giới hạn 260 ký tự trên Windows. Safari không thuộc danh sách hỗ trợ ở Pha 0 đến Pha 4 |
+| Quyết định | Giữ danh sách của SRS. Hệ điều hành được kiểm trong CI: Windows Server bản mới nhất của GitHub Actions (đại diện Windows 10 và 11), macOS bản mới nhất, Ubuntu LTS bản mới nhất. Quy ước để chạy được trên cả ba: đường dẫn trong repo luôn dùng dấu `/` và lưu dạng tương đối; tên tệp chỉ gồm chữ không dấu, chữ số, gạch nối, dấu chấm; so sánh tên tệp không phân biệt hoa thường khi kiểm tra trùng; xuống dòng LF được ép bằng tệp `.gitattributes` do hệ thống tạo khi tạo dự án; đường dẫn cây làm việc phụ ngắn để tránh giới hạn 260 ký tự trên Windows; mọi lệnh git chạy với `core.longpaths=true` (ADR-005). Phép thử TSK-004 trên Windows Server 2022, chưa bật `LongPathsEnabled`: Node.js ghi được tới 400 ký tự; `git add` mặc định lỗi từ 240 ký tự, mốc an toàn đã đo là 200; với `core.longpaths=true` chạy đúng tới 400 ký tự. Safari không thuộc danh sách hỗ trợ ở Pha 0 đến Pha 4 |
 | Phương án đã loại | Chỉ hỗ trợ Windows ở Pha 0: nhanh hơn nhưng trái mục tiêu mã nguồn mở cho cộng đồng; chi phí giữ ba hệ điều hành chủ yếu là CI |
 | Hệ quả | Mọi kiểm thử tự động chạy trên ma trận ba hệ điều hành; kịch bản giao diện chạy trên ba trình duyệt |
 | NFR liên quan | NFR-16, NFR-17 |

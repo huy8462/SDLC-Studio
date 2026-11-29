@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-00 |
-| Phiên bản | 0.2 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.3 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.md) bản 0.3 |
 | SRS nguồn | [SRS-00](../SRS/SRS-00-loi-va-nen-tang-web.md), đã ký 28/11/2026 |
@@ -16,6 +16,7 @@
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
 | 0.1 | 29/11/2026 | Mục giao diện web (CMP-16) | Thư viện thành phần giao diện Mantine đã được chủ sản phẩm xác nhận (đóng Open item 54); giao diện web xử lý lỗi tải dữ liệu bằng ERR-PRJ-06 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.2 |
+| 0.2 | 29/11/2026 | Mục 5.2; mục 5.6 (phần kết thúc); mục 5.7 | Lệnh git chạy với `core.longpaths=true`; dừng tác tử trên Windows bằng cách dừng cả cây tiến trình; bộ nối Claude chuẩn hóa đường dẫn về dạng dài, coi lệnh bị Claude Code từ chối quyền là lỗi, đọc `rate_limit_event`; ghi rõ vì sao `testConnection` chạy phiên thật | Yêu cầu thay đổi số 6: kết quả phép thử TSK-003, TSK-004 trên máy chủ sản phẩm | 0.3 |
 
 ## 1. Phạm vi
 
@@ -928,7 +929,7 @@ Dựng HTML: `remark-rehype` rồi `rehype-sanitize` với danh sách thẻ cho 
 
 ### 5.2. CMP-02 Cổng git
 
-Thực hiện hợp đồng API-02 trong [integrations.yaml](api/integrations.yaml). Mỗi thao tác gọi `git` bằng `child_process.execFile` với danh sách tham số, không qua shell, với biến môi trường `GIT_TERMINAL_PROMPT=0`, `LC_ALL=C` và `-c core.quotepath=false -c core.autocrlf=false`. Thời gian chờ mỗi lệnh 30 giây.
+Thực hiện hợp đồng API-02 trong [integrations.yaml](api/integrations.yaml). Mỗi thao tác gọi `git` bằng `child_process.execFile` với danh sách tham số, không qua shell, với biến môi trường `GIT_TERMINAL_PROMPT=0`, `LC_ALL=C` và `-c core.quotepath=false -c core.autocrlf=false -c core.longpaths=true`. `checkRepo` khi tạo dự án và `worktree.add` ghi thêm `core.longpaths=true` vào cấu hình cục bộ của repo để lệnh git do tác tử code tự gọi cũng chạy được với đường dẫn dài (ADR-005, ADR-018). Thời gian chờ mỗi lệnh 30 giây.
 
 | Thao tác | Lệnh git |
 |---|---|
@@ -1078,7 +1079,7 @@ Xử lý luồng sự kiện trong lúc chạy:
 5. Đạt: chép các tệp vào cây làm việc chính và `commit` một commit với `Sdlc-Action: agent.unit`, `Sdlc-Run`; tác giả là người chạy, tên người commit ghi thêm loại tác tử. Thêm `RunUnit` với `status = committed`.
 6. Không đạt: `git checkout -- .` và `git clean -fd` trong cây làm việc phụ để bỏ thay đổi của đơn vị; thêm `RunUnit` với `status = rejected` và `rejectReason`; phát sự kiện `unit_rejected` nêu tệp vi phạm. Lần chạy tiếp tục với đơn vị kế.
 
-Kết thúc: tính lượng sử dụng và chi phí; ghi bản ghi `AgentRun` lần cuối, commit `agent.end`; `worktree.remove`; nhả khóa. `stopRun` gửi tín hiệu kết thúc cho tiến trình Claude Code, chờ 5 giây rồi buộc dừng; thay đổi chưa thành đơn vị bị bỏ cùng cây làm việc phụ, nên repo không còn tệp dở (tiêu chí chấp nhận 8). Các đơn vị đã commit được giữ.
+Kết thúc: tính lượng sử dụng và chi phí; ghi bản ghi `AgentRun` lần cuối, commit `agent.end`; `worktree.remove`; nhả khóa. `stopRun` gửi tín hiệu kết thúc cho tiến trình Claude Code, chờ 5 giây rồi buộc dừng. Trên Windows, `claude` cài bằng npm là lớp vỏ `claude.cmd` bọc tiến trình `claude.exe`, và tín hiệu gửi cho tiến trình con trực tiếp không tới `claude.exe` (phép thử TSK-003: phiên chạy tiếp 36,8 giây sau tín hiệu); vì vậy trên Windows `stopRun` dừng cả cây tiến trình bằng `taskkill /PID <pid> /T /F` (phép thử: thoát sau 1,5 giây); thay đổi chưa thành đơn vị bị bỏ cùng cây làm việc phụ, nên repo không còn tệp dở (tiêu chí chấp nhận 8). Các đơn vị đã commit được giữ.
 
 Chi phí theo BR-COR-22, tính bằng số nguyên trên đơn vị 10⁻⁶ của đơn vị tiền: `cost = (inputTokens × priceIn + outputTokens × priceOut) ÷ 1.000.000`, với đơn giá đọc từ `ClaudeConnection.prices` tại lúc kết thúc; làm tròn nửa lên tới 4 chữ số thập phân. Ví dụ theo SRS: `(120.000 × 3,00 + 30.000 × 15,00) ÷ 1.000.000 = 0,81`. Kết nối thuê bao: `cost` trống, `costNote = subscription`. Mô hình chưa có đơn giá: `cost` trống, `costNote = no_price`.
 
@@ -1097,7 +1098,7 @@ claude -p --output-format stream-json --verbose
        --append-system-prompt-file <tệp skill đã ghép>
 ```
 
-Chỉ dẫn của lần chạy được đưa qua đầu vào chuẩn. Tên tham số trên theo tài liệu của Claude Code tại thời điểm lập; bộ nối đọc `claude --version` lúc khởi động và giữ bảng ánh xạ tham số theo phiên bản trong một tệp riêng (`packages/core/claude/cli-flags.ts`), để khi Claude Code đổi tham số thì chỉ sửa một chỗ (rủi ro 1 của TSD).
+Chỉ dẫn của lần chạy được đưa qua đầu vào chuẩn. Mọi đường dẫn truyền cho `claude` (`cwd`, `--add-dir`, tệp skill) được chuẩn hóa về dạng dài bằng `fs.realpathSync.native` trước khi tạo tiến trình: Claude Code từ chối công cụ ghi vào đường dẫn chứa tên ngắn 8.3 của Windows (ví dụ `ADMINI~1` trong `%TEMP%`), kể cả với `--permission-mode acceptEdits` (phép thử TSK-003). Tên tham số trên theo tài liệu của Claude Code tại thời điểm lập; bộ nối đọc `claude --version` lúc khởi động và giữ bảng ánh xạ tham số theo phiên bản trong một tệp riêng (`packages/core/claude/cli-flags.ts`), để khi Claude Code đổi tham số thì chỉ sửa một chỗ (rủi ro 1 của TSD).
 
 Hai cách xác thực:
 
@@ -1110,7 +1111,7 @@ Hai cách xác thực:
 
 Biến môi trường của tiến trình con lấy từ danh sách cho phép: `PATH`, `HOME` hoặc `USERPROFILE`, `APPDATA`, `LANG`, `TMP`, `TEMP`, các biến proxy, và `ANTHROPIC_API_KEY` khi dùng khóa API. Mọi biến khác của máy chủ không được truyền.
 
-Chuẩn hóa luồng: mỗi dòng JSON của Claude Code được ánh xạ thành `StepEvent` (`step` cho lượt của mô hình và lời gọi công cụ, `file_written` cho công cụ ghi tệp, `usage` cho số token, `ended` cho dòng kết quả cuối). Nội dung hội thoại không được lưu; chỉ tên công cụ và đường dẫn tệp đi vào `message`.
+Chuẩn hóa luồng: mỗi dòng JSON của Claude Code được ánh xạ thành `StepEvent` (`step` cho lượt của mô hình và lời gọi công cụ, `file_written` cho công cụ ghi tệp, `usage` cho số token, `ended` cho dòng kết quả cuối). Dòng `rate_limit_event` cho biết mức đã dùng của cửa sổ hạn mức (`utilization`, `resetsAt`, `status`); bộ nối chuyển dòng này thành sự kiện `usage` của luồng, kèm mức đã dùng, để giao diện cảnh báo trước khi hết hạn mức; giá trị không được lưu vào hồ sơ, nên mô hình dữ liệu không đổi. Dòng `system/thinking_tokens` và `system/commands_changed` bị bỏ qua. Dữ liệu phát lại của các trường hợp này ở `packages/core/claude/__fixtures__/`. Nội dung hội thoại không được lưu; chỉ tên công cụ và đường dẫn tệp đi vào `message`.
 
 Ánh xạ lỗi và gọi lại:
 
@@ -1121,8 +1122,9 @@ Chuẩn hóa luồng: mỗi dòng JSON của Claude Code được ánh xạ thà
 | Phản hồi 429 kèm thông báo hết hạn mức, hoặc Claude Code báo hết hạn mức của gói | ERR-AIC-03 | Không |
 | `model` ngoài `ClaudeConnection.models` (kiểm trước khi tạo tiến trình) | ERR-AIC-04 | Không |
 | Lỗi mạng, phản hồi 5xx, 529 quá tải | ERR-AIC-05 sau lần gọi lại thứ ba | 3 lần, cách 5, 15, 45 giây |
+| Dòng `system/permission_denied`, hoặc `permission_denials` của dòng kết quả không rỗng: Claude Code từ chối một lời gọi công cụ mà không có ai duyệt | ERR-PRJ-04 (không ghi được vào repo), kèm tên công cụ và đường dẫn bị từ chối; lần chạy kết thúc là lỗi dù dòng kết quả có `is_error: false` | Không |
 
-Gọi lại chỉ áp dụng khi phiên chưa ghi tệp nào; phiên đã ghi tệp mà mất kết nối thì kết thúc với ERR-AIC-05 và các đơn vị đã commit được giữ. `testConnection` chạy một phiên một lượt với câu lệnh cố định, không công cụ, thời gian chờ 30 giây, và ghi `ConnectionTestResult`.
+Gọi lại chỉ áp dụng khi phiên chưa ghi tệp nào; phiên đã ghi tệp mà mất kết nối thì kết thúc với ERR-AIC-05 và các đơn vị đã commit được giữ. `testConnection` chạy một phiên một lượt với câu lệnh cố định, không công cụ, thời gian chờ 30 giây, và ghi `ConnectionTestResult`. Không dùng `claude auth status` thay cho phiên thật: phép thử TSK-003 gặp trường hợp lệnh này báo đã đăng nhập trong khi phiên thật bị 401. Dấu hiệu nhận biết đã đo: chưa đăng nhập cho dòng `assistant` có `error: authentication_failed` và mã thoát 1; sai mô hình cho `error: model_not_found`, `api_error_status: 404`.
 
 Mỗi lần tạo tiến trình, bộ nối ghi một dòng `ModelCallLog` (NFR-01). Một kiểm thử tích hợp xác nhận rằng không có đường mã nào tạo tiến trình `claude` mà không qua hàm kiểm danh sách mô hình.
 
