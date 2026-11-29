@@ -1,0 +1,33 @@
+# Thông báo cho người dùng của mã lỗi (DDD tổng quan mục 8). Khóa là mã lỗi.
+# Mã ERR: chép đúng cột "Thông báo cho người dùng" của bảng mã lỗi trong SRS-00 (mục 9), bỏ phần
+# đuôi bắt đầu bằng ", kèm"; dữ liệu đi kèm nằm ở `details` của thân lỗi. Test so với SRS-00.
+# Mã SYS: thông báo do người soạn đề xuất cho 8 mã kỹ thuật ở mục 4.2 của DDD tổng quan.
+# Ô {tên} được điền bằng tham số cùng tên của lỗi.
+# Pha 0 có các nhóm PRJ, DOC, TRC, AIC; nhóm của pha sau thêm vào khi làm pha đó.
+
+ERR-PRJ-01: Mã dự án đã được dùng
+ERR-PRJ-02: Thư mục không phải là một repo git
+ERR-PRJ-03: Repo này đã gắn với dự án khác
+ERR-PRJ-04: Không ghi được vào thư mục repo
+ERR-PRJ-05: Bạn không có quyền thực hiện thao tác này
+ERR-PRJ-06: Không tải được dữ liệu
+ERR-DOC-01: Không chuyển được trạng thái tài liệu
+ERR-DOC-02: Tài liệu đã thay đổi từ lúc bạn mở
+ERR-DOC-03: Tài liệu đã ký; cần có yêu cầu thay đổi được duyệt
+ERR-DOC-04: Cần nhập lý do không áp dụng
+ERR-TRC-01: Không đọc được tệp nguồn
+ERR-AIC-01: Chưa cấu hình kết nối Claude
+ERR-AIC-02: Không xác thực được với Claude
+ERR-AIC-03: Đã hết hạn mức sử dụng
+ERR-AIC-04: Mô hình chưa được cho phép
+ERR-AIC-05: Mất kết nối tới Claude
+ERR-AIC-06: Đang có tác tử chạy ở giai đoạn này
+
+SYS-01: Đã xảy ra lỗi ngoài dự kiến; chi tiết được ghi vào nhật ký vận hành
+SYS-02: Dữ liệu gửi lên không đúng định dạng
+SYS-03: Không tìm thấy đối tượng yêu cầu
+SYS-04: Phiên làm việc đã hết hạn; hãy đăng nhập lại
+SYS-05: Yêu cầu đến từ địa chỉ không được phép
+SYS-06: Repo đang bận ghi; hãy thử lại sau ít phút
+SYS-07: Thiếu công cụ bắt buộc (git hoặc Claude Code) hoặc sai phiên bản
+SYS-08: Dữ liệu dự án được tạo bởi phiên bản SDLC Studio mới hơn; hãy cập nhật SDLC Studio

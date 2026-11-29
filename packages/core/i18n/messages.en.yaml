@@ -1,0 +1,30 @@
+# User-facing messages of error codes (DDD overview section 8). Keys are error codes.
+# Must have exactly the same keys and {placeholders} as messages.vi.yaml (checked by test).
+# ERR wording follows the English strings of the stage 4 prototype.
+
+ERR-PRJ-01: The project code is already in use
+ERR-PRJ-02: The folder is not a git repo
+ERR-PRJ-03: This repo is already tied to another project
+ERR-PRJ-04: Could not write to the repo folder
+ERR-PRJ-05: You do not have permission to perform this action
+ERR-PRJ-06: Could not load data
+ERR-DOC-01: Could not change the document status
+ERR-DOC-02: The document has changed since you opened it
+ERR-DOC-03: The document is signed; an approved change request is required
+ERR-DOC-04: A reason for not applicable is required
+ERR-TRC-01: Could not read the source file
+ERR-AIC-01: Claude connection not configured
+ERR-AIC-02: Could not authenticate with Claude
+ERR-AIC-03: The usage quota is exhausted
+ERR-AIC-04: The model is not allowed
+ERR-AIC-05: Lost connection to Claude
+ERR-AIC-06: An agent is running in this stage
+
+SYS-01: An unexpected error occurred; details were written to the operation log
+SYS-02: The submitted data is not in the expected format
+SYS-03: The requested item was not found
+SYS-04: Your session has expired; please sign in again
+SYS-05: The request comes from an address that is not allowed
+SYS-06: The repo is busy writing; please try again in a few minutes
+SYS-07: A required tool (git or Claude Code) is missing or has the wrong version
+SYS-08: The project data was created by a newer version of SDLC Studio; please update SDLC Studio
