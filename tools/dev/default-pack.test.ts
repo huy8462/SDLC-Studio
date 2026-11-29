@@ -1,0 +1,84 @@
+// Template của gói miền mặc định (TSK-030, FR-S2-14): `parseDocument` đọc được, và khi đặt vào một
+// repo theo đúng thư mục của loại tài liệu thì kiểm tra truy vết báo 0 vi phạm.
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+import { parseDocument } from '@sdlc-studio/core/docstore';
+import { createTempRepo } from '@sdlc-studio/core/testing';
+import { checkTrace } from '@sdlc-studio/core/trace';
+import { parse as parseYaml } from 'yaml';
+import { describe, expect, it } from 'vitest';
+
+const PACK = fileURLToPath(new URL('../../packs/default/', import.meta.url));
+
+interface PackTemplate {
+  id: string;
+  type: string;
+  language: string;
+  file: string;
+}
+
+const pack = parseYaml(readFileSync(`${PACK}pack.yaml`, 'utf8')) as {
+  name: string;
+  templates: PackTemplate[];
+};
+
+/** Chỗ đặt từng template trong repo thử, theo tên tệp ở DDD-01, DDD-02 mục 2.1. */
+const PLACE: Record<string, string> = {
+  'brd@1': 'docs/BRD/brd-tong-quan.vi.md',
+  'srs-overview@1': 'docs/SRS/srs-tong-quan.vi.md',
+  'srs-detail@1': 'docs/SRS/srs-01-mau.vi.md',
+};
+
+const read = (t: PackTemplate): string => readFileSync(`${PACK}${t.file}`, 'utf8');
+
+describe('gói miền mặc định (TSK-030)', () => {
+  it('pack.yaml liệt kê BRD 14 mục và hai template SRS', () => {
+    expect(pack.name).toBe('default');
+    expect(pack.templates.map((t) => t.id)).toEqual(['brd@1', 'srs-overview@1', 'srs-detail@1']);
+  });
+
+  it.each(pack.templates)('parseDocument đọc được $id', (t) => {
+    const parsed = parseDocument(t.file, new TextEncoder().encode(read(t)));
+    expect(parsed.ok, JSON.stringify(!parsed.ok && parsed.error)).toBe(true);
+    if (!parsed.ok) return;
+    expect(parsed.value.meta?.template).toBe(t.id);
+    expect(parsed.value.meta?.type).toBe(t.type);
+  });
+
+  it('BRD có đủ 14 mục đánh số của FR-S1-08', () => {
+    const brd = pack.templates.find((t) => t.id === 'brd@1');
+    const titles = [...read(brd as PackTemplate).matchAll(/^## (\d+)\. (.+)$/gm)].map((m) => m[2]);
+    expect(titles).toEqual([
+      'Tóm tắt điều hành',
+      'Bối cảnh và vấn đề',
+      'Tầm nhìn và mục tiêu kinh doanh',
+      'Các bên liên quan',
+      'Phạm vi',
+      'Quy trình nghiệp vụ tổng quan',
+      'Yêu cầu nghiệp vụ',
+      'Ràng buộc',
+      'Giả định',
+      'Rủi ro',
+      'Tiêu chí thành công',
+      'Thuật ngữ',
+      'Điểm mở',
+      'Phê duyệt',
+    ]);
+  });
+
+  it('kiểm tra truy vết trên bộ template báo 0 vi phạm', async () => {
+    const t = await createTempRepo();
+    try {
+      const head = await t.write(
+        Object.fromEntries(pack.templates.map((p) => [PLACE[p.id] ?? p.file, read(p)])),
+      );
+      const report = await checkTrace({ repo: t.repo, commit: head });
+      expect(report.ok, JSON.stringify(!report.ok && report.error)).toBe(true);
+      if (!report.ok) return;
+      expect(report.value.violations).toEqual([]);
+    } finally {
+      t.dispose();
+    }
+  });
+});

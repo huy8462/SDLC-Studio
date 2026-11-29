@@ -1,0 +1,33 @@
+# Danh mục từ mơ hồ theo ngôn ngữ. Mỗi từ kèm cách viết lại gợi ý.
+vi:
+  - word: nhanh
+    hint: Nêu độ trễ tối đa và điều kiện đo
+  - word: thời gian thực
+    hint: Nêu độ trễ tối đa tính bằng giây
+  - word: thân thiện
+    hint: Nêu số bước tối đa để hoàn thành thao tác
+  - word: dễ dùng
+    hint: Nêu số bước tối đa hoặc tỷ lệ hoàn thành của người dùng mới
+  - word: linh hoạt
+    hint: Nêu tham số nào cấu hình được và ai cấu hình
+  - word: phù hợp
+    hint: Nêu tiêu chí cụ thể
+  - word: kịp thời
+    hint: Nêu thời điểm hoặc thời hạn cụ thể
+  - word: bảo mật cao
+    hint: Nêu biện pháp kiểm được (xác thực, phân quyền, mã hóa, lưu vết)
+  - word: một số
+    hint: Liệt kê đủ hoặc nêu tiêu chí xác định
+  - word: v.v.
+    hint: Liệt kê đủ
+en:
+  - word: fast
+    hint: State the maximum latency and how it is measured
+  - word: real-time
+    hint: State the maximum latency in seconds
+  - word: user-friendly
+    hint: State the maximum number of steps
+  - word: flexible
+    hint: State which parameters are configurable and by whom
+  - word: etc.
+    hint: List all items
