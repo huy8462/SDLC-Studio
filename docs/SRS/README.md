@@ -4,16 +4,16 @@ Thư mục này chứa tài liệu đặc tả yêu cầu phần mềm (SRS) c�
 
 | Tài liệu | Nội dung | BRD nguồn | Phiên bản | Trạng thái |
 |---|---|---|---|---|
-| [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) | Phạm vi theo pha, quy trình tổng thể, hệ mã, danh sách chức năng, mô hình dữ liệu, NFR-01 đến NFR-20, danh mục 77 màn hình và 13 tích hợp, Open item, truy vết BRQ mức cao tới FR, đánh giá bộ BRD đầu vào | BRD tổng quan 0.4 | 0.4 | Đã ký 28/11/2026; bản 0.3 duyệt 29/11/2026; bản 0.4 đã ký 29/11/2026 |
-| [SRS-00](SRS-00-loi-va-nen-tang-web.md) | Lõi dùng chung và nền tảng web: dự án, tài liệu, hệ mã, truy vết, cổng, ký duyệt, xuất bản, song ngữ, yêu cầu thay đổi, kết nối Claude, bộ đề đánh giá | BRD-00 | 0.3 | Đã ký 28/11/2026; bản 0.3 duyệt 29/11/2026 |
-| [SRS-01](SRS-01-nghien-cuu-thi-truong-va-brd.md) | Giai đoạn 1: nghiên cứu thị trường, sản phẩm và BRD; cổng 1 | BRD-01 | 0.1 | Đã ký 28/11/2026 |
+| [SRS tổng quan](SRS-SDLC-Studio-tong-quan.md) | Phạm vi theo pha, quy trình tổng thể, hệ mã, danh sách chức năng, mô hình dữ liệu, NFR-01 đến NFR-20, danh mục 77 màn hình và 13 tích hợp, Open item, truy vết BRQ mức cao tới FR, đánh giá bộ BRD đầu vào | BRD tổng quan 0.4 | 0.6 | Đã ký 28/11/2026; bản 0.3 duyệt 29/11/2026; bản 0.4 đã ký 29/11/2026; bản 0.6 theo yêu cầu thay đổi số 4 và các điểm chủ sản phẩm chốt ngày 29/11/2026 |
+| [SRS-00](SRS-00-loi-va-nen-tang-web.md) | Lõi dùng chung và nền tảng web: dự án, tài liệu, hệ mã, truy vết, cổng, ký duyệt, xuất bản, song ngữ, yêu cầu thay đổi, kết nối Claude, bộ đề đánh giá | BRD-00 | 0.4 | Đã ký 28/11/2026; bản 0.3 duyệt 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 4 và các điểm chủ sản phẩm chốt ngày 29/11/2026 |
+| [SRS-01](SRS-01-nghien-cuu-thi-truong-va-brd.md) | Giai đoạn 1: nghiên cứu thị trường, sản phẩm và BRD; cổng 1 | BRD-01 | 0.2 | Đã ký 28/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 và các điểm chủ sản phẩm chốt ngày 29/11/2026 |
 | [SRS-02](SRS-02-phan-tich-nghiep-vu-va-srs.md) | Giai đoạn 2: phân tích nghiệp vụ và SRS; cổng 2 | BRD-02 | 0.1 | Đã ký 28/11/2026 |
 | [SRS-03](SRS-03-danh-gia-ky-thuat-tsd-ddd.md) | Giai đoạn 3: đánh giá kỹ thuật, TSD và DDD; cổng 3 | BRD-03 | 0.1 | Đã ký 28/11/2026 |
-| [SRS-04](SRS-04-thiet-ke-ui-ux-va-prototype.md) | Giai đoạn 4: thiết kế UI/UX và prototype; cổng 4 | BRD-04 | 0.1 | Đã ký 28/11/2026 |
-| [SRS-05](SRS-05-lap-trinh.md) | Giai đoạn 5: kế hoạch triển khai chi tiết và lập trình; cổng 5 | BRD-05 | 0.2 | Bản 0.1 đã ký 28/11/2026; bản 0.2 đã ký 29/11/2026 (yêu cầu thay đổi số 3) |
-| [SRS-06](SRS-06-kiem-thu-sit-uat.md) | Giai đoạn 6: test case, SIT và UAT; cổng 6 | BRD-06 | 0.2 | Đã ký 28/11/2026 |
-| [SRS-07](SRS-07-ha-tang-performance-pentest-go-live.md) | Giai đoạn 7: hạ tầng, performance test, pentest và go-live; cổng 7 | BRD-07 | 0.2 | Đã ký 28/11/2026 |
-| [SRS-08](SRS-08-tai-lieu-van-hanh-va-huong-dan-su-dung.md) | Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng; cổng 8 | BRD-08 | 0.2 | Đã ký 28/11/2026 |
+| [SRS-04](SRS-04-thiet-ke-ui-ux-va-prototype.md) | Giai đoạn 4: thiết kế UI/UX và prototype; cổng 4 | BRD-04 | 0.3 | Đã ký 28/11/2026; bản 0.3 theo yêu cầu thay đổi số 4 và các điểm chủ sản phẩm chốt ngày 29/11/2026 |
+| [SRS-05](SRS-05-lap-trinh.md) | Giai đoạn 5: kế hoạch triển khai chi tiết và lập trình; cổng 5 | BRD-05 | 0.3 | Bản 0.1 đã ký 28/11/2026; bản 0.2 đã ký 29/11/2026 (yêu cầu thay đổi số 3); bản 0.3 theo yêu cầu thay đổi số 4 và các điểm chủ sản phẩm chốt ngày 29/11/2026 |
+| [SRS-06](SRS-06-kiem-thu-sit-uat.md) | Giai đoạn 6: test case, SIT và UAT; cổng 6 | BRD-06 | 0.3 | Đã ký 28/11/2026; bản 0.3 theo yêu cầu thay đổi số 4 và các điểm chủ sản phẩm chốt ngày 29/11/2026 |
+| [SRS-07](SRS-07-ha-tang-performance-pentest-go-live.md) | Giai đoạn 7: hạ tầng, performance test, pentest và go-live; cổng 7 | BRD-07 | 0.3 | Đã ký 28/11/2026; bản 0.3 theo yêu cầu thay đổi số 4 và các điểm chủ sản phẩm chốt ngày 29/11/2026 |
+| [SRS-08](SRS-08-tai-lieu-van-hanh-va-huong-dan-su-dung.md) | Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng; cổng 8 | BRD-08 | 0.3 | Đã ký 28/11/2026; bản 0.3 theo yêu cầu thay đổi số 4 và các điểm chủ sản phẩm chốt ngày 29/11/2026 |
 
 ## Cấu trúc chung của một SRS chi tiết
 
@@ -63,4 +63,4 @@ Chủ sản phẩm đã chốt ngày 28/11/2026:
 - Lượng sử dụng Claude được ghi từ Pha 1; báo cáo chi phí ở Pha 3 (Open item 52).
 - Phải xin chủ sản phẩm ký tài liệu của giai đoạn hiện tại trước khi lập tài liệu giai đoạn kế tiếp. Bộ BRD và bộ SRS đã được ký chốt ngày 28/11/2026, nên TSD được phép lập (Open item 49).
 
-Yêu cầu thay đổi số 4 (chủ sản phẩm duyệt ngày 29/11/2026 khi ký giai đoạn 4): SRS-00 bản 0.4, SRS-01 và SRS-04 bản 0.2, SRS-05 đến SRS-08 bản 0.3, SRS tổng quan bản 0.5. Bảng trường của 16 màn hình đã được bổ sung và Open item 48 đã đóng; prototype ở `docs/UIUX/prototype` thay cho wireframe. Phiếu thay đổi ở [CR-004](../CR/CR-004-nam-de-xuat-cua-giai-doan-4.md).
+Yêu cầu thay đổi số 4 (chủ sản phẩm duyệt ngày 29/11/2026 khi ký giai đoạn 4): SRS-00 bản 0.4, SRS-01 và SRS-04 bản 0.2, SRS-05 đến SRS-08 bản 0.3, SRS tổng quan bản 0.5. Sau đó chủ sản phẩm chốt Open item 33, 34, 35 cùng ngày: SRS-04 bản 0.3, SRS tổng quan bản 0.6. Bảng trường của 16 màn hình đã được bổ sung và Open item 48 đã đóng; prototype ở `docs/UIUX/prototype` thay cho wireframe. Phiếu thay đổi ở [CR-004](../CR/CR-004-nam-de-xuat-cua-giai-doan-4.md).

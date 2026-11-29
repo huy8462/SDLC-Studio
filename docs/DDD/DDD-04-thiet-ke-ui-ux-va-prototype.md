@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-04 |
-| Phiên bản | 0.2 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.3 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.3 ghi nhận chủ sản phẩm chốt ngày 29/11/2026 Open item 33 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.md) bản 0.1 |
 | SRS nguồn | [SRS-04](../SRS/SRS-04-thiet-ke-ui-ux-va-prototype.md), bản 0.2 |
@@ -16,6 +16,7 @@
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
 | 0.1 | 29/11/2026 | Mục 2.1, 2.2, 3 (Ảnh chụp), 5.3, 8 (CHK-S4-08, CHK-S4-09, CHK-S4-10) | Cho phép prototype nạp thêm hai tệp cục bộ `proto.js` và `strings.en.js` để đổi ngôn ngữ ngay trên trang; ảnh chụp là bằng chứng sinh lại được, repo chỉ lưu `index.yaml` và ảnh trạng thái mặc định; CHK-S4-10 so khớp sau khi bỏ phần đuôi ", kèm …" | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.2 |
+| 0.2 | 29/11/2026 | Mục 5.3 | Bỏ ghi chú chờ xác nhận ở mức nghiêm trọng của vi phạm khả năng truy cập | Chủ sản phẩm chốt Open item 33, 34, 35 ngày 29/11/2026 | 0.3 |
 
 ## 1. Phạm vi
 
@@ -239,7 +240,7 @@ Bộ quy chuẩn Đã duyệt khi `TokensApproval.tokensHash` bằng mã băm c�
 
 Số ảnh cần có trong repo của một SCR theo BR-S4-22: số `Viewport`. Một ảnh được tính khi có dòng trong `index.yaml` với `state = default`, tệp ảnh tồn tại và `Screenshot.commit` bằng commit gần nhất chạm tới tệp của màn hình đó. Ví dụ của SRS: 6 trạng thái × 2 kích thước thì repo cần 2 ảnh, đủ bộ 12 ảnh được chụp lại khi cần.
 
-Mức nghiêm trọng theo BR-S4-24: `impact` của axe-core là `critical` hoặc `serious` (chờ xác nhận, Open item 33).
+Mức nghiêm trọng theo BR-S4-24: `impact` của axe-core là `critical` hoặc `serious` (chủ sản phẩm chốt ngày 29/11/2026, Open item 33 đã đóng).
 
 ### 5.4. Kiểm luồng bấm được (CHK-S4-04)
 

@@ -86,4 +86,4 @@ SRS-02, SRS-03 và các DDD khác không đổi. Rà soát bằng `tools/tsd-ddd
 | Việc | Lý do | Ai làm |
 |---|---|---|
 | Dựng lại prototype: chuyển 48 ô nhập từ "trường đề xuất" sang trường của SRS; trạng thái lỗi tải dữ liệu dùng ERR-PRJ-06 thay ERR-PRJ-05; thiết kế lại SCR-53, SCR-54 và thêm luồng UC-15.5 theo yêu cầu thay đổi số 3; chụp lại ảnh trạng thái mặc định | `tools/uiux/verify.py` hiện báo CHK-S4-03 và CHK-S4-04 không đạt vì prototype còn theo SRS cũ | Giai đoạn 4 |
-| Chốt Open item 33 (WCAG 2.2 mức AA), 34 (kích thước chụp 1440 × 900 và 390 × 844), 35 (không tích hợp công cụ thiết kế ngoài ở Pha 2) | Giai đoạn 4 đề xuất chốt theo giá trị đang dùng, nhưng ba điểm này không nằm trong 5 đề xuất đã duyệt | Chủ sản phẩm |
+| Chốt Open item 33, 34, 35 | Đã xong: chủ sản phẩm chốt cả ba ngày 29/11/2026 theo giá trị đang dùng; SRS-04 bản 0.3, SRS tổng quan bản 0.6, DDD-04 bản 0.3, TSD bản 0.4 | Chủ sản phẩm |

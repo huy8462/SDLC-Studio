@@ -5,8 +5,8 @@ Tài liệu đặc tả kỹ thuật (Technical Specification Document)
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | TSD-SDLC-STUDIO |
-| Phiên bản | 0.3 |
-| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.4 |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026. Bản 0.4 ghi nhận chủ sản phẩm chốt ngày 29/11/2026 Open item 33 |
 | Ngày lập | 29/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -21,6 +21,7 @@ Tài liệu đặc tả kỹ thuật (Technical Specification Document)
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ bộ SRS đã ký | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
 | 0.1 | 29/11/2026 | Mục 6 (CMP-25), 8.1, 11, 12.2, 14; sổ ADR (ADR-023); bảng gán yêu cầu | Yêu cầu thay đổi số 3: CMP-25 nhận thêm kế hoạch triển khai chi tiết, bảng phủ thiết kế, bản sửa đổi kế hoạch; thêm ADR-023; gán FR-S5-18 đến FR-S5-23 vào CMP-25; số FR từ 213 lên 219; ghi Open item 58. Kiến trúc và 28 thành phần không đổi | SRS-05 bản 0.2 | 0.2 |
 | 0.2 | 29/11/2026 | Mục 8 (Mantine), mục 11, mục 12.2 (Open item 54) | Đóng Open item 54: chủ sản phẩm xác nhận Mantine; ghi nhận yêu cầu thay đổi số 4 trên SRS và DDD | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.3 |
+| 0.3 | 29/11/2026 | Mục 12.1 | Open item 33 đã được chủ sản phẩm chốt | Chủ sản phẩm chốt Open item 33, 34, 35 ngày 29/11/2026 | 0.4 |
 
 ## Cách đọc tài liệu
 
@@ -530,7 +531,7 @@ Yêu cầu thay đổi số 4 đến từ giai đoạn 4: khi dựng thiết k�
 | 42 | Nhà cung cấp hạ tầng và công cụ mô tả hạ tầng | Dự án mẫu không dùng nhà cung cấp hạ tầng; mô tả bằng GitHub Actions, package.json, Compose | ADR-017 |
 | 43 | Điều khiển công cụ quét hay chỉ tổng hợp | Điều khiển OWASP ZAP và nhập báo cáo ngoài dạng SARIF hoặc JSON có ánh xạ | ADR-017 |
 
-Open item 23 (một người dùng cục bộ ở Pha 0), 33 (tiêu chí khả năng truy cập) và 16 (giấy phép) được TSD dùng theo giá trị đề xuất của SRS và ghi cách thực hiện ở ADR-020, ADR-015, ADR-022. Ba điểm này vẫn do chủ sản phẩm chốt.
+Open item 23 (một người dùng cục bộ ở Pha 0), 33 (tiêu chí khả năng truy cập) và 16 (giấy phép) được TSD dùng theo giá trị đề xuất của SRS và ghi cách thực hiện ở ADR-020, ADR-015, ADR-022. Open item 33 chủ sản phẩm đã chốt ngày 29/11/2026 theo giá trị này; hai điểm 23 và 16 vẫn do chủ sản phẩm chốt.
 
 ### 12.2. Open item mới của TSD
 

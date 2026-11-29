@@ -193,7 +193,7 @@ Theo BR-S3-24, cổng 3 chỉ tính FR và NFR có pha nhỏ hơn hoặc bằng 
 | FR-S4-08 | 2 | CMP-24 | CMP-19 | Hệ thống chạy kiểm tra khả năng truy cập tự động trên từng màn hình và báo từng vi phạm gồm quy tắc, mức, ... |
 | FR-S4-09 | 2 | CMP-24 |  | Người dùng ghi nhận xét trên từng màn hình của prototype. Mỗi nhận xét có trạng thái: Mới, Đã sửa, Chuyển ... |
 | FR-S4-10 | 2 | CMP-24 | CMP-06 | Người dùng yêu cầu tác tử sửa một màn hình bằng lời. Hệ thống chỉ nhận thay đổi ở màn hình đó và loại mọi ... |
-| FR-S4-11 | 2 | CMP-24 |  | Hệ thống nhập thiết kế từ công cụ thiết kế bên ngoài hoặc xuất sang công cụ đó |
+| FR-S4-11 | 2 | CMP-24 |  | Hệ thống nhập thiết kế từ công cụ thiết kế bên ngoài hoặc xuất sang công cụ đó (không làm ở Pha 2, chủ sản ... |
 | FR-S4-12 | 2 | CMP-24 |  | Hệ thống chỉ chạy tác tử thiết kế màn hình sau khi Trưởng thiết kế duyệt bộ quy chuẩn; sửa bộ quy chuẩn ... |
 | FR-S4-13 | 2 | CMP-24 |  | Hệ thống lưu prototype ở thư mục riêng trong `docs/UIUX`, tách khỏi thư mục mã nguồn của sản phẩm |
 

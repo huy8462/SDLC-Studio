@@ -5,8 +5,8 @@ Tài liệu đặc tả yêu cầu phần mềm (Software Requirement Specificat
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-SDLC-STUDIO |
-| Phiên bản | 0.5 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.6 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.6 ghi nhận chủ sản phẩm chốt ngày 29/11/2026 Open item 33, 34, 35 |
 | Ngày lập | 28/11/2026 |
 | Chủ sản phẩm | Huy |
 | Người soạn | Claude, theo yêu cầu của chủ sản phẩm |
@@ -23,6 +23,7 @@ Tài liệu đặc tả yêu cầu phần mềm (Software Requirement Specificat
 | 0.2 | 29/11/2026 | Mục 12 (Open item 24) | Đóng Open item 24: gói thuê bao dùng được khi hệ thống chạy Claude Code nguyên bản và không lưu thông tin đăng nhập thuê bao; SRS-00 lên bản 0.3 (FR-AIC-01, FR-AIC-03, SCR-20, API-01, FR-DOC-07) | Hai đề xuất ở mục 11 của TSD, chủ sản phẩm duyệt ngày 29/11/2026 | 0.3 |
 | 0.3 | 29/11/2026 | Mục 1.1, 4.1, 5.1, 8.1, 12, 13, Phụ lục A | Yêu cầu thay đổi số 3: SRS-05 lên bản 0.2 (thêm FR-S5-18 đến FR-S5-23, UC-15.5, BR-S5-25 đến 27, ERR-S5-08 đến 10; BRD-05 bản 1.1 thêm BRQ-S5-25 đến 29, BR-S5-08, BR-S5-09, CHK-S5-13, CHK-S5-14). Cập nhật số lượng, dòng truy vết của BRQ-S5-01, tên SCR-53; thêm Open item 58 | Chủ sản phẩm yêu cầu bổ sung kế hoạch triển khai chi tiết ở giai đoạn 5 | 0.4 |
 | 0.4 | 29/11/2026 | Mục 8.1, mục 12 (Open item 48) | Yêu cầu thay đổi số 4: đóng Open item 48 (thêm bảng trường cho 16 màn hình, 40 dòng trường, ứng với 48 ô nhập trên prototype); SRS-00 lên bản 0.4 (thêm ERR-PRJ-06), SRS-04 lên bản 0.2 (ảnh chụp sinh lại được, CHK-S4-10), SRS-01 lên bản 0.2, SRS-05, SRS-06, SRS-07, SRS-08 lên bản 0.3. Tổng số mã lỗi: 82 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.5 |
+| 0.5 | 29/11/2026 | NFR-18, mục 11.2, mục 12 (Open item 33, 34, 35) | Chốt Open item 33, 34, 35 theo giá trị đề xuất; SRS-04 lên bản 0.3 | Chủ sản phẩm chốt Open item 33, 34, 35 ngày 29/11/2026 | 0.6 |
 
 ## Cách đọc tài liệu
 
@@ -345,7 +346,7 @@ NFR-01 đến NFR-08 lấy từ mục 8 của BRD tổng quan, bổ sung chỉ t
 | NFR-15 | Lưu vết | 100 % thao tác ký, trả lại, duyệt và từ chối CR, đổi cấu hình dự án, đổi kết nối Claude có bản ghi gồm người, thời điểm, giá trị cũ, giá trị mới | Đối chiếu bản ghi với 20 thao tác thử | 1 |
 | NFR-16 | Khả năng cài đặt | Cài trên môi trường trống theo tài liệu trong tối đa 30 phút và tối đa 10 lệnh; chạy trên Windows 10 trở lên, macOS, Linux (chờ xác nhận, Open item 26) | Một người chưa cài lần nào làm theo tài liệu | 0 |
 | NFR-17 | Trình duyệt hỗ trợ | Hai phiên bản mới nhất của Chrome, Edge, Firefox (chờ xác nhận, Open item 26) | Chạy bộ kịch bản giao diện trên từng trình duyệt | 0 |
-| NFR-18 | Khả năng truy cập của giao diện SDLC Studio | 0 vi phạm mức nghiêm trọng theo WCAG 2.2 mức AA trên mọi SCR (chờ xác nhận, Open item 33) | Công cụ kiểm tra tự động trên từng SCR (API-07) | 2 |
+| NFR-18 | Khả năng truy cập của giao diện SDLC Studio | 0 vi phạm mức nghiêm trọng theo WCAG 2.2 mức AA trên mọi SCR (chủ sản phẩm chốt ngày 29/11/2026) | Công cụ kiểm tra tự động trên từng SCR (API-07) | 2 |
 | NFR-19 | Lõi tách khỏi giao diện | 100 % CHK loại Chặn, lệnh kiểm tra truy vết và bộ đề đánh giá chạy được từ dòng lệnh khi máy chủ web tắt | Tắt máy chủ web, chạy từng lệnh | 0 |
 | NFR-20 | Dựng lại trạng thái từ repo | Sao chép repo sang một bản cài đặt trống rồi mở dự án: 100 % tài liệu, trạng thái cổng, hồ sơ ký, CR hiển thị giống bản cũ; chỉ phải nhập lại kết nối Claude | Thử trên dự án mẫu | 1 |
 
@@ -440,7 +441,7 @@ Có. Mọi tham số dưới đây sửa được trên web, không cần sửa 
 | Cách kết nối Claude, mô hình cho từng loại tác tử | Không có mặc định, phải cấu hình | SCR-20 | FR-AIC-01, FR-AIC-04 |
 | Bảng giá của kết nối API | Không có mặc định | SCR-20 | FR-AIC-08 |
 | Số ngày tối đa của tuổi số liệu | 90 | SCR-05 | BR-S1-05 |
-| Kích thước màn hình để chụp ảnh | 1440 × 900 và 390 × 844 điểm ảnh (Open item 34) | SCR-05 | FR-S4-07 |
+| Kích thước màn hình để chụp ảnh | 1440 × 900 và 390 × 844 điểm ảnh | SCR-05 | FR-S4-07 |
 | Công cụ kiểm tra và ngưỡng mức phát hiện bảo mật | Thang mức của chính công cụ (Open item 37) | SCR-56 | FR-S5-10 |
 | Ngôn ngữ giao diện | Tiếng Việt | Mọi màn hình | FR-PUB-09 |
 
@@ -472,9 +473,9 @@ Open item 15 và 16 giữ số của BRD tổng quan. Từ 21 trở đi là củ
 | 30 | Template SRS tự xây giữ cấu trúc mục của template ngân hàng hay thiết kế lại | 02-2 | Giữ cấu trúc mục, viết lại nội dung mẫu | FR-S2-14 | Pha 0 |
 | 31 | Giai đoạn 3 và 4 chạy song song hay tuần tự | 03-1 | Song song sau cổng 2 | BR-COR-01 | Pha 2 |
 | 32 | Mô hình mối đe dọa là Nên có hay Bắt buộc | 03-2 | Nên có; Bắt buộc với mức rủi ro Cao | FR-S3-11 | Pha 2 |
-| 33 | Bộ tiêu chí khả năng truy cập và mức "nghiêm trọng" | 04-1 | WCAG 2.2 mức AA; "nghiêm trọng" là hai mức cao nhất của công cụ kiểm tra | NFR-18, FR-S4-08, CHK-S4-06 | Pha 2 |
-| 34 | Kích thước màn hình mặc định | 04-2 | 1440 × 900 và 390 × 844 điểm ảnh | FR-S4-07 | Pha 2 |
-| 35 | Tích hợp công cụ thiết kế bên ngoài | 04-3 | Không làm ở Pha 2 | FR-S4-11 | Pha 2 |
+| 33 | Bộ tiêu chí khả năng truy cập và mức "nghiêm trọng" | 04-1 | Đã chốt ngày 29/11/2026: WCAG 2.2 mức AA; "nghiêm trọng" là hai mức cao nhất của công cụ kiểm tra | NFR-18, FR-S4-08, CHK-S4-06 | Đã chốt |
+| 34 | Kích thước màn hình mặc định | 04-2 | Đã chốt ngày 29/11/2026: 1440 × 900 và 390 × 844 điểm ảnh | FR-S4-07 | Đã chốt |
+| 35 | Tích hợp công cụ thiết kế bên ngoài | 04-3 | Đã chốt ngày 29/11/2026: không làm ở Pha 2 | FR-S4-11 | Đã chốt |
 | 36 | Công cụ tác tử code cụ thể trên Claude | 05-1 | Chốt ở TSD | API-08 | TSD |
 | 37 | Công cụ quét bảo mật và ngưỡng "mức cao" | 05-2 | Công cụ mã nguồn mở; lấy thang mức của công cụ | FR-S5-10, API-09 | TSD |
 | 38 | Hỗ trợ yêu cầu gộp nhánh trên GitHub hay chỉ git cục bộ | 05-3 | Git cục bộ ở Pha 3 | FR-S5-05, FR-S5-06 | Pha 3 |
