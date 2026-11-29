@@ -15,5 +15,9 @@ export default defineConfig({
     include: ['packages/**/*.test.ts', 'tools/**/*.test.{ts,mjs}'],
     exclude: ['**/node_modules/**', '**/dist/**'],
     environment: 'node',
+    // Kiểm thử tích hợp gọi git nhiều lần; trên Windows mỗi lệnh git chậm hơn hẳn, mức 5 giây mặc
+    // định làm test quá thời gian dù kết quả đúng (chạy thử TSK-013, TSK-014 trên máy chủ sản phẩm).
+    testTimeout: 30_000,
+    hookTimeout: 30_000,
   },
 });

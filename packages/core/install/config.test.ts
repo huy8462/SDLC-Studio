@@ -221,7 +221,8 @@ describe('config.yaml (InstallConfig, ProjectRef)', () => {
 
   it('hai tiến trình ghi đồng thời không làm hỏng tệp', async () => {
     const root = home();
-    const register = fileURLToPath(new URL('../testing/ts-register.mjs', import.meta.url));
+    // `--import` nhận địa chỉ URL; đường dẫn `C:\...` của Windows bị hiểu nhầm là giao thức `c:`.
+    const register = new URL('../testing/ts-register.mjs', import.meta.url).href;
     const writer = fileURLToPath(new URL('./__fixtures__/config-writer.ts', import.meta.url));
     const child = (prefix: string): Promise<unknown> =>
       run(process.execPath, ['--import', register, writer, root, prefix, '8'], {
