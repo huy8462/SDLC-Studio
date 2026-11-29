@@ -57,7 +57,7 @@ export interface ProjectRef {
  * Kết nối Claude (`ClaudeConnection`) do CMP-07 quản lý (TSK-025). CMP-13 chỉ giữ nguyên giá trị
  * khi đọc và ghi lại.
  */
-export type ClaudeConnectionData = Readonly<Record<string, unknown>>;
+export type ClaudeConnectionData = object;
 
 /** Cấu hình bản cài đặt (`InstallConfig`). */
 export interface InstallConfig {

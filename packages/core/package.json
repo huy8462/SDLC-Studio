@@ -19,6 +19,11 @@
       "types": "./dist/audit/index.d.ts",
       "default": "./dist/audit/index.js"
     },
+    "./claude": {
+      "sdlc-source": "./claude/index.ts",
+      "types": "./dist/claude/index.d.ts",
+      "default": "./dist/claude/index.js"
+    },
     "./docstore": {
       "sdlc-source": "./docstore/index.ts",
       "types": "./dist/docstore/index.d.ts",
