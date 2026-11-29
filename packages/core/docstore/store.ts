@@ -92,8 +92,28 @@ export async function loadDocumentFiles(
   return ok(files);
 }
 
+/**
+ * Commit gần nhất chạm tới một tệp, nhớ theo (repo, commit, đường dẫn) khi `commit` là mã đầy đủ:
+ * kết quả không đổi với cùng commit, mà mỗi lần gọi là một tiến trình git (chậm trên Windows; NFR-09).
+ */
+const CONTENT_COMMITS = new Map<string, string | undefined>();
+const CONTENT_COMMITS_LIMIT = 10_000;
+const FULL_HASH = /^[0-9a-f]{40}([0-9a-f]{24})?$/;
+
+async function contentCommitOf(snap: Snapshot, path: string): Promise<Result<string | undefined>> {
+  const key = FULL_HASH.test(snap.commit) ? `${snap.repo.root}\0${snap.commit}\0${path}` : '';
+  if (key !== '' && CONTENT_COMMITS.has(key)) return ok(CONTENT_COMMITS.get(key));
+  const last = await lastCommitTouching(snap.repo, [path], snap.commit);
+  if (!last.ok) return last;
+  if (key !== '') {
+    if (CONTENT_COMMITS.size >= CONTENT_COMMITS_LIMIT) CONTENT_COMMITS.clear();
+    CONTENT_COMMITS.set(key, last.value?.commit);
+  }
+  return ok(last.value?.commit);
+}
+
 async function toDocument(snap: Snapshot, file: DocumentFile): Promise<Result<Document>> {
-  const last = await lastCommitTouching(snap.repo, [file.path], snap.commit);
+  const last = await contentCommitOf(snap, file.path);
   if (!last.ok) return last;
   const m = file.meta;
   return ok({
@@ -109,7 +129,7 @@ async function toDocument(snap: Snapshot, file: DocumentFile): Promise<Result<Do
     // Trạng thái tính theo mục 4.2 của DDD-00 từ hồ sơ cổng trong `.sdlc`; bộ máy cổng (CMP-04)
     // chưa có ở mốc M0.2 nên mọi tài liệu là Nháp.
     status: 'draft',
-    contentCommit: last.value?.commit ?? snap.commit,
+    contentCommit: last.value ?? snap.commit,
   });
 }
 
@@ -126,13 +146,19 @@ export async function listDocuments(
 ): Promise<Result<Document[]>> {
   const files = await loadDocumentFiles(snap, options);
   if (!files.ok) return files;
+  const wanted = files.value.filter(
+    (f) =>
+      (filter.stage === undefined || f.meta.stage === filter.stage) &&
+      (filter.language === undefined || f.meta.language === filter.language),
+  );
+  // Gọi git song song theo nhóm nhỏ: mỗi tài liệu một lệnh `git log -1` khi chưa có trong bộ nhớ.
   const docs: Document[] = [];
-  for (const file of files.value) {
-    if (filter.stage !== undefined && file.meta.stage !== filter.stage) continue;
-    if (filter.language !== undefined && file.meta.language !== filter.language) continue;
-    const doc = await toDocument(snap, file);
-    if (!doc.ok) return doc;
-    docs.push(doc.value);
+  for (let i = 0; i < wanted.length; i += 8) {
+    const batch = await Promise.all(wanted.slice(i, i + 8).map((f) => toDocument(snap, f)));
+    for (const doc of batch) {
+      if (!doc.ok) return doc;
+      docs.push(doc.value);
+    }
   }
   docs.sort((a, b) =>
     a.docId !== b.docId ? (a.docId < b.docId ? -1 : 1) : a.language < b.language ? -1 : 1,

@@ -50,9 +50,22 @@ export async function blobHash(repo: Repo, path: string, commit = 'HEAD'): Promi
   return ok(out.value.stdout.toString('utf8').trim());
 }
 
-/** Đọc nội dung một blob theo mã băm. */
+/** Blob nhỏ đã đọc, theo kho và mã băm (nội dung của một mã băm không bao giờ đổi). */
+const SMALL_BLOBS = new Map<string, Uint8Array>();
+const SMALL_BLOB_MAX = 64 * 1024;
+const SMALL_BLOBS_LIMIT = 256;
+
+/** Đọc nội dung một blob theo mã băm. Blob nhỏ (tệp cấu hình) được nhớ trong tiến trình. */
 export async function readBlob(repo: Repo, hash: string): Promise<Result<Uint8Array>> {
-  return git(repo.root, ['cat-file', 'blob', hash], { failCode: 'SYS-03' });
+  const key = `${repo.gitDir}\0${hash}`;
+  const hit = SMALL_BLOBS.get(key);
+  if (hit !== undefined) return ok(hit.slice());
+  const out = await git(repo.root, ['cat-file', 'blob', hash], { failCode: 'SYS-03' });
+  if (out.ok && /^[0-9a-f]{40}([0-9a-f]{24})?$/.test(hash) && out.value.length <= SMALL_BLOB_MAX) {
+    if (SMALL_BLOBS.size >= SMALL_BLOBS_LIMIT) SMALL_BLOBS.clear();
+    SMALL_BLOBS.set(key, out.value.slice());
+  }
+  return out;
 }
 
 /**

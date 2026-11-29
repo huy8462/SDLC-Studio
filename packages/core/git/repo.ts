@@ -39,23 +39,24 @@ export function normalizePath(path: string): string | undefined {
 export async function openRepo(path: string): Promise<Result<Repo>> {
   const dir = normalizePath(path);
   if (dir === undefined) return err('ERR-PRJ-02', { path });
-  const inside = await gitRaw(dir, ['rev-parse', '--is-inside-work-tree']);
-  if (!inside.ok) {
-    return inside.error.kind === 'missing'
-      ? err('SYS-07', { tool: 'git' }, inside.error.cause)
-      : err('ERR-PRJ-02', { path }, inside.error.cause);
+  // Một lệnh thay ba (mỗi lệnh git là một tiến trình, chậm trên Windows; NFR-09).
+  const out = await gitRaw(dir, [
+    'rev-parse',
+    '--is-inside-work-tree',
+    '--show-toplevel',
+    '--absolute-git-dir',
+  ]);
+  if (!out.ok) {
+    return out.error.kind === 'missing'
+      ? err('SYS-07', { tool: 'git' }, out.error.cause)
+      : err('ERR-PRJ-02', { path }, out.error.cause);
   }
-  if (inside.value.code !== 0 || inside.value.stdout.toString('utf8').trim() !== 'true') {
+  const [inside, top, gitDir] = out.value.stdout.toString('utf8').split(/\r?\n/);
+  if (out.value.code !== 0 || inside !== 'true' || !top || !gitDir) {
     return err('ERR-PRJ-02', { path });
   }
-  const top = await gitText(dir, ['rev-parse', '--show-toplevel'], { failCode: 'ERR-PRJ-02' });
-  if (!top.ok) return top;
-  const gitDir = await gitText(dir, ['rev-parse', '--absolute-git-dir'], {
-    failCode: 'ERR-PRJ-02',
-  });
-  if (!gitDir.ok) return gitDir;
-  const root = normalizePath(top.value);
-  const gitDirPath = normalizePath(gitDir.value);
+  const root = normalizePath(top);
+  const gitDirPath = normalizePath(gitDir);
   if (root === undefined || gitDirPath === undefined) return err('ERR-PRJ-02', { path });
   return ok({ root, gitDir: gitDirPath });
 }
