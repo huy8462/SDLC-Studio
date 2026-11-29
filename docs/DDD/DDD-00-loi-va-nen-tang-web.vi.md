@@ -672,6 +672,7 @@ Nơi lưu: `<đường dẫn bộ đề>/results/<runId>.yaml`. Thành phần qu
 | `runId` | string | M |  | Mã lần chạy |
 | `at` | datetime | M |  | Thời điểm |
 | `suiteVersion` | string | M |  | Phiên bản bộ đề |
+| `appVersion` | string | M |  | Phiên bản SDLC Studio chạy bộ đề (FR-EVL-03; yêu cầu thay đổi số 12) |
 | `skillVersions` | object | M | Khóa là tên skill | Phiên bản skill |
 | `model` | string | O | Trống khi chỉ chạy phần tất định | Mô hình |
 | `stages` | list:EvalStageResult | M |  | Kết quả theo giai đoạn |

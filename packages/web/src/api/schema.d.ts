@@ -3216,6 +3216,8 @@ export interface components {
             at: string;
             /** @description Phiên bản bộ đề */
             suiteVersion: string;
+            /** @description Phiên bản SDLC Studio chạy bộ đề (FR-EVL-03; yêu cầu thay đổi số 12) */
+            appVersion: string;
             /** @description Phiên bản skill Ràng buộc: Khóa là tên skill */
             skillVersions: Record<string, never>;
             /** @description Mô hình Ràng buộc: Trống khi chỉ chạy phần tất định */

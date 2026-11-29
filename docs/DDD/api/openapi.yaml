@@ -9319,6 +9319,9 @@ components:
         suiteVersion:
           type: string
           description: Phiên bản bộ đề
+        appVersion:
+          type: string
+          description: Phiên bản SDLC Studio chạy bộ đề (FR-EVL-03; yêu cầu thay đổi số 12)
         skillVersions:
           type: object
           description: 'Phiên bản skill Ràng buộc: Khóa là tên skill'
@@ -9334,6 +9337,7 @@ components:
       - runId
       - at
       - suiteVersion
+      - appVersion
       - skillVersions
       - stages
     EvalStageResult:

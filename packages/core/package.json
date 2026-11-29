@@ -29,6 +29,11 @@
       "types": "./dist/docstore/index.d.ts",
       "default": "./dist/docstore/index.js"
     },
+    "./eval": {
+      "sdlc-source": "./eval/index.ts",
+      "types": "./dist/eval/index.d.ts",
+      "default": "./dist/eval/index.js"
+    },
     "./git": {
       "sdlc-source": "./git/index.ts",
       "types": "./dist/git/index.d.ts",
