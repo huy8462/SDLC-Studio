@@ -76,11 +76,24 @@ export const S1_PATHS: Readonly<Record<(typeof S1_SCREENS)[number], string>> = {
   openItems: 'open-items',
 };
 
-/** Màn hình của gói giai đoạn 2 (SCR-31 trở đi) và đoạn đường dẫn sau `/stage/2/`. */
-export const S2_SCREENS = ['brdReview', 'functions'] as const;
+/** Màn hình của gói giai đoạn 2 (SCR-31 đến SCR-37) và đoạn đường dẫn sau `/stage/2/`. */
+export const S2_SCREENS = [
+  'brdReview',
+  'functions',
+  'spec',
+  'screens',
+  'api',
+  'diagrams',
+  'quality',
+] as const;
 export const S2_PATHS: Readonly<Record<(typeof S2_SCREENS)[number], string>> = {
   brdReview: 'brd-review',
   functions: 'functions',
+  spec: 'spec',
+  screens: 'screens',
+  api: 'api',
+  diagrams: 'diagrams',
+  quality: 'quality',
 };
 
 function ProjectNav({ project }: { readonly project: ShellProject }) {

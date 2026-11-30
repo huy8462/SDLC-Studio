@@ -10057,6 +10057,10 @@ components:
           description: 'Biểu thức Ràng buộc: Chỉ gồm số, tên biến, + - * / và ngoặc'
         variables:
           type: object
+          additionalProperties:
+            type:
+            - number
+            - string
           description: 'Giá trị biến Ràng buộc: Mỗi biến một số thập phân'
         rounding:
           type: string

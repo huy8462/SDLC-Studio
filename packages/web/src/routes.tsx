@@ -11,8 +11,13 @@ import { IdeaBrief } from './screens/s1/IdeaBrief.js';
 import { Market } from './screens/s1/Market.js';
 import { Objectives } from './screens/s1/Objectives.js';
 import { OpenItems } from './screens/s1/OpenItems.js';
+import { Apis } from './screens/s2/Apis.js';
 import { BrdReview } from './screens/s2/BrdReview.js';
+import { Diagrams } from './screens/s2/Diagrams.js';
 import { Functions } from './screens/s2/Functions.js';
+import { Quality } from './screens/s2/Quality.js';
+import { Screens } from './screens/s2/Screens.js';
+import { SpecTables } from './screens/s2/SpecTables.js';
 import { ClaudeConnection } from './screens/ClaudeConnection.js';
 import { CodeLookup } from './screens/CodeLookup.js';
 import { CrDetail } from './screens/CrDetail.js';
@@ -54,6 +59,11 @@ export const ROUTE_TABLE = [
   { path: '/p/:projectId/stage/1/open-items', scr: 'SCR-29', element: <OpenItems /> },
   { path: '/p/:projectId/stage/2/brd-review', scr: 'SCR-31', element: <BrdReview /> },
   { path: '/p/:projectId/stage/2/functions', scr: 'SCR-32', element: <Functions /> },
+  { path: '/p/:projectId/stage/2/spec', scr: 'SCR-33', element: <SpecTables /> },
+  { path: '/p/:projectId/stage/2/screens', scr: 'SCR-34', element: <Screens /> },
+  { path: '/p/:projectId/stage/2/api', scr: 'SCR-35', element: <Apis /> },
+  { path: '/p/:projectId/stage/2/diagrams', scr: 'SCR-36', element: <Diagrams /> },
+  { path: '/p/:projectId/stage/2/quality', scr: 'SCR-37', element: <Quality /> },
   { path: '/p/:projectId/doc/:docId', scr: 'SCR-07', element: <DocumentView /> },
   { path: '/p/:projectId/doc/:docId/diff', scr: 'SCR-08', element: <VersionDiff /> },
   { path: '/p/:projectId/export', scr: 'SCR-09', element: <Export /> },

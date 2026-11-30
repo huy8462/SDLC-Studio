@@ -3518,7 +3518,9 @@ export interface components {
             /** @description Biểu thức Ràng buộc: Chỉ gồm số, tên biến, + - * / và ngoặc */
             expression: string;
             /** @description Giá trị biến Ràng buộc: Mỗi biến một số thập phân */
-            variables: Record<string, never>;
+            variables: {
+                [key: string]: number | string;
+            };
             /**
              * @description Quy tắc làm tròn
              * @enum {string}

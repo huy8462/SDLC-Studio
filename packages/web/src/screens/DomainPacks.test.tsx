@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { renderScreen, SESSION } from '../test/render.js';
@@ -65,10 +65,10 @@ describe('SCR-21 gói miền (TSK-067)', () => {
     expect(tabs.textContent).toBe('Template2Bảng thuật ngữ2Từ mơ hồ2CHK bổ sung0');
     expect(screen.getByText('brd@1')).toBeTruthy();
     expect(screen.getAllByText('DOCX, HTML')).toHaveLength(2);
-    fireEvent.click(screen.getByRole('link', { name: /Bảng thuật ngữ/ }));
+    fireEvent.click(within(tabs).getByRole('link', { name: /Bảng thuật ngữ/ }));
     expect(await screen.findByText('phê chuẩn, chấp thuận')).toBeTruthy();
     expect(r.server.calls.some((c) => c.path.endsWith('/glossary'))).toBe(true);
-    fireEvent.click(screen.getByRole('link', { name: /Từ mơ hồ/ }));
+    fireEvent.click(within(tabs).getByRole('link', { name: /Từ mơ hồ/ }));
     expect(await screen.findByText('Nêu thời gian và điều kiện đo')).toBeTruthy();
     fireEvent.click(screen.getByRole('link', { name: /CHK bổ sung/ }));
     expect(await screen.findByText('Gói này không có kiểm tra bổ sung.')).toBeTruthy();
