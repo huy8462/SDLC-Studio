@@ -135,14 +135,18 @@ export function reportOf(index: Index): TraceReport {
  * không đổi nên mở lại tổng quan hay tài liệu ở cùng commit không phải dựng lại chỉ mục (NFR-09).
  * Nơi giữ bộ nhớ phải luôn gọi với cùng `loaders` và `sourceLanguage`.
  */
-export interface ReportMemo {
-  get(key: string): TraceReport | undefined;
-  set(key: string, report: TraceReport): void;
+export interface Memo<T> {
+  get(key: string): T | undefined;
+  set(key: string, value: T): void;
 }
 
-/** Bộ nhớ giữ tối đa `limit` kết quả gần nhất. */
-export function createReportMemo(limit = 4): ReportMemo {
-  const map = new Map<string, TraceReport>();
+export type ReportMemo = Memo<TraceReport>;
+/** Bộ nhớ chỉ mục theo commit, cho ma trận, mã lân cận, tìm mã (TSK-039). */
+export type IndexMemo = Memo<Index>;
+
+/** Bộ nhớ giữ tối đa `limit` giá trị dùng gần nhất. */
+export function createMemo<T>(limit: number): Memo<T> {
+  const map = new Map<string, T>();
   return {
     get(key) {
       const hit = map.get(key);
@@ -152,16 +156,61 @@ export function createReportMemo(limit = 4): ReportMemo {
       }
       return hit;
     },
-    set(key, report) {
+    set(key, value) {
       map.delete(key);
-      map.set(key, report);
+      map.set(key, value);
       while (map.size > limit) map.delete(map.keys().next().value as string);
     },
   };
 }
 
+/** Bộ nhớ giữ tối đa `limit` kết quả gần nhất. */
+export function createReportMemo(limit = 4): ReportMemo {
+  return createMemo<TraceReport>(limit);
+}
+
 export interface CheckOptions extends BuildOptions {
   readonly reports?: ReportMemo;
+  readonly indexes?: IndexMemo;
+}
+
+/**
+ * Mã commit đầy đủ của `snap.commit`. HEAD đọc từ tệp ref, mã đầy đủ dùng nguyên, không cần hỏi
+ * git (NFR-09). Commit không có thì SYS-03.
+ */
+export async function resolveCommit(snap: Snapshot): Promise<Result<string>> {
+  if (FULL_HASH.test(snap.commit)) return ok(snap.commit);
+  if (snap.commit === 'HEAD') {
+    const head = await headCommit(snap.repo);
+    if (head.ok) return head;
+  }
+  const resolved = await git(snap.repo.root, [
+    'rev-parse',
+    '--verify',
+    '--quiet',
+    `${snap.commit}^{commit}`,
+  ]);
+  if (!resolved.ok) return err('SYS-03', { commit: snap.commit }, resolved.error.cause);
+  return ok(resolved.value.toString('utf8').trim());
+}
+
+/**
+ * Chỉ mục của một commit, nhớ theo commit trong `options.indexes`. Nơi giữ bộ nhớ phải luôn gọi
+ * với cùng `loaders` và `sourceLanguage`.
+ */
+export async function traceIndexAt(
+  snap: Snapshot,
+  options: CheckOptions = {},
+): Promise<Result<Index>> {
+  const commit = await resolveCommit(snap);
+  if (!commit.ok) return commit;
+  const key = `${snap.repo.root}\0${commit.value}`;
+  const memo = options.indexes?.get(key);
+  if (memo !== undefined) return ok(memo);
+  const index = await buildIndex({ repo: snap.repo, commit: commit.value }, options);
+  if (!index.ok) return index;
+  options.indexes?.set(key, index.value);
+  return index;
 }
 
 /**
@@ -172,27 +221,12 @@ export async function checkTrace(
   snap: Snapshot,
   options: CheckOptions = {},
 ): Promise<Result<TraceReport>> {
-  // HEAD đọc từ tệp ref, mã commit đã có trong bộ nhớ thì không cần hỏi git (NFR-09).
-  const head = snap.commit === 'HEAD' ? await headCommit(snap.repo) : undefined;
-  const known = head?.ok ? head.value : FULL_HASH.test(snap.commit) ? snap.commit : undefined;
-  const memo0 =
-    known === undefined ? undefined : options.reports?.get(`${snap.repo.root}\0${known}`);
-  if (memo0 !== undefined) return ok(memo0);
-  let commit = known;
-  if (commit === undefined || !head?.ok) {
-    const resolved = await git(snap.repo.root, [
-      'rev-parse',
-      '--verify',
-      '--quiet',
-      `${snap.commit}^{commit}`,
-    ]);
-    if (!resolved.ok) return err('SYS-03', { commit: snap.commit }, resolved.error.cause);
-    commit = resolved.value.toString('utf8').trim();
-  }
-  const key = `${snap.repo.root}\0${commit}`;
+  const commit = await resolveCommit(snap);
+  if (!commit.ok) return commit;
+  const key = `${snap.repo.root}\0${commit.value}`;
   const memo = options.reports?.get(key);
   if (memo !== undefined) return ok(memo);
-  const index = await buildIndex({ repo: snap.repo, commit }, options);
+  const index = await traceIndexAt({ repo: snap.repo, commit: commit.value }, options);
   if (!index.ok) return index;
   const report = reportOf(index.value);
   options.reports?.set(key, report);

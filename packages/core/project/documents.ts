@@ -35,10 +35,23 @@ import { err, ok, type Result } from '../kernel/index.js';
 import {
   checkTrace,
   createDiskCache,
+  createMemo,
   createReportMemo,
+  declarationTexts,
+  neighbors,
+  resolveCommit,
+  searchCodes,
+  traceIndexAt,
+  traceMatrix,
   violationCounts,
   type BuildOptions,
+  type CodeEntry,
+  type CodeNeighbors,
+  type IndexMemo,
+  type MatrixFilter,
+  type Memo,
   type ReportMemo,
+  type TraceMatrix,
   type TraceReport,
   type Violation,
 } from '../trace/index.js';
@@ -49,23 +62,30 @@ import type { Actor } from './model.js';
 /** Bộ nạp mã của gói giai đoạn mà nơi gọi truyền vào, như của `sdlc check`. */
 export type TraceOptions = Pick<BuildOptions, 'loaders'>;
 
-const memos = new Map<string, ReportMemo>();
+interface ProjectMemos {
+  readonly reports: ReportMemo;
+  readonly indexes: IndexMemo;
+  /** Văn bản vùng khai báo theo mã, theo commit, cho `searchCodes`. */
+  readonly texts: Memo<Map<string, string>>;
+}
+
+const memos = new Map<string, ProjectMemos>();
 
 /**
  * Bộ đệm phân tích tệp nguồn của dự án trong thư mục dữ liệu (mục 4.7 của DDD tổng quan), cộng bộ
- * nhớ kết quả kiểm tra theo commit của dự án trong tiến trình.
+ * nhớ kết quả kiểm tra và chỉ mục theo commit của dự án trong tiến trình.
  */
 export function projectCache(
   ctx: Pick<ProjectContext, 'paths'>,
   opened: Pick<OpenedProject, 'ref'>,
-): LoadOptions & { readonly reports: ReportMemo } {
+): LoadOptions & ProjectMemos {
   const dir = join(ctx.paths.cacheDir, opened.ref.code);
-  let reports = memos.get(dir);
-  if (reports === undefined) {
-    reports = createReportMemo();
-    memos.set(dir, reports);
+  let m = memos.get(dir);
+  if (m === undefined) {
+    m = { reports: createReportMemo(), indexes: createMemo(2), texts: createMemo(2) };
+    memos.set(dir, m);
   }
-  return { cache: createDiskCache(dir), reports };
+  return { cache: createDiskCache(dir), ...m };
 }
 
 function author(actor: Actor): Author {
@@ -302,4 +322,65 @@ export async function listProjectOpenItems(
   if (status === 'open') return ok(items.filter(isOpenItemPending));
   if (status === 'decided') return ok(items.filter((i) => !isOpenItemPending(i)));
   return ok(items);
+}
+
+/** Ma trận truy vết tại đầu nhánh (`getTraceMatrix`). Cần quyền đọc. */
+export async function getProjectTraceMatrix(
+  ctx: Pick<ProjectContext, 'paths'>,
+  opened: OpenedProject,
+  actor: Actor,
+  trace: TraceOptions,
+  filter: MatrixFilter,
+): Promise<Result<TraceMatrix>> {
+  const allowed = authorize(actor, 'project.read');
+  if (!allowed.ok) return allowed;
+  const index = await traceIndexAt(
+    { repo: opened.repo, commit: 'HEAD' },
+    { ...trace, ...projectCache(ctx, opened) },
+  );
+  return index.ok ? traceMatrix(index.value, filter) : index;
+}
+
+/** Một mã và các mã nối với nó tại đầu nhánh (`getCodeNeighbors`). Mã không có: SYS-03. */
+export async function getProjectCodeNeighbors(
+  ctx: Pick<ProjectContext, 'paths'>,
+  opened: OpenedProject,
+  actor: Actor,
+  trace: TraceOptions,
+  code: string,
+): Promise<Result<CodeNeighbors>> {
+  const allowed = authorize(actor, 'project.read');
+  if (!allowed.ok) return allowed;
+  const index = await traceIndexAt(
+    { repo: opened.repo, commit: 'HEAD' },
+    { ...trace, ...projectCache(ctx, opened) },
+  );
+  return index.ok ? neighbors(index.value, code) : index;
+}
+
+/** Tìm mã theo tiền tố hoặc cụm từ trong vùng khai báo tại đầu nhánh (`searchCodes`). */
+export async function searchProjectCodes(
+  ctx: Pick<ProjectContext, 'paths'>,
+  opened: OpenedProject,
+  actor: Actor,
+  trace: TraceOptions,
+  q: string,
+): Promise<Result<CodeEntry[]>> {
+  const allowed = authorize(actor, 'project.read');
+  if (!allowed.ok) return allowed;
+  const cache = projectCache(ctx, opened);
+  const commit = await resolveCommit({ repo: opened.repo, commit: 'HEAD' });
+  if (!commit.ok) return commit;
+  const snap = { repo: opened.repo, commit: commit.value };
+  const index = await traceIndexAt(snap, { ...trace, ...cache });
+  if (!index.ok) return index;
+  const key = `${opened.repo.root}\0${commit.value}`;
+  let texts = cache.texts.get(key);
+  if (texts === undefined) {
+    const read = await declarationTexts(snap, index.value.sourceLanguage, cache);
+    if (!read.ok) return read;
+    texts = read.value;
+    cache.texts.set(key, texts);
+  }
+  return ok(searchCodes(index.value, q, texts));
 }
