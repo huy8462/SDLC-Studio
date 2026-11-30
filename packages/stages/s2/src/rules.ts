@@ -235,6 +235,29 @@ export function scopePhases(texts: readonly string[]): number[] {
   return out.size > 0 ? [...out].sort((a, b) => a - b) : [...DEFAULT_SCOPE_PHASES];
 }
 
+/** Bảng phạm vi theo pha (để hiện trên SCR-32) và các pha của bảng, theo thứ tự. */
+export interface ScopeTable {
+  readonly header: readonly string[];
+  readonly rows: readonly (readonly string[])[];
+  readonly phases: readonly { readonly no: number; readonly label: string }[];
+}
+
+/** Bảng phạm vi theo pha đầu tiên tìm thấy trong `texts`; không có thì `undefined`. */
+export function scopeTable(texts: readonly string[]): ScopeTable | undefined {
+  for (const text of texts) {
+    for (const t of allTables(text)) {
+      if (!COLUMNS.phase.test((t.header[0] ?? '').replace(/\*/g, '').trim())) continue;
+      const phases = t.rows.flatMap((r) => {
+        const label = cell(r, 0);
+        const m = /^(?:Pha\s+|Phase\s+)?(\d+)\s*[.:]/i.exec(label);
+        return m?.[1] ? [{ no: Number(m[1]), label }] : [];
+      });
+      if (phases.length > 0) return { header: t.header, rows: t.rows.map((r) => r.cells), phases };
+    }
+  }
+  return undefined;
+}
+
 /** Dòng ghi mã `code` kèm "Không áp dụng: <lý do>" (miễn CHK-S2-01). */
 export function notApplicableLine(text: string, code: string): number | undefined {
   const re = new RegExp(

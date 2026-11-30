@@ -18,6 +18,7 @@ import {
 } from '@sdlc-studio/core/project';
 
 import { checkExample, readExamples, type ExampleCheck } from './examples.js';
+import { scopeTable, type ScopeTable } from './rules.js';
 import {
   FUNCTION_NAME_MAX,
   validateFunctions,
@@ -93,7 +94,8 @@ export async function getReview(
   return d.ok ? ok(d.value.data.brdReview) : d;
 }
 
-export const ANSWER_MAX = 2000;
+export const ANSWER_MAX = 5000;
+export const RECOMMENDATION_MAX = 500;
 const CR_CODE = /^CR-[0-9]+$/;
 
 /** Hai phương án mặc định của điểm mở tạo từ một dòng đánh giá. */
@@ -107,6 +109,8 @@ export interface ReviewAnswer {
   readonly status?: 'answered' | 'open_item' | 'cr';
   readonly answer?: string;
   readonly crCode?: string;
+  /** Khuyến nghị cho điểm mở (tối đa 500 ký tự), dùng khi `status = open_item`. */
+  readonly recommendation?: string;
 }
 
 /**
@@ -125,7 +129,10 @@ export async function answerReview(
   if (!allowed.ok) return allowed;
   const status = input.status ?? 'answered';
   const answer = input.answer?.trim() ?? '';
-  if (answer.length > ANSWER_MAX) return err('SYS-02', { field: 'answer' });
+  if ([...answer].length > ANSWER_MAX) return err('SYS-02', { field: 'answer' });
+  const recommendation = input.recommendation?.trim() ?? '';
+  if ([...recommendation].length > RECOMMENDATION_MAX)
+    return err('SYS-02', { field: 'recommendation' });
   if (status === 'answered' && answer === '') return err('SYS-02', { field: 'answer' });
   if (status === 'cr' && !CR_CODE.test(input.crCode ?? ''))
     return err('SYS-02', { field: 'crCode' });
@@ -153,6 +160,7 @@ export async function answerReview(
       no: items.reduce((m, o) => Math.max(m, o.no), 0) + 1,
       content: `${line.brqCodes.join(', ')}: ${line.content}`,
       options: [...REVIEW_OPEN_ITEM_OPTIONS],
+      ...(recommendation === '' ? {} : { recommendation }),
       blocking: 'blocks_srs',
     };
     files.push(s2File('openItems', [...items, item], d.value.blobs.openItems));
@@ -207,10 +215,26 @@ export interface FunctionList {
   readonly functions: readonly FunctionItem[];
   /** Có khi danh sách hiện tại đã duyệt (mã băm khớp). */
   readonly approval?: FunctionListApproval;
+  /** Bảng phạm vi theo pha của SRS (nguồn duy nhất của cột Pha). */
+  readonly scope?: ScopeTable;
 }
 
-/** `listFunctions`. Cần quyền đọc. */
+/** Văn bản của các tệp SRS bản gốc tại `head`. */
+async function srsTexts(ctx: Ctx, opened: OpenedProject, head: string): Promise<Result<string[]>> {
+  const files = await srsFiles(ctx, opened, head);
+  if (!files.ok) return files;
+  const out: string[] = [];
+  for (const f of files.value.filter((x) => !x.meta.translationOf)) {
+    const text = await readFileAt(opened.repo, head, f.path);
+    if (!text.ok) return text;
+    out.push(text.value.content);
+  }
+  return ok(out);
+}
+
+/** `listFunctions`: danh sách, bản duyệt còn hiệu lực, bảng phạm vi theo pha. Cần quyền đọc. */
 export async function listFunctionList(
+  ctx: Ctx,
   opened: OpenedProject,
   actor: Actor,
 ): Promise<Result<FunctionList>> {
@@ -218,10 +242,14 @@ export async function listFunctionList(
   if (!allowed.ok) return allowed;
   const d = await atHead(opened);
   if (!d.ok) return d;
+  const texts = await srsTexts(ctx, opened, d.value.head);
+  if (!texts.ok) return texts;
+  const scope = scopeTable(texts.value);
   const approved = isApproved(d.value.approval, d.value.functionsText);
   return ok({
     functions: d.value.data.functions,
     ...(approved && d.value.approval ? { approval: d.value.approval } : {}),
+    ...(scope ? { scope } : {}),
   });
 }
 

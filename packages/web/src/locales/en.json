@@ -37,7 +37,9 @@
     "clarify": "Clarification Q&A",
     "market": "Market report and sources",
     "objectives": "BO and BRQ tables",
-    "openItems": "Open items and decisions"
+    "openItems": "Open items and decisions",
+    "brdReview": "BRD assessment and Q&A",
+    "functions": "Scope and feature list"
   },
   "state": {
     "loading": "Loading data",
@@ -177,6 +179,22 @@
     "ERR-S1-05": {
       "message": "The market report review is not complete",
       "action": "Review the market report, then click \"Review done\""
+    },
+    "ERR-S2-01": {
+      "message": "The function list must be approved first",
+      "action": "Approve it on the scope and function list screen"
+    },
+    "ERR-S2-02": {
+      "message": "The numeric example lacks information to recompute",
+      "action": "Add the missing part"
+    },
+    "ERR-S2-03": {
+      "message": "Some changes outside the allowed scope were discarded",
+      "action": "If that section needs fixing, request a separate rewrite"
+    },
+    "ERR-S2-04": {
+      "message": "The diagram could not be drawn",
+      "action": "Fix the diagram description"
     }
   },
   "lang": {
@@ -969,7 +987,9 @@
     "stepReopen": "Gate {{n}} moved to Reopened",
     "stepResigned": "Gate {{n}} signed again",
     "stepWait": "Waiting: gate {{n}} back to Signed to close the CR",
-    "stepClosed": "CR closed"
+    "stepClosed": "CR closed",
+    "fromReview": "Prefilled from line {{n}} of the BRD review; once created, the CR code is recorded on that line.",
+    "openCreated": "Open {{code}}"
   },
   "evals": {
     "title": "Evaluation suite",
@@ -1156,6 +1176,79 @@
       "emptyTitle": "No open items",
       "emptyBody": "Open items appear when the agent meets something you need to decide, or when you mark a question as undecided.",
       "toObjectives": "View the BO and BRQ tables"
+    }
+  },
+  "s2": {
+    "review": {
+      "title": "BRD assessment and Q&A",
+      "sub": "The agent reads the signed BRD and raises three types of issue. Each item needs a resolution before the feature list is built.",
+      "pending": "{{n}} items not handled",
+      "allDone": "All handled",
+      "toFunctions": "Go to scope and feature list",
+      "kind": {
+        "missing_info": "Missing information",
+        "conflict": "Conflict",
+        "question": "Questions"
+      },
+      "kindLower": {
+        "missing_info": "missing information",
+        "conflict": "conflict",
+        "question": "question"
+      },
+      "lineTitle": "{{codes}}: {{kind}}",
+      "answer": "Answer",
+      "answerHint": "Required when choosing \"Answered\".",
+      "answerError": "Enter 1 to 5,000 characters",
+      "resolution": "Resolution",
+      "resolutions": {
+        "answered": "Answered",
+        "open_item": "Record as open item",
+        "cr": "Create a CR on the BRD"
+      },
+      "recommendation": "Recommendation for the open item",
+      "recommendationHint": "Used when choosing \"Record as open item\". Up to 500 characters.",
+      "save": "Save",
+      "createCr": "Create a CR on the BRD",
+      "status": {
+        "new": "New",
+        "answered": "Answered",
+        "open_item": "Recorded as open item",
+        "cr": "CR created"
+      },
+      "crCode": "Related CR: {{code}}",
+      "emptyTitle": "No BRD review yet",
+      "emptyBody": "The BRD review agent runs after the BRD is signed at gate 1.",
+      "emptyKind": "No items in this group."
+    },
+    "functions": {
+      "title": "Scope and feature list",
+      "sub": "The feature list must be approved before the agent drafts the detailed SRS sections.",
+      "approved": "Approved",
+      "notApproved": "Not approved",
+      "approvedBy": "Approved by {{name}} at {{at}}",
+      "approve": "Approve feature list",
+      "scope": "Scope by phase",
+      "noScope": "The SRS has no scope-by-phase table yet; phases default to 0 to 4.",
+      "list": "Feature list",
+      "colNo": "Number",
+      "colName": "Feature name",
+      "colPhase": "Phase",
+      "colBrq": "BRQ count",
+      "colNote": "Notes",
+      "colActions": "Actions",
+      "edit": "Edit",
+      "remove": "Remove",
+      "save": "Save",
+      "cancel": "Cancel",
+      "add": "Add feature",
+      "addTitle": "Add feature",
+      "nameError": "Enter 1 to 150 characters, not the same as another name",
+      "noteHint": "Up to 500 characters. Include the related BRQ codes to fill the \"BRQ count\" column.",
+      "phaseOption": "Phase {{n}}",
+      "emptyTitle": "No feature list yet",
+      "emptyBody": "The scope agent drafts the list once every BRD review line is handled. You can also add items below.",
+      "editedHint": "Editing the list after approval voids the approval.",
+      "toSpec": "Go to the FR, BR, NFR tables"
     }
   }
 }

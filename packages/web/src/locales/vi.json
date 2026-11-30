@@ -37,7 +37,9 @@
     "clarify": "Hỏi đáp làm rõ",
     "market": "Báo cáo thị trường và nguồn",
     "objectives": "Bảng BO và BRQ",
-    "openItems": "Điểm mở và quyết định"
+    "openItems": "Điểm mở và quyết định",
+    "brdReview": "Đánh giá BRD và hỏi đáp",
+    "functions": "Phạm vi và danh sách chức năng"
   },
   "state": {
     "loading": "Đang tải dữ liệu",
@@ -177,6 +179,22 @@
     "ERR-S1-05": {
       "message": "Chưa hoàn tất rà soát báo cáo thị trường",
       "action": "Rà soát báo cáo thị trường rồi bấm \"Đã rà soát xong\""
+    },
+    "ERR-S2-01": {
+      "message": "Cần duyệt danh sách chức năng trước",
+      "action": "Duyệt trên màn hình phạm vi và danh sách chức năng"
+    },
+    "ERR-S2-02": {
+      "message": "Ví dụ số chưa đủ thông tin để tính lại",
+      "action": "Bổ sung phần còn thiếu"
+    },
+    "ERR-S2-03": {
+      "message": "Một số thay đổi ngoài phạm vi đã bị loại",
+      "action": "Nếu cần sửa mục đó, yêu cầu viết lại riêng"
+    },
+    "ERR-S2-04": {
+      "message": "Không vẽ được sơ đồ",
+      "action": "Sửa mô tả sơ đồ"
     }
   },
   "lang": {
@@ -969,7 +987,9 @@
     "stepReopen": "Cổng {{n}} chuyển sang Mở lại",
     "stepResigned": "Cổng {{n}} đã ký lại",
     "stepWait": "Chờ: cổng {{n}} về Đã ký để đóng CR",
-    "stepClosed": "Đóng CR"
+    "stepClosed": "Đóng CR",
+    "fromReview": "Điền sẵn từ dòng {{n}} của báo cáo đánh giá BRD; tạo xong, mã CR được ghi vào dòng đó.",
+    "openCreated": "Mở {{code}}"
   },
   "evals": {
     "title": "Bộ đề đánh giá",
@@ -1156,6 +1176,79 @@
       "emptyTitle": "Không có điểm mở nào",
       "emptyBody": "Điểm mở xuất hiện khi tác tử gặp chỗ cần bạn quyết định, hoặc khi bạn đánh dấu một câu hỏi là chưa quyết định.",
       "toObjectives": "Xem bảng BO và BRQ"
+    }
+  },
+  "s2": {
+    "review": {
+      "title": "Đánh giá BRD và hỏi đáp",
+      "sub": "Tác tử đọc BRD đã ký và nêu ba loại vấn đề. Mỗi mục cần một cách xử lý trước khi lập danh sách chức năng.",
+      "pending": "{{n}} mục chưa xử lý",
+      "allDone": "Đã xử lý hết",
+      "toFunctions": "Sang phạm vi và danh sách chức năng",
+      "kind": {
+        "missing_info": "Thiếu thông tin",
+        "conflict": "Mâu thuẫn",
+        "question": "Câu hỏi"
+      },
+      "kindLower": {
+        "missing_info": "thiếu thông tin",
+        "conflict": "mâu thuẫn",
+        "question": "câu hỏi"
+      },
+      "lineTitle": "{{codes}}: {{kind}}",
+      "answer": "Câu trả lời",
+      "answerHint": "Bắt buộc khi chọn «Đã trả lời».",
+      "answerError": "Nhập từ 1 đến 5.000 ký tự",
+      "resolution": "Cách xử lý",
+      "resolutions": {
+        "answered": "Đã trả lời",
+        "open_item": "Ghi thành điểm mở",
+        "cr": "Tạo CR trên BRD"
+      },
+      "recommendation": "Khuyến nghị cho điểm mở",
+      "recommendationHint": "Dùng khi chọn «Ghi thành điểm mở». Tối đa 500 ký tự.",
+      "save": "Lưu",
+      "createCr": "Tạo CR trên BRD",
+      "status": {
+        "new": "Mới",
+        "answered": "Đã trả lời",
+        "open_item": "Đã ghi điểm mở",
+        "cr": "Đã tạo CR"
+      },
+      "crCode": "CR liên quan: {{code}}",
+      "emptyTitle": "Chưa có báo cáo đánh giá BRD",
+      "emptyBody": "Tác tử đánh giá BRD chạy sau khi BRD được ký ở cổng 1.",
+      "emptyKind": "Không có mục nào trong nhóm này."
+    },
+    "functions": {
+      "title": "Phạm vi và danh sách chức năng",
+      "sub": "Danh sách chức năng phải được duyệt trước khi tác tử soạn các mục chi tiết của SRS.",
+      "approved": "Đã duyệt",
+      "notApproved": "Chưa duyệt",
+      "approvedBy": "Duyệt bởi {{name}} lúc {{at}}",
+      "approve": "Duyệt danh sách chức năng",
+      "scope": "Phạm vi theo pha",
+      "noScope": "SRS chưa có bảng phạm vi theo pha; pha chọn được lấy theo mặc định 0 đến 4.",
+      "list": "Danh sách chức năng",
+      "colNo": "Số",
+      "colName": "Tên chức năng",
+      "colPhase": "Pha",
+      "colBrq": "Số BRQ",
+      "colNote": "Ghi chú",
+      "colActions": "Thao tác",
+      "edit": "Sửa",
+      "remove": "Bỏ",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "add": "Thêm chức năng",
+      "addTitle": "Thêm chức năng",
+      "nameError": "Nhập từ 1 đến 150 ký tự, không trùng tên khác",
+      "noteHint": "Tối đa 500 ký tự. Ghi mã BRQ liên quan để đếm cột \"Số BRQ\".",
+      "phaseOption": "Pha {{n}}",
+      "emptyTitle": "Chưa có danh sách chức năng",
+      "emptyBody": "Tác tử phạm vi lập danh sách sau khi mọi dòng đánh giá BRD đã được xử lý. Có thể thêm tay ở dưới.",
+      "editedHint": "Sửa danh sách sau khi duyệt làm bản duyệt mất hiệu lực.",
+      "toSpec": "Sang bảng FR, BR, NFR"
     }
   }
 }

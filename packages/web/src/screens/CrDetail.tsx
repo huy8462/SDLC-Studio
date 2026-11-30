@@ -2,7 +2,9 @@
  * SCR-16 Chi tiết CR (FR-CHG-01 đến 05, FR-CHG-08; TSK-072).
  *
  * - `/p/:projectId/cr/new`: tạo CR. Tiêu đề, mô tả, mã bị thay đổi (`?code=` điền sẵn mã đang xem
- *   từ SCR-14); đổi tập mã thì hệ thống tính lại danh sách tác động (`previewImpact`).
+ *   từ SCR-14); đổi tập mã thì hệ thống tính lại danh sách tác động (`previewImpact`). Mở từ SCR-31
+ *   ("Tạo CR trên BRD", FR-S2-02) thì biểu mẫu nhận dữ liệu điền sẵn qua trạng thái điều hướng và,
+ *   sau khi tạo, ghi mã CR vào dòng đánh giá BRD (`answerBrdReviewLine`).
  * - `/p/:projectId/cr/:crCode`: chi tiết. Khi CR còn Mới, danh sách tác động sửa được
  *   (`editImpact`) và người duyệt duyệt hoặc từ chối; sau đó màn hình chỉ để đọc kèm tiến trình
  *   ký lại của các cổng được mở lại.
@@ -13,7 +15,7 @@
 import { Button, NativeSelect, Table, TagsInput, Textarea, TextInput } from '@mantine/core';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 
 import {
   useApproveCr,
@@ -30,6 +32,7 @@ import {
   type GateStatus,
   type ImpactLine,
 } from '../api/endpoints.js';
+import { useAnswerReviewLine, type CrPrefill } from '../api/s2.js';
 import { AppShell, PageHeader, Screen } from '../components/AppShell.js';
 import {
   DataState,
@@ -314,14 +317,36 @@ function useGateStatus(projectId: string): (gate: number) => GateStatus | undefi
   return (g) => gates.data?.find((x) => x.gate === g)?.status;
 }
 
+/** Trạng thái điều hướng khi mở biểu mẫu từ một dòng đánh giá BRD (SCR-31). */
+export interface CrFromReview {
+  readonly prefill: CrPrefill;
+  readonly reviewLine: number;
+}
+
+function fromReview(state: unknown): CrFromReview | undefined {
+  const s = state as Partial<CrFromReview> | null | undefined;
+  return s?.prefill && typeof s.reviewLine === 'number'
+    ? { prefill: s.prefill, reviewLine: s.reviewLine }
+    : undefined;
+}
+
 function CreateForm({ projectId }: { readonly projectId: string }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [review] = useState(() => fromReview(location.state));
   const [params] = useSearchParams();
   const initial = (params.get('code') ?? '').trim().toUpperCase();
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  const [codes, setCodes] = useState<string[]>(CODE_PATTERN.test(initial) ? [initial] : []);
+  const [title, setTitle] = useState((review?.prefill.title ?? '').slice(0, TITLE_MAX));
+  const [description, setDescription] = useState(review?.prefill.description ?? '');
+  const [codes, setCodes] = useState<string[]>(
+    review
+      ? review.prefill.changedCodes.filter((c) => CODE_PATTERN.test(c))
+      : CODE_PATTERN.test(initial)
+        ? [initial]
+        : [],
+  );
+  const answer = useAnswerReviewLine(projectId);
   // Danh sách tác động người dùng đã sửa, gắn với tập mã lúc sửa; đổi mã thì dùng lại bản hệ thống.
   const [edited, setEdited] = useState<{ key: string; lines: ImpactLine[] } | undefined>();
   const preview = usePreviewImpact(projectId, codes);
@@ -407,11 +432,26 @@ function CreateForm({ projectId }: { readonly projectId: string }) {
           </div>
           <div className="card-b stack">
             <p className="dim">{t('cr.createHint')}</p>
+            {review ? (
+              <p className="dim" data-testid="from-review">
+                {t('cr.fromReview', { n: review.reviewLine })}
+              </p>
+            ) : null}
             {create.isError ? <ErrorAlert error={create.error} /> : null}
+            {answer.isError && create.data ? (
+              <>
+                <ErrorAlert error={answer.error} />
+                <Link
+                  to={`/p/${encodeURIComponent(projectId)}/cr/${encodeURIComponent(create.data.code)}`}
+                >
+                  {t('cr.openCreated', { code: create.data.code })}
+                </Link>
+              </>
+            ) : null}
             <div className="row">
               <Button
-                disabled={!valid}
-                loading={create.isPending}
+                disabled={!valid || create.isSuccess}
+                loading={create.isPending || answer.isPending}
                 onClick={() =>
                   create.mutate(
                     {
@@ -421,11 +461,19 @@ function CreateForm({ projectId }: { readonly projectId: string }) {
                       impact: lines,
                     },
                     {
-                      onSuccess: (cr) =>
-                        void navigate(
-                          `/p/${encodeURIComponent(projectId)}/cr/${encodeURIComponent(cr.code)}`,
-                          { replace: true },
-                        ),
+                      onSuccess: (cr) => {
+                        const open = () =>
+                          void navigate(
+                            `/p/${encodeURIComponent(projectId)}/cr/${encodeURIComponent(cr.code)}`,
+                            { replace: true },
+                          );
+                        if (!review) return open();
+                        // Ghi mã CR vào dòng đánh giá BRD (FR-S2-02); lỗi thì ở lại báo lỗi.
+                        answer.mutate(
+                          { lineId: review.reviewLine, body: { status: 'cr', crCode: cr.code } },
+                          { onSuccess: open },
+                        );
+                      },
                     },
                   )
                 }

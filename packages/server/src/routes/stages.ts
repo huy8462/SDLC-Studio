@@ -192,6 +192,7 @@ export const s2Routes: RouteTable = {
       ...(status === undefined ? {} : { status: status as NonNullable<ReviewAnswer['status']> }),
       ...(typeof b['answer'] === 'string' ? { answer: b['answer'] } : {}),
       ...(typeof b['crCode'] === 'string' ? { crCode: b['crCode'] } : {}),
+      ...(typeof b['recommendation'] === 'string' ? { recommendation: b['recommendation'] } : {}),
     };
     return reply(await answerReview(call.ctx, p.value.opened, p.value.actor, id.value, input));
   },
@@ -207,7 +208,7 @@ export const s2Routes: RouteTable = {
   listFunctions: async (call) => {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
-    return reply(await listFunctionList(p.value.opened, p.value.actor));
+    return reply(await listFunctionList(call.ctx, p.value.opened, p.value.actor));
   },
 
   saveFunctions: async (call) => {

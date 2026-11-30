@@ -6997,6 +6997,8 @@ export interface operations {
             content: {
                 "application/json": {
                     answer?: string;
+                    /** @description Khuyến nghị cho điểm mở, dùng khi status = open_item */
+                    recommendation?: string;
                     /**
                      * @description answered (mặc định, cần answer), open_item (thêm điểm mở của SRS), cr (đã tạo CR trên BRD từ dòng, cần crCode)
                      * @enum {string}
@@ -7067,6 +7069,15 @@ export interface operations {
                     "application/json": {
                         functions: components["schemas"]["FunctionItem"][];
                         approval?: components["schemas"]["FunctionListApproval"];
+                        /** @description Bảng phạm vi theo pha của SRS (cột đầu Pha) và các pha của bảng */
+                        scope?: {
+                            header: string[];
+                            rows: string[][];
+                            phases: {
+                                no: number;
+                                label: string;
+                            }[];
+                        };
                     };
                 };
             };

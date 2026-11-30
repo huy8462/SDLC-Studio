@@ -76,11 +76,19 @@ export const S1_PATHS: Readonly<Record<(typeof S1_SCREENS)[number], string>> = {
   openItems: 'open-items',
 };
 
+/** Màn hình của gói giai đoạn 2 (SCR-31 trở đi) và đoạn đường dẫn sau `/stage/2/`. */
+export const S2_SCREENS = ['brdReview', 'functions'] as const;
+export const S2_PATHS: Readonly<Record<(typeof S2_SCREENS)[number], string>> = {
+  brdReview: 'brd-review',
+  functions: 'functions',
+};
+
 function ProjectNav({ project }: { readonly project: ShellProject }) {
   const { t } = useTranslation();
   const location = useLocation();
   const base = `/p/${encodeURIComponent(project.code)}`;
   const stageOne = location.pathname.startsWith(`${base}/stage/1/`);
+  const stageTwo = location.pathname.startsWith(`${base}/stage/2/`);
   return (
     <nav className="nav" aria-label={t('nav.label')}>
       <h2>{t('nav.project')}</h2>
@@ -111,6 +119,21 @@ function ProjectNav({ project }: { readonly project: ShellProject }) {
           {S1_SCREENS.map((s) => (
             <li key={s}>
               <NavLink to={`${base}/stage/1/${S1_PATHS[s]}`} end>
+                <span>{t(`nav.${s}`)}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <details open={stageTwo}>
+        <summary>
+          <span className="n">2</span>
+          <span className="lbl">{t('stage.2')}</span>
+        </summary>
+        <ul>
+          {S2_SCREENS.map((s) => (
+            <li key={s}>
+              <NavLink to={`${base}/stage/2/${S2_PATHS[s]}`} end>
                 <span>{t(`nav.${s}`)}</span>
               </NavLink>
             </li>

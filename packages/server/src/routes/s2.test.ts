@@ -39,14 +39,21 @@ version: "0.1"
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ | Lập | Khởi tạo | 0.1 |
 
-## 1. Chức năng
+## 1. Phạm vi
+
+| Pha | Trong phạm vi | Ngoài phạm vi |
+|---|---|---|
+| 0. Nền móng | Dự án, tệp nguồn | Mọi giai đoạn |
+| 1. Đặt hàng | Đặt đơn, duyệt đơn | Thanh toán |
+
+## 2. Chức năng
 
 <!-- sdlc:table declares=FR -->
 | Mã | Yêu cầu | BRQ nguồn | Ưu tiên | Pha |
 |---|---|---|---|---|
 | FR-ORD-01 | Hệ thống tính tỷ lệ nhanh | BRQ-ORD-01 | Bắt buộc | 1 |
 
-## 2. Quy tắc
+## 3. Quy tắc
 
 <!-- sdlc:table declares=BR -->
 | Mã | Quy tắc | Điều kiện, cách xử lý | Kết quả, ghi chú |
@@ -135,10 +142,12 @@ describe('điểm cuối giai đoạn 2 (TSK-085)', () => {
     });
     const asItem = await call('answerBrdReviewLine', 'PUT', `${P}/brd-review/2`, {
       status: 'open_item',
+      recommendation: 'Hủy phần còn lại',
     });
     expect(asItem.body).toMatchObject({ id: 2, status: 'open_item' });
     const items = readFileSync(join(t.repo.root, S2_FILES.openItems), 'utf8');
     expect(items).toContain('content: "BRQ-ORD-02: Đơn giao một phần');
+    expect(items).toContain('recommendation: Hủy phần còn lại');
 
     // Tạo CR trên BRD từ một dòng (FR-S2-02): dữ liệu điền sẵn rồi ghi mã CR.
     const prefill = await call('createCrFromReviewLine', 'POST', `${P}/brd-review/3/cr`);
@@ -157,7 +166,21 @@ describe('điểm cuối giai đoạn 2 (TSK-085)', () => {
     expect(cr.body).toMatchObject({ status: 'cr', crCode: 'CR-001' });
 
     // Danh sách chức năng (FR-S2-03) và duyệt (FR-S2-16).
-    expect((await call('listFunctions', 'GET', `${P}/functions`)).body).toEqual({ functions: [] });
+    const scope = {
+      header: ['Pha', 'Trong phạm vi', 'Ngoài phạm vi'],
+      rows: [
+        ['0. Nền móng', 'Dự án, tệp nguồn', 'Mọi giai đoạn'],
+        ['1. Đặt hàng', 'Đặt đơn, duyệt đơn', 'Thanh toán'],
+      ],
+      phases: [
+        { no: 0, label: '0. Nền móng' },
+        { no: 1, label: '1. Đặt hàng' },
+      ],
+    };
+    expect((await call('listFunctions', 'GET', `${P}/functions`)).body).toEqual({
+      functions: [],
+      scope,
+    });
     expect(await fails('POST', `${P}/functions/approve`)).toEqual({ status: 400, code: 'SYS-02' });
     const functions = [
       { no: 1, name: 'Đặt đơn', phase: 1 },
@@ -184,6 +207,7 @@ describe('điểm cuối giai đoạn 2 (TSK-085)', () => {
     await call('saveFunctions', 'PUT', `${P}/functions`, { functions: functions.slice(0, 1) });
     expect((await call('listFunctions', 'GET', `${P}/functions`)).body).toEqual({
       functions: functions.slice(0, 1),
+      scope,
     });
 
     // Từ mơ hồ (FR-S2-13): "nhanh" trong phát biểu FR-ORD-01.
