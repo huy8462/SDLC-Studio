@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -187,6 +188,22 @@ describe('tác tử review của cổng (TSK-057)', () => {
     const missing = await runReview(deps, f.project, actor, { ...input, seq: 9 });
     expect(missing.ok ? '' : missing.error.code).toBe('SYS-03');
     expect(readAgentFlags(f.t.repo.root)).toMatchObject({ ok: false, error: { code: 'SYS-01' } });
+  });
+
+  it('review.json có id, resolution do tác tử chép theo Flag: bỏ qua; trường lạ khác: SYS-01', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'review-'));
+    try {
+      const flag = { check: 'CHK-COR-09', docId: 'SRS-00', line: 3, content: 'Từ mơ hồ' };
+      writeFileSync(
+        join(dir, 'review.json'),
+        JSON.stringify([{ id: 1, ...flag }, { ...flag, id: 2, resolution: null }]),
+      );
+      expect(readAgentFlags(dir)).toEqual({ ok: true, value: [flag, flag] });
+      writeFileSync(join(dir, 'review.json'), JSON.stringify([{ ...flag, severity: 'cao' }]));
+      expect(readAgentFlags(dir)).toMatchObject({ ok: false, error: { code: 'SYS-01' } });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('đang có tác tử review chạy trên cổng: lần thứ hai ERR-AIC-06; dừng thì không có tệp review', async () => {

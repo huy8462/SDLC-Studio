@@ -66,7 +66,8 @@ loại Gắn cờ trong chỉ dẫn: chỗ mơ hồ, mâu thuẫn, thiếu ví d
 
 - Không sửa tài liệu nào. Tệp duy nhất được ghi là \`review.json\` ở thư mục gốc.
 - \`review.json\` là một mảng JSON; mỗi phần tử có \`check\` (mã CHK), \`docId\`, \`sectionId\` (nếu
-  có), \`line\` (số dòng, từ 1, nếu có) và \`content\` (nhận xét, tối đa 2.000 ký tự).
+  có), \`line\` (số dòng, từ 1, nếu có) và \`content\` (nhận xét, tối đa 2.000 ký tự). Chỉ dùng đúng
+  các trường này; không thêm \`id\` hay trường khác, số thứ tự do SDLC Studio đánh.
 - Không có điểm nào thì ghi mảng rỗng \`[]\`.
 `;
 
@@ -90,7 +91,25 @@ function targetOf(ctx: Pick<DefinitionContext, 'target'>): Result<{ gate: number
   return t === undefined ? err('SYS-02', { target: ctx.target ?? '' }) : ok(t);
 }
 
-/** Đọc và kiểm `review.json` trong cây phụ. Không có tệp hoặc sai lược đồ thì SYS-01. */
+/**
+ * Trường mà sản phẩm tự gán cho điểm gắn cờ. Tác tử hay chép cả các trường này theo hình dạng `Flag`
+ * (test trên Windows, cổng 2: mỗi điểm có thêm `id`), nên bỏ đi trước khi kiểm lược đồ thay vì loại
+ * cả lần review.
+ */
+const ASSIGNED_FIELDS: ReadonlySet<string> = new Set(['id', 'resolution', 'resolvedBy']);
+
+function dropAssigned(data: unknown): unknown {
+  if (!Array.isArray(data)) return data;
+  return data.map((item: unknown) => {
+    if (item === null || typeof item !== 'object' || Array.isArray(item)) return item;
+    return Object.fromEntries(Object.entries(item).filter(([k]) => !ASSIGNED_FIELDS.has(k)));
+  });
+}
+
+/**
+ * Đọc và kiểm `review.json` trong cây phụ. Không có tệp hoặc sai lược đồ thì SYS-01. Các trường do
+ * sản phẩm gán (`id`, `resolution`, `resolvedBy`) được bỏ qua.
+ */
 export function readAgentFlags(dir: string): Result<AgentFlag[]> {
   const path = join(dir, REVIEW_FILE);
   if (!existsSync(path)) return err('SYS-01', { file: REVIEW_FILE, reason: 'missing' });
@@ -100,7 +119,7 @@ export function readAgentFlags(dir: string): Result<AgentFlag[]> {
   } catch {
     return err('SYS-01', { file: REVIEW_FILE, reason: 'json' });
   }
-  return validateAgentFlags(data, { code: 'SYS-01', file: REVIEW_FILE });
+  return validateAgentFlags(dropAssigned(data), { code: 'SYS-01', file: REVIEW_FILE });
 }
 
 /** Định nghĩa tác tử review dùng chung. */
