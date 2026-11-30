@@ -27,7 +27,7 @@ describe('nạp gói miền (TSK-064)', () => {
     const r = loadDomainPack(DEFAULT);
     if (!r.ok) throw new Error(JSON.stringify(r.error));
     const p = r.value;
-    expect(p.info).toEqual({
+    expect(p.info).toMatchObject({
       name: 'default',
       version: '0.1.0',
       documentTypes: ['BRD', 'SRS'],
@@ -35,7 +35,12 @@ describe('nạp gói miền (TSK-064)', () => {
       glossaryCount: p.glossary.length,
       vagueWordCount: (p.vagueWords.vi?.length ?? 0) + (p.vagueWords.en?.length ?? 0),
       extraChecks: [],
+      languages: ['vi'],
+      source: 'packs/default',
     });
+    expect(p.info.templates).toContainEqual({ id: 'brd@1', type: 'BRD', language: 'vi' });
+    expect(p.info.vagueWords).toHaveLength(p.info.vagueWordCount);
+    expect(p.info.vagueWords?.[0]).toMatchObject({ language: 'vi', word: 'nhanh' });
     expect(p.glossary.length).toBeGreaterThan(5);
     expect(p.glossary.find((t) => t.vi === 'điểm mở')).toEqual({
       vi: 'điểm mở',

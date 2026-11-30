@@ -323,5 +323,16 @@
   "export.downloadFile": "Download {{file}}",
   "export.documents": "Documents",
   "export.document": "Document",
-  "matrix.exported": "Exported the traceability matrix:"
+  "matrix.exported": "Exported the traceability matrix:",
+  "doc.needsUpdate": "Needs update",
+  "doc.translationBehind": "not up to date",
+  "doc.sectionBehind": "This section is behind the original",
+  "doc.retranslate": "Translate again with the agent",
+  "doc.translateTo": "Translate to {{lang}} with the agent",
+  "packs.check": "Check code",
+  "packs.noChecks": "This pack has no additional checks.",
+  "packs.missingTitle": "Domain pack {{name}} not found",
+  "packs.missingBody": "The project's domain pack is not in this installation. Reinstall the pack or check the project settings.",
+  "packs.languageCol": "Language",
+  "packs.word": "Vague word"
 }

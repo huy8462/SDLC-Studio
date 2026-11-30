@@ -28,7 +28,8 @@
     "reports": "Agents and reports",
     "gateReport": "Gate report",
     "runs": "Agent progress",
-    "export": "Publish"
+    "export": "Publish",
+    "packs": "Domain pack"
   },
   "state": {
     "loading": "Loading data",
@@ -390,7 +391,12 @@
     "allocate": "Allocate code",
     "save": "Save",
     "savedAt": "Saved · commit {{commit}}",
-    "compare": "Compare versions"
+    "compare": "Compare versions",
+    "needsUpdate": "Needs update",
+    "translationBehind": "not up to date",
+    "sectionBehind": "This section is behind the original",
+    "retranslate": "Translate again with the agent",
+    "translateTo": "Translate to {{lang}} with the agent"
   },
   "violation": {
     "bad_format": "Malformed code",
@@ -802,5 +808,36 @@
     "emptyTitle": "No documents to publish yet",
     "emptyBody": "Documents appear here once they are created in a stage.",
     "toStage": "Back to the stage workspace"
+  },
+  "packs": {
+    "title": "Domain pack",
+    "sub": "The domain pack determines document templates, standard terms and additional checks for the project. It is chosen when the project is created.",
+    "current": "Pack in use",
+    "name": "Pack name",
+    "version": "Version",
+    "languages": "Language",
+    "source": "Source",
+    "tabs": "Domain pack contents",
+    "tab": {
+      "templates": "Template",
+      "glossary": "Glossary",
+      "vague": "Vague words",
+      "checks": "Additional CHKs"
+    },
+    "template": "Template",
+    "docType": "Document type",
+    "formats": "Export format",
+    "term": "Standard terms",
+    "termEn": "English",
+    "avoid": "Not used",
+    "word": "Vague word",
+    "languageCol": "Language",
+    "hint": "Rewrite suggestion",
+    "check": "Check code",
+    "noChecks": "This pack has no additional checks.",
+    "emptyTitle": "No domain pack installed",
+    "emptyBody": "A domain pack provides templates, a glossary and additional checks. Install domain packs from the command line.",
+    "missingTitle": "Domain pack {{name}} not found",
+    "missingBody": "The project's domain pack is not in this installation. Reinstall the pack or check the project settings."
   }
 }

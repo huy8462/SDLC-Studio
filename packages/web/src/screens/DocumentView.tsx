@@ -3,6 +3,10 @@
  * TSK-024): mục lục bên trái, nội dung theo mục bên phải, mỗi mục có mỏ neo trong địa chỉ trang;
  * chuyển ngôn ngữ khi tài liệu có bản dịch; số vi phạm truy vết theo loại ở đầu màn hình; sửa một
  * mục bằng ô văn bản Markdown kèm xem trước; cấp mã; bỏ mục có mã.
+ *
+ * Bản dịch (FR-PUB-10; TSK-067): thẻ ngôn ngữ của bản dịch có dấu "chưa cập nhật" khi có mục cấp 2
+ * lệch bản gốc; khi xem bản dịch, mục lệch có dấu riêng và đầu trang có nút dịch lại bằng tác tử.
+ * Tài liệu chưa có bản dịch có nút dịch sang ngôn ngữ còn lại.
  */
 import { Button, Group } from '@mantine/core';
 import { useEffect, useMemo, useState } from 'react';
@@ -14,12 +18,14 @@ import {
   useDocuments,
   useSession,
   useTraceReport,
+  useTranslateDocument,
+  useTranslationStatus,
   type DocLanguage,
   type DocumentView as View,
   type SaveSectionResult,
 } from '../api/endpoints.js';
 import { AppShell, PageHeader, Screen } from '../components/AppShell.js';
-import { DataState, dataStateOf, EmptyState } from '../components/DataState.js';
+import { DataState, dataStateOf, EmptyState, ErrorAlert } from '../components/DataState.js';
 import { Markdown } from '../components/Markdown.js';
 import { RetireDialog } from '../components/RetireDialog.js';
 import { Toc } from '../components/Toc.js';
@@ -61,6 +67,8 @@ function DocumentBody({ projectId, view, lang }: BodyProps) {
     return out;
   }, [mine]);
   const current = view.sections.find((s) => `#${anchorOf(s.id)}` === location.hash)?.id;
+  const isTranslation = view.document.translationOf !== undefined;
+  const behind = isTranslation && view.sections.some((s) => s.translationStale === true);
 
   useEffect(() => {
     if (current) scrollToSection(current);
@@ -82,6 +90,11 @@ function DocumentBody({ projectId, view, lang }: BodyProps) {
           expanded={showViolations}
           onToggle={() => setShowViolations((v) => !v)}
         />
+        {behind ? (
+          <span className="badge t-yellow" data-testid="translation-behind">
+            {t('doc.needsUpdate')}
+          </span>
+        ) : null}
         {saved ? (
           <span className="badge t-green" role="status" data-testid="saved">
             {t('doc.savedAt', { commit: saved.commit.slice(0, 7) })}
@@ -144,6 +157,11 @@ function DocumentBody({ projectId, view, lang }: BodyProps) {
                       </Button>
                     </Group>
                   ) : null}
+                  {isTranslation && s.translationStale && s.level === 2 ? (
+                    <p>
+                      <span className="badge t-yellow">{t('doc.sectionBehind')}</span>
+                    </p>
+                  ) : null}
                   <Markdown markdown={ownText(lines, view.sections, i)} />
                 </>
               )}
@@ -173,10 +191,26 @@ export function DocumentView() {
   const session = useSession();
   const view = useDocument(projectId, docId, lang);
   const all = useDocuments(projectId);
-  const languages = (all.data ?? []).filter((d) => d.docId === docId).map((d) => d.language);
+  const versions = (all.data ?? []).filter((d) => d.docId === docId);
+  const languages = versions.map((d) => d.language);
   const doc = view.data?.document;
   const shown: DocLanguage = lang ?? doc?.language ?? 'vi';
   const base = `/p/${encodeURIComponent(projectId)}`;
+  const navigate = useNavigate();
+  const original = versions.find((d) => d.translationOf === undefined);
+  const translated = versions.find((d) => d.translationOf !== undefined);
+  const status = useTranslationStatus(projectId, docId, translated?.language);
+  const behind = (status.data ?? []).some((s) => s.status !== 'in_sync');
+  const target: DocLanguage | undefined =
+    translated?.language ?? (original ? (original.language === 'vi' ? 'en' : 'vi') : undefined);
+  const translate = useTranslateDocument(projectId, docId);
+  const startTranslate = (language: DocLanguage) =>
+    translate.mutate(
+      { language },
+      {
+        onSuccess: (r) => void navigate(`${base}/runs/${encodeURIComponent(r.runId)}`),
+      },
+    );
   return (
     <AppShell user={session.data?.user} project={{ code: projectId }}>
       <Screen scr="SCR-07" state={dataStateOf(view, isEmpty)}>
@@ -203,6 +237,17 @@ export function DocumentView() {
           }
           actions={
             <>
+              {target && (translated === undefined || behind) ? (
+                <Button
+                  variant="default"
+                  loading={translate.isPending}
+                  onClick={() => startTranslate(target)}
+                >
+                  {translated
+                    ? t('doc.retranslate')
+                    : t('doc.translateTo', { lang: t(`lang.${target}`) })}
+                </Button>
+              ) : null}
               <Button
                 component={Link}
                 to={`${base}/doc/${encodeURIComponent(docId)}/diff`}
@@ -233,10 +278,14 @@ export function DocumentView() {
                 }}
               >
                 <span>{t(`lang.${l}`)}</span>
+                {l === translated?.language && behind ? (
+                  <span className="cnt">{t('doc.translationBehind')}</span>
+                ) : null}
               </a>
             ))}
           </nav>
         ) : null}
+        {translate.isError ? <ErrorAlert error={translate.error} /> : null}
         <DataState
           query={view}
           isEmpty={isEmpty}

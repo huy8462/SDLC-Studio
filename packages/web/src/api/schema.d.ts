@@ -3203,6 +3203,27 @@ export interface components {
             vagueWordCount: number;
             /** @description Mã CHK bổ sung */
             extraChecks: string[];
+            /** @description Tên hiển thị theo ngôn ngữ (CR-013, SCR-21) */
+            title?: {
+                vi?: string;
+                en?: string;
+            };
+            /** @description Ngôn ngữ của template (CR-013, SCR-21) */
+            languages?: ("vi" | "en")[];
+            /** @description Thư mục gói, tương đối với bản cài đặt, ví dụ packs/default (CR-013, SCR-21) */
+            source?: string;
+            /** @description Template tài liệu của gói (CR-013, SCR-21) */
+            templates?: {
+                id: string;
+                type: string;
+                language: string;
+            }[];
+            /** @description Danh mục từ mơ hồ kèm gợi ý viết lại (CR-013, SCR-21) */
+            vagueWords?: {
+                language: string;
+                word: string;
+                hint?: string;
+            }[];
         };
         /** Thuật ngữ */
         GlossaryTerm: {

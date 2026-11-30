@@ -5,7 +5,7 @@
  * (ERR-TRC-01 nêu tệp và chỗ sai); danh sách gói của bản cài đặt bỏ qua gói đó và ghi lý do.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 
 import { compileSchema, err, findUp, ok, parseYamlValue, type Result } from '../kernel/index.js';
 
@@ -24,6 +24,20 @@ export interface VagueWordEntry {
 
 export interface DomainPackInfo {
   readonly name: string;
+  readonly title?: { readonly vi: string; readonly en?: string };
+  readonly languages?: readonly ('vi' | 'en')[];
+  /** Thư mục gói, tương đối với thư mục cha của `packs/`, ví dụ `packs/default`. */
+  readonly source?: string;
+  readonly templates?: readonly {
+    readonly id: string;
+    readonly type: string;
+    readonly language: string;
+  }[];
+  readonly vagueWords?: readonly {
+    readonly language: string;
+    readonly word: string;
+    readonly hint?: string;
+  }[];
   readonly version: string;
   readonly documentTypes: readonly string[];
   readonly formats: readonly string[];
@@ -193,6 +207,13 @@ export function loadDomainPack(dir: string): Result<DomainPack> {
       glossaryCount: glossary.value.terms.length,
       vagueWordCount: (vague.value.vi?.length ?? 0) + (vague.value.en?.length ?? 0),
       extraChecks: p.extraChecks,
+      title: p.title,
+      languages: p.languages,
+      source: `packs/${basename(dir)}`,
+      templates: p.templates.map((t) => ({ id: t.id, type: t.type, language: t.language })),
+      vagueWords: (['vi', 'en'] as const).flatMap((language) =>
+        (vague.value[language] ?? []).map((w) => ({ language, ...w })),
+      ),
     },
   });
 }

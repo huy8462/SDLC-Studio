@@ -887,6 +887,14 @@ table.tbl {
   border-bottom-color: var(--color-primary-6);
   color: var(--color-primary-7);
 }
+.tabs .cnt {
+  margin-left: var(--spacing-xxs);
+  padding: 0 var(--spacing-xxs);
+  border-radius: var(--radius-pill);
+  background: var(--color-gray-1);
+  color: var(--color-gray-8);
+  font-size: var(--font-size-xs);
+}
 .row.wrap {
   flex-wrap: wrap;
 }

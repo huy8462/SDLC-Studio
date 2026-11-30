@@ -28,7 +28,8 @@
     "reports": "Tác tử và báo cáo",
     "gateReport": "Báo cáo cổng",
     "runs": "Tiến độ tác tử",
-    "export": "Xuất bản"
+    "export": "Xuất bản",
+    "packs": "Gói miền"
   },
   "state": {
     "loading": "Đang tải dữ liệu",
@@ -390,7 +391,12 @@
     "allocate": "Cấp mã",
     "save": "Lưu",
     "savedAt": "Đã lưu · commit {{commit}}",
-    "compare": "So sánh phiên bản"
+    "compare": "So sánh phiên bản",
+    "needsUpdate": "Cần cập nhật",
+    "translationBehind": "chưa cập nhật",
+    "sectionBehind": "Mục này chưa cập nhật theo bản gốc",
+    "retranslate": "Dịch lại bằng tác tử",
+    "translateTo": "Dịch sang {{lang}} bằng tác tử"
   },
   "violation": {
     "bad_format": "Mã sai định dạng",
@@ -802,5 +808,36 @@
     "emptyTitle": "Chưa có tài liệu nào để xuất bản",
     "emptyBody": "Tài liệu xuất hiện ở đây sau khi được tạo trong một giai đoạn.",
     "toStage": "Về không gian giai đoạn"
+  },
+  "packs": {
+    "title": "Gói miền",
+    "sub": "Gói miền quyết định template tài liệu, thuật ngữ chuẩn và các kiểm tra bổ sung của dự án. Gói được chọn khi tạo dự án.",
+    "current": "Gói đang dùng",
+    "name": "Tên gói",
+    "version": "Phiên bản",
+    "languages": "Ngôn ngữ",
+    "source": "Nguồn",
+    "tabs": "Nội dung gói miền",
+    "tab": {
+      "templates": "Template",
+      "glossary": "Bảng thuật ngữ",
+      "vague": "Từ mơ hồ",
+      "checks": "CHK bổ sung"
+    },
+    "template": "Template",
+    "docType": "Loại tài liệu",
+    "formats": "Định dạng xuất",
+    "term": "Thuật ngữ chuẩn",
+    "termEn": "Tiếng Anh",
+    "avoid": "Không dùng",
+    "word": "Từ mơ hồ",
+    "languageCol": "Ngôn ngữ",
+    "hint": "Gợi ý viết lại",
+    "check": "Mã kiểm tra",
+    "noChecks": "Gói này không có kiểm tra bổ sung.",
+    "emptyTitle": "Chưa cài gói miền nào",
+    "emptyBody": "Gói miền cung cấp template, bảng thuật ngữ và kiểm tra bổ sung. Cài gói miền bằng dòng lệnh.",
+    "missingTitle": "Không tìm thấy gói miền {{name}}",
+    "missingBody": "Gói miền của dự án không có trong bản cài đặt. Cài lại gói hoặc kiểm tra cấu hình dự án."
   }
 }

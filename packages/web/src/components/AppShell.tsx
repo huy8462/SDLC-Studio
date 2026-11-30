@@ -10,6 +10,7 @@ import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useLocation } from 'react-router';
 
+import { useSetUiLanguage } from '../api/endpoints.js';
 import type { DataStateName } from './DataState.js';
 import { changeLanguage, type Language } from '../i18n.js';
 
@@ -41,8 +42,13 @@ export function BrandMark() {
   );
 }
 
-export function LanguageToggle() {
+/**
+ * Đổi ngôn ngữ giao diện ngay trên trình duyệt; khi đã có người dùng cục bộ (`persist`) thì lưu cả
+ * vào cấu hình (`setUiLanguage`, FR-PUB-09). Lưu lỗi không chặn việc đổi ngôn ngữ.
+ */
+export function LanguageToggle({ persist = false }: { readonly persist?: boolean }) {
   const { t, i18n } = useTranslation();
+  const save = useSetUiLanguage();
   const next: Language = i18n.language === 'en' ? 'vi' : 'en';
   return (
     <Button
@@ -50,7 +56,10 @@ export function LanguageToggle() {
       variant="default"
       title={t('app.langToggleTitle')}
       aria-label={t('app.langToggleTitle')}
-      onClick={() => void changeLanguage(i18n, next)}
+      onClick={() => {
+        void changeLanguage(i18n, next);
+        if (persist) save.mutate(next, { onError: () => undefined });
+      }}
     >
       {t('app.langToggle')}
     </Button>
@@ -118,6 +127,11 @@ function ProjectNav({ project }: { readonly project: ShellProject }) {
             <span>{t('nav.claude')}</span>
           </NavLink>
         </li>
+        <li>
+          <NavLink to={`${base}/settings/pack`} end>
+            <span>{t('nav.packs')}</span>
+          </NavLink>
+        </li>
       </ul>
     </nav>
   );
@@ -175,7 +189,7 @@ export function AppShell({ user, project, children }: AppShellProps) {
             </span>
           </span>
         ) : null}
-        <LanguageToggle />
+        <LanguageToggle persist={user !== undefined} />
       </header>
       <div className={project ? 'app' : 'app bare'} data-nav-open={navOpen ? 'true' : 'false'}>
         {project ? (

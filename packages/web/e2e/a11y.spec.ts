@@ -1,6 +1,6 @@
 /**
  * Kiểm axe-core trên 8 màn hình của Pha 0 (TSK-032 bước 2; NFR-17): SCR-01 đến 05, 07, 19, 20, cùng
- * các màn hình của Pha 1 khi làm xong (SCR-06, 08 đến 14, 18, 22). Mỗi
+ * các màn hình của Pha 1 khi làm xong (SCR-06, 08 đến 14, 18, 21, 22). Mỗi
  * màn hình được tìm theo `data-scr` ở phần tử gốc, đợi hết trạng thái đang tải, rồi kiểm; không
  * được có vi phạm mức critical hoặc serious. Chạy trên máy chủ riêng để thấy SCR-01 trước khi thiết
  * lập lần đầu.
@@ -49,4 +49,6 @@ test('màn hình của Pha 0 và Pha 1 không có vi phạm axe mức critical, 
   await check(page, `${o}/p/A11Y/runs`, 'SCR-22'); // trạng thái rỗng
   await check(page, `${o}/p/A11Y/settings/users`, 'SCR-19');
   await check(page, `${o}/p/A11Y/settings/claude`, 'SCR-20');
+  await check(page, `${o}/p/A11Y/settings/pack`, 'SCR-21');
+  await check(page, `${o}/p/A11Y/settings/pack?tab=glossary`, 'SCR-21');
 });

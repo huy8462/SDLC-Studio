@@ -9292,6 +9292,56 @@ components:
           items:
             type: string
           description: Mã CHK bổ sung
+        title:
+          type: object
+          properties:
+            vi:
+              type: string
+            en:
+              type: string
+          description: 'Tên hiển thị theo ngôn ngữ (CR-013, SCR-21)'
+        languages:
+          type: array
+          items:
+            type: string
+            enum:
+            - vi
+            - en
+          description: 'Ngôn ngữ của template (CR-013, SCR-21)'
+        source:
+          type: string
+          description: 'Thư mục gói, tương đối với bản cài đặt, ví dụ packs/default (CR-013, SCR-21)'
+        templates:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              type:
+                type: string
+              language:
+                type: string
+            required:
+            - id
+            - type
+            - language
+          description: 'Template tài liệu của gói (CR-013, SCR-21)'
+        vagueWords:
+          type: array
+          items:
+            type: object
+            properties:
+              language:
+                type: string
+              word:
+                type: string
+              hint:
+                type: string
+            required:
+            - language
+            - word
+          description: 'Danh mục từ mơ hồ kèm gợi ý viết lại (CR-013, SCR-21)'
       required:
       - name
       - version

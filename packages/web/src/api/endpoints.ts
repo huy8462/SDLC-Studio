@@ -894,3 +894,84 @@ export function useCreateExport(id: string): UseMutationResult<ExportFile, ApiEr
 /** Đường dẫn tải tệp của một bản xuất (`downloadExport`); trình duyệt gửi cookie phiên. */
 export const exportFileUrl = (id: string, exportId: string): string =>
   `${API_BASE}${exportsPath(id)}/${enc(exportId)}/file`;
+
+export type DomainPackInfo = Schemas['DomainPackInfo'];
+export type GlossaryTerm = Schemas['GlossaryTerm'];
+
+/** Một mục cấp 2 của bản gốc trong bản dịch (`SectionTranslation` của lõi). */
+export interface SectionTranslation {
+  readonly sectionId: string;
+  readonly title: string;
+  readonly status: 'in_sync' | 'stale' | 'missing';
+}
+
+/** Gói miền của bản cài đặt (`listDomainPacks`). */
+export function useDomainPacks(): UseQueryResult<DomainPackInfo[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: ['domainPacks'],
+    queryFn: ({ signal }) => api.call('listDomainPacks', '/domain-packs', { signal }),
+  });
+}
+
+/** Bảng thuật ngữ của gói miền (`getGlossary`). */
+export function useGlossary(pack: string | undefined): UseQueryResult<GlossaryTerm[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: ['domainPacks', pack ?? '', 'glossary'],
+    enabled: pack !== undefined && pack !== '',
+    queryFn: ({ signal }) =>
+      api.call('getGlossary', `/domain-packs/${enc(pack ?? '')}/glossary`, { signal }),
+  });
+}
+
+/** Lưu ngôn ngữ giao diện của người dùng cục bộ (`setUiLanguage`). */
+export function useSetUiLanguage(): UseMutationResult<unknown, ApiError, DocLanguage> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (uiLanguage) =>
+      api.call('setUiLanguage', '/settings/ui-language', {
+        method: 'PUT',
+        body: { uiLanguage },
+      }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.session }),
+  });
+}
+
+const translationPath = (id: string, docId: string) =>
+  `/projects/${enc(id)}/documents/${enc(docId)}/translation`;
+
+/** Trạng thái dịch từng mục cấp 2 (`getTranslationStatus`). */
+export function useTranslationStatus(
+  id: string,
+  docId: string,
+  language: DocLanguage | undefined,
+): UseQueryResult<SectionTranslation[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: ['project', id, 'translation', docId, language ?? ''],
+    enabled: language !== undefined,
+    queryFn: async ({ signal }) => {
+      const r = await api.call('getTranslationStatus', translationPath(id, docId), {
+        signal,
+        query: { language },
+      });
+      return r.sections as unknown as SectionTranslation[];
+    },
+  });
+}
+
+/** Chạy tác tử dịch cho các mục chưa đồng bộ (`translateDocument`). */
+export function useTranslateDocument(
+  id: string,
+  docId: string,
+): UseMutationResult<AgentRun, ApiError, { language: DocLanguage; sections?: string[] }> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) =>
+      api.call('translateDocument', translationPath(id, docId), { method: 'POST', body }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
