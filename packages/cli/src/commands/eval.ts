@@ -1,15 +1,21 @@
 /**
  * Lệnh `sdlc eval [bộ đề] [--stage n]... [--format table|json]` (API-05; mục 5.12, 5.17 của
- * DDD-00). Pha 0 chấm phần lỗi truy vết; kết quả lưu ở `<bộ đề>/results/<runId>.yaml` kèm phiên bản
- * bản cài đặt và mã băm thư mục skill. Mã thoát theo integrations.yaml: 0 chạy xong, 2 không chạy
- * được. Không cần máy chủ web, không cần mạng.
+ * DDD-00). Chấm lỗi truy vết (giai đoạn 0), lỗi cài sẵn theo CHK của cổng (`runGate` với sổ CHK của
+ * bản cài đặt và gói miền mặc định) và CR mẫu theo BR-COR-24; kết quả lưu ở
+ * `<bộ đề>/results/<runId>.yaml` kèm phiên bản bản cài đặt và mã băm thư mục skill, bảng có cột so
+ * với lần chạy trước. Mã thoát theo integrations.yaml: 0 chạy xong, 2 không chạy được. Không cần
+ * máy chủ web, không cần mạng.
  */
-import { existsSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-import { bundledSuiteDir, runEval, type EvalRun } from '@sdlc-studio/core/eval';
+import {
+  bundledSuiteDir,
+  compareRuns,
+  listEvalRuns,
+  runEval,
+  type EvalRun,
+} from '@sdlc-studio/core/eval';
 import { systemClock } from '@sdlc-studio/core/kernel';
+import { DEFAULT_DOMAIN_PACK } from '@sdlc-studio/core/project';
+import { gateEngine, stageSkillDirs } from '@sdlc-studio/server';
 import type { Command } from 'commander';
 
 import { formatPercent, renderTable, stableJson, type CliIo } from '../output.js';
@@ -22,41 +28,45 @@ export interface EvalOptions {
   readonly stage?: readonly string[];
 }
 
-/**
- * Thư mục skill của các gói giai đoạn có trong bản cài đặt, theo tên `s<n>`. Trong repo là
- * `packages/stages/s<n>/skills`; trong gói npm đã đóng (TSK-033) là
- * `node_modules/@sdlc-studio/stage-s<n>/skills`. `packagesDir` là `packages/` hoặc
- * `node_modules/@sdlc-studio/`, tức thư mục chứa gói cli.
- */
-export function stageSkillDirs(
-  packagesDir: string = fileURLToPath(new URL('../../../', import.meta.url)),
-): Record<string, string> {
-  const stagesDir = join(packagesDir, 'stages');
-  const inRepo = existsSync(stagesDir);
-  const parent = inRepo ? stagesDir : packagesDir;
-  const out: Record<string, string> = {};
-  for (const e of readdirSync(parent, { withFileTypes: true })) {
-    const name = inRepo ? e.name : /^stage-(s\d+)$/.exec(e.name)?.[1];
-    const skills = join(parent, e.name, 'skills');
-    if (name !== undefined && e.isDirectory() && existsSync(skills)) out[name] = skills;
-  }
-  return out;
-}
+export { stageSkillDirs };
 
-/** Kết quả ở dạng bảng cho người đọc. */
-export function renderEval(run: EvalRun, file: string | undefined): string {
+const pct = (p: string | undefined): string => (p === undefined ? '' : formatPercent(p));
+
+/** Kết quả ở dạng bảng cho người đọc; `previous` là lần chạy trước để so. */
+export function renderEval(run: EvalRun, file: string | undefined, previous?: EvalRun): string {
   const head = `Bộ đề phiên bản ${run.suiteVersion}, lần chạy ${run.runId}\n\n`;
+  const diff = previous ? compareRuns(run, previous) : undefined;
   const table = renderTable(
-    ['GIAI ĐOẠN', 'LỖI CÀI SẴN', 'PHÁT HIỆN', 'TỶ LỆ', 'GHI CHÚ'],
-    run.stages.map((s) => [
-      s.stage === 0 ? '0 (lõi)' : String(s.stage),
-      String(s.seededTotal),
-      String(s.seededFound),
-      s.note !== undefined ? '' : formatPercent(s.detectionPercent),
-      s.note ?? '',
-    ]),
+    [
+      'GIAI ĐOẠN',
+      'LỖI CÀI SẴN',
+      'PHÁT HIỆN',
+      'TỶ LỆ',
+      'TÁC ĐỘNG CR',
+      'DÒNG THỪA',
+      'LẦN TRƯỚC',
+      'GHI CHÚ',
+    ],
+    run.stages.map((s) => {
+      const before = diff?.find((d) => d.stage === s.stage)?.previous;
+      return [
+        s.stage === 0 ? '0 (lõi)' : String(s.stage),
+        String(s.seededTotal),
+        String(s.seededFound),
+        pct(s.detectionPercent),
+        s.impactExpected === undefined
+          ? ''
+          : `${s.impactMatched ?? 0}/${s.impactExpected} ${pct(s.impactPercent)}`.trim(),
+        s.extraLines === undefined ? '' : String(s.extraLines),
+        before === undefined
+          ? ''
+          : [pct(before.detectionPercent), pct(before.impactPercent)].filter(Boolean).join(', '),
+        s.note ?? '',
+      ];
+    }),
   );
-  return head + table + (file ? `\nĐã lưu kết quả: ${file}\n` : '');
+  const prev = previous ? `So với lần chạy ${previous.runId}\n` : '';
+  return head + table + prev + (file ? `\nĐã lưu kết quả: ${file}\n` : '');
 }
 
 /** Chạy bộ đề và ghi kết quả; trả mã thoát. */
@@ -80,12 +90,19 @@ export async function runEvalCommand(
     }
     stages.push(n);
   }
+  const engine = await gateEngine(DEFAULT_DOMAIN_PACK);
+  if (!engine.ok) {
+    io.err(describeError(engine.error));
+    return EXIT_FAILED;
+  }
+  const before = await listEvalRuns(suitePath);
   const done = await runEval(suitePath, {
     clock: systemClock,
     appVersion,
     stages,
     skillDirs: stageSkillDirs(),
     loaders: CODE_LOADERS,
+    engine: engine.value,
   });
   if (!done.ok) {
     io.err(describeError(done.error));
@@ -94,7 +111,7 @@ export async function runEvalCommand(
   io.out(
     format === 'json'
       ? stableJson({ stages: done.value.run.stages })
-      : renderEval(done.value.run, done.value.file),
+      : renderEval(done.value.run, done.value.file, before.ok ? before.value[0] : undefined),
   );
   return EXIT_OK;
 }
@@ -108,7 +125,7 @@ export function registerEval(
 ): void {
   program
     .command('eval')
-    .description('Chạy bộ đề đánh giá; Pha 0 chấm phần lỗi truy vết cài sẵn')
+    .description('Chạy bộ đề đánh giá: lỗi cài sẵn theo giai đoạn và CR mẫu')
     .argument('[suite]', 'Đường dẫn bộ đề (thư mục có suite.yaml); bỏ trống là bộ đề đi kèm')
     .option(
       '--stage <n>',

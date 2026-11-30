@@ -20,7 +20,7 @@ Bản rút gọn của dự án mẫu; có lỗi truy vết cài sẵn để ch�
 | FR-LIB-01 | Thủ thư thêm, sửa, ẩn một đầu sách | BRQ-LIB-01 | 0 |
 | FR-LIB-02 | Học sinh mượn tối đa 3 cuốn cùng lúc | BRQ-LIB-02 | 0 |
 | FR-LIB-03 | Thủ thư ghi nhận sách được trả | BRQ-LIB-02 | 0 |
-| FR-LIB-04 | Hệ thống lập báo cáo sách quá hạn theo lớp | BRQ-LIB-03 | 0 |
+| FR-LIB-04 | Hệ thống lập nhanh báo cáo sách quá hạn theo lớp | BRQ-LIB-03 | 0 |
 | FR-LIB-02 | Học sinh gia hạn một lần, thêm 7 ngày | BRQ-LIB-02 | 0 |
 | FR-LIB-05 | Hệ thống gửi thư nhắc trước hạn trả 2 ngày | (chưa có) | 0 |
 

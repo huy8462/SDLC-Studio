@@ -6,7 +6,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 import { compileSchema, err, ok, parseYamlValue, type Result } from '../kernel/index.js';
-import type { EvalRun } from './model.js';
+import type { EvalRun, EvalStageResult } from './model.js';
 import { RESULTS_DIR, SUITE_FILE } from './suite.js';
 
 const STAGE_RESULT = {
@@ -57,4 +57,38 @@ export async function listEvalRuns(suitePath: string): Promise<Result<EvalRun[]>
     if (run.ok) runs.push(run.value);
   }
   return ok(runs.sort((a, b) => b.at.localeCompare(a.at) || b.runId.localeCompare(a.runId)));
+}
+
+/** Một lần chạy theo mã; không có: SYS-03. */
+export async function getEvalRun(suitePath: string, runId: string): Promise<Result<EvalRun>> {
+  const runs = await listEvalRuns(suitePath);
+  if (!runs.ok) return runs;
+  const run = runs.value.find((r) => r.runId === runId);
+  return run === undefined ? err('SYS-03', { evalRunId: runId }) : ok(run);
+}
+
+/** Lần chạy ngay trước `run` trong danh sách (mới nhất trước); không có thì `undefined`. */
+export function previousRun(runs: readonly EvalRun[], run: EvalRun): EvalRun | undefined {
+  return runs.find(
+    (r) => r.runId !== run.runId && (r.at < run.at || (r.at === run.at && r.runId < run.runId)),
+  );
+}
+
+/** So kết quả từng giai đoạn của hai lần chạy (FR-EVL-03). */
+export interface StageComparison {
+  readonly stage: number;
+  readonly current?: EvalStageResult;
+  readonly previous?: EvalStageResult;
+}
+
+/** Ghép kết quả theo giai đoạn của lần chạy này và lần trước, tăng dần theo giai đoạn. */
+export function compareRuns(current: EvalRun, previous: EvalRun): StageComparison[] {
+  const stages = [...new Set([...current.stages, ...previous.stages].map((s) => s.stage))].sort(
+    (a, b) => a - b,
+  );
+  return stages.map((stage) => {
+    const cur = current.stages.find((s) => s.stage === stage);
+    const prev = previous.stages.find((s) => s.stage === stage);
+    return { stage, ...(cur ? { current: cur } : {}), ...(prev ? { previous: prev } : {}) };
+  });
 }

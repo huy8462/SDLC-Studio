@@ -6557,7 +6557,9 @@ export interface operations {
     };
     getEvalRun: {
         parameters: {
-            query?: never;
+            query?: {
+                suitePath?: string;
+            };
             header?: never;
             path: {
                 evalRunId: string;
