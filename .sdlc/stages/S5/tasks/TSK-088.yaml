@@ -19,8 +19,24 @@ dependsOn:
 - TSK-056
 - TSK-081
 - TSK-087
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: 'Kiểm thử giao diện các luồng của Pha 1 với bộ nối Claude giả: nộp và ký cổng 2, CR mở lại và ký lại, xuất DOCX, chạy và dừng tác tử'
+  files:
+  - packages/web/e2e/gate.spec.ts
+  - packages/web/e2e/cr.spec.ts
+  - packages/web/e2e/export.spec.ts
+  - packages/web/e2e/run.spec.ts
+  - packages/web/e2e/fixtures.ts
+  brCodes: []
+  verify: Đạt trên Chromium trong cloud; Firefox, Edge ở CI và máy chủ sản phẩm
+- order: 2
+  action: Kiểm axe-core cho mọi màn hình mới của Pha 1
+  files:
+  - packages/web/e2e/a11y.spec.ts
+  brCodes: []
+  verify: 0 vi phạm mức nghiêm trọng và cao
+doneCriteria: Luồng nộp, ký, CR, xuất bản, tác tử chạy được trên Chromium, Firefox, Edge; 0 vi phạm WCAG 2.2 AA mức nghiêm trọng; 0 vi phạm CSP. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

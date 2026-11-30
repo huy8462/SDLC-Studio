@@ -15,8 +15,22 @@ dependsOn:
 - TSK-073
 - TSK-078
 - TSK-084
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Chạy dự án mẫu qua cổng 1 và 2 trên web (tài liệu BRD, SRS của SDLC-Studio), đo tỷ lệ qua cổng lần đầu, thời gian chờ ký, lượng sử dụng; ghi số liệu nền
+  files:
+  - tools/dev/p1-acceptance.md
+  - tools/dev/p1-baseline.md
+  brCodes: []
+  verify: Biên bản có cột kết quả cho từng tiêu chí
+- order: 2
+  action: 'Test trên máy Windows của chủ sản phẩm: build, test, `sdlc gate`, `sdlc eval`, đo NFR-09 lại'
+  files:
+  - tools/dev/p1-acceptance.md
+  - tools/dev/perf-report-p0.md
+  brCodes: []
+  verify: Mọi tiêu chí đạt hoặc có điểm mở ghi vào CR gộp của Pha 1
+doneCriteria: Biên bản đóng Pha 1 ghi kết quả tiêu chí 3 đến 6, 8 đến 10 của SRS-00 trên máy chủ sản phẩm; số liệu nền BO-02, BO-05, BO-06. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

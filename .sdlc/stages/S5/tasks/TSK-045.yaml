@@ -14,8 +14,16 @@ designRefs: []
 dependsOn:
 - TSK-044
 - TSK-043
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: '`submitToGate` bước 1 đến 5 của mục 5.4: kiểm quyền, mở giai đoạn, ERR-GAT-06, ERR-S7-10, ERR-DOC-01; tăng phiên bản; chạy CHK; ghi lần nộp `gate.submit`'
+  files:
+  - packages/core/gate/submit.ts
+  - packages/core/gate/submit.test.ts
+  brCodes:
+  - BR-COR-25
+  verify: 'Lần nộp có CHK Chặn không đạt ghi `result: fail`; tài liệu Đã ký nộp lại không có CR trả ERR-DOC-01'
+doneCriteria: 'Nộp bộ SRS vào cổng 2: CHK chặn khi có vi phạm, phiên bản tăng đúng, lần nộp ghi vào `.sdlc/gates/G2`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
 status: new
 returnCount: 0

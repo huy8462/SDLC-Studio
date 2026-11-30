@@ -13,8 +13,17 @@ designRefs:
 - SCR-06
 dependsOn:
 - TSK-048
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: 'SCR-06 ở `/p/:projectId/stage/:n`: trạng thái cổng, tài liệu đầu vào Đã ký, tài liệu của giai đoạn kèm trạng thái tính, nút nộp vào cổng, lần chạy đang chạy'
+  files:
+  - packages/web/src/screens/StageWorkspace.tsx
+  - packages/web/src/screens/StageWorkspace.test.tsx
+  - packages/web/src/main.tsx
+  - packages/web/src/api/endpoints.ts
+  brCodes: []
+  verify: Test giao diện đạt; giai đoạn Chưa mở hiện lý do
+doneCriteria: SCR-06 khớp prototype, đủ bốn trạng thái; nút nộp bật tắt theo trạng thái cổng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

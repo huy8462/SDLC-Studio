@@ -12,8 +12,24 @@ designRefs: []
 dependsOn:
 - TSK-042
 - TSK-038
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: CHK-COR-01 đến 04 bọc kiểm tra truy vết theo phạm vi `docs(g)` và `layers` của gói giai đoạn; CHK-COR-05 so với template của gói miền
+  files:
+  - packages/core/gate/checks/cor-trace.ts
+  - packages/core/gate/checks/cor-template.ts
+  - packages/core/gate/checks/cor.test.ts
+  brCodes: []
+  verify: Mỗi CHK một trường hợp đạt, một trường hợp không đạt
+- order: 2
+  action: CHK-COR-06 (cặp ngôn ngữ), 07 (Open item), 08 (bảng ghi nhận thay đổi), 09 (từ mơ hồ, Chặn ở cổng 2), 10 (từ không dùng), 11 (thống kê điểm mở)
+  files:
+  - packages/core/gate/checks/cor-doc.ts
+  - packages/core/gate/checks/cor-words.ts
+  - packages/core/gate/checks/cor-doc.test.ts
+  brCodes: []
+  verify: CHK-COR-09 là Chặn ở cổng 2, Gắn cờ ở cổng khác
+doneCriteria: 11 CHK-COR chạy trên repo SDLC-Studio, mỗi CHK có test đạt và test không đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

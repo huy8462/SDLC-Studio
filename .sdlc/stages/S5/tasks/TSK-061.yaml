@@ -13,8 +13,15 @@ designRefs: []
 dependsOn:
 - TSK-059
 - TSK-038
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: 'Bộ sinh XLSX bằng `exceljs`: bảng đặc tả theo loại mã, ma trận truy vết; mỗi bảng một trang tính'
+  files:
+  - packages/core/publish/xlsx.ts
+  - packages/core/publish/xlsx.test.ts
+  brCodes: []
+  verify: Đọc lại tệp XLSX ra đúng số dòng và cột
+doneCriteria: Bảng FR của SRS-00 và ma trận truy vết xuất ra XLSX, HTML; dòng đầu cố định. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

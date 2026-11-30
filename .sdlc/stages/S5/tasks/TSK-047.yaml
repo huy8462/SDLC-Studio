@@ -11,8 +11,17 @@ defCodes: []
 designRefs: []
 dependsOn:
 - TSK-046
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: '`firstPassRate`, `gateReport`; `projectOverview` và `listProjects` lấy `gateStatus` thật thay cho Chưa mở'
+  files:
+  - packages/core/report/gates.ts
+  - packages/core/report/gates.test.ts
+  - packages/core/report/overview.ts
+  brCodes:
+  - BR-COR-23
+  verify: truncate1(6, 8) = 75,0; dự án mới có cổng 1 Đang soạn, cổng 2 đến 8 Chưa mở
+doneCriteria: Tổng quan dự án hiện trạng thái cổng thật; tỷ lệ qua cổng lần đầu đúng ví dụ 75,0 của SRS. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

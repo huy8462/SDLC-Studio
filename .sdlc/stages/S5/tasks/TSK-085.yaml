@@ -30,8 +30,15 @@ dependsOn:
 - TSK-083
 - TSK-071
 - TSK-058
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Điểm cuối của gói giai đoạn 2 với tiền tố `/projects/{projectId}/s2/`; `createCrFromReviewLine` gọi CMP-10; `renderDiagram` gọi CMP-19
+  files:
+  - packages/stages/s2/src/routes.ts
+  - packages/server/src/routes/s2.test.ts
+  brCodes: []
+  verify: Test hợp đồng đạt
+doneCriteria: 10 điểm cuối giai đoạn 2 đạt test hợp đồng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

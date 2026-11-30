@@ -17,8 +17,25 @@ defCodes: []
 designRefs: []
 dependsOn:
 - TSK-045
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: '`recordReview`, `resolveFlag` (ERR-GAT-05), `approveSubmission` theo 7 bước, cờ `authorIsSigner`; ghi hồ sơ `gate.sign` kèm dòng lưu vết'
+  files:
+  - packages/core/gate/sign.ts
+  - packages/core/gate/sign.test.ts
+  brCodes:
+  - BR-COR-26
+  verify: Thiếu vai trò ký thì cổng chưa Đã ký; đủ thì Đã ký; ký lại cùng vai trò trả hồ sơ cũ
+- order: 2
+  action: '`returnSubmission` (ERR-GAT-03), `listSignoffs` kèm hiệu lực; không có hàm sửa hay xóa hồ sơ ký'
+  files:
+  - packages/core/gate/sign.ts
+  - packages/core/gate/history.ts
+  - packages/core/gate/history.test.ts
+  brCodes:
+  - BR-COR-04
+  verify: Sửa tệp nguồn sau khi ký làm hồ sơ hết hiệu lực; lần nộp mới đủ chữ ký làm hồ sơ cũ bị thay thế
+doneCriteria: Ký, trả lại, xử lý điểm gắn cờ đúng 7 bước kiểm của mục 5.4; hồ sơ ký nằm trong repo; lịch sử ký có hiệu lực tính. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

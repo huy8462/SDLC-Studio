@@ -16,8 +16,19 @@ designRefs: []
 dependsOn:
 - TSK-054
 - TSK-077
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Skill hỏi làm rõ, nghiên cứu thị trường (nguồn bắt buộc, gọi API-06), soạn BRD theo mục, business case; `AgentDefinition` kèm thư mục được ghi
+  files:
+  - packages/stages/s1/skills/clarify/SKILL.md
+  - packages/stages/s1/skills/research/SKILL.md
+  - packages/stages/s1/skills/compose/SKILL.md
+  - packages/stages/s1/skills/review/SKILL.md
+  - packages/stages/s1/src/agents.ts
+  - packages/stages/s1/skills/skills.test.ts
+  brCodes: []
+  verify: Test quét chuỗi `claude-` và `api key` đạt; ghi lượng sử dụng lần chạy đầu
+doneCriteria: Ba skill giai đoạn 1 không chứa tên mô hình; chạy thử bằng thuê bao trên dự án mẫu cho ra BRD qua CHK. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

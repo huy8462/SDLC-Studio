@@ -14,8 +14,18 @@ designRefs:
 - RunEvent
 - AgentModelConfig
 dependsOn: []
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Kiểu và lược đồ `AgentRun`, `RunUnit`, `RunEvent`, `AgentModelConfig`; ghi `.sdlc/runs/<năm>/<runId>.yaml`; mã `runId` theo mẫu
+  files:
+  - packages/core/agent/model.ts
+  - packages/core/agent/store.ts
+  - packages/core/agent/store.test.ts
+  - packages/core/agent/index.ts
+  - packages/core/package.json
+  brCodes: []
+  verify: Test so lược đồ đạt; khởi động lại đóng bản ghi mồ côi với SYS-01
+doneCriteria: Bản ghi lần chạy ghi hai lần (bắt đầu, kết thúc), đọc lại đúng; bản ghi `running` mồ côi được đóng lúc khởi động. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

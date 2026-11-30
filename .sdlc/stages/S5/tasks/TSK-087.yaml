@@ -22,8 +22,26 @@ designRefs:
 dependsOn:
 - TSK-085
 - TSK-050
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: SCR-33 Bảng FR, BR, NFR; SCR-34 Màn hình và wireframe; SCR-35 Bảng API và mã lỗi
+  files:
+  - packages/web/src/screens/s2/SpecTables.tsx
+  - packages/web/src/screens/s2/Screens.tsx
+  - packages/web/src/screens/s2/Apis.tsx
+  - packages/web/src/screens/s2/s2b.test.tsx
+  brCodes: []
+  verify: Test giao diện đạt
+- order: 2
+  action: SCR-36 Sơ đồ (vẽ lại qua CMP-19), SCR-37 Từ mơ hồ và ví dụ số (quét lại, tính lại)
+  files:
+  - packages/web/src/screens/s2/Diagrams.tsx
+  - packages/web/src/screens/s2/Quality.tsx
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  brCodes: []
+  verify: Test giao diện đạt
+doneCriteria: Năm màn hình giai đoạn 2 khớp prototype, đủ bốn trạng thái. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

@@ -15,8 +15,16 @@ designRefs:
 dependsOn:
 - TSK-054
 - TSK-045
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: 'Định nghĩa tác tử `review` dùng chung: đầu vào chỉ là tệp của `docs(g)` tại commit lần nộp, skill review, danh sách CHK Gắn cờ; đọc `review.json`, kiểm lược đồ `Flag[]`, gọi `recordReview`; `runReview`, `getReview`'
+  files:
+  - packages/core/gate/review.ts
+  - packages/core/gate/review.test.ts
+  - packages/core/agent/definition.ts
+  brCodes: []
+  verify: Tác tử review ghi tệp khác `review.json` thì đơn vị bị loại; lần chạy lỗi để cổng ở Đang soạn
+doneCriteria: Nộp đạt CHK thì tác tử review chạy phiên riêng, chỉ ghi `review.json`; điểm gắn cờ vào `<seq>.review.yaml`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

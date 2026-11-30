@@ -17,8 +17,24 @@ designRefs: []
 dependsOn:
 - TSK-069
 - TSK-046
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: '`crStatus` theo mục 4.5; `approveCr` (ERR-GAT-05) ghi `reopenedGates`; `rejectCr` (ERR-CHG-03); `openCrs(g)` nối vào trạng thái tài liệu, cổng'
+  files:
+  - packages/core/change/flow.ts
+  - packages/core/change/flow.test.ts
+  - packages/core/gate/state.ts
+  brCodes: []
+  verify: Cổng Đã ký chuyển Mở lại khi CR duyệt; tài liệu thành Cần cập nhật
+- order: 2
+  action: '`saveSection` thêm `Sdlc-Cr` và ERR-DOC-03 kèm xác nhận; lần nộp ghi `crCodes`, dòng bảng ghi nhận thay đổi có mã CR; ERR-GAT-06 khi cổng phía trước Mở lại'
+  files:
+  - packages/core/docstore/save.ts
+  - packages/core/gate/submit.ts
+  - packages/core/change/flow.test.ts
+  brCodes: []
+  verify: Ký lại đủ chữ ký làm CR Đã đóng
+doneCriteria: 'Luồng CR đầy đủ trên repo tạm: tạo, duyệt, cổng Mở lại, ký lại, CR Đã đóng; từ chối có lý do. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
 status: new
 returnCount: 0

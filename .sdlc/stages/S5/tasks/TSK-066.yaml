@@ -20,8 +20,16 @@ designRefs:
 - translateDocument
 dependsOn:
 - TSK-065
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Thêm `setUiLanguage`, `listDomainPacks`, `getGlossary`, `getTranslationStatus`, `translateDocument`
+  files:
+  - packages/server/src/routes/locale.ts
+  - packages/server/src/routes/locale.test.ts
+  - packages/server/src/routes/index.ts
+  brCodes: []
+  verify: Test hợp đồng đạt
+doneCriteria: Năm điểm cuối đạt test hợp đồng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

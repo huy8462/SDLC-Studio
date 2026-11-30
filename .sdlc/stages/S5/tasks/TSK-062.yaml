@@ -19,8 +19,16 @@ designRefs:
 dependsOn:
 - TSK-060
 - TSK-061
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Thêm `createExport`, `listExports`, `downloadExport`; bản xuất nằm ở `<thư mục dữ liệu>/exports/<projectId>/`
+  files:
+  - packages/server/src/routes/exports.ts
+  - packages/server/src/routes/exports.test.ts
+  - packages/core/publish/exports.ts
+  brCodes: []
+  verify: Test hợp đồng đạt; tiêu đề tải tệp đúng kiểu
+doneCriteria: Ba điểm cuối xuất bản đạt test hợp đồng; tải được tệp. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

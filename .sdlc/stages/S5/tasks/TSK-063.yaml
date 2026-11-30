@@ -13,8 +13,18 @@ designRefs:
 - SCR-09
 dependsOn:
 - TSK-062
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: 'SCR-09 Xuất bản: chọn loại, định dạng, ngôn ngữ; danh sách bản xuất và nút tải'
+  files:
+  - packages/web/src/screens/Export.tsx
+  - packages/web/src/screens/Export.test.tsx
+  - packages/web/src/main.tsx
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  brCodes: []
+  verify: Test giao diện đạt
+doneCriteria: SCR-09 khớp prototype, đủ bốn trạng thái. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

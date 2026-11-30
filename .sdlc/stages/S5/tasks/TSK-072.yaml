@@ -15,8 +15,19 @@ designRefs:
 - SCR-16
 dependsOn:
 - TSK-071
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: 'SCR-15 Danh sách CR lọc theo trạng thái; SCR-16 Chi tiết CR: mã bị đổi, danh sách tác động sửa được kèm lý do, duyệt, từ chối, tiến độ ký lại'
+  files:
+  - packages/web/src/screens/CrList.tsx
+  - packages/web/src/screens/CrDetail.tsx
+  - packages/web/src/screens/CrDetail.test.tsx
+  - packages/web/src/main.tsx
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  brCodes: []
+  verify: Test giao diện đạt
+doneCriteria: SCR-15, SCR-16 khớp prototype, đủ bốn trạng thái. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

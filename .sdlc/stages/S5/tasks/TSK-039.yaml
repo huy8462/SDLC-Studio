@@ -15,8 +15,16 @@ designRefs:
 - searchCodes
 dependsOn:
 - TSK-038
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Thêm `getTraceMatrix`, `getCodeNeighbors`, `searchCodes` vào nhóm truy vết, dùng chỉ mục nhớ theo commit
+  files:
+  - packages/server/src/routes/trace.ts
+  - packages/core/project/documents.ts
+  - packages/server/src/routes/trace.test.ts
+  brCodes: []
+  verify: Test hợp đồng đạt; mã không có trả SYS-03
+doneCriteria: Ba điểm cuối truy vết trả đúng lược đồ; test hợp đồng đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

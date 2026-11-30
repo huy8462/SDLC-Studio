@@ -12,8 +12,23 @@ designRefs:
 - API-04
 dependsOn:
 - TSK-045
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Lệnh `sdlc gate <n> [repo] [--format]` gọi `runGate` trên đầu nhánh; `sdlc collect <n>` chạy bước thu thập; mã thoát 0, 1, 2
+  files:
+  - packages/cli/src/commands/gate.ts
+  - packages/cli/src/commands/collect.ts
+  - packages/cli/src/commands/gate.test.ts
+  - packages/cli/src/main.ts
+  brCodes: []
+  verify: Chạy trên repo không đăng ký, không cần config.yaml; git status sạch sau lệnh
+- order: 2
+  action: Thêm bước `sdlc gate 2` vào CI của repo SDLC-Studio
+  files:
+  - .github/workflows/ci.yml
+  brCodes: []
+  verify: CI chạy lệnh và báo kết quả
+doneCriteria: '`sdlc gate 2` chạy trên repo SDLC-Studio, in kết quả CHK, mã thoát theo integrations.yaml, không ghi gì vào repo. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
 status: new
 returnCount: 0

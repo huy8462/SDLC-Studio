@@ -22,8 +22,17 @@ designRefs:
 - saveAgentModels
 dependsOn:
 - TSK-054
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Thêm `startRun`, `listRuns`, `getRun`, `stopRun`, `saveAgentModels`; `streamRunEvents` là luồng SSE có phát lại từ bộ đệm
+  files:
+  - packages/server/src/routes/runs.ts
+  - packages/server/src/routes/runs.test.ts
+  - packages/server/src/app.ts
+  - packages/server/src/routes/index.ts
+  brCodes: []
+  verify: Test hợp đồng đạt; ngắt kết nối rồi nối lại không mất sự kiện
+doneCriteria: Sáu điểm cuối tác tử đạt test hợp đồng; luồng SSE phát lại từ `Last-Event-ID`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

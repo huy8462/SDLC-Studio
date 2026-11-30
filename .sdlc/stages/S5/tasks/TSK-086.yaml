@@ -17,8 +17,19 @@ designRefs:
 dependsOn:
 - TSK-085
 - TSK-050
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: SCR-31 Đánh giá BRD và hỏi đáp (tạo CR từ một dòng), SCR-32 Phạm vi và danh sách chức năng (duyệt danh sách)
+  files:
+  - packages/web/src/screens/s2/BrdReview.tsx
+  - packages/web/src/screens/s2/Functions.tsx
+  - packages/web/src/screens/s2/s2a.test.tsx
+  - packages/web/src/main.tsx
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  brCodes: []
+  verify: Test giao diện đạt
+doneCriteria: SCR-31, SCR-32 khớp prototype, đủ bốn trạng thái. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

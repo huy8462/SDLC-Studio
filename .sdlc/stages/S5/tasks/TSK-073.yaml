@@ -16,8 +16,19 @@ designRefs:
 dependsOn:
 - TSK-049
 - TSK-069
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: '`runEval` chạy `runGate` cho từng giai đoạn có CHK; CR mẫu chấm theo BR-COR-24; lưu `results/<runId>.yaml`, so với lần trước; `startEvalRun`, `getEvalRun`'
+  files:
+  - packages/core/eval/run.ts
+  - packages/core/eval/impact.ts
+  - packages/core/eval/run.test.ts
+  - packages/server/src/routes/eval.ts
+  - evals/sdlc-core/sample-project/expected.yaml
+  brCodes:
+  - BR-COR-24
+  verify: truncate1(11, 12) = 91,6; bộ đề đi kèm báo đúng lỗi cài sẵn
+doneCriteria: '`sdlc eval` chấm theo `runGate` và CR mẫu; ví dụ 91,6 và 2 dòng thừa của SRS đúng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
 status: new
 returnCount: 0

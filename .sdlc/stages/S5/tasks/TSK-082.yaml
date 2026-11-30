@@ -16,8 +16,16 @@ designRefs:
 - NumericExample
 - VagueWordHit
 dependsOn: []
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Kiểu, lược đồ, đọc ghi `BrdReviewLine`, `FunctionItem`, `FunctionListApproval`, `NumericExample`, `VagueWordHit` theo DDD-02
+  files:
+  - packages/stages/s2/src/model.ts
+  - packages/stages/s2/src/store.ts
+  - packages/stages/s2/src/store.test.ts
+  brCodes: []
+  verify: Test so lược đồ đạt
+doneCriteria: Hồ sơ giai đoạn 2 đọc ghi được; lược đồ khớp openapi.yaml. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

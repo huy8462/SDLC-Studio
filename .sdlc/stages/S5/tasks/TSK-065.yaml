@@ -12,8 +12,16 @@ designRefs: []
 dependsOn:
 - TSK-064
 - TSK-054
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: 'Định nghĩa tác tử `translate`: bảng thuật ngữ là tệp đầu vào bắt buộc; đơn vị là mục; sau commit cập nhật `sourceHashes`; skill giữ nguyên mã, chỉ thị, khối sơ đồ'
+  files:
+  - packages/core/i18n/translate.ts
+  - packages/core/i18n/translate.test.ts
+  - packages/core/i18n/skills/translate/SKILL.md
+  brCodes: []
+  verify: Đầu vào phiên luôn có glossary.yaml
+doneCriteria: Tác tử dịch (giả lập trong test) dịch mục stale, cập nhật `sourceHashes` trong cùng commit của đơn vị. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

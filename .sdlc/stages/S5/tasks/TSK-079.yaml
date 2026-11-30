@@ -32,8 +32,16 @@ designRefs:
 - splitBrd
 dependsOn:
 - TSK-077
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Điểm cuối của gói giai đoạn 1 với tiền tố `/projects/{projectId}/s1/`, đăng ký qua `routes` của `StagePack`
+  files:
+  - packages/stages/s1/src/routes.ts
+  - packages/server/src/routes/stages.ts
+  - packages/server/src/routes/s1.test.ts
+  brCodes: []
+  verify: Test hợp đồng đạt
+doneCriteria: 11 điểm cuối giai đoạn 1 đạt test hợp đồng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

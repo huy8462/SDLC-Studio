@@ -21,8 +21,26 @@ designRefs: []
 dependsOn:
 - TSK-082
 - TSK-042
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Quy tắc FR, BR, NFR, SCR, API, ERR; khai báo và tính lại ví dụ số; vị trí quét từ mơ hồ
+  files:
+  - packages/stages/s2/src/rules.ts
+  - packages/stages/s2/src/examples.ts
+  - packages/stages/s2/src/rules.test.ts
+  brCodes:
+  - BR-S2-21
+  - BR-S2-23
+  verify: Mỗi ví dụ số của SRS-02 là một test
+- order: 2
+  action: 11 CHK-S2 đăng ký vào cổng 2; `StagePack` của giai đoạn 2 (loại tài liệu SRS, tầng FR, NFR, BR, UC, SCR, API)
+  files:
+  - packages/stages/s2/src/checks.ts
+  - packages/stages/s2/src/checks.test.ts
+  - packages/stages/s2/src/pack.ts
+  brCodes: []
+  verify: '`sdlc gate 2` trên repo SDLC-Studio chạy đủ CHK-COR và CHK-S2'
+doneCriteria: 11 CHK-S2 chạy trên bộ SRS của SDLC-Studio; tính lại ví dụ số và quét từ mơ hồ đúng ví dụ của SRS-02. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0
