@@ -1081,3 +1081,25 @@ pre.src {
   color: var(--color-dimmed);
   font-size: var(--font-size-xs);
 }
+/* SCR-15, SCR-16: dòng tác động đã bỏ, văn bản nhiều dòng, hàng thêm dòng canh đáy. */
+.strike {
+  text-decoration: line-through;
+  color: var(--color-gray-7);
+}
+.pre {
+  white-space: pre-wrap;
+}
+.row.bottom {
+  align-items: flex-end;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

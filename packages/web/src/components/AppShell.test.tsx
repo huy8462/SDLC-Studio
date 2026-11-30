@@ -66,6 +66,7 @@ describe('khung trang', () => {
     const hrefs = [...document.querySelectorAll('nav a')].map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual([
       '/p/SDLC-STUDIO',
+      '/p/SDLC-STUDIO/cr',
       '/p/SDLC-STUDIO/export',
       '/p/SDLC-STUDIO/trace/matrix',
       '/p/SDLC-STUDIO/trace/codes',

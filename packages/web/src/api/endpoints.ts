@@ -414,6 +414,8 @@ export interface SaveSectionVars {
   readonly content: string;
   readonly baseHash: string;
   readonly language: DocLanguage;
+  /** Xác nhận lưu vào tài liệu đã ký khi không có CR được duyệt (ERR-DOC-03 kèm `confirmable`). */
+  readonly confirmUnsigned?: boolean;
 }
 
 /** Lưu một mục (`saveSection`). */
@@ -423,11 +425,14 @@ export function useSaveSection(
   const api = useApi();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ docId, sectionId, content, baseHash, language }) =>
+    mutationFn: ({ docId, sectionId, content, baseHash, language, confirmUnsigned }) =>
       api.call(
         'saveSection',
         `/projects/${enc(id)}/documents/${enc(docId)}/sections/${enc(sectionId)}`,
-        { method: 'PUT', body: { content, baseHash, language } },
+        {
+          method: 'PUT',
+          body: { content, baseHash, language, ...(confirmUnsigned ? { confirmUnsigned } : {}) },
+        },
       ),
     onSuccess: () => invalidateDocs(qc, id),
   });
@@ -972,6 +977,110 @@ export function useTranslateDocument(
   return useMutation({
     mutationFn: (body) =>
       api.call('translateDocument', translationPath(id, docId), { method: 'POST', body }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+export type Cr = Schemas['Cr'];
+export type CrStatus = Cr['status'];
+export type ImpactLine = Schemas['ImpactLine'];
+
+const crsPath = (id: string) => `/projects/${enc(id)}/crs`;
+const crPath = (id: string, code: string) => `${crsPath(id)}/${enc(code)}`;
+export const crKeys = {
+  list: (id: string) => ['project', id, 'crs'] as const,
+  one: (id: string, code: string) => ['project', id, 'crs', code] as const,
+};
+
+/** Mọi CR của dự án, mới nhất trước (`listCrs`); màn hình tự lọc theo trạng thái để đếm từng thẻ. */
+export function useCrs(id: string): UseQueryResult<Cr[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: crKeys.list(id),
+    queryFn: ({ signal }) => api.call('listCrs', crsPath(id), { signal }),
+  });
+}
+
+/** Chi tiết CR (`getCr`). */
+export function useCr(id: string, code: string | undefined): UseQueryResult<Cr, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: crKeys.one(id, code ?? ''),
+    enabled: code !== undefined && code !== '',
+    queryFn: ({ signal }) => api.call('getCr', crPath(id, code ?? ''), { signal }),
+  });
+}
+
+/**
+ * Danh sách tác động tính từ các mã bị thay đổi, chưa lưu (`previewImpact`). Lệnh POST này không
+ * ghi gì nên được dùng như một truy vấn: đổi tập mã thì tính lại.
+ */
+export function usePreviewImpact(
+  id: string,
+  changedCodes: readonly string[],
+): UseQueryResult<ImpactLine[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: ['project', id, 'impactPreview', changedCodes.join(',')],
+    enabled: changedCodes.length > 0,
+    retry: false,
+    queryFn: async ({ signal }) => {
+      const r = await api.call('previewImpact', `${crsPath(id)}/impact-preview`, {
+        method: 'POST',
+        body: { changedCodes: [...changedCodes] },
+        signal,
+      });
+      return r.impact;
+    },
+  });
+}
+
+export type CreateCrBody = Body<'createCr'>;
+
+/** Tạo CR (`createCr`). */
+export function useCreateCr(id: string): UseMutationResult<Cr, ApiError, CreateCrBody> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) => api.call('createCr', crsPath(id), { method: 'POST', body }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+/** Thêm hoặc bớt dòng tác động khi CR còn Mới (`editImpact`). */
+export function useEditImpact(
+  id: string,
+  code: string,
+): UseMutationResult<Cr, ApiError, readonly ImpactLine[]> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (impact) =>
+      api.call('editImpact', `${crPath(id, code)}/impact`, {
+        method: 'PUT',
+        body: { impact: [...impact] },
+      }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+/** Duyệt CR: các cổng trong danh sách tác động chuyển sang Mở lại (`approveCr`). */
+export function useApproveCr(id: string, code: string): UseMutationResult<Cr, ApiError, void> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.call('approveCr', `${crPath(id, code)}/approve`, { method: 'POST' }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+/** Từ chối CR kèm lý do (`rejectCr`). */
+export function useRejectCr(id: string, code: string): UseMutationResult<Cr, ApiError, string> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (reason) =>
+      api.call('rejectCr', `${crPath(id, code)}/reject`, { method: 'POST', body: { reason } }),
     onSuccess: () => invalidateDocs(qc, id),
   });
 }

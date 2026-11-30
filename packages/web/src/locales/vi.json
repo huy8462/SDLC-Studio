@@ -29,7 +29,8 @@
     "gateReport": "Báo cáo cổng",
     "runs": "Tiến độ tác tử",
     "export": "Xuất bản",
-    "packs": "Gói miền"
+    "packs": "Gói miền",
+    "crs": "Yêu cầu thay đổi"
   },
   "state": {
     "loading": "Đang tải dữ liệu",
@@ -137,6 +138,18 @@
     "ERR-PUB-02": {
       "message": "Xuất bản không thành công",
       "action": "Thử lại; xem nhật ký"
+    },
+    "ERR-CHG-01": {
+      "message": "Cần chọn ít nhất một mã hợp lệ",
+      "action": "Chọn mã"
+    },
+    "ERR-CHG-02": {
+      "message": "Cần nhập lý do",
+      "action": "Nhập lý do"
+    },
+    "ERR-CHG-03": {
+      "message": "Cần nhập lý do từ chối",
+      "action": "Nhập lý do"
     }
   },
   "lang": {
@@ -396,7 +409,11 @@
     "translationBehind": "chưa cập nhật",
     "sectionBehind": "Mục này chưa cập nhật theo bản gốc",
     "retranslate": "Dịch lại bằng tác tử",
-    "translateTo": "Dịch sang {{lang}} bằng tác tử"
+    "translateTo": "Dịch sang {{lang}} bằng tác tử",
+    "unsignedTitle": "Tài liệu này đã ký và chưa có CR được duyệt",
+    "unsignedBody": "Nếu vẫn lưu, cổng của tài liệu mất chữ ký và phải nộp, ký lại. Nên tạo CR để hệ thống tìm các tài liệu và cổng bị tác động.",
+    "saveAnyway": "Vẫn lưu",
+    "createCr": "Tạo CR"
   },
   "violation": {
     "bad_format": "Mã sai định dạng",
@@ -526,7 +543,9 @@
     "colWhere": "Tài liệu",
     "where": "{{docId}} · mục {{section}}",
     "emptyTitle": "Không tìm thấy mã",
-    "emptyBody": "Không có mã nào khớp trong dự án. Kiểm tra lại định dạng, ví dụ FR-PRJ-01 hoặc SCR-03."
+    "emptyBody": "Không có mã nào khớp trong dự án. Kiểm tra lại định dạng, ví dụ FR-PRJ-01 hoặc SCR-03.",
+    "createCr": "Tạo CR từ mã này",
+    "relatedCrs": "CR liên quan"
   },
   "codeKind": {
     "BO": "Mục tiêu kinh doanh",
@@ -839,5 +858,88 @@
     "emptyBody": "Gói miền cung cấp template, bảng thuật ngữ và kiểm tra bổ sung. Cài gói miền bằng dòng lệnh.",
     "missingTitle": "Không tìm thấy gói miền {{name}}",
     "missingBody": "Gói miền của dự án không có trong bản cài đặt. Cài lại gói hoặc kiểm tra cấu hình dự án."
+  },
+  "cr": {
+    "listTitle": "Danh sách CR",
+    "listSub": "CR là cách duy nhất để sửa tài liệu đã ký mà không làm mất chữ ký ngoài ý muốn.",
+    "create": "Tạo CR",
+    "filter": "Lọc theo trạng thái",
+    "all": "Tất cả",
+    "status": {
+      "new": "Mới",
+      "approved": "Đã duyệt",
+      "in_progress": "Đang thực hiện",
+      "closed": "Đã đóng",
+      "rejected": "Bị từ chối"
+    },
+    "caption": "Hiện {{n}} trên {{total}} CR",
+    "colCode": "Mã",
+    "colTitle": "Tiêu đề",
+    "changedCodes": "Mã bị thay đổi",
+    "colStatus": "Trạng thái",
+    "colReopened": "Cổng mở lại",
+    "colCreatedBy": "Người tạo",
+    "colCreatedAt": "Ngày tạo",
+    "emptyTitle": "Chưa có yêu cầu thay đổi nào",
+    "emptyBody": "Tạo CR khi cần sửa một tài liệu đã ký. Hệ thống tự tìm các tài liệu và cổng bị tác động.",
+    "new": "CR mới",
+    "createTitle": "Tạo CR",
+    "createSub": "Chọn mã bị thay đổi; hệ thống tìm tài liệu và cổng bị tác động theo truy vết.",
+    "detailTitle": "Chi tiết CR",
+    "detailSub": "{{code}} · tạo bởi {{by}} lúc {{at}}",
+    "back": "Về danh sách CR",
+    "content": "Nội dung thay đổi",
+    "description": "Mô tả thay đổi",
+    "descriptionHint": "10 đến 5.000 ký tự.",
+    "changedCodesHint": "Ít nhất 1 mã còn hiệu lực.",
+    "codePlaceholder": "Tìm theo mã",
+    "impact": "Danh sách tác động",
+    "colItem": "Đối tượng tác động",
+    "colKind": "Loại",
+    "colWhy": "Vì sao bị tác động",
+    "colActions": "Thao tác",
+    "kindDoc": "Tài liệu",
+    "kindRecord": "Hồ sơ",
+    "kindGate": "Cổng",
+    "whyChanged": "Khai báo {{code}}",
+    "whyTraced": "Truy vết tới {{code}}",
+    "whyGate": "{{docs}} thuộc cổng {{n}}",
+    "manualAdd": "Thêm tay",
+    "manualRemove": "Đã bỏ",
+    "needsUpdate": "Cần cập nhật",
+    "openDoc": "Mở tài liệu",
+    "openStage": "Mở giai đoạn",
+    "removeLine": "Bỏ dòng",
+    "keepLine": "Giữ lại",
+    "reasonFirst": "Nhập lý do trước",
+    "lineReason": "Lý do thêm hoặc bớt dòng tác động",
+    "lineReasonHint": "Bắt buộc với dòng sửa tay: 5 đến 500 ký tự.",
+    "addDoc": "Tài liệu cần thêm",
+    "addCode": "Mã trong tài liệu (không bắt buộc)",
+    "codeInvalid": "Mã không đúng định dạng",
+    "addLine": "Thêm dòng",
+    "noImpactTitle": "CR chưa có dòng tác động",
+    "noImpactBody": "Chọn ít nhất một mã bị thay đổi để hệ thống tìm tài liệu và cổng bị tác động.",
+    "saveImpact": "Lưu danh sách tác động",
+    "saveFirst": "Lưu danh sách tác động trước khi duyệt hoặc từ chối.",
+    "decision": "Quyết định",
+    "createHint": "CR mới chờ người giữ vai trò ký của cổng bị tác động duyệt. Khi duyệt, các cổng đã ký trong danh sách tác động chuyển sang Mở lại.",
+    "approver": "Người duyệt",
+    "approvedAt": "Thời điểm duyệt",
+    "rejecter": "Người từ chối",
+    "rejectedAt": "Thời điểm từ chối",
+    "noneReopened": "Không có cổng nào đã ký",
+    "rejectReason": "Lý do từ chối",
+    "rejectReasonHint": "Bắt buộc khi từ chối: 10 đến 2.000 ký tự.",
+    "approve": "Duyệt",
+    "reject": "Từ chối",
+    "progress": "Tiến trình CR",
+    "stepCreate": "Tạo CR",
+    "stepApprove": "Duyệt",
+    "stepReject": "Từ chối",
+    "stepReopen": "Cổng {{n}} chuyển sang Mở lại",
+    "stepResigned": "Cổng {{n}} đã ký lại",
+    "stepWait": "Chờ: cổng {{n}} về Đã ký để đóng CR",
+    "stepClosed": "Đóng CR"
   }
 }

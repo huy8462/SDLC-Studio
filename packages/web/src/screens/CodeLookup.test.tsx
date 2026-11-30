@@ -83,4 +83,32 @@ describe('SCR-14 Tra cứu theo mã (FR-TRC-07)', () => {
     });
     await waitFor(() => expect(state()).toBe('error'));
   });
+
+  it('nút Tạo CR từ mã này và bảng CR liên quan (TSK-072)', async () => {
+    const cr = (code: string, changedCodes: string[], status: string) => ({
+      code,
+      title: `Tiêu đề ${code}`,
+      description: 'Mô tả đủ dài.',
+      changedCodes,
+      createdBy: 'minh-an',
+      createdAt: '2026-11-28T14:05:00Z',
+      impact: [],
+      systemImpact: [],
+      status,
+    });
+    open('/p/SDLC-STUDIO/trace/codes/FR-PRJ-01', {
+      'GET /projects/SDLC-STUDIO/crs': {
+        status: 200,
+        body: [cr('CR-02', ['FR-PRJ-01'], 'new'), cr('CR-01', ['FR-DOC-07'], 'closed')],
+      },
+    });
+    await waitFor(() => expect(state()).toBe('default'));
+    expect(screen.getByRole('link', { name: 'Tạo CR từ mã này' }).getAttribute('href')).toBe(
+      '/p/SDLC-STUDIO/cr/new?code=FR-PRJ-01',
+    );
+    const related = await screen.findByTestId('related-crs');
+    expect(related.textContent).toContain('CR-02');
+    expect(related.textContent).toContain('Mới');
+    expect(related.textContent).not.toContain('CR-01');
+  });
 });

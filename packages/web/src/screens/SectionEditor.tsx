@@ -3,11 +3,16 @@
  * trước, nút Lưu gửi `baseHash` là mã băm của mục lúc mở. Máy chủ trả 409 ERR-DOC-02 khi mục đã đổi:
  * nội dung đang gõ được giữ nguyên và thông báo hiện ngay dưới ô. Nút "Cấp mã" xin mã kế tiếp cho
  * tiền tố đã nhập và chèn vào vị trí con trỏ (mã đã cấp không bao giờ bị cấp lại).
+ *
+ * Tài liệu Đã ký mà không có CR được duyệt (ERR-DOC-03 kèm `confirmable`, TSK-072): hỏi xác nhận;
+ * "Vẫn lưu" gửi lại với `confirmUnsigned` (cổng mất chữ ký theo BR-COR-04), hoặc mở SCR-16 tạo CR.
  */
 import { Button, Group, Textarea, TextInput } from '@mantine/core';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
+import { isApiError } from '../api/client.js';
 import {
   useAllocateCode,
   useSaveSection,
@@ -40,6 +45,22 @@ export function SectionEditor(props: SectionEditorProps) {
   const area = useRef<HTMLTextAreaElement>(null);
   const save = useSaveSection(projectId);
   const allocate = useAllocateCode(projectId, docId);
+  const submit = (confirmUnsigned: boolean) =>
+    save.mutate(
+      {
+        docId,
+        sectionId: section.id,
+        content: text,
+        baseHash: section.hash,
+        language,
+        ...(confirmUnsigned ? { confirmUnsigned } : {}),
+      },
+      { onSuccess: onSaved },
+    );
+  const unsigned =
+    isApiError(save.error) &&
+    save.error.code === 'ERR-DOC-03' &&
+    save.error.details['confirmable'] === true;
 
   const insertCode = () => {
     const p = prefix.trim().toUpperCase();
@@ -89,10 +110,7 @@ export function SectionEditor(props: SectionEditorProps) {
         className="card-b form"
         onSubmit={(e) => {
           e.preventDefault();
-          save.mutate(
-            { docId, sectionId: section.id, content: text, baseHash: section.hash, language },
-            { onSuccess: onSaved },
-          );
+          submit(false);
         }}
       >
         {preview ? (
@@ -134,7 +152,27 @@ export function SectionEditor(props: SectionEditorProps) {
           </Button>
         </Group>
         {allocate.isError ? <ErrorAlert error={allocate.error} /> : null}
-        {save.isError ? <ErrorAlert error={save.error} /> : null}
+        {unsigned ? (
+          <div className="alert t-yellow" role="alert" data-testid="unsigned-confirm">
+            <span className="a-t">{t('doc.unsignedTitle')}</span>
+            <span>{t('doc.unsignedBody')}</span>
+            <Group gap="xs">
+              <Button size="xs" color="red" loading={save.isPending} onClick={() => submit(true)}>
+                {t('doc.saveAnyway')}
+              </Button>
+              <Button
+                size="xs"
+                variant="default"
+                component={Link}
+                to={`/p/${encodeURIComponent(projectId)}/cr/new`}
+              >
+                {t('doc.createCr')}
+              </Button>
+            </Group>
+          </div>
+        ) : save.isError ? (
+          <ErrorAlert error={save.error} />
+        ) : null}
         <div className="form-actions">
           <Button type="submit" loading={save.isPending}>
             {t('doc.save')}

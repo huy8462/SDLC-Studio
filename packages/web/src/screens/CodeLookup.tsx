@@ -1,7 +1,8 @@
 /**
  * SCR-14 Tra cứu theo mã (FR-TRC-07; TSK-040): ô tìm theo mã hoặc cụm từ; mã đang tra với loại,
  * nơi khai báo, trạng thái, pha; bảng tầng trên và tầng dưới, mỗi mã dẫn về tài liệu khai báo.
- * Đường dẫn `/p/:projectId/trace/codes/:code?`, `?q=` giữ cụm từ đang tìm.
+ * Đường dẫn `/p/:projectId/trace/codes/:code?`, `?q=` giữ cụm từ đang tìm. Mã đang tra còn hiệu
+ * lực thì có nút "Tạo CR từ mã này" (SCR-16 điền sẵn mã) và bảng CR liên quan (TSK-072).
  */
 import { Button, Table, TextInput } from '@mantine/core';
 import { useState, type FormEvent } from 'react';
@@ -11,6 +12,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { isApiError } from '../api/client.js';
 import {
   useCodeNeighbors,
+  useCrs,
   useSearchCodes,
   useSession,
   type CodeEntry,
@@ -25,6 +27,7 @@ import {
   type DataStateName,
 } from '../components/DataState.js';
 import { anchorOf } from '../lib/doc-source.js';
+import { CrBadge } from './CrList.js';
 
 function useLinks(projectId: string) {
   const base = `/p/${encodeURIComponent(projectId)}`;
@@ -101,6 +104,55 @@ function CodeTable({
   );
 }
 
+/** CR có mã đang tra trong danh sách mã bị thay đổi hoặc trong danh sách tác động. */
+function RelatedCrs({ projectId, code }: { readonly projectId: string; readonly code: string }) {
+  const { t } = useTranslation();
+  const crs = useCrs(projectId);
+  const list = (crs.data ?? []).filter(
+    (c) => c.changedCodes.includes(code) || c.impact.some((l) => l.code === code),
+  );
+  if (list.length === 0) return null;
+  return (
+    <section className="card" data-testid="related-crs">
+      <div className="card-h">
+        <h2>{t('lookup.relatedCrs')}</h2>
+        <span className="badge plain t-gray">{list.length}</span>
+      </div>
+      <div className="card-b flush">
+        <div className="tbl-wrap" tabIndex={0} role="region" aria-label={t('lookup.relatedCrs')}>
+          <Table className="tbl">
+            <Table.Thead>
+              <Table.Tr>
+                <Table.Th scope="col">{t('cr.colCode')}</Table.Th>
+                <Table.Th scope="col">{t('cr.colTitle')}</Table.Th>
+                <Table.Th scope="col">{t('cr.colStatus')}</Table.Th>
+              </Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>
+              {list.map((c) => (
+                <Table.Tr key={c.code}>
+                  <Table.Td>
+                    <Link
+                      className="code"
+                      to={`/p/${encodeURIComponent(projectId)}/cr/${encodeURIComponent(c.code)}`}
+                    >
+                      {c.code}
+                    </Link>
+                  </Table.Td>
+                  <Table.Td>{c.title}</Table.Td>
+                  <Table.Td>
+                    <CrBadge status={c.status} />
+                  </Table.Td>
+                </Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function CodeCard({
   projectId,
   data,
@@ -115,6 +167,16 @@ function CodeCard({
       <section className="card" data-code={e.code}>
         <div className="card-h">
           <h2 className="code">{e.code}</h2>
+          {e.status === 'active' && e.type !== 'CR' ? (
+            <Button
+              component={Link}
+              size="xs"
+              variant="default"
+              to={`/p/${encodeURIComponent(projectId)}/cr/new?code=${encodeURIComponent(e.code)}`}
+            >
+              {t('lookup.createCr')}
+            </Button>
+          ) : null}
         </div>
         <div className="card-b">
           <dl className="kv">
@@ -145,6 +207,7 @@ function CodeCard({
         <CodeTable projectId={projectId} title={t('lookup.upper')} entries={data.upper ?? []} />
         <CodeTable projectId={projectId} title={t('lookup.lower')} entries={data.lower ?? []} />
       </div>
+      <RelatedCrs projectId={projectId} code={e.code} />
     </>
   );
 }

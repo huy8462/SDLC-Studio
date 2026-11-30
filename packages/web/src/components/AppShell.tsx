@@ -79,6 +79,11 @@ function ProjectNav({ project }: { readonly project: ShellProject }) {
           </NavLink>
         </li>
         <li>
+          <NavLink to={`${base}/cr`}>
+            <span>{t('nav.crs')}</span>
+          </NavLink>
+        </li>
+        <li>
           <NavLink to={`${base}/export`}>
             <span>{t('nav.export')}</span>
           </NavLink>

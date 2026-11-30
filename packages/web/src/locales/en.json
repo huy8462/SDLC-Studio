@@ -29,7 +29,8 @@
     "gateReport": "Gate report",
     "runs": "Agent progress",
     "export": "Publish",
-    "packs": "Domain pack"
+    "packs": "Domain pack",
+    "crs": "Change requests"
   },
   "state": {
     "loading": "Loading data",
@@ -137,6 +138,18 @@
     "ERR-PUB-02": {
       "message": "Publishing failed",
       "action": "Try again; check the log"
+    },
+    "ERR-CHG-01": {
+      "message": "Select at least one valid code",
+      "action": "Select codes"
+    },
+    "ERR-CHG-02": {
+      "message": "A reason is required",
+      "action": "Enter a reason"
+    },
+    "ERR-CHG-03": {
+      "message": "A reason for rejecting is required",
+      "action": "Enter a reason"
     }
   },
   "lang": {
@@ -396,7 +409,11 @@
     "translationBehind": "not up to date",
     "sectionBehind": "This section is behind the original",
     "retranslate": "Translate again with the agent",
-    "translateTo": "Translate to {{lang}} with the agent"
+    "translateTo": "Translate to {{lang}} with the agent",
+    "unsignedTitle": "This document is signed and has no approved CR",
+    "unsignedBody": "If you save anyway, the document's gate loses its signature and must be submitted and signed again. Create a CR so the system finds the affected documents and gates.",
+    "saveAnyway": "Save anyway",
+    "createCr": "Create CR"
   },
   "violation": {
     "bad_format": "Malformed code",
@@ -526,7 +543,9 @@
     "colWhere": "Document",
     "where": "{{docId}} · section {{section}}",
     "emptyTitle": "Code not found",
-    "emptyBody": "No code in the project matches. Check the format, for example FR-PRJ-01 or SCR-03."
+    "emptyBody": "No code in the project matches. Check the format, for example FR-PRJ-01 or SCR-03.",
+    "createCr": "Create a CR from this code",
+    "relatedCrs": "Related CRs"
   },
   "codeKind": {
     "BO": "Business objective",
@@ -839,5 +858,88 @@
     "emptyBody": "A domain pack provides templates, a glossary and additional checks. Install domain packs from the command line.",
     "missingTitle": "Domain pack {{name}} not found",
     "missingBody": "The project's domain pack is not in this installation. Reinstall the pack or check the project settings."
+  },
+  "cr": {
+    "listTitle": "CR list",
+    "listSub": "A CR is the only way to edit a signed document without losing signatures unintentionally.",
+    "create": "Create CR",
+    "filter": "Filter by status",
+    "all": "All",
+    "status": {
+      "new": "New",
+      "approved": "Approved",
+      "in_progress": "In progress",
+      "closed": "Closed",
+      "rejected": "Rejected"
+    },
+    "caption": "Showing {{n}} of {{total}} CRs",
+    "colCode": "Code",
+    "colTitle": "Title",
+    "changedCodes": "Changed codes",
+    "colStatus": "Status",
+    "colReopened": "Reopened gates",
+    "colCreatedBy": "Created by",
+    "colCreatedAt": "Created",
+    "emptyTitle": "No change requests yet",
+    "emptyBody": "Create a CR when a signed document needs changing. The system finds the affected documents and gates.",
+    "new": "New CR",
+    "createTitle": "Create CR",
+    "createSub": "Select the changed codes; the system finds the affected documents and gates through traceability.",
+    "detailTitle": "CR details",
+    "detailSub": "{{code}} · created by {{by}} at {{at}}",
+    "back": "Back to the CR list",
+    "content": "Change content",
+    "description": "Change description",
+    "descriptionHint": "10 to 5,000 characters.",
+    "changedCodesHint": "At least 1 valid code.",
+    "codePlaceholder": "Search by code",
+    "impact": "Impact list",
+    "colItem": "Affected item",
+    "colKind": "Type",
+    "colWhy": "Why it is affected",
+    "colActions": "Actions",
+    "kindDoc": "Documents",
+    "kindRecord": "Record",
+    "kindGate": "Gate",
+    "whyChanged": "Declares {{code}}",
+    "whyTraced": "Traces to {{code}}",
+    "whyGate": "{{docs}} belong to gate {{n}}",
+    "manualAdd": "Add manually",
+    "manualRemove": "Removed",
+    "needsUpdate": "Needs update",
+    "openDoc": "Open document",
+    "openStage": "Open stage",
+    "removeLine": "Remove row",
+    "keepLine": "Keep",
+    "reasonFirst": "Enter a reason first",
+    "lineReason": "Reason for adding or removing impact rows",
+    "lineReasonHint": "Required for manually edited rows: 5 to 500 characters.",
+    "addDoc": "Document to add",
+    "addCode": "Code in the document (optional)",
+    "codeInvalid": "The code format is invalid",
+    "addLine": "Add row",
+    "noImpactTitle": "The CR has no impact rows",
+    "noImpactBody": "Select at least one changed code so the system can find affected documents and gates.",
+    "saveImpact": "Save impact list",
+    "saveFirst": "Save the impact list before approving or rejecting.",
+    "decision": "Decision",
+    "createHint": "A new CR waits for approval by a holder of a sign role of an affected gate. On approval, signed gates in the impact list move to Reopened.",
+    "approver": "Approver",
+    "approvedAt": "Approved at",
+    "rejecter": "Rejected by",
+    "rejectedAt": "Rejected at",
+    "noneReopened": "No signed gate",
+    "rejectReason": "Reason for rejection",
+    "rejectReasonHint": "Required when rejecting: 10 to 2,000 characters.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "progress": "CR progress",
+    "stepCreate": "CR created",
+    "stepApprove": "Approved",
+    "stepReject": "Rejected",
+    "stepReopen": "Gate {{n}} moved to Reopened",
+    "stepResigned": "Gate {{n}} signed again",
+    "stepWait": "Waiting: gate {{n}} back to Signed to close the CR",
+    "stepClosed": "CR closed"
   }
 }

@@ -186,4 +186,34 @@ describe('SCR-07 sửa mục (TSK-024)', () => {
       }),
     );
   });
+
+  it('tài liệu đã ký không có CR (ERR-DOC-03): hỏi xác nhận, "Vẫn lưu" gửi confirmUnsigned (TSK-072)', async () => {
+    const r = open({
+      [`PUT ${BASE}/documents/SRS-01/sections/2`]: (body: unknown) =>
+        (body as { confirmUnsigned?: boolean }).confirmUnsigned === true
+          ? { status: 200, body: { commit: 'd'.repeat(40), violations: [] } }
+          : {
+              status: 422,
+              body: {
+                code: 'ERR-DOC-03',
+                message: 'x',
+                details: { docId: 'SRS-01', confirmable: true },
+              },
+            },
+    });
+    await ready();
+    fireEvent.click(screen.getByRole('button', { name: 'Sửa mục 2. Quy tắc' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu' }));
+    const box = await screen.findByTestId('unsigned-confirm');
+    expect(box.textContent).toContain('Tài liệu này đã ký và chưa có CR được duyệt');
+    expect(screen.getByRole('link', { name: 'Tạo CR' }).getAttribute('href')).toBe(
+      '/p/SDLC-STUDIO/cr/new',
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Vẫn lưu' }));
+    await waitFor(() => expect(screen.getByTestId('saved').textContent).toContain('ddddddd'));
+    const puts = r.server.calls.filter((c) => c.method === 'PUT');
+    expect(puts).toHaveLength(2);
+    expect(puts[0]?.body).not.toHaveProperty('confirmUnsigned');
+    expect(puts[1]?.body).toMatchObject({ confirmUnsigned: true });
+  });
 });

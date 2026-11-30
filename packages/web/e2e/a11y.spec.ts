@@ -1,6 +1,6 @@
 /**
  * Kiểm axe-core trên 8 màn hình của Pha 0 (TSK-032 bước 2; NFR-17): SCR-01 đến 05, 07, 19, 20, cùng
- * các màn hình của Pha 1 khi làm xong (SCR-06, 08 đến 14, 18, 21, 22). Mỗi
+ * các màn hình của Pha 1 khi làm xong (SCR-06, 08 đến 16, 18, 21, 22). Mỗi
  * màn hình được tìm theo `data-scr` ở phần tử gốc, đợi hết trạng thái đang tải, rồi kiểm; không
  * được có vi phạm mức critical hoặc serious. Chạy trên máy chủ riêng để thấy SCR-01 trước khi thiết
  * lập lần đầu.
@@ -51,4 +51,17 @@ test('màn hình của Pha 0 và Pha 1 không có vi phạm axe mức critical, 
   await check(page, `${o}/p/A11Y/settings/claude`, 'SCR-20');
   await check(page, `${o}/p/A11Y/settings/pack`, 'SCR-21');
   await check(page, `${o}/p/A11Y/settings/pack?tab=glossary`, 'SCR-21');
+  await check(page, `${o}/p/A11Y/cr`, 'SCR-15'); // trạng thái rỗng
+  await check(page, `${o}/p/A11Y/cr/new?code=FR-PRJ-01`, 'SCR-16');
+  const preview = (await api(page, studio, 'POST', '/projects/A11Y/crs/impact-preview', {
+    changedCodes: ['FR-PRJ-01'],
+  })) as { impact: unknown[] };
+  await api(page, studio, 'POST', '/projects/A11Y/crs', {
+    title: 'Đổi quy tắc tạo dự án',
+    description: 'Mã dự án cho phép chữ thường.',
+    changedCodes: ['FR-PRJ-01'],
+    impact: preview.impact,
+  });
+  await check(page, `${o}/p/A11Y/cr`, 'SCR-15');
+  await check(page, `${o}/p/A11Y/cr/CR-01`, 'SCR-16');
 });
