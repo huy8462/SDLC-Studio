@@ -17,5 +17,8 @@
   },
   "files": [
     "dist"
-  ]
+  ],
+  "dependencies": {
+    "@sdlc-studio/core": "0.0.0"
+  }
 }
