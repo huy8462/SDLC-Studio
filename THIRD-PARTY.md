@@ -2,7 +2,7 @@
 
 Tệp sinh tự động bằng `npm run licenses` từ `package-lock.json`; không sửa tay. Chính sách giấy phép theo ADR-022: thư viện liên kết vào sản phẩm chỉ mang MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0, CC0-1.0, Unlicense, BlueOak-1.0.0, 0BSD. SDLC Studio phát hành theo Apache-2.0 (tệp `LICENSE`).
 
-Tổng: 726 thư viện (358 liên kết vào sản phẩm, 368 công cụ phát triển). Theo giấy phép: MIT: 601; ISC: 52; Apache-2.0: 25; BSD-3-Clause: 14; MPL-2.0: 14; BSD-2-Clause: 9; BlueOak-1.0.0: 6; (MIT OR CC0-1.0): 1; (MPL-2.0 OR Apache-2.0): 1; 0BSD: 1; Python-2.0: 1; Unlicense: 1.
+Tổng: 727 thư viện (359 liên kết vào sản phẩm, 368 công cụ phát triển). Theo giấy phép: MIT: 601; ISC: 52; Apache-2.0: 25; BSD-3-Clause: 15; MPL-2.0: 14; BSD-2-Clause: 9; BlueOak-1.0.0: 6; (MIT OR CC0-1.0): 1; (MPL-2.0 OR Apache-2.0): 1; 0BSD: 1; Python-2.0: 1; Unlicense: 1.
 
 ## 1. Thư viện liên kết vào sản phẩm
 
@@ -171,6 +171,7 @@ Tổng: 726 thư viện (358 liên kết vào sản phẩm, 368 công cụ phát
 | dequal | 2.0.3 | MIT |
 | detect-node-es | 1.1.0 | MIT |
 | devlop | 1.1.0 | MIT |
+| diff | 8.0.4 | BSD-3-Clause |
 | dompurify | 3.5.0 | (MPL-2.0 OR Apache-2.0) |
 | es-toolkit | 1.53.2 | MIT |
 | escape-html | 1.0.3 | MIT |

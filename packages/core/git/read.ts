@@ -254,6 +254,46 @@ export async function log(repo: Repo, path: string, ref = 'HEAD'): Promise<Resul
   return out.ok ? ok(parseLog(out.value)) : out;
 }
 
+/** Một commit trong lịch sử của tệp kèm đường dẫn của tệp ở commit đó (theo lần đổi tên). */
+export interface PathLogEntry extends LogEntry {
+  readonly path: string;
+}
+
+/**
+ * Lịch sử của một tệp, mới nhất trước, theo cả lần đổi tên, bỏ commit xóa tệp; mỗi dòng kèm
+ * đường dẫn của tệp ở commit đó (FR-DOC-08).
+ */
+export async function logWithPaths(
+  repo: Repo,
+  path: string,
+  ref = 'HEAD',
+): Promise<Result<PathLogEntry[]>> {
+  const out = await gitText(repo.root, [
+    'log',
+    `--format=%x1d${LOG_FORMAT}`,
+    '--follow',
+    '--diff-filter=d',
+    '--name-only',
+    ref,
+    '--',
+    repoPath(path),
+  ]);
+  if (!out.ok) return out;
+  const entries: PathLogEntry[] = [];
+  for (const block of out.value.split('\x1d')) {
+    if (block.trim() === '') continue;
+    const sep = block.indexOf('\x1e');
+    const [entry] = parseLog(block.slice(0, sep + 1));
+    const names = block
+      .slice(sep + 1)
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l !== '');
+    if (entry && names[0]) entries.push({ ...entry, path: names[0] });
+  }
+  return ok(entries);
+}
+
 /** `git.lastCommitTouching` của API-02. Không commit nào chạm tới thì trả `undefined`. */
 export async function lastCommitTouching(
   repo: Repo,
