@@ -83,7 +83,12 @@ export function isOpenItemPending(item: Pick<OpenItem, 'decision'>): boolean {
 export function parseOpenItems(text: string, file: string): Result<OpenItem[]> {
   const value = parseYamlValue(text, file);
   if (!value.ok) return value;
-  const checked = validateFile(value.value ?? { items: [] }, { file });
+  return openItemsFromValue(value.value, file);
+}
+
+/** Kiểm lược đồ của giá trị YAML đã đọc từ một tệp điểm mở. Hàm thuần. */
+export function openItemsFromValue(value: unknown, file: string): Result<OpenItem[]> {
+  const checked = validateFile(value ?? { items: [] }, { file });
   if (!checked.ok) return checked;
   const seen = new Set<number>();
   for (const item of checked.value.items) {
