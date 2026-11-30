@@ -75,9 +75,9 @@
       "default": "./dist/report/index.js"
     },
     "./i18n": {
-      "sdlc-source": "./i18n/messages.ts",
-      "types": "./dist/i18n/messages.d.ts",
-      "default": "./dist/i18n/messages.js"
+      "sdlc-source": "./i18n/index.ts",
+      "types": "./dist/i18n/index.d.ts",
+      "default": "./dist/i18n/index.js"
     },
     "./trace": {
       "sdlc-source": "./trace/index.ts",

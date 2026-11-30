@@ -31,6 +31,7 @@ import {
   type SectionDiff,
 } from '../docstore/index.js';
 import { documentStatusResolver, readGateInputs } from '../gate/index.js';
+import { documentTranslationStatus, markStale } from '../i18n/index.js';
 import { headCommit, type Repo } from '../git/index.js';
 import { err, ok, type Result } from '../kernel/index.js';
 import {
@@ -159,13 +160,16 @@ export async function openDocumentView(
   if (!report.ok) return report;
   const statusOf = await statusResolver(opened, report.value.commit);
   if (!statusOf.ok) return statusOf;
-  return getDocumentView(
-    { repo: opened.repo, commit: report.value.commit },
-    docId,
-    language,
-    documentCounts(report.value, docId),
-    { ...cache, statusOf: statusOf.value },
-  );
+  const snap = { repo: opened.repo, commit: report.value.commit };
+  const view = await getDocumentView(snap, docId, language, documentCounts(report.value, docId), {
+    ...cache,
+    statusOf: statusOf.value,
+  });
+  if (!view.ok || view.value.document.translationOf === undefined) return view;
+  // Bản dịch: mục thuộc mục cấp 2 đã lệch so với bản gốc mang dấu "chưa cập nhật" (FR-PUB-07).
+  const status = await documentTranslationStatus(snap, docId, language, cache);
+  if (!status.ok) return status;
+  return ok({ ...view.value, sections: markStale(view.value.sections, status.value) });
 }
 
 /** Kết quả của `saveSection` ở điểm cuối: commit mới và vi phạm của tài liệu trên commit đó. */

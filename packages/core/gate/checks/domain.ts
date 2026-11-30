@@ -1,12 +1,13 @@
 /**
  * Dữ liệu của gói miền cho CHK-COR (`DomainData`; TSK-044): danh mục từ mơ hồ, từ không dùng của
  * bảng thuật ngữ, mục bắt buộc của template. Gói miền chỉ có dữ liệu (mục 5.9 của DDD-00); hàm
- * `readDomainData` đọc thư mục gói trên đĩa, TSK-064 dựng phần nạp gói đầy đủ.
+ * `readDomainData` đọc thư mục gói trên đĩa sau khi `loadDomainPack` (TSK-064) kiểm lược đồ.
  */
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { DOC_LANGUAGES, type DocLanguage } from '../../docstore/index.js';
+import { loadDomainPack } from '../../i18n/index.js';
 import { err, ok, parseYamlValue, type Result } from '../../kernel/index.js';
 import { templateSpecFromText } from './cor-template.js';
 import type { AvoidWord, DomainData, TemplateSpec, VagueWord } from './registry.js';
@@ -64,6 +65,9 @@ async function readYaml(path: string): Promise<Result<unknown>> {
 
 /** Đọc dữ liệu của gói miền ở thư mục `dir` (có `pack.yaml`). */
 export async function readDomainData(dir: string): Promise<Result<DomainData>> {
+  // Gói sai lược đồ không được nạp (TSK-064).
+  const valid = loadDomainPack(dir);
+  if (!valid.ok) return valid;
   const pack = await readYaml(join(dir, 'pack.yaml'));
   if (!pack.ok) return pack;
   const p = isRecord(pack.value) ? pack.value : {};
