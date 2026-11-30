@@ -3,7 +3,7 @@
  * một dự án đã đăng ký (sổ đăng ký ở `config.yaml`, cấu hình ở `.sdlc/project` của repo).
  */
 import type { AuditBuffer } from '../audit/index.js';
-import { openRepo, type CommitOptions, type Repo } from '../git/index.js';
+import { openRepoCached, type CommitOptions, type Repo } from '../git/index.js';
 import {
   readInstallConfig,
   type InstallPaths,
@@ -56,7 +56,7 @@ export async function openProject(
   if (!config.ok) return config;
   const ref = config.value.projects.find((p) => p.code === code);
   if (ref === undefined) return err('SYS-03', { project: code });
-  const repo = await openRepo(ref.repoPath);
+  const repo = await openRepoCached(ref.repoPath);
   if (!repo.ok) return repo;
   const project = await readProject(repo.value);
   if (!project.ok) return project;

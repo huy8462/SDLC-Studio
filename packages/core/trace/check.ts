@@ -6,7 +6,9 @@
  * hai lần chạy trên cùng commit cho kết quả giống từng byte (NFR-11).
  */
 import { codeKind, kindPrefixOf, matchesKind, type Snapshot } from '../docstore/index.js';
-import { git } from '../git/index.js';
+import { git, headCommit } from '../git/index.js';
+
+const FULL_HASH = /^[0-9a-f]{40}([0-9a-f]{24})?$/;
 import { err, ok, type Result } from '../kernel/index.js';
 import { coverage, LAYER_PAIRS } from './coverage.js';
 import { buildIndex, type BuildOptions } from './index-build.js';
@@ -170,14 +172,23 @@ export async function checkTrace(
   snap: Snapshot,
   options: CheckOptions = {},
 ): Promise<Result<TraceReport>> {
-  const resolved = await git(snap.repo.root, [
-    'rev-parse',
-    '--verify',
-    '--quiet',
-    `${snap.commit}^{commit}`,
-  ]);
-  if (!resolved.ok) return err('SYS-03', { commit: snap.commit }, resolved.error.cause);
-  const commit = resolved.value.toString('utf8').trim();
+  // HEAD đọc từ tệp ref, mã commit đã có trong bộ nhớ thì không cần hỏi git (NFR-09).
+  const head = snap.commit === 'HEAD' ? await headCommit(snap.repo) : undefined;
+  const known = head?.ok ? head.value : FULL_HASH.test(snap.commit) ? snap.commit : undefined;
+  const memo0 =
+    known === undefined ? undefined : options.reports?.get(`${snap.repo.root}\0${known}`);
+  if (memo0 !== undefined) return ok(memo0);
+  let commit = known;
+  if (commit === undefined || !head?.ok) {
+    const resolved = await git(snap.repo.root, [
+      'rev-parse',
+      '--verify',
+      '--quiet',
+      `${snap.commit}^{commit}`,
+    ]);
+    if (!resolved.ok) return err('SYS-03', { commit: snap.commit }, resolved.error.cause);
+    commit = resolved.value.toString('utf8').trim();
+  }
   const key = `${snap.repo.root}\0${commit}`;
   const memo = options.reports?.get(key);
   if (memo !== undefined) return ok(memo);
