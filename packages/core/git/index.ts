@@ -5,3 +5,4 @@ export * from './read.js';
 export * from './refs.js';
 export * from './lock.js';
 export * from './commit.js';
+export * from './worktree.js';
