@@ -2,7 +2,7 @@
 
 Tệp sinh tự động bằng `npm run licenses` từ `package-lock.json`; không sửa tay. Chính sách giấy phép theo ADR-022: thư viện liên kết vào sản phẩm chỉ mang MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0, CC0-1.0, Unlicense, BlueOak-1.0.0, 0BSD. SDLC Studio phát hành theo Apache-2.0 (tệp `LICENSE`).
 
-Tổng: 727 thư viện (360 liên kết vào sản phẩm, 367 công cụ phát triển). Theo giấy phép: MIT: 601; ISC: 52; Apache-2.0: 25; BSD-3-Clause: 15; MPL-2.0: 14; BSD-2-Clause: 9; BlueOak-1.0.0: 6; (MIT OR CC0-1.0): 1; (MPL-2.0 OR Apache-2.0): 1; 0BSD: 1; Python-2.0: 1; Unlicense: 1.
+Tổng: 732 thư viện (365 liên kết vào sản phẩm, 367 công cụ phát triển). Theo giấy phép: MIT: 606; ISC: 52; Apache-2.0: 25; BSD-3-Clause: 15; MPL-2.0: 14; BSD-2-Clause: 9; BlueOak-1.0.0: 6; (MIT OR CC0-1.0): 1; (MPL-2.0 OR Apache-2.0): 1; 0BSD: 1; Python-2.0: 1; Unlicense: 1.
 
 ## 1. Thư viện liên kết vào sản phẩm
 
@@ -93,6 +93,7 @@ Tổng: 727 thư viện (360 liên kết vào sản phẩm, 367 công cụ phát
 | @types/hast | 3.0.5 | MIT |
 | @types/mdast | 4.0.4 | MIT |
 | @types/ms | 2.1.0 | MIT |
+| @types/node | 26.6.11 | MIT |
 | @types/react | 19.2.14 | MIT |
 | @types/trusted-types | 2.0.7 | MIT |
 | @types/unist | 2.0.11 | MIT |
@@ -172,6 +173,7 @@ Tổng: 727 thư viện (360 liên kết vào sản phẩm, 367 công cụ phát
 | detect-node-es | 1.1.0 | MIT |
 | devlop | 1.1.0 | MIT |
 | diff | 8.0.4 | BSD-3-Clause |
+| docx | 9.15.4 | MIT |
 | dompurify | 3.5.0 | (MPL-2.0 OR Apache-2.0) |
 | es-toolkit | 1.53.2 | MIT |
 | escape-html | 1.0.3 | MIT |
@@ -190,6 +192,7 @@ Tổng: 727 thư viện (360 liên kết vào sản phẩm, 367 công cụ phát
 | fastify-openapi-glue | 4.12.0 | MIT |
 | fastify-plugin | 6.0.1 | MIT |
 | fastq | 1.20.3 | ISC |
+| fflate | 0.8.3 | MIT |
 | figures | 6.1.0 | MIT |
 | find-my-way | 9.10.2 | MIT |
 | get-nonce | 1.0.1 | MIT |
@@ -279,6 +282,7 @@ Tổng: 727 thư viện (360 liên kết vào sản phẩm, 367 công cụ phát
 | minimatch | 11.0.9 | BlueOak-1.0.0 |
 | minipass | 7.1.3 | BlueOak-1.0.0 |
 | ms | 2.1.3 | MIT |
+| nanoid | 6.0.2 | MIT |
 | npm-run-path | 6.0.0 | MIT |
 | on-exit-leak-free | 2.1.2 | MIT |
 | package-manager-detector | 1.9.0 | MIT |
@@ -349,6 +353,7 @@ Tổng: 727 thư viện (360 liên kết vào sản phẩm, 367 công cụ phát
 | tslib | 2.9.1 | 0BSD |
 | type-fest | 4.41.0 | (MIT OR CC0-1.0) |
 | typescript | 5.9.3 | Apache-2.0 |
+| undici-types | 8.9.0 | MIT |
 | unicorn-magic | 0.3.0 | MIT |
 | unified | 11.0.5 | MIT |
 | unist-util-is | 6.0.1 | MIT |

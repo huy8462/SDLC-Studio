@@ -20,7 +20,7 @@ templates:
     language: vi
     file: templates/SRS/srs-detail@1.vi.md
 # Định dạng xuất có khung (templates/<loại>/template.html.hbs, template.docx.json); TSK-059, TSK-060.
-formats: [html]
+formats: [html, docx]
 # Bảng mức rủi ro: trước Pha 4 chỉ có một mức với đủ 8 cổng (FR-PRJ-10, Open item 22).
 riskLevels:
   - id: default

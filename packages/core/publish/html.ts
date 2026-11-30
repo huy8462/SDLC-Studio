@@ -12,6 +12,7 @@ import { renderDiagrams } from '../browser/index.js';
 import { err, ok, type Result } from '../kernel/index.js';
 import {
   diagramsOf,
+  docTitle,
   exportFileName,
   type PubBlock,
   type PubDoc,
@@ -178,13 +179,13 @@ export function renderHtml(
   const m = doc.meta;
   const l = LABELS[m.language];
   const fields = coverFields(m);
-  const cover = `<header class="cover"><h1>${escapeHtml(m.docId)}. ${escapeHtml(m.title)}</h1><dl>${fields
+  const cover = `<header class="cover"><h1>${escapeHtml(docTitle(m))}</h1><dl>${fields
     .map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`)
     .join('')}</dl></header>`;
   const footer = `<footer class="pub">${fields.map(([k, v]) => `${escapeHtml(k)}: ${escapeHtml(v)}`).join(' · ')}</footer>`;
   return fillTemplate(template, {
     lang: m.language,
-    title: `${m.docId}. ${m.title}`,
+    title: docTitle(m),
     bodyClass: m.draft ? 'is-draft' : '',
     style: PUB_CSS,
     draftBanner: m.draft ? `<div class="draft" role="note">${escapeHtml(l.draft)}</div>` : '',

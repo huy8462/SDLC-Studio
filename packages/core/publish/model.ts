@@ -240,3 +240,8 @@ export function diagramsOf(doc: PubDoc): { id: string; source: string }[] {
 export function exportFileName(meta: PubMeta, ext: string): string {
   return `${meta.docId}-${meta.version}.${meta.language}${meta.draft ? '-draft' : ''}.${ext}`;
 }
+
+/** Tiêu đề hiện ở trang đầu: `<mã>. <tên>`; tên đã bắt đầu bằng mã thì giữ nguyên. */
+export function docTitle(meta: Pick<PubMeta, 'docId' | 'title'>): string {
+  return meta.title.startsWith(meta.docId) ? meta.title : `${meta.docId}. ${meta.title}`;
+}
