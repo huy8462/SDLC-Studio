@@ -26,7 +26,8 @@
     "users": "Users and roles",
     "claude": "Claude connection",
     "reports": "Agents and reports",
-    "gateReport": "Gate report"
+    "gateReport": "Gate report",
+    "runs": "Agent progress"
   },
   "state": {
     "loading": "Loading data",
@@ -562,7 +563,10 @@
     "runningBody": "{{agent}} · run {{run}}",
     "inputs": "Inputs",
     "noInputs": "No Signed document is available as input yet.",
-    "agents": "Stage agents"
+    "agents": "Stage agents",
+    "run": "Run",
+    "runAgent": "Run {{agent}}",
+    "viewRun": "View progress"
   },
   "gateTabs": {
     "label": "Gate {{n}} screens",
@@ -694,5 +698,62 @@
     "minutes": "{{m}} min",
     "emptyTitle": "No submissions yet",
     "emptyBody": "The report has figures once documents are submitted to a gate."
+  },
+  "runs": {
+    "title": "Agent progress",
+    "sub": "Each unit of work an agent finishes is one commit. Stopping an agent leaves no half-written files.",
+    "runningTitle": "Running: {{agent}} · stage {{stage}}",
+    "runTitle": "{{agent}} · stage {{stage}}",
+    "stop": "Stop",
+    "meta": "Started {{start}} · {{model}} · running for {{minutes}} min",
+    "waiting": "Waiting for the agent's first event.",
+    "events": "Run progress",
+    "units": "Units processed",
+    "commit": "commit {{commit}}",
+    "rejected": "rejected: {{reason}}",
+    "noUnits": "No unit of this run was committed.",
+    "summary": "{{units}} units committed · {{input}} input tokens, {{output}} output tokens",
+    "cost": "cost {{cost}}",
+    "history": "Past runs",
+    "colRun": "Run",
+    "colAgent": "Agent",
+    "colStage": "Stage",
+    "colStart": "Started",
+    "colDuration": "Duration",
+    "colOutcome": "Outcome",
+    "colCommits": "Commits",
+    "colAction": "Action",
+    "minutes": "{{m}} min",
+    "viewChecks": "View CHK results",
+    "viewStage": "View stage",
+    "emptyTitle": "No runs yet",
+    "emptyBody": "Run an agent from the stage workspace; its progress shows here.",
+    "outcome": {
+      "running": "Running",
+      "completed": "Completed",
+      "stopped": "Stopped",
+      "error": "Error"
+    },
+    "event": {
+      "step": "{{message}}",
+      "file_written": "Wrote {{message}}",
+      "unit_committed": "Committed unit {{message}}",
+      "unit_rejected": "Unit rejected: {{message}}",
+      "usage": "{{message}}",
+      "stalled": "No progress for 10 minutes",
+      "stalledBare": "No progress for 10 minutes",
+      "ended": "Ended: {{message}}",
+      "endedBare": "Ended"
+    }
+  },
+  "agentModels": {
+    "title": "Model per agent",
+    "sub": "Model for the compose agent and the review agent of each stage",
+    "colStage": "Stage",
+    "cell": "Model for {{agent}} stage {{n}}",
+    "default": "Default: {{model}}",
+    "save": "Save models",
+    "saved": "Models per agent saved.",
+    "noConnection": "Claude connection not set up: save the connection first, then pick a model for each agent."
   }
 }

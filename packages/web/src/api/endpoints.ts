@@ -9,9 +9,16 @@ import {
   type UseMutationResult,
   type UseQueryResult,
 } from '@tanstack/react-query';
-import { createContext, useContext } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 
-import type { ApiClient, ApiError, Body, Ok, Schemas } from './client.js';
+import {
+  API_BASE,
+  type ApiClient,
+  type ApiError,
+  type Body,
+  type Ok,
+  type Schemas,
+} from './client.js';
 
 export type Session = Ok<'getSession'>;
 export type User = Schemas['User'];
@@ -709,4 +716,132 @@ export function useGates(id: string): UseQueryResult<GateState[], ApiError> {
     queryKey: gateKeys.gates(id),
     queryFn: ({ signal }) => api.call('listGates', `/projects/${enc(id)}/gates`, { signal }),
   });
+}
+
+export type AgentRun = Schemas['AgentRun'];
+export type RunUnit = Schemas['RunUnit'];
+export type RunEvent = Schemas['RunEvent'];
+export type AgentModelConfig = Schemas['AgentModelConfig'];
+export type RunOutcome = AgentRun['outcome'];
+
+const runKeys = {
+  runs: (id: string) => ['project', id, 'runs'] as const,
+  run: (id: string, runId: string) => ['project', id, 'runs', runId] as const,
+};
+
+const runsPath = (id: string) => `/projects/${enc(id)}/runs`;
+
+/** Các lần chạy tác tử, mới nhất trước (`listRuns`). */
+export function useRuns(id: string): UseQueryResult<AgentRun[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: runKeys.runs(id),
+    queryFn: ({ signal }) => api.call('listRuns', runsPath(id), { signal }),
+  });
+}
+
+/** Một lần chạy và các đơn vị đã xử lý (`getRun`). */
+export function useRun(id: string, runId: string | undefined): UseQueryResult<AgentRun, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: runKeys.run(id, runId ?? ''),
+    enabled: runId !== undefined && runId !== '',
+    queryFn: ({ signal }) => api.call('getRun', `${runsPath(id)}/${enc(runId ?? '')}`, { signal }),
+  });
+}
+
+/** Chạy một tác tử của giai đoạn (`startRun`). */
+export function useStartRun(
+  id: string,
+): UseMutationResult<
+  AgentRun,
+  ApiError,
+  { stage: number; agentType: string; target?: string; instruction?: string }
+> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) => api.call('startRun', runsPath(id), { method: 'POST', body }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+/** Nút Dừng: máy chủ đợi lần chạy dừng hẳn rồi trả bản ghi cuối (`stopRun`). */
+export function useStopRun(id: string): UseMutationResult<AgentRun, ApiError, string> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (runId) =>
+      api.call('stopRun', `${runsPath(id)}/${enc(runId)}/stop`, {
+        method: 'POST',
+        timeoutMs: CONNECTION_TIMEOUT_MS,
+      }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+/** Lưu mô hình theo giai đoạn và loại tác tử (`saveAgentModels`). */
+export function useSaveAgentModels(
+  id: string,
+): UseMutationResult<Project, ApiError, AgentModelConfig[]> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (agentModels) =>
+      api.call('saveAgentModels', `/projects/${enc(id)}/agent-models`, {
+        method: 'PUT',
+        body: { agentModels },
+      }),
+    onSuccess: (p) => {
+      qc.setQueryData(keys.project(id), p);
+      return invalidateDocs(qc, id);
+    },
+  });
+}
+
+/** Các loại sự kiện tiến độ (`RunEvent.kind`); luồng SSE gửi mỗi loại thành một `event:` riêng. */
+export const RUN_EVENT_KINDS: readonly RunEvent['kind'][] = [
+  'step',
+  'file_written',
+  'unit_committed',
+  'unit_rejected',
+  'usage',
+  'stalled',
+  'ended',
+];
+
+/** Đường dẫn luồng sự kiện của một lần chạy (`streamRunEvents`). */
+export const runEventsUrl = (id: string, runId: string): string =>
+  `${API_BASE}${runsPath(id)}/${enc(runId)}/events`;
+
+/**
+ * Theo dõi sự kiện của lần chạy đang chạy qua EventSource. Trình duyệt tự nối lại kèm
+ * `Last-Event-ID`, máy chủ phát lại phần còn thiếu nên không mất sự kiện. Khi có đơn vị mới hoặc
+ * lần chạy kết thúc, bộ đệm của lần chạy và danh sách được làm mới.
+ */
+export function useRunEvents(id: string, runId: string | undefined, live: boolean): RunEvent[] {
+  const qc = useQueryClient();
+  const [events, setEvents] = useState<RunEvent[]>([]);
+  useEffect(() => {
+    setEvents([]);
+    const Source = (globalThis as { EventSource?: typeof EventSource }).EventSource;
+    if (!live || runId === undefined || Source === undefined) return undefined;
+    const source = new Source(runEventsUrl(id, runId), { withCredentials: true });
+    const onEvent = (m: MessageEvent<string>) => {
+      let e: RunEvent;
+      try {
+        e = JSON.parse(m.data) as RunEvent;
+      } catch {
+        return;
+      }
+      setEvents((all) => (all.some((x) => x.seq === e.seq) ? all : [...all, e]));
+      if (e.kind === 'ended') source.close();
+      if (e.kind === 'unit_committed' || e.kind === 'unit_rejected' || e.kind === 'ended') {
+        void qc.invalidateQueries({ queryKey: runKeys.runs(id) });
+      }
+    };
+    for (const k of RUN_EVENT_KINDS) source.addEventListener(k, onEvent as EventListener);
+    return () => source.close();
+  }, [id, runId, live, qc]);
+  return events;
 }

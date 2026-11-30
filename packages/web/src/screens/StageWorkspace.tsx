@@ -13,6 +13,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import {
   useSession,
   useStageWorkspace,
+  useStartRun,
   useSubmitToGate,
   type DocumentMeta,
   type GateState,
@@ -166,6 +167,56 @@ function GateCard({ gate, base }: { readonly gate: GateState; readonly base: str
   );
 }
 
+/** Tác tử của giai đoạn kèm nút Chạy (`startRun`); chạy xong một lần bấm thì sang SCR-22. */
+function AgentsCard({ ws, base }: { readonly ws: Workspace; readonly base: string }) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { projectId = '' } = useParams();
+  const start = useStartRun(projectId);
+  const busy = ws.activeRun !== undefined || ws.gate.status === 'not_open';
+  return (
+    <section className="card">
+      <div className="card-h">
+        <h2>{t('workspace.agents')}</h2>
+      </div>
+      <div className="card-b">
+        <div className="stack">
+          {start.isError ? <ErrorAlert error={start.error} /> : null}
+          <ul className="stack tight">
+            {ws.agentTypes.map((a) => (
+              <li key={a} className="row between">
+                <span>{t(`agentType.${a}`, { defaultValue: a })}</span>
+                {a === 'review' ? null : (
+                  <Button
+                    size="xs"
+                    variant="default"
+                    disabled={busy}
+                    loading={start.isPending && start.variables.agentType === a}
+                    aria-label={t('workspace.runAgent', {
+                      agent: t(`agentType.${a}`, { defaultValue: a }),
+                    })}
+                    onClick={() =>
+                      start.mutate(
+                        { stage: ws.stage, agentType: a },
+                        {
+                          onSuccess: (r) =>
+                            void navigate(`${base}/runs/${encodeURIComponent(r.runId)}`),
+                        },
+                      )
+                    }
+                  >
+                    {t('workspace.run')}
+                  </Button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function WorkspaceBody({ ws, base }: { readonly ws: Workspace; readonly base: string }) {
   const { t } = useTranslation();
   const notOpen = ws.gate.status === 'not_open';
@@ -198,6 +249,9 @@ function WorkspaceBody({ ws, base }: { readonly ws: Workspace; readonly base: st
                 run: ws.activeRun.runId,
               })}
             </span>
+            <Link to={`${base}/runs/${encodeURIComponent(ws.activeRun.runId)}`}>
+              {t('workspace.viewRun')}
+            </Link>
           </div>
         ) : null}
         {before.length > 0 ? (
@@ -231,20 +285,7 @@ function WorkspaceBody({ ws, base }: { readonly ws: Workspace; readonly base: st
       </div>
       <div className="stack">
         <GateCard gate={ws.gate} base={base} />
-        {ws.agentTypes.length > 0 ? (
-          <section className="card">
-            <div className="card-h">
-              <h2>{t('workspace.agents')}</h2>
-            </div>
-            <div className="card-b">
-              <ul className="stack tight">
-                {ws.agentTypes.map((a) => (
-                  <li key={a}>{t(`agentType.${a}`, { defaultValue: a })}</li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        ) : null}
+        {ws.agentTypes.length > 0 ? <AgentsCard ws={ws} base={base} /> : null}
       </div>
     </div>
   );

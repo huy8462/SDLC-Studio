@@ -7,21 +7,21 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-import type { ClaudeConnection } from '../claude/index.js';
-import { fakeSpawn, type FakeScript } from '../claude/fake.js';
-import { createTempRepo, TEST_AUTHOR, type TempRepo } from '../git/temp-repo.js';
+import type { ClaudeConnection } from '../../claude/index.js';
+import { fakeSpawn, type FakeScript } from '../../claude/fake.js';
+import { createTempRepo, TEST_AUTHOR, type TempRepo } from '../../git/temp-repo.js';
 import {
   installPaths,
   MemorySecretStore,
   updateInstallConfig,
   type InstallPaths,
-} from '../install/index.js';
-import { FakeClock, ok } from '../kernel/index.js';
-import { sampleProject, sampleUsers } from '../project/__fixtures__/samples.js';
-import { actorOf, type Project } from '../project/model.js';
-import type { AgentDefinition } from './definition.js';
-import { RunManager } from './run.js';
-import type { AgentDeps, RunProject } from './start.js';
+} from '../../install/index.js';
+import { FakeClock, ok } from '../../kernel/index.js';
+import { sampleProject, sampleUsers } from '../../project/__fixtures__/samples.js';
+import { actorOf, type Project } from '../../project/model.js';
+import type { AgentDefinition } from '../definition.js';
+import { RunManager } from '../run.js';
+import type { AgentDeps, RunProject } from '../start.js';
 
 export const MODEL = 'claude-opus-5-5';
 

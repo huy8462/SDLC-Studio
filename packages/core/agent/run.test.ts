@@ -18,7 +18,7 @@ import {
   viewer,
   writeIn,
   type AgentFixture,
-} from './run-sample.js';
+} from './__fixtures__/run-sample.js';
 import { readRun } from './store.js';
 import { composeLockPath, startRun, stopRun } from './start.js';
 

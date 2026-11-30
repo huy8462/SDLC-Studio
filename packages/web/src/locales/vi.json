@@ -26,7 +26,8 @@
     "users": "Người dùng và vai trò",
     "claude": "Kết nối Claude",
     "reports": "Tác tử và báo cáo",
-    "gateReport": "Báo cáo cổng"
+    "gateReport": "Báo cáo cổng",
+    "runs": "Tiến độ tác tử"
   },
   "state": {
     "loading": "Đang tải dữ liệu",
@@ -562,7 +563,10 @@
     "runningBody": "{{agent}} · lần chạy {{run}}",
     "inputs": "Đầu vào",
     "noInputs": "Chưa có tài liệu Đã ký nào làm đầu vào.",
-    "agents": "Tác tử của giai đoạn"
+    "agents": "Tác tử của giai đoạn",
+    "run": "Chạy",
+    "runAgent": "Chạy {{agent}}",
+    "viewRun": "Xem tiến độ"
   },
   "gateTabs": {
     "label": "Màn hình của cổng {{n}}",
@@ -694,5 +698,62 @@
     "minutes": "{{m}} phút",
     "emptyTitle": "Chưa có lần nộp nào",
     "emptyBody": "Báo cáo có số liệu khi tài liệu được nộp vào cổng."
+  },
+  "runs": {
+    "title": "Tiến độ tác tử",
+    "sub": "Mỗi đơn vị công việc tác tử làm xong là một commit. Dừng tác tử không để lại tệp dở.",
+    "runningTitle": "Đang chạy: {{agent}} · giai đoạn {{stage}}",
+    "runTitle": "{{agent}} · giai đoạn {{stage}}",
+    "stop": "Dừng",
+    "meta": "Bắt đầu {{start}} · {{model}} · đã chạy {{minutes}} phút",
+    "waiting": "Đang chờ sự kiện đầu tiên của tác tử.",
+    "events": "Diễn biến của lần chạy",
+    "units": "Các đơn vị đã xử lý",
+    "commit": "commit {{commit}}",
+    "rejected": "bị loại: {{reason}}",
+    "noUnits": "Lần chạy không có đơn vị nào được commit.",
+    "summary": "{{units}} đơn vị đã commit · {{input}} token vào, {{output}} token ra",
+    "cost": "chi phí {{cost}}",
+    "history": "Đã chạy",
+    "colRun": "Lần chạy",
+    "colAgent": "Tác tử",
+    "colStage": "Giai đoạn",
+    "colStart": "Bắt đầu",
+    "colDuration": "Thời gian",
+    "colOutcome": "Kết quả",
+    "colCommits": "Số commit",
+    "colAction": "Thao tác",
+    "minutes": "{{m}} phút",
+    "viewChecks": "Xem kết quả CHK",
+    "viewStage": "Xem giai đoạn",
+    "emptyTitle": "Chưa có lần chạy nào",
+    "emptyBody": "Chạy tác tử từ không gian làm việc của giai đoạn; tiến độ hiện ở đây.",
+    "outcome": {
+      "running": "Đang chạy",
+      "completed": "Hoàn tất",
+      "stopped": "Đã dừng",
+      "error": "Lỗi"
+    },
+    "event": {
+      "step": "{{message}}",
+      "file_written": "Đã ghi {{message}}",
+      "unit_committed": "Đã commit đơn vị {{message}}",
+      "unit_rejected": "Đơn vị bị loại: {{message}}",
+      "usage": "{{message}}",
+      "stalled": "Không có diễn biến trong 10 phút",
+      "stalledBare": "Không có diễn biến trong 10 phút",
+      "ended": "Kết thúc: {{message}}",
+      "endedBare": "Kết thúc"
+    }
+  },
+  "agentModels": {
+    "title": "Mô hình theo tác tử",
+    "sub": "Mô hình cho tác tử soạn, tác tử review của từng giai đoạn",
+    "colStage": "Giai đoạn",
+    "cell": "Mô hình cho {{agent}} giai đoạn {{n}}",
+    "default": "Mặc định: {{model}}",
+    "save": "Lưu mô hình",
+    "saved": "Đã lưu mô hình theo tác tử.",
+    "noConnection": "Chưa cấu hình kết nối Claude: lưu kết nối trước rồi chọn mô hình cho từng tác tử."
   }
 }

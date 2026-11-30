@@ -4,7 +4,13 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { runBranch, worktreeAdd, worktreeChanges, worktreeRemove } from '../git/index.js';
-import { agentFixture, COMPOSE, TEST_AUTHOR, writeIn, type AgentFixture } from './run-sample.js';
+import {
+  agentFixture,
+  COMPOSE,
+  TEST_AUTHOR,
+  writeIn,
+  type AgentFixture,
+} from './__fixtures__/run-sample.js';
 import { commitUnit, outOfScope, UNIT_MAX_BYTES } from './unit.js';
 
 const fixtures: AgentFixture[] = [];

@@ -1017,3 +1017,59 @@ pre.src {
   border: 0;
   visibility: hidden;
 }
+/* Dòng thời gian sự kiện của tác tử (SCR-22). */
+.tl {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tl li {
+  position: relative;
+  padding: 0 0 var(--spacing-md) var(--spacing-lg);
+  border-left: 2px solid var(--color-gray-3);
+  margin-left: var(--spacing-xs);
+}
+.tl li:last-child {
+  border-left-color: transparent;
+  padding-bottom: 0;
+}
+.tl li::before {
+  content: '';
+  position: absolute;
+  left: -0.45rem;
+  top: 0.25rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-gray-5);
+  border: 2px solid var(--color-surface);
+}
+.tl li.t-green::before {
+  background: var(--color-green-5);
+}
+.tl li.t-red::before {
+  background: var(--color-red-5);
+}
+.tl li.t-blue::before {
+  background: var(--color-primary-5);
+}
+.tl li.t-yellow::before {
+  background: var(--color-yellow-5);
+}
+.tl li.t-violet::before {
+  background: var(--color-violet-5);
+}
+.tl li.t-green,
+.tl li.t-red,
+.tl li.t-blue,
+.tl li.t-yellow,
+.tl li.t-violet {
+  background: transparent;
+  color: inherit;
+}
+.tl .when {
+  color: var(--color-dimmed);
+  font-size: var(--font-size-xs);
+}

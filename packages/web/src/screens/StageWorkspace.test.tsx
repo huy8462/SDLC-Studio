@@ -129,4 +129,48 @@ describe('SCR-06 Không gian làm việc của giai đoạn', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Nộp vào cổng' }));
     expect(await screen.findByText('Có cổng phía trước đang mở lại')).toBeTruthy();
   });
+
+  it('nút Chạy của tác tử soạn gọi startRun rồi sang SCR-22; đang có lần chạy thì khóa', async () => {
+    const r = renderScreen(<StageWorkspace />, {
+      path: '/p/SDLC-STUDIO/stage/2',
+      route: '/p/:projectId/stage/:n',
+      handlers: {
+        'GET /session': SESSION,
+        [`GET ${P}`]: { status: 200, body: WS },
+        'POST /projects/SDLC-STUDIO/runs': {
+          status: 201,
+          body: { runId: 'R20261130-090000-abcd' },
+        },
+      },
+    });
+    const run = await screen.findByRole('button', { name: 'Chạy Tác tử soạn' });
+    expect(screen.queryByRole('button', { name: 'Chạy Tác tử review' })).toBeNull();
+    fireEvent.click(run);
+    await waitFor(() =>
+      expect(screen.getByTestId('location').textContent).toBe(
+        '/p/SDLC-STUDIO/runs/R20261130-090000-abcd',
+      ),
+    );
+    expect(r.server.calls.find((c) => c.path.endsWith('/runs'))?.body).toEqual({
+      stage: 2,
+      agentType: 'compose',
+    });
+    cleanup();
+    renderScreen(<StageWorkspace />, {
+      path: '/p/SDLC-STUDIO/stage/2',
+      route: '/p/:projectId/stage/:n',
+      handlers: {
+        'GET /session': SESSION,
+        [`GET ${P}`]: {
+          status: 200,
+          body: { ...WS, activeRun: { runId: 'R20261130-090000-abcd', agentType: 'compose' } },
+        },
+      },
+    });
+    const locked = await screen.findByRole('button', { name: 'Chạy Tác tử soạn' });
+    expect((locked as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.getByText('Xem tiến độ').getAttribute('href')).toBe(
+      '/p/SDLC-STUDIO/runs/R20261130-090000-abcd',
+    );
+  });
 });
