@@ -39,6 +39,8 @@ export interface UnitContext {
   readonly runId: string;
   readonly author: CommitAuthor;
   readonly commitOptions?: CommitOptions;
+  /** Việc của định nghĩa tác tử trước khi kiểm đơn vị (`AgentDefinition.beforeUnit`). */
+  readonly prepare?: (name: string) => Promise<Result<void>>;
 }
 
 export interface UnitVerdict {
@@ -92,17 +94,21 @@ export async function commitUnit(
   ctx: UnitContext,
   name: string,
 ): Promise<Result<UnitVerdict | undefined>> {
+  const before = await worktreeChanges(ctx.dir);
+  if (!before.ok) return before;
+  const keepOut = new Set(ctx.def.keepOut ?? []);
+  if (before.value.every((c) => keepOut.has(c.path))) return ok(undefined);
+  const prepared = ctx.prepare ? await ctx.prepare(name) : ok(undefined);
   const listed = await worktreeChanges(ctx.dir);
   if (!listed.ok) return listed;
-  const keepOut = new Set(ctx.def.keepOut ?? []);
   const changes = listed.value.filter((c) => !keepOut.has(c.path));
-  if (changes.length === 0) return ok(undefined);
   const files = changes.map((c) => c.path);
   const reject = async (reason: string, offending: string[]): Promise<Result<UnitVerdict>> => {
     const discarded = await discardChanges(ctx.dir, ctx.def.keepOut ?? []);
     if (!discarded.ok) return discarded;
     return ok({ unit: { name, status: 'rejected', files, rejectReason: reason }, offending });
   };
+  if (!prepared.ok) return reject(prepared.error.code, files);
   const outside = outOfScope(ctx.def, ctx.dir, changes);
   if (outside.length > 0) return reject(OUT_OF_SCOPE, outside);
   const broken = structureError(ctx.dir, changes);

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Chép tệp dữ liệu đi cùng mã nguồn (YAML) của gói core vào dist sau khi tsc biên dịch, để mã đã
+// Chép tệp dữ liệu đi cùng mã nguồn (YAML, skill SKILL.md) của gói core vào dist sau khi tsc biên dịch, để mã đã
 // build đọc được chúng cạnh mô-đun như khi chạy từ mã nguồn. Bỏ dist, node_modules, __fixtures__.
 import { copyFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
@@ -14,7 +14,7 @@ function assets(dir) {
     if (SKIP.has(e.name)) return [];
     const path = join(dir, e.name);
     if (e.isDirectory()) return assets(path);
-    return /\.ya?ml$/.test(e.name) ? [path] : [];
+    return /\.ya?ml$/.test(e.name) || e.name === 'SKILL.md' ? [path] : [];
   });
 }
 

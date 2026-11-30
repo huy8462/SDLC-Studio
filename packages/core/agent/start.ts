@@ -8,7 +8,7 @@
  * nhả khóa. Phiên bị dừng hoặc lỗi thì thay đổi chưa thành đơn vị bị bỏ cùng cây phụ.
  */
 import { mkdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, isAbsolute, join } from 'node:path';
 
 import {
   getConnection,
@@ -248,6 +248,7 @@ export async function startRun(
     author,
     ctx,
     prompt: sessionPrompt(def, inputs.value, ctx),
+    addDirs: [...new Set(inputs.value.filter((f) => isAbsolute(f)).map((f) => dirname(f)))],
   });
   deps.manager.setDone(runId, done);
   return ok({ run, done });
@@ -263,6 +264,8 @@ interface Execution {
   readonly author: { readonly name: string; readonly email: string };
   readonly ctx: DefinitionContext;
   readonly prompt: string;
+  /** Thư mục ngoài cây phụ chứa tệp đầu vào (bảng thuật ngữ của gói miền), cho `--add-dir`. */
+  readonly addDirs: readonly string[];
 }
 
 async function execute(deps: AgentDeps, p: RunProject, x: Execution): Promise<AgentRun> {
@@ -275,6 +278,12 @@ async function execute(deps: AgentDeps, p: RunProject, x: Execution): Promise<Ag
     runId: run.runId,
     author: x.author,
     ...(deps.commitOptions ? { commitOptions: deps.commitOptions } : {}),
+    ...(def.beforeUnit
+      ? {
+          prepare: async (name: string) =>
+            (await def.beforeUnit?.(x.wt.dir, name, x.ctx)) ?? ok(undefined),
+        }
+      : {}),
   };
   let unitError: AppError | undefined;
   let queue: Promise<void> = Promise.resolve();
@@ -304,6 +313,7 @@ async function execute(deps: AgentDeps, p: RunProject, x: Execution): Promise<Ag
       {
         prompt: x.prompt,
         cwd: x.wt.dir,
+        ...(x.addDirs.length ? { addDirs: x.addDirs } : {}),
         model: run.model,
         allowedTools: def.allowedTools,
         permissionMode: 'acceptEdits',

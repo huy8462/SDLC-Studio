@@ -46,6 +46,11 @@ export interface AgentDefinition {
    * cây phụ `dir` (ví dụ `review.json`). Lỗi thì lần chạy kết thúc `error` với mã của lỗi.
    */
   finish?(dir: string, run: AgentRun, ctx: DefinitionContext): Promise<Result<void>>;
+  /**
+   * Trước khi kiểm và commit đơn vị `unit`: sửa tệp trong cây phụ `dir` để đi cùng commit của đơn
+   * vị (tác tử dịch ghi `sourceHashes`). Lỗi thì đơn vị bị loại với mã của lỗi.
+   */
+  beforeUnit?(dir: string, unit: string, ctx: DefinitionContext): Promise<Result<void>>;
 }
 
 export type AgentRegistry = readonly AgentDefinition[];

@@ -2,3 +2,4 @@
 export * from './messages.js';
 export * from './translation.js';
 export * from './packs.js';
+export * from './translate.js';
