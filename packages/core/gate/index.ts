@@ -1,0 +1,4 @@
+/** CMP-04 Bộ máy cổng (mục 5.4 của DDD-00). */
+export * from './model.js';
+export * from './schema.js';
+export * from './store.js';

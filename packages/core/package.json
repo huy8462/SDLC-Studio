@@ -34,6 +34,11 @@
       "types": "./dist/eval/index.d.ts",
       "default": "./dist/eval/index.js"
     },
+    "./gate": {
+      "sdlc-source": "./gate/index.ts",
+      "types": "./dist/gate/index.d.ts",
+      "default": "./dist/gate/index.js"
+    },
     "./git": {
       "sdlc-source": "./git/index.ts",
       "types": "./dist/git/index.d.ts",
