@@ -103,4 +103,32 @@ Mọi giấy phép nằm trong danh sách của ADR-022; `THIRD-PARTY.md` đã g
 
 ## 7. Kết quả test trên máy chủ sản phẩm
 
-Chờ buổi test trên máy Windows của chủ sản phẩm (bước 2 của TSK-089). Kết quả ghi ở mục 3 của `tools/dev/p1-acceptance.md` và bổ sung vào mục này trước khi trình duyệt.
+Máy Windows Server 2022 của chủ sản phẩm, Node.js 24.22, git hệ thống `core.autocrlf=true`, kết nối Claude bằng thuê bao. Làm trên bản sao của repo, không push. Chi tiết ở mục 3 của `tools/dev/p1-acceptance.md`.
+
+Lần 1 (30/11/2026) đạt: build, lint, giấy phép (732 gói, 0 vi phạm), `sdlc check` 0 vi phạm, `sdlc eval` đúng kỳ vọng, bench P95 1,66; 0,77; 7,51 giây, NFR-09 (301 ms, 861 ms, 1.826 ms), Chromium 17/17, Edge 17/17, DOCX mở đúng trong Word, tác tử dịch sinh bản tiếng Anh cho 20 tài liệu. Lần 1 lộ 6 lỗi, đã sửa ở commit 3a94754:
+
+| # | Lỗi | Cách sửa |
+|---|---|---|
+| 52 | Claude Code bản mới từ chối công cụ shell khi chỉ truyền `--allowedTools`, lần chạy thành ERR-PRJ-04 nên review không ký được | Truyền cả `--tools` và `--allowedTools`; lần chạy đã hoàn tất thì bỏ qua lời từ chối công cụ shell (`claude/cli-flags.ts`, `claude/errors.ts`) |
+| 53 | Git của Windows lấy tệp ra với CRLF nên bước kiểm thay đổi ngoài của `commit` báo ERR-DOC-02 | Tệp chỉ khác đầu nhánh ở CR cuối dòng không tính là thay đổi ngoài; phần ghi thêm (JSONL) đưa về LF (`git/commit.ts`) |
+| 54 | Test có hạn giờ riêng 60 giây vượt hạn trên máy chậm | Bỏ hạn giờ riêng, dùng hạn chung của bộ test |
+| 55 | CHK-COR-03 báo mã ADR ở bản tiếng Anh là tham chiếu hỏng khi tài liệu khai báo mã chưa có bản tiếng Anh | Mã khai báo ở tài liệu chưa dịch được tra ở bản ngôn ngữ gốc (`trace/check.ts`) |
+| 56 | Đồng bộ bản dịch: mục không đánh số không ghép được; xác nhận bản dịch không xóa cờ cũ | Ghép mục không đánh số theo thứ tự; đơn vị cuối của lượt dịch đánh dấu mọi mục được giao là đã đồng bộ (`i18n/`) |
+| 57 | Số token vào ghi thiếu phần bộ đệm | Token vào gồm `input_tokens`, `cache_creation_input_tokens`, `cache_read_input_tokens` (`claude/normalize.ts`). Lưu ý: số này phản ánh lượng đọc, không phải chi phí; báo cáo chi phí ở Pha 3 cần tách bộ đệm |
+
+Lần 2 (30/11/2026) sau bản sửa: unit test 150 tệp, 1.198 đạt, 3 bỏ qua; dịch lại mục cũ của 20 tài liệu (834 giây, 0 lỗi), mọi mục đồng bộ; `sdlc gate 1`, `sdlc gate 2` 0 vi phạm; cổng 1 nộp, review (96 giây, 4 cờ), xử lý cờ và ký trên web. Review cổng 2 lỗi SYS-01 hai lần vì tác tử ghi thêm trường `id` cho mỗi điểm trong `review.json`; sửa ở commit 5355427:
+
+| # | Lỗi | Cách sửa |
+|---|---|---|
+| 58 | Lược đồ `review.json` không nhận trường thừa, tác tử chép theo hình dạng `Flag` (có `id`) nên cả lần review bị loại | Bỏ `id`, `resolution`, `resolvedBy` trước khi kiểm lược đồ; skill review ghi rõ không thêm trường (`gate/review.ts`). Đề xuất Pha 2: trả mã lỗi riêng cho review sai lược đồ thay vì SYS-01 |
+
+Giới hạn môi trường, không phải lỗi sản phẩm: Firefox của Playwright không chạy trên Windows Server 2022 (dựa vào CI Linux); `/reports/usage` trả 404 vì báo cáo sử dụng thuộc Pha 3.
+
+Bốn cờ review của cổng 1 cần chủ sản phẩm xem (trên bản sao đã xử lý "Chấp nhận" để thử luồng ký):
+
+1. CHK-COR-09, BRD-01 dòng 113: từ mơ hồ "một số".
+2. CHK-COR-10: bảng thuật ngữ ghép "acceptance criteria" với "tiêu chí chấp nhận", nhưng mục 9 của các BRD dùng "tiêu chí nghiệm thu". Cần chọn: đổi tài liệu hoặc đổi bảng thuật ngữ.
+3. CHK-COR-10, BRD tổng quan: bản tiếng Việt dùng "Open item n" thay cho "điểm mở".
+4. CHK-COR-09, BRD-05 bảng ghi nhận thay đổi: "thêm một số thống kê" chưa nêu thống kê nào.
+
+Đề xuất: sửa cả bốn điểm trong CR đầu tiên của Pha 2 trên sản phẩm (đi qua luồng CR của M1.5), không sửa tay ở cuối Pha 1.

@@ -196,7 +196,10 @@ describe('tác tử review của cổng (TSK-057)', () => {
       const flag = { check: 'CHK-COR-09', docId: 'SRS-00', line: 3, content: 'Từ mơ hồ' };
       writeFileSync(
         join(dir, 'review.json'),
-        JSON.stringify([{ id: 1, ...flag }, { ...flag, id: 2, resolution: null }]),
+        JSON.stringify([
+          { id: 1, ...flag },
+          { ...flag, id: 2, resolution: null },
+        ]),
       );
       expect(readAgentFlags(dir)).toEqual({ ok: true, value: [flag, flag] });
       writeFileSync(join(dir, 'review.json'), JSON.stringify([{ ...flag, severity: 'cao' }]));

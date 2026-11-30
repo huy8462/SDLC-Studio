@@ -48,15 +48,17 @@ Truy vết: `sdlc check` trên repo SDLC-Studio cho 0 vi phạm; phủ BO tới 
 
 ## 3. Kết quả trên máy chủ sản phẩm (Windows)
 
-Chờ buổi test trên máy Windows của chủ sản phẩm (bước 2 của TSK-089): build, unit test, `sdlc gate`,
-`sdlc eval`, đo lại NFR-09, test giao diện trên Firefox và Edge, sinh bản tiếng Anh bằng tác tử dịch
-rồi chạy lại cổng 1 và 2 trên web với kết nối thuê bao thật.
+Máy Windows Server 2022 của chủ sản phẩm, Node.js 24.22, git hệ thống `core.autocrlf=true`, kết nối Claude bằng thuê bao. Làm trên bản sao của repo, không push. Lần 1 lộ 6 lỗi (sửa ở commit 3a94754), lần 2 lộ 1 lỗi (sửa ở commit 5355427); danh sách ở mục 7 của CR-013. Nhật ký trên máy: `C:\SDLC Studio\git\p1-windows-ketqua.md` và thư mục `p1-windows\logs`.
 
 | Kiểm tra | Lệnh, cách làm | Kết quả |
 |---|---|---|
-| Build và unit test | `npm ci`, `npm run build`, `npm test` | Chờ |
-| Test giao diện | `npx playwright test` trên Chromium, Firefox, Edge | Chờ |
-| Bản tiếng Anh | Tác tử dịch trên web cho 20 tài liệu BRD, SRS | Chờ |
-| Cổng 1, 2 trên web | Nộp, review, ký với kết nối thuê bao | Chờ |
-| `sdlc eval` | Bộ đề đi kèm | Chờ |
-| NFR-09 | `node tools/dev/bench-trace.mjs` | Chờ |
+| Build và unit test | `npm ci`, `npm run build`, `npx vitest run` | Lần 2: 150 tệp, 1.198 test đạt, 3 bỏ qua |
+| Lint, giấy phép | `npm run lint`, `npm run licenses` | Đạt; 732 gói, 0 vi phạm giấy phép |
+| Test giao diện | `npx playwright test` | Chromium 17/17, Edge 17/17. Firefox của Playwright không chạy trên Windows Server 2022 (giới hạn môi trường; CI Linux chạy Firefox) |
+| Bản tiếng Anh | Tác tử dịch cho 20 tài liệu BRD, SRS | Lần 1: 29 lượt, khoảng 303 nghìn token ra. Lần 2: dịch lại mục cũ, 20/20 hoàn tất, 834 giây; mọi mục đồng bộ |
+| `sdlc gate 1`, `sdlc gate 2` | CLI trên bản sao có bản tiếng Anh | Mọi CHK Chặn đạt, 0 vi phạm |
+| Cổng 1 trên web | Nộp, review, xử lý cờ, ký | Đạt: review 96 giây, 4 cờ, Đã ký |
+| Cổng 2 trên web | Nộp, review, xử lý cờ, ký | Lần 2: nộp đạt CHK, review lỗi SYS-01 (lỗi 58 của CR-013, đã sửa). Lần 3: chờ |
+| `sdlc eval` | Bộ đề đi kèm | Đạt như trên máy đám mây (tác động CR 8/8, 100,0 %) |
+| NFR-09 | `node tools/dev/bench-trace.mjs` | Tổng quan 301 ms, SRS-00 861 ms, DDD-00 1.826 ms; P95 thao tác 1,66; 0,77; 7,51 giây |
+| Xuất DOCX | Mở bản xuất trong Word | Đúng bố cục, có nhãn "Bản nháp" |
