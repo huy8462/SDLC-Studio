@@ -26,5 +26,5 @@ steps:
   verify: Test giao diện đạt; so ảnh chụp với prototype SCR-08
 doneCriteria: SCR-08 khớp prototype ở hai cỡ màn hình, đủ bốn trạng thái dữ liệu, 0 vi phạm axe mức nghiêm trọng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

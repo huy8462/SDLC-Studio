@@ -23,5 +23,5 @@ steps:
   verify: Đầu vào phiên luôn có glossary.yaml
 doneCriteria: Tác tử dịch (giả lập trong test) dịch mục stale, cập nhật `sourceHashes` trong cùng commit của đơn vị. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

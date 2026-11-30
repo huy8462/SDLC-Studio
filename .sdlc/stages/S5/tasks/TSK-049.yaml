@@ -30,5 +30,5 @@ steps:
   verify: CI chạy lệnh và báo kết quả
 doneCriteria: '`sdlc gate 2` chạy trên repo SDLC-Studio, in kết quả CHK, mã thoát theo integrations.yaml, không ghi gì vào repo. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

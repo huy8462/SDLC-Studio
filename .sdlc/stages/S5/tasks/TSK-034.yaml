@@ -31,5 +31,5 @@ steps:
   verify: 0.1 lên 0.2, 1.3 lên 2.0 khi chọn bản chính; một lời gọi là một commit; cả hai ngôn ngữ cùng số (BR-COR-08)
 doneCriteria: Đọc được phiên bản, bảng ghi nhận thay đổi, điểm mở và chuỗi trạng thái thông tin của mọi tài liệu SDLC-Studio; test đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

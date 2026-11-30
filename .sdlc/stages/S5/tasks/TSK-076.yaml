@@ -29,5 +29,5 @@ steps:
   verify: Test so lược đồ đạt
 doneCriteria: Hồ sơ giai đoạn 1 đọc ghi được trong `.sdlc/stages/S1` và `docs/BRD/_data`; lược đồ khớp openapi.yaml. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

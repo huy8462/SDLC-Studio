@@ -34,5 +34,5 @@ steps:
   verify: Test giao diện đạt; mở mã từ ma trận đi tới SCR-14
 doneCriteria: SCR-13, SCR-14 khớp prototype, đủ bốn trạng thái, 0 vi phạm axe mức nghiêm trọng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

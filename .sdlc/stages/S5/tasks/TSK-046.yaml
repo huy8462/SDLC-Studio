@@ -37,5 +37,5 @@ steps:
   verify: Sửa tệp nguồn sau khi ký làm hồ sơ hết hiệu lực; lần nộp mới đủ chữ ký làm hồ sơ cũ bị thay thế
 doneCriteria: Ký, trả lại, xử lý điểm gắn cờ đúng 7 bước kiểm của mục 5.4; hồ sơ ký nằm trong repo; lịch sử ký có hiệu lực tính. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

@@ -31,5 +31,5 @@ steps:
   verify: CHK-COR-09 là Chặn ở cổng 2, Gắn cờ ở cổng khác
 doneCriteria: 11 CHK-COR chạy trên repo SDLC-Studio, mỗi CHK có test đạt và test không đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

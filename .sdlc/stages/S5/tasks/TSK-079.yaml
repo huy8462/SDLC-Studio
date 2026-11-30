@@ -43,5 +43,5 @@ steps:
   verify: Test hợp đồng đạt
 doneCriteria: 11 điểm cuối giai đoạn 1 đạt test hợp đồng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

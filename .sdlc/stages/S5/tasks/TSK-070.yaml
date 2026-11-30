@@ -36,5 +36,5 @@ steps:
   verify: Ký lại đủ chữ ký làm CR Đã đóng
 doneCriteria: 'Luồng CR đầy đủ trên repo tạm: tạo, duyệt, cổng Mở lại, ký lại, CR Đã đóng; từ chối có lý do. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

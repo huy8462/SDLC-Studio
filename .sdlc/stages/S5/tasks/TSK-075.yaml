@@ -23,5 +23,5 @@ steps:
   verify: Đích 127.0.0.1, 10.x, 169.254.x bị từ chối; máy chủ thử cục bộ cho 6 lần chuyển hướng thì dừng
 doneCriteria: Gọi HTTP ra ngoài từ chối đích nội bộ và đích ngoài danh sách; tự đếm tối đa 5 lần chuyển hướng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

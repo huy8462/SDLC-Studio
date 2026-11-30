@@ -30,5 +30,5 @@ steps:
   verify: truncate1(11, 12) = 91,6; bộ đề đi kèm báo đúng lỗi cài sẵn
 doneCriteria: '`sdlc eval` chấm theo `runGate` và CR mẫu; ví dụ 91,6 và 2 dòng thừa của SRS đúng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

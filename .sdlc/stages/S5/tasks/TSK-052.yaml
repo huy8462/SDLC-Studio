@@ -27,5 +27,5 @@ steps:
   verify: Test so lược đồ đạt; khởi động lại đóng bản ghi mồ côi với SYS-01
 doneCriteria: Bản ghi lần chạy ghi hai lần (bắt đầu, kết thúc), đọc lại đúng; bản ghi `running` mồ côi được đóng lúc khởi động. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

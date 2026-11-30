@@ -27,5 +27,5 @@ steps:
   verify: Test giao diện đạt với luồng giả
 doneCriteria: SCR-22 hiện tiến độ trực tiếp và dừng được; SCR-05, SCR-20 chọn mô hình theo tác tử. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

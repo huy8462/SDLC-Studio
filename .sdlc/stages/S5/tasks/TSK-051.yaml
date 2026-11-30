@@ -41,5 +41,5 @@ steps:
   verify: Nút duyệt tắt khi còn điểm gắn cờ chưa xử lý; trả lại đòi lý do 10 ký tự
 doneCriteria: Bốn màn hình cổng khớp prototype, đủ bốn trạng thái, 0 vi phạm axe mức nghiêm trọng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

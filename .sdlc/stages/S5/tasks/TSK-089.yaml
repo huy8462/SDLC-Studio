@@ -32,5 +32,5 @@ steps:
   verify: Mọi tiêu chí đạt hoặc có điểm mở ghi vào CR gộp của Pha 1
 doneCriteria: Biên bản đóng Pha 1 ghi kết quả tiêu chí 3 đến 6, 8 đến 10 của SRS-00 trên máy chủ sản phẩm; số liệu nền BO-02, BO-05, BO-06. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

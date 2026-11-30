@@ -28,5 +28,5 @@ steps:
   verify: Test hợp đồng đạt; lọc điểm mở theo trạng thái
 doneCriteria: Ba điểm cuối trả đúng lược đồ của `openapi.yaml`; test hợp đồng đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

@@ -26,5 +26,5 @@ steps:
   verify: Test hợp đồng đạt; mã không có trả SYS-03
 doneCriteria: Ba điểm cuối truy vết trả đúng lược đồ; test hợp đồng đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

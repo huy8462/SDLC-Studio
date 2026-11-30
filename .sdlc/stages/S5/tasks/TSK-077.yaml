@@ -44,5 +44,5 @@ steps:
   verify: '`sdlc gate 1` trên repo SDLC-Studio chạy đủ CHK-COR và CHK-S1'
 doneCriteria: 10 CHK-S1 chạy trên BRD của SDLC-Studio; quy tắc nguồn và tuổi số liệu đúng ví dụ của SRS-01. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

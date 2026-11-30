@@ -27,5 +27,5 @@ steps:
   verify: Test so lược đồ đạt
 doneCriteria: Hồ sơ giai đoạn 2 đọc ghi được; lược đồ khớp openapi.yaml. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

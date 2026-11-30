@@ -34,5 +34,5 @@ steps:
   verify: Test hợp đồng đạt; ngắt kết nối rồi nối lại không mất sự kiện
 doneCriteria: Sáu điểm cuối tác tử đạt test hợp đồng; luồng SSE phát lại từ `Last-Event-ID`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

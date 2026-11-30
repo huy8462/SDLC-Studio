@@ -29,5 +29,5 @@ steps:
   verify: Mục thêm, bớt, đổi, giữ nguyên được gắn đúng trạng thái; khác biệt dòng có dấu + và -
 doneCriteria: So hai phiên bản của một tài liệu theo mục trả đúng added, removed, changed, same; test với lịch sử thật của repo tạm. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

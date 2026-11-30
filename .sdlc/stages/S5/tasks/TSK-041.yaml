@@ -40,5 +40,5 @@ steps:
   verify: Ghi đè một hồ sơ đã có trả lỗi lập trình; đọc lại đúng từng byte
 doneCriteria: Kiểu, lược đồ và hàm đọc ghi của hồ sơ cổng khớp `openapi.yaml`; test so lược đồ đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

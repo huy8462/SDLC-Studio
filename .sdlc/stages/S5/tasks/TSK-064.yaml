@@ -27,5 +27,5 @@ steps:
   verify: Sửa một mục gốc làm đúng mục đó của bản dịch thành stale
 doneCriteria: Trạng thái dịch từng mục đúng in_sync, stale, missing; gói miền sai lược đồ không được nạp. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

@@ -24,5 +24,5 @@ steps:
   verify: Tệp DOCX hợp lệ theo bộ đọc OOXML; tiêu đề cấp 1 đến 3 đúng kiểu
 doneCriteria: DOCX của SRS-00 mở được bằng Word, đúng kiểu đoạn và bảng của gói miền; so với bản của bộ skill SRS (rủi ro 3). Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

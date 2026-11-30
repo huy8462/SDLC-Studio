@@ -23,5 +23,5 @@ steps:
   verify: Đọc lại tệp XLSX ra đúng số dòng và cột
 doneCriteria: Bảng FR của SRS-00 và ma trận truy vết xuất ra XLSX, HTML; dòng đầu cố định. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

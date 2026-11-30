@@ -2,6 +2,7 @@
 batch: P1
 name: "Pha 1. Yêu cầu"
 weeks: 12
+approved: {by: "Huy", at: "2026-11-30T00:24:11Z", date: "30/11/2026"}
 approach: >-
   Dựng bộ máy cổng trước vì mọi giai đoạn đều nộp vào cổng: trạng thái tài liệu và phiên bản, ma trận truy vết, khung CHK, nộp, ký.
   Tiếp theo là bộ điều phối tác tử trên cây làm việc phụ, vì tác tử review của cổng và tác tử soạn của giai đoạn 1, 2 đều chạy qua nó.

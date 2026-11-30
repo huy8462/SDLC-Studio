@@ -39,5 +39,5 @@ steps:
   verify: Bảng test phủ 8 nhánh của trạng thái tài liệu, 5 nhánh của trạng thái cổng, 9 dòng điều kiện mở giai đoạn
 doneCriteria: Ba hàm trạng thái là hàm thuần, đi đúng mọi nhánh của mục 4.2 đến 4.4 và 4.7 của DDD-00. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

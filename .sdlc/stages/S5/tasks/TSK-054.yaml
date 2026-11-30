@@ -47,5 +47,5 @@ steps:
   verify: (120.000 × 3,00 + 30.000 × 15,00) ÷ 1.000.000 = 0,81; dừng giữa chừng repo không còn tệp dở
 doneCriteria: 'Một tác tử giả chạy trên cây phụ: đơn vị đạt được commit, đơn vị ghi ngoài phạm vi bị loại, dừng giữa chừng không để tệp dở. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

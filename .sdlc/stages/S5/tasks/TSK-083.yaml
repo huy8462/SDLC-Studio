@@ -42,5 +42,5 @@ steps:
   verify: '`sdlc gate 2` trên repo SDLC-Studio chạy đủ CHK-COR và CHK-S2'
 doneCriteria: 11 CHK-S2 chạy trên bộ SRS của SDLC-Studio; tính lại ví dụ số và quét từ mơ hồ đúng ví dụ của SRS-02. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

@@ -25,5 +25,5 @@ steps:
   verify: Test giao diện đạt; giai đoạn Chưa mở hiện lý do
 doneCriteria: SCR-06 khớp prototype, đủ bốn trạng thái; nút nộp bật tắt theo trạng thái cổng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

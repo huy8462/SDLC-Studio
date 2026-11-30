@@ -30,5 +30,5 @@ steps:
   verify: Test hợp đồng đạt; tiêu đề tải tệp đúng kiểu
 doneCriteria: Ba điểm cuối xuất bản đạt test hợp đồng; tải được tệp. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

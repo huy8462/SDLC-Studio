@@ -25,5 +25,5 @@ steps:
   verify: 'Lần nộp có CHK Chặn không đạt ghi `result: fail`; tài liệu Đã ký nộp lại không có CR trả ERR-DOC-01'
 doneCriteria: 'Nộp bộ SRS vào cổng 2: CHK chặn khi có vi phạm, phiên bản tăng đúng, lần nộp ghi vào `.sdlc/gates/G2`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

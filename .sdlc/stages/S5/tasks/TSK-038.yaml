@@ -31,5 +31,5 @@ steps:
   verify: Mã FR-PRJ-01 của repo cho đúng BRQ phía trên và BR, SCR phía dưới; closure không lan sang nhánh khác
 doneCriteria: Ma trận BO tới FR của dự án SDLC-Studio dựng đúng; mã lân cận và tìm mã trả kết quả tất định. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

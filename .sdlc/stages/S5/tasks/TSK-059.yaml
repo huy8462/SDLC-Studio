@@ -28,5 +28,5 @@ steps:
   verify: Tài liệu Đã ký không có nhãn; chưa ký có nhãn ở mọi trang
 doneCriteria: HTML của SRS-00 có trang đầu đủ 6 thông tin, nhãn Bản nháp khi chưa ký, tên tệp `-draft`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

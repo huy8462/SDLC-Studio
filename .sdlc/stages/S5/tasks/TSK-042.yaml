@@ -30,5 +30,5 @@ steps:
   verify: Kết quả đo của commit cũ không được dùng cho commit nội dung mới
 doneCriteria: Sổ đăng ký CHK chạy theo thứ tự mã, bắt ngoại lệ thành vi phạm Chặn, đầu ra giống từng byte hai lần chạy. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

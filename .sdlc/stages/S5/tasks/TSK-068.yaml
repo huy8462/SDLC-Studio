@@ -27,5 +27,5 @@ steps:
   verify: Test so lược đồ đạt; tham chiếu CR-01 trong tài liệu không còn bị CHK-COR-03
 doneCriteria: Kiểu, lược đồ, đọc ghi `.sdlc/cr/CR-<nn>.yaml` khớp openapi.yaml; mã CR có bộ chuyển nạp mã cho chỉ mục. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

@@ -27,5 +27,5 @@ steps:
   verify: Test giao diện đạt ở cả hai ngôn ngữ
 doneCriteria: SCR-21 khớp prototype; đổi ngôn ngữ giao diện có hiệu lực ngay; mục chưa cập nhật có dấu trên SCR-07. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

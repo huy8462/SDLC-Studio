@@ -4,7 +4,7 @@
 |---|---|
 | Mã tài liệu | PLAN-P1 |
 | Phiên bản | 0.1 |
-| Trạng thái | Chưa duyệt. Chờ chủ sản phẩm ký; ký xong thì kế hoạch chuyển Đã duyệt và mọi TSK chuyển Sẵn sàng |
+| Trạng thái | Đã duyệt. Chủ sản phẩm ký ngày 30/11/2026; mọi TSK ở Sẵn sàng |
 | Ngày lập | 29/11/2026 |
 | Đợt | P1, số bản 1 |
 | Mã commit cơ sở của thiết kế | `3133ff8` (nhánh `claude/project-thread-oeuomv`: SRS tổng quan 0.6, TSD 0.4, DDD tổng quan 0.3, prototype 0.2) |
@@ -1231,4 +1231,4 @@ Không có.
 
 | Số bản | Ngày | Lý do | Người duyệt | TSK thay đổi |
 |---|---|---|---|---|
-| 1 | 29/11/2026 | Lập lần đầu | (chưa duyệt) | TSK-034 đến TSK-089 |
+| 1 | 29/11/2026 | Lập lần đầu | Huy, 30/11/2026 | TSK-034 đến TSK-089 |

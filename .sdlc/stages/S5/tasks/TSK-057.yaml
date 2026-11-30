@@ -26,5 +26,5 @@ steps:
   verify: Tác tử review ghi tệp khác `review.json` thì đơn vị bị loại; lần chạy lỗi để cổng ở Đang soạn
 doneCriteria: Nộp đạt CHK thì tác tử review chạy phiên riêng, chỉ ghi `review.json`; điểm gắn cờ vào `<seq>.review.yaml`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

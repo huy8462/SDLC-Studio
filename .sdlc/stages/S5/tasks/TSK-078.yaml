@@ -30,5 +30,5 @@ steps:
   verify: Test quét chuỗi `claude-` và `api key` đạt; ghi lượng sử dụng lần chạy đầu
 doneCriteria: Ba skill giai đoạn 1 không chứa tên mô hình; chạy thử bằng thuê bao trên dự án mẫu cho ra BRD qua CHK. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

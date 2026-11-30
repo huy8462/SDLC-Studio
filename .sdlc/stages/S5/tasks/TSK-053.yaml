@@ -21,5 +21,5 @@ steps:
   verify: Test trên repo tạm có dấu cách; gỡ xong không còn nhánh, không còn thư mục
 doneCriteria: Thêm, liệt kê thay đổi, gỡ cây làm việc phụ chạy được trên Windows với đường dẫn có dấu cách và tiếng Việt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

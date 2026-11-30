@@ -38,5 +38,5 @@ steps:
   verify: 0 vi phạm mức nghiêm trọng và cao
 doneCriteria: Luồng nộp, ký, CR, xuất bản, tác tử chạy được trên Chromium, Firefox, Edge; 0 vi phạm WCAG 2.2 AA mức nghiêm trọng; 0 vi phạm CSP. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0
