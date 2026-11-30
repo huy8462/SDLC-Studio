@@ -157,5 +157,17 @@
   "connection.priceIn": "Input price of {{model}}",
   "connection.priceOut": "Output price of {{model}}",
   "connection.priceError": "Enter both prices: a number of 0 or more, with at most 4 decimal places.",
-  "connection.currencyError": "The currency has 3 letters, for example USD."
+  "connection.currencyError": "The currency has 3 letters, for example USD.",
+  "diff.ofSections": "of {{n}} sections",
+  "diff.edited": "{{count}} row(s) changed",
+  "diff.added": "{{count}} row(s) added",
+  "diff.removed": "{{count}} row(s) removed",
+  "diff.sectionAdded": "New section",
+  "diff.sectionRemoved": "Section removed",
+  "diff.whitespace": "Whitespace changed",
+  "diff.lineAdded": "Added: ",
+  "diff.lineRemoved": "Removed: ",
+  "diff.identical": "The two versions are identical in every section.",
+  "diff.document": "Document",
+  "diff.statSections": "Changed sections"
 }

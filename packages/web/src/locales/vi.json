@@ -346,7 +346,8 @@
     "codePrefixInvalid": "Tiền tố gồm 2 đến 4 chữ in hoa, có thể thêm phần sau dấu gạch, ví dụ FR-DOC",
     "allocate": "Cấp mã",
     "save": "Lưu",
-    "savedAt": "Đã lưu · commit {{commit}}"
+    "savedAt": "Đã lưu · commit {{commit}}",
+    "compare": "So sánh phiên bản"
   },
   "violation": {
     "bad_format": "Mã sai định dạng",
@@ -400,5 +401,29 @@
     "priceError": "Nhập cả hai đơn giá: số lớn hơn hoặc bằng 0, tối đa 4 chữ số thập phân.",
     "currency": "Đơn vị tiền",
     "currencyError": "Đơn vị tiền gồm 3 chữ cái, ví dụ USD."
+  },
+  "diff": {
+    "title": "So sánh phiên bản",
+    "sub": "So sánh theo mục giữa hai phiên bản của cùng một tài liệu.",
+    "back": "Về tài liệu",
+    "document": "Tài liệu",
+    "from": "Phiên bản cũ",
+    "to": "Phiên bản mới",
+    "draft": "Bản đang soạn",
+    "statSections": "Mục thay đổi",
+    "ofSections": "trên {{n}} mục",
+    "statCodesAdded": "Mã thêm mới",
+    "statCodesRemoved": "Mã bị bỏ",
+    "edited": "Sửa {{count}} dòng",
+    "added": "thêm {{count}} dòng",
+    "removed": "bớt {{count}} dòng",
+    "sectionAdded": "Mục mới",
+    "sectionRemoved": "Mục bị bỏ",
+    "whitespace": "Đổi khoảng trắng",
+    "lineAdded": "Thêm: ",
+    "lineRemoved": "Bỏ: ",
+    "identical": "Hai phiên bản giống nhau ở mọi mục.",
+    "emptyTitle": "Tài liệu mới có một phiên bản",
+    "emptyBody": "Cần ít nhất hai phiên bản để so sánh. Phiên bản tăng mỗi lần nộp vào cổng."
   }
 }

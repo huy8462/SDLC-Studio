@@ -1,6 +1,7 @@
 /**
  * Bảng đường dẫn của giao diện web theo mục 5.16 của DDD-00. Mốc M0.3 có SCR-01 đến SCR-05 và
- * SCR-19; mốc M0.4 thêm SCR-07, SCR-20 và danh sách tài liệu của giai đoạn (phần đầu của SCR-06); đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
+ * SCR-19; mốc M0.4 thêm SCR-07, SCR-20 và danh sách tài liệu của giai đoạn (phần đầu của SCR-06); mốc M1.1
+ * thêm SCR-08; đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
  */
 import { Navigate, type RouteObject } from 'react-router';
 
@@ -14,6 +15,7 @@ import { ProjectOverview } from './screens/ProjectOverview.js';
 import { ProjectSettings } from './screens/ProjectSettings.js';
 import { Setup } from './screens/Setup.js';
 import { UsersRoles } from './screens/UsersRoles.js';
+import { VersionDiff } from './screens/VersionDiff.js';
 
 /** Đường dẫn và màn hình tương ứng (cột SCR của bảng mục 5.16). */
 export const ROUTE_TABLE = [
@@ -26,6 +28,7 @@ export const ROUTE_TABLE = [
   { path: '/p/:projectId/settings/claude', scr: 'SCR-20', element: <ClaudeConnection /> },
   { path: '/p/:projectId/stage/:n', scr: 'SCR-06', element: <DocumentList /> },
   { path: '/p/:projectId/doc/:docId', scr: 'SCR-07', element: <DocumentView /> },
+  { path: '/p/:projectId/doc/:docId/diff', scr: 'SCR-08', element: <VersionDiff /> },
 ] as const;
 
 export const routes: RouteObject[] = [

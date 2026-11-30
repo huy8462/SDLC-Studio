@@ -2,8 +2,9 @@
  * Các phiên bản của một tài liệu và so sánh hai phiên bản theo mục (FR-DOC-07, FR-DOC-08;
  * `diffVersions` ở mục 5.1 của DDD-00; TSK-035).
  *
- * Commit của phiên bản `v` là commit cuối cùng mà tệp mang `version = v` ở phần đầu YAML. Phiên
- * bản được sắp tăng dần theo số.
+ * Commit của phiên bản `v` là commit `gate.bump` đặt `version = v` (nội dung lúc nộp vào cổng); tệp
+ * chưa từng qua cổng ở phiên bản đó thì là commit cuối cùng mang `version = v` ở phần đầu YAML.
+ * Phiên bản được sắp tăng dần theo số. `draft` là bản đang soạn.
  */
 import { diffLines } from 'diff';
 
@@ -18,7 +19,7 @@ import { compareVersions } from './version.js';
 /** Một phiên bản của tài liệu (phần tử của `listVersions`). */
 export interface DocumentVersion {
   readonly version: string;
-  /** Commit cuối cùng mang phiên bản này. */
+  /** Commit `gate.bump` đặt phiên bản này, nếu không có thì commit cuối cùng mang phiên bản này. */
   readonly commit: string;
   readonly at: string;
   readonly authorName: string;
@@ -71,7 +72,14 @@ export async function listVersions(
   const seen = new Map<string, DocumentVersion>();
   for (const [i, h] of history.value.entries()) {
     const v = versionOf(Buffer.from(blobs.value[i] ?? []).toString('utf8'));
-    if (v === undefined || seen.has(v)) continue;
+    if (v === undefined) continue;
+    const known = seen.get(v);
+    if (known !== undefined) {
+      // Commit nộp vào cổng là bản chính thức của phiên bản, kể cả khi sau đó còn sửa tiếp.
+      if (h.action === 'gate.bump')
+        seen.set(v, { ...known, commit: h.commit, at: h.at, authorName: h.authorName });
+      continue;
+    }
     const row = doc.value.changelog.findLast((r) => r.newVersion === v);
     const change = row
       ? {
@@ -109,7 +117,7 @@ export interface SectionDiff {
   readonly title: string;
   readonly level: number;
   readonly status: SectionDiffStatus;
-  /** Khác biệt theo dòng; chỉ có với mục `changed`. */
+  /** Khác biệt theo dòng; mục `added` toàn dòng `+`, mục `removed` toàn dòng `-`, mục `same` không có. */
   readonly lines?: readonly DiffLine[];
 }
 
@@ -122,6 +130,10 @@ function sectionBody(lines: readonly string[], s: Section, all: readonly Section
     .join('\n')
     .replace(/[ \t]+$/gm, '')
     .replace(/\n+$/, '');
+}
+
+function whole(kind: '+' | '-', body: string): DiffLine[] {
+  return body.split('\n').map((text) => ({ kind, text }));
 }
 
 /** So hai văn bản tệp nguồn theo mục, ghép theo `sectionId`. Hàm thuần. */
@@ -140,7 +152,11 @@ export function diffSources(path: string, from: string, to: string): Result<Sect
     const old = before.get(s.id);
     const base = { id: s.id, title: s.title, level: s.level };
     if (old === undefined) {
-      out.push({ ...base, status: 'added' });
+      out.push({
+        ...base,
+        status: 'added',
+        lines: whole('+', sectionBody(lb, s, b.value.sections)),
+      });
       continue;
     }
     const x = sectionBody(la, old, a.value.sections);
@@ -161,15 +177,24 @@ export function diffSources(path: string, from: string, to: string): Result<Sect
     if (done.has(s.id)) continue;
     const prev = a.value.sections.filter((x) => x.lineStart < s.lineStart && done.has(x.id)).at(-1);
     const at = prev ? out.findIndex((d) => d.id === prev.id) + 1 : 0;
-    out.splice(at, 0, { id: s.id, title: s.title, level: s.level, status: 'removed' });
+    out.splice(at, 0, {
+      id: s.id,
+      title: s.title,
+      level: s.level,
+      status: 'removed',
+      lines: whole('-', sectionBody(la, s, a.value.sections)),
+    });
     done.add(s.id);
   }
   return ok(out);
 }
 
+/** Giá trị của `from` hoặc `to` chỉ bản đang soạn: tệp tại commit của `snap` (trường 3 của SCR-08). */
+export const DRAFT_VERSION = 'draft';
+
 /**
- * `diffVersions(docId, from, to)`: khác biệt theo mục giữa hai phiên bản của tài liệu. Phiên bản
- * không có trong lịch sử thì SYS-03.
+ * `diffVersions(docId, from, to)`: khác biệt theo mục giữa hai phiên bản của tài liệu; `draft` là
+ * bản đang soạn. Phiên bản không có trong lịch sử thì SYS-03.
  */
 export async function diffVersions(
   snap: Snapshot,
@@ -185,12 +210,17 @@ export async function diffVersions(
   if (!doc.ok) return doc;
   const history = await logWithPaths(snap.repo, doc.value.path, snap.commit);
   if (!history.ok) return history;
-  const pick = (v: string) => versions.value.find((x) => x.version === v);
+  const draft = { commit: snap.commit };
+  const pick = (v: string) =>
+    v === DRAFT_VERSION ? draft : versions.value.find((x) => x.version === v);
   const a = pick(from);
   const b = pick(to);
   if (a === undefined) return err('SYS-03', { docId, version: from });
   if (b === undefined) return err('SYS-03', { docId, version: to });
-  const pathAt = (c: string) => history.value.find((h) => h.commit === c)?.path ?? doc.value.path;
+  const pathAt = (c: string) =>
+    c === snap.commit
+      ? doc.value.path
+      : (history.value.find((h) => h.commit === c)?.path ?? doc.value.path);
   const blobs = await readBlobs(snap.repo, [
     `${a.commit}:${pathAt(a.commit)}`,
     `${b.commit}:${pathAt(b.commit)}`,

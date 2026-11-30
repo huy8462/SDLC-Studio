@@ -201,6 +201,15 @@ export function DocumentView() {
                 })
               : docId
           }
+          actions={
+            <Button
+              component={Link}
+              to={`${base}/doc/${encodeURIComponent(docId)}/diff`}
+              variant="default"
+            >
+              {t('doc.compare')}
+            </Button>
+          }
         />
         {languages.length > 1 ? (
           <nav className="tabs" aria-label={t('doc.languages')}>

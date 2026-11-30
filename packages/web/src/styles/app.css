@@ -577,6 +577,22 @@ table.tbl {
 .toolbar .field {
   flex: 0 1 12rem;
 }
+.diff-add {
+  background: var(--color-green-0);
+  color: var(--color-green-9);
+}
+.diff-del {
+  background: var(--color-red-0);
+  color: var(--color-red-9);
+  text-decoration: line-through;
+}
+.diff-lines p {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .toolbar .grow {
   flex: 1 1 auto;
 }

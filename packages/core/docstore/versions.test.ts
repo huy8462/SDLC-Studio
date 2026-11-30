@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { git } from '../git/index.js';
+import { git, readFileAt } from '../git/index.js';
 import { createTempRepo, type TempRepo } from '../git/temp-repo.js';
 import { FakeClock } from '../kernel/index.js';
 import { bumpVersion } from './version.js';
 import { docWithChangelog } from './version.test.js';
-import { diffSources, diffVersions, listVersions, versionOf } from './versions.js';
+import { DRAFT_VERSION, diffSources, diffVersions, listVersions, versionOf } from './versions.js';
 
 const ACTOR = { name: 'Trần Thị Soạn', email: 'soan@example.invalid' };
 const PATH = 'docs/SRS/srs-01.vi.md';
@@ -23,7 +23,7 @@ describe('phiên bản của tài liệu (FR-DOC-07)', () => {
     expect(versionOf('# không có phần đầu\nversion: "1.0"\n')).toBeUndefined();
   });
 
-  it('commit của phiên bản là commit cuối cùng mang phiên bản đó; theo cả lần đổi tên', async () => {
+  it('commit của phiên bản: commit gate.bump, nếu không có thì commit cuối cùng mang phiên bản; theo cả lần đổi tên', async () => {
     const edited = docWithChangelog('SRS-01', 'vi', '0.1').replace('Nội dung.', 'Nội dung sửa.');
     const last01 = await t.write({ [PATH]: edited });
     const bumped = await bumpVersion(
@@ -54,6 +54,8 @@ describe('phiên bản của tài liệu (FR-DOC-07)', () => {
     expect(versions.value.map((v) => v.version)).toEqual(['0.1', '0.2']);
     expect(versions.value[0]?.commit).toBe(last01);
     expect(versions.value[1]?.change?.description).toBe('Sửa');
+    // Phiên bản đã nộp vào cổng lấy commit gate.bump, không lấy commit đổi tên sau đó.
+    expect(versions.value[1]?.commit).toBe(bumped.value.commit);
   });
 
   it('diffVersions: mục đổi có khác biệt theo dòng; phiên bản không có thì SYS-03', async () => {
@@ -76,6 +78,23 @@ describe('phiên bản của tài liệu (FR-DOC-07)', () => {
     expect(d.value.find((s) => s.id === '1')?.status).toBe('same');
     const log = d.value.find((s) => s.status === 'changed');
     expect(log?.lines?.some((l) => l.kind === '+' && l.text.includes('| 0.1 |'))).toBe(true);
+    // Bản đang soạn so với 0.2: chưa sửa gì sau khi tăng phiên bản nên mọi mục giống nhau.
+    const draft = await diffVersions(snap, 'SRS-01', 'vi', '0.2', DRAFT_VERSION);
+    expect(draft.ok && draft.value.every((s) => s.status === 'same')).toBe(true);
+    const current = async () => {
+      const f = await readFileAt(t.repo, 'HEAD', PATH);
+      if (!f.ok) throw new Error('read');
+      return f.value.content.replace('Nội dung sửa.', 'Bản nháp.');
+    };
+    await t.write({ [PATH]: await current() });
+    const draft2 = await diffVersions(
+      { repo: t.repo, commit: 'HEAD' },
+      'SRS-01',
+      'vi',
+      '0.2',
+      DRAFT_VERSION,
+    );
+    expect(draft2.ok && draft2.value.find((s) => s.id === '1')?.status).toBe('changed');
     const missing = await diffVersions(snap, 'SRS-01', 'vi', '0.1', '9.9');
     expect(missing.ok ? 'ok' : missing.error.code).toBe('SYS-03');
   });
@@ -97,5 +116,12 @@ describe('phiên bản của tài liệu (FR-DOC-07)', () => {
     const lines = d.value[2]?.lines ?? [];
     expect(lines).toContainEqual({ kind: '-', text: 'Nội dung.' });
     expect(lines).toContainEqual({ kind: '+', text: 'Khác.' });
+    expect(d.value.find((s) => s.id === '4')?.lines).toEqual([
+      { kind: '+', text: '## 4. Mới' },
+      { kind: '+', text: '' },
+      { kind: '+', text: 'Thêm.' },
+    ]);
+    expect(d.value.find((s) => s.id === '2')?.lines?.every((l) => l.kind === '-')).toBe(true);
+    expect(d.value.find((s) => s.id === '3')?.lines).toBeUndefined();
   });
 });

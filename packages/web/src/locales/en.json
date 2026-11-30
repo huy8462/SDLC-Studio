@@ -346,7 +346,8 @@
     "codePrefixInvalid": "A prefix has 2 to 4 capital letters, optionally followed by a dash part, e.g. FR-DOC",
     "allocate": "Allocate code",
     "save": "Save",
-    "savedAt": "Saved · commit {{commit}}"
+    "savedAt": "Saved · commit {{commit}}",
+    "compare": "Compare versions"
   },
   "violation": {
     "bad_format": "Malformed code",
@@ -400,5 +401,29 @@
     "priceError": "Enter both prices: a number of 0 or more, with at most 4 decimal places.",
     "currency": "Currency",
     "currencyError": "The currency has 3 letters, for example USD."
+  },
+  "diff": {
+    "title": "Compare versions",
+    "sub": "Section-by-section comparison of two versions of the same document.",
+    "back": "Back to the document",
+    "document": "Document",
+    "from": "Old version",
+    "to": "New version",
+    "draft": "Working copy",
+    "statSections": "Changed sections",
+    "ofSections": "of {{n}} sections",
+    "statCodesAdded": "Added codes",
+    "statCodesRemoved": "Removed codes",
+    "edited": "{{count}} row(s) changed",
+    "added": "{{count}} row(s) added",
+    "removed": "{{count}} row(s) removed",
+    "sectionAdded": "New section",
+    "sectionRemoved": "Section removed",
+    "whitespace": "Whitespace changed",
+    "lineAdded": "Added: ",
+    "lineRemoved": "Removed: ",
+    "identical": "The two versions are identical in every section.",
+    "emptyTitle": "The document only has one version",
+    "emptyBody": "At least two versions are needed to compare. The version increases on each gate submission."
   }
 }

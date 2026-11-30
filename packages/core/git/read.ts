@@ -257,6 +257,8 @@ export async function log(repo: Repo, path: string, ref = 'HEAD'): Promise<Resul
 /** Một commit trong lịch sử của tệp kèm đường dẫn của tệp ở commit đó (theo lần đổi tên). */
 export interface PathLogEntry extends LogEntry {
   readonly path: string;
+  /** Giá trị trailer `Sdlc-Action` của commit, nếu có. */
+  readonly action?: string;
 }
 
 /**
@@ -270,7 +272,7 @@ export async function logWithPaths(
 ): Promise<Result<PathLogEntry[]>> {
   const out = await gitText(repo.root, [
     'log',
-    `--format=%x1d${LOG_FORMAT}`,
+    `--format=%x1d${LOG_FORMAT}%(trailers:key=Sdlc-Action,valueonly,separator=%x2C)%x1f`,
     '--follow',
     '--diff-filter=d',
     '--name-only',
@@ -283,13 +285,16 @@ export async function logWithPaths(
   for (const block of out.value.split('\x1d')) {
     if (block.trim() === '') continue;
     const sep = block.indexOf('\x1e');
+    const end = block.indexOf('\x1f', sep);
     const [entry] = parseLog(block.slice(0, sep + 1));
+    const action = block.slice(sep + 1, end).trim();
     const names = block
-      .slice(sep + 1)
+      .slice(end + 1)
       .split('\n')
       .map((l) => l.trim())
       .filter((l) => l !== '');
-    if (entry && names[0]) entries.push({ ...entry, path: names[0] });
+    if (entry && names[0])
+      entries.push({ ...entry, path: names[0], ...(action ? { action } : {}) });
   }
   return ok(entries);
 }

@@ -35,6 +35,34 @@ export type TraceReport = Schemas['TraceReport'];
 export type DocLanguage = 'vi' | 'en';
 export type SaveSectionResult = Ok<'saveSection'>;
 
+/** Một phiên bản của tài liệu (`DocumentVersion` ở `packages/core/docstore/versions.ts`). */
+export interface DocumentVersion {
+  readonly version: string;
+  readonly commit: string;
+  readonly at: string;
+  readonly authorName: string;
+  readonly change?: {
+    readonly oldVersion: string;
+    readonly date: string;
+    readonly location: string;
+    readonly description: string;
+    readonly reason: string;
+    readonly newVersion: string;
+  };
+}
+
+/** Khác biệt của một mục giữa hai phiên bản (`SectionDiff` của lõi). */
+export interface SectionDiff {
+  readonly id: string;
+  readonly title: string;
+  readonly level: number;
+  readonly status: 'added' | 'removed' | 'changed' | 'same';
+  readonly lines?: readonly { readonly kind: '+' | '-' | ' '; readonly text: string }[];
+}
+
+/** Giá trị `from`/`to` của `compareVersions` chỉ bản đang soạn (trường 3 của SCR-08). */
+export const DRAFT_VERSION = 'draft';
+
 export type ClaudeConnection = Schemas['ClaudeConnection'];
 export type ConnectionTestResult = Schemas['ConnectionTestResult'];
 export type ModelPrice = Schemas['ModelPrice'];
@@ -66,6 +94,9 @@ export const keys = {
   document: (id: string, docId: string, lang: string) =>
     ['project', id, 'document', docId, lang] as const,
   trace: (id: string) => ['project', id, 'trace'] as const,
+  versions: (id: string, docId: string) => ['project', id, 'versions', docId] as const,
+  diff: (id: string, docId: string, from: string, to: string) =>
+    ['project', id, 'diff', docId, from, to] as const,
   connection: ['connection'] as const,
 };
 
@@ -251,6 +282,48 @@ export function useTraceReport(id: string, enabled = true): UseQueryResult<Trace
         body: {},
         signal,
       }),
+  });
+}
+
+/** Các phiên bản của tài liệu, cũ nhất trước (`listVersions`). */
+export function useVersions(
+  id: string,
+  docId: string,
+): UseQueryResult<DocumentVersion[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.versions(id, docId),
+    enabled: docId !== '',
+    queryFn: async ({ signal }) => {
+      const r = await api.call(
+        'listVersions',
+        `/projects/${enc(id)}/documents/${enc(docId)}/versions`,
+        { signal },
+      );
+      return r.versions as unknown as DocumentVersion[];
+    },
+  });
+}
+
+/** Khác biệt theo mục giữa hai phiên bản (`compareVersions`); chỉ chạy khi hai phiên bản khác nhau. */
+export function useCompareVersions(
+  id: string,
+  docId: string,
+  from: string | undefined,
+  to: string | undefined,
+): UseQueryResult<SectionDiff[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.diff(id, docId, from ?? '', to ?? ''),
+    enabled: from !== undefined && to !== undefined && from !== to,
+    queryFn: async ({ signal }) => {
+      const r = await api.call(
+        'compareVersions',
+        `/projects/${enc(id)}/documents/${enc(docId)}/diff`,
+        { signal, query: { from: from ?? '', to: to ?? '' } },
+      );
+      return r.sections as unknown as SectionDiff[];
+    },
   });
 }
 

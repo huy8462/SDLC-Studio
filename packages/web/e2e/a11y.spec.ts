@@ -34,6 +34,7 @@ test('8 màn hình của Pha 0 không có vi phạm axe mức critical, serious'
   await check(page, `${o}/p/A11Y`, 'SCR-04');
   await check(page, `${o}/p/A11Y/settings`, 'SCR-05');
   await check(page, `${o}/p/A11Y/doc/SRS-01`, 'SCR-07');
+  await check(page, `${o}/p/A11Y/doc/SRS-01/diff`, 'SCR-08');
   await check(page, `${o}/p/A11Y/settings/users`, 'SCR-19');
   await check(page, `${o}/p/A11Y/settings/claude`, 'SCR-20');
 });
