@@ -22,6 +22,8 @@ ERR-GAT-04: Còn điểm gắn cờ chưa có cách xử lý
 ERR-GAT-05: Bạn không giữ vai trò ký của cổng này
 ERR-GAT-06: Có cổng phía trước đang mở lại
 ERR-GAT-07: Tài liệu đã thay đổi sau khi nộp
+ERR-PUB-01: Chưa có template cho định dạng này
+ERR-PUB-02: Xuất bản không thành công
 ERR-TRC-01: Không đọc được tệp nguồn
 ERR-AIC-01: Chưa cấu hình kết nối Claude
 ERR-AIC-02: Không xác thực được với Claude

@@ -24,6 +24,11 @@
       "types": "./dist/audit/index.d.ts",
       "default": "./dist/audit/index.js"
     },
+    "./browser": {
+      "sdlc-source": "./browser/index.ts",
+      "types": "./dist/browser/index.d.ts",
+      "default": "./dist/browser/index.js"
+    },
     "./claude": {
       "sdlc-source": "./claude/index.ts",
       "types": "./dist/claude/index.d.ts",
@@ -89,7 +94,9 @@
     "ajv-formats": "3.0.1",
     "diff": "8.0.4",
     "execa": "10.2.1",
+    "mermaid": "11.17.2",
     "pino": "10.4.0",
+    "playwright-core": "1.63.0",
     "remark-gfm": "4.0.1",
     "remark-parse": "11.0.0",
     "unified": "11.0.5",

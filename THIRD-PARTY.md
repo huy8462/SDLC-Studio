@@ -2,7 +2,7 @@
 
 Tệp sinh tự động bằng `npm run licenses` từ `package-lock.json`; không sửa tay. Chính sách giấy phép theo ADR-022: thư viện liên kết vào sản phẩm chỉ mang MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0, CC0-1.0, Unlicense, BlueOak-1.0.0, 0BSD. SDLC Studio phát hành theo Apache-2.0 (tệp `LICENSE`).
 
-Tổng: 727 thư viện (359 liên kết vào sản phẩm, 368 công cụ phát triển). Theo giấy phép: MIT: 601; ISC: 52; Apache-2.0: 25; BSD-3-Clause: 15; MPL-2.0: 14; BSD-2-Clause: 9; BlueOak-1.0.0: 6; (MIT OR CC0-1.0): 1; (MPL-2.0 OR Apache-2.0): 1; 0BSD: 1; Python-2.0: 1; Unlicense: 1.
+Tổng: 727 thư viện (360 liên kết vào sản phẩm, 367 công cụ phát triển). Theo giấy phép: MIT: 601; ISC: 52; Apache-2.0: 25; BSD-3-Clause: 15; MPL-2.0: 14; BSD-2-Clause: 9; BlueOak-1.0.0: 6; (MIT OR CC0-1.0): 1; (MPL-2.0 OR Apache-2.0): 1; 0BSD: 1; Python-2.0: 1; Unlicense: 1.
 
 ## 1. Thư viện liên kết vào sản phẩm
 
@@ -290,6 +290,7 @@ Tổng: 727 thư viện (359 liên kết vào sản phẩm, 368 công cụ phát
 | pino | 10.4.0 | MIT |
 | pino-abstract-transport | 3.0.0 | MIT |
 | pino-std-serializers | 7.1.0 | MIT |
+| playwright-core | 1.63.0 | Apache-2.0 |
 | points-on-curve | 0.2.0 | MIT |
 | points-on-path | 0.2.1 | MIT |
 | pretty-ms | 9.3.1 | MIT |
@@ -660,7 +661,6 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | picocolors | 1.1.1 | ISC |
 | picomatch | 4.0.7 | MIT |
 | playwright | 1.63.0 | Apache-2.0 |
-| playwright-core | 1.63.0 | Apache-2.0 |
 | playwright-core | 1.65.1 | Apache-2.0 |
 | pluralize | 8.0.0 | MIT |
 | possible-typed-array-names | 1.1.0 | MIT |
