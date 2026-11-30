@@ -593,6 +593,27 @@ table.tbl {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.kv {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+  gap: var(--spacing-xs) var(--spacing-md);
+  margin: 0;
+}
+.kv dt {
+  color: var(--color-dimmed);
+}
+.kv dd {
+  margin: 0;
+}
+.codes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xxs) var(--spacing-xs);
+}
+.card-b .pad {
+  margin: 0;
+  padding: var(--spacing-md);
+}
 .toolbar .grow {
   flex: 1 1 auto;
 }
@@ -784,6 +805,13 @@ table.tbl {
 }
 
 @media (max-width: 48rem) {
+  .kv {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 var(--spacing-md);
+  }
+  .kv dd {
+    margin-bottom: var(--spacing-xs);
+  }
   .app {
     grid-template-columns: minmax(0, 1fr);
   }

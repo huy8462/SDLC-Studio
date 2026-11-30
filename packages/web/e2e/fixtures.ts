@@ -231,6 +231,9 @@ export async function ensureProject(
       uiLanguage: 'vi',
     });
   }
+  // Một tệp test khác trên cùng máy chủ có thể đã tạo dự án này.
+  const projects = (await api(page, studio, 'GET', '/projects')) as { code: string }[];
+  if (projects.some((p) => p.code === code)) return;
   await api(page, studio, 'POST', '/projects', {
     code,
     name: `Dự án ${code}`,

@@ -63,6 +63,22 @@ export interface SectionDiff {
 /** Giá trị `from`/`to` của `compareVersions` chỉ bản đang soạn (trường 3 của SCR-08). */
 export const DRAFT_VERSION = 'draft';
 
+export type CodeEntry = Schemas['CodeEntry'];
+export type CodeNeighbors = Schemas['CodeNeighbors'];
+
+/** Một dòng của ma trận truy vết (`MatrixRow` ở `packages/core/trace/matrix.ts`). */
+export interface MatrixRow {
+  readonly code: string;
+  readonly docId: string;
+  readonly sectionId: string;
+  readonly cells: readonly (readonly string[])[];
+}
+
+export interface TraceMatrix {
+  readonly rows: readonly MatrixRow[];
+  readonly coverage: readonly CoverageRow[];
+}
+
 export type ClaudeConnection = Schemas['ClaudeConnection'];
 export type ConnectionTestResult = Schemas['ConnectionTestResult'];
 export type ModelPrice = Schemas['ModelPrice'];
@@ -94,6 +110,10 @@ export const keys = {
   document: (id: string, docId: string, lang: string) =>
     ['project', id, 'document', docId, lang] as const,
   trace: (id: string) => ['project', id, 'trace'] as const,
+  matrix: (id: string, layers: string, phase: string, onlyGaps: boolean) =>
+    ['project', id, 'matrix', layers, phase, onlyGaps] as const,
+  neighbors: (id: string, code: string) => ['project', id, 'code', code] as const,
+  searchCodes: (id: string, q: string) => ['project', id, 'searchCodes', q] as const,
   versions: (id: string, docId: string) => ['project', id, 'versions', docId] as const,
   diff: (id: string, docId: string, from: string, to: string) =>
     ['project', id, 'diff', docId, from, to] as const,
@@ -282,6 +302,55 @@ export function useTraceReport(id: string, enabled = true): UseQueryResult<Trace
         body: {},
         signal,
       }),
+  });
+}
+
+/** Ma trận truy vết tại đầu nhánh (`getTraceMatrix`); `phase` rỗng là mọi pha. */
+export function useTraceMatrix(
+  id: string,
+  layers: string,
+  phase: string,
+  onlyGaps: boolean,
+): UseQueryResult<TraceMatrix, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.matrix(id, layers, phase, onlyGaps),
+    queryFn: async ({ signal }) => {
+      const r = await api.call('getTraceMatrix', `/projects/${enc(id)}/trace/matrix`, {
+        signal,
+        query: {
+          layers,
+          phase: phase === '' ? undefined : Number(phase),
+          onlyGaps: onlyGaps || undefined,
+        },
+      });
+      return r as unknown as TraceMatrix;
+    },
+  });
+}
+
+/** Một mã và các mã nối với nó (`getCodeNeighbors`); không chạy khi chưa có mã. */
+export function useCodeNeighbors(
+  id: string,
+  code: string,
+): UseQueryResult<CodeNeighbors, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.neighbors(id, code),
+    enabled: code !== '',
+    queryFn: ({ signal }) =>
+      api.call('getCodeNeighbors', `/projects/${enc(id)}/trace/codes/${enc(code)}`, { signal }),
+  });
+}
+
+/** Tìm mã theo tiền tố hoặc cụm từ (`searchCodes`); không chạy khi ô tìm trống. */
+export function useSearchCodes(id: string, q: string): UseQueryResult<CodeEntry[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.searchCodes(id, q),
+    enabled: q.trim() !== '',
+    queryFn: ({ signal }) =>
+      api.call('searchCodes', `/projects/${enc(id)}/trace/codes`, { signal, query: { q } }),
   });
 }
 

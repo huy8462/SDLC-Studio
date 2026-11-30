@@ -1,11 +1,12 @@
 /**
  * Bảng đường dẫn của giao diện web theo mục 5.16 của DDD-00. Mốc M0.3 có SCR-01 đến SCR-05 và
  * SCR-19; mốc M0.4 thêm SCR-07, SCR-20 và danh sách tài liệu của giai đoạn (phần đầu của SCR-06); mốc M1.1
- * thêm SCR-08; đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
+ * thêm SCR-08, SCR-13, SCR-14; đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
  */
 import { Navigate, type RouteObject } from 'react-router';
 
 import { ClaudeConnection } from './screens/ClaudeConnection.js';
+import { CodeLookup } from './screens/CodeLookup.js';
 import { DocumentList } from './screens/DocumentList.js';
 import { DocumentView } from './screens/DocumentView.js';
 import { NotFound } from './screens/NotFound.js';
@@ -14,6 +15,7 @@ import { ProjectList } from './screens/ProjectList.js';
 import { ProjectOverview } from './screens/ProjectOverview.js';
 import { ProjectSettings } from './screens/ProjectSettings.js';
 import { Setup } from './screens/Setup.js';
+import { TraceMatrix } from './screens/TraceMatrix.js';
 import { UsersRoles } from './screens/UsersRoles.js';
 import { VersionDiff } from './screens/VersionDiff.js';
 
@@ -29,6 +31,8 @@ export const ROUTE_TABLE = [
   { path: '/p/:projectId/stage/:n', scr: 'SCR-06', element: <DocumentList /> },
   { path: '/p/:projectId/doc/:docId', scr: 'SCR-07', element: <DocumentView /> },
   { path: '/p/:projectId/doc/:docId/diff', scr: 'SCR-08', element: <VersionDiff /> },
+  { path: '/p/:projectId/trace/matrix', scr: 'SCR-13', element: <TraceMatrix /> },
+  { path: '/p/:projectId/trace/codes/:code?', scr: 'SCR-14', element: <CodeLookup /> },
 ] as const;
 
 export const routes: RouteObject[] = [

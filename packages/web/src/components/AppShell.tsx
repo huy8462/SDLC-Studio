@@ -70,6 +70,19 @@ function ProjectNav({ project }: { readonly project: ShellProject }) {
           </NavLink>
         </li>
       </ul>
+      <h2>{t('nav.trace')}</h2>
+      <ul>
+        <li>
+          <NavLink to={`${base}/trace/matrix`} end>
+            <span>{t('nav.matrix')}</span>
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to={`${base}/trace/codes`}>
+            <span>{t('nav.lookup')}</span>
+          </NavLink>
+        </li>
+      </ul>
       <h2>{t('nav.config')}</h2>
       <ul>
         <li>
