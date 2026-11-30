@@ -1,0 +1,129 @@
+/**
+ * Ảnh chụp chỉ đọc của repo tại một commit cho bộ máy cổng (`Snapshot` ở mục 6.1 của DDD tổng
+ * quan; TSK-042): tệp đã phân tích, chỉ mục, tệp `_data`, văn bản tệp nguồn của cổng, kết quả thu
+ * thập trong `.sdlc/stages`.
+ */
+import { Buffer } from 'node:buffer';
+
+import { DOC_TYPE_REGISTRY, loadDocumentFiles, type DocumentFile } from '../docstore/index.js';
+import { gitText, listFiles, readBlobs, type Repo } from '../git/index.js';
+import { ok, parseYamlValue, type Result } from '../kernel/index.js';
+import { resolveCommit, traceIndexAt, type CheckOptions, type Index } from '../trace/index.js';
+
+/** Một kết quả thu thập: commit nội dung được đo và dữ liệu. */
+export interface Collected {
+  readonly kind: string;
+  readonly commit: string;
+  readonly at: string;
+  readonly result: unknown;
+}
+
+export interface GateSnapshot {
+  readonly repo: Repo;
+  readonly commit: string;
+  /** Thời điểm commit (RFC 3339), dùng thay cho đồng hồ trong CHK. */
+  readonly committedAt: string;
+  readonly gate: number;
+  readonly index: Index;
+  /** Mọi tệp nguồn tài liệu của dự án. */
+  readonly files: readonly DocumentFile[];
+  /** `docs(g)`: tệp nguồn của các loại tài liệu thuộc giai đoạn `g`, cả hai ngôn ngữ. */
+  readonly docs: readonly DocumentFile[];
+  /** Văn bản của từng tệp trong `docs`, theo đường dẫn. */
+  readonly texts: ReadonlyMap<string, string>;
+  /** Tệp `_data/*.yaml` của các loại tài liệu (mọi giai đoạn) đã đọc YAML, theo đường dẫn. */
+  readonly data: ReadonlyMap<string, unknown>;
+  /** Commit nội dung của `docs(g)` (mục 4.1 của DDD-00). */
+  readonly contentCommit: string;
+  /** Kết quả thu thập của giai đoạn `g`, theo loại. */
+  readonly collected: ReadonlyMap<string, Collected>;
+}
+
+/** Thư mục tài liệu của giai đoạn `stage`. */
+export function stageDirs(stage: number): string[] {
+  return DOC_TYPE_REGISTRY.filter((t) => t.stage === stage).map((t) => t.dir);
+}
+
+/** Tệp kết quả thu thập: `.sdlc/stages/S<n>/collected/<loại>.yaml`. */
+export const collectedPath = (stage: number, kind: string) =>
+  `.sdlc/stages/S${stage}/collected/${kind}.yaml`;
+
+/** `contentCommit(g)`: commit gần nhất chạm tệp nguồn hoặc `_data` của giai đoạn, bỏ qua `.sdlc`. */
+export async function contentCommitOf(
+  repo: Repo,
+  commit: string,
+  gate: number,
+): Promise<Result<string>> {
+  const dirs = stageDirs(gate);
+  if (dirs.length === 0) return ok(commit);
+  const out = await gitText(repo.root, ['log', '-1', '--format=%H', commit, '--', ...dirs]);
+  if (!out.ok) return out;
+  return ok(out.value.trim() === '' ? commit : out.value.trim());
+}
+
+/** Dựng ảnh chụp của cổng `gate` tại `commit`. */
+export async function buildGateSnapshot(
+  repo: Repo,
+  commitRef: string,
+  gate: number,
+  options: CheckOptions = {},
+): Promise<Result<GateSnapshot>> {
+  const resolved = await resolveCommit({ repo, commit: commitRef });
+  if (!resolved.ok) return resolved;
+  const commit = resolved.value;
+  const snap = { repo, commit };
+  const index = await traceIndexAt(snap, options);
+  if (!index.ok) return index;
+  const files = await loadDocumentFiles(snap, options);
+  if (!files.ok) return files;
+  const dirs = stageDirs(gate);
+  const docs = files.value.filter((f) => dirs.some((d) => f.path.startsWith(`${d}/`)));
+  const listed = await listFiles(repo, commit, ['docs', `.sdlc/stages/S${gate}/collected`]);
+  if (!listed.ok) return listed;
+  const dataFiles = listed.value.filter((e) => /^docs\/[^/]+\/_data\/[^/]+\.yaml$/.test(e.path));
+  const collectedFiles = listed.value.filter((e) => e.path.startsWith('.sdlc/'));
+  const blobs = await readBlobs(repo, [
+    ...docs.map((d) => d.blobHash),
+    ...dataFiles.map((e) => e.blobHash),
+    ...collectedFiles.map((e) => e.blobHash),
+  ]);
+  if (!blobs.ok) return blobs;
+  const text = (i: number) => Buffer.from(blobs.value[i] ?? []).toString('utf8');
+  const texts = new Map(docs.map((d, i) => [d.path, text(i)]));
+  const data = new Map<string, unknown>();
+  for (const [j, e] of dataFiles.entries()) {
+    const v = parseYamlValue(text(docs.length + j), e.path);
+    if (!v.ok) return v;
+    data.set(e.path, v.value);
+  }
+  const collected = new Map<string, Collected>();
+  for (const [j, e] of collectedFiles.entries()) {
+    const v = parseYamlValue(text(docs.length + dataFiles.length + j), e.path);
+    if (!v.ok) return v;
+    const c = v.value as Partial<Collected>;
+    if (typeof c.kind === 'string' && typeof c.commit === 'string')
+      collected.set(c.kind, {
+        kind: c.kind,
+        commit: c.commit,
+        at: String(c.at ?? ''),
+        result: c.result,
+      });
+  }
+  const content = await contentCommitOf(repo, commit, gate);
+  if (!content.ok) return content;
+  const at = await gitText(repo.root, ['show', '-s', '--format=%cI', commit]);
+  if (!at.ok) return at;
+  return ok({
+    repo,
+    commit,
+    committedAt: new Date(at.value.trim()).toISOString().replace(/\.\d{3}Z$/, 'Z'),
+    gate,
+    index: index.value,
+    files: files.value,
+    docs,
+    texts,
+    data,
+    contentCommit: content.value,
+    collected,
+  });
+}

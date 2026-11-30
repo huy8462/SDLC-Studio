@@ -2,3 +2,7 @@
 export * from './model.js';
 export * from './schema.js';
 export * from './store.js';
+export * from './checks/registry.js';
+export * from './snapshot.js';
+export * from './run.js';
+export * from './collect.js';
