@@ -5,14 +5,14 @@ type: SRS
 stage: 2
 title: "SRS-02. Giai đoạn 2: phân tích nghiệp vụ và SRS"
 language: vi
-version: "0.2"
+version: "0.3"
 ---
 # SRS-02. Giai đoạn 2: phân tích nghiệp vụ và SRS
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-02 |
-| Phiên bản | 0.2 |
+| Phiên bản | 0.3 |
 | Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026. Bản 0.2 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.vi.md) bản 0.1; [SRS-00](SRS-00-loi-va-nen-tang-web.vi.md) bản 0.1 |
@@ -26,6 +26,7 @@ version: "0.2"
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-02 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
 | 0.1 | 29/11/2026 | FR-S2-02, FR-S2-04, FR-S2-06 đến 09, FR-S2-13; BR-S2-22 | FR dẫn tới BR-S2-01 đến 05, BR-S2-23; mã ví dụ ở BR-S2-22 đặt trong dấu huyền | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.2 |
+| 0.2 | 30/11/2026 | BR-S2-23 | Thêm nhãn Phạm vi | Yêu cầu thay đổi số 13: kết quả TSK-089, chạy cổng 1, 2 trên tài liệu của chính SDLC Studio | 0.3 |
 
 Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Các chức năng dùng chung theo SRS-00. Mã FR-S2-01 đến FR-S2-14 ứng lần lượt với BRQ-S2-11 đến BRQ-S2-24.
 
@@ -170,7 +171,7 @@ BR-S2-01 đến BR-S2-06 giữ nguyên mã và nội dung ở mục 6 của BRD-
 |---|---|---|---|
 | BR-S2-21 | Khai báo và tính lại ví dụ số | Phạm vi: mọi BR có công thức. Mỗi ví dụ số khai báo 4 phần: biểu thức, giá trị của từng biến, quy tắc làm tròn (cắt bỏ hoặc làm tròn tới k chữ số thập phân), kết quả. KHI kết quả tính lại bằng bộ tính tất định khác kết quả khai báo THÌ CHK-S2-05 không đạt; chênh lệch cho phép là 0 | Ví dụ: biểu thức A ÷ B × 100, A = 39, B = 41, cắt bỏ tới 1 chữ số thập phân, kết quả khai báo 95,1. Tính lại: 95,1219 cắt bỏ thành 95,1: khớp. Nếu SRS ghi 95,2 thì không khớp |
 | BR-S2-22 | Phạm vi được sửa khi viết lại một mục | Phạm vi: FR-S2-12. Tập mục được phép sửa = mục được chọn + mọi mục có tham chiếu trực tiếp tới một mã khai báo trong mục được chọn. KHI tác tử sửa mục ngoài tập này THÌ hệ thống loại phần sửa đó | Ví dụ: viết lại `FR-BAL-03`; `BR-BAL-02` và SCR-04 tham chiếu `FR-BAL-03` nên thuộc tập; `FR-BAL-04` không tham chiếu nên không thuộc |
-| BR-S2-23 | Vị trí quét từ mơ hồ | KHI một từ của danh mục xuất hiện trong phần phát biểu của FR, BR, NFR THÌ CHK-COR-09 không đạt. NGOẠI LỆ: từ nằm trong phần trích dẫn nguyên văn BRD, trong bảng thuật ngữ, hoặc trong chính bảng danh mục từ mơ hồ | Giảm báo sai ở phần không phải yêu cầu |
+| BR-S2-23 | Vị trí quét từ mơ hồ | Phạm vi: CHK-COR-09 trên SRS. KHI một từ của danh mục xuất hiện trong phần phát biểu của FR, BR, NFR THÌ CHK-COR-09 không đạt. NGOẠI LỆ: từ nằm trong phần trích dẫn nguyên văn BRD, trong bảng thuật ngữ, hoặc trong chính bảng danh mục từ mơ hồ | Giảm báo sai ở phần không phải yêu cầu |
 
 ## 6. Dữ liệu
 

@@ -1,0 +1,259 @@
+# Điểm mở của bộ SRS (CHK-COR-07; lược đồ OpenItem của DDD-01). Sinh từ bảng điểm mở của tài liệu tổng quan
+# theo yêu cầu thay đổi số 13 (TSK-089); bảng trong tài liệu vẫn là nơi đọc, tệp này là nơi máy kiểm.
+
+items:
+  - no: 15
+    content: "Mốc thời gian và ngân sách (ảnh hưởng: Kế hoạch Pha 0, Pha 1; chốt trước: Lập kế hoạch Pha 1)"
+    options:
+      - "Chưa có"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Chưa có"
+    blocking: before_milestone
+  - no: 16
+    content: "Giấy phép mã nguồn mở cụ thể (ảnh hưởng: NFR-08; chốt trước: Công bố mã nguồn)"
+    options:
+      - "Apache-2.0"
+      - "Phương án khác do chủ sản phẩm chọn"
+    blocking: none
+    decision: "Apache-2.0"
+    decidedOn: "2026-11-29"
+  - no: 21
+    content: "Định dạng tệp nguồn của tài liệu (ảnh hưởng: FR-DOC-01, TR-01, TR-02; chốt trước: TSD)"
+    options:
+      - "Markdown kèm phần đầu có cấu trúc; chốt ở TSD"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Markdown kèm phần đầu có cấu trúc; chốt ở TSD"
+    blocking: before_milestone
+  - no: 22
+    content: "Ba mức rủi ro ứng với cổng và vai trò ký nào (ảnh hưởng: FR-PRJ-10; chốt trước: Pha 4)"
+    options:
+      - "Hoãn tới Pha 4; trước đó một mức, đủ 8 cổng"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Hoãn tới Pha 4; trước đó một mức, đủ 8 cổng"
+    blocking: before_milestone
+  - no: 23
+    content: "Đăng nhập nhiều người dùng ở Pha 0 (ảnh hưởng: FR-PRJ-08, SCR-01, NFR-14; chốt trước: Pha 0)"
+    options:
+      - "Một người dùng cục bộ; dữ liệu vẫn có người dùng và vai trò"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Một người dùng cục bộ; dữ liệu vẫn có người dùng và vai trò"
+    blocking: before_milestone
+  - no: 24
+    content: "Điều khoản gói thuê bao Claude có cho chạy tác tử từ ứng dụng web tự cài không (ảnh hưởng: FR-AIC-01, FR-AIC-03, API-01; chốt trước: Đã chốt)"
+    options:
+      - "hỗ trợ cả hai cách kết nối; hệ thống chạy Claude Code nguyên bản, không tự làm đăng nhập và không lưu thông tin đăng nhập thuê bao (ADR-006 của TSD)"
+      - "Phương án khác do chủ sản phẩm chọn"
+    blocking: none
+    decision: "hỗ trợ cả hai cách kết nối; hệ thống chạy Claude Code nguyên bản, không tự làm đăng nhập và không lưu thông tin đăng nhập thuê bao (ADR-006 của TSD)"
+    decidedOn: "2026-11-29"
+  - no: 25
+    content: "Ngưỡng hiệu năng và cấu hình máy tham chiếu (ảnh hưởng: NFR-09, NFR-10; chốt trước: Pha 0)"
+    options:
+      - "2 giây P95; 30 giây cho 5.000 mã; máy tham chiếu là máy của chủ sản phẩm"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "2 giây P95; 30 giây cho 5.000 mã; máy tham chiếu là máy của chủ sản phẩm"
+    blocking: before_milestone
+  - no: 26
+    content: "Hệ điều hành và trình duyệt hỗ trợ (ảnh hưởng: NFR-16, NFR-17; chốt trước: TSD)"
+    options:
+      - "Windows 10 trở lên, macOS, Linux; Chrome, Edge, Firefox"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Windows 10 trở lên, macOS, Linux; Chrome, Edge, Firefox"
+    blocking: before_milestone
+  - no: 27
+    content: "Có lưu nội dung nguồn vào repo không (ảnh hưởng: FR-S1-04; chốt trước: Pha 1)"
+    options:
+      - "Chỉ lưu đoạn trích tối đa 500 ký tự chứa số liệu"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Chỉ lưu đoạn trích tối đa 500 ký tự chứa số liệu"
+    blocking: before_milestone
+  - no: 28
+    content: "Business case có bắt buộc không (ảnh hưởng: FR-S1-13; chốt trước: Pha 1)"
+    options:
+      - "Không bắt buộc"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Không bắt buộc"
+    blocking: before_milestone
+  - no: 29
+    content: "Wireframe ở giai đoạn 2 dừng ở mức nào (ảnh hưởng: FR-S2-08; chốt trước: Pha 1)"
+    options:
+      - "Bố cục vùng và danh sách trường; giao diện hoàn chỉnh thuộc giai đoạn 4"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Bố cục vùng và danh sách trường; giao diện hoàn chỉnh thuộc giai đoạn 4"
+    blocking: before_milestone
+  - no: 30
+    content: "Template SRS tự xây giữ cấu trúc mục của template ngân hàng hay thiết kế lại (ảnh hưởng: FR-S2-14; chốt trước: Pha 0)"
+    options:
+      - "Giữ cấu trúc mục, viết lại nội dung mẫu"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Giữ cấu trúc mục, viết lại nội dung mẫu"
+    blocking: before_milestone
+  - no: 31
+    content: "Giai đoạn 3 và 4 chạy song song hay tuần tự (ảnh hưởng: BR-COR-01; chốt trước: Pha 2)"
+    options:
+      - "Song song sau cổng 2"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Song song sau cổng 2"
+    blocking: before_milestone
+  - no: 32
+    content: "Mô hình mối đe dọa là Nên có hay Bắt buộc (ảnh hưởng: FR-S3-11; chốt trước: Pha 2)"
+    options:
+      - "Nên có; Bắt buộc với mức rủi ro Cao"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Nên có; Bắt buộc với mức rủi ro Cao"
+    blocking: before_milestone
+  - no: 33
+    content: "Bộ tiêu chí khả năng truy cập và mức \"nghiêm trọng\" (ảnh hưởng: NFR-18, FR-S4-08, CHK-S4-06; chốt trước: Đã chốt)"
+    options:
+      - "WCAG 2.2 mức AA; \"nghiêm trọng\" là hai mức cao nhất của công cụ kiểm tra"
+      - "Phương án khác do chủ sản phẩm chọn"
+    blocking: none
+    decision: "WCAG 2.2 mức AA; \"nghiêm trọng\" là hai mức cao nhất của công cụ kiểm tra"
+    decidedOn: "2026-11-29"
+  - no: 34
+    content: "Kích thước màn hình mặc định (ảnh hưởng: FR-S4-07; chốt trước: Đã chốt)"
+    options:
+      - "1440 × 900 và 390 × 844 điểm ảnh"
+      - "Phương án khác do chủ sản phẩm chọn"
+    blocking: none
+    decision: "1440 × 900 và 390 × 844 điểm ảnh"
+    decidedOn: "2026-11-29"
+  - no: 35
+    content: "Tích hợp công cụ thiết kế bên ngoài (ảnh hưởng: FR-S4-11; chốt trước: Đã chốt)"
+    options:
+      - "không làm ở Pha 2"
+      - "Phương án khác do chủ sản phẩm chọn"
+    blocking: none
+    decision: "không làm ở Pha 2"
+    decidedOn: "2026-11-29"
+  - no: 36
+    content: "Công cụ tác tử code cụ thể trên Claude (ảnh hưởng: API-08; chốt trước: TSD)"
+    options:
+      - "Chốt ở TSD"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Chốt ở TSD"
+    blocking: before_milestone
+  - no: 37
+    content: "Công cụ quét bảo mật và ngưỡng \"mức cao\" (ảnh hưởng: FR-S5-10, API-09; chốt trước: TSD)"
+    options:
+      - "Công cụ mã nguồn mở; lấy thang mức của công cụ"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Công cụ mã nguồn mở; lấy thang mức của công cụ"
+    blocking: before_milestone
+  - no: 38
+    content: "Hỗ trợ yêu cầu gộp nhánh trên GitHub hay chỉ git cục bộ (ảnh hưởng: FR-S5-05, FR-S5-06; chốt trước: Pha 3)"
+    options:
+      - "Git cục bộ ở Pha 3"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Git cục bộ ở Pha 3"
+    blocking: before_milestone
+  - no: 39
+    content: "Định nghĩa bốn mức nghiêm trọng của DEF (ảnh hưởng: FR-S6-10; chốt trước: Pha 3)"
+    options:
+      - "Định nghĩa ở gói miền; mặc định ở SRS-06 mục 6"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Định nghĩa ở gói miền; mặc định ở SRS-06 mục 6"
+    blocking: before_milestone
+  - no: 40
+    content: "Tích hợp công cụ quản lý lỗi bên ngoài (ảnh hưởng: FR-S6-10; chốt trước: Pha 3)"
+    options:
+      - "Không ở Pha 3; sổ lỗi trong repo"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Không ở Pha 3; sổ lỗi trong repo"
+    blocking: before_milestone
+  - no: 41
+    content: "Cổng 6 là một cổng hay tách hai (ảnh hưởng: SRS-06 mục 10; chốt trước: Pha 3)"
+    options:
+      - "Một cổng, hai chữ ký"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Một cổng, hai chữ ký"
+    blocking: before_milestone
+  - no: 42
+    content: "Nhà cung cấp hạ tầng và công cụ mô tả hạ tầng đầu tiên (ảnh hưởng: FR-S7-01; chốt trước: TSD)"
+    options:
+      - "Theo TSD của dự án mẫu"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Theo TSD của dự án mẫu"
+    blocking: before_milestone
+  - no: 43
+    content: "Điều khiển công cụ quét hay chỉ tổng hợp kết quả (ảnh hưởng: API-12, API-13; chốt trước: Pha 4)"
+    options:
+      - "Điều khiển công cụ mã nguồn mở và nhập được báo cáo ngoài"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Điều khiển công cụ mã nguồn mở và nhập được báo cáo ngoài"
+    blocking: before_milestone
+  - no: 44
+    content: "Ai ký thay khi dự án không có hội đồng thay đổi (ảnh hưởng: SRS-07 mục 10; chốt trước: Pha 4)"
+    options:
+      - "Cấu hình theo mức rủi ro; ở dự án mẫu là chủ sản phẩm"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Cấu hình theo mức rủi ro; ở dự án mẫu là chủ sản phẩm"
+    blocking: before_milestone
+  - no: 45
+    content: "Nguồn của danh sách cảnh báo (ảnh hưởng: FR-S8-03; chốt trước: Pha 4)"
+    options:
+      - "Người dùng khai báo trên web"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Người dùng khai báo trên web"
+    blocking: before_milestone
+  - no: 46
+    content: "Trợ giúp nhúng trong sản phẩm (ảnh hưởng: SRS-08 mục 1; chốt trước: Pha 4)"
+    options:
+      - "Không ở Pha 4"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Không ở Pha 4"
+    blocking: before_milestone
+  - no: 47
+    content: "Mục \"câu hỏi thường gặp\" sinh từ sổ lỗi và nhận xét UAT (ảnh hưởng: SRS-08 mục 1; chốt trước: Pha 4)"
+    options:
+      - "Tùy chọn, chưa đặc tả"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Tùy chọn, chưa đặc tả"
+    blocking: before_milestone
+  - no: 48
+    content: "Wireframe và bảng trường của các màn hình chỉ xem (ảnh hưởng: Mục 7 của SRS-00, 01, 04, 05, 06, 07, 08; chốt trước: Đã chốt)"
+    options:
+      - "thêm bảng trường cho 16 màn hình (SCR-01, 05, 07, 08, 09, 19, 26, 27, 47, 53, 60, 69, 74, 77, 79, 80) theo thiết kế giai đoạn 4; prototype của giai đoạn 4 thay cho wireframe"
+      - "Phương án khác do chủ sản phẩm chọn"
+    blocking: none
+    decision: "thêm bảng trường cho 16 màn hình (SCR-01, 05, 07, 08, 09, 19, 26, 27, 47, 53, 60, 69, 74, 77, 79, 80) theo thiết kế giai đoạn 4; prototype của giai đoạn 4 thay cho wireframe"
+    decidedOn: "2026-11-29"
+  - no: 49
+    content: "Chữ ký cho bộ BRD và bộ SRS trước khi lập TSD (ảnh hưởng: TSD được phép lập; chốt trước: Đã chốt)"
+    options:
+      - "chủ sản phẩm ký chốt bộ BRD và bộ SRS, và đặt quy tắc phải xin chủ sản phẩm ký tài liệu của giai đoạn hiện tại trước khi lập tài liệu giai đoạn kế tiếp (đúng BR-COR-01)"
+      - "Phương án khác do chủ sản phẩm chọn"
+    blocking: none
+    decision: "chủ sản phẩm ký chốt bộ BRD và bộ SRS, và đặt quy tắc phải xin chủ sản phẩm ký tài liệu của giai đoạn hiện tại trước khi lập tài liệu giai đoạn kế tiếp (đúng BR-COR-01)"
+    decidedOn: "2026-11-28"
+  - no: 50
+    content: "Thứ tự giữa cổng 7, cổng 8 và thời điểm tạo REL (mâu thuẫn trong BRD, Phụ lục A dòng 3) (ảnh hưởng: BR-COR-25, FR-S7-13, SRS-08; chốt trước: Đã chốt)"
+    options:
+      - "giai đoạn 8 mở sau cổng 6; cổng 8 ký trước cổng 7; REL tạo ở trạng thái Dự kiến khi mở giai đoạn 7"
+      - "Phương án khác do chủ sản phẩm chọn"
+    blocking: none
+    decision: "giai đoạn 8 mở sau cổng 6; cổng 8 ký trước cổng 7; REL tạo ở trạng thái Dự kiến khi mở giai đoạn 7"
+    decidedOn: "2026-11-28"
+  - no: 51
+    content: "Phần thiết kế test của giai đoạn 6 mở trước cổng 5 (lệch với BR-COR-01, Phụ lục A dòng 2) (ảnh hưởng: BR-COR-25, SRS-06; chốt trước: Đã chốt)"
+    options:
+      - "mở khi cổng 2 Đã ký"
+      - "Phương án khác do chủ sản phẩm chọn"
+    blocking: none
+    decision: "mở khi cổng 2 Đã ký"
+    decidedOn: "2026-11-28"
+  - no: 52
+    content: "Ghi thời gian và lượng sử dụng từ Pha 1 thay vì Pha 3 (Phụ lục A dòng 4) (ảnh hưởng: FR-AIC-07; chốt trước: Đã chốt)"
+    options:
+      - "ghi từ Pha 1; quy chi phí và báo cáo vẫn ở Pha 3 (chủ sản phẩm xác nhận lại cùng ngày)"
+      - "Phương án khác do chủ sản phẩm chọn"
+    blocking: none
+    decision: "ghi từ Pha 1; quy chi phí và báo cáo vẫn ở Pha 3 (chủ sản phẩm xác nhận lại cùng ngày)"
+    decidedOn: "2026-11-28"
+  - no: 58
+    content: "Ngưỡng cảnh báo cỡ TSK (số bước thực hiện, số tệp dự kiến) và việc chỉ cảnh báo hay chặn duyệt kế hoạch. Số 53 đến 57 là Open item của TSD, ở mục 12.2 của TSD (ảnh hưởng: BR-S5-27, SCR-53; chốt trước: Pha 3)"
+    options:
+      - "Chỉ cảnh báo; ngưỡng hơn 10 bước hoặc hơn 15 tệp; đo lại ở dự án mẫu"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Chỉ cảnh báo; ngưỡng hơn 10 bước hoặc hơn 15 tệp; đo lại ở dự án mẫu"
+    blocking: before_milestone

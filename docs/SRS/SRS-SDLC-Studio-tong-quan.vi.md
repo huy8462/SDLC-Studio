@@ -5,7 +5,7 @@ type: SRS
 stage: 2
 title: SRS tổng quan dự án SDLC Studio
 language: vi
-version: "0.8"
+version: "0.9"
 ---
 # SRS tổng quan dự án SDLC Studio
 
@@ -14,7 +14,7 @@ Tài liệu đặc tả yêu cầu phần mềm (Software Requirement Specificat
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-SDLC-STUDIO |
-| Phiên bản | 0.8 |
+| Phiên bản | 0.9 |
 | Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 3 (kế hoạch triển khai chi tiết ở giai đoạn 5), chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.6 ghi nhận chủ sản phẩm chốt ngày 29/11/2026 Open item 33, 34, 35; bản 0.7 ghi giấy phép Apache-2.0 đã chốt theo yêu cầu thay đổi số 5 (đóng Open item 16); bản 0.8 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Chủ sản phẩm | Huy |
@@ -36,6 +36,7 @@ Tài liệu đặc tả yêu cầu phần mềm (Software Requirement Specificat
 | 0.5 | 29/11/2026 | NFR-18, mục 11.2, mục 12 (Open item 33, 34, 35) | Chốt Open item 33, 34, 35 theo giá trị đề xuất; SRS-04 lên bản 0.3 | Chủ sản phẩm chốt Open item 33, 34, 35 ngày 29/11/2026 | 0.6 |
 | 0.6 | 29/11/2026 | NFR-08, mục 12 (Open item 16) | Ghi giấy phép Apache-2.0 đã chốt vào NFR-08 và đóng Open item 16; tệp LICENSE đã có ở gốc repo | Yêu cầu thay đổi số 5; chủ sản phẩm chốt Apache-2.0 ngày 29/11/2026; TSK-001 thêm tệp LICENSE | 0.7 |
 | 0.7 | 29/11/2026 | Bảng NFR | Tách bảng: NFR-01 đến 08 nêu lại từ BRD tổng quan thành bảng tra, NFR-09 đến 20 giữ khai báo; thêm cột "Nguồn" dẫn mỗi NFR về BRQ hoặc BO | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.8 |
+| 0.8 | 30/11/2026 | NFR-14, bảng API mục 8 | Chỉ tiêu NFR-14 nêu số đo (0 kết nối từ máy khác); thêm cột FR cho API-01 đến API-13 | Yêu cầu thay đổi số 13: kết quả TSK-089, chạy cổng 1, 2 trên tài liệu của chính SDLC Studio | 0.9 |
 
 ## Cách đọc tài liệu
 
@@ -360,7 +361,7 @@ NFR do SRS bổ sung:
 | NFR-11 | Tính tất định của máy kiểm | Hai lần chạy trên cùng một commit cho 0 khác biệt về danh sách vi phạm; web và dòng lệnh cho 0 khác biệt | So kết quả hai lần chạy và hai kênh chạy | 0 | BRQ-COR-31 |
 | NFR-12 | Toàn vẹn khi ghi | Mỗi lần lưu là đúng 1 commit; sau khi dừng một tác tử, số tệp dở chưa commit trong thư mục tài liệu là 0 | Dừng tác tử ở 10 thời điểm khác nhau trên dự án mẫu | 0 | BRQ-COR-26 |
 | NFR-13 | Bảo vệ thông tin bí mật | 0 khóa API hoặc thông tin đăng nhập trong repo, nhật ký, bản xuất; màn hình chỉ hiển thị 4 ký tự cuối | Quét bí mật trên repo và thư mục nhật ký | 0 | BRQ-COR-53 |
-| NFR-14 | Giới hạn truy cập mạng của bản cài đặt | Ở Pha 0 đến Pha 4, máy chủ web mặc định chỉ nhận kết nối từ chính máy cài đặt | Thử kết nối từ máy khác trong cùng mạng: bị từ chối | 0 | BRQ-COR-15 |
+| NFR-14 | Giới hạn truy cập mạng của bản cài đặt | Ở Pha 0 đến Pha 4, với cấu hình mặc định: 0 kết nối từ máy khác được chấp nhận; máy chủ web chỉ nhận kết nối từ chính máy cài đặt | Thử kết nối từ máy khác trong cùng mạng: bị từ chối | 0 | BRQ-COR-15 |
 | NFR-15 | Lưu vết | 100 % thao tác ký, trả lại, duyệt và từ chối CR, đổi cấu hình dự án, đổi kết nối Claude có bản ghi gồm người, thời điểm, giá trị cũ, giá trị mới | Đối chiếu bản ghi với 20 thao tác thử | 1 | BO-04 |
 | NFR-16 | Khả năng cài đặt | Cài trên môi trường trống theo tài liệu trong tối đa 30 phút và tối đa 10 lệnh; chạy trên Windows 10 trở lên, macOS, Linux (chờ xác nhận, Open item 26) | Một người chưa cài lần nào làm theo tài liệu | 0 | BRQ-COR-15 |
 | NFR-17 | Trình duyệt hỗ trợ | Hai phiên bản mới nhất của Chrome, Edge, Firefox (chờ xác nhận, Open item 26) | Chạy bộ kịch bản giao diện trên từng trình duyệt | 0 | BRQ-COR-15 |
@@ -393,21 +394,21 @@ Tổng cộng 77 màn hình. Bản 0.1 đặc tả bảng trường và kiểm t
 Tất cả là giao diện mới. Chưa có giao diện nào sẵn có để dùng lại.
 
 <!-- sdlc:table declares=API -->
-| Mã | Tên | Bên gọi | Bên cung cấp | Đặc tả ở |
-|---|---|---|---|---|
-| API-01 | Kết nối Claude | SDLC Studio | Claude | SRS-00 mục 8 |
-| API-02 | Repo git của dự án | SDLC Studio | git cục bộ | SRS-00 mục 8 |
-| API-03 | Lệnh kiểm tra truy vết | CI, người dùng | SDLC Studio | SRS-00 mục 8 |
-| API-04 | Lệnh chạy cổng | CI, người dùng | SDLC Studio | SRS-00 mục 8 |
-| API-05 | Lệnh chạy bộ đề đánh giá | CI, người dùng | SDLC Studio | SRS-00 mục 8 |
-| API-06 | Kiểm tra đường dẫn nguồn | SDLC Studio | Trang web công khai | SRS-01 mục 8 |
-| API-07 | Tự động hóa trình duyệt | SDLC Studio | Công cụ của dự án | SRS-04 mục 8 |
-| API-08 | Tác tử code | SDLC Studio | Tác tử code trên Claude | SRS-05 mục 8 |
-| API-09 | Công cụ kiểm tra của dự án | SDLC Studio | Công cụ của dự án | SRS-05 mục 8 |
-| API-10 | Hệ thống được kiểm thử | SDLC Studio | Môi trường SIT | SRS-06 mục 8 |
-| API-11 | Công cụ kiểm thử tải | SDLC Studio | Công cụ của dự án | SRS-07 mục 8 |
-| API-12 | Công cụ quét bảo mật chủ động | SDLC Studio | Công cụ của dự án | SRS-07 mục 8 |
-| API-13 | Nhập báo cáo pentest | Người dùng | SDLC Studio | SRS-07 mục 8 |
+| Mã | Tên | Bên gọi | Bên cung cấp | Đặc tả ở | FR |
+|---|---|---|---|---|---|
+| API-01 | Kết nối Claude | SDLC Studio | Claude | SRS-00 mục 8 | FR-AIC-01 |
+| API-02 | Repo git của dự án | SDLC Studio | git cục bộ | SRS-00 mục 8 | FR-PRJ-02 |
+| API-03 | Lệnh kiểm tra truy vết | CI, người dùng | SDLC Studio | SRS-00 mục 8 | FR-TRC-04 |
+| API-04 | Lệnh chạy cổng | CI, người dùng | SDLC Studio | SRS-00 mục 8 | FR-GAT-15 |
+| API-05 | Lệnh chạy bộ đề đánh giá | CI, người dùng | SDLC Studio | SRS-00 mục 8 | FR-EVL-02 |
+| API-06 | Kiểm tra đường dẫn nguồn | SDLC Studio | Trang web công khai | SRS-01 mục 8 | FR-S1-06 |
+| API-07 | Tự động hóa trình duyệt | SDLC Studio | Công cụ của dự án | SRS-04 mục 8 | FR-S6-07, FR-S8-08 |
+| API-08 | Tác tử code | SDLC Studio | Tác tử code trên Claude | SRS-05 mục 8 | FR-S5-04, FR-S5-19 |
+| API-09 | Công cụ kiểm tra của dự án | SDLC Studio | Công cụ của dự án | SRS-05 mục 8 | FR-S5-08, FR-S5-10 |
+| API-10 | Hệ thống được kiểm thử | SDLC Studio | Môi trường SIT | SRS-06 mục 8 | FR-S6-07 |
+| API-11 | Công cụ kiểm thử tải | SDLC Studio | Công cụ của dự án | SRS-07 mục 8 | FR-S7-04 |
+| API-12 | Công cụ quét bảo mật chủ động | SDLC Studio | Công cụ của dự án | SRS-07 mục 8 | FR-S7-07 |
+| API-13 | Nhập báo cáo pentest | Người dùng | SDLC Studio | SRS-07 mục 8 | FR-S7-20 |
 
 ## 9. Đánh giá tác động
 

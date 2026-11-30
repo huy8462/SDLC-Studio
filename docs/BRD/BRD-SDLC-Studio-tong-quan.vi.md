@@ -5,7 +5,7 @@ type: BRD
 stage: 1
 title: BRD tổng quan dự án SDLC Studio
 language: vi
-version: "1.1"
+version: "1.2"
 ---
 # BRD tổng quan dự án SDLC Studio
 
@@ -14,7 +14,7 @@ Tài liệu yêu cầu nghiệp vụ (Business Requirement Document)
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | BRD-SDLC-STUDIO |
-| Phiên bản | 1.1 |
+| Phiên bản | 1.2 |
 | Trạng thái | Đã duyệt. Chủ sản phẩm chốt ngày 29/11/2026. Bản 1.1 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Chủ sản phẩm | Huy |
@@ -33,6 +33,7 @@ Tài liệu yêu cầu nghiệp vụ (Business Requirement Document)
 | 0.3 | 28/11/2026 | Mục 1, 5.2, 5.3, 8, 9.2, 13 | Chuyển Open item 14 và 17 thành quyết định: dự án mẫu là chính SDLC Studio; nền tảng web do người dùng tự cài, chạy trước hết trên máy của chủ sản phẩm. Bỏ ghi chú chờ xác nhận ở NFR-03 và mục 5.2 | Chủ sản phẩm chốt hai giả định của bộ BRD chi tiết | 0.4 |
 | 0.4 | 29/11/2026 | Trang đầu, phần cách đọc, mục 14 | Ghi nhận chủ sản phẩm duyệt tài liệu. Nội dung không đổi so với bản 0.4 | Chủ sản phẩm chốt bộ BRD | 1.0 |
 | 1.0 | 29/11/2026 | Mục yêu cầu phi chức năng (bảng NFR-01 đến 08) | Thêm cột "Nguồn" dẫn NFR-01 đến 08 về BRQ hoặc BO | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 1.1 |
+| 1.1 | 30/11/2026 | BRQ-COR-09, BRQ-COR-14, BRQ-COR-15 | Cột Pha thành một số (1, 0, 0), ghi chú pha chuyển vào phát biểu | Yêu cầu thay đổi số 13: kết quả TSK-089, chạy cổng 1, 2 trên tài liệu của chính SDLC Studio | 1.2 |
 
 ## Cách đọc tài liệu
 
@@ -279,13 +280,13 @@ Mã yêu cầu nghiệp vụ dùng dạng BRQ-<NHÓM>-nn (chủ sản phẩm đ�
 | BRQ-COR-06 | Hệ thống ghi hồ sơ ký duyệt cho mỗi cổng gồm: người ký, vai trò, thời điểm, phiên bản tài liệu được ký, kết quả máy kiểm tại thời điểm ký. Hồ sơ lưu trong repo | BO-04 | Bắt buộc | 1 |
 | BRQ-COR-07 | Tài liệu do tác tử soạn được một phiên tác tử khác review trước khi trình người ký. Kết quả review chỉ gắn cờ, không tự chặn và không tự duyệt | BO-04 | Bắt buộc | 1 |
 | BRQ-COR-08 | Hệ thống xuất tài liệu ra DOCX, XLSX, HTML theo template của tổ chức từ cùng một nguồn nội dung. Bản xuất không được sửa tay; muốn sửa phải sửa nguồn và xuất lại | BO-02 | Bắt buộc | 1 |
-| BRQ-COR-09 | Hệ thống quản lý yêu cầu thay đổi theo luồng ở mục 6.3, gồm phân tích tác động trên chuỗi truy vết và mở lại các cổng liên quan | BO-05 | Bắt buộc | 4 (bản tối thiểu cho SRS ở pha 1) |
+| BRQ-COR-09 | Hệ thống quản lý yêu cầu thay đổi theo luồng ở mục 6.3, gồm phân tích tác động trên chuỗi truy vết và mở lại các cổng liên quan; pha 1 có bản tối thiểu cho SRS, pha 4 đủ 8 giai đoạn | BO-05 | Bắt buộc | 1 |
 | BRQ-COR-10 | Hệ thống cho phép cấu hình mức kiểm soát theo mức rủi ro của dự án: số cổng bắt buộc và số người ký thay đổi theo mức rủi ro | BO-04 | Nên có | 4 |
 | BRQ-COR-11 | Template, thuật ngữ và checklist tuân thủ của từng ngành được đóng thành gói miền cài thêm, tách khỏi lõi. Gói đầu tiên là gói ngân hàng, dùng bộ template do dự án tự xây, không dùng template nội bộ của một tổ chức cụ thể | BO-02, BO-07 | Bắt buộc | 1 |
 | BRQ-COR-12 | Hệ thống chạy cả 8 giai đoạn trên mô hình AI Claude và chỉ dùng Claude. Người dùng chọn một trong hai cách kết nối: tài khoản thuê bao Claude hoặc khóa API của Claude. Mô hình và cách kết nối là tham số cấu hình, tách khỏi nội dung skill | BO-08 | Bắt buộc | 1 |
 | BRQ-COR-13 | Hệ thống ghi thời gian và chi phí sử dụng mô hình AI theo từng giai đoạn của từng dự án, và đưa vào báo cáo | BO-06 | Nên có | 3 |
-| BRQ-COR-14 | Hệ thống có bộ đề đánh giá cố định gồm các dự án mẫu có đáp án, dùng để so sánh các phiên bản skill và các mô hình AI | BO-07 | Bắt buộc | 0 (bắt đầu), mở rộng ở mọi pha |
-| BRQ-COR-15 | Hệ thống là một nền tảng web. Người dùng thực hiện trên web: tạo và quản lý dự án, chạy tác tử của từng giai đoạn, soạn và xem tài liệu, xem kết quả cổng, ký duyệt, xem ma trận truy vết, ghi nhận và theo dõi yêu cầu thay đổi | BO-01, BO-04 | Bắt buộc | 0 (khung), mở rộng ở mọi pha |
+| BRQ-COR-14 | Hệ thống có bộ đề đánh giá cố định gồm các dự án mẫu có đáp án, dùng để so sánh các phiên bản skill và các mô hình AI; bắt đầu ở pha 0, mở rộng ở mọi pha | BO-07 | Bắt buộc | 0 |
+| BRQ-COR-15 | Hệ thống là một nền tảng web. Người dùng thực hiện trên web: tạo và quản lý dự án, chạy tác tử của từng giai đoạn, soạn và xem tài liệu, xem kết quả cổng, ký duyệt, xem ma trận truy vết, ghi nhận và theo dõi yêu cầu thay đổi; khung ở pha 0, mở rộng ở mọi pha | BO-01, BO-04 | Bắt buộc | 0 |
 | BRQ-COR-16 | Hệ thống sinh mỗi tài liệu ở hai ngôn ngữ tiếng Việt và tiếng Anh. Hai bản dùng chung mã định danh và cùng số phiên bản; cổng chặn khi hai bản lệch mã hoặc lệch phiên bản | BO-02, BO-07 | Bắt buộc | 1 |
 
 ### 7.2. Giai đoạn 1: nghiên cứu thị trường, BRD

@@ -5,14 +5,14 @@ type: SRS
 stage: 2
 title: "SRS-01. Giai đoạn 1: nghiên cứu thị trường, sản phẩm và BRD"
 language: vi
-version: "0.3"
+version: "0.4"
 ---
 # SRS-01. Giai đoạn 1: nghiên cứu thị trường, sản phẩm và BRD
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-01 |
-| Phiên bản | 0.3 |
+| Phiên bản | 0.4 |
 | Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.vi.md) bản 0.1; [SRS-00](SRS-00-loi-va-nen-tang-web.vi.md) bản 0.1 |
@@ -27,6 +27,7 @@ version: "0.3"
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-01 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
 | 0.1 | 29/11/2026 | Mục 7.2, mục 13 | Thêm bảng trường của SCR-26 và SCR-27 (2 trường); đóng Open item 48 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.2 |
 | 0.2 | 29/11/2026 | FR-S1-04, FR-S1-06, FR-S1-12, FR-S1-16 | FR dẫn tới BR-S1-01, BR-S1-03 đến 05, BR-S1-22, BR-S1-23 | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.3 |
+| 0.3 | 30/11/2026 | BR-S1-22, BR-S1-23 | Bỏ từ mơ hồ "một số" ở BR-S1-22; thêm nhãn Phạm vi | Yêu cầu thay đổi số 13: kết quả TSK-089, chạy cổng 1, 2 trên tài liệu của chính SDLC Studio | 0.4 |
 
 Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Dự án, tài liệu, cổng, ký duyệt, xuất bản, song ngữ, yêu cầu thay đổi và chạy tác tử theo SRS-00. Mã FR-S1-01 đến FR-S1-14 ứng lần lượt với BRQ-S1-11 đến BRQ-S1-24.
 
@@ -170,8 +171,8 @@ BR-S1-01 đến BR-S1-05 giữ nguyên mã và nội dung ở mục 6 của BRD-
 | Mã | Quy tắc | Điều kiện, cách xử lý | Kết quả, ghi chú |
 |---|---|---|---|
 | BR-S1-21 | Tuổi của số liệu | Phạm vi: mọi số liệu có ngày lấy. Tuổi = số ngày lịch từ ngày lấy số liệu tới ngày nộp vào cổng. KHI tuổi lớn hơn N THÌ số liệu bị gắn cờ (CHK-S1-08), với N là tham số của dự án, mặc định 90 | Ví dụ với N = 90: số liệu lấy ngày 28/11/2026, nộp ngày 26/02/2027 có tuổi 30 + 31 + 29 = 90 ngày, không gắn cờ; nộp ngày 27/02/2027 có tuổi 91 ngày, gắn cờ |
-| BR-S1-22 | Nguồn không phải đường dẫn | KHI nguồn của một số liệu là tên tài liệu THÌ tài liệu đó phải có trong tài liệu tham khảo do người dùng tải lên; nguồn loại này không qua API-06. NGOẠI LỆ: nguồn ghi "chủ sản phẩm" kèm ngày (BR-S1-01) | Nguồn là tên tài liệu không có tệp tương ứng làm CHK-S1-01 không đạt |
-| BR-S1-23 | Hiệu lực của kết quả kiểm tra đường dẫn | KHI nộp vào cổng THÌ CHK-S1-02 dùng kết quả kiểm tra của chính lần nộp đó, không dùng kết quả của lần nộp trước | |
+| BR-S1-22 | Nguồn không phải đường dẫn | Phạm vi: nguồn của số liệu trong tài liệu giai đoạn 1. KHI nguồn của số liệu là tên tài liệu THÌ tài liệu đó phải có trong tài liệu tham khảo do người dùng tải lên; nguồn loại này không qua API-06. NGOẠI LỆ: nguồn ghi "chủ sản phẩm" kèm ngày (BR-S1-01) | Nguồn là tên tài liệu không có tệp tương ứng làm CHK-S1-01 không đạt |
+| BR-S1-23 | Hiệu lực của kết quả kiểm tra đường dẫn | Phạm vi: CHK-S1-02 ở cổng 1. KHI nộp vào cổng THÌ CHK-S1-02 dùng kết quả kiểm tra của chính lần nộp đó, không dùng kết quả của lần nộp trước | |
 
 ## 6. Dữ liệu
 
