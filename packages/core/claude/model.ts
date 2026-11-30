@@ -145,6 +145,8 @@ export interface StepEvent {
   readonly message?: string;
   readonly usage?: Usage;
   readonly rateLimit?: RateLimitInfo;
+  /** Tên đơn vị khi tác tử in dòng `<<unit-done: tên>>` (ranh giới đơn vị, mục 5.6 của DDD-00). */
+  readonly unitDone?: string;
 }
 
 /** Trạng thái lần chạy (`RunStatus`). */

@@ -29,6 +29,9 @@ export const WRITE_TOOLS: ReadonlySet<string> = new Set([
 /** Dòng `system` bị bỏ qua. */
 export const IGNORED_SYSTEM: ReadonlySet<string> = new Set(['thinking_tokens', 'commands_changed']);
 
+/** Dòng ranh giới đơn vị mà skill yêu cầu tác tử in ra: `<<unit-done: tên đơn vị>>`. */
+export const UNIT_DONE = /<<unit-done:\s*([^>\n]+?)\s*>>/g;
+
 /** Lời gọi công cụ bị Claude Code từ chối. */
 export interface Denial {
   readonly tool: string;
@@ -207,7 +210,12 @@ export class StreamNormalizer {
         }
         out.push(this.#event('step', { message: tool }));
       } else {
-        out.push(this.#event('step'));
+        const text = block['type'] === 'text' ? (str(block['text']) ?? '') : '';
+        const units = [...text.matchAll(UNIT_DONE)].map((m) => (m[1] ?? '').trim());
+        if (units.length === 0) out.push(this.#event('step'));
+        for (const unit of units.filter((u) => u !== '')) {
+          out.push(this.#event('step', { message: `unit-done: ${unit}`, unitDone: unit }));
+        }
       }
     }
     if (out.length === 0) out.push(this.#event('step'));

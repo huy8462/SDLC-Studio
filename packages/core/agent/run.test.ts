@@ -1,0 +1,208 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { afterEach, describe, expect, it } from 'vitest';
+
+import { gitText } from '../git/index.js';
+import { runCost } from './cost.js';
+import type { RunEvent } from './model.js';
+import { RunManager } from './run.js';
+import {
+  actor,
+  agentFixture,
+  BRD,
+  COMPOSE,
+  MODEL,
+  RESULT,
+  say,
+  viewer,
+  writeIn,
+  type AgentFixture,
+} from './run-sample.js';
+import { readRun } from './store.js';
+import { composeLockPath, startRun, stopRun } from './start.js';
+
+const fixtures: AgentFixture[] = [];
+afterEach(() => {
+  for (const f of fixtures.splice(0)) f.dispose();
+});
+
+async function fixture(...args: Parameters<typeof agentFixture>) {
+  const f = await agentFixture(...args);
+  fixtures.push(f);
+  return f;
+}
+
+const NEW_DOC = BRD.replace('BRD-01', 'BRD-02')
+  .replace('id: BRD-02', 'id: BRD-02')
+  .replace('# BRD-02. Dự án mẫu', '# BRD-02. Tài liệu mới');
+
+describe('chi phí (BR-COR-22)', () => {
+  it('(120.000 × 3,00 + 30.000 × 15,00) ÷ 1.000.000 = 0,81', () => {
+    const prices = [{ model: MODEL, inputPerMTok: '3.00', outputPerMTok: '15.00' }];
+    expect(
+      runCost({ mode: 'api_key', prices }, MODEL, { inputTokens: 120_000, outputTokens: 30_000 }),
+    ).toEqual({ cost: '0.81', costNote: 'priced' });
+    // Làm tròn nửa lên tới 4 chữ số: 1 × 0,00005 = 0,00005 → 0,0001.
+    expect(
+      runCost(
+        { mode: 'api_key', prices: [{ model: MODEL, inputPerMTok: '50', outputPerMTok: '0' }] },
+        MODEL,
+        { inputTokens: 1 },
+      ),
+    ).toEqual({ cost: '0.0001', costNote: 'priced' });
+    expect(runCost({ mode: 'api_key', prices: [] }, MODEL, {})).toEqual({ costNote: 'no_price' });
+    expect(runCost({ mode: 'subscription' }, MODEL, {})).toEqual({ costNote: 'subscription' });
+  });
+});
+
+describe('bộ điều phối tác tử (TSK-054)', () => {
+  it('đơn vị đạt được commit với Sdlc-Run; bản ghi đầu và cuối; gỡ cây phụ, nhả khóa', async () => {
+    const f = await fixture({
+      mode: 'api_key',
+      prices: [{ model: MODEL, inputPerMTok: '3.00', outputPerMTok: '15.00' }],
+    });
+    const deps = f.deps((cwd) => {
+      writeIn(cwd, { 'docs/BRD/brd-02.vi.md': NEW_DOC });
+      return { lines: [say('Xong mục.\n<<unit-done: BRD-02>>'), RESULT()] };
+    });
+    const store = deps.session.secretStore as { set(k: string, v: string): Promise<unknown> };
+    await store.set('sdlc-studio/claude/api-key', 'sk-ant-thu-nghiem-0123456789');
+    const events: RunEvent[] = [];
+    const started = await startRun(deps, f.project, actor, {
+      stage: 1,
+      agentType: 'compose',
+      target: 'BRD-02',
+    });
+    expect(started.ok).toBe(true);
+    if (!started.ok) return;
+    expect(started.value.run).toMatchObject({ outcome: 'running', model: MODEL, startedBy: 'huy' });
+    f.manager.subscribe(started.value.run.runId, 0, (e) => events.push(e));
+    const final = await started.value.done;
+    expect(final).toMatchObject({
+      outcome: 'completed',
+      inputTokens: 120_000,
+      outputTokens: 30_000,
+      cost: '0.81',
+      costNote: 'priced',
+      units: [{ name: 'BRD-02', status: 'committed', files: ['docs/BRD/brd-02.vi.md'] }],
+    });
+    expect(readFileSync(join(f.t.repo.root, 'docs/BRD/brd-02.vi.md'), 'utf8')).toBe(NEW_DOC);
+    const log = await gitText(f.t.repo.root, ['log', '-3', '--format=%s%n%(trailers:only)%x00']);
+    expect(log.ok && log.value).toContain('Sdlc-Action: agent.unit');
+    expect(log.ok && log.value).toContain(`Sdlc-Run: ${final.runId}`);
+    expect(log.ok && log.value).toContain('Sdlc-Action: agent.end');
+    expect((await readRun(f.t.repo, final.runId)).ok).toBe(true);
+    expect(await readRun(f.t.repo, final.runId)).toEqual({ ok: true, value: final });
+    expect(existsSync(join(f.paths.worktreesDir, 'SDLC-STUDIO', final.runId))).toBe(false);
+    expect(existsSync(composeLockPath(f.paths.worktreesDir, 'SDLC-STUDIO', 1))).toBe(false);
+    expect(await gitText(f.t.repo.root, ['branch', '--list', 'sdlc/run/*'])).toEqual({
+      ok: true,
+      value: '',
+    });
+    expect(events.map((e) => e.kind)).toContain('unit_committed');
+    expect(events.at(-1)).toMatchObject({ kind: 'ended', message: 'completed' });
+    expect(events.map((e) => e.seq)).toEqual(events.map((_, i) => i + 1));
+  });
+
+  it('đơn vị ghi vào .sdlc/ bị loại với lý do, lần chạy tiếp tục với đơn vị kế', async () => {
+    const f = await fixture();
+    const deps = f.deps((cwd) => {
+      writeIn(cwd, { '.sdlc/hack.yaml': 'a: 1\n', 'docs/BRD/x.vi.md': NEW_DOC });
+      return { lines: [say('<<unit-done: Hỏng>>'), RESULT()] };
+    });
+    const started = await startRun(deps, f.project, actor, { stage: 1, agentType: 'compose' });
+    if (!started.ok) throw new Error(started.error.code);
+    const final = await started.value.done;
+    expect(final.outcome).toBe('completed');
+    expect(final.costNote).toBe('subscription');
+    expect(final.units).toEqual([
+      {
+        name: 'Hỏng',
+        status: 'rejected',
+        files: ['.sdlc/hack.yaml', 'docs/BRD/x.vi.md'],
+        rejectReason: 'ERR-PRJ-05',
+      },
+    ]);
+    expect(existsSync(join(f.t.repo.root, '.sdlc/hack.yaml'))).toBe(false);
+    expect(existsSync(join(f.t.repo.root, 'docs/BRD/x.vi.md'))).toBe(false);
+  });
+
+  it('tác tử soạn thứ hai trên cùng giai đoạn trả ERR-AIC-06 (BR-COR-27); dừng giữa chừng không để tệp dở', async () => {
+    const f = await fixture();
+    const deps = f.deps((cwd) => {
+      writeIn(cwd, { 'docs/BRD/do-dang.vi.md': NEW_DOC });
+      return { lines: [say('Đang soạn')], hang: true };
+    });
+    const first = await startRun(deps, f.project, actor, { stage: 1, agentType: 'compose' });
+    if (!first.ok) throw new Error(first.error.code);
+    const second = await startRun(deps, f.project, actor, { stage: 1, agentType: 'compose' });
+    expect(second.ok ? '' : second.error.code).toBe('ERR-AIC-06');
+    expect(existsSync(composeLockPath(f.paths.worktreesDir, 'SDLC-STUDIO', 1))).toBe(true);
+
+    // Đợi phiên ghi tệp rồi mới dừng.
+    const dir = join(f.paths.worktreesDir, 'SDLC-STUDIO', first.value.run.runId);
+    for (let i = 0; i < 100 && !existsSync(join(dir, 'docs/BRD/do-dang.vi.md')); i++) {
+      await new Promise((r) => setTimeout(r, 10));
+    }
+    expect(stopRun(f.manager, viewer, first.value.run.runId).ok).toBe(false);
+    expect(stopRun(f.manager, actor, first.value.run.runId).ok).toBe(true);
+    const final = await first.value.done;
+    expect(final.outcome).toBe('stopped');
+    expect(final.units).toEqual([]);
+    expect(existsSync(join(f.t.repo.root, 'docs/BRD/do-dang.vi.md'))).toBe(false);
+    expect(existsSync(dir)).toBe(false);
+    const status = await gitText(f.t.repo.root, ['status', '--porcelain']);
+    expect(status).toEqual({ ok: true, value: '' });
+    expect(stopRun(f.manager, actor, first.value.run.runId).ok).toBe(false);
+  });
+
+  it('chưa cấu hình kết nối: ERR-AIC-01; mô hình ngoài danh sách: ERR-AIC-04; giai đoạn chưa mở: ERR-GAT-01', async () => {
+    const f = await fixture(
+      {},
+      { agentModels: [{ stage: 1, agentType: 'compose', model: 'x-model' }] },
+    );
+    const deps = f.deps(() => ({ lines: [RESULT()] }));
+    const bad = await startRun(deps, f.project, actor, { stage: 1, agentType: 'compose' });
+    expect(bad.ok ? '' : bad.error.code).toBe('ERR-AIC-04');
+    const closed = await startRun(
+      { ...deps, registry: [{ ...COMPOSE, stages: [2] }] },
+      { ...f.project, project: { ...f.project.project, agentModels: [] } },
+      actor,
+      { stage: 2, agentType: 'compose' },
+    );
+    expect(closed.ok ? '' : closed.error.code).toBe('ERR-GAT-01');
+    const noConn = await startRun(
+      { ...deps, paths: { ...f.paths, config: join(f.paths.root, 'khong-co.yaml') } },
+      f.project,
+      actor,
+      { stage: 1, agentType: 'compose' },
+    );
+    expect(noConn.ok ? '' : noConn.error.code).toBe('ERR-AIC-01');
+    const denied = await startRun(deps, f.project, viewer, { stage: 1, agentType: 'compose' });
+    expect(denied.ok ? '' : denied.error.code).toBe('ERR-PRJ-05');
+  });
+
+  it('báo stalled khi không có diễn biến; phát lại từ seq', async () => {
+    const manager = new RunManager({
+      clock: { now: () => new Date('2026-11-30T08:00:00Z') },
+      stallMs: 20,
+    });
+    const h = manager.register({
+      runId: 'R20261130-080000-aaaa',
+      projectCode: 'A',
+      stage: 1,
+      agentType: 'compose',
+      compose: true,
+    });
+    h.emit('step', 'Read');
+    await new Promise((r) => setTimeout(r, 60));
+    h.emit('step', 'Write');
+    const sub = manager.subscribe('R20261130-080000-aaaa', 1, () => {});
+    expect(sub?.replay.map((e) => e.kind)).toContain('stalled');
+    expect(sub?.replay[0]?.seq).toBe(2);
+    h.end('completed');
+    expect(manager.isActive('R20261130-080000-aaaa')).toBe(false);
+    expect(manager.subscribe('R20261130-080000-aaaa', 0, () => {})?.ended).toBe(true);
+  });
+});

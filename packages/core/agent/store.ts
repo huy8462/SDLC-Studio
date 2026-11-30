@@ -15,8 +15,15 @@ import {
   type CommitOptions,
   type Repo,
 } from '../git/index.js';
-import { ok, parseYamlValue, stringifyYaml, type Clock, type Result } from '../kernel/index.js';
-import { isoSeconds, runPath, validateAgentRun, type AgentRun } from './model.js';
+import {
+  ok,
+  parseYamlValue,
+  stringifyYaml,
+  timestamp,
+  type Clock,
+  type Result,
+} from '../kernel/index.js';
+import { runPath, validateAgentRun, type AgentRun } from './model.js';
 
 export const RUNS_DIR = '.sdlc/runs';
 
@@ -100,7 +107,7 @@ export async function closeOrphanRuns(
     if (r.outcome !== 'running' || active.has(r.runId)) continue;
     const done = await writeRun(
       repo,
-      { ...r, outcome: 'error', errorCode: 'SYS-01', endedAt: isoSeconds(clock.now()) },
+      { ...r, outcome: 'error', errorCode: 'SYS-01', endedAt: timestamp(clock) },
       'agent.end',
       author,
       options,

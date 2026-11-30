@@ -102,9 +102,6 @@ export const isRunId = (value: string): boolean => RUN_ID_RE.test(value);
 
 const pad = (n: number, w = 2) => String(n).padStart(w, '0');
 
-/** Thời điểm dạng `YYYY-MM-DDTHH:MM:SSZ` (giờ UTC, không phần nghìn giây). */
-export const isoSeconds = (d: Date): string => `${d.toISOString().slice(0, 19)}Z`;
-
 /**
  * Mã lần chạy `R<yyyymmdd>-<hhmmss>-<4 ký tự>` theo giờ UTC của `clock`; `random` trả 4 ký tự
  * `[a-z0-9]` (mặc định ngẫu nhiên).
