@@ -11,7 +11,11 @@ import { join } from 'node:path';
 
 import {
   allocateCode,
+  diffVersions,
   getDocumentView,
+  isOpenItemPending,
+  listVersions,
+  loadOpenItems,
   listDocuments,
   loadDocument,
   retireItem,
@@ -21,7 +25,10 @@ import {
   type Document,
   type DocumentFilter,
   type DocumentView,
+  type DocumentVersion,
   type LoadOptions,
+  type OpenItem,
+  type SectionDiff,
 } from '../docstore/index.js';
 import { headCommit } from '../git/index.js';
 import { err, ok, type Result } from '../kernel/index.js';
@@ -232,4 +239,67 @@ export async function checkProjectTrace(
     { repo: opened.repo, commit: commit ?? 'HEAD' },
     { ...trace, ...projectCache(ctx, opened) },
   );
+}
+
+/** Các phiên bản của tài liệu ở ngôn ngữ nguồn của dự án (`listVersions`). Cần quyền đọc. */
+export async function listDocumentVersions(
+  ctx: Pick<ProjectContext, 'paths'>,
+  opened: OpenedProject,
+  actor: Actor,
+  docId: string,
+): Promise<Result<DocumentVersion[]>> {
+  const allowed = authorize(actor, 'project.read');
+  if (!allowed.ok) return allowed;
+  const head = await headCommit(opened.repo);
+  if (!head.ok) return head;
+  return listVersions(
+    { repo: opened.repo, commit: head.value },
+    docId,
+    opened.project.value.sourceLanguage,
+    projectCache(ctx, opened),
+  );
+}
+
+/** Khác biệt theo mục giữa hai phiên bản (`compareVersions`). Cần quyền đọc. */
+export async function compareDocumentVersions(
+  ctx: Pick<ProjectContext, 'paths'>,
+  opened: OpenedProject,
+  actor: Actor,
+  docId: string,
+  from: string,
+  to: string,
+): Promise<Result<SectionDiff[]>> {
+  const allowed = authorize(actor, 'project.read');
+  if (!allowed.ok) return allowed;
+  const head = await headCommit(opened.repo);
+  if (!head.ok) return head;
+  return diffVersions(
+    { repo: opened.repo, commit: head.value },
+    docId,
+    opened.project.value.sourceLanguage,
+    from,
+    to,
+    projectCache(ctx, opened),
+  );
+}
+
+/**
+ * Điểm mở của cả dự án (`listOpenItems`), theo thứ tự loại tài liệu rồi số. `status` là `open`
+ * (chưa có quyết định) hoặc `decided`; bỏ trống thì trả tất cả. Cần quyền đọc.
+ */
+export async function listProjectOpenItems(
+  opened: OpenedProject,
+  actor: Actor,
+  status?: string,
+): Promise<Result<OpenItem[]>> {
+  const allowed = authorize(actor, 'project.read');
+  if (!allowed.ok) return allowed;
+  const head = await headCommit(opened.repo);
+  if (!head.ok) return head;
+  const files = await loadOpenItems({ repo: opened.repo, commit: head.value });
+  if (!files.ok) return files;
+  const items = files.value.flatMap((f) => f.items);
+  if (status === 'open') return ok(items.filter(isOpenItemPending));
+  if (status === 'decided') return ok(items.filter((i) => !isOpenItemPending(i)));
+  return ok(items);
 }

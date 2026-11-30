@@ -1,10 +1,17 @@
 /**
  * Nhóm điểm cuối "Tài liệu", phần đọc (bảng điểm cuối mục 6 của DDD-00; TSK-022): `listDocuments`,
- * `getDocument`. Mỗi điểm cuối gọi đúng một hàm của lõi.
+ * `getDocument`; TSK-036: `listVersions`, `compareVersions`, `listOpenItems`. Mỗi điểm cuối gọi đúng
+ * một hàm của lõi.
  */
 import type { DocLanguage } from '@sdlc-studio/core/docstore';
 import { ok, type Result } from '@sdlc-studio/core/kernel';
-import { listProjectDocuments, openDocumentView } from '@sdlc-studio/core/project';
+import {
+  compareDocumentVersions,
+  listDocumentVersions,
+  listProjectDocuments,
+  listProjectOpenItems,
+  openDocumentView,
+} from '@sdlc-studio/core/project';
 
 import { projectAndActor } from '../actor.js';
 import type { Outcome, RouteTable } from '../app.js';
@@ -44,6 +51,45 @@ export const documentReadRoutes: RouteTable = {
         lang,
         { loaders: CODE_LOADERS },
         typeof commit === 'string' ? commit : undefined,
+      ),
+    );
+  },
+
+  listVersions: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const r = await listDocumentVersions(
+      call.ctx,
+      p.value.opened,
+      p.value.actor,
+      call.params['docId'] ?? '',
+    );
+    return r.ok ? ok({ body: { versions: r.value } }) : r;
+  },
+
+  compareVersions: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const r = await compareDocumentVersions(
+      call.ctx,
+      p.value.opened,
+      p.value.actor,
+      call.params['docId'] ?? '',
+      String(call.query['from'] ?? ''),
+      String(call.query['to'] ?? ''),
+    );
+    return r.ok ? ok({ body: { sections: r.value } }) : r;
+  },
+
+  listOpenItems: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const status = call.query['status'];
+    return body200(
+      await listProjectOpenItems(
+        p.value.opened,
+        p.value.actor,
+        typeof status === 'string' ? status : undefined,
       ),
     );
   },
