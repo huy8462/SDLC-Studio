@@ -1,0 +1,7 @@
+# Bộ đề đánh giá của SDLC Studio (mục 5.12 của DDD-00; FR-EVL-01, FR-EVL-04).
+# Chỉ chứa dữ liệu mẫu (NFR-02): không có tài liệu, tên người hay số liệu thật của tổ chức nào.
+schemaVersion: 1
+name: sdlc-studio-evals
+version: 0.1.0
+projects:
+  - library

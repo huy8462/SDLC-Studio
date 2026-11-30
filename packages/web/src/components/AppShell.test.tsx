@@ -1,0 +1,67 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+
+import { RESOURCES } from '../i18n.js';
+import { renderScreen } from '../test/render.js';
+import { AppShell, PageHeader, Screen } from './AppShell.js';
+
+afterEach(cleanup);
+
+function Shell() {
+  return (
+    <AppShell
+      user={{ displayName: 'Minh An' }}
+      project={{ code: 'SDLC-STUDIO', name: 'SDLC Studio' }}
+    >
+      <Screen scr="SCR-04" state="default">
+        <PageHeader title="x" />
+      </Screen>
+    </AppShell>
+  );
+}
+
+/** Mọi chuỗi của khung trang trong một ngôn ngữ. */
+const shellStrings = (lang: 'vi' | 'en') => {
+  const r = RESOURCES[lang].translation;
+  return [r.app.name, r.app.allRoles, r.nav.overview, r.nav.settings, r.nav.users, r.nav.config];
+};
+
+describe('khung trang', () => {
+  it('đổi ngôn ngữ đổi toàn bộ chuỗi của khung trang', async () => {
+    renderScreen(<Shell />, { path: '/p/SDLC-STUDIO' });
+    const vi = shellStrings('vi');
+    const en = shellStrings('en');
+    const text = () => document.body.textContent ?? '';
+    for (const s of vi.slice(1)) expect(text()).toContain(s);
+    expect(document.documentElement.lang).toBe('vi');
+    await act(async () => {
+      fireEvent.click(
+        screen.getByRole('button', { name: RESOURCES.vi.translation.app.langToggleTitle }),
+      );
+    });
+    for (const s of en.slice(1)) expect(text()).toContain(s);
+    for (const s of vi.slice(1)) expect(text()).not.toContain(s);
+    expect(document.documentElement.lang).toBe('en');
+    expect(localStorage.getItem('sdlc.uiLanguage')).toBe('en');
+    localStorage.clear();
+  });
+
+  it('phần tử gốc của màn hình mang data-scr và data-state', () => {
+    renderScreen(<Shell />, { path: '/p/SDLC-STUDIO' });
+    const main = document.querySelector('main');
+    expect(main?.getAttribute('data-scr')).toBe('SCR-04');
+    expect(main?.getAttribute('data-state')).toBe('default');
+  });
+
+  it('thanh điều hướng của dự án trỏ tới SCR-04, SCR-05, SCR-19, SCR-20', () => {
+    renderScreen(<Shell />, { path: '/p/SDLC-STUDIO' });
+    const hrefs = [...document.querySelectorAll('nav a')].map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual([
+      '/p/SDLC-STUDIO',
+      '/p/SDLC-STUDIO/settings',
+      '/p/SDLC-STUDIO/settings/users',
+      '/p/SDLC-STUDIO/settings/claude',
+    ]);
+  });
+});

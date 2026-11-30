@@ -1,0 +1,35 @@
+/**
+ * Bảng đường dẫn của giao diện web theo mục 5.16 của DDD-00. Mốc M0.3 có SCR-01 đến SCR-05 và
+ * SCR-19; mốc M0.4 thêm SCR-07, SCR-20 và danh sách tài liệu của giai đoạn (phần đầu của SCR-06); đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
+ */
+import { Navigate, type RouteObject } from 'react-router';
+
+import { ClaudeConnection } from './screens/ClaudeConnection.js';
+import { DocumentList } from './screens/DocumentList.js';
+import { DocumentView } from './screens/DocumentView.js';
+import { NotFound } from './screens/NotFound.js';
+import { ProjectCreate } from './screens/ProjectCreate.js';
+import { ProjectList } from './screens/ProjectList.js';
+import { ProjectOverview } from './screens/ProjectOverview.js';
+import { ProjectSettings } from './screens/ProjectSettings.js';
+import { Setup } from './screens/Setup.js';
+import { UsersRoles } from './screens/UsersRoles.js';
+
+/** Đường dẫn và màn hình tương ứng (cột SCR của bảng mục 5.16). */
+export const ROUTE_TABLE = [
+  { path: '/setup', scr: 'SCR-01', element: <Setup /> },
+  { path: '/projects', scr: 'SCR-02', element: <ProjectList /> },
+  { path: '/projects/new', scr: 'SCR-03', element: <ProjectCreate /> },
+  { path: '/p/:projectId', scr: 'SCR-04', element: <ProjectOverview /> },
+  { path: '/p/:projectId/settings', scr: 'SCR-05', element: <ProjectSettings /> },
+  { path: '/p/:projectId/settings/users', scr: 'SCR-19', element: <UsersRoles /> },
+  { path: '/p/:projectId/settings/claude', scr: 'SCR-20', element: <ClaudeConnection /> },
+  { path: '/p/:projectId/stage/:n', scr: 'SCR-06', element: <DocumentList /> },
+  { path: '/p/:projectId/doc/:docId', scr: 'SCR-07', element: <DocumentView /> },
+] as const;
+
+export const routes: RouteObject[] = [
+  { path: '/', element: <Navigate to="/projects" replace /> },
+  ...ROUTE_TABLE.map(({ path, element }) => ({ path, element })),
+  { path: '*', element: <NotFound /> },
+];

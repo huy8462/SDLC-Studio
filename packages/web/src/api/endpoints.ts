@@ -1,0 +1,370 @@
+/**
+ * Các điểm cuối mà màn hình của mốc M0.3 dùng (bảng điểm cuối mục 6 của DDD-00), bọc thành hàm
+ * và móc TanStack Query. Mỗi hàm gọi đúng một `operationId` của openapi.yaml.
+ */
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type UseMutationResult,
+  type UseQueryResult,
+} from '@tanstack/react-query';
+import { createContext, useContext } from 'react';
+
+import type { ApiClient, ApiError, Body, Ok, Schemas } from './client.js';
+
+export type Session = Ok<'getSession'>;
+export type User = Schemas['User'];
+export type Project = Schemas['Project'];
+export type ProjectSummary = Schemas['ProjectSummary'];
+export type ProjectOverview = Schemas['ProjectOverview'];
+export type RoleAssignment = Schemas['RoleAssignment'];
+export type AuditRecord = Schemas['AuditRecord'];
+export type GateConfig = Schemas['GateConfig'];
+export type GateStatus = Schemas['GateState']['status'];
+export type CoverageRow = Schemas['CoverageRow'];
+export type CreateProjectBody = Body<'createProject'>;
+export type UpdateProjectBody = Body<'updateProject'>;
+export type SetupBody = Body<'completeSetup'>;
+
+export type DocumentMeta = Schemas['Document'];
+export type DocumentView = Schemas['DocumentView'];
+export type Section = Schemas['Section'];
+export type Violation = Schemas['Violation'];
+export type TraceReport = Schemas['TraceReport'];
+export type DocLanguage = 'vi' | 'en';
+export type SaveSectionResult = Ok<'saveSection'>;
+
+export type ClaudeConnection = Schemas['ClaudeConnection'];
+export type ConnectionTestResult = Schemas['ConnectionTestResult'];
+export type ModelPrice = Schemas['ModelPrice'];
+export type SaveConnectionBody = Body<'saveConnection'>;
+
+/** Một mục của `runDoctor` (`DoctorCheck` ở mục 3.2 của DDD-00). */
+export type DoctorCheck = Schemas['DoctorCheck'];
+
+const enc = encodeURIComponent;
+
+export const ApiContext = createContext<ApiClient | undefined>(undefined);
+
+export function useApi(): ApiClient {
+  const api = useContext(ApiContext);
+  if (!api) throw new Error('Thiếu ApiContext');
+  return api;
+}
+
+/** Khóa của bộ đệm TanStack Query. */
+export const keys = {
+  session: ['session'] as const,
+  doctor: ['doctor'] as const,
+  projects: ['projects'] as const,
+  project: (id: string) => ['project', id] as const,
+  overview: (id: string) => ['project', id, 'overview'] as const,
+  users: (id: string) => ['project', id, 'users'] as const,
+  audit: (id: string) => ['project', id, 'audit'] as const,
+  documents: (id: string, stage?: number) => ['project', id, 'documents', stage ?? 'all'] as const,
+  document: (id: string, docId: string, lang: string) =>
+    ['project', id, 'document', docId, lang] as const,
+  trace: (id: string) => ['project', id, 'trace'] as const,
+  connection: ['connection'] as const,
+};
+
+export const exchangeToken = (api: ApiClient, token: string) =>
+  api.call('exchangeToken', '/session/exchange', { method: 'POST', body: { token } });
+
+export function useSession(): UseQueryResult<Session, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.session,
+    queryFn: ({ signal }) => api.call('getSession', '/session', { signal }),
+  });
+}
+
+export function useDoctor(enabled = true): UseQueryResult<readonly DoctorCheck[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.doctor,
+    enabled,
+    queryFn: async ({ signal }) => {
+      const r = await api.call('runDoctor', '/doctor', { signal });
+      return r.checks;
+    },
+  });
+}
+
+export function useCompleteSetup(): UseMutationResult<User, ApiError, SetupBody> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) => api.call('completeSetup', '/setup', { method: 'POST', body }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.session }),
+  });
+}
+
+export function useProjects(): UseQueryResult<ProjectSummary[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.projects,
+    queryFn: ({ signal }) => api.call('listProjects', '/projects', { signal }),
+  });
+}
+
+export function useCreateProject(): UseMutationResult<Project, ApiError, CreateProjectBody> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) => api.call('createProject', '/projects', { method: 'POST', body }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.projects }),
+  });
+}
+
+export function useProject(id: string): UseQueryResult<Project, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.project(id),
+    queryFn: ({ signal }) => api.call('getProject', `/projects/${enc(id)}`, { signal }),
+  });
+}
+
+export function useOverview(id: string): UseQueryResult<ProjectOverview, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.overview(id),
+    queryFn: ({ signal }) =>
+      api.call('getProjectOverview', `/projects/${enc(id)}/overview`, { signal }),
+  });
+}
+
+export function useUpdateProject(
+  id: string,
+): UseMutationResult<Project, ApiError, UpdateProjectBody> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) =>
+      api.call('updateProject', `/projects/${enc(id)}`, { method: 'PATCH', body }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['project', id] }),
+  });
+}
+
+export function useSaveGateConfig(
+  id: string,
+): UseMutationResult<Project, ApiError, readonly GateConfig[]> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (gates) =>
+      api.call('saveGateConfig', `/projects/${enc(id)}/gate-config`, {
+        method: 'PUT',
+        body: { gates },
+      }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['project', id] }),
+  });
+}
+
+export function useUsers(id: string): UseQueryResult<Ok<'listUsers'>, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.users(id),
+    queryFn: ({ signal }) => api.call('listUsers', `/projects/${enc(id)}/users`, { signal }),
+  });
+}
+
+export function useAssignRoles(
+  id: string,
+): UseMutationResult<
+  RoleAssignment,
+  ApiError,
+  { userId: string; roles: string[]; signRoles: string[] }
+> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ userId, roles, signRoles }) =>
+      api.call('assignRoles', `/projects/${enc(id)}/users/${enc(userId)}/roles`, {
+        method: 'PUT',
+        body: { roles, signRoles },
+      }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['project', id] }),
+  });
+}
+
+export function useAddUser(
+  id: string,
+): UseMutationResult<User, ApiError, { displayName: string; email: string }> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) =>
+      api.call('addUser', `/projects/${enc(id)}/users`, { method: 'POST', body }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.users(id) }),
+  });
+}
+
+export function useAudit(id: string): UseQueryResult<AuditRecord[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.audit(id),
+    queryFn: ({ signal }) => api.call('listAudit', `/projects/${enc(id)}/audit`, { signal }),
+  });
+}
+
+/** Tài liệu của dự án, lọc theo giai đoạn (`listDocuments`). */
+export function useDocuments(id: string, stage?: number): UseQueryResult<DocumentMeta[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.documents(id, stage),
+    queryFn: ({ signal }) =>
+      api.call('listDocuments', `/projects/${enc(id)}/documents`, {
+        signal,
+        query: { stage },
+      }),
+  });
+}
+
+/** Tài liệu để hiển thị (`getDocument`). */
+export function useDocument(
+  id: string,
+  docId: string,
+  lang: DocLanguage | undefined,
+): UseQueryResult<DocumentView, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.document(id, docId, lang ?? 'source'),
+    queryFn: ({ signal }) =>
+      api.call('getDocument', `/projects/${enc(id)}/documents/${enc(docId)}`, {
+        signal,
+        query: { language: lang },
+      }),
+  });
+}
+
+/** Kết quả kiểm tra truy vết tại đầu nhánh (`checkTrace`); dùng cho danh sách vi phạm. */
+export function useTraceReport(id: string, enabled = true): UseQueryResult<TraceReport, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.trace(id),
+    enabled,
+    queryFn: ({ signal }) =>
+      api.call('checkTrace', `/projects/${enc(id)}/trace/check`, {
+        method: 'POST',
+        body: {},
+        signal,
+      }),
+  });
+}
+
+/** Sau một lần ghi tài liệu: tải lại tài liệu, danh sách tài liệu, truy vết và tổng quan. */
+function invalidateDocs(qc: ReturnType<typeof useQueryClient>, id: string): Promise<void> {
+  return qc.invalidateQueries({ queryKey: ['project', id] });
+}
+
+export interface SaveSectionVars {
+  readonly docId: string;
+  readonly sectionId: string;
+  readonly content: string;
+  readonly baseHash: string;
+  readonly language: DocLanguage;
+}
+
+/** Lưu một mục (`saveSection`). */
+export function useSaveSection(
+  id: string,
+): UseMutationResult<SaveSectionResult, ApiError, SaveSectionVars> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ docId, sectionId, content, baseHash, language }) =>
+      api.call(
+        'saveSection',
+        `/projects/${enc(id)}/documents/${enc(docId)}/sections/${enc(sectionId)}`,
+        { method: 'PUT', body: { content, baseHash, language } },
+      ),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+/** Cấp mã kế tiếp (`allocateCode`). */
+export function useAllocateCode(
+  id: string,
+  docId: string,
+): UseMutationResult<Ok<'allocateCode'>, ApiError, string> {
+  const api = useApi();
+  return useMutation({
+    mutationFn: (prefix) =>
+      api.call('allocateCode', `/projects/${enc(id)}/documents/${enc(docId)}/codes`, {
+        method: 'POST',
+        body: { prefix },
+      }),
+  });
+}
+
+/** Bỏ một mục có mã (`retireItem`). */
+export function useRetireItem(
+  id: string,
+  docId: string,
+): UseMutationResult<Ok<'retireItem'>, ApiError, { code: string; reason: string }> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ code, reason }) =>
+      api.call(
+        'retireItem',
+        `/projects/${enc(id)}/documents/${enc(docId)}/items/${enc(code)}/retire`,
+        { method: 'POST', body: { reason } },
+      ),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+/** Thời gian chờ của lưu và kiểm tra kết nối: máy chủ chạy một phiên Claude Code tới 30 giây. */
+export const CONNECTION_TIMEOUT_MS = 60_000;
+
+/** Kết nối Claude đã lưu (`getConnection`); chưa cấu hình (404) thì `null`. */
+export function useConnection(): UseQueryResult<ClaudeConnection | null, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.connection,
+    queryFn: async ({ signal }) => {
+      try {
+        return await api.call('getConnection', '/connection', { signal });
+      } catch (e) {
+        if (e instanceof Error && (e as ApiError).status === 404) return null;
+        throw e;
+      }
+    },
+  });
+}
+
+/** Lưu kết nối (`saveConnection`); máy chủ kiểm tra kết nối trước khi lưu. */
+export function useSaveConnection(): UseMutationResult<
+  ClaudeConnection,
+  ApiError,
+  SaveConnectionBody
+> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) =>
+      api.call('saveConnection', '/connection', {
+        method: 'PUT',
+        body,
+        timeoutMs: CONNECTION_TIMEOUT_MS,
+      }),
+    onSuccess: (data) => qc.setQueryData(keys.connection, data),
+  });
+}
+
+/** Kiểm tra kết nối đã lưu (`testConnection`). */
+export function useTestConnection(): UseMutationResult<ConnectionTestResult, ApiError, void> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      api.call('testConnection', '/connection/test', {
+        method: 'POST',
+        timeoutMs: CONNECTION_TIMEOUT_MS,
+      }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.connection }),
+  });
+}

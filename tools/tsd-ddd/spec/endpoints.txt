@@ -4,26 +4,26 @@
 ## Phiên và bản cài đặt
 GET /session | getSession | Phiên hiện tại và trạng thái thiết lập | SCR-01, SCR-02 | FR-PRJ-08 | CMP-15 | - | {user:User, uiLanguage:enum[vi, en]!, setupDone:boolean!, version:string!} | -
 POST /session/exchange | exchangeToken | Đổi mã khởi động dùng một lần lấy cookie phiên | - | FR-PRJ-08 | CMP-15 | {token:string!} | - | ERR-PRJ-05
-POST /setup | completeSetup | Tạo người dùng cục bộ ở lần chạy đầu | SCR-01 | FR-PRJ-08 | CMP-13 | {displayName:string!, email:string!, uiLanguage:enum[vi, en]!} | User | -
-GET /doctor | runDoctor | Kiểm tra các công cụ ngoài cần có và phiên bản của chúng | SCR-01 | - | CMP-13 | - | {checks:list:object!} | -
+POST /setup | completeSetup | Tạo người dùng cục bộ ở lần chạy đầu | SCR-01 | FR-PRJ-08 | CMP-13 | {displayName:string!, email:string, uiLanguage:enum[vi, en]!} | User | -
+GET /doctor | runDoctor | Kiểm tra các công cụ ngoài cần có và phiên bản của chúng | SCR-01 | - | CMP-13 | - | {checks:list:DoctorCheck!} | -
 PUT /settings/ui-language | setUiLanguage | Đổi ngôn ngữ giao diện | SCR-21 | FR-PUB-09 | CMP-13 | {uiLanguage:enum[vi, en]!} | - | -
 GET /domain-packs | listDomainPacks | Danh sách gói miền của bản cài đặt | SCR-21, SCR-03 | FR-PUB-08 | CMP-09 | - | DomainPackInfo[] | -
 GET /domain-packs/{pack}/glossary | getGlossary | Bảng thuật ngữ của gói miền | SCR-21 | FR-PUB-08, FR-PUB-10 | CMP-09 | - | GlossaryTerm[] | -
 ## Kết nối Claude
 GET /connection | getConnection | Cấu hình kết nối Claude, không trả về khóa | SCR-20 | FR-AIC-01, FR-AIC-03 | CMP-07 | - | ClaudeConnection | -
-PUT /connection | saveConnection | Lưu cách kết nối, danh sách mô hình, bảng đơn giá; kiểm tra kết nối khi lưu | SCR-20 | FR-AIC-01, FR-AIC-02, FR-AIC-03, FR-AIC-10 | CMP-07 | {mode:enum[subscription, api_key]!, apiKey:string, models:list:string!, prices:list:ModelPrice} | ClaudeConnection | ERR-AIC-02, ERR-AIC-03, ERR-AIC-05
-POST /connection/test | testConnection | Kiểm tra kết nối bằng một lần gọi tối thiểu | SCR-20 | FR-AIC-02 | CMP-07 | - | ConnectionTestResult | ERR-AIC-01, ERR-AIC-02, ERR-AIC-03, ERR-AIC-05
+PUT /connection | saveConnection | Lưu cách kết nối, danh sách mô hình, bảng đơn giá; kiểm tra kết nối khi lưu | SCR-20 | FR-AIC-01, FR-AIC-02, FR-AIC-03, FR-AIC-10 | CMP-07 | {mode:enum[subscription, api_key]!, apiKey:string, models:list:string!, prices:list:ModelPrice, currency:string} | ClaudeConnection | ERR-AIC-01, ERR-AIC-02, ERR-AIC-03, ERR-AIC-04, ERR-AIC-05
+POST /connection/test | testConnection | Kiểm tra kết nối bằng một lần gọi tối thiểu | SCR-20 | FR-AIC-02 | CMP-07 | - | ConnectionTestResult | ERR-AIC-01, ERR-AIC-04
 ## Dự án
 GET /projects | listProjects | Danh sách dự án người dùng có quyền | SCR-02 | FR-PRJ-04 | CMP-05 | - | ProjectSummary[] | -
 POST /projects | createProject | Tạo dự án và cấu trúc thư mục trong repo | SCR-03 | FR-PRJ-01, FR-PRJ-02, FR-PRJ-03, FR-PRJ-10 | CMP-05 | {code:string!, name:string!, description:text, repoPath:path!, riskLevel:enum[low, medium, high]!, domainPack:string!, sourceLanguage:enum[vi, en]!} | Project | ERR-PRJ-01..04
 GET /projects/{projectId} | getProject | Cấu hình dự án | SCR-05 | FR-PRJ-09 | CMP-05 | - | Project | -
-PATCH /projects/{projectId} | updateProject | Sửa tên, mô tả, mức rủi ro, pha hiện tại, tham số | SCR-05 | FR-PRJ-09, FR-PRJ-10 | CMP-05 | {name:string, description:text, riskLevel:enum[low, medium, high], currentPhase:integer, params:ProjectParams} | Project | ERR-PRJ-04
+PATCH /projects/{projectId} | updateProject | Sửa tên, mô tả, mức rủi ro, pha hiện tại, tham số | SCR-05 | FR-PRJ-09, FR-PRJ-10 | CMP-05 | {name:string, description:text, riskLevel:enum[low, medium, high], currentPhase:integer, params:ProjectParams} | Project | ERR-PRJ-04, ERR-DOC-02
 GET /projects/{projectId}/overview | getProjectOverview | 8 giai đoạn, trạng thái cổng, CR đang mở, lần chạy gần nhất | SCR-04 | FR-PRJ-05 | CMP-11 | - | ProjectOverview | -
-PUT /projects/{projectId}/gate-config | saveGateConfig | Sửa vai trò ký của từng cổng | SCR-05 | FR-PRJ-09, FR-PRJ-10 | CMP-05 | {gates:list:GateConfig!} | Project | ERR-PRJ-04
+PUT /projects/{projectId}/gate-config | saveGateConfig | Sửa vai trò ký của từng cổng | SCR-05 | FR-PRJ-09, FR-PRJ-10 | CMP-05 | {gates:list:GateConfig!} | Project | ERR-PRJ-04, ERR-DOC-02
 PUT /projects/{projectId}/agent-models | saveAgentModels | Chọn mô hình cho từng loại tác tử | SCR-05, SCR-20 | FR-AIC-04 | CMP-05 | {agentModels:list:AgentModelConfig!} | Project | ERR-AIC-04
 GET /projects/{projectId}/users | listUsers | Người dùng và vai trò trong dự án | SCR-19 | FR-PRJ-06 | CMP-05 | - | {users:list:User!, roles:list:RoleAssignment!} | -
-POST /projects/{projectId}/users | addUser | Thêm người dùng vào dự án (từ Pha 3) | SCR-19 | FR-PRJ-06 | CMP-05 | {displayName:string!, email:string!} | User | ERR-PRJ-04
-PUT /projects/{projectId}/users/{userId}/roles | assignRoles | Gán vai trò và vai trò ký | SCR-19 | FR-PRJ-06, FR-PRJ-07 | CMP-05 | {roles:list:string!, signRoles:list:string!} | RoleAssignment | ERR-PRJ-04
+POST /projects/{projectId}/users | addUser | Thêm người dùng vào dự án (từ Pha 3) | SCR-19 | FR-PRJ-06 | CMP-05 | {displayName:string!, email:string!} | User | ERR-PRJ-04, ERR-DOC-02
+PUT /projects/{projectId}/users/{userId}/roles | assignRoles | Gán vai trò và vai trò ký | SCR-19 | FR-PRJ-06, FR-PRJ-07 | CMP-05 | {roles:list:string!, signRoles:list:string!} | RoleAssignment | ERR-PRJ-04, ERR-DOC-02
 GET /projects/{projectId}/audit | listAudit | Tra cứu bản ghi lưu vết theo khoảng thời gian | SCR-05 | - | CMP-14 | {from:date, to:date, action:string} | AuditRecord[] | -
 ## Tài liệu
 GET /projects/{projectId}/stages/{stage} | getStageWorkspace | Tài liệu, trạng thái cổng, lần chạy và thao tác của một giai đoạn | SCR-06 | FR-GAT-02, FR-DOC-04 | CMP-04 | - | StageWorkspace | -

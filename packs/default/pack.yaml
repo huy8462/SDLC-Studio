@@ -1,0 +1,30 @@
+# Gói miền mặc định (DDD-00 mục 5.9). Gói chỉ có dữ liệu; lõi không nạp mã từ gói.
+schemaVersion: 1
+name: default
+version: 0.1.0
+title:
+  vi: Gói miền mặc định cho dự án phần mềm
+  en: Default domain pack for software projects
+languages: [vi]
+templates:
+  - id: brd@1
+    type: BRD
+    language: vi
+    file: templates/BRD/brd@1.vi.md
+  - id: srs-overview@1
+    type: SRS
+    language: vi
+    file: templates/SRS/srs-overview@1.vi.md
+  - id: srs-detail@1
+    type: SRS
+    language: vi
+    file: templates/SRS/srs-detail@1.vi.md
+# Mẫu DOCX, HTML của từng loại tài liệu thêm ở Pha 1 cùng trình xuất bản.
+formats: []
+# Bảng mức rủi ro: trước Pha 4 chỉ có một mức với đủ 8 cổng (FR-PRJ-10, Open item 22).
+riskLevels:
+  - id: default
+    gates: [1, 2, 3, 4, 5, 6, 7, 8]
+glossary: glossary.yaml
+vagueWords: vague-words.yaml
+extraChecks: []

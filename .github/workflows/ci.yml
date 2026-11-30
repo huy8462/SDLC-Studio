@@ -1,0 +1,113 @@
+# CI của SDLC Studio (TSK-002, ADR-016, ADR-017).
+# Build, lint, test, kiểm giấy phép trên Windows, macOS, Ubuntu với Node.js 24;
+# quét bí mật toàn bộ lịch sử repo bằng Gitleaks (NFR-13, tiêu chí chấp nhận 7).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, lint, test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run lint
+      - run: npm test
+      - name: Kiểm giấy phép thư viện (ADR-022) và danh mục THIRD-PARTY.md
+        run: npm run licenses -- --check
+      - name: Lệnh sdlc chạy được
+        run: npx --no-install sdlc --version
+      - name: sdlc check trên dự án mẫu, tình huống đạt và không đạt (NFR-04)
+        run: node tools/dev/check-sample.mjs
+
+  e2e:
+    name: Kiểm thử giao diện (${{ matrix.os }})
+    # TSK-032: luồng UC của Pha 0 và axe-core trên Chromium, Firefox, Edge (NFR-17, NFR-18).
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            browsers: chromium,firefox
+          - os: windows-latest
+            browsers: chromium,firefox,msedge
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # Luồng UC-2.1 nhân bản chính repo này làm dự án mẫu.
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Cài trình duyệt của Playwright
+        run: npx playwright install --with-deps chromium firefox
+      - name: Chạy kiểm thử giao diện
+        env:
+          E2E_BROWSERS: ${{ matrix.browsers }}
+        run: npm run e2e
+      - name: Lưu báo cáo Playwright
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.os }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+
+  secrets:
+    name: Quét bí mật (Gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: 8.28.0
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Cài Gitleaks
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          file="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "$RUNNER_TEMP/$file" "$base/$file"
+          curl -sSfL -o "$RUNNER_TEMP/checksums.txt" "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          (cd "$RUNNER_TEMP" && grep " $file\$" checksums.txt | sha256sum -c -)
+          tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" version
+      - name: Quét toàn bộ lịch sử git
+        run: |
+          "$RUNNER_TEMP/gitleaks" git . --config .gitleaks.toml --redact --verbose \
+            --report-format sarif --report-path "$RUNNER_TEMP/gitleaks.sarif"
+      - name: Lưu báo cáo
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gitleaks-report
+          path: ${{ runner.temp }}/gitleaks.sarif

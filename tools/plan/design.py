@@ -17,7 +17,7 @@ def expand(codes):
 
 def load_frs():
     frs = {}
-    for line in rd('docs/TSD/TSD-gan-yeu-cau.md').split('## 4.')[0].splitlines():
+    for line in rd('docs/TSD/TSD-gan-yeu-cau.vi.md').split('## 4.')[0].splitlines():
         m = re.match(r'^\| (FR-[A-Z0-9]+-\d+) \| (\d)[^|]*\| (CMP-\d+) \| ([^|]*)\| (.*) \|$', line)
         if m:
             frs[m.group(1)] = dict(code=m.group(1), phase=int(m.group(2)), cmp=m.group(3),
@@ -26,8 +26,8 @@ def load_frs():
 
 def load_cmps():
     cmps = {}
-    for line in rd('docs/TSD/TSD-SDLC-Studio.md').splitlines():
-        m = re.match(r'^\| (CMP-\d+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \| `([^`]+)` \| ([^|]+) \| (\d) \|$', line)
+    for line in rd('docs/TSD/TSD-SDLC-Studio.vi.md').splitlines():
+        m = re.match(r'^\| (CMP-\d+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \| `([^`]+)` \| ([^|]+) \| (\d) \|(?: [^|]* \|)?$', line)
         if m: cmps[m.group(1)] = dict(code=m.group(1), name=m.group(2).strip(), pkg=m.group(5), phase=int(m.group(7)))
     return cmps
 
@@ -84,7 +84,7 @@ def load_scrs(frs):
 
 def load_apis():
     apis = {}
-    for line in rd('docs/SRS/SRS-SDLC-Studio-tong-quan.md').splitlines():
+    for line in rd('docs/SRS/SRS-SDLC-Studio-tong-quan.vi.md').splitlines():
         m = re.match(r'^\| ([^|]+) \| ([^|]+) \| ([^|]+) \| (API-\d+) \| (\d) \|$', line)
         if m: apis[m.group(4)] = dict(code=m.group(4), name=m.group(1).strip(), what=m.group(3).strip(), phase=int(m.group(5)))
     # Dòng "CI của dự án" gộp ba API và ghi pha "0, 1": API-03 và phần lỗi truy vết của API-05 ở Pha 0, API-04 ở Pha 1.

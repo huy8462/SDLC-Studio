@@ -1,0 +1,19 @@
+# Thuật ngữ của gói miền mặc định (thực thể GlossaryTerm). `avoid` là từ đồng nghĩa không dùng.
+terms:
+  - vi: yêu cầu nghiệp vụ
+    en: business requirement
+  - vi: yêu cầu chức năng
+    en: functional requirement
+  - vi: yêu cầu phi chức năng
+    en: non-functional requirement
+  - vi: quy tắc nghiệp vụ
+    en: business rule
+  - vi: điểm mở
+    en: open item
+    avoid: [vấn đề tồn đọng]
+  - vi: tiêu chí chấp nhận
+    en: acceptance criteria
+  - vi: bên liên quan
+    en: stakeholder
+  - vi: phạm vi
+    en: scope

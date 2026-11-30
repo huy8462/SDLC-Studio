@@ -1,0 +1,404 @@
+{
+  "app": {
+    "name": "SDLC Studio",
+    "brandLabel": "SDLC Studio, back to the project list",
+    "langToggle": "VI / EN",
+    "langToggleTitle": "Change interface language",
+    "menu": "Menu",
+    "allRoles": "All roles assigned",
+    "notFound": "Page not found",
+    "backToProjects": "Back to the project list"
+  },
+  "session": {
+    "noSessionTitle": "No session yet",
+    "noSessionBody": "Open the address with the start-up code that sdlc serve printed.",
+    "exchangeFailed": "Could not exchange the start-up code. Run sdlc serve again."
+  },
+  "nav": {
+    "label": "Project navigation",
+    "project": "Project",
+    "overview": "Project overview",
+    "config": "Settings",
+    "settings": "Project settings",
+    "users": "Users and roles",
+    "claude": "Claude connection"
+  },
+  "state": {
+    "loading": "Loading data",
+    "retry": "Retry",
+    "resolution": "Resolution",
+    "saved": "Saved"
+  },
+  "errors": {
+    "ERR-PRJ-01": {
+      "message": "The project code is already in use",
+      "action": "Enter another code"
+    },
+    "ERR-PRJ-02": {
+      "message": "The folder is not a git repo",
+      "action": "Run git init in the folder or choose another folder"
+    },
+    "ERR-PRJ-03": {
+      "message": "This repo is already tied to another project",
+      "action": "Choose another repo"
+    },
+    "ERR-PRJ-04": {
+      "message": "Could not write to the repo folder",
+      "action": "Check write permission on the folder"
+    },
+    "ERR-PRJ-05": {
+      "message": "You do not have permission to perform this action",
+      "action": "Contact the Project admin"
+    },
+    "ERR-PRJ-06": {
+      "message": "Could not load data",
+      "action": "Click \"Retry\"; if it still fails, check that the SDLC Studio server is running"
+    },
+    "ERR-DOC-02": {
+      "message": "The document has changed since you opened it",
+      "action": "Reload, review the differences, then edit again"
+    },
+    "SYS-02": {
+      "message": "The submitted data is not in the expected format",
+      "action": "Check the highlighted fields"
+    },
+    "ERR-DOC-04": {
+      "message": "A reason for not applicable is required",
+      "action": "Enter a reason"
+    },
+    "ERR-DOC-03": {
+      "message": "The document is signed; an approved change request is required",
+      "action": "Create a CR before editing"
+    },
+    "ERR-TRC-01": {
+      "message": "Could not read the source file",
+      "action": "Fix the file at the reported location"
+    },
+    "ERR-AIC-01": {
+      "message": "Claude connection not configured",
+      "action": "Install Claude Code on this computer, then configure the Claude connection"
+    },
+    "ERR-AIC-02": {
+      "message": "Could not authenticate with Claude",
+      "action": "Enter the API key again or sign in again in Claude Code"
+    },
+    "ERR-AIC-03": {
+      "message": "The usage quota is exhausted",
+      "action": "Wait for a new quota or change the connection method"
+    },
+    "ERR-AIC-04": {
+      "message": "The model is not allowed",
+      "action": "Check the model name in the list of models in use"
+    },
+    "ERR-AIC-05": {
+      "message": "Lost connection to Claude",
+      "action": "Check the network and try again"
+    }
+  },
+  "lang": {
+    "vi": "Vietnamese",
+    "en": "English"
+  },
+  "sourceLang": {
+    "vi": "Vietnamese",
+    "en": "English"
+  },
+  "risk": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High"
+  },
+  "pack": {
+    "default": "General software"
+  },
+  "stage": {
+    "1": "Market and BRD",
+    "2": "Business and SRS",
+    "3": "Engineering: TSD, DDD",
+    "4": "UI/UX and prototype",
+    "5": "Development",
+    "6": "SIT and UAT testing",
+    "7": "Infrastructure and go-live",
+    "8": "Operations and guide",
+    "numbered": "{{n}}. {{name}}",
+    "label": "Stage {{n}}"
+  },
+  "gate": {
+    "not_open": "Not open",
+    "drafting": "Drafting",
+    "check_failed": "Machine check failed",
+    "awaiting_sign": "Awaiting sign-off",
+    "signed": "Signed",
+    "reopened": "Reopened",
+    "label": "Gate {{n}}"
+  },
+  "permission": {
+    "admin": "Project admin",
+    "author": "Author",
+    "signer": "Signer",
+    "viewer": "Viewer"
+  },
+  "setup": {
+    "title": "First-time setup",
+    "sub": "SDLC Studio runs on your machine. Create a local user so your name is recorded in sign-off records and change history.",
+    "card": "Local user",
+    "displayName": "Display name",
+    "displayNameHint": "1 to 100 characters. This name appears in sign-off records.",
+    "displayNameError": "Enter 1 to 100 characters.",
+    "email": "Email",
+    "emailHint": "Optional. Used as the commit author; if empty, the user name with @localhost is used.",
+    "emailError": "Enter it as name@domain, 3 to 254 characters.",
+    "uiLanguage": "Interface language",
+    "uiLanguageHint": "Can be changed at any time in the top bar.",
+    "localTitle": "Data stays on this machine",
+    "localBody": "The web server only accepts connections from the machine it is installed on. No online account is created.",
+    "submit": "Start",
+    "doctorTitle": "Tool check",
+    "doctorSub": "External tools that SDLC Studio needs, as in the sdlc doctor command.",
+    "doctorTool": "Tool",
+    "doctorFound": "Version found",
+    "doctorRequired": "Version required",
+    "doctorMandatory": "Required",
+    "doctorResult": "Result",
+    "doctorNote": "Notes",
+    "yes": "Yes",
+    "no": "No",
+    "pass": "Passed",
+    "fail": "Failed",
+    "doctorItem": {
+      "node": "Node.js",
+      "git": "git",
+      "claude_code": "Claude Code",
+      "chromium": "Chromium",
+      "data_dir": "Data folder",
+      "secret_store": "Secret store"
+    }
+  },
+  "projects": {
+    "title": "Project list",
+    "sub": "Each project is tied to one git repo. The status below is read from the repo.",
+    "create": "Create project",
+    "colCode": "Project code",
+    "colName": "Project name",
+    "colStage": "Current stage",
+    "colGate": "Current gate",
+    "caption": "Projects on this machine: {{count}}",
+    "emptyTitle": "No projects yet",
+    "emptyBody": "A project is tied to a git repo on this machine. Create your first project to start stage 1."
+  },
+  "create": {
+    "title": "Create project",
+    "sub": "The project stores all documents, sign-off records and configuration in the git repo you choose.",
+    "card": "Project information",
+    "code": "Project code",
+    "codeHint": "3 to 20 characters: uppercase letters, digits, hyphens.",
+    "name": "Project name",
+    "nameHint": "1 to 100 characters.",
+    "description": "Description",
+    "descriptionHint": "Up to 1,000 characters.",
+    "repoPath": "Repo path",
+    "repoPathHint": "The folder must be a git repo that is not tied to another project.",
+    "repoPathError": "Enter the repo folder path.",
+    "domainPack": "Domain pack",
+    "domainPackHint": "Cannot be changed after creation.",
+    "sourceLanguage": "Source language",
+    "riskLevel": "Risk level",
+    "riskLevelHint": "Before Phase 4 this field is for the record only.",
+    "submit": "Create project",
+    "cancel": "Cancel"
+  },
+  "overview": {
+    "title": "Project overview",
+    "sub": "{{code}} · branch {{branch}}",
+    "trace": "Traceability rate",
+    "traceHint": "{{covered}} of {{total}} codes are linked to the level below",
+    "openCr": "Open CRs",
+    "openCrHint": "{{new}} new, {{approved}} approved, {{inProgress}} in progress",
+    "gatesSigned": "Gates signed",
+    "stagesTitle": "8 stages and gate status",
+    "coverageTitle": "Traceability rate by level",
+    "colUpper": "Upper level",
+    "colLower": "Lower level",
+    "colCovered": "Linked",
+    "colTotal": "Total codes",
+    "colPercent": "Rate",
+    "emptyTitle": "The project has no documents yet",
+    "emptyBody": "Stage 1 is open. Fill in the idea brief so the agent can start market research."
+  },
+  "settings": {
+    "title": "Project settings",
+    "sub": "Changes take effect immediately, with no restart. Each save is a commit and leaves a trail.",
+    "save": "Save configuration",
+    "general": "General information",
+    "code": "Project code",
+    "domainPack": "Domain pack",
+    "mainBranch": "Main branch",
+    "name": "Project name",
+    "nameError": "Enter 1 to 100 characters.",
+    "riskLevel": "Risk level",
+    "riskLevelHint": "From Phase 4, the risk level decides the number of gates and signing roles.",
+    "description": "Description",
+    "descriptionError": "Up to 1,000 characters.",
+    "gates": "Signing role for each gate",
+    "colGate": "Gate",
+    "colSignRoles": "Signing roles",
+    "gateRoles": "Signing roles for gate {{n}}",
+    "gateRolesError": "At least 1 signing role is needed; each role name is 1 to 50 characters, separated by commas.",
+    "params": "Parameters",
+    "maxDataAgeDays": "Maximum age of figures in days",
+    "maxDataAgeDaysHint": "Market figures older than this many days are flagged (BR-S1-05).",
+    "maxDataAgeDaysError": "Enter a whole number from 1 to 3,650.",
+    "saved": "Project settings saved.",
+    "audit": "Audit trail",
+    "auditSub": "Actions that changed the project's settings, roles and sign-offs.",
+    "colAt": "Time",
+    "colUser": "Performed by",
+    "colAction": "Action",
+    "colTarget": "Target",
+    "colResult": "Result",
+    "colOld": "Old value",
+    "colNew": "New value",
+    "auditEmpty": "No audit records yet.",
+    "auditResult": {
+      "ok": "Done",
+      "denied": "Denied"
+    },
+    "auditAction": {
+      "sign": "Sign off",
+      "return": "Return",
+      "cr_approve": "Approve CR",
+      "cr_reject": "Reject CR",
+      "project_config": "Change project settings",
+      "roles": "Assign roles",
+      "connection": "Change Claude connection"
+    }
+  },
+  "users": {
+    "title": "Users and roles",
+    "sub": "The system permission decides which actions are allowed. The signing role decides which gates the person can sign.",
+    "add": "Add user",
+    "localTitle": "This installation has one local user",
+    "localBody": "Other users only exist so their names can be assigned to signing roles. Multi-user sign-in comes in a later phase.",
+    "colUser": "User",
+    "colPermissions": "System permissions",
+    "colSignRoles": "Signing roles",
+    "colStatus": "Status",
+    "permissions": "System permissions of {{name}}",
+    "permissionsError": "Choose at least 1 permission.",
+    "signRoles": "Signing roles of {{name}}",
+    "inUse": "In use",
+    "nameOnly": "Name only",
+    "save": "Save changes",
+    "saved": "Roles saved.",
+    "emptyTitle": "No users yet",
+    "emptyBody": "The local user is created during first-time setup.",
+    "addTitle": "Add user",
+    "addName": "Display name",
+    "addEmail": "Email",
+    "addSubmit": "Add",
+    "addCancel": "Cancel"
+  },
+  "docs": {
+    "title": "Documents of the stage",
+    "sub": "Source documents of the stage at the head of the main branch",
+    "emptyTitle": "This stage has no documents yet",
+    "emptyBody": "Documents appear here once the stage has source files in the repository's docs folder.",
+    "colId": "Document ID",
+    "colTitle": "Title",
+    "colLang": "Language",
+    "colVersion": "Version",
+    "colCommit": "Commit"
+  },
+  "doc": {
+    "crumb": "View and edit document",
+    "sub": "{{docId}} · version {{version}} · commit {{commit}}",
+    "languages": "Document language",
+    "toc": "Table of contents",
+    "emptyTitle": "Empty document",
+    "emptyBody": "The source file has no sections yet.",
+    "tableRegion": "Data table",
+    "diagram": "Diagram",
+    "diagramLoading": "Drawing diagram",
+    "diagramFailed": "Could not draw the diagram; this is its source.",
+    "sectionViolations": "{{n}} traceability violations in this section",
+    "violations": "{{n}} traceability violations",
+    "violationList": "Traceability violations of this document",
+    "noViolations": "This document has no traceability violations.",
+    "goToSection": "Go to section",
+    "goToLine": "Go to line {{line}}",
+    "editSection": "Edit section",
+    "editSectionNamed": "Edit section {{title}}",
+    "retire": "Retire coded item",
+    "retireNamed": "Retire coded item in {{title}}",
+    "retireTitle": "Retire coded item",
+    "retireNoCodes": "This section declares no codes.",
+    "retireCode": "Code",
+    "retireReason": "Reason it no longer applies",
+    "retireReasonHint": "5 to 500 characters. The code is kept with a Not applicable note.",
+    "retireConfirm": "Retire item",
+    "cancel": "Cancel",
+    "editing": "Editing: {{title}}",
+    "write": "Write",
+    "preview": "Preview",
+    "content": "Section content",
+    "contentHint": "Write in Markdown. New codes must be allocated with Allocate code before saving.",
+    "codePrefix": "Code prefix",
+    "codePrefixInvalid": "A prefix has 2 to 4 capital letters, optionally followed by a dash part, e.g. FR-DOC",
+    "allocate": "Allocate code",
+    "save": "Save",
+    "savedAt": "Saved · commit {{commit}}"
+  },
+  "violation": {
+    "bad_format": "Malformed code",
+    "duplicate": "Duplicate code",
+    "dangling": "Reference to a missing code",
+    "orphan": "Orphan code",
+    "rule": "Rule"
+  },
+  "connection": {
+    "title": "Claude connection",
+    "sub": "SDLC Studio calls Claude through the Claude Code installed on this machine. Project data is only sent to the models in the list below.",
+    "save": "Save connection",
+    "modeTitle": "Connection method",
+    "mode": "Connection method",
+    "subscription": "Subscription account",
+    "apiKeyMode": "API key",
+    "modeError": "Choose a connection method.",
+    "apiKey": "API key",
+    "apiKeyHint": "Only used with the API key method. The key lives in the operating system's secret store and is never written to the repo or logs.",
+    "apiKeySavedHint": "A key {{tail}} is already in the secret store. Leave blank to keep it, or enter a new key to replace it.",
+    "apiKeyRequired": "Enter the API key.",
+    "apiKeyError": "The API key is 20 to 512 characters long, with no spaces.",
+    "savedKey": "Saved key",
+    "loginStatus": "Claude Code sign-in status",
+    "loginHint": "SDLC Studio does not receive or store sign-in details. If you are not signed in, open a terminal on this computer, run the command below, then type the login command and follow the instructions:",
+    "notTested": "Not checked",
+    "lastTest": "Last check: {{at}}",
+    "outcome": {
+      "ok": "Connected",
+      "auth_failed": "Authentication failed",
+      "quota_exceeded": "Quota exhausted",
+      "unreachable": "Could not connect",
+      "claude_code_missing": "Claude Code not found"
+    },
+    "test": "Check",
+    "testOk": "Claude connection succeeded.",
+    "checking": "Checking the connection with a short Claude Code session; this can take up to 30 seconds.",
+    "saved": "Claude connection checked and saved.",
+    "claudeVersion": "Claude Code {{version}}",
+    "modelsTitle": "Model",
+    "models": "Allowed models",
+    "modelsHint": "At least 1 model. Type a model name and press Enter; the connection check uses the first model.",
+    "modelsError": "At least 1 model is required; model names use only letters, digits, dots and hyphens.",
+    "pricesTitle": "Price per model",
+    "pricesSub": "Per 1,000,000 tokens; applies to API keys only",
+    "colModel": "Model",
+    "colInput": "Input price",
+    "colOutput": "Output price",
+    "priceIn": "Input price of {{model}}",
+    "priceOut": "Output price of {{model}}",
+    "priceError": "Enter both prices: a number of 0 or more, with at most 4 decimal places.",
+    "currency": "Currency",
+    "currencyError": "The currency has 3 letters, for example USD."
+  }
+}

@@ -1,3 +1,12 @@
+---
+sdlc: 1
+id: UIUX
+type: UIUX
+stage: 4
+title: Thuyết minh UI/UX và prototype của SDLC Studio (giai đoạn 4)
+language: vi
+version: "0.2"
+---
 # Thuyết minh UI/UX và prototype của SDLC Studio (giai đoạn 4)
 
 | Thuộc tính | Giá trị |
@@ -6,12 +15,13 @@
 | Phiên bản | 0.2 |
 | Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
-| SRS nguồn | [SRS tổng quan](../SRS/SRS-SDLC-Studio-tong-quan.md) bản 0.3, [SRS-00](../SRS/SRS-00-loi-va-nen-tang-web.md) bản 0.3, SRS-01 đến SRS-08 bản 0.2 |
-| Thiết kế nguồn | [TSD tổng quan](../TSD/TSD-SDLC-Studio-tong-quan.md) bản 0.1, [DDD-04](../DDD/DDD-04-thiet-ke-ui-ux-va-prototype.md) bản 0.1 |
+| SRS nguồn | [SRS tổng quan](../SRS/SRS-SDLC-Studio-tong-quan.vi.md) bản 0.3, [SRS-00](../SRS/SRS-00-loi-va-nen-tang-web.vi.md) bản 0.3, SRS-01 đến SRS-08 bản 0.2 |
+| Thiết kế nguồn | [TSD tổng quan](../TSD/TSD-SDLC-Studio-tong-quan.md) bản 0.1, [DDD-04](../DDD/DDD-04-thiet-ke-ui-ux-va-prototype.vi.md) bản 0.1 |
 | Sản phẩm của giai đoạn | `tokens.json`, `screens.yaml`, `flows.yaml`, `prototype/`, `strings.json`, tài liệu này |
 
 ## Bảng ghi nhận thay đổi
 
+<!-- sdlc:changelog -->
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ | Lập bản đầu tiên cùng bộ quy chuẩn giao diện, prototype 77 màn hình và 67 luồng | Chủ sản phẩm ký TSD, DDD, xác nhận Mantine và yêu cầu làm giai đoạn 4 | 0.1 |

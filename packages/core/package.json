@@ -1,0 +1,90 @@
+{
+  "name": "@sdlc-studio/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Thư viện lõi của SDLC Studio, không phụ thuộc web",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    "./kernel": {
+      "sdlc-source": "./kernel/index.ts",
+      "types": "./dist/kernel/index.d.ts",
+      "default": "./dist/kernel/index.js"
+    },
+    "./audit": {
+      "sdlc-source": "./audit/index.ts",
+      "types": "./dist/audit/index.d.ts",
+      "default": "./dist/audit/index.js"
+    },
+    "./claude": {
+      "sdlc-source": "./claude/index.ts",
+      "types": "./dist/claude/index.d.ts",
+      "default": "./dist/claude/index.js"
+    },
+    "./docstore": {
+      "sdlc-source": "./docstore/index.ts",
+      "types": "./dist/docstore/index.d.ts",
+      "default": "./dist/docstore/index.js"
+    },
+    "./eval": {
+      "sdlc-source": "./eval/index.ts",
+      "types": "./dist/eval/index.d.ts",
+      "default": "./dist/eval/index.js"
+    },
+    "./git": {
+      "sdlc-source": "./git/index.ts",
+      "types": "./dist/git/index.d.ts",
+      "default": "./dist/git/index.js"
+    },
+    "./install": {
+      "sdlc-source": "./install/index.ts",
+      "types": "./dist/install/index.d.ts",
+      "default": "./dist/install/index.js"
+    },
+    "./project": {
+      "sdlc-source": "./project/index.ts",
+      "types": "./dist/project/index.d.ts",
+      "default": "./dist/project/index.js"
+    },
+    "./report": {
+      "sdlc-source": "./report/index.ts",
+      "types": "./dist/report/index.d.ts",
+      "default": "./dist/report/index.js"
+    },
+    "./i18n": {
+      "sdlc-source": "./i18n/messages.ts",
+      "types": "./dist/i18n/messages.d.ts",
+      "default": "./dist/i18n/messages.js"
+    },
+    "./trace": {
+      "sdlc-source": "./trace/index.ts",
+      "types": "./dist/trace/index.d.ts",
+      "default": "./dist/trace/index.js"
+    },
+    "./testing": {
+      "sdlc-source": "./testing/index.ts",
+      "types": "./dist/testing/index.d.ts",
+      "default": "./dist/testing/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@napi-rs/keyring": "2.1.2",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "execa": "10.2.1",
+    "pino": "10.4.0",
+    "remark-gfm": "4.0.1",
+    "remark-parse": "11.0.0",
+    "unified": "11.0.5",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@types/mdast": "4.0.4"
+  }
+}

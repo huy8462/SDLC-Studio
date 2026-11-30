@@ -1,0 +1,25 @@
+# Đáp án của dự án mẫu "thư viện sách": lỗi cài sẵn theo giai đoạn.
+# Giai đoạn 0 là lõi: lỗi truy vết mà `checkTrace` phải phát hiện. Một lỗi được tính là phát hiện
+# khi có vi phạm trùng `check` (loại vi phạm hoặc mã CHK), `docId`, và dòng lệch không quá 2.
+schemaVersion: 1
+project: library
+description: Ứng dụng mượn trả sách của một trường học (dữ liệu mẫu)
+seeded:
+  - stage: 0
+    check: duplicate
+    docId: SRS-LIB
+    line: 24
+    code: FR-LIB-02
+    note: FR-LIB-02 được khai báo hai lần trong bảng yêu cầu chức năng
+  - stage: 0
+    check: orphan
+    docId: SRS-LIB
+    line: 25
+    code: FR-LIB-05
+    note: FR-LIB-05 không có nguồn BRQ
+  - stage: 0
+    check: dangling
+    docId: SRS-LIB
+    line: 41
+    code: BRQ-LIB-09
+    note: UC-1.1 tham chiếu BRQ-LIB-09, mã không có trong BRD

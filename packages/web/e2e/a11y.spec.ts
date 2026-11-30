@@ -1,0 +1,39 @@
+/**
+ * Kiểm axe-core trên 8 màn hình của Pha 0 (TSK-032 bước 2; NFR-17): SCR-01 đến 05, 07, 19, 20. Mỗi
+ * màn hình được tìm theo `data-scr` ở phần tử gốc, đợi hết trạng thái đang tải, rồi kiểm; không
+ * được có vi phạm mức critical hoặc serious. Chạy trên máy chủ riêng để thấy SCR-01 trước khi thiết
+ * lập lần đầu.
+ */
+import { api, axeSerious, ensureProject, expect, test } from './fixtures.js';
+
+test.use({ studioName: 'a11y' });
+
+async function check(
+  page: import('@playwright/test').Page,
+  url: string,
+  scr: string,
+): Promise<void> {
+  await page.goto(url);
+  const main = page.locator(`main[data-scr="${scr}"]`);
+  await expect(main).toBeVisible();
+  await expect(main).not.toHaveAttribute('data-state', 'loading');
+  expect(await axeSerious(page, scr), `${scr} ${url}`).toEqual([]);
+}
+
+test('8 màn hình của Pha 0 không có vi phạm axe mức critical, serious', async ({
+  page,
+  studio,
+}) => {
+  const o = studio.origin;
+  await check(page, `${o}/setup`, 'SCR-01');
+  await api(page, studio, 'POST', '/setup', { displayName: 'Huy', uiLanguage: 'vi' });
+  await check(page, `${o}/projects`, 'SCR-02'); // trạng thái rỗng
+  await ensureProject(page, studio, 'A11Y', studio.repo('clean'));
+  await check(page, `${o}/projects`, 'SCR-02');
+  await check(page, `${o}/projects/new`, 'SCR-03');
+  await check(page, `${o}/p/A11Y`, 'SCR-04');
+  await check(page, `${o}/p/A11Y/settings`, 'SCR-05');
+  await check(page, `${o}/p/A11Y/doc/SRS-01`, 'SCR-07');
+  await check(page, `${o}/p/A11Y/settings/users`, 'SCR-19');
+  await check(page, `${o}/p/A11Y/settings/claude`, 'SCR-20');
+});

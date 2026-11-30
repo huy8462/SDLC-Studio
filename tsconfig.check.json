@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false,
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "customConditions": ["sdlc-source"],
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client"]
+  },
+  "include": ["packages/**/*.ts", "packages/**/*.tsx", "tools/dev/**/*.ts", "*.ts"],
+  "exclude": ["**/dist", "**/node_modules"]
+}

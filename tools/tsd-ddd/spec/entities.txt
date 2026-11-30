@@ -28,6 +28,13 @@ outputPerMTok | decimal | M | Lớn hơn hoặc bằng 0; tối đa 4 chữ số
 ## ConnectionTestResult | Kết quả kiểm tra kết nối | Trong `config.yaml` | CMP-07 |
 at | datetime | M | | Thời điểm kiểm tra
 outcome | enum[ok, auth_failed, quota_exceeded, unreachable, claude_code_missing] | M | | Kết quả theo FR-AIC-02; giá trị cuối là kỹ thuật (ADR-006)
+## DoctorCheck | Mục kiểm tra công cụ | Giá trị tính, không lưu | CMP-13 | Đầu ra của `runDoctor` (yêu cầu thay đổi số 11).
+name | string | M | | Tên mục kiểm tra (`node`, `git`, `claude_code`, `chromium`, `data_dir`, `secret_store`)
+found | string | O | | Phiên bản hoặc giá trị thấy được; không thấy thì không có
+required | string | O | | Phiên bản cần
+mandatory | boolean | M | | Mục bắt buộc: không đạt thì bản cài đặt không chạy được
+ok | boolean | M | | Đạt hay không
+detail | string | O | | Lý do khi không đạt, hoặc ghi chú
 ## ModelCallLog | Dòng nhật ký gọi mô hình | `<thư mục dữ liệu>/logs/model-calls.jsonl` | CMP-14 | Chỉ ghi thêm; không chứa nội dung tài liệu.
 at | datetime | M | | Thời điểm gọi
 model | string | M | | Mô hình
@@ -65,6 +72,7 @@ viewports | list:Viewport | M | Ít nhất 1 | Kích thước màn hình để c
 ## User | Người dùng | `.sdlc/project/users.yaml` | CMP-05 |
 id | string | M | `^[a-z0-9-]{3,40}$`; duy nhất | Định danh
 displayName | string | M | 1..100 ký tự | Tên hiển thị
+email | string | O | 3..254 ký tự, dạng `tên@miền` | Địa chỉ thư dùng làm tác giả commit; không có thì dùng `<id>@localhost` (CR số 10)
 uiLanguage | enum[vi, en] | M | Mặc định vi | Ngôn ngữ giao diện
 ## RoleAssignment | Phân vai | `.sdlc/project/users.yaml` | CMP-05 |
 userId | ref:User | M | | Người dùng
@@ -83,7 +91,7 @@ parent | string | O | | docId của tài liệu cha
 status | enum[draft, awaiting_sign, signed, needs_update, retired] | M | Tính theo mục 4.2 của DDD-00 | Trạng thái
 contentCommit | commit | M | Giá trị tính | Commit gần nhất chạm tới tệp nguồn của tài liệu
 ## Section | Mục của tài liệu | Giá trị tính từ tệp nguồn | CMP-01 |
-id | string | M | Mã của mục nếu có, nếu không là đường dẫn tiêu đề đã chuẩn hóa | Định danh mục
+id | string | M | Đường dẫn tiêu đề đã chuẩn hóa (ví dụ `3/uc-1.1.-tao-du-an`), kể cả với mục có chỉ thị `sdlc:item`; mã của mục nằm ở `Declaration` (yêu cầu thay đổi số 12) | Định danh mục
 title | string | M | | Tiêu đề
 level | integer | M | 1..6 | Cấp tiêu đề
 lineStart | integer | M | | Dòng đầu trong tệp nguồn
@@ -240,6 +248,8 @@ at | datetime | M | | Thời điểm
 userId | string | M | | Người thao tác
 action | enum[sign, return, cr_approve, cr_reject, project_config, roles, connection] | M | Danh sách của NFR-15 | Thao tác
 target | string | M | | Đối tượng: cổng, CR, trường cấu hình
+result | enum[ok, denied] | M | | Kết quả: thực hiện xong hoặc bị từ chối quyền
+baseCommit | commit | O | | Commit đầu nhánh trước thao tác
 oldValue | string | O | Bí mật thay bằng 4 ký tự cuối | Giá trị cũ
 newValue | string | O | Bí mật thay bằng 4 ký tự cuối | Giá trị mới
 ## ExportFile | Bản xuất | `<thư mục dữ liệu>/exports/`; không vào repo | CMP-08 |
@@ -267,6 +277,7 @@ avoid | list:string | O | | Từ đồng nghĩa không dùng (CHK-COR-10)
 runId | string | M | | Mã lần chạy
 at | datetime | M | | Thời điểm
 suiteVersion | string | M | | Phiên bản bộ đề
+appVersion | string | M | | Phiên bản SDLC Studio chạy bộ đề (FR-EVL-03; yêu cầu thay đổi số 12)
 skillVersions | object | M | Khóa là tên skill | Phiên bản skill
 model | string | O | Trống khi chỉ chạy phần tất định | Mô hình
 stages | list:EvalStageResult | M | | Kết quả theo giai đoạn
@@ -308,6 +319,7 @@ sections | list:Section | M | | Mục lục
 blob | hash | M | Mã băm của tệp tại lúc đọc; gửi lại khi lưu | Dấu phiên bản để phát hiện ERR-DOC-02
 violationCounts | object | M | Khóa là Violation.kind | Số vi phạm truy vết theo loại
 openItems | list:integer | M | | Số của các điểm mở trong tài liệu
+source | string | M | Nguyên văn tệp nguồn tại lúc đọc, kể cả phần đầu YAML; dòng đếm từ 1 như Section.lineStart | Nội dung Markdown để giao diện dựng và soạn mục (yêu cầu thay đổi số 12)
 ## CodeNeighbors | Mã và các mã nối với nó | Giá trị tính | CMP-03 |
 entry | CodeEntry | M | | Mã đang tra
 upper | list:CodeEntry | M | | Mã ở tầng trên

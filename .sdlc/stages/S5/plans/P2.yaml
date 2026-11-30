@@ -54,6 +54,6 @@ milestones:
 - M2.4. Thiết kế test của giai đoạn 6
 - M2.5. Đóng Pha 2
 risks: '(1) Chuyển hai bộ tập lệnh Python (`tools/tsd-ddd`, `tools/uiux`) sang TypeScript có thể cho kết quả lệch: giữ tập lệnh cũ làm đáp án so sánh cho tới khi hai bên cho cùng kết quả. (2) Tải trình duyệt của Playwright làm bước cài đặt chậm: tách thành lệnh `sdlc setup browsers`. (3) Chi tiết gọi công cụ ngoài có thể đổi theo phiên bản: rà lại bằng CR khi mở đợt (mục 1.4 của DDD tổng quan). Giả định: Pha 1 đã đóng; số đo tốc độ của Pha 0 và Pha 1 dùng để tính lại số tuần.'
-baselineCommit: 3133ff847ca9b4f9f32883563b865b46aeaae359
+baselineCommit: 3133ff8
 deferred: []
 revisions: []

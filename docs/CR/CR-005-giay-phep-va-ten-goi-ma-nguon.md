@@ -32,4 +32,4 @@ Lý do của dòng 2 và 3: mục 4.1 của DDD tổng quan, mục 8 của DDD t
 |---|---|---|---|
 | TSD | 0.4 | 0.5 | Mục 2 dòng 4; mục 6 dòng CMP-01 và CMP-09; bảng ghi nhận thay đổi |
 
-Chưa cập nhật trong yêu cầu thay đổi này: câu "(chờ xác nhận, Open item 16)" ở NFR-08 của SRS tổng quan, ở ADR-022 của sổ ADR và danh sách Open item của SRS tổng quan. Các chỗ đó sẽ được sửa khi tệp LICENSE vào repo ở TSK-001.
+Chưa cập nhật trong yêu cầu thay đổi này: câu "(chờ xác nhận, Open item 16)" ở NFR-08 của SRS tổng quan, ở ADR-022 của sổ ADR và danh sách Open item của SRS tổng quan. Các chỗ đó sẽ được sửa khi tệp LICENSE vào repo ở TSK-001. Đã sửa ở TSK-001 ngày 29/11/2026: SRS tổng quan bản 0.7, sổ ADR bản 0.3.

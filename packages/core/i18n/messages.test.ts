@@ -1,0 +1,90 @@
+import { readFileSync } from 'node:fs';
+
+import { describe, expect, it } from 'vitest';
+
+import { appError } from '../kernel/result.js';
+import { fillParams, formatError, formatMessage, LANGUAGES, loadMessages } from './messages.js';
+
+/** Đọc bảng mã lỗi ở mục 9 của SRS-00: mã → cột "Thông báo cho người dùng". */
+function srs00Messages(): Map<string, string> {
+  const text = readFileSync(
+    new URL('../../../docs/SRS/SRS-00-loi-va-nen-tang-web.vi.md', import.meta.url),
+    'utf8',
+  );
+  const lines = text.split(/\r?\n/);
+  const header = lines.findIndex((l) =>
+    /^\| Mã \| Điều kiện phát sinh \| Thông báo cho người dùng \|/.test(l),
+  );
+  expect(header).toBeGreaterThan(0);
+  const map = new Map<string, string>();
+  for (const line of lines.slice(header + 2)) {
+    if (!line.startsWith('|')) break;
+    const cells = line.split('|').map((c) => c.trim());
+    const [code, , message] = cells.slice(1);
+    if (code && message) map.set(code, message);
+  }
+  return map;
+}
+
+const PHASE0_GROUPS = /^ERR-(PRJ|DOC|TRC|AIC)-\d{2}$/;
+const SYS_CODES = Array.from({ length: 8 }, (_, i) => `SYS-0${i + 1}`);
+const placeholders = (s: string): string[] =>
+  [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1] ?? '').sort();
+
+describe('bảng thông báo của mã lỗi', () => {
+  const srs = srs00Messages();
+  const vi = loadMessages('vi');
+  const en = loadMessages('en');
+
+  it('hai tệp ngôn ngữ có cùng tập khóa và cùng ô tham số', () => {
+    expect(Object.keys(en).sort()).toEqual(Object.keys(vi).sort());
+    for (const code of Object.keys(vi)) {
+      expect(placeholders(en[code] ?? ''), code).toEqual(placeholders(vi[code] ?? ''));
+    }
+  });
+
+  it('không có thông báo rỗng', () => {
+    for (const lang of LANGUAGES) {
+      for (const [code, msg] of Object.entries(loadMessages(lang))) {
+        expect(msg.trim(), `${lang} ${code}`).not.toBe('');
+      }
+    }
+  });
+
+  it('mỗi mã ERR-PRJ, ERR-DOC, ERR-TRC, ERR-AIC của SRS-00 có thông báo', () => {
+    const phase0 = [...srs.keys()].filter((c) => PHASE0_GROUPS.test(c));
+    expect(phase0.length).toBe(17);
+    for (const code of phase0) expect(vi, code).toHaveProperty([code]);
+  });
+
+  it('thông báo tiếng Việt của mã ERR trùng SRS-00 sau khi bỏ đuôi ", kèm …"', () => {
+    for (const [code, msg] of Object.entries(vi)) {
+      if (!code.startsWith('ERR-')) continue;
+      const expected = srs.get(code)?.replace(/, kèm .*$/, '');
+      expect(msg, code).toBe(expected);
+    }
+  });
+
+  it('đủ 8 mã SYS của DDD tổng quan mục 4.2', () => {
+    for (const lang of LANGUAGES) {
+      for (const code of SYS_CODES)
+        expect(loadMessages(lang), `${lang} ${code}`).toHaveProperty([code]);
+    }
+  });
+
+  it('formatMessage theo ngôn ngữ; mặc định tiếng Việt', () => {
+    expect(formatMessage('ERR-PRJ-01')).toBe('Mã dự án đã được dùng');
+    expect(formatMessage('ERR-PRJ-01', {}, 'en')).toBe('The project code is already in use');
+    expect(formatError(appError('ERR-TRC-01', { file: 'a.md' }), 'en')).toBe(
+      'Could not read the source file',
+    );
+  });
+
+  it('mã lạ dùng thông báo của SYS-01 kèm mã', () => {
+    expect(formatMessage('ERR-XYZ-99', {}, 'en')).toBe(`${en['SYS-01']} (ERR-XYZ-99)`);
+  });
+
+  it('điền tham số vào ô {tên}, giữ ô thiếu tham số', () => {
+    expect(fillParams('Cổng {gate}, CR {cr}', { gate: 3 })).toBe('Cổng 3, CR {cr}');
+  });
+});

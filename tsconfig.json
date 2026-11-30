@@ -1,0 +1,38 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/core"
+    },
+    {
+      "path": "packages/stages/s1"
+    },
+    {
+      "path": "packages/stages/s2"
+    },
+    {
+      "path": "packages/stages/s3"
+    },
+    {
+      "path": "packages/stages/s4"
+    },
+    {
+      "path": "packages/stages/s5"
+    },
+    {
+      "path": "packages/stages/s6"
+    },
+    {
+      "path": "packages/stages/s7"
+    },
+    {
+      "path": "packages/stages/s8"
+    },
+    {
+      "path": "packages/server"
+    },
+    {
+      "path": "packages/cli"
+    }
+  ]
+}

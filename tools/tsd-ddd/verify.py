@@ -31,18 +31,18 @@ chk('Mọi CHK của SRS có trong DDD (%d)' % len(s), s <= u, sorted(s - u))
 s = set(re.findall(r'\bERR-[A-Z0-9]+-\d+\b', allsrs)); u = set(re.findall(r'\bERR-[A-Z0-9]+-\d+\b', allddd + rd('docs/DDD/api/openapi.yaml')+ rd('docs/DDD/api/integrations.yaml')))
 chk('Mọi ERR của SRS được dùng trong DDD (%d)' % len(s), s <= u, sorted(s - u))
 # 5. ADR, CMP
-adr = set(re.findall(r'^#+ (ADR-\d{3})', tsd['docs/TSD/TSD-ADR.md'], re.M))
+adr = set(re.findall(r'^#+ (ADR-\d{3})', tsd['docs/TSD/TSD-ADR.vi.md'], re.M))
 u = set(re.findall(r'\bADR-\d{3}\b', allddd + alltsd + rd('docs/DDD/api/openapi.yaml') + rd('docs/DDD/api/integrations.yaml')))
 chk('Tham chiếu ADR đều tồn tại (%d ADR)' % len(adr), u <= adr, sorted(u - adr))
-cmp_decl = set(re.findall(r'\|\s*(CMP-\d{2})\s*\|', tsd['docs/TSD/TSD-SDLC-Studio.md']))
+cmp_decl = set(re.findall(r'\|\s*(CMP-\d{2})\s*\|', tsd['docs/TSD/TSD-SDLC-Studio.vi.md']))
 u = set(re.findall(r'\bCMP-\d{2}\b', allddd + alltsd))
 chk('Tham chiếu CMP đều tồn tại (%d CMP)' % len(cmp_decl), u <= cmp_decl, sorted(u - cmp_decl))
 # 6. Gán yêu cầu
-g = tsd['docs/TSD/TSD-gan-yeu-cau.md']
+g = tsd['docs/TSD/TSD-gan-yeu-cau.vi.md']
 frs = set(re.findall(r'^\| (FR-[A-Z0-9]+-\d+) \|', allsrs, re.M)); nfrs = set(re.findall(r'\bNFR-\d\d\b', allsrs))
 rows = {m.group(1): m.group(0) for m in re.finditer(r'^\|\s*((?:FR-[A-Z0-9]+-\d+|NFR-\d\d))\s*\|.*$', g, re.M)}
 chk('Mỗi FR được gán thành phần (%d)' % len(frs), frs <= set(rows) and all('CMP-' in rows[f] for f in frs & set(rows)), sorted(frs - set(rows)))
-t = tsd['docs/TSD/TSD-SDLC-Studio.md']; sec = t[t.index('### 8.2.'):t.index('## 9. ')]
+t = tsd['docs/TSD/TSD-SDLC-Studio.vi.md']; sec = t[t.index('### 8.2.'):t.index('## 9. ')]
 nrows = {m.group(1): m.group(0) for m in re.finditer(r'^\| (NFR-\d\d) \|.*$', sec, re.M)}
 chk('Mỗi NFR có thành phần và ADR (%d)' % len(nfrs), nfrs == set(nrows) and all('CMP-' in r and 'ADR-' in r for r in nrows.values()), sorted(nfrs - set(nrows)))
 # 7. YAML

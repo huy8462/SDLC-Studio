@@ -1,20 +1,31 @@
+---
+sdlc: 1
+id: TSD-GAN-YEU-CAU
+type: TSD
+stage: 3
+title: TSD. Bảng gán yêu cầu vào thành phần
+language: vi
+version: "0.3"
+---
 # TSD. Bảng gán yêu cầu vào thành phần
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | TSD-GAN-YEU-CAU |
-| Phiên bản | 0.2 |
-| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 sinh lại theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026 |
+| Phiên bản | 0.3 |
+| Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 sinh lại theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
-| Tài liệu cha | [TSD SDLC Studio](TSD-SDLC-Studio.md) bản 0.2 |
+| Tài liệu cha | [TSD SDLC Studio](TSD-SDLC-Studio.vi.md) bản 0.2 |
 | SRS nguồn | SRS-00 đến SRS-08 (đã ký 28/11/2026) |
 
 ## Bảng ghi nhận thay đổi
 
+<!-- sdlc:changelog -->
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Sinh bảng gán lần đầu | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
 | 0.1 | 29/11/2026 | Mục 1, 3, 4 | Sinh lại sau khi SRS-05 bản 0.2 thêm FR-S5-18 đến FR-S5-23; các FR này được gán vào CMP-25, riêng FR-S5-20 và FR-S5-22 thêm CMP-03, FR-S5-22 thêm CMP-10 | Yêu cầu thay đổi số 3 | 0.2 |
+| 0.2 | 29/11/2026 | Mục 3 | Sinh lại: câu phát biểu của một số FR có thêm mã BR, API dẫn tới | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.3 |
 
 ## 1. Mục đích và cách sinh
 

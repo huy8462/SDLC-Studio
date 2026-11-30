@@ -1,0 +1,168 @@
+{
+  "colors": {
+    "primary": [
+      "#e8f4fa",
+      "#cfe6f3",
+      "#a3cfe8",
+      "#72b5da",
+      "#479dcc",
+      "#2687bd",
+      "#13699b",
+      "#0e5682",
+      "#0b4467",
+      "#08324c"
+    ],
+    "gray": [
+      "#f6f8fa",
+      "#eef1f4",
+      "#e2e6eb",
+      "#d0d6dd",
+      "#b4bcc6",
+      "#8f99a5",
+      "#6b7684",
+      "#4d5763",
+      "#343c46",
+      "#1d232b"
+    ],
+    "green": [
+      "#e9f7ef",
+      "#c9ebd6",
+      "#9bd8b3",
+      "#77c396",
+      "#53af79",
+      "#2f9a5c",
+      "#1f7a45",
+      "#1a6b3c",
+      "#155c33",
+      "#0e4325"
+    ],
+    "red": [
+      "#fdecec",
+      "#f9d0d0",
+      "#f0a8a8",
+      "#e88787",
+      "#e16666",
+      "#d94545",
+      "#c22f2f",
+      "#a92727",
+      "#8f1f1f",
+      "#6b1515"
+    ],
+    "yellow": [
+      "#fff6e0",
+      "#ffe8b0",
+      "#ffd675",
+      "#f2c24e",
+      "#e6ae27",
+      "#d99a00",
+      "#8a5a00",
+      "#7b5000",
+      "#6b4500",
+      "#4d3200"
+    ],
+    "violet": [
+      "#f1edfb",
+      "#ddd3f6",
+      "#c0aeee",
+      "#a790e6",
+      "#8f72de",
+      "#7654d6",
+      "#5f3dc4",
+      "#5134aa",
+      "#432a8f",
+      "#2f1d66"
+    ],
+    "blue": [
+      "#e8f4fa",
+      "#cfe6f3",
+      "#a3cfe8",
+      "#72b5da",
+      "#479dcc",
+      "#2687bd",
+      "#13699b",
+      "#0e5682",
+      "#0b4467",
+      "#08324c"
+    ],
+    "dark": [
+      "#1d232b",
+      "#343c46",
+      "#4d5763",
+      "#6b7684",
+      "#8f99a5",
+      "#b4bcc6",
+      "#d0d6dd",
+      "#e2e6eb",
+      "#eef1f4",
+      "#f6f8fa"
+    ]
+  },
+  "primaryColor": "primary",
+  "primaryShade": 6,
+  "white": "#ffffff",
+  "black": "#1d232b",
+  "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif",
+  "fontFamilyMonospace": "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace",
+  "headings": {
+    "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif",
+    "fontWeight": "650",
+    "sizes": {
+      "h1": {
+        "fontSize": "1.375rem",
+        "lineHeight": "1.25"
+      },
+      "h2": {
+        "fontSize": "1rem",
+        "lineHeight": "1.25"
+      },
+      "h3": {
+        "fontSize": "0.875rem",
+        "lineHeight": "1.25"
+      }
+    }
+  },
+  "fontSizes": {
+    "xs": "0.75rem",
+    "sm": "0.875rem",
+    "md": "1rem",
+    "lg": "1.125rem",
+    "xl": "1.375rem"
+  },
+  "lineHeights": {
+    "xs": "1.5",
+    "sm": "1.5",
+    "md": "1.5",
+    "lg": "1.5",
+    "xl": "1.25"
+  },
+  "spacing": {
+    "xs": "0.5rem",
+    "sm": "0.75rem",
+    "md": "1rem",
+    "lg": "1.5rem",
+    "xl": "2rem"
+  },
+  "radius": {
+    "xs": "4px",
+    "sm": "4px",
+    "md": "8px",
+    "lg": "8px",
+    "xl": "999px"
+  },
+  "defaultRadius": "md",
+  "shadows": {
+    "xs": "0 1px 2px rgba(29, 35, 43, 0.08)",
+    "sm": "0 1px 2px rgba(29, 35, 43, 0.08)",
+    "md": "0 6px 24px rgba(29, 35, 43, 0.16)",
+    "lg": "0 6px 24px rgba(29, 35, 43, 0.16)",
+    "xl": "0 6px 24px rgba(29, 35, 43, 0.16)"
+  },
+  "focusRing": "auto",
+  "other": {
+    "headerHeight": "3.25rem",
+    "navbarWidth": "16.5rem",
+    "contentWidth": "80rem",
+    "formWidth": "44rem",
+    "controlHeight": "2.25rem"
+  }
+}
