@@ -122,6 +122,8 @@ Lần 2 (30/11/2026) sau bản sửa: unit test 150 tệp, 1.198 đạt, 3 bỏ 
 |---|---|---|
 | 58 | Lược đồ `review.json` không nhận trường thừa, tác tử chép theo hình dạng `Flag` (có `id`) nên cả lần review bị loại | Bỏ `id`, `resolution`, `resolvedBy` trước khi kiểm lược đồ; skill review ghi rõ không thêm trường (`gate/review.ts`). Đề xuất Pha 2: trả mã lỗi riêng cho review sai lược đồ thay vì SYS-01 |
 
+Lần 3 (30/11/2026) sau bản sửa: review cổng 2 hoàn tất (532 giây, 81 cờ), ký đủ hai vai; cổng 1 và cổng 2 Đã ký trên bản sao.
+
 Giới hạn môi trường, không phải lỗi sản phẩm: Firefox của Playwright không chạy trên Windows Server 2022 (dựa vào CI Linux); `/reports/usage` trả 404 vì báo cáo sử dụng thuộc Pha 3.
 
 Bốn cờ review của cổng 1 cần chủ sản phẩm xem (trên bản sao đã xử lý "Chấp nhận" để thử luồng ký):
@@ -132,3 +134,18 @@ Bốn cờ review của cổng 1 cần chủ sản phẩm xem (trên bản sao �
 4. CHK-COR-09, BRD-05 bảng ghi nhận thay đổi: "thêm một số thống kê" chưa nêu thống kê nào.
 
 Đề xuất: sửa cả bốn điểm trong CR đầu tiên của Pha 2 trên sản phẩm (đi qua luồng CR của M1.5), không sửa tay ở cuối Pha 1.
+
+Review cổng 2 nêu 81 cờ trên bộ SRS (39 CHK-S2-09 mâu thuẫn, 41 CHK-S2-10 ví dụ và mã, 1 CHK-COR-10 thuật ngữ); danh sách nguyên văn ở `C:\SDLC Studio\git\p1-windows\g2-flags-lan3.json`. Những cờ nặng nhất:
+
+1. SRS-04 BR-S4-22: quy tắc cho 10 ảnh chụp lại, ví dụ và tiêu chí chấp nhận 5 ghi 12.
+2. SRS-05 BR-S5-26: làm tròn 99,95 % thành 100,0 % nên kế hoạch vẫn được duyệt khi còn mục chưa phủ.
+3. SRS-01 FR-S1-12: tăng phiên bản mỗi lần chọn phương án, mâu thuẫn FR-DOC-07.
+4. SRS-00 SCR-05: vai ký mặc định lệch mục 10 của SRS chi tiết (cổng 1, 3).
+5. SRS-08 FR-S8-17: ký theo từng tài liệu với vai "Đào tạo hoặc Đơn vị nghiệp vụ", trái BR-COR-26.
+6. SRS-05: cổng 5 ký nhiều lần theo đợt nhưng bảng chuyển trạng thái không có đường từ Đã ký về Đang soạn.
+7. SRS-00 FR-CHG-08: không có luồng hủy CR đã duyệt, cổng Mở lại có thể bị chặn mãi.
+8. SRS-07 FR-S7-21: nêu 4 điều kiện chặn cổng 7, mục 10 có 8 CHK Chặn.
+9. SRS-02, SRS-08: mã trong ví dụ nằm ngoài dấu huyền làm bộ truy vết tạo liên kết sai.
+10. SRS tổng quan: dùng lẫn "Open item" và "điểm mở"; dòng 451 dẫn ma trận quyền ở mục 4.1 của SRS-00, đúng là 4.9.
+
+Đề xuất: các cờ thuộc giai đoạn 3 trở đi (cờ 5 đến 8) chưa ảnh hưởng Pha 2; cờ 1 đến 4, 9, 10 và bốn cờ của cổng 1 đưa vào CR đầu tiên của Pha 2 trên sản phẩm. Đề xuất thêm cho Pha 2: cho người ký xử lý cờ hàng loạt (81 cờ hiện là 81 commit, khoảng 4,7 phút qua API, 81 lần bấm trên giao diện).
