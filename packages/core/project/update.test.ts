@@ -71,7 +71,7 @@ describe('listProjects, getProject (FR-PRJ-04, FR-PRJ-09)', () => {
     const { opened, actor } = await setupProject();
     const mine = await listProjects(env.ctx, 'huy');
     expect(mine.ok && mine.value).toEqual([
-      { code: 'SDLC-STUDIO', name: 'SDLC Studio', activeStage: 1, gateStatus: 'not_open' },
+      { code: 'SDLC-STUDIO', name: 'SDLC Studio', activeStage: 1, gateStatus: 'drafting' },
     ]);
     const others = await listProjects(env.ctx, 'lan');
     expect(others.ok && others.value).toEqual([]);

@@ -6,6 +6,7 @@
  * vết (yêu cầu thay đổi số 9). Mã dự án, đường dẫn repo và gói miền không sửa được (FR-PRJ-09).
  */
 import { audit } from '../audit/index.js';
+import { gateStates, readGateInputs, type GateState } from '../gate/index.js';
 import { headCommit, openRepo } from '../git/index.js';
 import { readInstallConfig } from '../install/index.js';
 import { err, ok, type Result } from '../kernel/index.js';
@@ -24,8 +25,20 @@ import {
 import { readProject, readUsers, saveProjectFiles } from './store.js';
 import { validateProject } from './schema.js';
 
-/** Trạng thái cổng ở Pha 0: chưa có bộ máy cổng (CMP-04, Pha 1), mọi cổng ở Chưa mở. */
-export const PHASE0_GATE_STATUS = 'not_open';
+/**
+ * Giai đoạn đang làm: giai đoạn có số nhỏ nhất mà cổng đã mở và chưa Đã ký; mọi cổng đã ký thì
+ * giai đoạn 8.
+ */
+export function activeStageOf(states: readonly GateState[]): {
+  activeStage: number;
+  gateStatus: GateState['status'];
+} {
+  const s =
+    states.find((x) => x.status !== 'signed' && x.status !== 'not_open') ??
+    states.find((x) => x.status !== 'signed') ??
+    states.at(-1);
+  return { activeStage: s?.gate ?? 1, gateStatus: s?.status ?? 'not_open' };
+}
 
 /**
  * Danh sách dự án mà người dùng có quyền (FR-PRJ-04): dự án trong sổ đăng ký mà người dùng có ít
@@ -46,12 +59,13 @@ export async function listProjects(
     if (!project.ok || !users.ok) continue;
     const role = users.value.value.roles.find((r) => r.userId === userId);
     if (role === undefined || role.permissions.length === 0) continue;
+    const inputs = await readGateInputs(repo.value, 'HEAD', project.value.value);
+    if (!inputs.ok) continue;
+    const states = gateStates(inputs.value);
     out.push({
       code: project.value.value.code,
       name: project.value.value.name,
-      // Giai đoạn có số nhỏ nhất mà cổng chưa Đã ký; ở Pha 0 mọi cổng Chưa mở.
-      activeStage: 1,
-      gateStatus: PHASE0_GATE_STATUS,
+      ...activeStageOf(states),
     });
   }
   return ok(out);
