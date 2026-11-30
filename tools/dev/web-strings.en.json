@@ -206,5 +206,13 @@
   "codeKind.OPS": "Operations item",
   "codeKind.UG": "User guide item",
   "codeKind.CHK": "Check",
-  "codeKind.CR": "Change request"
+  "codeKind.CR": "Change request",
+  "docStatus.retired": "Retired",
+  "workspace.sub": "Input documents, stage documents and gate status at the head of the main branch",
+  "workspace.missingRoles": "Signing roles still missing",
+  "workspace.notOpenBody": "The stage opens when {{gates}} is Signed.",
+  "workspace.reopenedTitle": "Gate {{n}} is reopened",
+  "workspace.reopenedBody": "{{crs}} was approved and affects documents of this stage. Submit to the gate again once they are fixed.",
+  "workspace.runningBody": "{{agent}} · run {{run}}",
+  "workspace.noInputs": "No Signed document is available as input yet."
 }

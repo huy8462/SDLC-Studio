@@ -96,6 +96,34 @@
     "ERR-AIC-05": {
       "message": "Mất kết nối tới Claude",
       "action": "Kiểm tra mạng rồi thử lại"
+    },
+    "ERR-GAT-01": {
+      "message": "Giai đoạn chưa mở",
+      "action": "Hoàn tất cổng còn thiếu"
+    },
+    "ERR-GAT-02": {
+      "message": "Còn kiểm tra chưa đạt",
+      "action": "Sửa các vi phạm trên SCR-10"
+    },
+    "ERR-GAT-03": {
+      "message": "Cần nhập lý do trả lại",
+      "action": "Nhập lý do"
+    },
+    "ERR-GAT-04": {
+      "message": "Còn điểm gắn cờ chưa có cách xử lý",
+      "action": "Chọn cách xử lý cho từng điểm"
+    },
+    "ERR-GAT-05": {
+      "message": "Bạn không giữ vai trò ký của cổng này",
+      "action": "Liên hệ Quản trị dự án"
+    },
+    "ERR-GAT-06": {
+      "message": "Có cổng phía trước đang mở lại",
+      "action": "Hoàn tất cổng đang mở lại"
+    },
+    "ERR-GAT-07": {
+      "message": "Tài liệu đã thay đổi sau khi nộp",
+      "action": "Nộp lại vào cổng"
     }
   },
   "lang": {
@@ -499,5 +527,39 @@
     "UG": "Mục hướng dẫn sử dụng",
     "CHK": "Điều kiện kiểm tra",
     "CR": "Yêu cầu thay đổi"
+  },
+  "docStatus": {
+    "draft": "Đang soạn",
+    "awaiting_sign": "Chờ ký",
+    "signed": "Đã ký",
+    "needs_update": "Cần cập nhật",
+    "retired": "Ngừng dùng"
+  },
+  "agentType": {
+    "compose": "Tác tử soạn",
+    "review": "Tác tử review",
+    "translate": "Tác tử dịch"
+  },
+  "workspace": {
+    "title": "Không gian làm việc của giai đoạn",
+    "sub": "Tài liệu đầu vào, tài liệu của giai đoạn và trạng thái cổng tại đầu nhánh chính",
+    "submit": "Nộp vào cổng",
+    "colStatus": "Trạng thái",
+    "gateStatus": "Trạng thái",
+    "lastSubmission": "Lần nộp gần nhất",
+    "none": "Chưa có",
+    "missingRoles": "Vai trò ký còn thiếu",
+    "viewChecks": "Xem kết quả CHK",
+    "sign": "Ký duyệt",
+    "history": "Lịch sử hồ sơ ký",
+    "notOpenTitle": "Giai đoạn chưa mở",
+    "notOpenBody": "Giai đoạn mở khi {{gates}} Đã ký.",
+    "reopenedTitle": "Cổng {{n}} đang mở lại",
+    "reopenedBody": "{{crs}} đã được duyệt và tác động tới tài liệu của giai đoạn này. Sửa xong thì nộp lại vào cổng.",
+    "runningTitle": "Tác tử đang chạy",
+    "runningBody": "{{agent}} · lần chạy {{run}}",
+    "inputs": "Đầu vào",
+    "noInputs": "Chưa có tài liệu Đã ký nào làm đầu vào.",
+    "agents": "Tác tử của giai đoạn"
   }
 }

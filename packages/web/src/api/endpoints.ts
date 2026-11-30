@@ -510,3 +510,194 @@ export function useTestConnection(): UseMutationResult<ConnectionTestResult, Api
     onSuccess: () => qc.invalidateQueries({ queryKey: keys.connection }),
   });
 }
+
+export type GateState = Schemas['GateState'];
+export type StageWorkspace = Schemas['StageWorkspace'];
+export type Submission = Schemas['Submission'];
+export type CheckResult = Schemas['CheckResult'];
+export type Review = Schemas['Review'];
+export type Flag = Schemas['Flag'];
+export type FlagResolution = NonNullable<Flag['resolution']>;
+export type Signoff = Schemas['Signoff'];
+export type SignoffView = Schemas['SignoffView'];
+export type ReturnRecord = Schemas['ReturnRecord'];
+
+/** Một dòng của báo cáo cổng (`GateReportRow` ở `packages/core/report/gates.ts`). */
+export interface GateReportRow {
+  readonly gate?: number;
+  readonly submissions: number;
+  readonly failed: number;
+  readonly returned: number;
+  readonly signed: number;
+  readonly documents: number;
+  readonly firstPass: number;
+  readonly rate: string | null;
+  readonly avgWaitMinutes?: number;
+}
+
+const gateKeys = {
+  workspace: (id: string, stage: number) => ['project', id, 'stage', stage] as const,
+  gates: (id: string) => ['project', id, 'gates'] as const,
+  submissions: (id: string, gate: number) => ['project', id, 'gate', gate, 'submissions'] as const,
+  submission: (id: string, gate: number, seq: number) =>
+    ['project', id, 'gate', gate, 'submission', seq] as const,
+  review: (id: string, gate: number, seq: number) =>
+    ['project', id, 'gate', gate, 'review', seq] as const,
+  signoffs: (id: string, gate: number) => ['project', id, 'gate', gate, 'signoffs'] as const,
+  report: (id: string) => ['project', id, 'gateReport'] as const,
+};
+Object.assign(keys, gateKeys);
+
+const gatePath = (id: string, gate: number) => `/projects/${enc(id)}/gates/${gate}`;
+
+/** Không gian làm việc của giai đoạn (`getStageWorkspace`). */
+export function useStageWorkspace(
+  id: string,
+  stage: number,
+): UseQueryResult<StageWorkspace, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: gateKeys.workspace(id, stage),
+    queryFn: ({ signal }) =>
+      api.call('getStageWorkspace', `/projects/${enc(id)}/stages/${stage}`, { signal }),
+  });
+}
+
+/** Các lần nộp của một cổng, mới nhất trước (`listSubmissions`). */
+export function useSubmissions(id: string, gate: number): UseQueryResult<Submission[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: gateKeys.submissions(id, gate),
+    queryFn: ({ signal }) =>
+      api.call('listSubmissions', `${gatePath(id, gate)}/submissions`, { signal }),
+  });
+}
+
+/** Một lần nộp kèm kết quả từng CHK (`getSubmission`). */
+export function useSubmission(
+  id: string,
+  gate: number,
+  seq: number,
+  enabled = true,
+): UseQueryResult<Submission, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: gateKeys.submission(id, gate, seq),
+    enabled: enabled && seq > 0,
+    queryFn: ({ signal }) =>
+      api.call('getSubmission', `${gatePath(id, gate)}/submissions/${seq}`, { signal }),
+  });
+}
+
+/** Điểm gắn cờ của lần nộp; chưa có review thì `null` (`getReview`). */
+export function useReview(
+  id: string,
+  gate: number,
+  seq: number,
+  enabled = true,
+): UseQueryResult<Review | null, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: gateKeys.review(id, gate, seq),
+    enabled: enabled && seq > 0,
+    queryFn: async ({ signal }) => {
+      try {
+        return await api.call('getReview', `${gatePath(id, gate)}/submissions/${seq}/review`, {
+          signal,
+        });
+      } catch (e) {
+        if (e instanceof Error && (e as ApiError).status === 404) return null;
+        throw e;
+      }
+    },
+  });
+}
+
+/** Lịch sử hồ sơ ký kèm hiệu lực (`listSignoffs`). */
+export function useSignoffs(id: string, gate: number): UseQueryResult<SignoffView[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: gateKeys.signoffs(id, gate),
+    queryFn: ({ signal }) => api.call('listSignoffs', `${gatePath(id, gate)}/signoffs`, { signal }),
+  });
+}
+
+/** Báo cáo cổng (`getGateReport`). */
+export function useGateReport(id: string): UseQueryResult<GateReportRow[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: gateKeys.report(id),
+    queryFn: async ({ signal }) => {
+      const r = await api.call('getGateReport', `/projects/${enc(id)}/reports/gates`, { signal });
+      return r.rows as unknown as GateReportRow[];
+    },
+  });
+}
+
+/** Nộp vào cổng (`submitToGate`). */
+export function useSubmitToGate(
+  id: string,
+  gate: number,
+): UseMutationResult<Submission, ApiError, { documents: string[] }> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) =>
+      api.call('submitToGate', `${gatePath(id, gate)}/submissions`, { method: 'POST', body }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+/** Chọn cách xử lý một điểm gắn cờ (`resolveFlag`). */
+export function useResolveFlag(
+  id: string,
+  gate: number,
+  seq: number,
+): UseMutationResult<Flag, ApiError, { flagId: number; resolution: FlagResolution }> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ flagId, resolution }) =>
+      api.call('resolveFlag', `${gatePath(id, gate)}/submissions/${seq}/flags/${flagId}`, {
+        method: 'PUT',
+        body: { resolution },
+      }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: gateKeys.review(id, gate, seq) }),
+  });
+}
+
+/** Duyệt: ghi hồ sơ ký cho một vai trò ký (`approveSubmission`). */
+export function useApprove(
+  id: string,
+  gate: number,
+  seq: number,
+): UseMutationResult<Signoff, ApiError, { signRole: string; note?: string }> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) =>
+      api.call('approveSubmission', `${gatePath(id, gate)}/submissions/${seq}/approve`, {
+        method: 'POST',
+        body,
+      }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+/** Trả lại kèm lý do (`returnSubmission`). */
+export function useReturn(
+  id: string,
+  gate: number,
+  seq: number,
+): UseMutationResult<ReturnRecord, ApiError, { signRole: string; reason: string }> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) =>
+      api.call('returnSubmission', `${gatePath(id, gate)}/submissions/${seq}/return`, {
+        method: 'POST',
+        body,
+      }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}

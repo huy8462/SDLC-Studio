@@ -96,6 +96,34 @@
     "ERR-AIC-05": {
       "message": "Lost connection to Claude",
       "action": "Check the network and try again"
+    },
+    "ERR-GAT-01": {
+      "message": "The stage is not open",
+      "action": "Complete the missing gates"
+    },
+    "ERR-GAT-02": {
+      "message": "Some checks have not passed",
+      "action": "Fix the violations on SCR-10"
+    },
+    "ERR-GAT-03": {
+      "message": "A reason for returning is required",
+      "action": "Enter a reason"
+    },
+    "ERR-GAT-04": {
+      "message": "Some flags have no resolution",
+      "action": "Choose a resolution for each flag"
+    },
+    "ERR-GAT-05": {
+      "message": "You do not hold a signing role for this gate",
+      "action": "Contact the Project admin"
+    },
+    "ERR-GAT-06": {
+      "message": "An earlier gate is reopened",
+      "action": "Complete the reopened gate"
+    },
+    "ERR-GAT-07": {
+      "message": "The document changed after submission",
+      "action": "Resubmit to the gate"
     }
   },
   "lang": {
@@ -499,5 +527,39 @@
     "UG": "User guide item",
     "CHK": "Check",
     "CR": "Change request"
+  },
+  "docStatus": {
+    "draft": "Drafting",
+    "awaiting_sign": "Awaiting sign-off",
+    "signed": "Signed",
+    "needs_update": "Needs update",
+    "retired": "Retired"
+  },
+  "agentType": {
+    "compose": "Drafting agent",
+    "review": "Review agent",
+    "translate": "Translation agent"
+  },
+  "workspace": {
+    "title": "Stage workspace",
+    "sub": "Input documents, stage documents and gate status at the head of the main branch",
+    "submit": "Submit to the gate",
+    "colStatus": "Status",
+    "gateStatus": "Status",
+    "lastSubmission": "Latest submission",
+    "none": "None yet",
+    "missingRoles": "Signing roles still missing",
+    "viewChecks": "View CHK results",
+    "sign": "Sign off",
+    "history": "Sign-off record history",
+    "notOpenTitle": "The stage is not open",
+    "notOpenBody": "The stage opens when {{gates}} is Signed.",
+    "reopenedTitle": "Gate {{n}} is reopened",
+    "reopenedBody": "{{crs}} was approved and affects documents of this stage. Submit to the gate again once they are fixed.",
+    "runningTitle": "Agent running",
+    "runningBody": "{{agent}} · run {{run}}",
+    "inputs": "Inputs",
+    "noInputs": "No Signed document is available as input yet.",
+    "agents": "Stage agents"
   }
 }
