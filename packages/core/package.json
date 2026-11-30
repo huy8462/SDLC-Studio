@@ -59,6 +59,16 @@
       "types": "./dist/git/index.d.ts",
       "default": "./dist/git/index.js"
     },
+    "./http": {
+      "sdlc-source": "./http/index.ts",
+      "types": "./dist/http/index.d.ts",
+      "default": "./dist/http/index.js"
+    },
+    "./i18n": {
+      "sdlc-source": "./i18n/index.ts",
+      "types": "./dist/i18n/index.d.ts",
+      "default": "./dist/i18n/index.js"
+    },
     "./install": {
       "sdlc-source": "./install/index.ts",
       "types": "./dist/install/index.d.ts",
@@ -79,20 +89,15 @@
       "types": "./dist/report/index.d.ts",
       "default": "./dist/report/index.js"
     },
-    "./i18n": {
-      "sdlc-source": "./i18n/index.ts",
-      "types": "./dist/i18n/index.d.ts",
-      "default": "./dist/i18n/index.js"
+    "./testing": {
+      "sdlc-source": "./testing/index.ts",
+      "types": "./dist/testing/index.d.ts",
+      "default": "./dist/testing/index.js"
     },
     "./trace": {
       "sdlc-source": "./trace/index.ts",
       "types": "./dist/trace/index.d.ts",
       "default": "./dist/trace/index.js"
-    },
-    "./testing": {
-      "sdlc-source": "./testing/index.ts",
-      "types": "./dist/testing/index.d.ts",
-      "default": "./dist/testing/index.js"
     }
   },
   "files": [
