@@ -62,7 +62,7 @@ export async function listCrViews(
   repo: Repo,
   commitRef: string,
   project: Pick<Project, 'gates'>,
-): Promise<Result<(Cr & { readonly path: string; readonly blobHash: string })[]>> {
+): Promise<Result<Cr[]>> {
   const crs = await readCrs(repo, commitRef);
   if (!crs.ok) return crs;
   if (crs.value.length === 0) return ok([]);
@@ -100,8 +100,6 @@ export async function listCrViews(
     crs.value.map((c) => ({
       ...c.record,
       status: crStatus(c.record, inputs.value, touchedAfter),
-      path: c.path,
-      blobHash: c.blobHash,
     })),
   );
 }

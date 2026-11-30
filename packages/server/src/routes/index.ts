@@ -1,6 +1,7 @@
 /** Bảng mọi điểm cuối đã làm: `operationId` tới hàm xử lý. */
 import type { RouteTable } from '../app.js';
 import { connectionRoutes } from './connection.js';
+import { crRoutes } from './crs.js';
 import { evalRoutes } from './eval.js';
 import { exportRoutes } from './exports.js';
 import { gateRoutes } from './gates.js';
@@ -24,4 +25,5 @@ export const ROUTES: RouteTable = {
   ...evalRoutes,
   ...exportRoutes,
   ...localeRoutes,
+  ...crRoutes,
 };
