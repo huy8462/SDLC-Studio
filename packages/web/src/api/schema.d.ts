@@ -5224,6 +5224,8 @@ export interface operations {
                     baseHash: string;
                     /** @enum {string} */
                     language: "vi" | "en";
+                    /** @description Xác nhận sửa tài liệu Đã ký khi không có CR (ERR-DOC-03 với details.confirmable) */
+                    confirmUnsigned?: boolean;
                 };
             };
         };

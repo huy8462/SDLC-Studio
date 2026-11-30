@@ -199,5 +199,5 @@ export async function getProjectGateReport(
   if (!allowed.ok) return allowed;
   const head = await headCommit(opened.repo);
   if (!head.ok) return head;
-  return gateReport(opened.repo, opened.project.value, [], head.value);
+  return gateReport(opened.repo, opened.project.value, undefined, head.value);
 }

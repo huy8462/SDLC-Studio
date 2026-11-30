@@ -27,6 +27,7 @@ import {
   documentStatus,
   fullySigned,
   gateStatus,
+  openCrs,
   signedOrOptional,
   type ActiveCr,
   type GateInputs,
@@ -175,11 +176,14 @@ export async function submitToGate(
     }
   }
 
+  // CR mà lần nộp thực hiện (FR-CHG-07): mặc định là các CR đang mở lại cổng này.
+  const crCodes = input.crCodes ?? openCrs(gi).map((c) => c.code);
+
   // Bước 2: tăng phiên bản trong một commit `gate.bump`.
   const toBump = docIds.filter((id) => needsBump(gi, id, sources.get(id)?.meta.version ?? ''));
   let bumped: Record<string, { from: string; to: string }> = {};
   if (toBump.length > 0) {
-    const crs = input.crCodes ?? [];
+    const crs = crCodes;
     const b = await bumpVersion(
       repo,
       author(actor),
@@ -238,7 +242,7 @@ export async function submitToGate(
     documents,
     result: gateResult(checks),
     checks,
-    ...(input.crCodes && input.crCodes.length > 0 ? { crCodes: [...input.crCodes] } : {}),
+    ...(crCodes.length > 0 ? { crCodes: [...crCodes] } : {}),
   };
   const written = await writeGateRecords(
     repo,

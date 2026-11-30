@@ -4,8 +4,8 @@
  * kiểm tra truy vết CMP-03 (bước 7 của `saveSection`, FR-TRC-05). Máy chủ web và dòng lệnh gọi các
  * hàm này, không tự kiểm quyền.
  *
- * Bước 3 của `saveSection` (tài liệu Đã ký, ERR-DOC-03) cần bộ máy cổng CMP-04 của Pha 1; ở Pha 0
- * mọi tài liệu là Nháp nên bước này chưa từ chối gì.
+ * Bước 3 của `saveSection` (tài liệu Đã ký, ERR-DOC-03 kèm xác nhận) và dòng `Sdlc-Cr` của bước 6
+ * dùng trạng thái tính của bộ máy cổng CMP-04 và CR của CMP-10 (TSK-070).
  */
 import { join } from 'node:path';
 
@@ -31,6 +31,7 @@ import {
   type OpenItem,
   type SectionDiff,
 } from '../docstore/index.js';
+import { listCrViews, openCrsOfDoc } from '../change/index.js';
 import { documentStatusResolver, readGateInputs } from '../gate/index.js';
 import {
   documentTranslationStatus,
@@ -196,11 +197,31 @@ export async function saveDocumentSection(
     readonly content: string;
     readonly baseHash: string;
     readonly language: DocLanguage;
+    /** Người dùng đã xác nhận sửa tài liệu Đã ký khi không có CR (bước 3). */
+    readonly confirmUnsigned?: boolean;
   },
   trace: TraceOptions,
 ): Promise<Result<SaveSectionResult>> {
   const allowed = authorize(actor, 'document.edit');
   if (!allowed.ok) return allowed;
+  const head = await headCommit(opened.repo);
+  if (!head.ok) return head;
+  const files = await loadDocumentFiles(
+    { repo: opened.repo, commit: head.value },
+    projectCache(ctx, opened),
+  );
+  if (!files.ok) return files;
+  const file = files.value.find((f) => f.meta.id === input.docId);
+  if (file === undefined) return err('SYS-03', { docId: input.docId });
+  const statusOf = await statusResolver(opened, head.value);
+  if (!statusOf.ok) return statusOf;
+  // Bước 3: tài liệu Đã ký mà không có CR mở nào tác động (CR mở làm tài liệu thành Cần cập nhật).
+  if (statusOf.value(file.meta) === 'signed' && input.confirmUnsigned !== true) {
+    return err('ERR-DOC-03', { docId: input.docId, confirmable: true });
+  }
+  const crs = await listCrViews(opened.repo, head.value, opened.project.value);
+  if (!crs.ok) return crs;
+  const open = openCrsOfDoc(crs.value, input.docId);
   const saved = await saveSection(
     opened.repo,
     author(actor),
@@ -208,7 +229,12 @@ export async function saveDocumentSection(
     input.sectionId,
     input.content,
     input.baseHash,
-    { ...ctx.commitOptions, language: input.language },
+    {
+      ...ctx.commitOptions,
+      language: input.language,
+      // Bước 6: tài liệu thuộc danh sách tác động của đúng một CR đang mở.
+      ...(open.length === 1 && open[0] ? { trailers: { 'Sdlc-Cr': open[0].code } } : {}),
+    },
   );
   if (!saved.ok) return saved;
   const report = await checkTrace(

@@ -4,7 +4,8 @@
  * `stageOpen` và `gateStates` là hàm thuần. `readGateInputs` đọc hồ sơ cổng và `contentCommit(g)`
  * của mọi cổng tại một commit, giữ kết quả theo mã commit đầy đủ vì hồ sơ không đổi sau khi ghi.
  */
-import { effectiveImpact, readCrs, type CrRecord } from '../change/index.js';
+import { effectiveImpact, type CrRecord } from '../change/model.js';
+import { readCrs } from '../change/store.js';
 import type { Repo } from '../git/index.js';
 import { ok, type Result } from '../kernel/index.js';
 import { GATE_COUNT, type Project } from '../project/model.js';

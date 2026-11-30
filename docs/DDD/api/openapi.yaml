@@ -1072,6 +1072,9 @@ paths:
                   enum:
                   - vi
                   - en
+                confirmUnsigned:
+                  type: boolean
+                  description: Xác nhận sửa tài liệu Đã ký khi không có CR (ERR-DOC-03 với details.confirmable)
               additionalProperties: false
               required:
               - content
