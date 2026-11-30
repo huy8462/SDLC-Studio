@@ -31,7 +31,13 @@
     "export": "Xuất bản",
     "packs": "Gói miền",
     "crs": "Yêu cầu thay đổi",
-    "evals": "Bộ đề đánh giá"
+    "evals": "Bộ đề đánh giá",
+    "stages": "Giai đoạn",
+    "idea": "Phiếu ý tưởng",
+    "clarify": "Hỏi đáp làm rõ",
+    "market": "Báo cáo thị trường và nguồn",
+    "objectives": "Bảng BO và BRQ",
+    "openItems": "Điểm mở và quyết định"
   },
   "state": {
     "loading": "Đang tải dữ liệu",
@@ -151,6 +157,26 @@
     "ERR-CHG-03": {
       "message": "Cần nhập lý do từ chối",
       "action": "Nhập lý do"
+    },
+    "ERR-S1-01": {
+      "message": "Cần nhập đủ 4 trường của phiếu ý tưởng",
+      "action": "Nhập trường còn thiếu"
+    },
+    "ERR-S1-02": {
+      "message": "Còn câu hỏi chưa trả lời",
+      "action": "Trả lời hoặc đánh dấu \"chưa quyết định\""
+    },
+    "ERR-S1-03": {
+      "message": "BRD đã ký; cần có yêu cầu thay đổi",
+      "action": "Tạo CR"
+    },
+    "ERR-S1-04": {
+      "message": "Tệp không hợp lệ",
+      "action": "Chọn tệp khác"
+    },
+    "ERR-S1-05": {
+      "message": "Chưa hoàn tất rà soát báo cáo thị trường",
+      "action": "Rà soát báo cáo thị trường rồi bấm \"Đã rà soát xong\""
     }
   },
   "lang": {
@@ -579,7 +605,9 @@
   "agentType": {
     "compose": "Tác tử soạn",
     "review": "Tác tử review",
-    "translate": "Tác tử dịch"
+    "translate": "Tác tử dịch",
+    "clarify": "Tác tử hỏi làm rõ",
+    "research": "Tác tử nghiên cứu thị trường"
   },
   "workspace": {
     "title": "Không gian làm việc của giai đoạn",
@@ -977,5 +1005,47 @@
     "colModel": "Mô hình",
     "suite": "bộ đề {{v}}",
     "deterministic": "Chỉ phần tất định"
+  },
+  "s1": {
+    "idea": {
+      "title": "Phiếu ý tưởng",
+      "sub": "Bốn câu trả lời này là đầu vào duy nhất của tác tử nghiên cứu. Viết bằng lời của bạn, chưa cần đầy đủ.",
+      "card": "Phiếu ý tưởng",
+      "problem": "Vấn đề",
+      "users": "Người dùng dự kiến",
+      "outcome": "Kết quả mong muốn",
+      "constraints": "Ràng buộc đã biết",
+      "lengthHint": "10 đến 5.000 ký tự.",
+      "constraintsHint": "Không có ràng buộc thì ghi «Không có».",
+      "lengthError": "Nhập từ 10 đến 5.000 ký tự",
+      "attachments": "Tài liệu tham khảo",
+      "chooseFile": "Chọn tệp",
+      "attachmentsHint": "PDF, DOCX, XLSX, MD, TXT. Mỗi tệp tối đa 20 MB.",
+      "uploading": "Đang tải tệp lên",
+      "save": "Lưu và sang hỏi đáp làm rõ",
+      "back": "Về không gian giai đoạn",
+      "savedNoRun": "Đã lưu phiếu ý tưởng nhưng chưa chạy được tác tử hỏi làm rõ."
+    },
+    "clarify": {
+      "title": "Hỏi đáp làm rõ",
+      "sub": "Tác tử hỏi những điểm phiếu ý tưởng chưa nói rõ. Câu nào chưa quyết thì đánh dấu, nó sẽ thành điểm mở trong BRD.",
+      "progress": "{{done}} / {{total}} đã trả lời",
+      "runResearch": "Chạy nghiên cứu thị trường",
+      "question": "Câu {{n}}",
+      "answer": "Câu trả lời",
+      "answerError": "Nhập từ 1 đến 5.000 ký tự",
+      "saveAnswer": "Lưu câu trả lời",
+      "undecide": "Chưa quyết định",
+      "openItem": "Thành điểm mở số {{n}}",
+      "emptyTitle": "Chưa có câu hỏi làm rõ",
+      "emptyBody": "Tác tử đặt câu hỏi sau khi đọc phiếu ý tưởng. Hãy lưu phiếu ý tưởng trước.",
+      "openIdea": "Mở phiếu ý tưởng",
+      "remaining": "Còn {{n}} câu chưa trả lời; trả lời hoặc đánh dấu \"chưa quyết định\" trước khi chạy nghiên cứu.",
+      "status": {
+        "unanswered": "Chưa trả lời",
+        "answered": "Đã trả lời",
+        "undecided": "Chưa quyết định"
+      }
+    }
   }
 }

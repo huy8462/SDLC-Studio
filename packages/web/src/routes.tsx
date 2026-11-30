@@ -1,11 +1,13 @@
 /**
  * Bảng đường dẫn của giao diện web theo mục 5.16 của DDD-00. Mốc M0.3 có SCR-01 đến SCR-05 và
  * SCR-19; mốc M0.4 thêm SCR-07, SCR-20 và danh sách tài liệu của giai đoạn (phần đầu của SCR-06); mốc M1.1
- * thêm SCR-08, SCR-13, SCR-14; mốc M1.2 thay danh sách tài liệu bằng SCR-06 đầy đủ và thêm SCR-10, SCR-11, SCR-12, SCR-18; mốc M1.3 thêm SCR-22; mốc M1.4 thêm SCR-09, SCR-21; mốc M1.5 thêm SCR-15, SCR-16, SCR-23; đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
+ * thêm SCR-08, SCR-13, SCR-14; mốc M1.2 thay danh sách tài liệu bằng SCR-06 đầy đủ và thêm SCR-10, SCR-11, SCR-12, SCR-18; mốc M1.3 thêm SCR-22; mốc M1.4 thêm SCR-09, SCR-21; mốc M1.5 thêm SCR-15, SCR-16, SCR-23; mốc M1.6 thêm màn hình của gói giai đoạn 1 (SCR-25 đến SCR-29) dưới `/p/:projectId/stage/1/`; đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
  */
 import { Navigate, type RouteObject } from 'react-router';
 
 import { AgentRuns } from './screens/AgentRuns.js';
+import { Clarify } from './screens/s1/Clarify.js';
+import { IdeaBrief } from './screens/s1/IdeaBrief.js';
 import { ClaudeConnection } from './screens/ClaudeConnection.js';
 import { CodeLookup } from './screens/CodeLookup.js';
 import { CrDetail } from './screens/CrDetail.js';
@@ -40,6 +42,8 @@ export const ROUTE_TABLE = [
   { path: '/p/:projectId/settings/claude', scr: 'SCR-20', element: <ClaudeConnection /> },
   { path: '/p/:projectId/settings/pack', scr: 'SCR-21', element: <DomainPacks /> },
   { path: '/p/:projectId/stage/:n', scr: 'SCR-06', element: <StageWorkspace /> },
+  { path: '/p/:projectId/stage/1/idea', scr: 'SCR-25', element: <IdeaBrief /> },
+  { path: '/p/:projectId/stage/1/clarify', scr: 'SCR-26', element: <Clarify /> },
   { path: '/p/:projectId/doc/:docId', scr: 'SCR-07', element: <DocumentView /> },
   { path: '/p/:projectId/doc/:docId/diff', scr: 'SCR-08', element: <VersionDiff /> },
   { path: '/p/:projectId/export', scr: 'SCR-09', element: <Export /> },

@@ -66,9 +66,21 @@ export function LanguageToggle({ persist = false }: { readonly persist?: boolean
   );
 }
 
+/** Màn hình của gói giai đoạn 1 (SCR-25 đến SCR-29) và đoạn đường dẫn sau `/stage/1/`. */
+export const S1_SCREENS = ['idea', 'clarify', 'market', 'objectives', 'openItems'] as const;
+export const S1_PATHS: Readonly<Record<(typeof S1_SCREENS)[number], string>> = {
+  idea: 'idea',
+  clarify: 'clarify',
+  market: 'market',
+  objectives: 'objectives',
+  openItems: 'open-items',
+};
+
 function ProjectNav({ project }: { readonly project: ShellProject }) {
   const { t } = useTranslation();
+  const location = useLocation();
   const base = `/p/${encodeURIComponent(project.code)}`;
+  const stageOne = location.pathname.startsWith(`${base}/stage/1/`);
   return (
     <nav className="nav" aria-label={t('nav.label')}>
       <h2>{t('nav.project')}</h2>
@@ -89,6 +101,22 @@ function ProjectNav({ project }: { readonly project: ShellProject }) {
           </NavLink>
         </li>
       </ul>
+      <h2>{t('nav.stages')}</h2>
+      <details open={stageOne}>
+        <summary>
+          <span className="n">1</span>
+          <span className="lbl">{t('stage.1')}</span>
+        </summary>
+        <ul>
+          {S1_SCREENS.map((s) => (
+            <li key={s}>
+              <NavLink to={`${base}/stage/1/${S1_PATHS[s]}`} end>
+                <span>{t(`nav.${s}`)}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </details>
       <h2>{t('nav.trace')}</h2>
       <ul>
         <li>

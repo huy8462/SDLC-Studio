@@ -31,7 +31,13 @@
     "export": "Publish",
     "packs": "Domain pack",
     "crs": "Change requests",
-    "evals": "Evaluation suite"
+    "evals": "Evaluation suite",
+    "stages": "Stages",
+    "idea": "Idea brief",
+    "clarify": "Clarifying Q&A",
+    "market": "Market report and sources",
+    "objectives": "BO and BRQ tables",
+    "openItems": "Open items and decisions"
   },
   "state": {
     "loading": "Loading data",
@@ -151,6 +157,26 @@
     "ERR-CHG-03": {
       "message": "A reason for rejecting is required",
       "action": "Enter a reason"
+    },
+    "ERR-S1-01": {
+      "message": "All four fields of the idea brief are required",
+      "action": "Fill in the missing fields"
+    },
+    "ERR-S1-02": {
+      "message": "Some clarifying questions are unanswered",
+      "action": "Answer them or mark them \"undecided\""
+    },
+    "ERR-S1-03": {
+      "message": "The BRD is signed; a change request is required",
+      "action": "Create a CR"
+    },
+    "ERR-S1-04": {
+      "message": "The file is not valid",
+      "action": "Choose another file"
+    },
+    "ERR-S1-05": {
+      "message": "The market report review is not complete",
+      "action": "Review the market report, then click \"Review done\""
     }
   },
   "lang": {
@@ -579,7 +605,9 @@
   "agentType": {
     "compose": "Drafting agent",
     "review": "Review agent",
-    "translate": "Translation agent"
+    "translate": "Translation agent",
+    "clarify": "Clarifying agent",
+    "research": "Market research agent"
   },
   "workspace": {
     "title": "Stage workspace",
@@ -977,5 +1005,47 @@
     "colModel": "Model",
     "suite": "suite {{v}}",
     "deterministic": "Deterministic part only"
+  },
+  "s1": {
+    "idea": {
+      "title": "Idea brief",
+      "sub": "These four answers are the only input to the research agent. Use your own words; it does not need to be complete.",
+      "card": "Idea brief",
+      "problem": "Problem",
+      "users": "Intended users",
+      "outcome": "Desired outcome",
+      "constraints": "Known constraints",
+      "lengthHint": "10 to 5,000 characters.",
+      "constraintsHint": "If there are none, write \"None\".",
+      "lengthError": "Enter 10 to 5,000 characters",
+      "attachments": "Reference documents",
+      "chooseFile": "Choose file",
+      "attachmentsHint": "PDF, DOCX, XLSX, MD, TXT. Up to 20 MB per file.",
+      "uploading": "Uploading file",
+      "save": "Save and go to clarifying Q&A",
+      "back": "Back to the stage workspace",
+      "savedNoRun": "The idea brief was saved but the clarifying agent could not start."
+    },
+    "clarify": {
+      "title": "Clarifying Q&A",
+      "sub": "The agent asks about what the idea brief leaves unclear. Mark undecided questions; they become open items in the BRD.",
+      "progress": "{{done}} / {{total}} answered",
+      "runResearch": "Run market research",
+      "question": "Question {{n}}",
+      "answer": "Answer",
+      "answerError": "Enter 1 to 5,000 characters",
+      "saveAnswer": "Save answer",
+      "undecide": "Undecided",
+      "openItem": "Became open item {{n}}",
+      "emptyTitle": "No clarifying questions yet",
+      "emptyBody": "The agent asks questions after reading the idea brief. Save the idea brief first.",
+      "openIdea": "Open the idea brief",
+      "remaining": "{{n}} questions are unanswered; answer them or mark them \"undecided\" before running research.",
+      "status": {
+        "unanswered": "Unanswered",
+        "answered": "Answered",
+        "undecided": "Undecided"
+      }
+    }
   }
 }
