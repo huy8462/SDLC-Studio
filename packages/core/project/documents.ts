@@ -18,6 +18,7 @@ import {
   loadOpenItems,
   listDocuments,
   loadDocument,
+  loadDocumentFiles,
   retireItem,
   saveSection,
   type Actor as Author,
@@ -31,7 +32,13 @@ import {
   type SectionDiff,
 } from '../docstore/index.js';
 import { documentStatusResolver, readGateInputs } from '../gate/index.js';
-import { documentTranslationStatus, markStale } from '../i18n/index.js';
+import {
+  documentTranslationStatus,
+  markStale,
+  translationPair,
+  translationStatus,
+  type SectionTranslation,
+} from '../i18n/index.js';
 import { headCommit, type Repo } from '../git/index.js';
 import { err, ok, type Result } from '../kernel/index.js';
 import {
@@ -401,4 +408,38 @@ export async function searchProjectCodes(
     cache.texts.set(key, texts);
   }
   return ok(searchCodes(index.value, q, texts));
+}
+
+/**
+ * Trạng thái dịch của tài liệu sang `language` tại đầu nhánh (`getTranslationStatus`), kèm giai
+ * đoạn của tài liệu (để chạy tác tử dịch). Cần quyền đọc; tài liệu không có: SYS-03.
+ */
+export async function getProjectTranslationStatus(
+  ctx: Pick<ProjectContext, 'paths'>,
+  opened: OpenedProject,
+  actor: Actor,
+  docId: string,
+  language: DocLanguage,
+): Promise<Result<{ stage: number; sections: SectionTranslation[] }>> {
+  const allowed = authorize(actor, 'project.read');
+  if (!allowed.ok) return allowed;
+  const head = await headCommit(opened.repo);
+  if (!head.ok) return head;
+  const files = await loadDocumentFiles(
+    { repo: opened.repo, commit: head.value },
+    projectCache(ctx, opened),
+  );
+  if (!files.ok) return files;
+  const { source, translation } = translationPair(files.value, docId, language);
+  if (!source) return err('SYS-03', { docId });
+  const sections =
+    source.meta.language === language
+      ? []
+      : translationStatus(source.parsed, {
+          sections: translation?.parsed.sections ?? [],
+          ...(translation?.meta.sourceHashes
+            ? { sourceHashes: translation.meta.sourceHashes }
+            : {}),
+        });
+  return ok({ stage: source.meta.stage, sections });
 }

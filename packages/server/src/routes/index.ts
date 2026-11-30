@@ -4,6 +4,7 @@ import { connectionRoutes } from './connection.js';
 import { evalRoutes } from './eval.js';
 import { exportRoutes } from './exports.js';
 import { gateRoutes } from './gates.js';
+import { localeRoutes } from './locale.js';
 import { documentReadRoutes } from './documents.js';
 import { documentWriteRoutes } from './documents-write.js';
 import { projectRoutes } from './projects.js';
@@ -22,4 +23,5 @@ export const ROUTES: RouteTable = {
   ...connectionRoutes,
   ...evalRoutes,
   ...exportRoutes,
+  ...localeRoutes,
 };
