@@ -56,6 +56,7 @@ import type { Logger } from 'pino';
 
 import { AGENT_REGISTRY } from './agents.js';
 import { AppErrorResponse, errorBody, httpStatusOf } from './errors.js';
+import { registerMultipart } from './multipart.js';
 import { checkRequestOrigin, securityHeadersFor } from './security.js';
 import { SESSION_COOKIE, SessionStore } from './session.js';
 import { registerStatic } from './static.js';
@@ -263,8 +264,9 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
       },
     },
   });
-  // Thân yêu cầu chỉ nhận application/json (multipart thêm khi có điểm cuối tải tệp lên).
+  // Thân yêu cầu nhận application/json và multipart/form-data (điểm cuối tải tệp lên).
   app.removeContentTypeParser('text/plain');
+  registerMultipart(app);
   await app.register(fastifyCookie);
 
   app.addHook('onRequest', async (request, reply) => {

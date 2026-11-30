@@ -6823,7 +6823,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["LinkCheck"];
+                    "application/json": components["schemas"]["LinkCheck"][];
                 };
             };
             403: components["responses"]["Forbidden"];

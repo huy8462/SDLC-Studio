@@ -57,6 +57,8 @@ export const PERMISSION_TABLE = {
   'cr.reject': { any: ['signer'], signRole: true },
   // Quản trị dự án hoặc người soạn.
   'eval.run': { any: ['admin', 'author'] },
+  // Gói giai đoạn 1: chọn phương án cho điểm mở (mục 5.5 của DDD-01).
+  's1.decideOpenItem': { any: ['signer'], signRole: true },
 } as const satisfies Record<string, Rule>;
 
 export type Action = keyof typeof PERMISSION_TABLE;

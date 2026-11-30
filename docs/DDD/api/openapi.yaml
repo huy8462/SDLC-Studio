@@ -3356,7 +3356,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/LinkCheck'
+                type: array
+                items:
+                  $ref: '#/components/schemas/LinkCheck'
         '403':
           $ref: '#/components/responses/Forbidden'
   /api/v1/projects/{projectId}/s1/review-done:
@@ -9727,7 +9729,7 @@ components:
       title: Kết quả kiểm tra đường dẫn
       x-ddd: DDD-01
       x-cmp: CMP-21
-      x-store: '`.sdlc/stages/S1/link-checks/<mã commit ngắn>.yaml`'
+      x-store: '`.sdlc/stages/S1/collected/link-check.yaml` (kết quả thu thập của cổng 1)'
       properties:
         sourceNo:
           type: integer

@@ -2,6 +2,7 @@
 export * from './checks.js';
 export * from './model.js';
 export * from './pack.js';
+export * from './routes.js';
 export * from './rules.js';
 export * from './store.js';
 export * from './text.js';
