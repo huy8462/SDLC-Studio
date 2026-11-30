@@ -6,3 +6,5 @@ export * from './examples.js';
 export * from './rules.js';
 export * from './checks.js';
 export * from './pack.js';
+export * from './rewrite.js';
+export * from './agents.js';
