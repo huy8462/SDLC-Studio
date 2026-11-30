@@ -9,15 +9,31 @@ import {
   COR_CHECKS,
   createRegistry,
   readDomainData,
+  type Collector,
   type DomainData,
   type GateEngine,
 } from '@sdlc-studio/core/gate';
-import { err, findUp, ok, type Result } from '@sdlc-studio/core/kernel';
+import { err, findUp, ok, systemClock, type Result } from '@sdlc-studio/core/kernel';
+import { s1Pack, type StagePack } from '@sdlc-studio/stage-s1';
 
 import { CODE_LOADERS } from './routes/projects.js';
 
-/** Sổ CHK của bản cài đặt; CHK của gói giai đoạn thêm ở TSK-077, TSK-083. */
-export const REGISTRY = createRegistry(COR_CHECKS);
+/** Gói giai đoạn đã có CHK; giai đoạn 2 thêm ở TSK-083. */
+export const STAGE_PACKS: readonly StagePack[] = [s1Pack({ clock: systemClock })];
+
+/** Sổ CHK của bản cài đặt: 11 CHK-COR và CHK của các gói giai đoạn. */
+export const REGISTRY = createRegistry(COR_CHECKS, ...STAGE_PACKS.map((p) => p.checks));
+
+/** Hàm thu thập dữ liệu ngoài của các gói giai đoạn, theo loại. */
+export const COLLECTORS = Object.assign({}, ...STAGE_PACKS.map((p) => p.collectors)) as Readonly<
+  Record<string, Collector>
+>;
+
+/** Phần bối cảnh CHK riêng của cổng `gate`: tầng mà giai đoạn chịu trách nhiệm cho CHK-COR-04. */
+export function stageContext(gate: number): { layers?: readonly string[] } {
+  const pack = STAGE_PACKS.find((p) => p.stage === gate);
+  return pack ? { layers: pack.layers } : {};
+}
 
 const DOMAINS = new Map<string, DomainData>();
 
@@ -38,5 +54,11 @@ export async function gateEngine(domainPack: string): Promise<Result<GateEngine>
     domain = read.value;
     DOMAINS.set(domainPack, domain);
   }
-  return ok({ registry: REGISTRY, domain, trace: { loaders: CODE_LOADERS } });
+  return ok({
+    registry: REGISTRY,
+    collectors: COLLECTORS,
+    domain,
+    trace: { loaders: CODE_LOADERS },
+    context: stageContext,
+  });
 }

@@ -122,6 +122,7 @@ export async function runGateCommand(
     {
       gate,
       currentPhase: project.currentPhase ?? 0,
+      ...engine.value.context?.(gate),
       ...(project.code ? { project: project as Project } : {}),
       domain: engine.value.domain,
     },

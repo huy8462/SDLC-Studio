@@ -27,6 +27,11 @@ ERR-PUB-02: Xuất bản không thành công
 ERR-CHG-01: Cần chọn ít nhất một mã hợp lệ
 ERR-CHG-02: Cần nhập lý do
 ERR-CHG-03: Cần nhập lý do từ chối
+ERR-S1-01: Cần nhập đủ 4 trường của phiếu ý tưởng
+ERR-S1-02: Còn câu hỏi chưa trả lời
+ERR-S1-03: BRD đã ký; cần có yêu cầu thay đổi
+ERR-S1-04: Tệp không hợp lệ
+ERR-S1-05: Chưa hoàn tất rà soát báo cáo thị trường
 ERR-TRC-01: Không đọc được tệp nguồn
 ERR-AIC-01: Chưa cấu hình kết nối Claude
 ERR-AIC-02: Không xác thực được với Claude

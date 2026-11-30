@@ -24,6 +24,11 @@ ERR-PUB-02: Publishing failed
 ERR-CHG-01: Select at least one valid code
 ERR-CHG-02: A reason is required
 ERR-CHG-03: A reason for rejecting is required
+ERR-S1-01: All four fields of the idea brief are required
+ERR-S1-02: Some clarifying questions are unanswered
+ERR-S1-03: The BRD is signed; a change request is required
+ERR-S1-04: The file is not valid
+ERR-S1-05: The market report review is not complete
 ERR-TRC-01: Could not read the source file
 ERR-AIC-01: Claude connection not configured
 ERR-AIC-02: Could not authenticate with Claude

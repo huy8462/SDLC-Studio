@@ -39,9 +39,26 @@ version: "0.1"
 ## 1. Mục tiêu kinh doanh
 
 <!-- sdlc:table declares=BO -->
-| Mã | Mục tiêu |
-|---|---|
-| BO-01 | Rút ngắn thời gian lập tài liệu |
+| Mã | Mục tiêu | Chỉ số đo | Ngưỡng |
+|---|---|---|---|
+| BO-01 | Rút ngắn thời gian lập tài liệu | Số giờ lập một BRD | Dưới 8 giờ |
+
+## 2. Phạm vi
+
+### 2.1. Trong phạm vi
+
+- Lập BRD.
+
+### 2.2. Ngoài phạm vi
+
+- Lập SRS.
+
+## 3. Yêu cầu nghiệp vụ
+
+<!-- sdlc:table declares=BRQ -->
+| Mã | Yêu cầu | BO | Ưu tiên | Pha |
+|---|---|---|---|---|
+| BRQ-COR-01 | Lập BRD theo template | BO-01 | Bắt buộc | 1 |
 `;
 
 const P = '/api/v1/projects/SDLC-STUDIO';
@@ -107,7 +124,10 @@ describe('điểm cuối nhóm thay đổi (TSK-071)', () => {
       changedCodes: ['BO-01'],
     });
     const impact = preview.body['impact'] as { docId: string; code: string; gate: number }[];
-    expect(impact.map((l) => [l.docId, l.code, l.gate])).toEqual([['BRD-01', 'BO-01', 1]]);
+    expect(impact.map((l) => [l.docId, l.code, l.gate])).toEqual([
+      ['BRD-01', 'BO-01', 1],
+      ['BRD-01', 'BRQ-COR-01', 1],
+    ]);
     expect(
       await fails('POST', `${P}/crs/impact-preview`, { changedCodes: ['BO-09'] }),
     ).toMatchObject({ status: 422, code: 'ERR-CHG-01' });
@@ -131,8 +151,8 @@ describe('điểm cuối nhóm thay đổi (TSK-071)', () => {
     const edited = await call('editImpact', 'PUT', `${P}/crs/CR-01/impact`, {
       impact: [...impact, { ...manual, reason: 'SRS nhắc mục tiêu này' }],
     });
-    expect((edited.body['impact'] as unknown[]).length).toBe(2);
-    expect((edited.body['systemImpact'] as unknown[]).length).toBe(1);
+    expect((edited.body['impact'] as unknown[]).length).toBe(3);
+    expect((edited.body['systemImpact'] as unknown[]).length).toBe(2);
 
     const list = await call('listCrs', 'GET', `${P}/crs`);
     expect((list.body as { code: string }[]).map((c) => c.code)).toEqual(['CR-01']);

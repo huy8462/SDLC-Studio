@@ -45,7 +45,27 @@ version: "0.1"
 
 ## 1. Mục tiêu
 
-Rút ngắn thời gian lập tài liệu.
+<!-- sdlc:table declares=BO -->
+| Mã | Mục tiêu | Chỉ số đo | Ngưỡng |
+|---|---|---|---|
+| BO-01 | Rút ngắn thời gian lập tài liệu | Số giờ lập một BRD | Dưới 8 giờ |
+
+## 2. Phạm vi
+
+### 2.1. Trong phạm vi
+
+- Lập BRD.
+
+### 2.2. Ngoài phạm vi
+
+- Lập SRS.
+
+## 3. Yêu cầu nghiệp vụ
+
+<!-- sdlc:table declares=BRQ -->
+| Mã | Yêu cầu | BO | Ưu tiên | Pha |
+|---|---|---|---|---|
+| BRQ-COR-01 | Lập BRD theo template | BO-01 | Bắt buộc | 1 |
 `;
 
 const COMPOSE: AgentDefinition = {

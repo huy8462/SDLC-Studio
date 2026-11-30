@@ -38,9 +38,26 @@ version: "0.1"
 ## 1. Mục tiêu kinh doanh
 
 <!-- sdlc:table declares=BO -->
-| Mã | Mục tiêu |
-|---|---|
-| BO-01 | Rút ngắn thời gian lập tài liệu |
+| Mã | Mục tiêu | Chỉ số đo | Ngưỡng |
+|---|---|---|---|
+| BO-01 | Rút ngắn thời gian lập tài liệu | Số giờ lập một BRD | Dưới 8 giờ |
+
+## 2. Phạm vi
+
+### 2.1. Trong phạm vi
+
+- Lập BRD.
+
+### 2.2. Ngoài phạm vi
+
+- Lập SRS.
+
+## 3. Yêu cầu nghiệp vụ
+
+<!-- sdlc:table declares=BRQ -->
+| Mã | Yêu cầu | BO | Ưu tiên | Pha |
+|---|---|---|---|---|
+| BRQ-COR-01 | Lập BRD theo template | BO-01 | Bắt buộc | 1 |
 `;
 
 const P = '/api/v1/projects/SDLC-STUDIO';
@@ -94,7 +111,8 @@ describe('điểm cuối cổng (TSK-048)', () => {
     const list = await call('listSubmissions', 'GET', `${P}/gates/1/submissions`);
     expect((list.body as unknown[]).length).toBe(1);
     const one = await call('getSubmission', 'GET', `${P}/gates/1/submissions/1`);
-    expect((one.body['checks'] as unknown[]).length).toBe(11);
+    // 11 CHK-COR và 10 CHK-S1.
+    expect((one.body['checks'] as unknown[]).length).toBe(21);
     const none = await server.call({ method: 'GET', url: `${P}/gates/1/submissions/1/review` });
     expect(none.statusCode).toBe(404);
 

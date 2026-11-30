@@ -5,12 +5,9 @@ import { describe, expect, it } from 'vitest';
 import { appError } from '../kernel/result.js';
 import { fillParams, formatError, formatMessage, LANGUAGES, loadMessages } from './messages.js';
 
-/** Đọc bảng mã lỗi ở mục 9 của SRS-00: mã → cột "Thông báo cho người dùng". */
-function srs00Messages(): Map<string, string> {
-  const text = readFileSync(
-    new URL('../../../docs/SRS/SRS-00-loi-va-nen-tang-web.vi.md', import.meta.url),
-    'utf8',
-  );
+/** Đọc bảng mã lỗi của một SRS (mục 9 của SRS-00): mã → cột "Thông báo cho người dùng". */
+function srsMessages(file: string): Map<string, string> {
+  const text = readFileSync(new URL(`../../../docs/SRS/${file}`, import.meta.url), 'utf8');
   const lines = text.split(/\r?\n/);
   const header = lines.findIndex((l) =>
     /^\| Mã \| Điều kiện phát sinh \| Thông báo cho người dùng \|/.test(l),
@@ -32,7 +29,8 @@ const placeholders = (s: string): string[] =>
   [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1] ?? '').sort();
 
 describe('bảng thông báo của mã lỗi', () => {
-  const srs = srs00Messages();
+  const srs = srsMessages('SRS-00-loi-va-nen-tang-web.vi.md');
+  const srs01 = srsMessages('SRS-01-nghien-cuu-thi-truong-va-brd.vi.md');
   const vi = loadMessages('vi');
   const en = loadMessages('en');
 
@@ -57,10 +55,10 @@ describe('bảng thông báo của mã lỗi', () => {
     for (const code of phase0) expect(vi, code).toHaveProperty([code]);
   });
 
-  it('thông báo tiếng Việt của mã ERR trùng SRS-00 sau khi bỏ đuôi ", kèm …"', () => {
+  it('thông báo tiếng Việt của mã ERR trùng SRS-00, SRS-01 sau khi bỏ đuôi ", kèm …"', () => {
     for (const [code, msg] of Object.entries(vi)) {
       if (!code.startsWith('ERR-')) continue;
-      const expected = srs.get(code)?.replace(/, kèm .*$/, '');
+      const expected = (srs.get(code) ?? srs01.get(code))?.replace(/, kèm .*$/, '');
       expect(msg, code).toBe(expected);
     }
   });

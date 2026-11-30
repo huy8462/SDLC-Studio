@@ -40,9 +40,26 @@ version: "0.1"
 Ghi vấn đề tồn đọng.
 
 <!-- sdlc:table declares=BO -->
-| Mã | Mục tiêu |
-|---|---|
-| BO-01 | Rút ngắn thời gian lập tài liệu |
+| Mã | Mục tiêu | Chỉ số đo | Ngưỡng |
+|---|---|---|---|
+| BO-01 | Rút ngắn thời gian lập tài liệu | Số giờ lập một BRD | Dưới 8 giờ |
+
+## 2. Phạm vi
+
+### 2.1. Trong phạm vi
+
+- Lập BRD.
+
+### 2.2. Ngoài phạm vi
+
+- Lập SRS.
+
+## 3. Yêu cầu nghiệp vụ
+
+<!-- sdlc:table declares=BRQ -->
+| Mã | Yêu cầu | BO | Ưu tiên | Pha |
+|---|---|---|---|---|
+| BRQ-COR-01 | Lập BRD theo template | BO-01 | Bắt buộc | 1 |
 `;
 
 describe('sdlc gate, sdlc collect (API-04, FR-GAT-15; TSK-049)', () => {
@@ -51,6 +68,9 @@ describe('sdlc gate, sdlc collect (API-04, FR-GAT-15; TSK-049)', () => {
   beforeAll(async () => {
     good = await createTempRepo();
     await good.write({ 'docs/BRD/brd-01.vi.md': brd('vi'), 'docs/BRD/brd-01.en.md': brd('en') });
+    // CHK-S1-02 cần kết quả kiểm tra đường dẫn của commit nội dung (dự án chưa có nguồn nào).
+    const collected = await sdlc('collect', '1', good.repo.root);
+    expect(collected.out).toContain('Đã thu thập link-check cho cổng 1');
     clean = await createFixtureRepo('clean');
   });
   afterAll(() => {
