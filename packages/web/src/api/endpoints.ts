@@ -701,3 +701,12 @@ export function useReturn(
     onSuccess: () => invalidateDocs(qc, id),
   });
 }
+
+/** Trạng thái 8 cổng tại đầu nhánh (`listGates`). */
+export function useGates(id: string): UseQueryResult<GateState[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: gateKeys.gates(id),
+    queryFn: ({ signal }) => api.call('listGates', `/projects/${enc(id)}/gates`, { signal }),
+  });
+}

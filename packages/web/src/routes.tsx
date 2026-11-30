@@ -1,19 +1,23 @@
 /**
  * Bảng đường dẫn của giao diện web theo mục 5.16 của DDD-00. Mốc M0.3 có SCR-01 đến SCR-05 và
  * SCR-19; mốc M0.4 thêm SCR-07, SCR-20 và danh sách tài liệu của giai đoạn (phần đầu của SCR-06); mốc M1.1
- * thêm SCR-08, SCR-13, SCR-14; mốc M1.2 thay danh sách tài liệu bằng SCR-06 đầy đủ; đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
+ * thêm SCR-08, SCR-13, SCR-14; mốc M1.2 thay danh sách tài liệu bằng SCR-06 đầy đủ và thêm SCR-10, SCR-11, SCR-12, SCR-18; đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
  */
 import { Navigate, type RouteObject } from 'react-router';
 
 import { ClaudeConnection } from './screens/ClaudeConnection.js';
 import { CodeLookup } from './screens/CodeLookup.js';
 import { DocumentView } from './screens/DocumentView.js';
+import { GateChecks } from './screens/GateChecks.js';
+import { GateReport } from './screens/GateReport.js';
+import { GateSign } from './screens/GateSign.js';
 import { NotFound } from './screens/NotFound.js';
 import { ProjectCreate } from './screens/ProjectCreate.js';
 import { ProjectList } from './screens/ProjectList.js';
 import { ProjectOverview } from './screens/ProjectOverview.js';
 import { ProjectSettings } from './screens/ProjectSettings.js';
 import { Setup } from './screens/Setup.js';
+import { SignoffHistory } from './screens/SignoffHistory.js';
 import { StageWorkspace } from './screens/StageWorkspace.js';
 import { TraceMatrix } from './screens/TraceMatrix.js';
 import { UsersRoles } from './screens/UsersRoles.js';
@@ -31,8 +35,12 @@ export const ROUTE_TABLE = [
   { path: '/p/:projectId/stage/:n', scr: 'SCR-06', element: <StageWorkspace /> },
   { path: '/p/:projectId/doc/:docId', scr: 'SCR-07', element: <DocumentView /> },
   { path: '/p/:projectId/doc/:docId/diff', scr: 'SCR-08', element: <VersionDiff /> },
+  { path: '/p/:projectId/gate/:n/checks/:seq?', scr: 'SCR-10', element: <GateChecks /> },
+  { path: '/p/:projectId/gate/:n/sign/:seq?', scr: 'SCR-11', element: <GateSign /> },
+  { path: '/p/:projectId/gate/:n/signoffs', scr: 'SCR-12', element: <SignoffHistory /> },
   { path: '/p/:projectId/trace/matrix', scr: 'SCR-13', element: <TraceMatrix /> },
   { path: '/p/:projectId/trace/codes/:code?', scr: 'SCR-14', element: <CodeLookup /> },
+  { path: '/p/:projectId/reports/gates', scr: 'SCR-18', element: <GateReport /> },
 ] as const;
 
 export const routes: RouteObject[] = [

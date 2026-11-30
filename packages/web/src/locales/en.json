@@ -24,7 +24,9 @@
     "config": "Settings",
     "settings": "Project settings",
     "users": "Users and roles",
-    "claude": "Claude connection"
+    "claude": "Claude connection",
+    "reports": "Agents and reports",
+    "gateReport": "Gate report"
   },
   "state": {
     "loading": "Loading data",
@@ -561,5 +563,136 @@
     "inputs": "Inputs",
     "noInputs": "No Signed document is available as input yet.",
     "agents": "Stage agents"
+  },
+  "gateTabs": {
+    "label": "Gate {{n}} screens",
+    "checks": "CHK results",
+    "sign": "Sign off",
+    "signoffs": "Sign-off record history"
+  },
+  "checkKind": {
+    "block": "Blocking",
+    "flag": "Flag",
+    "stat": "Statistics"
+  },
+  "checkOutcome": {
+    "pass": "Passed",
+    "fail": "Failed",
+    "stat": "Statistics",
+    "flagged": "Flag"
+  },
+  "checkCondition": {
+    "CHK-COR-01": "Each code matches the format of its code type in section 4 of the SRS overview",
+    "CHK-COR-02": "No code is declared in two places in the same language",
+    "CHK-COR-03": "Each referenced code is declared in the project",
+    "CHK-COR-04": "Each active code has at least one link to the level above",
+    "CHK-COR-05": "Every required template section exists and has content; no template sample text remains",
+    "CHK-COR-06": "Both language versions have the same set of codes and the same version number",
+    "CHK-COR-07": "The number n of \"(to be confirmed, Open item n)\" is in the open item list",
+    "CHK-COR-08": "The change log has a row for the current version",
+    "CHK-COR-09": "No vague words in requirement statements",
+    "CHK-COR-10": "No synonyms marked as not to be used in the glossary",
+    "CHK-COR-11": "Number of undecided open items"
+  },
+  "checks": {
+    "title": "CHK results",
+    "sub": "Gate {{n}} · submission #{{seq}} · commit {{commit}} · {{at}}",
+    "filter": "Filter by check type",
+    "all": "All",
+    "caption": "Showing {{shown}} of {{total}} checks",
+    "colCode": "Code",
+    "colKind": "Type",
+    "colCondition": "Pass condition",
+    "colOutcome": "Result",
+    "colCount": "Violations",
+    "violations": "Violations and flags",
+    "noViolations": "No violations.",
+    "colCheck": "CHK",
+    "colMessage": "Violation details",
+    "colWhere": "Location",
+    "line": "line {{line}}",
+    "pickSubmission": "Submission",
+    "submissionOption": "Submission #{{seq}} · {{result}}",
+    "resultPass": "All blocking checks passed",
+    "resultFail": "A blocking check failed",
+    "emptyTitle": "The gate has no submission yet",
+    "emptyBody": "Submit documents to the gate from the stage workspace."
+  },
+  "validity": {
+    "valid": "Valid",
+    "invalid": "Void",
+    "superseded": "Superseded"
+  },
+  "resolution": {
+    "fixed": "Fixed",
+    "accepted": "Accepted",
+    "not_applicable": "Not applicable"
+  },
+  "signoffs": {
+    "title": "Sign-off record history",
+    "sub": "Each sign-off record is tied to a commit. The record becomes void when the source file changes after signing.",
+    "gate": "Gate",
+    "validity": "Validity",
+    "all": "All",
+    "emptyTitle": "The gate has no sign-off record yet",
+    "emptyBody": "Sign-off records appear here after a person holding a signing role approves a submission.",
+    "colSeq": "Submission",
+    "colDocs": "Documents and versions",
+    "colRole": "Signing role",
+    "colSigner": "Signer",
+    "colAt": "Time",
+    "colCommit": "Commit",
+    "colValidity": "Validity",
+    "colFlag": "Flags",
+    "authorIsSigner": "Author is the signer"
+  },
+  "sign": {
+    "title": "Sign off",
+    "sub": "Gate {{n}} · submission #{{seq}} · commit {{commit}}. Signatures bind to exactly this commit.",
+    "documents": "Documents submitted for sign-off",
+    "compare": "Compare versions",
+    "open": "Open document",
+    "flags": "Flags to handle",
+    "flag": "Flags",
+    "resolution": "Resolution",
+    "flagResolution": "Resolution of flag {{id}}",
+    "noFlags": "No flags.",
+    "noReview": "This submission has no review result yet.",
+    "decision": "Signer's decision",
+    "role": "Signing role",
+    "roleHint": "Only signing roles the gate requires and you hold are shown.",
+    "note": "Signer's note",
+    "noteHint": "Up to 2,000 characters; recorded in the sign-off record.",
+    "reason": "Reason for return",
+    "reasonHint": "Required when returning: 10 to 2,000 characters.",
+    "approve": "Approve",
+    "return": "Return",
+    "blocker": {
+      "checkFailed": "A blocking check failed; fix it and submit to the gate again",
+      "noReview": "No review result yet; wait for the review agent to finish",
+      "openFlags": "Some flags have no resolution",
+      "noRole": "You do not hold a signing role for this gate"
+    }
+  },
+  "report": {
+    "title": "Gate report",
+    "sub": "The first-pass gate rate shows how good agent-drafted documents are before people edit them.",
+    "firstPass": "Passed the gate first time",
+    "firstPassHint": "{{c}} of {{d}} documents",
+    "submissions": "Total submissions",
+    "failed": "Machine check failed",
+    "returned": "Returned by signer",
+    "colGate": "Gate",
+    "colSubmissions": "Submissions",
+    "colFailed": "Machine check failed",
+    "colReturned": "Returns",
+    "colSigned": "Fully signed",
+    "colFirstPass": "Passed first time",
+    "colWait": "Average wait for sign-off",
+    "colStatus": "Status",
+    "hoursMinutes": "{{h}} h {{m}} min",
+    "minutes": "{{m}} min",
+    "emptyTitle": "No submissions yet",
+    "emptyBody": "The report has figures once documents are submitted to a gate."
   }
 }

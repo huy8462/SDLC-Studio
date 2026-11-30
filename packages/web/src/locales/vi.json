@@ -24,7 +24,9 @@
     "config": "Cấu hình",
     "settings": "Cấu hình dự án",
     "users": "Người dùng và vai trò",
-    "claude": "Kết nối Claude"
+    "claude": "Kết nối Claude",
+    "reports": "Tác tử và báo cáo",
+    "gateReport": "Báo cáo cổng"
   },
   "state": {
     "loading": "Đang tải dữ liệu",
@@ -561,5 +563,136 @@
     "inputs": "Đầu vào",
     "noInputs": "Chưa có tài liệu Đã ký nào làm đầu vào.",
     "agents": "Tác tử của giai đoạn"
+  },
+  "gateTabs": {
+    "label": "Màn hình của cổng {{n}}",
+    "checks": "Kết quả CHK",
+    "sign": "Ký duyệt",
+    "signoffs": "Lịch sử hồ sơ ký"
+  },
+  "checkKind": {
+    "block": "Chặn",
+    "flag": "Gắn cờ",
+    "stat": "Thống kê"
+  },
+  "checkOutcome": {
+    "pass": "Đạt",
+    "fail": "Không đạt",
+    "stat": "Thống kê",
+    "flagged": "Gắn cờ"
+  },
+  "checkCondition": {
+    "CHK-COR-01": "Mỗi mã khớp định dạng của loại mã ở mục 4 của SRS tổng quan",
+    "CHK-COR-02": "Không có mã nào được khai báo ở hai vị trí trong cùng một ngôn ngữ",
+    "CHK-COR-03": "Mỗi mã được tham chiếu có khai báo trong dự án",
+    "CHK-COR-04": "Mỗi mã còn hiệu lực có ít nhất một liên kết lên tầng trên",
+    "CHK-COR-05": "Mọi mục bắt buộc của template đều có và có nội dung; không còn chữ mẫu của template",
+    "CHK-COR-06": "Hai bản ngôn ngữ có cùng tập mã và cùng số phiên bản",
+    "CHK-COR-07": "Số n của \"(chờ xác nhận, Open item n)\" có trong danh sách điểm mở",
+    "CHK-COR-08": "Bảng ghi nhận thay đổi có dòng của phiên bản hiện tại",
+    "CHK-COR-09": "Không có từ mơ hồ trong phần phát biểu yêu cầu",
+    "CHK-COR-10": "Không dùng từ đồng nghĩa bị bảng thuật ngữ đánh dấu",
+    "CHK-COR-11": "Số điểm mở chưa quyết định"
+  },
+  "checks": {
+    "title": "Kết quả CHK",
+    "sub": "Cổng {{n}} · lần nộp #{{seq}} · commit {{commit}} · {{at}}",
+    "filter": "Lọc theo loại kiểm tra",
+    "all": "Tất cả",
+    "caption": "Hiện {{shown}} trên {{total}} kiểm tra",
+    "colCode": "Mã",
+    "colKind": "Loại",
+    "colCondition": "Điều kiện đạt",
+    "colOutcome": "Kết quả",
+    "colCount": "Số vi phạm",
+    "violations": "Vi phạm và điểm gắn cờ",
+    "noViolations": "Không có vi phạm nào.",
+    "colCheck": "CHK",
+    "colMessage": "Nội dung vi phạm",
+    "colWhere": "Vị trí",
+    "line": "dòng {{line}}",
+    "pickSubmission": "Lần nộp",
+    "submissionOption": "Lần nộp #{{seq}} · {{result}}",
+    "resultPass": "Mọi kiểm tra loại Chặn đạt",
+    "resultFail": "Có kiểm tra loại Chặn không đạt",
+    "emptyTitle": "Cổng chưa có lần nộp",
+    "emptyBody": "Nộp tài liệu vào cổng từ không gian làm việc của giai đoạn."
+  },
+  "validity": {
+    "valid": "Còn hiệu lực",
+    "invalid": "Mất hiệu lực",
+    "superseded": "Bị thay thế"
+  },
+  "resolution": {
+    "fixed": "Đã sửa",
+    "accepted": "Chấp nhận",
+    "not_applicable": "Không áp dụng"
+  },
+  "signoffs": {
+    "title": "Lịch sử hồ sơ ký",
+    "sub": "Mỗi hồ sơ ký gắn với một mã commit. Hồ sơ mất hiệu lực khi tệp nguồn đổi sau khi ký.",
+    "gate": "Cổng",
+    "validity": "Hiệu lực",
+    "all": "Tất cả",
+    "emptyTitle": "Cổng chưa có hồ sơ ký",
+    "emptyBody": "Hồ sơ ký xuất hiện ở đây sau khi người giữ vai trò ký duyệt một lần nộp.",
+    "colSeq": "Lần nộp",
+    "colDocs": "Tài liệu và phiên bản",
+    "colRole": "Vai trò ký",
+    "colSigner": "Người ký",
+    "colAt": "Thời điểm",
+    "colCommit": "Commit",
+    "colValidity": "Hiệu lực",
+    "colFlag": "Cờ",
+    "authorIsSigner": "Người soạn là người ký"
+  },
+  "sign": {
+    "title": "Ký duyệt",
+    "sub": "Cổng {{n}} · lần nộp #{{seq}} · commit {{commit}}. Chữ ký gắn với đúng mã commit này.",
+    "documents": "Tài liệu trình ký",
+    "compare": "So sánh phiên bản",
+    "open": "Mở tài liệu",
+    "flags": "Điểm gắn cờ cần xử lý",
+    "flag": "Điểm gắn cờ",
+    "resolution": "Cách xử lý",
+    "flagResolution": "Cách xử lý của điểm gắn cờ {{id}}",
+    "noFlags": "Không có điểm gắn cờ nào.",
+    "noReview": "Chưa có kết quả review của lần nộp này.",
+    "decision": "Quyết định của người ký",
+    "role": "Vai trò ký",
+    "roleHint": "Chỉ hiện vai trò ký mà cổng yêu cầu và bạn đang giữ.",
+    "note": "Ghi chú của người ký",
+    "noteHint": "Tối đa 2.000 ký tự; ghi vào hồ sơ ký.",
+    "reason": "Lý do trả lại",
+    "reasonHint": "Bắt buộc khi trả lại: 10 đến 2.000 ký tự.",
+    "approve": "Duyệt",
+    "return": "Trả lại",
+    "blocker": {
+      "checkFailed": "Còn kiểm tra loại Chặn chưa đạt; sửa rồi nộp lại vào cổng",
+      "noReview": "Chưa có kết quả review; chờ tác tử review chạy xong",
+      "openFlags": "Còn điểm gắn cờ chưa có cách xử lý",
+      "noRole": "Bạn không giữ vai trò ký của cổng này"
+    }
+  },
+  "report": {
+    "title": "Báo cáo cổng",
+    "sub": "Tỷ lệ qua cổng lần đầu cho biết tài liệu do tác tử soạn đạt tới đâu trước khi con người sửa.",
+    "firstPass": "Qua cổng lần đầu",
+    "firstPassHint": "{{c}} trên {{d}} tài liệu",
+    "submissions": "Tổng số lần nộp",
+    "failed": "Máy kiểm không đạt",
+    "returned": "Bị người ký trả lại",
+    "colGate": "Cổng",
+    "colSubmissions": "Số lần nộp",
+    "colFailed": "Máy kiểm không đạt",
+    "colReturned": "Số lần trả lại",
+    "colSigned": "Số lần đủ chữ ký",
+    "colFirstPass": "Qua lần đầu",
+    "colWait": "Thời gian chờ ký trung bình",
+    "colStatus": "Trạng thái",
+    "hoursMinutes": "{{h}} giờ {{m}} phút",
+    "minutes": "{{m}} phút",
+    "emptyTitle": "Chưa có lần nộp nào",
+    "emptyBody": "Báo cáo có số liệu khi tài liệu được nộp vào cổng."
   }
 }

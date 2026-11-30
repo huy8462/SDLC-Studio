@@ -1,6 +1,6 @@
 /**
  * Kiểm axe-core trên 8 màn hình của Pha 0 (TSK-032 bước 2; NFR-17): SCR-01 đến 05, 07, 19, 20, cùng
- * các màn hình của Pha 1 khi làm xong (SCR-08, 13, 14). Mỗi
+ * các màn hình của Pha 1 khi làm xong (SCR-06, 08, 10 đến 14, 18). Mỗi
  * màn hình được tìm theo `data-scr` ở phần tử gốc, đợi hết trạng thái đang tải, rồi kiểm; không
  * được có vi phạm mức critical hoặc serious. Chạy trên máy chủ riêng để thấy SCR-01 trước khi thiết
  * lập lần đầu.
@@ -38,6 +38,13 @@ test('màn hình của Pha 0 và Pha 1 không có vi phạm axe mức critical, 
   await check(page, `${o}/p/A11Y/doc/SRS-01/diff`, 'SCR-08');
   await check(page, `${o}/p/A11Y/trace/matrix`, 'SCR-13');
   await check(page, `${o}/p/A11Y/trace/codes/FR-PRJ-01`, 'SCR-14');
+  await check(page, `${o}/p/A11Y/stage/1`, 'SCR-06');
+  await check(page, `${o}/p/A11Y/gate/1/checks`, 'SCR-10'); // trạng thái rỗng
+  await api(page, studio, 'POST', '/projects/A11Y/gates/1/submissions', { documents: ['BRD-01'] });
+  await check(page, `${o}/p/A11Y/gate/1/checks`, 'SCR-10');
+  await check(page, `${o}/p/A11Y/gate/1/sign/1`, 'SCR-11');
+  await check(page, `${o}/p/A11Y/gate/1/signoffs`, 'SCR-12');
+  await check(page, `${o}/p/A11Y/reports/gates`, 'SCR-18');
   await check(page, `${o}/p/A11Y/settings/users`, 'SCR-19');
   await check(page, `${o}/p/A11Y/settings/claude`, 'SCR-20');
 });
