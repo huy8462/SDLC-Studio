@@ -142,9 +142,12 @@ export function gateStatus(i: GateInputs, open: boolean): GateStatus {
   return 'drafting';
 }
 
-/** `signedOrOptional(x)` của mục 4.7 (BR-COR-25). */
+/**
+ * `signedOrOptional(x)` của mục 4.7 (BR-COR-25). Cổng Mở lại vẫn tính là đã ký cho việc mở giai
+ * đoạn sau: cổng sau giữ trạng thái và chỉ bị chặn nộp bằng ERR-GAT-06 (ghi chú cuối mục 4.7).
+ */
 export function signedOrOptional(i: GateInputs, status: GateStatus): boolean {
-  return status === 'signed' || !required(i);
+  return status === 'signed' || status === 'reopened' || !required(i);
 }
 
 /**

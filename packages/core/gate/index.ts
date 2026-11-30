@@ -14,3 +14,4 @@ export * from './checks/cor-template.js';
 export * from './checks/cor-doc.js';
 export * from './checks/cor-words.js';
 export * from './checks/domain.js';
+export * from './submit.js';
