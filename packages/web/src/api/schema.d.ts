@@ -3529,6 +3529,24 @@ export interface components {
             /** @description Kết quả khai báo */
             result: string;
         };
+        /** Kết quả tính lại ví dụ số */
+        ExampleResult: {
+            /** @description Mã BR của ví dụ */
+            br: string;
+            /** @description Tài liệu chứa khối sdlc-example; vắng khi ví dụ ở examples.yaml */
+            docId?: string;
+            /** @description Dòng của khối */
+            line?: number;
+            example?: components["schemas"]["NumericExample"];
+            /** @description Kết quả tính lại sau khi làm tròn; vắng khi không tính được */
+            computed?: string;
+            /** @description Kết quả tính lại bằng kết quả khai báo (chênh lệch 0) */
+            matches: boolean;
+            /** @description Lý do không tính được (biến thiếu, chia cho 0), hoặc ERR-S2-02 khi ví dụ thiếu phần */
+            problem?: string;
+            /** @description Phần còn thiếu của ví dụ (ERR-S2-02) */
+            missing?: string[];
+        };
         /** Vị trí từ mơ hồ */
         VagueWordHit: {
             /** @description Từ Ràng buộc: Thuộc danh mục của gói miền */
@@ -6978,7 +6996,13 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": {
-                    answer: string;
+                    answer?: string;
+                    /**
+                     * @description answered (mặc định, cần answer), open_item (thêm điểm mở của SRS), cr (đã tạo CR trên BRD từ dòng, cần crCode)
+                     * @enum {string}
+                     */
+                    status?: "answered" | "open_item" | "cr";
+                    crCode?: string;
                 };
             };
         };
@@ -7201,7 +7225,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["NumericExample"][];
+                    "application/json": components["schemas"]["ExampleResult"][];
                 };
             };
             403: components["responses"]["Forbidden"];
@@ -7229,7 +7253,8 @@ export interface operations {
             content: {
                 "application/json": {
                     source: string;
-                    type: string;
+                    /** @enum {string} */
+                    type: "flowchart" | "sequence" | "state" | "usecase";
                 };
             };
         };

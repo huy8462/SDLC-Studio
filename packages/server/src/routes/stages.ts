@@ -1,7 +1,9 @@
 /**
- * Điểm cuối của gói giai đoạn (tiền tố `/projects/{projectId}/s<n>/`; TSK-079). Gói giai đoạn cung
+ * Điểm cuối của gói giai đoạn (tiền tố `/projects/{projectId}/s<n>/`; TSK-079, TSK-085). Gói giai đoạn cung
  * cấp hàm nghiệp vụ (kiểm quyền, đọc, ghi một commit); tệp này chỉ đọc tham số và trả mã HTTP.
  */
+import { startRun } from '@sdlc-studio/core/agent';
+import { renderDiagrams } from '@sdlc-studio/core/browser';
 import { err, ok, type Result } from '@sdlc-studio/core/kernel';
 import {
   answer,
@@ -19,10 +21,26 @@ import {
   type SourceStatus,
   type SplitPart,
 } from '@sdlc-studio/stage-s1';
+import {
+  answerReview,
+  approveFunctionList,
+  crPrefill,
+  drawDiagram,
+  listFunctionList,
+  recompute,
+  rewriteTarget,
+  saveFunctionList,
+  getReview,
+  vagueWordHits,
+  type RenderSvg,
+  type ReviewAnswer,
+} from '@sdlc-studio/stage-s2';
 
 import { projectAndActor } from '../actor.js';
 import type { Outcome, RouteTable } from '../app.js';
+import { gateEngine } from '../gate-engine.js';
 import { uploadedFile } from '../multipart.js';
+import { agentDeps } from './runs.js';
 
 const reply = <T>(r: Result<T>, status = 200): Result<Outcome> =>
   r.ok ? ok({ status, body: r.value }) : r;
@@ -146,5 +164,119 @@ export const s1Routes: RouteTable = {
       };
     });
     return reply(await split(call.ctx, p.value.opened, p.value.actor, parts), 201);
+  },
+};
+
+const REVIEW_STATUSES = ['answered', 'open_item', 'cr'] as const;
+
+/** Độ dài chỉ dẫn viết lại một mục (như yêu cầu tìm thêm của SCR-27). */
+export const REWRITE_INSTRUCTION = { min: 10, max: 2000 } as const;
+
+export const s2Routes: RouteTable = {
+  getBrdReview: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await getReview(p.value.opened, p.value.actor));
+  },
+
+  answerBrdReviewLine: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const id = idOf(call.params['lineId'], 'lineId');
+    if (!id.ok) return id;
+    const b = call.body;
+    const status = b['status'];
+    if (status !== undefined && !(REVIEW_STATUSES as readonly unknown[]).includes(status))
+      return err('SYS-02', { field: 'status' });
+    const input: ReviewAnswer = {
+      ...(status === undefined ? {} : { status: status as NonNullable<ReviewAnswer['status']> }),
+      ...(typeof b['answer'] === 'string' ? { answer: b['answer'] } : {}),
+      ...(typeof b['crCode'] === 'string' ? { crCode: b['crCode'] } : {}),
+    };
+    return reply(await answerReview(call.ctx, p.value.opened, p.value.actor, id.value, input));
+  },
+
+  createCrFromReviewLine: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const id = idOf(call.params['lineId'], 'lineId');
+    if (!id.ok) return id;
+    return reply(await crPrefill(p.value.opened, p.value.actor, id.value), 201);
+  },
+
+  listFunctions: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await listFunctionList(p.value.opened, p.value.actor));
+  },
+
+  saveFunctions: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await saveFunctionList(call.ctx, p.value.opened, p.value.actor, call.body['functions']),
+    );
+  },
+
+  approveFunctions: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await approveFunctionList(call.ctx, p.value.opened, p.value.actor), 201);
+  },
+
+  rewriteSection: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const sectionId = call.params['sectionId'] ?? '';
+    const docId = text(call.body['docId']).trim();
+    const instruction = text(call.body['instruction']).trim();
+    if (sectionId === '') return err('SYS-02', { field: 'sectionId' });
+    if (docId === '') return err('SYS-02', { field: 'docId' });
+    const n = [...instruction].length;
+    if (n < REWRITE_INSTRUCTION.min || n > REWRITE_INSTRUCTION.max)
+      return err('SYS-02', { field: 'instruction' });
+    const started = await startRun(
+      await agentDeps(call),
+      {
+        code: p.value.opened.project.value.code,
+        repo: p.value.opened.repo,
+        project: p.value.opened.project.value,
+      },
+      p.value.actor,
+      { stage: 2, agentType: 'rewrite', target: rewriteTarget(docId, sectionId), instruction },
+    );
+    return started.ok ? ok({ status: 201, body: started.value.run }) : started;
+  },
+
+  scanVagueWords: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const engine = await gateEngine(p.value.opened.project.value.domainPack);
+    if (!engine.ok) return engine;
+    return reply(
+      await vagueWordHits(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        engine.value.domain.vagueWords ?? {},
+      ),
+    );
+  },
+
+  recomputeExamples: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await recompute(call.ctx, p.value.opened, p.value.actor), 201);
+  },
+
+  renderDiagram: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const injected = call.deps.renderDiagrams;
+    const render: RenderSvg = injected ? (d) => injected(d, false) : (d) => renderDiagrams(d);
+    return reply(
+      await drawDiagram(p.value.actor, text(call.body['source']), text(call.body['type']), render),
+      201,
+    );
   },
 };

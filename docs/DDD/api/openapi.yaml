@@ -3588,9 +3588,19 @@ paths:
               properties:
                 answer:
                   type: string
+                  maxLength: 2000
+                status:
+                  type: string
+                  description: answered (mặc định, cần answer), open_item (thêm điểm mở của SRS),
+                    cr (đã tạo CR trên BRD từ dòng, cần crCode)
+                  enum:
+                  - answered
+                  - open_item
+                  - cr
+                crCode:
+                  type: string
+                  pattern: ^CR-[0-9]+$
               additionalProperties: false
-              required:
-              - answer
       responses:
         '200':
           description: Thành công
@@ -3890,7 +3900,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/NumericExample'
+                  $ref: '#/components/schemas/ExampleResult'
         '422':
           description: 'Vi phạm quy tắc nghiệp vụ: ERR-S2-02'
           content:
@@ -3928,8 +3938,14 @@ paths:
               properties:
                 source:
                   type: string
+                  maxLength: 20000
                 type:
                   type: string
+                  enum:
+                  - flowchart
+                  - sequence
+                  - state
+                  - usecase
               additionalProperties: false
               required:
               - source
@@ -10027,6 +10043,41 @@ components:
       - rounding
       - decimals
       - result
+    ExampleResult:
+      type: object
+      title: Kết quả tính lại ví dụ số
+      x-ddd: DDD-02
+      x-cmp: CMP-22
+      x-store: Giá trị tính
+      properties:
+        br:
+          type: string
+          description: Mã BR của ví dụ
+        docId:
+          type: string
+          description: Tài liệu chứa khối sdlc-example; vắng khi ví dụ ở examples.yaml
+        line:
+          type: integer
+          description: Dòng của khối
+        example:
+          $ref: '#/components/schemas/NumericExample'
+        computed:
+          type: string
+          description: Kết quả tính lại sau khi làm tròn; vắng khi không tính được
+        matches:
+          type: boolean
+          description: Kết quả tính lại bằng kết quả khai báo (chênh lệch 0)
+        problem:
+          type: string
+          description: Lý do không tính được (biến thiếu, chia cho 0), hoặc ERR-S2-02 khi ví dụ thiếu phần
+        missing:
+          type: array
+          items:
+            type: string
+          description: Phần còn thiếu của ví dụ (ERR-S2-02)
+      required:
+      - br
+      - matches
     VagueWordHit:
       type: object
       title: Vị trí từ mơ hồ

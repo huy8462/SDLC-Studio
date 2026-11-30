@@ -8,3 +8,4 @@ export * from './checks.js';
 export * from './pack.js';
 export * from './rewrite.js';
 export * from './agents.js';
+export * from './routes.js';
