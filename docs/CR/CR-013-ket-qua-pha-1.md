@@ -70,7 +70,7 @@ Các điểm dưới đây là chỗ mã phải đi khác tài liệu đã ký, 
 | 38 | SRS-00 đến SRS-08, SRS tổng quan | Cột FR cho bảng API; NFR-14 đo được; nhãn Phạm vi, KHI, THÌ cho 38 BR (nội dung giữ nguyên); khối ví dụ số cho BR-COR-21, 23, 24, BR-S6-21; điền 2 ô Kiểm tra; viết lại 2 câu bị đọc nhầm là từ mơ hồ; cột Pha của FR-CHG-01 | 93 vi phạm của cổng 2 | 55 |
 | 39 | `docs/BRD/_data/open-items.yaml`, `docs/SRS/_data/open-items.yaml` | Tạo mới từ bảng điểm mở của BRD tổng quan và mục 12 SRS tổng quan | CHK-COR-07 đọc điểm mở từ tệp dữ liệu | 7, 55 |
 
-20 tài liệu tăng phiên bản (BRD thêm 0.1, SRS thêm 0.1), mỗi tài liệu có một dòng bảng ghi nhận thay đổi. Sau khi sửa, cổng 1 và cổng 2 trên tài liệu của SDLC Studio chỉ còn CHK-COR-06 (chưa có bản tiếng Anh); bản tiếng Anh sinh bằng tác tử dịch trong buổi test trên máy chủ sản phẩm.
+20 tài liệu tăng phiên bản (BRD thêm 0.1, SRS thêm 0.1), mỗi tài liệu có một dòng bảng ghi nhận thay đổi. Sau khi sửa, cổng 1 và cổng 2 trên tài liệu của SDLC Studio chỉ còn CHK-COR-06 (chưa có bản tiếng Anh); bản tiếng Anh sinh bằng tác tử dịch trong buổi test trên máy chủ sản phẩm. Ngày 01/12/2026 đã đưa 20 bản tiếng Anh do tác tử dịch sinh trên máy Windows (lần chạy thứ hai, 20/20) vào repo; cổng 1 và cổng 2 còn 0 vi phạm.
 
 ## 5. Điểm còn mở và đề xuất cho Pha 2
 
@@ -87,7 +87,7 @@ Các điểm dưới đây là chỗ mã phải đi khác tài liệu đã ký, 
 | 48 | Test "cổng bận thì thử cổng kế tiếp" của `sdlc serve` thỉnh thoảng không đạt khi chạy cả bộ | Theo dõi; chưa thấy lại sau giữa pha (ghi chú 11) |
 | 49 | Ngưỡng của BO-02, BO-05, BO-06 | Theo `tools/dev/p1-baseline.md`: BO-02 tạm 60,0 % qua cổng lần đầu, đo lại ở Pha 2; BO-05 100,0 % với 0 dòng thừa; BO-06 cần chủ sản phẩm cho số thời gian thật của đội |
 | 50 | So bản xuất DOCX với bản của skill SRS (rủi ro 3) mới kiểm bằng mắt | Kiểm trong buổi test trên máy chủ sản phẩm (ghi chú 29) |
-| 51 | Bước `sdlc gate 2` của CI còn `continue-on-error` | Bỏ khi có bản tiếng Anh |
+| 51 | Bước `sdlc gate 2` của CI còn `continue-on-error` | Đã bỏ ngày 01/12/2026 sau khi đưa 20 bản tiếng Anh vào repo; CI chặn khi cổng 2 có vi phạm |
 
 ## 6. Thư viện mới
 

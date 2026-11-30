@@ -13,6 +13,7 @@ Dự án mẫu là tài liệu của chính SDLC Studio (`docs/BRD`, `docs/SRS`)
 |---|---|---|
 | Trước khi sửa (commit 958f304) | 24 vi phạm: CHK-COR-06 10, CHK-COR-07 1, CHK-S1-05 4, CHK-S1-07 9 | 93 vi phạm: CHK-COR-06 10, CHK-COR-07 21, CHK-COR-09 2, CHK-S2-02 1, CHK-S2-03 13, CHK-S2-04 2, CHK-S2-05 4, CHK-S2-06 38, CHK-S2-08 2 |
 | Sau khi sửa (TSK-089) | Chỉ còn CHK-COR-06: 10 tài liệu chưa có bản tiếng Anh | Chỉ còn CHK-COR-06: 10 tài liệu chưa có bản tiếng Anh |
+| Sau khi đưa 20 bản tiếng Anh vào repo (bản dịch trên máy Windows, 01/12/2026) | 0 vi phạm, mã thoát 0 | 0 vi phạm, mã thoát 0 |
 
 Cách sửa (chi tiết trong bảng ghi nhận thay đổi của từng tài liệu, yêu cầu thay đổi số 13):
 
