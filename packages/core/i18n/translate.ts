@@ -21,7 +21,6 @@ import { git, worktreeChanges } from '../git/index.js';
 import { err, ok, parseYamlValue, stringifyYaml, type Result } from '../kernel/index.js';
 import { loadDomainPack } from './packs.js';
 import {
-  TRANSLATION_LEVEL,
   translationPair,
   translationStatus,
   updatedSourceHashes,
@@ -130,6 +129,7 @@ export function translateDefinition(
     skill: TRANSLATE_SKILL,
     writeDirs: ['docs'],
     allowedTools: ['Read', 'Write', 'Edit', 'Glob', 'Grep'],
+    beforeEmptyUnit: true,
     precondition: async (ctx) => {
       const plan = await planOf(ctx);
       return plan.ok ? ok(undefined) : plan;
@@ -162,6 +162,8 @@ export function translateDefinition(
       try {
         text = readFileSync(join(dir, path), 'utf8');
       } catch {
+        // Đơn vị không đổi tệp và bản dịch chưa có: không có gì để ghi.
+        if (changed.value.length === 0) return ok(undefined);
         return err('SYS-03', { path });
       }
       const parsed = parseDocument(path, new TextEncoder().encode(text));
@@ -180,10 +182,19 @@ export function translateDefinition(
         (before?.ok ? before.value.sections : []).map((s) => [s.id, s.hash] as const),
       );
       const assigned = new Set(plan.value.todo.map((s) => s.sectionId));
-      const done = parsed.value.sections
-        .filter((s) => s.level === TRANSLATION_LEVEL)
-        .filter((s) => s.id === unit || (assigned.has(s.id) && oldHash.get(s.id) !== s.hash))
-        .map((s) => s.id);
+      const newHash = new Map(parsed.value.sections.map((s) => [s.id, s.hash] as const));
+      // Đơn vị cuối (khi phiên hoàn tất) mang tên đối tượng `<mã>@<ngôn ngữ>`: tác tử đã xử lý hết
+      // các mục được giao, kể cả mục nó xác nhận bản dịch đã đúng mà không sửa tệp.
+      const final = unit.includes('@');
+      const done = status
+        .filter((s) => s.translationSectionId !== undefined)
+        .filter((s) => {
+          const t = s.translationSectionId ?? s.sectionId;
+          if (s.sectionId === unit || t === unit) return true;
+          if (!assigned.has(s.sectionId)) return false;
+          return final || oldHash.get(t) !== newHash.get(t);
+        })
+        .map((s) => s.sectionId);
       const next = withSourceHashes(
         text,
         target.docId,

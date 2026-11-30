@@ -208,6 +208,8 @@ describe('lệnh và biến môi trường của tiến trình con (mục 5.7 c�
       '--verbose',
       '--model',
       'claude-haiku-5-5',
+      '--tools',
+      'Read,Write',
       '--allowedTools',
       'Read,Write',
       '--add-dir',

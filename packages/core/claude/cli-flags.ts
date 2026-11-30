@@ -3,8 +3,8 @@
  * Khi Claude Code đổi tên tham số, chỉ sửa tệp này: thêm một bảng mới với `minVersion` mới.
  *
  * Bảng 2.1 lấy từ phép thử TSK-003 (Claude Code 2.1.319 và 2.1.332): `-p`, `--output-format
- * stream-json`, `--verbose` (bắt buộc đi cùng `stream-json`), `--model`, `--allowedTools` (danh
- * sách ngăn bằng dấu phẩy), `--add-dir`, `--permission-mode`, `--append-system-prompt-file`. Phiên
+ * stream-json`, `--verbose` (bắt buộc đi cùng `stream-json`), `--model`, `--tools` và
+ * `--allowedTools` (danh sách ngăn bằng dấu phẩy), `--add-dir`, `--permission-mode`, `--append-system-prompt-file`. Phiên
  * không công cụ (kiểm tra kết nối) dùng `--tools ""`.
  */
 
@@ -33,7 +33,11 @@ const V2_1: CliFlagTable = {
     if (f.allowedTools.length === 0) {
       args.push('--tools', '');
     } else {
-      args.push('--allowedTools', f.allowedTools.join(','));
+      // `--tools` giới hạn bộ công cụ có sẵn (phiên không thấy Bash, PowerShell); `--allowedTools`
+      // cho phép dùng các công cụ đó không cần hỏi. Chỉ có `--allowedTools` thì phiên vẫn thử lệnh
+      // shell và bị từ chối (test Windows cuối Pha 1).
+      const list = f.allowedTools.join(',');
+      args.push('--tools', list, '--allowedTools', list);
     }
     for (const dir of f.addDirs ?? []) args.push('--add-dir', dir);
     if (f.permissionMode !== undefined) args.push('--permission-mode', f.permissionMode);

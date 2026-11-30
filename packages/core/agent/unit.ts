@@ -35,7 +35,10 @@ export interface UnitContext {
   readonly repo: Repo;
   /** Thư mục cây làm việc phụ. */
   readonly dir: string;
-  readonly def: Pick<AgentDefinition, 'agentType' | 'writeDirs' | 'writeFiles' | 'keepOut'>;
+  readonly def: Pick<
+    AgentDefinition,
+    'agentType' | 'writeDirs' | 'writeFiles' | 'keepOut' | 'beforeEmptyUnit'
+  >;
   readonly runId: string;
   readonly author: CommitAuthor;
   readonly commitOptions?: CommitOptions;
@@ -97,11 +100,13 @@ export async function commitUnit(
   const before = await worktreeChanges(ctx.dir);
   if (!before.ok) return before;
   const keepOut = new Set(ctx.def.keepOut ?? []);
-  if (before.value.every((c) => keepOut.has(c.path))) return ok(undefined);
+  const empty = before.value.every((c) => keepOut.has(c.path));
+  if (empty && !ctx.def.beforeEmptyUnit) return ok(undefined);
   const prepared = ctx.prepare ? await ctx.prepare(name) : ok(undefined);
   const listed = await worktreeChanges(ctx.dir);
   if (!listed.ok) return listed;
   const changes = listed.value.filter((c) => !keepOut.has(c.path));
+  if (empty && changes.length === 0) return ok(undefined);
   const files = changes.map((c) => c.path);
   const reject = async (reason: string, offending: string[]): Promise<Result<UnitVerdict>> => {
     const discarded = await discardChanges(ctx.dir, ctx.def.keepOut ?? []);

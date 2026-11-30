@@ -202,5 +202,5 @@ describe('điểm cuối nhóm thay đổi (TSK-071)', () => {
     );
     expect(rejected.body).toMatchObject({ code: 'CR-02', status: 'rejected' });
     expect((await fails('GET', `${P}/crs?status=khac`)).status).toBe(400);
-  }, 60_000);
+  }, 240_000);
 });

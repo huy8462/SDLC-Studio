@@ -49,7 +49,7 @@ describe('previewImpact (FR-CHG-02; mục 5.10 của DDD-00)', () => {
     expect(new Set(lines.map(impactKey)).size).toBe(lines.length);
     expect(lines.map((l) => l.stage)).toEqual([...lines.map((l) => l.stage)].sort((a, b) => a - b));
     expect(lines.every((l) => l.gate === l.stage && l.source === 'system')).toBe(true);
-  }, 60_000);
+  });
 });
 
 describe('dòng sửa tay (FR-CHG-03; ERR-CHG-02)', () => {

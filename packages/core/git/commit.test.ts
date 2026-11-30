@@ -77,6 +77,25 @@ describe('commit (git.commitFiles, NFR-12)', () => {
     expect(status.ok && status.value).toBe('');
   });
 
+  it('tệp chỉ khác đầu nhánh ở CRLF (git của Windows, core.autocrlf=true) không bị coi là sửa ngoài', async () => {
+    const t = await tempRepo();
+    await t.write({ 'docs/a.md': 'một\nhai\n' });
+    writeFileSync(join(t.repo.root, 'docs/a.md'), 'một\r\nhai\r\n');
+    const done = await t.commit({
+      files: [{ path: 'docs/a.md', content: 'ba\n' }],
+      message: 'lưu',
+      trailers: { 'Sdlc-Action': 'document.save' },
+    });
+    expect(done.ok).toBe(true);
+    writeFileSync(join(t.repo.root, 'docs/a.md'), 'ba có sửa\r\n');
+    const dirty = await t.commit({
+      files: [{ path: 'docs/a.md', content: 'bốn\n' }],
+      message: 'lưu',
+      trailers: { 'Sdlc-Action': 'document.save' },
+    });
+    expect(!dirty.ok && dirty.error.code).toBe('ERR-DOC-02');
+  });
+
   it('không đổi cấu hình git của người dùng và không đụng tệp khác đang sửa dở', async () => {
     const t = await tempRepo();
     await t.write({ 'docs/a.md': 'a\n', 'docs/khac.md': 'khác\n' });

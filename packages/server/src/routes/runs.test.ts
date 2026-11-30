@@ -188,7 +188,7 @@ describe('điểm cuối tác tử (TSK-055)', () => {
     expect(notRunning.statusCode).toBe(404);
     const missing = await server.call({ method: 'GET', url: `${P}/runs/R20261130-000000-zzzz` });
     expect(missing.statusCode).toBe(404);
-  }, 60_000);
+  });
 
   it('khởi động lại máy chủ đóng bản ghi running mồ côi', async () => {
     const manager = new RunManager({ clock: { now: () => new Date('2026-11-30T09:00:00Z') } });
@@ -215,7 +215,7 @@ describe('điểm cuối tác tử (TSK-055)', () => {
     expect(closed).toEqual(['R20261130-080000-orph']);
     const got = await call('getRun', 'GET', `${P}/runs/R20261130-080000-orph`);
     expect(got.body).toMatchObject({ outcome: 'error', errorCode: 'SYS-01' });
-  }, 60_000);
+  });
 
   it('nộp đạt thì tác tử review chạy; getReview có điểm gắn cờ; runReview lần hai ERR-GAT-02', async () => {
     const manager = new RunManager({ clock: { now: () => new Date('2026-11-30T09:00:00Z') } });
@@ -258,5 +258,5 @@ describe('điểm cuối tác tử (TSK-055)', () => {
       422,
       'ERR-GAT-02',
     ]);
-  }, 60_000);
+  });
 });

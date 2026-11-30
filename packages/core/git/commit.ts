@@ -167,8 +167,12 @@ export async function commit(
       ...paths,
     ]);
     if (!status.ok) return status;
-    const dirty = status.value.split('\0').filter((r) => r !== '')[0];
-    if (dirty !== undefined) return err('ERR-DOC-02', { file: dirty.slice(3) });
+    for (const row of status.value.split('\0').filter((r) => r !== '')) {
+      // Tệp chỉ khác đầu nhánh ở ký tự xuống dòng (git của Windows đặt `core.autocrlf=true` nên lấy
+      // tệp ra với CRLF) không phải thay đổi do bên ngoài tạo.
+      if (row.startsWith(' M') && (await eolOnly(repo, row.slice(3)))) continue;
+      return err('ERR-DOC-02', { file: row.slice(3) });
+    }
 
     let tracked: Set<string> = new Set();
     if (head.ok) {
@@ -191,12 +195,13 @@ export async function commit(
       for (const f of files) await writeFileAtomic(join(repo.root, f.path), f.content, options);
       for (const p of deletes) await rm(join(repo.root, p), { force: true });
       for (const a of appends) {
-        // Cây làm việc của tệp này trùng đầu nhánh (đã kiểm ở bước 2), nên đọc tệp là đọc đầu nhánh.
+        // Cây làm việc của tệp này trùng đầu nhánh (đã kiểm ở bước 2), có thể khác ở CRLF: đưa về LF.
         const file = join(repo.root, a.path);
-        const before = await readFile(file, 'utf8').catch((e: NodeJS.ErrnoException) => {
+        const raw = await readFile(file, 'utf8').catch((e: NodeJS.ErrnoException) => {
           if (e.code === 'ENOENT') return '';
           throw e;
         });
+        const before = raw.replace(/\r\n/g, '\n');
         const sep = before === '' || before.endsWith('\n') ? '' : '\n';
         await writeFileAtomic(file, before + sep + a.text, options);
       }
@@ -231,4 +236,17 @@ export async function commit(
   } finally {
     await lock.value.release();
   }
+}
+
+/** Tệp trong cây làm việc chỉ khác đầu nhánh ở CR cuối dòng. */
+async function eolOnly(repo: Repo, path: string): Promise<boolean> {
+  const diff = await gitRaw(repo.root, [
+    'diff',
+    '--quiet',
+    '--ignore-cr-at-eol',
+    'HEAD',
+    '--',
+    path,
+  ]);
+  return diff.ok && diff.value.code === 0;
 }

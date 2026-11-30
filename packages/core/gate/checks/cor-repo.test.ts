@@ -44,5 +44,5 @@ describe('11 CHK-COR trên repo SDLC-Studio (TSK-044)', () => {
         expect(results.find((r) => r.check === code)?.outcome).toBe('pass');
       }
     }
-  }, 60_000);
+  });
 });

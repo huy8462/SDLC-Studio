@@ -234,5 +234,5 @@ describe('sdlc migrate trên docs/ của repo SDLC Studio (TSK-012, TR-01, TR-02
     // Chạy lần hai trên kết quả: không còn gì để đổi.
     const again = planMigration(migrated.map((m) => ({ path: m.newPath, content: m.content })));
     expect(again.writes).toEqual([]);
-  }, 60_000);
+  });
 });

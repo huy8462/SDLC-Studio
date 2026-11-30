@@ -107,6 +107,38 @@ describe('trạng thái dịch theo mục (TSK-064)', () => {
     });
   });
 
+  it('mục không đánh số (tiêu đề khác ngôn ngữ) ghép theo thứ tự, không bị coi là missing', () => {
+    const src = [
+      { id: 'bang-ghi-nhan-thay-doi', title: 'Bảng ghi nhận thay đổi', level: 2, hash: 'a' },
+      { id: '1', title: '1. Phạm vi', level: 2, hash: 'b' },
+      { id: 'phu-luc', title: 'Phụ lục', level: 2, hash: 'c' },
+    ];
+    const status = translationStatus(
+      { sections: src },
+      {
+        sections: [
+          { id: 'change-log', level: 2 },
+          { id: '1', level: 2 },
+          { id: 'appendix', level: 2 },
+          { id: 'appendix/notes', level: 3 },
+        ],
+        sourceHashes: { 'bang-ghi-nhan-thay-doi': 'a', 1: 'b', 'phu-luc': 'cũ' },
+      },
+    );
+    expect(status.map((s) => [s.sectionId, s.translationSectionId, s.status])).toEqual([
+      ['bang-ghi-nhan-thay-doi', 'change-log', 'in_sync'],
+      ['1', '1', 'in_sync'],
+      ['phu-luc', 'appendix', 'stale'],
+    ]);
+    expect(
+      markStale([{ id: 'change-log' }, { id: 'appendix' }, { id: 'appendix/notes' }], status),
+    ).toEqual([
+      { id: 'change-log' },
+      { id: 'appendix', translationStale: true },
+      { id: 'appendix/notes', translationStale: true },
+    ]);
+  });
+
   it('sửa một mục gốc làm đúng mục đó của bản dịch thành stale', async () => {
     const t = await createTempRepo();
     repos.push(t);

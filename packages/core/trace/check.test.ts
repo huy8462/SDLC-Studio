@@ -88,6 +88,36 @@ describe('checkTrace (FR-TRC-02, FR-TRC-03)', () => {
     }
   });
 
+  it('bản en nhắc mã của tài liệu chưa có bản en: không báo CHK-COR-03; tài liệu đã có bản en mà thiếu mã thì báo', async () => {
+    const t = await createTempRepo();
+    const head = (id: string, type: string, stage: number, lang: string) =>
+      `---\nsdlc: 1\nid: ${id}\ntype: ${type}\nstage: ${stage}\ntitle: T\nlanguage: ${lang}\nversion: "0.1"\n---\n# T\n\n`;
+    const brd = (lang: string, codes: string[]) =>
+      head('BRD-01', 'BRD', 1, lang) +
+      '<!-- sdlc:table declares=BO -->\n| Mã | Mục tiêu |\n|---|---|\n' +
+      codes.map((c) => `| ${c} | A |\n`).join('');
+    const srs = (lang: string) =>
+      head('SRS-01', 'SRS', 2, lang) +
+      '<!-- sdlc:table declares=BRQ -->\n| Mã | Yêu cầu | Nguồn |\n|---|---|---|\n| BRQ-AB-01 | X | BO-01, BO-02 |\n';
+    try {
+      const first = await t.write({
+        'docs/BRD/brd-01.vi.md': brd('vi', ['BO-01', 'BO-02']),
+        'docs/SRS/srs-01.vi.md': srs('vi'),
+        'docs/SRS/srs-01.en.md': srs('en'),
+      });
+      const a = await checkTrace({ repo: t.repo, commit: first });
+      expect(a.ok && a.value.violations.filter((v) => v.check === 'CHK-COR-03')).toEqual([]);
+      const second = await t.write({ 'docs/BRD/brd-01.en.md': brd('en', ['BO-01']) });
+      const b = await checkTrace({ repo: t.repo, commit: second });
+      expect(
+        b.ok &&
+          b.value.violations.filter((v) => v.check === 'CHK-COR-03').map((v) => [v.code, v.docId]),
+      ).toEqual([['BO-02', 'SRS-01']]);
+    } finally {
+      t.dispose();
+    }
+  });
+
   it('mã Không áp dụng không bị báo mồ côi; BRQ con liên kết lên BRQ cha là đủ', async () => {
     const t = await createTempRepo();
     try {

@@ -63,15 +63,26 @@ export function findViolations(index: Index): Violation[] {
     });
   }
 
-  // CHK-COR-03: mã đích của một tham chiếu không có khai báo trong dự án.
+  // CHK-COR-03: mã đích của một tham chiếu không có khai báo trong dự án. Tham chiếu ở bản ngôn ngữ
+  // L tới mã khai báo trong một tài liệu chưa có bản L (ví dụ bản en của SRS nhắc ADR của TSD mới có
+  // bản vi) được coi là có khai báo; thiếu bản dịch do CHK-COR-06 báo.
   const declared = new Map<string, Set<string>>();
+  const docsOf = new Map<string, Set<string>>();
+  const langsOf = new Map<string, Set<string>>();
+  const add = (m: Map<string, Set<string>>, k: string, v: string): void => {
+    let set = m.get(k);
+    if (!set) m.set(k, (set = new Set()));
+    set.add(v);
+  };
   for (const c of index.codes) {
-    let set = declared.get(c.language);
-    if (!set) declared.set(c.language, (set = new Set()));
-    set.add(c.code);
+    add(declared, c.language, c.code);
+    add(docsOf, c.code, c.docId);
+    add(langsOf, c.docId, c.language);
   }
+  const untranslated = (code: string, language: string): boolean =>
+    [...(docsOf.get(code) ?? [])].some((d) => !langsOf.get(d)?.has(language));
   for (const r of index.refs) {
-    if (declared.get(r.language)?.has(r.to)) continue;
+    if (declared.get(r.language)?.has(r.to) || untranslated(r.to, r.language)) continue;
     out.push({
       kind: 'dangling',
       check: 'CHK-COR-03',

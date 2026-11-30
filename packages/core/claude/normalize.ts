@@ -277,7 +277,11 @@ export class StreamNormalizer {
       this.#deny({ tool: str(d['tool_name']) ?? 'unknown', ...(path ? { path } : {}) });
     }
     const usage = isObject(line['usage']) ? line['usage'] : {};
-    const inputTokens = num(usage['input_tokens']);
+    // Token vào gồm cả phần đọc và ghi bộ đệm câu lệnh; chỉ `input_tokens` thì chỉ còn vài token.
+    const inputParts = ['input_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens']
+      .map((k) => num(usage[k]))
+      .filter((n): n is number => n !== undefined);
+    const inputTokens = inputParts.length > 0 ? inputParts.reduce((a, b) => a + b, 0) : undefined;
     const outputTokens = num(usage['output_tokens']);
     this.#signals.usage = {
       source: this.#mode === 'api_key' ? 'api_tokens' : 'subscription_reported',

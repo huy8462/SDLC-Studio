@@ -212,5 +212,5 @@ describe('điểm cuối cổng (TSK-048)', () => {
     ]);
     const bad = await server.call({ method: 'GET', url: `${P}/gates/9/submissions` });
     expect(bad.statusCode).toBe(400);
-  }, 60_000);
+  });
 });

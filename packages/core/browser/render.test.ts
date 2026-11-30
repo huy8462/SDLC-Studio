@@ -36,7 +36,7 @@ describe('CMP-19 vẽ sơ đồ (TSK-058)', () => {
       expect(d.svg.startsWith('<svg')).toBe(true);
       expect([...(d.png ?? []).slice(0, 4)]).toEqual(PNG_MAGIC);
     }
-  }, 60_000);
+  });
 
   it('lỗi cú pháp: ERR-PUB-02 kèm sơ đồ và dòng', async () => {
     const r = await renderDiagrams([
@@ -47,7 +47,7 @@ describe('CMP-19 vẽ sơ đồ (TSK-058)', () => {
     if (r.ok) return;
     expect(r.error.code).toBe('ERR-PUB-02');
     expect(r.error.params).toMatchObject({ diagram: 'A#2', line: 3 });
-  }, 60_000);
+  });
 
   it('máy chưa có Chromium: ERR-PUB-02 gợi ý sdlc setup browsers', async () => {
     const r = await renderDiagrams([{ id: 'A#1', source: 'flowchart LR\n A-->B' }], {

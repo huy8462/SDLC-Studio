@@ -37,6 +37,9 @@ const TRANSIENT_ERRORS = new Set(['server_error', 'overloaded', 'api_error', 'un
 const AUTH_TEXT =
   /not logged in|please run \/login|invalid api key|invalid x-api-key|authentication/i;
 const QUOTA_TEXT = /usage limit|limit reached|quota|credit balance|out of (extra )?usage/i;
+/** Công cụ chạy lệnh của Claude Code; không tác tử nào được cấp. */
+const SHELL_TOOLS: ReadonlySet<string> = new Set(['Bash', 'PowerShell', 'BashOutput', 'KillShell']);
+
 const MISSING_TEXT = /not recognized as an internal or external command|command not found/i;
 
 /** Kết luận lần chạy từ luồng đã chuẩn hóa và kết cục tiến trình. */
@@ -69,7 +72,9 @@ export function classify(signals: StreamSignals, exit: ProcessExit): Verdict {
   if (has(MODEL_ERRORS) || status === 404) {
     return fail(appError('ERR-AIC-04', { model: signals.model ?? '' }), false);
   }
-  const denial = signals.denials[0];
+  // Lệnh shell bị từ chối không làm hỏng phiên đã hoàn tất: tác tử không được cấp shell và đã làm
+  // xong việc bằng công cụ khác. Bị từ chối ghi tệp thì vẫn là ERR-PRJ-04.
+  const denial = signals.denials.find((d) => !(finished && SHELL_TOOLS.has(d.tool)));
   if (denial !== undefined) {
     return fail(appError('ERR-PRJ-04', { tool: denial.tool, path: denial.path ?? '' }), false);
   }

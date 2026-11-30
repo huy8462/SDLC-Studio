@@ -50,7 +50,7 @@ describe('sdlc setup browsers, sdlc diagram (TSK-058)', () => {
     expect(await runDiagram(file, { out: join(d, 'anh') }, a.sink)).toBe(0);
     expect(readFileSync(join(d, 'anh', 'luong-1.svg'), 'utf8').startsWith('<svg')).toBe(true);
     expect(existsSync(join(d, 'anh', 'luong-1.png'))).toBe(true);
-  }, 60_000);
+  });
 
   it('lỗi cú pháp nêu sơ đồ và dòng; thiếu Chromium thì hướng dẫn cài', async () => {
     const d = tmp();
@@ -68,5 +68,5 @@ describe('sdlc setup browsers, sdlc diagram (TSK-058)', () => {
     expect(b.err.join('')).toContain('sdlc setup browsers');
     const c = io();
     expect(await runDiagram(join(d, 'khong-co.mmd'), {}, c.sink)).toBe(2);
-  }, 60_000);
+  });
 });

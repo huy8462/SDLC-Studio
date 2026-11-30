@@ -51,6 +51,11 @@ export interface AgentDefinition {
    * vị (tác tử dịch ghi `sourceHashes`). Lỗi thì đơn vị bị loại với mã của lỗi.
    */
   beforeUnit?(dir: string, unit: string, ctx: DefinitionContext): Promise<Result<void>>;
+  /**
+   * Gọi `beforeUnit` cả khi đơn vị chưa đổi tệp nào (tác tử dịch ghi `sourceHashes` cho mục nó xác
+   * nhận đã đúng mà không sửa). Sau `beforeUnit` vẫn không có tệp đổi thì đơn vị bị bỏ qua như cũ.
+   */
+  readonly beforeEmptyUnit?: boolean;
 }
 
 export type AgentRegistry = readonly AgentDefinition[];

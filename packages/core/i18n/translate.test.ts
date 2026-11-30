@@ -176,6 +176,21 @@ describe('tác tử dịch (TSK-065)', () => {
     expect(await status()).toEqual(['1:in_sync', '2:in_sync']);
   });
 
+  it('mục stale mà tác tử xác nhận bản dịch vẫn đúng (không sửa tệp): hết stale khi phiên hoàn tất', async () => {
+    f = await agentFixture();
+    const hashes = hashesOf(SOURCE('Rút ngắn thời gian.'), SRC);
+    const yaml = `sourceHashes:\n${Object.entries(hashes)
+      .map(([k, v]) => `  "${k}": ${v}`)
+      .join('\n')}\n`;
+    await fx().t.write({ [SRC]: SOURCE('Rút ngắn thời gian.'), [DST]: EN('Shorten time.', yaml) });
+    await fx().t.write({ [SRC]: SOURCE('Rút ngắn  thời gian.') });
+    expect(await status()).toEqual(['1:stale', '2:in_sync']);
+    const r = await run('BRD-01@en', () => []);
+    expect(r.final?.outcome).toBe('completed');
+    expect(r.final?.units.map((u) => [u.name, u.status])).toEqual([['BRD-01@en', 'committed']]);
+    expect(await status()).toEqual(['1:in_sync', '2:in_sync']);
+  });
+
   it('ghi vào bản gốc thì đơn vị bị loại (ERR-PRJ-05); đối tượng sai, ngôn ngữ gốc, tài liệu không có: từ chối', async () => {
     f = await agentFixture();
     await fx().t.write({ [SRC]: SOURCE('Rút ngắn thời gian.') });

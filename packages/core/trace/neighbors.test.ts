@@ -58,7 +58,7 @@ describe('trên repo SDLC Studio', () => {
     const t = await declarationTexts({ repo: repo.value, commit: 'HEAD' }, 'vi');
     if (!t.ok) throw new Error('texts');
     texts = t.value;
-  }, 60_000);
+  });
 
   it('FR-PRJ-01 cho BRQ phía trên và SCR, UC phía dưới', () => {
     const n = neighbors(index, 'FR-PRJ-01');
