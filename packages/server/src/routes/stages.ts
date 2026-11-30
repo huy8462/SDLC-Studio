@@ -90,7 +90,7 @@ export const s1Routes: RouteTable = {
   listSources: async (call) => {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
-    return reply(await listSourceSet(p.value.opened, p.value.actor));
+    return reply(await listSourceSet(call.ctx, p.value.opened, p.value.actor));
   },
 
   markSource: async (call) => {

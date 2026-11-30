@@ -8,6 +8,9 @@ import { Navigate, type RouteObject } from 'react-router';
 import { AgentRuns } from './screens/AgentRuns.js';
 import { Clarify } from './screens/s1/Clarify.js';
 import { IdeaBrief } from './screens/s1/IdeaBrief.js';
+import { Market } from './screens/s1/Market.js';
+import { Objectives } from './screens/s1/Objectives.js';
+import { OpenItems } from './screens/s1/OpenItems.js';
 import { ClaudeConnection } from './screens/ClaudeConnection.js';
 import { CodeLookup } from './screens/CodeLookup.js';
 import { CrDetail } from './screens/CrDetail.js';
@@ -44,6 +47,9 @@ export const ROUTE_TABLE = [
   { path: '/p/:projectId/stage/:n', scr: 'SCR-06', element: <StageWorkspace /> },
   { path: '/p/:projectId/stage/1/idea', scr: 'SCR-25', element: <IdeaBrief /> },
   { path: '/p/:projectId/stage/1/clarify', scr: 'SCR-26', element: <Clarify /> },
+  { path: '/p/:projectId/stage/1/market', scr: 'SCR-27', element: <Market /> },
+  { path: '/p/:projectId/stage/1/objectives', scr: 'SCR-28', element: <Objectives /> },
+  { path: '/p/:projectId/stage/1/open-items', scr: 'SCR-29', element: <OpenItems /> },
   { path: '/p/:projectId/doc/:docId', scr: 'SCR-07', element: <DocumentView /> },
   { path: '/p/:projectId/doc/:docId/diff', scr: 'SCR-08', element: <VersionDiff /> },
   { path: '/p/:projectId/export', scr: 'SCR-09', element: <Export /> },

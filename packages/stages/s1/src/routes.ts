@@ -42,6 +42,7 @@ import {
   checkIdea,
   decideOpenItem,
   markSource,
+  reviewValid,
   splitBrd,
   type AnswerInput,
   type SplitPart,
@@ -49,6 +50,7 @@ import {
 import {
   formatMarketReview,
   MARKET_REVIEW_PATH,
+  readMarketReview,
   readS1Data,
   s1File,
   type S1BlobHashes,
@@ -213,16 +215,81 @@ export async function answer(
 }
 
 /** `listSources`: nguồn, số liệu, nhận định. Cần quyền đọc. */
+/** Báo cáo thị trường hiện có và lần rà soát của nó (phần thêm của `listSources`, SCR-27). */
+export interface MarketReportInfo {
+  readonly docId: string;
+  readonly language: 'vi' | 'en';
+  /** Lần rà soát gần nhất; `current` là false khi báo cáo đã đổi sau đó (ERR-S1-05). */
+  readonly review?: { readonly reviewer: string; readonly at: string; readonly current: boolean };
+}
+
+export interface SourceSetView extends Pick<S1Data, 'sources' | 'dataPoints' | 'claims'> {
+  readonly report?: MarketReportInfo;
+  /** Kết quả kiểm tra đường dẫn của lần thu thập gần nhất (có thể của commit nội dung cũ). */
+  readonly linkChecks: LinkCheck[];
+}
+
+/** Kết quả kiểm tra đường dẫn đã thu thập tại `ref`; chưa thu thập thì danh sách rỗng. */
+async function storedLinkChecks(opened: OpenedProject, ref: string): Promise<Result<LinkCheck[]>> {
+  const path = collectedPath(1, LINK_CHECK_KIND);
+  const file = await readFileAt(opened.repo, ref, path);
+  if (!file.ok) return file.error.code === 'SYS-03' ? ok([]) : file;
+  const value = parseYamlValue(file.value.content, path);
+  if (!value.ok) return value;
+  return validateLinkChecks((value.value as { result?: unknown }).result ?? [], { file: path });
+}
+
+/**
+ * `listSources`: nguồn, số liệu, nhận định; kèm báo cáo thị trường (mã tài liệu, lần rà soát) và kết
+ * quả kiểm tra đường dẫn gần nhất để SCR-27 hiện. Cần quyền đọc.
+ */
 export async function listSourceSet(
+  ctx: Ctx,
   opened: OpenedProject,
   actor: Actor,
-): Promise<Result<Pick<S1Data, 'sources' | 'dataPoints' | 'claims'>>> {
+): Promise<Result<SourceSetView>> {
   const allowed = authorize(actor, 'project.read');
   if (!allowed.ok) return allowed;
   const d = await dataAtHead(opened);
   if (!d.ok) return d;
   const { sources, dataPoints, claims } = d.value.data;
-  return ok({ sources, dataPoints, claims });
+  const files = await loadDocumentFiles(
+    { repo: opened.repo, commit: d.value.head },
+    projectCache(ctx, opened),
+  );
+  if (!files.ok) return files;
+  const market = files.value.filter((f) => roleOf(f) === 'market');
+  const src = market.find((f) => !f.meta.translationOf) ?? market[0];
+  let report: MarketReportInfo | undefined;
+  if (src) {
+    const review = await readMarketReview(opened.repo, d.value.head);
+    if (!review.ok) return review;
+    const content = await marketReportCommit(opened.repo, d.value.head);
+    if (!content.ok) return content;
+    const r = review.value.review;
+    report = {
+      docId: src.meta.id,
+      language: src.meta.language,
+      ...(r
+        ? {
+            review: {
+              reviewer: r.reviewer,
+              at: r.at,
+              current: content.value !== undefined && reviewValid(r, content.value),
+            },
+          }
+        : {}),
+    };
+  }
+  const linkChecks = await storedLinkChecks(opened, d.value.head);
+  if (!linkChecks.ok) return linkChecks;
+  return ok({
+    sources,
+    dataPoints,
+    claims,
+    ...(report ? { report } : {}),
+    linkChecks: linkChecks.value,
+  });
 }
 
 /** `markSource`: đánh dấu nguồn và cờ "cần sửa" trong một commit (mục 5.2). Cần quyền `document.edit`. */
@@ -278,13 +345,7 @@ export async function checkLinks(
     { ...ctx.commitOptions, clock: ctx.clock },
   );
   if (!done.ok) return done;
-  const file = await readFileAt(opened.repo, 'HEAD', collectedPath(1, LINK_CHECK_KIND));
-  if (!file.ok) return file;
-  const value = parseYamlValue(file.value.content, collectedPath(1, LINK_CHECK_KIND));
-  if (!value.ok) return value;
-  return validateLinkChecks((value.value as { result?: unknown }).result ?? [], {
-    file: collectedPath(1, LINK_CHECK_KIND),
-  });
+  return storedLinkChecks(opened, 'HEAD');
 }
 
 /**
@@ -342,7 +403,7 @@ function brdGroups(files: readonly DocumentFile[]): Map<string, DocumentFile[]> 
  * `decideOpenItem` (mục 5.3, FR-S1-12): BRD Đã ký mà không có CR Đã duyệt tác động thì ERR-S1-03.
  * Ghi quyết định, chuyển quyết định cũ vào lịch sử, tăng số thứ hai của phiên bản và thêm một dòng
  * bảng ghi nhận thay đổi cho BRD nhắc điểm mở (không có thì BRD tổng quan), trong một commit. Cần
- * quyền người ký giữ vai trò ký của cổng 1.
+ * quyền `document.edit` (SCR-29 "Quyết định: Người soạn", mục 7.1 của SRS-01).
  */
 export async function decide(
   ctx: Ctx,
@@ -351,8 +412,7 @@ export async function decide(
   no: number,
   decision: string,
 ): Promise<Result<OpenItem>> {
-  const roles = opened.project.value.gates.find((g) => g.gate === 1)?.signRoles ?? [];
-  const allowed = authorize(actor, 's1.decideOpenItem', { signRoles: roles });
+  const allowed = authorize(actor, 'document.edit');
   if (!allowed.ok) return allowed;
   const d = await dataAtHead(opened);
   if (!d.ok) return d;

@@ -1103,3 +1103,17 @@ pre.src {
   white-space: nowrap;
   border: 0;
 }
+
+/* Ba loại nội dung của báo cáo thị trường (SCR-27, FR-S1-05). */
+.hl-fact {
+  background: var(--color-green-0);
+}
+.hl-est {
+  background: var(--color-yellow-0);
+}
+.hl-asm {
+  background: var(--color-violet-0);
+}
+.hl-none {
+  border-bottom: 2px dashed var(--color-red-5);
+}

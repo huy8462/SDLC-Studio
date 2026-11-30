@@ -3278,11 +3278,48 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/Claim'
+                  report:
+                    description: Báo cáo thị trường hiện có (bản gốc) và lần rà soát gần nhất; không có khi chưa có báo cáo
+                    type: object
+                    properties:
+                      docId:
+                        type: string
+                      language:
+                        type: string
+                        enum:
+                        - vi
+                        - en
+                      review:
+                        type: object
+                        properties:
+                          reviewer:
+                            type: string
+                          at:
+                            type: string
+                            format: date-time
+                          current:
+                            description: false khi báo cáo đổi sau lần rà soát (ERR-S1-05)
+                            type: boolean
+                        additionalProperties: false
+                        required:
+                        - reviewer
+                        - at
+                        - current
+                    additionalProperties: false
+                    required:
+                    - docId
+                    - language
+                  linkChecks:
+                    description: Kết quả kiểm tra đường dẫn của lần thu thập gần nhất
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/LinkCheck'
                 additionalProperties: false
                 required:
                 - sources
                 - dataPoints
                 - claims
+                - linkChecks
         '403':
           $ref: '#/components/responses/Forbidden'
   /api/v1/projects/{projectId}/s1/sources/{sourceId}:

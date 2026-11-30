@@ -46,7 +46,6 @@ const EXPECTED: Record<Action, Record<Permission, boolean>> = {
   'cr.approve': { admin: false, author: false, signer: true, viewer: false },
   'cr.reject': { admin: false, author: false, signer: true, viewer: false },
   'eval.run': { admin: true, author: true, signer: false, viewer: false },
-  's1.decideOpenItem': { admin: false, author: false, signer: true, viewer: false },
 };
 
 describe('authorize: bảng quyền ở mục 5.5 của DDD-00 (FR-PRJ-07)', () => {

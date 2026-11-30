@@ -6769,6 +6769,21 @@ export interface operations {
                         sources: components["schemas"]["Source"][];
                         dataPoints: components["schemas"]["DataPoint"][];
                         claims: components["schemas"]["Claim"][];
+                        /** @description Báo cáo thị trường hiện có (bản gốc) và lần rà soát gần nhất; không có khi chưa có báo cáo */
+                        report?: {
+                            docId: string;
+                            /** @enum {string} */
+                            language: "vi" | "en";
+                            review?: {
+                                reviewer: string;
+                                /** Format: date-time */
+                                at: string;
+                                /** @description false khi báo cáo đổi sau lần rà soát (ERR-S1-05) */
+                                current: boolean;
+                            };
+                        };
+                        /** @description Kết quả kiểm tra đường dẫn của lần thu thập gần nhất */
+                        linkChecks: components["schemas"]["LinkCheck"][];
                     };
                 };
             };

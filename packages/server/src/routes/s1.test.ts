@@ -219,6 +219,13 @@ describe('điểm cuối giai đoạn 1 (TSK-079)', () => {
     expect(done.statusCode).toBe(204);
     const review = readFileSync(join(t.repo.root, '.sdlc/stages/S1/market-review.yaml'), 'utf8');
     expect(review).toContain('contentCommit:');
+    const reviewed = await call('listSources', 'GET', `${P}/sources`);
+    expect(reviewed.body['report']).toEqual({
+      docId: 'BRD-90',
+      language: 'vi',
+      review: { reviewer: 'huy', at: '2026-11-29T12:00:00Z', current: true },
+    });
+    expect(reviewed.body['linkChecks']).toHaveLength(1);
 
     // Điểm mở (FR-S1-12): BRD tăng số thứ hai của phiên bản, đúng 1 dòng mới trong bảng thay đổi.
     const decided = await call('decideOpenItem', 'PUT', `${P}/open-items/1`, { decision: 'Có' });
