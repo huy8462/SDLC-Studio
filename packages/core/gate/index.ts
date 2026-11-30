@@ -6,3 +6,5 @@ export * from './checks/registry.js';
 export * from './snapshot.js';
 export * from './run.js';
 export * from './collect.js';
+export * from './state.js';
+export * from './stage-open.js';

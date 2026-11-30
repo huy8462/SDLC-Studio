@@ -30,7 +30,8 @@ import {
   type OpenItem,
   type SectionDiff,
 } from '../docstore/index.js';
-import { headCommit } from '../git/index.js';
+import { documentStatusResolver, readGateInputs } from '../gate/index.js';
+import { headCommit, type Repo } from '../git/index.js';
 import { err, ok, type Result } from '../kernel/index.js';
 import {
   checkTrace,
@@ -57,7 +58,7 @@ import {
 } from '../trace/index.js';
 import { authorize } from './authorize.js';
 import type { OpenedProject, ProjectContext } from './context.js';
-import type { Actor } from './model.js';
+import type { Actor, Project } from './model.js';
 
 /** Bộ nạp mã của gói giai đoạn mà nơi gọi truyền vào, như của `sdlc check`. */
 export type TraceOptions = Pick<BuildOptions, 'loaders'>;
@@ -117,11 +118,22 @@ export async function listProjectDocuments(
   if (!allowed.ok) return allowed;
   const head = await headCommit(opened.repo);
   if (!head.ok) return head;
-  return listDocuments(
-    { repo: opened.repo, commit: head.value },
-    filter,
-    projectCache(ctx, opened),
-  );
+  const statusOf = await statusResolver(opened, head.value);
+  if (!statusOf.ok) return statusOf;
+  return listDocuments({ repo: opened.repo, commit: head.value }, filter, {
+    ...projectCache(ctx, opened),
+    statusOf: statusOf.value,
+  });
+}
+
+/** Trạng thái tính của tài liệu tại `commit` từ hồ sơ cổng (mục 4.2 của DDD-00). */
+export async function statusResolver(
+  opened: { readonly repo: Repo; readonly project: { readonly value: Project } },
+  commit: string,
+): Promise<Result<NonNullable<LoadOptions['statusOf']>>> {
+  const inputs = await readGateInputs(opened.repo, commit, opened.project.value);
+  if (!inputs.ok) return inputs;
+  return ok(documentStatusResolver(inputs.value, opened.project.value.retiredDocs));
 }
 
 /**
@@ -145,12 +157,14 @@ export async function openDocumentView(
     { ...trace, ...cache },
   );
   if (!report.ok) return report;
+  const statusOf = await statusResolver(opened, report.value.commit);
+  if (!statusOf.ok) return statusOf;
   return getDocumentView(
     { repo: opened.repo, commit: report.value.commit },
     docId,
     language,
     documentCounts(report.value, docId),
-    cache,
+    { ...cache, statusOf: statusOf.value },
   );
 }
 

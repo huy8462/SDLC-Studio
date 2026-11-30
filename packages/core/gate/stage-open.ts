@@ -1,0 +1,146 @@
+/**
+ * Mở giai đoạn và trạng thái của cả 8 cổng (mục 4.7 của DDD-00; BR-COR-01, BR-COR-25; TSK-043).
+ *
+ * `stageOpen` và `gateStates` là hàm thuần. `readGateInputs` đọc hồ sơ cổng và `contentCommit(g)`
+ * của mọi cổng tại một commit, giữ kết quả theo mã commit đầy đủ vì hồ sơ không đổi sau khi ghi.
+ */
+import type { Repo } from '../git/index.js';
+import { ok, type Result } from '../kernel/index.js';
+import { GATE_COUNT, type Project } from '../project/model.js';
+import { resolveCommit } from '../trace/index.js';
+import type { GatePart, GateState, GateStatus } from './model.js';
+import { contentCommitOf } from './snapshot.js';
+import {
+  gateStatus,
+  missingSignRoles,
+  openCrs,
+  signedOrOptional,
+  sub,
+  type ActiveCr,
+  type GateInputs,
+} from './state.js';
+import { readGateRecords } from './store.js';
+
+/** Điều kiện mở của từng giai đoạn: các cổng phải `signedOrOptional` (bảng ở mục 4.7). */
+export const STAGE_PREREQUISITES: Readonly<Record<string, readonly number[]>> = {
+  '1': [],
+  '2': [1],
+  '3': [2],
+  '4': [2],
+  '5': [3, 4],
+  '6.design': [2],
+  '6.execution': [5],
+  '7': [6],
+  '8': [6],
+};
+
+const keyOf = (stage: number, part: GatePart) =>
+  part === 'whole' ? String(stage) : `${stage}.${part}`;
+
+/** `stageOpen(g, part)`. Giai đoạn 6 có hai phần; giai đoạn khác chỉ có `whole`. */
+export function stageOpen(
+  stage: number,
+  part: GatePart,
+  isSignedOrOptional: (gate: number) => boolean,
+): boolean {
+  const pre = STAGE_PREREQUISITES[keyOf(stage, part)];
+  if (pre === undefined) throw new TypeError(`Giai đoạn không có phần này: ${stage} ${part}`);
+  return pre.every(isSignedOrOptional);
+}
+
+/** Phần đang mở của giai đoạn: giai đoạn 6 là `execution` khi phần thực hiện đã mở. */
+export function stagePart(stage: number, isSignedOrOptional: (gate: number) => boolean): GatePart {
+  if (stage !== 6) return 'whole';
+  return stageOpen(6, 'execution', isSignedOrOptional) ? 'execution' : 'design';
+}
+
+/** Chuỗi phía trước của cổng `g`: bao đóng của quan hệ "đứng ngay trước" (FR-CHG-06). */
+export function upstreamGates(gate: number): number[] {
+  const direct = (g: number) => [
+    ...new Set(
+      Object.entries(STAGE_PREREQUISITES)
+        .filter(([k]) => Number(k.split('.')[0]) === g)
+        .flatMap(([, v]) => v),
+    ),
+  ];
+  const seen = new Set<number>();
+  const stack = direct(gate);
+  while (stack.length > 0) {
+    const g = stack.pop() ?? 0;
+    if (seen.has(g)) continue;
+    seen.add(g);
+    stack.push(...direct(g));
+  }
+  return [...seen].sort((a, b) => a - b);
+}
+
+/** Trạng thái của 8 cổng theo thứ tự số cổng; cổng sau chỉ phụ thuộc cổng số nhỏ hơn. */
+export function gateStates(inputs: readonly GateInputs[]): GateState[] {
+  const byGate = new Map(inputs.map((i) => [i.gate, i]));
+  const statuses = new Map<number, GateStatus>();
+  const ok_ = (g: number) => {
+    const i = byGate.get(g);
+    const st = statuses.get(g);
+    return i !== undefined && st !== undefined && signedOrOptional(i, st);
+  };
+  const out: GateState[] = [];
+  for (const i of [...inputs].sort((a, b) => a.gate - b.gate)) {
+    // Giai đoạn 6 mở khi phần thiết kế mở.
+    const open = stageOpen(i.gate, i.gate === 6 ? 'design' : 'whole', ok_);
+    const status = gateStatus(i, open);
+    statuses.set(i.gate, status);
+    const last = sub(i);
+    const reopenedBy = openCrs(i).map((c) => c.code);
+    const missing = last && status === 'awaiting_sign' ? missingSignRoles(i, last.seq) : [];
+    out.push({
+      gate: i.gate,
+      status,
+      ...(last ? { lastSubmission: last.seq } : {}),
+      ...(missing.length > 0 ? { missingSignRoles: missing } : {}),
+      ...(reopenedBy.length > 0 ? { reopenedBy } : {}),
+      part: stagePart(i.gate, ok_),
+    });
+  }
+  return out;
+}
+
+const INPUTS = new Map<string, readonly GateInputs[]>();
+const INPUTS_LIMIT = 200;
+
+/**
+ * Dữ liệu vào của 8 cổng tại `commitRef`. Cấu hình cổng lấy từ `project`; CR đang hiệu lực do CMP-10
+ * truyền vào (trước TSK-070 là danh sách rỗng).
+ */
+export async function readGateInputs(
+  repo: Repo,
+  commitRef: string,
+  project: Pick<Project, 'gates'>,
+  activeCrs: readonly ActiveCr[] = [],
+): Promise<Result<readonly GateInputs[]>> {
+  const resolved = await resolveCommit({ repo, commit: commitRef });
+  if (!resolved.ok) return resolved;
+  const commit = resolved.value;
+  const key = `${repo.root}\0${commit}`;
+  let base = INPUTS.get(key);
+  if (base === undefined) {
+    const list: GateInputs[] = [];
+    for (let g = 1; g <= GATE_COUNT; g += 1) {
+      const [records, content] = await Promise.all([
+        readGateRecords(repo, commit, g),
+        contentCommitOf(repo, commit, g),
+      ]);
+      if (!records.ok) return records;
+      if (!content.ok) return content;
+      list.push({ gate: g, records: records.value, contentCommit: content.value });
+    }
+    if (INPUTS.size >= INPUTS_LIMIT) INPUTS.clear();
+    INPUTS.set(key, list);
+    base = list;
+  }
+  return ok(
+    base.map((i) => {
+      const config = project.gates.find((c) => c.gate === i.gate);
+      return { ...i, ...(config ? { config } : {}), activeCrs };
+    }),
+  );
+}

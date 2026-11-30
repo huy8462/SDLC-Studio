@@ -1,0 +1,96 @@
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+
+import { createFixtureRepo, fixtureFiles } from '../trace/fixture-repo.js';
+import type { TempRepo } from '../git/temp-repo.js';
+import { gatePaths } from './model.js';
+import { C1, C2, inputs, nth, ROLES, signoff, submission } from './sample-records.js';
+import { readGateInputs } from './stage-open.js';
+import { fullySigned, missingSignRoles, signoffValidity } from './state.js';
+import { writeGateRecords } from './store.js';
+
+const AUTHOR = { name: 'Huy', email: 'huy@example.invalid' };
+describe('đủ chữ ký và hiệu lực hồ sơ ký (TSK-043; BR-COR-26, BR-COR-04)', () => {
+  it('đủ chữ ký khi mỗi vai trò có hồ sơ cùng commit với lần nộp; một người hai vai trò ký hai hồ sơ', () => {
+    const one = inputs(
+      { submissions: [submission(1, C1)], signoffs: [signoff(1, C1, nth(ROLES, 0))] },
+      C1,
+    );
+    expect(fullySigned(one, 1)).toBe(false);
+    expect(missingSignRoles(one, 1)).toEqual(['Kiến trúc sư']);
+    const wrongCommit = inputs(
+      {
+        submissions: [submission(1, C1)],
+        signoffs: ROLES.map((r, k) => signoff(1, k === 0 ? C1 : C2, r)),
+      },
+      C1,
+    );
+    expect(fullySigned(wrongCommit, 1)).toBe(false);
+    const both = inputs(
+      { submissions: [submission(1, C1)], signoffs: ROLES.map((r) => signoff(1, C1, r)) },
+      C1,
+    );
+    expect(fullySigned(both, 1)).toBe(true);
+    expect(fullySigned(both, 2)).toBe(false);
+    expect(fullySigned({ ...both, config: { gate: 2, required: false, signRoles: [] } }, 1)).toBe(
+      false,
+    );
+  });
+
+  it('hồ sơ ký có hiệu lực, hết hiệu lực khi nội dung đổi, bị thay thế khi lần nộp mới đủ chữ ký', () => {
+    const subs = [submission(1, C1), submission(2, C2)];
+    const first = ROLES.map((r) => signoff(1, C1, r));
+    const atC1 = inputs({ submissions: subs.slice(0, 1), signoffs: first }, C1);
+    expect(signoffValidity(atC1, nth(first, 0))).toBe('valid');
+    expect(signoffValidity({ ...atC1, contentCommit: C2 }, nth(first, 0))).toBe('invalid');
+    const second = ROLES.map((r) => signoff(2, C2, r));
+    const atC2 = inputs({ submissions: subs, signoffs: [...first, ...second] }, C2);
+    expect(signoffValidity(atC2, nth(first, 0))).toBe('superseded');
+    expect(signoffValidity(atC2, nth(second, 1))).toBe('valid');
+    // Lần nộp mới chưa đủ chữ ký thì hồ sơ cũ chỉ hết hiệu lực.
+    const half = inputs({ submissions: subs, signoffs: [...first, nth(second, 0)] }, C2);
+    expect(signoffValidity(half, nth(first, 0))).toBe('invalid');
+  });
+});
+
+describe('commit nội dung trên repo thật (TSK-043)', () => {
+  let t: TempRepo & { readonly head: string };
+  beforeEach(async () => {
+    t = await createFixtureRepo('clean');
+  });
+  afterEach(() => t.dispose());
+
+  const project = { gates: [{ gate: 2, required: true, signRoles: ['Chủ sản phẩm'] }] };
+
+  it('commit chỉ thêm hồ sơ ký không làm chữ ký hết hiệu lực; sửa tệp nguồn thì hết hiệu lực', async () => {
+    const sign = signoff(1, t.head, 'Chủ sản phẩm');
+    await writeGateRecords(t.repo, {
+      records: [
+        { path: gatePaths.submission(2, 1), value: submission(1, t.head) },
+        { path: gatePaths.review(2, 1), value: { runId: 'r1', flags: [] } },
+        { path: gatePaths.signoff(2, 1, 'Chủ sản phẩm'), value: sign },
+      ],
+      message: 'Nộp và ký',
+      action: 'gate.sign',
+      author: AUTHOR,
+    });
+    const after = await readGateInputs(t.repo, 'HEAD', project);
+    if (!after.ok) throw new Error(after.error.code);
+    const g2 = nth(after.value, 1);
+    expect(g2.contentCommit).toBe(t.head);
+    expect(g2.records.signoffs).toHaveLength(1);
+    expect(signoffValidity(g2, sign)).toBe('valid');
+    // Tệp của giai đoạn khác đổi: cổng 2 không bị ảnh hưởng.
+    const brd = 'docs/BRD/brd-01.vi.md';
+    await t.write({ [brd]: `${fixtureFiles('clean')[brd]}\nThêm.\n` });
+    const other = await readGateInputs(t.repo, 'HEAD', project);
+    expect(other.ok && signoffValidity(nth(other.value, 1), sign)).toBe('valid');
+    const srs = 'docs/SRS/srs-01.vi.md';
+    await t.write({ [srs]: `${fixtureFiles('clean')[srs]}\nThêm.\n` });
+    const edited = await readGateInputs(t.repo, 'HEAD', project);
+    if (!edited.ok) throw new Error(edited.error.code);
+    expect(nth(edited.value, 1).contentCommit).not.toBe(t.head);
+    expect(signoffValidity(nth(edited.value, 1), sign)).toBe('invalid');
+    expect(nth(edited.value, 1).config?.signRoles).toEqual(['Chủ sản phẩm']);
+    expect(nth(edited.value, 0).config).toBeUndefined();
+  });
+});
