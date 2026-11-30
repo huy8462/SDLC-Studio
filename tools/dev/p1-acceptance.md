@@ -61,5 +61,5 @@ Máy Windows Server 2022 của chủ sản phẩm, Node.js 24.22, git hệ thố
 | Cổng 1 trên web | Nộp, review, xử lý cờ, ký | Đạt: review 96 giây, 4 cờ, Đã ký |
 | Cổng 2 trên web | Nộp, review, xử lý cờ, ký | Lần 2: nộp đạt CHK, review lỗi SYS-01 (lỗi 58 của CR-013). Lần 3 sau bản sửa: review 532 giây, 81 cờ (39 CHK-S2-09, 41 CHK-S2-10, 1 CHK-COR-10); ký đủ Đơn vị nghiệp vụ và Trưởng nhóm BA; cổng 2 Đã ký, cổng 3 Đang soạn |
 | `sdlc eval` | Bộ đề đi kèm | Đạt như trên máy đám mây (tác động CR 8/8, 100,0 %) |
-| NFR-09 | `node tools/dev/bench-trace.mjs` | Tổng quan 301 ms, SRS-00 861 ms, DDD-00 1.826 ms; P95 thao tác 1,66; 0,77; 7,51 giây |
+| NFR-09, NFR-10 | `E2E_PERF=1` `perf.spec.ts` (Chromium, 20 lần mỗi trang); `node tools/dev/bench-trace.mjs` (5.000 mã, 10 lần) | Mở trang, P95 (ngưỡng 2 giây): tổng quan 301 ms, SRS-00 861 ms, DDD-00 1.826 ms (sát ngưỡng). Truy vết, P95: dựng lại 1,66 giây (ngưỡng 10), sau một lần lưu 0,77 giây (ngưỡng 2), cả lệnh `sdlc check` 7,51 giây (ngưỡng 30). Đạt |
 | Xuất DOCX | Mở bản xuất trong Word | Đúng bố cục, có nhãn "Bản nháp" |
