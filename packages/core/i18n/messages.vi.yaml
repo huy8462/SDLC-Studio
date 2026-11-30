@@ -3,7 +3,7 @@
 # đuôi bắt đầu bằng ", kèm"; dữ liệu đi kèm nằm ở `details` của thân lỗi. Test so với SRS-00.
 # Mã SYS: thông báo do người soạn đề xuất cho 8 mã kỹ thuật ở mục 4.2 của DDD tổng quan.
 # Ô {tên} được điền bằng tham số cùng tên của lỗi.
-# Pha 0 có các nhóm PRJ, DOC, TRC, AIC; Pha 1 thêm GAT; nhóm của pha sau thêm vào khi làm pha đó.
+# Pha 0 có các nhóm PRJ, DOC, TRC, AIC; Pha 1 thêm GAT, PUB, CHG; nhóm của pha sau thêm vào khi làm pha đó.
 
 ERR-PRJ-01: Mã dự án đã được dùng
 ERR-PRJ-02: Thư mục không phải là một repo git
@@ -24,6 +24,9 @@ ERR-GAT-06: Có cổng phía trước đang mở lại
 ERR-GAT-07: Tài liệu đã thay đổi sau khi nộp
 ERR-PUB-01: Chưa có template cho định dạng này
 ERR-PUB-02: Xuất bản không thành công
+ERR-CHG-01: Cần chọn ít nhất một mã hợp lệ
+ERR-CHG-02: Cần nhập lý do
+ERR-CHG-03: Cần nhập lý do từ chối
 ERR-TRC-01: Không đọc được tệp nguồn
 ERR-AIC-01: Chưa cấu hình kết nối Claude
 ERR-AIC-02: Không xác thực được với Claude

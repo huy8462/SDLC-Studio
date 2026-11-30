@@ -4,6 +4,7 @@
  * `stageOpen` và `gateStates` là hàm thuần. `readGateInputs` đọc hồ sơ cổng và `contentCommit(g)`
  * của mọi cổng tại một commit, giữ kết quả theo mã commit đầy đủ vì hồ sơ không đổi sau khi ghi.
  */
+import { effectiveImpact, readCrs, type CrRecord } from '../change/index.js';
 import type { Repo } from '../git/index.js';
 import { ok, type Result } from '../kernel/index.js';
 import { GATE_COUNT, type Project } from '../project/model.js';
@@ -104,18 +105,37 @@ export function gateStates(inputs: readonly GateInputs[]): GateState[] {
   return out;
 }
 
-const INPUTS = new Map<string, readonly GateInputs[]>();
+const INPUTS = new Map<string, { list: readonly GateInputs[]; crs: readonly ActiveCr[] }>();
 const INPUTS_LIMIT = 200;
 
 /**
- * Dữ liệu vào của 8 cổng tại `commitRef`. Cấu hình cổng lấy từ `project`; CR đang hiệu lực do CMP-10
- * truyền vào (trước TSK-070 là danh sách rỗng).
+ * CR đã duyệt (Đã duyệt, Đang thực hiện hoặc Đã đóng) dưới dạng bộ máy cổng cần; `openCrs(g)` tự bỏ
+ * cổng đã được ký lại sau lúc duyệt, nên CR Đã đóng không còn mở lại cổng nào (TSK-070).
+ */
+export function activeCrsOf(records: readonly CrRecord[]): ActiveCr[] {
+  return records.flatMap((cr) =>
+    cr.decision?.approved === true
+      ? [
+          {
+            code: cr.code,
+            approvedAt: cr.decision.at,
+            reopenedGates: [...(cr.decision.reopenedGates ?? [])],
+            impactDocs: [...new Set(effectiveImpact(cr.impact).map((l) => l.docId))],
+          },
+        ]
+      : [],
+  );
+}
+
+/**
+ * Dữ liệu vào của 8 cổng tại `commitRef`. Cấu hình cổng lấy từ `project`. CR đang hiệu lực đọc từ
+ * `.sdlc/cr` tại cùng commit; nơi gọi truyền `activeCrs` khi cần thay (kiểm thử).
  */
 export async function readGateInputs(
   repo: Repo,
   commitRef: string,
   project: Pick<Project, 'gates'>,
-  activeCrs: readonly ActiveCr[] = [],
+  activeCrs?: readonly ActiveCr[],
 ): Promise<Result<readonly GateInputs[]>> {
   const resolved = await resolveCommit({ repo, commit: commitRef });
   if (!resolved.ok) return resolved;
@@ -123,6 +143,8 @@ export async function readGateInputs(
   const key = `${repo.root}\0${commit}`;
   let base = INPUTS.get(key);
   if (base === undefined) {
+    const crs = await readCrs(repo, commit);
+    if (!crs.ok) return crs;
     const list: GateInputs[] = [];
     for (let g = 1; g <= GATE_COUNT; g += 1) {
       const [records, content] = await Promise.all([
@@ -133,14 +155,15 @@ export async function readGateInputs(
       if (!content.ok) return content;
       list.push({ gate: g, records: records.value, contentCommit: content.value });
     }
+    base = { list, crs: activeCrsOf(crs.value.map((c) => c.record)) };
     if (INPUTS.size >= INPUTS_LIMIT) INPUTS.clear();
-    INPUTS.set(key, list);
-    base = list;
+    INPUTS.set(key, base);
   }
+  const crs = activeCrs ?? base.crs;
   return ok(
-    base.map((i) => {
+    base.list.map((i) => {
       const config = project.gates.find((c) => c.gate === i.gate);
-      return { ...i, ...(config ? { config } : {}), activeCrs };
+      return { ...i, ...(config ? { config } : {}), activeCrs: crs };
     }),
   );
 }

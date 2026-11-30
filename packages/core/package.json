@@ -29,6 +29,11 @@
       "types": "./dist/browser/index.d.ts",
       "default": "./dist/browser/index.js"
     },
+    "./change": {
+      "sdlc-source": "./change/index.ts",
+      "types": "./dist/change/index.d.ts",
+      "default": "./dist/change/index.js"
+    },
     "./claude": {
       "sdlc-source": "./claude/index.ts",
       "types": "./dist/claude/index.d.ts",

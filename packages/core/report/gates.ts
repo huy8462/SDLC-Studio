@@ -95,7 +95,7 @@ function row(inputs: readonly GateInputs[], gate?: number): GateReportRow {
 export async function gateReport(
   repo: Repo,
   project: Pick<Project, 'gates'>,
-  activeCrs: readonly ActiveCr[] = [],
+  activeCrs?: readonly ActiveCr[],
   commit = 'HEAD',
 ): Promise<Result<{ rows: GateReportRow[] }>> {
   const inputs = await readGateInputs(repo, commit, project, activeCrs);

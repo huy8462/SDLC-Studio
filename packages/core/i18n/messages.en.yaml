@@ -21,6 +21,9 @@ ERR-GAT-06: An earlier gate is reopened
 ERR-GAT-07: The document changed after submission
 ERR-PUB-01: There is no template for this format yet
 ERR-PUB-02: Publishing failed
+ERR-CHG-01: Select at least one valid code
+ERR-CHG-02: A reason is required
+ERR-CHG-03: A reason for rejecting is required
 ERR-TRC-01: Could not read the source file
 ERR-AIC-01: Claude connection not configured
 ERR-AIC-02: Could not authenticate with Claude

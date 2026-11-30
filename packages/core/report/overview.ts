@@ -26,7 +26,7 @@ export async function getProjectOverview(
   repo: Repo,
   project: Project,
   options: BuildOptions = {},
-  activeCrs: readonly ActiveCr[] = [],
+  activeCrs?: readonly ActiveCr[],
 ): Promise<Result<ProjectOverview>> {
   const report = await checkTrace({ repo, commit: 'HEAD' }, options);
   if (!report.ok) return report;

@@ -63,7 +63,7 @@ export interface GateView {
 export async function gateView(
   repo: Repo,
   project: Project,
-  activeCrs: readonly ActiveCr[] = [],
+  activeCrs?: readonly ActiveCr[],
   commit = 'HEAD',
 ): Promise<Result<GateView>> {
   const inputs = await readGateInputs(repo, commit, project, activeCrs);
