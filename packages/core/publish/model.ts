@@ -6,7 +6,7 @@
  * khác) bị bỏ. Chữ trong khối là dãy `Run` có định dạng phẳng (đậm, nghiêng, mã, liên kết) để bộ
  * sinh HTML và DOCX dùng chung.
  */
-import type { Content, Parent, PhrasingContent, Root, RootContent } from 'mdast';
+import type { Content, Parent, PhrasingContent, Root, RootContent, TableCell } from 'mdast';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
@@ -61,7 +61,8 @@ export interface PubDoc {
   readonly blocks: readonly PubBlock[];
 }
 
-const markdown = unified().use(remarkParse).use(remarkGfm);
+/** Bộ đọc Markdown dùng chung của trình xuất bản (GFM). */
+export const markdown = unified().use(remarkParse).use(remarkGfm);
 
 /** Phần thân sau khối YAML đầu tệp. */
 export function bodyOf(source: string): string {
@@ -122,6 +123,10 @@ function runsOf(nodes: readonly (PhrasingContent | Content)[], fmt: Format = {})
     return acc;
   }, []);
 }
+
+/** Chữ có định dạng của từng ô một dòng bảng. */
+export const runsOfCells = (cells: readonly TableCell[]): Run[][] =>
+  cells.map((c) => runsOf(c.children));
 
 /** Chữ thuần của dãy `Run`. */
 export const plainText = (runs: readonly Run[]): string => runs.map((r) => r.text).join('');
