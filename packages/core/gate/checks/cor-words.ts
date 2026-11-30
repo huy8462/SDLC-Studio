@@ -39,29 +39,69 @@ function requirementLines(d: DocumentFile): Map<number, string> {
   return out;
 }
 
-function vague(snap: GateSnapshot, ctx: CheckContext): Violation[] {
-  const out: Violation[] = [];
-  for (const d of snap.docs) {
-    const words = ctx.domain.vagueWords?.[d.meta.language] ?? [];
-    if (words.length === 0) continue;
-    const lines = (snap.texts.get(d.path) ?? '').split('\n');
-    const patterns = words.map((w) => ({ ...w, re: wordPattern(w.word) }));
-    for (const [line, code] of requirementLines(d)) {
-      const text = lines[line - 1] ?? '';
-      for (const w of patterns) {
-        if (text.match(w.re) === null) continue;
-        out.push({
-          kind: 'rule',
-          check: 'CHK-COR-09',
-          docId: d.meta.id,
-          code,
-          line,
-          message: `Từ mơ hồ "${w.word}"${w.hint ? `; gợi ý: ${w.hint}` : ''}`,
-        });
-      }
+/** Vị trí từ mơ hồ (`VagueWordHit` của DDD-02). */
+export interface VagueHit {
+  readonly word: string;
+  readonly docId: string;
+  readonly code?: string;
+  readonly line: number;
+  readonly suggestion?: string;
+}
+
+/**
+ * Phần phát biểu của một dòng để quét từ mơ hồ (BR-S2-23): bỏ phần trong dấu ngoặc kép và phần sau
+ * nhãn "Trích BRD:" (trích dẫn nguyên văn BRD).
+ */
+export function statementPart(line: string): string {
+  const cut = /(?:Trích BRD|BRD quote)\s*:/iu.exec(line);
+  const head = cut ? line.slice(0, cut.index) : line;
+  return head.replace(/"[^"\n]*"|“[^”\n]*”/gu, ' ');
+}
+
+/**
+ * `scanVagueWords` (mục 5.3 của DDD-02): từ của danh mục trong phần phát biểu của vùng khai báo FR,
+ * BR, NFR của tài liệu `d`. Bảng thuật ngữ và bảng danh mục từ không nằm trong vùng đó.
+ */
+export function scanVagueWords(
+  d: DocumentFile,
+  text: string,
+  words: readonly { readonly word: string; readonly hint?: string }[],
+): VagueHit[] {
+  if (words.length === 0) return [];
+  const lines = text.split('\n');
+  const patterns = words.map((w) => ({ ...w, re: wordPattern(w.word) }));
+  const out: VagueHit[] = [];
+  for (const [line, code] of requirementLines(d)) {
+    const part = statementPart(lines[line - 1] ?? '');
+    for (const w of patterns) {
+      if (part.match(w.re) === null) continue;
+      out.push({
+        word: w.word,
+        docId: d.meta.id,
+        code,
+        line,
+        ...(w.hint ? { suggestion: w.hint } : {}),
+      });
     }
   }
   return out;
+}
+
+function vague(snap: GateSnapshot, ctx: CheckContext): Violation[] {
+  return snap.docs.flatMap((d) =>
+    scanVagueWords(
+      d,
+      snap.texts.get(d.path) ?? '',
+      ctx.domain.vagueWords?.[d.meta.language] ?? [],
+    ).map((h): Violation => ({
+      kind: 'rule',
+      check: 'CHK-COR-09',
+      docId: h.docId,
+      ...(h.code ? { code: h.code } : {}),
+      line: h.line,
+      message: `Từ mơ hồ "${h.word}"${h.suggestion ? `; gợi ý: ${h.suggestion}` : ''}`,
+    })),
+  );
 }
 
 function avoided(snap: GateSnapshot, ctx: CheckContext): Violation[] {

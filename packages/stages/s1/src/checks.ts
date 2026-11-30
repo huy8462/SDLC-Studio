@@ -100,7 +100,7 @@ const COL = {
   phase: /^(pha|phase)$/i,
 };
 
-const PRIORITIES = ['bắt buộc', 'nên có', 'có thể có', 'must', 'should', 'could'];
+const PRIORITIES = ['bắt buộc', 'nên có', 'tùy chọn', 'must', 'should', 'could'];
 
 /** Số liệu được tham chiếu trong `docs(1)`, kèm vị trí đầu tiên. */
 function referencedPoints(snap: GateSnapshot): Map<number, { file: DocumentFile; line: number }> {

@@ -141,7 +141,7 @@ describe('đọc văn bản giai đoạn 1', () => {
       '| Mã | Yêu cầu | Cha | Ưu tiên | Pha |',
       '|---|---|---|---|---|',
       '| BRQ-01 | Có cha | BRQ-00 | Bắt buộc | 1 |',
-      '| BRQ-02 | Thiếu | | Tùy chọn | 1 (BRD) |',
+      '| BRQ-02 | Thiếu | | Cao | 1 (BRD) |',
     ].join('\n');
     expect(declaredTables(src, 'BO')[0]?.rows).toHaveLength(2);
     expect(boRows('BRD-00', src).map((r) => r.missing)).toEqual([[], ['metric', 'threshold']]);

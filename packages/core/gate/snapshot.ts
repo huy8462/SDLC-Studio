@@ -29,7 +29,10 @@ export interface GateSnapshot {
   readonly files: readonly DocumentFile[];
   /** `docs(g)`: tệp nguồn của các loại tài liệu thuộc giai đoạn `g`, cả hai ngôn ngữ. */
   readonly docs: readonly DocumentFile[];
-  /** Văn bản của từng tệp trong `docs`, theo đường dẫn. */
+  /**
+   * Văn bản theo đường dẫn của từng tệp trong `docs` và của tài liệu đầu vào (tệp nguồn của các giai
+   * đoạn mà cổng `g` cần Đã ký, `STAGE_PREREQUISITES`), ví dụ bảng BRQ cho CHK-S2-01.
+   */
   readonly texts: ReadonlyMap<string, string>;
   /** Tệp `_data/*.yaml` của các loại tài liệu (mọi giai đoạn) đã đọc YAML, theo đường dẫn. */
   readonly data: ReadonlyMap<string, unknown>;
@@ -37,6 +40,25 @@ export interface GateSnapshot {
   readonly contentCommit: string;
   /** Kết quả thu thập của giai đoạn `g`, theo loại. */
   readonly collected: ReadonlyMap<string, Collected>;
+}
+
+/** Điều kiện mở của từng giai đoạn: các cổng phải `signedOrOptional` (bảng ở mục 4.7). */
+export const STAGE_PREREQUISITES: Readonly<Record<string, readonly number[]>> = {
+  '1': [],
+  '2': [1],
+  '3': [2],
+  '4': [2],
+  '5': [3, 4],
+  '6.design': [2],
+  '6.execution': [5],
+  '7': [6],
+  '8': [6],
+};
+
+/** Giai đoạn có tài liệu là đầu vào của cổng `gate` (mọi phần của giai đoạn 6). */
+export function inputStages(gate: number): number[] {
+  const keys = Object.keys(STAGE_PREREQUISITES).filter((k) => k.split('.')[0] === String(gate));
+  return [...new Set(keys.flatMap((k) => STAGE_PREREQUISITES[k] ?? []))].filter((s) => s !== gate);
 }
 
 /** Thư mục tài liệu của giai đoạn `stage`. */
@@ -78,6 +100,8 @@ export async function buildGateSnapshot(
   if (!files.ok) return files;
   const dirs = stageDirs(gate);
   const docs = files.value.filter((f) => dirs.some((d) => f.path.startsWith(`${d}/`)));
+  const inputDirs = inputStages(gate).flatMap(stageDirs);
+  const inputs = files.value.filter((f) => inputDirs.some((d) => f.path.startsWith(`${d}/`)));
   const listed = await listFiles(repo, commit, ['docs', `.sdlc/stages/S${gate}/collected`]);
   if (!listed.ok) return listed;
   const dataFiles = listed.value.filter((e) => /^docs\/[^/]+\/_data\/[^/]+\.yaml$/.test(e.path));
@@ -86,10 +110,13 @@ export async function buildGateSnapshot(
     ...docs.map((d) => d.blobHash),
     ...dataFiles.map((e) => e.blobHash),
     ...collectedFiles.map((e) => e.blobHash),
+    ...inputs.map((d) => d.blobHash),
   ]);
   if (!blobs.ok) return blobs;
   const text = (i: number) => Buffer.from(blobs.value[i] ?? []).toString('utf8');
   const texts = new Map(docs.map((d, i) => [d.path, text(i)]));
+  const inputBase = docs.length + dataFiles.length + collectedFiles.length;
+  for (const [j, d] of inputs.entries()) texts.set(d.path, text(inputBase + j));
   const data = new Map<string, unknown>();
   for (const [j, e] of dataFiles.entries()) {
     const v = parseYamlValue(text(docs.length + j), e.path);

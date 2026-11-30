@@ -32,6 +32,10 @@ ERR-S1-02: Còn câu hỏi chưa trả lời
 ERR-S1-03: BRD đã ký; cần có yêu cầu thay đổi
 ERR-S1-04: Tệp không hợp lệ
 ERR-S1-05: Chưa hoàn tất rà soát báo cáo thị trường
+ERR-S2-01: Cần duyệt danh sách chức năng trước
+ERR-S2-02: Ví dụ số chưa đủ thông tin để tính lại
+ERR-S2-03: Một số thay đổi ngoài phạm vi đã bị loại
+ERR-S2-04: Không vẽ được sơ đồ
 ERR-TRC-01: Không đọc được tệp nguồn
 ERR-AIC-01: Chưa cấu hình kết nối Claude
 ERR-AIC-02: Không xác thực được với Claude

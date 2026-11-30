@@ -105,10 +105,14 @@ describe('sdlc gate, sdlc collect (API-04, FR-GAT-15; TSK-049)', () => {
     };
     expect(Object.keys(json)).toEqual(['commit', 'checks', 'gate', 'result']);
     expect(json).toMatchObject({ gate: 2, commit: clean.head, result: 'fail' });
-    expect(json.checks.map((c) => c.check)).toHaveLength(10);
+    // 10 CHK-COR loại Chặn, Thống kê và 9 CHK-S2 loại Chặn, Thống kê (TSK-083).
+    expect(json.checks.map((c) => c.check)).toHaveLength(19);
     expect(json.checks.filter((c) => c.outcome === 'fail').map((c) => c.check)).toEqual([
       'CHK-COR-06',
       'CHK-COR-08',
+      // Bộ mẫu `clean` dành cho kiểm tra truy vết: bảng FR không có cột BRQ nguồn, BR không có nhãn.
+      'CHK-S2-02',
+      'CHK-S2-06',
     ]);
     const again = await sdlc('gate', '2', clean.repo.root, '--format', 'json');
     expect(again.out).toBe(run.out);

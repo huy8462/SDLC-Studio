@@ -73,7 +73,7 @@ ${f.outScope ?? '- Tự xây mô hình AI.'}
 |---|---|---|---|---|
 | BRQ-COR-01 | Hệ mã thống nhất | BO-01 | Bắt buộc | 0 |
 | BRQ-COR-02 | Tài liệu theo template | BO-02 | Nên có | ${f.phase ?? '1'} |
-| BRQ-COR-03 | Xuất tài liệu | ${f.brq3Bo ?? 'BO-01, BO-02'} | Có thể có | 1 |
+| BRQ-COR-03 | Xuất tài liệu | ${f.brq3Bo ?? 'BO-01, BO-02'} | Tùy chọn | 1 |
 `;
 }
 

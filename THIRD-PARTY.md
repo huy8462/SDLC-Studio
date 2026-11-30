@@ -2,7 +2,7 @@
 
 Tệp sinh tự động bằng `npm run licenses` từ `package-lock.json`; không sửa tay. Chính sách giấy phép theo ADR-022: thư viện liên kết vào sản phẩm chỉ mang MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0, CC0-1.0, Unlicense, BlueOak-1.0.0, 0BSD. SDLC Studio phát hành theo Apache-2.0 (tệp `LICENSE`).
 
-Tổng: 732 thư viện (365 liên kết vào sản phẩm, 367 công cụ phát triển). Theo giấy phép: MIT: 606; ISC: 52; Apache-2.0: 25; BSD-3-Clause: 15; MPL-2.0: 14; BSD-2-Clause: 9; BlueOak-1.0.0: 6; (MIT OR CC0-1.0): 1; (MPL-2.0 OR Apache-2.0): 1; 0BSD: 1; Python-2.0: 1; Unlicense: 1.
+Tổng: 732 thư viện (366 liên kết vào sản phẩm, 366 công cụ phát triển). Theo giấy phép: MIT: 606; ISC: 52; Apache-2.0: 25; BSD-3-Clause: 15; MPL-2.0: 14; BSD-2-Clause: 9; BlueOak-1.0.0: 6; (MIT OR CC0-1.0): 1; (MPL-2.0 OR Apache-2.0): 1; 0BSD: 1; Python-2.0: 1; Unlicense: 1.
 
 ## 1. Thư viện liên kết vào sản phẩm
 
@@ -166,6 +166,7 @@ Tổng: 732 thư viện (365 liên kết vào sản phẩm, 367 công cụ phát
 | dagre-d3-es | 7.0.14 | MIT |
 | dayjs | 1.11.23 | MIT |
 | debug | 4.4.3 | MIT |
+| decimal.js | 10.6.0 | MIT |
 | decode-named-character-reference | 1.3.0 | MIT |
 | delaunator | 5.1.0 | ISC |
 | depd | 2.0.0 | MIT |
@@ -508,7 +509,6 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | data-view-byte-length | 1.0.2 | MIT |
 | data-view-byte-offset | 1.0.1 | MIT |
 | debug | 3.2.7 | MIT |
-| decimal.js | 10.6.0 | MIT |
 | deep-is | 0.1.4 | MIT |
 | define-data-property | 1.1.4 | MIT |
 | define-properties | 1.2.1 | MIT |

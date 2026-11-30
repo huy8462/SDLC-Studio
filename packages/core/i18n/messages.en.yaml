@@ -29,6 +29,10 @@ ERR-S1-02: Some clarifying questions are unanswered
 ERR-S1-03: The BRD is signed; a change request is required
 ERR-S1-04: The file is not valid
 ERR-S1-05: The market report review is not complete
+ERR-S2-01: The function list must be approved first
+ERR-S2-02: The numeric example lacks information to recompute
+ERR-S2-03: Some changes outside the allowed scope were discarded
+ERR-S2-04: The diagram could not be drawn
 ERR-TRC-01: Could not read the source file
 ERR-AIC-01: Claude connection not configured
 ERR-AIC-02: Could not authenticate with Claude

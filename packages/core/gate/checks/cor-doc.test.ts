@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { stringifyYaml } from '../../kernel/index.js';
 import { runCor, srs } from './cor-sample.js';
 import { domainDataFrom } from './domain.js';
-import { wordPattern } from './cor-words.js';
+import { statementPart, wordPattern } from './cor-words.js';
 
 describe('CHK-COR-06 đến 11 (TSK-044)', () => {
   it('CHK-COR-06: thiếu bản ngôn ngữ, lệch phiên bản, mã chỉ có ở một bản (BR-COR-08)', async () => {
@@ -76,6 +76,18 @@ describe('CHK-COR-06 đến 11 (TSK-044)', () => {
     expect('nhanhchóng'.match(wordPattern('nhanh'))).toBeNull();
     expect('A, B v.v. và'.match(wordPattern('v.v.'))).not.toBeNull();
     expect('AxvXv.'.match(wordPattern('v.v.'))).toBeNull();
+  });
+
+  it('CHK-COR-09 bỏ phần trong ngoặc kép và phần trích BRD (BR-S2-23)', async () => {
+    expect(statementPart('Hệ thống "phản hồi nhanh" ngay. Trích BRD: nhanh')).toBe(
+      'Hệ thống   ngay. ',
+    );
+    expect(statementPart('Ghi “nhanh” theo BRD')).toBe('Ghi   theo BRD');
+    const r = await runCor(
+      { 'docs/SRS/srs-01.vi.md': srs({ fr: 'Tạo dự án. Trích BRD: tạo nhanh' }) },
+      2,
+    );
+    expect(r.get('CHK-COR-09')?.outcome).toBe('pass');
   });
 
   it('CHK-COR-10: từ không dùng của bảng thuật ngữ là Gắn cờ, bỏ qua khối mã', async () => {

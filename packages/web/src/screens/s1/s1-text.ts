@@ -144,7 +144,7 @@ export const COLUMNS = {
   phase: /^(pha|phase)$/i,
 };
 
-const PRIORITIES = ['bắt buộc', 'nên có', 'có thể có', 'must', 'should', 'could'];
+const PRIORITIES = ['bắt buộc', 'nên có', 'tùy chọn', 'must', 'should', 'could'];
 
 const blank = (c: string | undefined) => {
   const t = (c ?? '').trim();

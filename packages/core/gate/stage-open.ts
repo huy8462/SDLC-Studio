@@ -11,7 +11,9 @@ import { ok, type Result } from '../kernel/index.js';
 import { GATE_COUNT, type Project } from '../project/model.js';
 import { resolveCommit } from '../trace/index.js';
 import type { GatePart, GateState, GateStatus } from './model.js';
-import { contentCommitOf } from './snapshot.js';
+import { contentCommitOf, STAGE_PREREQUISITES } from './snapshot.js';
+
+export { STAGE_PREREQUISITES };
 import {
   gateStatus,
   missingSignRoles,
@@ -22,19 +24,6 @@ import {
   type GateInputs,
 } from './state.js';
 import { readGateRecords } from './store.js';
-
-/** Điều kiện mở của từng giai đoạn: các cổng phải `signedOrOptional` (bảng ở mục 4.7). */
-export const STAGE_PREREQUISITES: Readonly<Record<string, readonly number[]>> = {
-  '1': [],
-  '2': [1],
-  '3': [2],
-  '4': [2],
-  '5': [3, 4],
-  '6.design': [2],
-  '6.execution': [5],
-  '7': [6],
-  '8': [6],
-};
 
 const keyOf = (stage: number, part: GatePart) =>
   part === 'whole' ? String(stage) : `${stage}.${part}`;

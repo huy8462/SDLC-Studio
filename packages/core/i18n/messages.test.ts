@@ -31,6 +31,7 @@ const placeholders = (s: string): string[] =>
 describe('bảng thông báo của mã lỗi', () => {
   const srs = srsMessages('SRS-00-loi-va-nen-tang-web.vi.md');
   const srs01 = srsMessages('SRS-01-nghien-cuu-thi-truong-va-brd.vi.md');
+  const srs02 = srsMessages('SRS-02-phan-tich-nghiep-vu-va-srs.vi.md');
   const vi = loadMessages('vi');
   const en = loadMessages('en');
 
@@ -55,10 +56,13 @@ describe('bảng thông báo của mã lỗi', () => {
     for (const code of phase0) expect(vi, code).toHaveProperty([code]);
   });
 
-  it('thông báo tiếng Việt của mã ERR trùng SRS-00, SRS-01 sau khi bỏ đuôi ", kèm …"', () => {
+  it('thông báo tiếng Việt của mã ERR trùng SRS-00, SRS-01, SRS-02 sau khi bỏ đuôi ", kèm …"', () => {
     for (const [code, msg] of Object.entries(vi)) {
       if (!code.startsWith('ERR-')) continue;
-      const expected = (srs.get(code) ?? srs01.get(code))?.replace(/, kèm .*$/, '');
+      const expected = (srs.get(code) ?? srs01.get(code) ?? srs02.get(code))?.replace(
+        /, kèm .*$/,
+        '',
+      );
       expect(msg, code).toBe(expected);
     }
   });
