@@ -5,6 +5,7 @@ import { Command } from 'commander';
 
 import { registerCheck } from './commands/check.js';
 import { registerEval } from './commands/eval.js';
+import { registerGate } from './commands/gate.js';
 import { registerDoctor } from './commands/doctor.js';
 import { registerMigrate } from './commands/migrate.js';
 import { registerServe } from './commands/serve.js';
@@ -43,6 +44,7 @@ export function createProgram(options: ProgramOptions = {}): Command {
     .description('SDLC Studio: chạy quy trình SDLC tám giai đoạn cùng Claude')
     .version(version, '-v, --version', 'In số phiên bản');
   registerCheck(program, io, exit);
+  registerGate(program, io, exit);
   registerMigrate(program, io, exit);
   registerEval(program, io, exit, version);
   registerDoctor(program, io, exit, options.doctorDeps);

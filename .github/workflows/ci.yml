@@ -41,6 +41,11 @@ jobs:
         run: npx --no-install sdlc --version
       - name: sdlc check trên dự án mẫu, tình huống đạt và không đạt (NFR-04)
         run: node tools/dev/check-sample.mjs
+      - name: sdlc gate 2 trên repo SDLC-Studio (FR-GAT-15)
+        # Chưa chặn CI: repo còn thiếu bản en, điểm mở ở _data/open-items.yaml và còn từ mơ hồ;
+        # bỏ continue-on-error khi TSK-089 đưa dự án mẫu qua cổng 2 (ghi chú CR-013).
+        continue-on-error: true
+        run: npx --no-install sdlc gate 2 .
 
   e2e:
     name: Kiểm thử giao diện (${{ matrix.os }})
