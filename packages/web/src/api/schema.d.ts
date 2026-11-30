@@ -2938,6 +2938,14 @@ export interface components {
             /** @description Ghi chú của người ký Ràng buộc: Tối đa 2.000 ký tự */
             note?: string;
         };
+        /** Hồ sơ ký kèm hiệu lực */
+        SignoffView: components["schemas"]["Signoff"] & {
+            /**
+             * @description Hiệu lực tính trên đầu nhánh (mục 4.4 của DDD-00; FR-GAT-14, FR-GAT-16)
+             * @enum {string}
+             */
+            validity: "valid" | "invalid" | "superseded";
+        };
         /** Bản ghi trả lại */
         ReturnRecord: {
             /** @description Cổng */
@@ -5844,7 +5852,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Signoff"][];
+                    "application/json": components["schemas"]["SignoffView"][];
                 };
             };
             403: components["responses"]["Forbidden"];

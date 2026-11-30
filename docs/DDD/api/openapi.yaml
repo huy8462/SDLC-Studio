@@ -2030,7 +2030,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Signoff'
+                  $ref: '#/components/schemas/SignoffView'
         '403':
           $ref: '#/components/responses/Forbidden'
   /api/v1/projects/{projectId}/exports:
@@ -8790,6 +8790,24 @@ components:
       - checks
       - flags
       - authorIsSigner
+    SignoffView:
+      title: Hồ sơ ký kèm hiệu lực
+      x-ddd: DDD-00
+      x-cmp: CMP-04
+      x-store: Giá trị tính
+      allOf:
+      - $ref: '#/components/schemas/Signoff'
+      - type: object
+        properties:
+          validity:
+            type: string
+            enum:
+            - valid
+            - invalid
+            - superseded
+            description: 'Hiệu lực tính trên đầu nhánh (mục 4.4 của DDD-00; FR-GAT-14, FR-GAT-16)'
+        required:
+        - validity
     ReturnRecord:
       type: object
       title: Bản ghi trả lại
