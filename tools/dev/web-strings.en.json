@@ -513,5 +513,8 @@
   "s2.quality.incompleteCount": "Cannot recompute {{n}}",
   "s2.quality.missing": "missing {{parts}}",
   "s2.quality.noVague": "No vague words in requirement statements.",
-  "s2.quality.noExamples": "The SRS has no numeric examples yet."
+  "s2.quality.noExamples": "The SRS has no numeric examples yet.",
+  "agentType.brd-review": "BRD review agent",
+  "agentType.scope": "Scope agent",
+  "agentType.rewrite": "Rewrite agent"
 }

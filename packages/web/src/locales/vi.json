@@ -630,7 +630,10 @@
     "review": "Tác tử review",
     "translate": "Tác tử dịch",
     "clarify": "Tác tử hỏi làm rõ",
-    "research": "Tác tử nghiên cứu thị trường"
+    "research": "Tác tử nghiên cứu thị trường",
+    "brd-review": "Tác tử đánh giá BRD",
+    "scope": "Tác tử phạm vi",
+    "rewrite": "Tác tử viết lại"
   },
   "workspace": {
     "title": "Không gian làm việc của giai đoạn",

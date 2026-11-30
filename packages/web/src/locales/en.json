@@ -630,7 +630,10 @@
     "review": "Review agent",
     "translate": "Translation agent",
     "clarify": "Clarifying agent",
-    "research": "Market research agent"
+    "research": "Market research agent",
+    "brd-review": "BRD review agent",
+    "scope": "Scope agent",
+    "rewrite": "Rewrite agent"
   },
   "workspace": {
     "title": "Stage workspace",

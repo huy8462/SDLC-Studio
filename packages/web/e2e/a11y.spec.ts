@@ -1,6 +1,6 @@
 /**
  * Kiểm axe-core trên 8 màn hình của Pha 0 (TSK-032 bước 2; NFR-17): SCR-01 đến 05, 07, 19, 20, cùng
- * các màn hình của Pha 1 khi làm xong (SCR-06, 08 đến 16, 18, 21 đến 23). Mỗi
+ * các màn hình của Pha 1 (SCR-06, 08 đến 16, 18, 21 đến 23, 25 đến 29, 31 đến 37). Mỗi
  * màn hình được tìm theo `data-scr` ở phần tử gốc, đợi hết trạng thái đang tải, rồi kiểm; không
  * được có vi phạm mức critical hoặc serious. Chạy trên máy chủ riêng để thấy SCR-01 trước khi thiết
  * lập lần đầu.
@@ -46,6 +46,22 @@ test('màn hình của Pha 0 và Pha 1 không có vi phạm axe mức critical, 
   await check(page, `${o}/p/A11Y/trace/matrix`, 'SCR-13');
   await check(page, `${o}/p/A11Y/trace/codes/FR-PRJ-01`, 'SCR-14');
   await check(page, `${o}/p/A11Y/stage/1`, 'SCR-06');
+  // Màn hình của gói giai đoạn 1 và 2 (TSK-088).
+  const s1 = { idea: 'SCR-25', clarify: 'SCR-26', market: 'SCR-27', objectives: 'SCR-28' };
+  for (const [path, scr] of Object.entries(s1))
+    await check(page, `${o}/p/A11Y/stage/1/${path}`, scr);
+  await check(page, `${o}/p/A11Y/stage/1/open-items`, 'SCR-29');
+  const s2 = {
+    'brd-review': 'SCR-31',
+    functions: 'SCR-32',
+    spec: 'SCR-33',
+    screens: 'SCR-34',
+    api: 'SCR-35',
+    diagrams: 'SCR-36',
+    quality: 'SCR-37',
+  };
+  for (const [path, scr] of Object.entries(s2))
+    await check(page, `${o}/p/A11Y/stage/2/${path}`, scr);
   await check(page, `${o}/p/A11Y/gate/1/checks`, 'SCR-10'); // trạng thái rỗng
   await api(page, studio, 'POST', '/projects/A11Y/gates/1/submissions', { documents: ['BRD-01'] });
   await check(page, `${o}/p/A11Y/gate/1/checks`, 'SCR-10');
