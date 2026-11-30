@@ -4,6 +4,7 @@
  * `approveSubmission`, `returnSubmission`, `listSignoffs`, `getGateReport`. Mỗi điểm cuối gọi đúng
  * một hàm của lõi; quyền và vai trò ký do lõi kiểm.
  */
+import { agentTypesOf, readRun } from '@sdlc-studio/core/agent';
 import type { FlagResolution, GatePart } from '@sdlc-studio/core/gate';
 import { err, ok, type Result } from '@sdlc-studio/core/kernel';
 import {
@@ -53,9 +54,22 @@ export const gateRoutes: RouteTable = {
     if (!p.ok) return p;
     const stage = parseGate(call.params['stage'], 'stage');
     if (!stage.ok) return stage;
-    return body200(
-      await getProjectStageWorkspace(call.ctx, p.value.opened, p.value.actor, stage.value),
+    const { registry, manager } = call.deps.agents;
+    const ws = await getProjectStageWorkspace(
+      call.ctx,
+      p.value.opened,
+      p.value.actor,
+      stage.value,
+      {
+        agentTypes: agentTypesOf(registry, stage.value),
+      },
     );
+    if (!ws.ok) return ws;
+    // Lần chạy đang chạy của giai đoạn (FR-AIC-06): bản ghi `running` ở đầu nhánh.
+    const active = manager.activeOn(p.value.opened.project.value.code, stage.value);
+    const run = active === undefined ? undefined : await readRun(p.value.opened.repo, active);
+    const activeRun = run?.ok ? run.value : undefined;
+    return ok({ body: { ...ws.value, ...(activeRun ? { activeRun } : {}) } });
   },
 
   listGates: async (call) => {

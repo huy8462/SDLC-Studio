@@ -6,6 +6,7 @@ import { gateRoutes } from './gates.js';
 import { documentReadRoutes } from './documents.js';
 import { documentWriteRoutes } from './documents-write.js';
 import { projectRoutes } from './projects.js';
+import { runRoutes } from './runs.js';
 import { sessionRoutes } from './session.js';
 import { traceRoutes } from './trace.js';
 
@@ -16,6 +17,7 @@ export const ROUTES: RouteTable = {
   ...documentWriteRoutes,
   ...traceRoutes,
   ...gateRoutes,
+  ...runRoutes,
   ...connectionRoutes,
   ...evalRoutes,
 };

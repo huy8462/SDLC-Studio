@@ -132,6 +132,11 @@ export class RunManager {
     return this.#runs.get(runId)?.done;
   }
 
+  /** Lần chạy còn bộ đệm trong bộ nhớ (đang chạy hoặc vừa kết thúc). */
+  has(runId: string): boolean {
+    return this.#runs.has(runId);
+  }
+
   isActive(runId: string): boolean {
     const live = this.#runs.get(runId);
     return live !== undefined && !live.ended;

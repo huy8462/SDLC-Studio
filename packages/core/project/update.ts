@@ -16,6 +16,7 @@ import {
   GATE_COUNT,
   RISK_LEVELS,
   type Actor,
+  type AgentModelConfig,
   type GateConfig,
   type Project,
   type ProjectParams,
@@ -224,5 +225,49 @@ export async function saveGateConfig(
     ['gates'],
     'project.gateConfig',
     `Sửa vai trò ký của các cổng, dự án ${current.code}`,
+  );
+}
+
+/**
+ * Chọn mô hình cho từng loại tác tử (`saveAgentModels`; FR-AIC-04). Mỗi mô hình phải thuộc
+ * `ClaudeConnection.models` (`models`), nếu không: ERR-AIC-04. Một cặp (giai đoạn, loại tác tử)
+ * chỉ có một dòng (SYS-02).
+ */
+export async function saveAgentModels(
+  ctx: ProjectContext,
+  opened: OpenedProject,
+  actor: Actor,
+  agentModels: readonly AgentModelConfig[],
+  models: readonly string[],
+): Promise<Result<Project>> {
+  const allowed = authorizeAndLog(
+    { repo: opened.repo, ...(ctx.buffer ? { buffer: ctx.buffer } : {}), clock: ctx.clock },
+    actor,
+    'project.update',
+    'agentModels',
+  );
+  if (!allowed.ok) return allowed;
+  const cleaned = [...agentModels]
+    .map((m) => ({ stage: m.stage, agentType: m.agentType.trim(), model: m.model.trim() }))
+    .sort((a, b) => a.stage - b.stage || (a.agentType < b.agentType ? -1 : 1));
+  const keys = cleaned.map((m) => `${m.stage}:${m.agentType}`);
+  if (new Set(keys).size !== keys.length) return err('SYS-02', { field: 'agentModels' });
+  const outside = cleaned.find((m) => !models.includes(m.model));
+  if (outside !== undefined) return err('ERR-AIC-04', { model: outside.model });
+  const current = opened.project.value;
+  const next: Project = { ...current, agentModels: cleaned };
+  const valid = validateProject(next);
+  if (!valid.ok) {
+    return err('SYS-02', { field: String(valid.error.params['path'] ?? 'agentModels') });
+  }
+  if (same(current.agentModels ?? [], cleaned)) return ok(current);
+  return saveProject(
+    ctx,
+    opened,
+    actor,
+    next,
+    ['agentModels'],
+    'project.update',
+    `Chọn mô hình cho tác tử, dự án ${current.code}`,
   );
 }
