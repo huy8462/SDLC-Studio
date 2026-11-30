@@ -1,11 +1,17 @@
 /**
  * Kiểm axe-core trên 8 màn hình của Pha 0 (TSK-032 bước 2; NFR-17): SCR-01 đến 05, 07, 19, 20, cùng
- * các màn hình của Pha 1 khi làm xong (SCR-06, 08 đến 16, 18, 21, 22). Mỗi
+ * các màn hình của Pha 1 khi làm xong (SCR-06, 08 đến 16, 18, 21 đến 23). Mỗi
  * màn hình được tìm theo `data-scr` ở phần tử gốc, đợi hết trạng thái đang tải, rồi kiểm; không
  * được có vi phạm mức critical hoặc serious. Chạy trên máy chủ riêng để thấy SCR-01 trước khi thiết
  * lập lần đầu.
  */
+import { readdir, rm } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+
 import { api, axeSerious, ensureProject, expect, test } from './fixtures.js';
+
+/** Bộ đề đi kèm của repo; lần chạy của kiểm thử bị xóa sau khi kiểm. */
+const EVAL_RESULTS = fileURLToPath(new URL('../../../evals/results/', import.meta.url));
 
 test.use({ studioName: 'a11y' });
 
@@ -64,4 +70,13 @@ test('màn hình của Pha 0 và Pha 1 không có vi phạm axe mức critical, 
   });
   await check(page, `${o}/p/A11Y/cr`, 'SCR-15');
   await check(page, `${o}/p/A11Y/cr/CR-01`, 'SCR-16');
+  const before = await readdir(EVAL_RESULTS).catch(() => [] as string[]);
+  if (before.length === 0) await check(page, `${o}/evals`, 'SCR-23'); // trạng thái rỗng
+  const run = (await api(page, studio, 'POST', '/evals', { suitePath: '' })) as { runId: string };
+  try {
+    await check(page, `${o}/evals`, 'SCR-23');
+  } finally {
+    await rm(`${EVAL_RESULTS}${run.runId}.yaml`, { force: true });
+    if (before.length === 0) await rm(EVAL_RESULTS, { recursive: true, force: true });
+  }
 });

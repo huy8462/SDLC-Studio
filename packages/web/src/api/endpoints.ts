@@ -1084,3 +1084,32 @@ export function useRejectCr(id: string, code: string): UseMutationResult<Cr, Api
     onSuccess: () => invalidateDocs(qc, id),
   });
 }
+
+export type EvalRun = Schemas['EvalRun'];
+export type EvalStageResult = Schemas['EvalStageResult'];
+
+const evalKeys = { list: ['evals'] as const };
+
+/** Các lần chạy của bộ đề đi kèm bản cài đặt, mới nhất trước (`listEvalRuns`). */
+export function useEvalRuns(): UseQueryResult<EvalRun[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: evalKeys.list,
+    queryFn: ({ signal }) => api.call('listEvalRuns', '/evals', { signal }),
+  });
+}
+
+/** Chạy bộ đề đi kèm bản cài đặt (`startEvalRun`; cùng lõi với API-05). */
+export function useStartEvalRun(): UseMutationResult<EvalRun, ApiError, void> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      api.call('startEvalRun', '/evals', {
+        method: 'POST',
+        body: { suitePath: '' },
+        timeoutMs: CONNECTION_TIMEOUT_MS,
+      }),
+    onSettled: () => qc.invalidateQueries({ queryKey: evalKeys.list }),
+  });
+}

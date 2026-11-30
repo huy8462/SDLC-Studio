@@ -9450,6 +9450,9 @@ components:
         extraLines:
           type: integer
           description: Số dòng thừa
+        note:
+          type: string
+          description: Ghi chú, ví dụ giai đoạn chưa chấm được theo cổng hoặc cổng tác động khác đáp án
       required:
       - stage
       - seededTotal

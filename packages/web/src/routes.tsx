@@ -1,7 +1,7 @@
 /**
  * Bảng đường dẫn của giao diện web theo mục 5.16 của DDD-00. Mốc M0.3 có SCR-01 đến SCR-05 và
  * SCR-19; mốc M0.4 thêm SCR-07, SCR-20 và danh sách tài liệu của giai đoạn (phần đầu của SCR-06); mốc M1.1
- * thêm SCR-08, SCR-13, SCR-14; mốc M1.2 thay danh sách tài liệu bằng SCR-06 đầy đủ và thêm SCR-10, SCR-11, SCR-12, SCR-18; mốc M1.3 thêm SCR-22; mốc M1.4 thêm SCR-09, SCR-21; mốc M1.5 thêm SCR-15, SCR-16; đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
+ * thêm SCR-08, SCR-13, SCR-14; mốc M1.2 thay danh sách tài liệu bằng SCR-06 đầy đủ và thêm SCR-10, SCR-11, SCR-12, SCR-18; mốc M1.3 thêm SCR-22; mốc M1.4 thêm SCR-09, SCR-21; mốc M1.5 thêm SCR-15, SCR-16, SCR-23; đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
  */
 import { Navigate, type RouteObject } from 'react-router';
 
@@ -12,6 +12,7 @@ import { CrDetail } from './screens/CrDetail.js';
 import { CrList } from './screens/CrList.js';
 import { DocumentView } from './screens/DocumentView.js';
 import { DomainPacks } from './screens/DomainPacks.js';
+import { Evals } from './screens/Evals.js';
 import { Export } from './screens/Export.js';
 import { GateChecks } from './screens/GateChecks.js';
 import { GateReport } from './screens/GateReport.js';
@@ -52,6 +53,7 @@ export const ROUTE_TABLE = [
   { path: '/p/:projectId/cr/:crCode', scr: 'SCR-16', element: <CrDetail /> },
   { path: '/p/:projectId/reports/gates', scr: 'SCR-18', element: <GateReport /> },
   { path: '/p/:projectId/runs/:runId?', scr: 'SCR-22', element: <AgentRuns /> },
+  { path: '/evals', scr: 'SCR-23', element: <Evals /> },
 ] as const;
 
 export const routes: RouteObject[] = [

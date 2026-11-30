@@ -30,7 +30,8 @@
     "runs": "Agent progress",
     "export": "Publish",
     "packs": "Domain pack",
-    "crs": "Change requests"
+    "crs": "Change requests",
+    "evals": "Evaluation suite"
   },
   "state": {
     "loading": "Loading data",
@@ -941,5 +942,40 @@
     "stepResigned": "Gate {{n}} signed again",
     "stepWait": "Waiting: gate {{n}} back to Signed to close the CR",
     "stepClosed": "CR closed"
+  },
+  "evals": {
+    "title": "Evaluation suite",
+    "sub": "Compare scores between runs to see whether a change to a skill, template or model made the results better or worse.",
+    "start": "Run evaluation suite",
+    "emptyTitle": "The evaluation suite has not been run",
+    "emptyBody": "The evaluation suite measures agent output quality on sample problems. Run it once to set a baseline.",
+    "latest": "Latest run",
+    "viewing": "Run being viewed",
+    "detection": "Error detection rate",
+    "previous": "previous run {{value}}",
+    "ofSeeded": "of {{n}} seeded errors",
+    "impact": "CR impact listed correctly",
+    "extra": "{{n}} extra rows",
+    "noCr": "The suite has no sample CR",
+    "compareTitle": "Run {{cur}} compared with run {{prev}}",
+    "resultTitle": "Results of run {{cur}}",
+    "colStage": "Stage",
+    "colSeeded": "Seeded errors",
+    "colRun": "Run {{n}}",
+    "colImpact": "CR impact",
+    "colChange": "Changes",
+    "colNote": "Notes",
+    "impactCell": "{{matched}}/{{expected}} rows ({{percent}}), {{extra}} extra rows",
+    "up": "Up {{n}} points",
+    "down": "Down {{n}} points",
+    "same": "Unchanged",
+    "core": "0. Core: traceability",
+    "runs": "Runs",
+    "colRunId": "Run",
+    "colAt": "Time",
+    "colVersion": "Version",
+    "colModel": "Model",
+    "suite": "suite {{v}}",
+    "deterministic": "Deterministic part only"
   }
 }

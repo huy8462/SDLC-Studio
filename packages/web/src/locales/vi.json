@@ -30,7 +30,8 @@
     "runs": "Tiến độ tác tử",
     "export": "Xuất bản",
     "packs": "Gói miền",
-    "crs": "Yêu cầu thay đổi"
+    "crs": "Yêu cầu thay đổi",
+    "evals": "Bộ đề đánh giá"
   },
   "state": {
     "loading": "Đang tải dữ liệu",
@@ -941,5 +942,40 @@
     "stepResigned": "Cổng {{n}} đã ký lại",
     "stepWait": "Chờ: cổng {{n}} về Đã ký để đóng CR",
     "stepClosed": "Đóng CR"
+  },
+  "evals": {
+    "title": "Bộ đề đánh giá",
+    "sub": "So điểm giữa các lần chạy để biết một thay đổi về skill, template hay mô hình làm kết quả tốt lên hay xấu đi.",
+    "start": "Chạy bộ đề đánh giá",
+    "emptyTitle": "Chưa chạy bộ đề đánh giá",
+    "emptyBody": "Bộ đề đo chất lượng đầu ra của tác tử trên các bài toán mẫu. Chạy lần đầu để có mốc so sánh.",
+    "latest": "Lần chạy gần nhất",
+    "viewing": "Lần chạy đang xem",
+    "detection": "Tỷ lệ phát hiện lỗi",
+    "previous": "lần trước {{value}}",
+    "ofSeeded": "trên {{n}} lỗi cài sẵn",
+    "impact": "Tác động CR liệt kê đúng",
+    "extra": "{{n}} dòng thừa",
+    "noCr": "Bộ đề chưa có CR mẫu",
+    "compareTitle": "So sánh lần {{cur}} với lần {{prev}}",
+    "resultTitle": "Kết quả lần {{cur}}",
+    "colStage": "Giai đoạn",
+    "colSeeded": "Lỗi cài sẵn",
+    "colRun": "Lần {{n}}",
+    "colImpact": "Tác động CR",
+    "colChange": "Thay đổi",
+    "colNote": "Ghi chú",
+    "impactCell": "{{matched}}/{{expected}} dòng ({{percent}}), {{extra}} dòng thừa",
+    "up": "Tăng {{n}} điểm",
+    "down": "Giảm {{n}} điểm",
+    "same": "Không đổi",
+    "core": "0. Lõi: truy vết",
+    "runs": "Các lần chạy",
+    "colRunId": "Lần chạy",
+    "colAt": "Thời điểm",
+    "colVersion": "Phiên bản",
+    "colModel": "Mô hình",
+    "suite": "bộ đề {{v}}",
+    "deterministic": "Chỉ phần tất định"
   }
 }

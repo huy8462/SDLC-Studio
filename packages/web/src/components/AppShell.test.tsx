@@ -72,6 +72,7 @@ describe('khung trang', () => {
       '/p/SDLC-STUDIO/trace/codes',
       '/p/SDLC-STUDIO/runs',
       '/p/SDLC-STUDIO/reports/gates',
+      '/evals',
       '/p/SDLC-STUDIO/settings',
       '/p/SDLC-STUDIO/settings/users',
       '/p/SDLC-STUDIO/settings/claude',

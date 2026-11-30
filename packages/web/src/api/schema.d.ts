@@ -3272,6 +3272,8 @@ export interface components {
             impactPercent?: string;
             /** @description Số dòng thừa */
             extraLines?: number;
+            /** @description Ghi chú, ví dụ giai đoạn chưa chấm được theo cổng hoặc cổng tác động khác đáp án */
+            note?: string;
         };
         /** Kích thước màn hình */
         Viewport: {
