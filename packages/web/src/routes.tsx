@@ -9,6 +9,7 @@ import { AgentRuns } from './screens/AgentRuns.js';
 import { ClaudeConnection } from './screens/ClaudeConnection.js';
 import { CodeLookup } from './screens/CodeLookup.js';
 import { DocumentView } from './screens/DocumentView.js';
+import { Export } from './screens/Export.js';
 import { GateChecks } from './screens/GateChecks.js';
 import { GateReport } from './screens/GateReport.js';
 import { GateSign } from './screens/GateSign.js';
@@ -36,6 +37,7 @@ export const ROUTE_TABLE = [
   { path: '/p/:projectId/stage/:n', scr: 'SCR-06', element: <StageWorkspace /> },
   { path: '/p/:projectId/doc/:docId', scr: 'SCR-07', element: <DocumentView /> },
   { path: '/p/:projectId/doc/:docId/diff', scr: 'SCR-08', element: <VersionDiff /> },
+  { path: '/p/:projectId/export', scr: 'SCR-09', element: <Export /> },
   { path: '/p/:projectId/gate/:n/checks/:seq?', scr: 'SCR-10', element: <GateChecks /> },
   { path: '/p/:projectId/gate/:n/sign/:seq?', scr: 'SCR-11', element: <GateSign /> },
   { path: '/p/:projectId/gate/:n/signoffs', scr: 'SCR-12', element: <SignoffHistory /> },

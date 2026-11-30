@@ -2,6 +2,7 @@
  * SCR-13 Ma trận truy vết (FR-TRC-06; TSK-040): chọn tầng bắt đầu và tầng kết thúc trong chuỗi của
  * FR-TRC-06, lọc pha, lọc tình trạng liên kết, tìm mã; mỗi dòng đi từ một mã của tầng bắt đầu, ô
  * trống tô đỏ "Thiếu"; tỷ lệ phủ từng cặp tầng theo BR-COR-21. Bộ lọc nằm ở chuỗi truy vấn.
+ * Nút "Xuất XLSX", "Xuất HTML" (FR-TRC-08; TSK-063) xuất ma trận đủ tầng tại đầu nhánh.
  */
 import { Button, NativeSelect, Table, TextInput } from '@mantine/core';
 import { useQueryClient } from '@tanstack/react-query';
@@ -10,13 +11,15 @@ import { useTranslation } from 'react-i18next';
 import { Link, useParams, useSearchParams } from 'react-router';
 
 import {
+  exportFileUrl,
+  useCreateExport,
   useSession,
   useTraceMatrix,
   type MatrixRow,
   type TraceMatrix as Matrix,
 } from '../api/endpoints.js';
 import { AppShell, PageHeader, Screen } from '../components/AppShell.js';
-import { DataState, dataStateOf, EmptyState } from '../components/DataState.js';
+import { DataState, dataStateOf, EmptyState, ErrorAlert } from '../components/DataState.js';
 import { formatPercent, totalCoverage, truncPercent } from './ProjectOverview.js';
 
 /** Chuỗi tầng của FR-TRC-06; `FR+NFR` là một tầng. */
@@ -172,12 +175,62 @@ function MatrixBody({ projectId, matrix, columns, status, q }: BodyProps) {
   );
 }
 
+type ExportMutation = ReturnType<typeof useCreateExport>;
+
+/** Hai nút xuất ma trận (FR-TRC-08). */
+function MatrixExportButtons({ create }: { readonly create: ExportMutation }) {
+  const { t, i18n } = useTranslation();
+  return (
+    <>
+      {(['xlsx', 'html'] as const).map((format) => (
+        <Button
+          key={format}
+          variant="default"
+          loading={create.isPending && create.variables.format === format}
+          disabled={create.isPending}
+          onClick={() =>
+            create.mutate({
+              kind: 'trace_matrix',
+              format,
+              language: i18n.language === 'en' ? 'en' : 'vi',
+            })
+          }
+        >
+          {t(format === 'xlsx' ? 'matrix.exportXlsx' : 'matrix.exportHtml')}
+        </Button>
+      ))}
+    </>
+  );
+}
+
+/** Kết quả lần xuất gần nhất: lỗi, hoặc dòng báo kèm liên kết tải tệp. */
+function MatrixExportResult({
+  create,
+  projectId,
+}: {
+  readonly create: ExportMutation;
+  readonly projectId: string;
+}) {
+  const { t } = useTranslation();
+  if (create.isError) return <ErrorAlert error={create.error} />;
+  if (!create.data) return null;
+  return (
+    <div className="alert" role="status">
+      {t('matrix.exported')}{' '}
+      <a href={exportFileUrl(projectId, create.data.id)} download={create.data.fileName}>
+        {create.data.fileName}
+      </a>
+    </div>
+  );
+}
+
 export function TraceMatrix() {
   const { t } = useTranslation();
   const { projectId = '' } = useParams();
   const [params, setParams] = useSearchParams();
   const qc = useQueryClient();
   const session = useSession();
+  const exporting = useCreateExport(projectId);
   const f = readFilter(params);
   const columns = LAYERS.slice(f.start, f.end + 1);
   const layers = columns.join(',');
@@ -199,16 +252,20 @@ export function TraceMatrix() {
           title={t('matrix.title')}
           sub={t('matrix.sub')}
           actions={
-            <Button
-              variant="default"
-              loading={matrix.isFetching}
-              onClick={() => void qc.invalidateQueries({ queryKey: ['project', projectId] })}
-            >
-              {t('matrix.run')}
-            </Button>
+            <>
+              <Button
+                variant="default"
+                loading={matrix.isFetching}
+                onClick={() => void qc.invalidateQueries({ queryKey: ['project', projectId] })}
+              >
+                {t('matrix.run')}
+              </Button>
+              <MatrixExportButtons create={exporting} />
+            </>
           }
         />
         <div className="stack">
+          <MatrixExportResult create={exporting} projectId={projectId} />
           <div className="toolbar">
             <NativeSelect
               className="field"

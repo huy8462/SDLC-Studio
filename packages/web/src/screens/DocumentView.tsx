@@ -202,13 +202,22 @@ export function DocumentView() {
               : docId
           }
           actions={
-            <Button
-              component={Link}
-              to={`${base}/doc/${encodeURIComponent(docId)}/diff`}
-              variant="default"
-            >
-              {t('doc.compare')}
-            </Button>
+            <>
+              <Button
+                component={Link}
+                to={`${base}/doc/${encodeURIComponent(docId)}/diff`}
+                variant="default"
+              >
+                {t('doc.compare')}
+              </Button>
+              <Button
+                component={Link}
+                to={`${base}/export?doc=${encodeURIComponent(docId)}`}
+                variant="default"
+              >
+                {t('nav.export')}
+              </Button>
+            </>
           }
         />
         {languages.length > 1 ? (

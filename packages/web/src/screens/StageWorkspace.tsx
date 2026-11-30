@@ -271,6 +271,16 @@ function WorkspaceBody({ ws, base }: { readonly ws: Workspace; readonly base: st
         <section className="card">
           <div className="card-h">
             <h2>{t('docs.title')}</h2>
+            {ws.documents.length > 0 ? (
+              <Button
+                component={Link}
+                to={`${base}/export?stage=${ws.stage}`}
+                size="xs"
+                variant="default"
+              >
+                {t('nav.export')}
+              </Button>
+            ) : null}
           </div>
           <div className="card-b flush">
             {ws.documents.length === 0 ? (

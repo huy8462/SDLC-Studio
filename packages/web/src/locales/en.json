@@ -27,7 +27,8 @@
     "claude": "Claude connection",
     "reports": "Agents and reports",
     "gateReport": "Gate report",
-    "runs": "Agent progress"
+    "runs": "Agent progress",
+    "export": "Publish"
   },
   "state": {
     "loading": "Loading data",
@@ -127,6 +128,14 @@
     "ERR-GAT-07": {
       "message": "The document changed after submission",
       "action": "Resubmit to the gate"
+    },
+    "ERR-PUB-01": {
+      "message": "There is no template for this format yet",
+      "action": "Choose another format or add the template"
+    },
+    "ERR-PUB-02": {
+      "message": "Publishing failed",
+      "action": "Try again; check the log"
     }
   },
   "lang": {
@@ -485,7 +494,10 @@
     "missing": "Missing",
     "emptyTitle": "No codes to trace yet",
     "emptyBody": "The matrix is built from the codes declared in the documents. Draft the BRD in stage 1 first.",
-    "backToOverview": "Back to the project overview"
+    "backToOverview": "Back to the project overview",
+    "exportXlsx": "Export XLSX",
+    "exportHtml": "Export HTML",
+    "exported": "Exported the traceability matrix:"
   },
   "lookup": {
     "title": "Look up by code",
@@ -757,5 +769,38 @@
     "save": "Save models",
     "saved": "Models per agent saved.",
     "noConnection": "Claude connection not set up: save the connection first, then pick a model for each agent."
+  },
+  "export": {
+    "title": "Publish",
+    "sub": "Export documents using the domain pack's template. The exported file states the version, status and commit.",
+    "choose": "Choose what to export",
+    "documents": "Documents",
+    "searchDocuments": "Find document",
+    "needDocument": "Choose at least one document",
+    "languages": "Language",
+    "language": {
+      "label": "Language",
+      "vi": "Vietnamese",
+      "en": "English"
+    },
+    "format": "Format",
+    "formatHint": "XLSX exports the specification tables of the document",
+    "submit": "Publish",
+    "done_one": "Exported {{count}} file.",
+    "done_other": "Exported {{count}} files.",
+    "skipped": "Skipped because that language version does not exist yet: {{list}}.",
+    "files": "Exported files",
+    "noFiles": "No files exported yet",
+    "file": "File",
+    "document": "Document",
+    "time": "Time",
+    "commit": "Commit",
+    "download": "Download",
+    "downloadFile": "Download {{file}}",
+    "draft": "Draft",
+    "matrix": "Traceability matrix",
+    "emptyTitle": "No documents to publish yet",
+    "emptyBody": "Documents appear here once they are created in a stage.",
+    "toStage": "Back to the stage workspace"
   }
 }

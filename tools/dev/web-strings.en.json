@@ -308,5 +308,20 @@
   "agentModels.saved": "Models per agent saved.",
   "agentModels.noConnection": "Claude connection not set up: save the connection first, then pick a model for each agent.",
   "sign.rerun": "Run review again",
-  "sign.rerunHint": "If the previous review run failed or never ran (no Claude connection yet), run it again here."
+  "sign.rerunHint": "If the previous review run failed or never ran (no Claude connection yet), run it again here.",
+  "errors.ERR-PUB-01.message": "There is no template for this format yet",
+  "errors.ERR-PUB-01.action": "Choose another format or add the template",
+  "errors.ERR-PUB-02.message": "Publishing failed",
+  "errors.ERR-PUB-02.action": "Try again; check the log",
+  "export.needDocument": "Choose at least one document",
+  "export.formatHint": "XLSX exports the specification tables of the document",
+  "export.done_one": "Exported {{count}} file.",
+  "export.done_other": "Exported {{count}} files.",
+  "export.skipped": "Skipped because that language version does not exist yet: {{list}}.",
+  "export.noFiles": "No files exported yet",
+  "export.download": "Download",
+  "export.downloadFile": "Download {{file}}",
+  "export.documents": "Documents",
+  "export.document": "Document",
+  "matrix.exported": "Exported the traceability matrix:"
 }

@@ -27,7 +27,8 @@
     "claude": "Kết nối Claude",
     "reports": "Tác tử và báo cáo",
     "gateReport": "Báo cáo cổng",
-    "runs": "Tiến độ tác tử"
+    "runs": "Tiến độ tác tử",
+    "export": "Xuất bản"
   },
   "state": {
     "loading": "Đang tải dữ liệu",
@@ -127,6 +128,14 @@
     "ERR-GAT-07": {
       "message": "Tài liệu đã thay đổi sau khi nộp",
       "action": "Nộp lại vào cổng"
+    },
+    "ERR-PUB-01": {
+      "message": "Chưa có template cho định dạng này",
+      "action": "Chọn định dạng khác hoặc bổ sung template"
+    },
+    "ERR-PUB-02": {
+      "message": "Xuất bản không thành công",
+      "action": "Thử lại; xem nhật ký"
     }
   },
   "lang": {
@@ -485,7 +494,10 @@
     "missing": "Thiếu",
     "emptyTitle": "Chưa có mã nào để truy vết",
     "emptyBody": "Ma trận được dựng từ các mã khai báo trong tài liệu. Hãy soạn BRD ở giai đoạn 1 trước.",
-    "backToOverview": "Về tổng quan dự án"
+    "backToOverview": "Về tổng quan dự án",
+    "exportXlsx": "Xuất XLSX",
+    "exportHtml": "Xuất HTML",
+    "exported": "Đã xuất ma trận truy vết:"
   },
   "lookup": {
     "title": "Tra cứu theo mã",
@@ -757,5 +769,38 @@
     "save": "Lưu mô hình",
     "saved": "Đã lưu mô hình theo tác tử.",
     "noConnection": "Chưa cấu hình kết nối Claude: lưu kết nối trước rồi chọn mô hình cho từng tác tử."
+  },
+  "export": {
+    "title": "Xuất bản",
+    "sub": "Xuất tài liệu theo template của gói miền. Tệp xuất ghi rõ phiên bản, trạng thái và mã commit.",
+    "choose": "Chọn nội dung xuất",
+    "documents": "Tài liệu",
+    "searchDocuments": "Tìm tài liệu",
+    "needDocument": "Chọn ít nhất một tài liệu",
+    "languages": "Ngôn ngữ",
+    "language": {
+      "label": "Ngôn ngữ",
+      "vi": "Tiếng Việt",
+      "en": "Tiếng Anh"
+    },
+    "format": "Định dạng",
+    "formatHint": "XLSX xuất các bảng đặc tả của tài liệu",
+    "submit": "Xuất bản",
+    "done_one": "Đã xuất {{count}} tệp.",
+    "done_other": "Đã xuất {{count}} tệp.",
+    "skipped": "Bỏ qua vì chưa có bản ngôn ngữ này: {{list}}.",
+    "files": "Tệp đã xuất",
+    "noFiles": "Chưa có tệp nào được xuất",
+    "file": "Tệp",
+    "document": "Tài liệu",
+    "time": "Thời điểm",
+    "commit": "Commit",
+    "download": "Tải tệp",
+    "downloadFile": "Tải tệp {{file}}",
+    "draft": "Bản nháp",
+    "matrix": "Ma trận truy vết",
+    "emptyTitle": "Chưa có tài liệu nào để xuất bản",
+    "emptyBody": "Tài liệu xuất hiện ở đây sau khi được tạo trong một giai đoạn.",
+    "toStage": "Về không gian giai đoạn"
   }
 }

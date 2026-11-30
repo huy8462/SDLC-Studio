@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { renderScreen, SESSION } from '../test/render.js';
+import { renderScreen, SESSION, type Handlers } from '../test/render.js';
 import { readFilter, TraceMatrix } from './TraceMatrix.js';
 
 afterEach(cleanup);
@@ -23,13 +23,14 @@ const MATRIX = {
   ],
 };
 
-function open(search = '', body: unknown = MATRIX, status = 200) {
+function open(search = '', body: unknown = MATRIX, status = 200, extra: Handlers = {}) {
   return renderScreen(<TraceMatrix />, {
     path: `/p/SDLC-STUDIO/trace/matrix${search}`,
     route: '/p/:projectId/trace/matrix',
     handlers: {
       'GET /session': SESSION,
       'GET /projects/SDLC-STUDIO/trace/matrix': { status, body },
+      ...extra,
     },
   });
 }
@@ -88,5 +89,43 @@ describe('SCR-13 Ma trận truy vết (FR-TRC-06)', () => {
     cleanup();
     open('', {}, 500);
     await waitFor(() => expect(state()).toBe('error'));
+  });
+
+  it('Xuất XLSX, Xuất HTML (FR-TRC-08): gọi createExport, hiện liên kết tải; lỗi hiện mã ERR', async () => {
+    const bodies: unknown[] = [];
+    open('', MATRIX, 200, {
+      'POST /projects/SDLC-STUDIO/exports': (body: unknown) => {
+        bodies.push(body);
+        return bodies.length === 1
+          ? {
+              status: 201,
+              body: {
+                id: '20261130T013100Z-a1b2c3',
+                language: 'vi',
+                format: 'xlsx',
+                commit: 'f'.repeat(40),
+                draft: false,
+                fileName: 'SDLC-STUDIO-TRACE-ffffffffffff.vi.xlsx',
+              },
+            }
+          : { status: 422, body: { code: 'ERR-PUB-02', message: 'Xuất bản không thành công' } };
+      },
+    });
+    await waitFor(() => expect(state()).toBe('default'));
+    fireEvent.click(screen.getByRole('button', { name: 'Xuất XLSX' }));
+    const link = await screen.findByRole('link', {
+      name: 'SDLC-STUDIO-TRACE-ffffffffffff.vi.xlsx',
+    });
+    expect(link.getAttribute('href')).toBe(
+      '/api/v1/projects/SDLC-STUDIO/exports/20261130T013100Z-a1b2c3/file',
+    );
+    expect(bodies[0]).toEqual({ kind: 'trace_matrix', format: 'xlsx', language: 'vi' });
+    fireEvent.click(screen.getByRole('button', { name: 'Xuất HTML' }));
+    await waitFor(() =>
+      expect(document.querySelector('[data-err="ERR-PUB-02"]')?.textContent).toBe(
+        'Xuất bản không thành công',
+      ),
+    );
+    expect(bodies[1]).toEqual({ kind: 'trace_matrix', format: 'html', language: 'vi' });
   });
 });

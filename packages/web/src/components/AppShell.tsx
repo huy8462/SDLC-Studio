@@ -69,6 +69,11 @@ function ProjectNav({ project }: { readonly project: ShellProject }) {
             <span>{t('nav.overview')}</span>
           </NavLink>
         </li>
+        <li>
+          <NavLink to={`${base}/export`}>
+            <span>{t('nav.export')}</span>
+          </NavLink>
+        </li>
       </ul>
       <h2>{t('nav.trace')}</h2>
       <ul>

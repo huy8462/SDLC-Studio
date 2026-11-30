@@ -860,3 +860,37 @@ export function useRunReview(
     onSuccess: () => invalidateDocs(qc, id),
   });
 }
+
+export type ExportFile = Schemas['ExportFile'];
+export type ExportBody = Body<'createExport'>;
+
+const exportsPath = (id: string) => `/projects/${enc(id)}/exports`;
+export const exportKeys = { list: (id: string) => ['project', id, 'exports'] as const };
+
+/** Các bản xuất của dự án, mới nhất trước (`listExports`). */
+export function useExports(id: string): UseQueryResult<ExportFile[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: exportKeys.list(id),
+    queryFn: ({ signal }) => api.call('listExports', exportsPath(id), { signal }),
+  });
+}
+
+/** Tạo một bản xuất (`createExport`); vẽ sơ đồ có thể mất vài chục giây. */
+export function useCreateExport(id: string): UseMutationResult<ExportFile, ApiError, ExportBody> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) =>
+      api.call('createExport', exportsPath(id), {
+        method: 'POST',
+        body,
+        timeoutMs: CONNECTION_TIMEOUT_MS,
+      }),
+    onSettled: () => qc.invalidateQueries({ queryKey: exportKeys.list(id) }),
+  });
+}
+
+/** Đường dẫn tải tệp của một bản xuất (`downloadExport`); trình duyệt gửi cookie phiên. */
+export const exportFileUrl = (id: string, exportId: string): string =>
+  `${API_BASE}${exportsPath(id)}/${enc(exportId)}/file`;
