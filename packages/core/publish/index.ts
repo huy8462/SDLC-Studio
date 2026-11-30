@@ -3,3 +3,4 @@ export * from './model.js';
 export * from './html.js';
 export * from './docx.js';
 export * from './xlsx.js';
+export * from './exports.js';

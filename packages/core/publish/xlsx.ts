@@ -275,26 +275,24 @@ export function renderTablesHtml(meta: PubMeta, sheets: readonly Sheet[]): strin
 }
 
 /**
- * Xuất các bảng ra thư mục `outDir`: `<tên>.xlsx` (trang tính đầu là thông tin chung) và
- * `<tên>.tables.html`. Không có bảng nào thì ERR-PUB-02.
+ * Xuất các bảng ra thư mục `outDir`: `xlsx` (trang tính đầu là thông tin chung) hoặc `html`
+ * (`<tên>.tables.html`). Không có bảng nào thì ERR-PUB-02. Trả tên tệp và đường dẫn.
  */
 export function exportTables(
   meta: PubMeta,
   sheets: readonly Sheet[],
   outDir: string,
-): Result<{ xlsx: string; html: string }> {
+  format: 'xlsx' | 'html',
+): Result<{ fileName: string; path: string }> {
   if (sheets.length === 0) return err('ERR-PUB-02', { file: meta.docId, reason: 'no_tables' });
-  const label = meta.draft ? LABELS[meta.language].draft : undefined;
-  const xlsx = writeAtomic(
-    outDir,
-    exportFileName(meta, 'xlsx'),
-    renderXlsx([infoSheet(meta), ...sheets], label),
-  );
-  if (!xlsx.ok) return xlsx;
-  const html = writeAtomic(
-    outDir,
-    exportFileName(meta, 'tables.html'),
-    renderTablesHtml(meta, sheets),
-  );
-  return html.ok ? ok({ xlsx: xlsx.value, html: html.value }) : html;
+  const fileName = exportFileName(meta, format === 'xlsx' ? 'xlsx' : 'tables.html');
+  const data =
+    format === 'xlsx'
+      ? renderXlsx(
+          [infoSheet(meta), ...sheets],
+          meta.draft ? LABELS[meta.language].draft : undefined,
+        )
+      : renderTablesHtml(meta, sheets);
+  const written = writeAtomic(outDir, fileName, data);
+  return written.ok ? ok({ fileName, path: written.value }) : written;
 }

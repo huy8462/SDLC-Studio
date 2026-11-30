@@ -136,14 +136,15 @@ describe('xuất bảng đặc tả và ma trận ra XLSX, HTML (TSK-061)', () =
     expect(html).toContain('<td>&lt;x&gt;</td>');
   });
 
-  it('exportTables ghi XLSX có trang tính Thông tin và HTML, tên tệp theo FR-PUB-04', () => {
+  it('exportTables ghi XLSX có trang tính Thông tin, hoặc HTML; tên tệp theo FR-PUB-04', () => {
     const out = mkdtempSync(join(tmpdir(), 'sdlc xlsx '));
     dirs.push(out);
-    const r = exportTables(META, specTables(SRS00), out);
+    const r = exportTables(META, specTables(SRS00), out, 'xlsx');
     if (!r.ok) throw new Error(r.error.code);
-    expect(r.value.xlsx).toBe(join(out, `SRS-00-${META.version}.vi-draft.xlsx`));
-    expect(r.value.html).toBe(join(out, `SRS-00-${META.version}.vi-draft.tables.html`));
-    const book = readXlsx(readFileSync(r.value.xlsx));
+    expect(r.value.path).toBe(join(out, `SRS-00-${META.version}.vi-draft.xlsx`));
+    const h = exportTables(META, specTables(SRS00), out, 'html');
+    expect(h.ok && h.value.fileName).toBe(`SRS-00-${META.version}.vi-draft.tables.html`);
+    const book = readXlsx(readFileSync(r.value.path));
     expect(book.names[0]).toBe('Thông tin');
     expect(book.sheets[0]?.rows.map((row) => row[0])).toEqual([
       'Bản nháp',
@@ -157,7 +158,7 @@ describe('xuất bảng đặc tả và ma trận ra XLSX, HTML (TSK-061)', () =
       'Thời điểm xuất',
     ]);
     expect(book.names).toContain('FR');
-    const empty = exportTables(META, [], out);
+    const empty = exportTables(META, [], out, 'xlsx');
     expect(empty.ok ? '' : empty.error.code).toBe('ERR-PUB-02');
   });
 });

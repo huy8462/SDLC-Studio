@@ -43,6 +43,7 @@ import {
   type Result,
 } from '@sdlc-studio/core/kernel';
 import { userEmail, type ProjectContext } from '@sdlc-studio/core/project';
+import type { CreateExportOptions } from '@sdlc-studio/core/publish';
 import Fastify, {
   type FastifyError,
   type FastifyInstance,
@@ -94,6 +95,8 @@ export interface ServerDeps {
   readonly claude?: ClaudeOverrides;
   /** Bộ điều phối tác tử (CMP-06): sổ định nghĩa tác tử, các lần chạy đang chạy. */
   readonly agents?: Partial<AgentsDeps>;
+  /** Vẽ sơ đồ khi xuất bản (CMP-19); kiểm thử thay bằng bản giả. */
+  readonly renderDiagrams?: CreateExportOptions['render'];
 }
 
 export interface AgentsDeps {
@@ -122,13 +125,25 @@ export interface Outcome {
    * hồi giống từng byte với đầu ra `--format json` của dòng lệnh (mục 5.17 của DDD-00).
    */
   readonly json?: string;
+  /** Tệp để tải (`downloadExport`): gửi nguyên byte kèm `Content-Disposition: attachment`. */
+  readonly file?: {
+    readonly data: Uint8Array;
+    readonly contentType: string;
+    readonly fileName: string;
+  };
+}
+
+/** Tiêu đề `Content-Disposition` cho tên tệp có ký tự ngoài ASCII (RFC 6266, RFC 5987). */
+export function attachmentHeader(fileName: string): string {
+  const ascii = fileName.replace(/[^\x20-\x7e]/g, '_').replace(/["\\]/g, '_');
+  return `attachment; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(fileName)}`;
 }
 
 /** Dữ liệu của một lời gọi điểm cuối. */
 export interface Call {
   readonly request: FastifyRequest;
   readonly deps: Required<Pick<ServerDeps, 'paths' | 'version' | 'doctorDeps'>> &
-    Pick<ServerDeps, 'claude'> & {
+    Pick<ServerDeps, 'claude' | 'renderDiagrams'> & {
       readonly agents: AgentsDeps;
       readonly clock: Clock;
       readonly sessions: SessionStore;
@@ -355,6 +370,12 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
             return reply;
           }
           reply.code(out.status ?? 200);
+          if (out.file !== undefined) {
+            return reply
+              .type(out.file.contentType)
+              .header('Content-Disposition', attachmentHeader(out.file.fileName))
+              .send(Buffer.from(out.file.data));
+          }
           if (out.json !== undefined) {
             return reply.type('application/json; charset=utf-8').send(out.json);
           }

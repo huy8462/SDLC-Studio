@@ -2,6 +2,7 @@
 import type { RouteTable } from '../app.js';
 import { connectionRoutes } from './connection.js';
 import { evalRoutes } from './eval.js';
+import { exportRoutes } from './exports.js';
 import { gateRoutes } from './gates.js';
 import { documentReadRoutes } from './documents.js';
 import { documentWriteRoutes } from './documents-write.js';
@@ -20,4 +21,5 @@ export const ROUTES: RouteTable = {
   ...runRoutes,
   ...connectionRoutes,
   ...evalRoutes,
+  ...exportRoutes,
 };
