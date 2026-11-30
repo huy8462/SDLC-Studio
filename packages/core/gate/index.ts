@@ -15,3 +15,5 @@ export * from './checks/cor-doc.js';
 export * from './checks/cor-words.js';
 export * from './checks/domain.js';
 export * from './submit.js';
+export * from './sign.js';
+export * from './history.js';
