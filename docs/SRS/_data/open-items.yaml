@@ -52,7 +52,9 @@ items:
       - "2 giây P95; 30 giây cho 5.000 mã; máy tham chiếu là máy của chủ sản phẩm"
       - "Phương án khác do chủ sản phẩm chọn"
     recommendation: "2 giây P95; 30 giây cho 5.000 mã; máy tham chiếu là máy của chủ sản phẩm"
-    blocking: before_milestone
+    decision: "2 giây P95; 30 giây cho 5.000 mã; máy tham chiếu là máy Windows của chủ sản phẩm"
+    decidedOn: "2026-11-30"
+    blocking: none
   - no: 26
     content: "Hệ điều hành và trình duyệt hỗ trợ (ảnh hưởng: NFR-16, NFR-17; chốt trước: TSD)"
     options:

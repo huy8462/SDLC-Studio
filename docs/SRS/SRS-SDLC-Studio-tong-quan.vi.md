@@ -36,7 +36,7 @@ Tài liệu đặc tả yêu cầu phần mềm (Software Requirement Specificat
 | 0.5 | 29/11/2026 | NFR-18, mục 11.2, mục 12 (Open item 33, 34, 35) | Chốt Open item 33, 34, 35 theo giá trị đề xuất; SRS-04 lên bản 0.3 | Chủ sản phẩm chốt Open item 33, 34, 35 ngày 29/11/2026 | 0.6 |
 | 0.6 | 29/11/2026 | NFR-08, mục 12 (Open item 16) | Ghi giấy phép Apache-2.0 đã chốt vào NFR-08 và đóng Open item 16; tệp LICENSE đã có ở gốc repo | Yêu cầu thay đổi số 5; chủ sản phẩm chốt Apache-2.0 ngày 29/11/2026; TSK-001 thêm tệp LICENSE | 0.7 |
 | 0.7 | 29/11/2026 | Bảng NFR | Tách bảng: NFR-01 đến 08 nêu lại từ BRD tổng quan thành bảng tra, NFR-09 đến 20 giữ khai báo; thêm cột "Nguồn" dẫn mỗi NFR về BRQ hoặc BO | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.8 |
-| 0.8 | 30/11/2026 | NFR-14, bảng API mục 8 | Chỉ tiêu NFR-14 nêu số đo (0 kết nối từ máy khác); thêm cột FR cho API-01 đến API-13 | Yêu cầu thay đổi số 13: kết quả TSK-089, chạy cổng 1, 2 trên tài liệu của chính SDLC Studio | 0.9 |
+| 0.8 | 30/11/2026 | NFR-09, NFR-10, NFR-14, bảng API mục 8, mục 12 | Chỉ tiêu NFR-14 nêu số đo (0 kết nối từ máy khác); thêm cột FR cho API-01 đến API-13; đóng Open item 25 theo quyết định của chủ sản phẩm ngày 30/11/2026 (NFR-09, NFR-10 bỏ chuỗi chờ xác nhận) | Yêu cầu thay đổi số 13: kết quả TSK-089, chạy cổng 1, 2 trên tài liệu của chính SDLC Studio | 0.9 |
 
 ## Cách đọc tài liệu
 
@@ -356,8 +356,8 @@ NFR do SRS bổ sung:
 <!-- sdlc:table declares=NFR -->
 | Mã | Yêu cầu | Chỉ tiêu đo | Cách kiểm chứng | Pha | Nguồn |
 |---|---|---|---|---|---|
-| NFR-09 | Thời gian phản hồi của màn hình xem | P95 tối đa 2 giây cho: danh sách dự án, tổng quan dự án, mở một tài liệu có tối đa 300 mục, trên máy tham chiếu (chờ xác nhận, Open item 25) | Đo trên dự án mẫu, 100 lần mỗi thao tác | 0 | BRQ-COR-15 |
-| NFR-10 | Thời gian chạy kiểm tra truy vết | Tối đa 30 giây với dự án có 5.000 mã và 20.000 liên kết, trên máy tham chiếu (chờ xác nhận, Open item 25) | Đo trên bộ dữ liệu sinh sẵn | 0 | BRQ-COR-03 |
+| NFR-09 | Thời gian phản hồi của màn hình xem | P95 tối đa 2 giây cho: danh sách dự án, tổng quan dự án, mở một tài liệu có tối đa 300 mục, trên máy tham chiếu là máy Windows của chủ sản phẩm (Open item 25 đã đóng) | Đo trên dự án mẫu, 100 lần mỗi thao tác | 0 | BRQ-COR-15 |
+| NFR-10 | Thời gian chạy kiểm tra truy vết | Tối đa 30 giây với dự án có 5.000 mã và 20.000 liên kết, trên máy tham chiếu là máy Windows của chủ sản phẩm (Open item 25 đã đóng) | Đo trên bộ dữ liệu sinh sẵn | 0 | BRQ-COR-03 |
 | NFR-11 | Tính tất định của máy kiểm | Hai lần chạy trên cùng một commit cho 0 khác biệt về danh sách vi phạm; web và dòng lệnh cho 0 khác biệt | So kết quả hai lần chạy và hai kênh chạy | 0 | BRQ-COR-31 |
 | NFR-12 | Toàn vẹn khi ghi | Mỗi lần lưu là đúng 1 commit; sau khi dừng một tác tử, số tệp dở chưa commit trong thư mục tài liệu là 0 | Dừng tác tử ở 10 thời điểm khác nhau trên dự án mẫu | 0 | BRQ-COR-26 |
 | NFR-13 | Bảo vệ thông tin bí mật | 0 khóa API hoặc thông tin đăng nhập trong repo, nhật ký, bản xuất; màn hình chỉ hiển thị 4 ký tự cuối | Quét bí mật trên repo và thư mục nhật ký | 0 | BRQ-COR-53 |
@@ -485,7 +485,7 @@ Open item 15 và 16 giữ số của BRD tổng quan. Từ 21 trở đi là củ
 | 22 | Ba mức rủi ro ứng với cổng và vai trò ký nào | 00-2 | Hoãn tới Pha 4; trước đó một mức, đủ 8 cổng | FR-PRJ-10 | Pha 4 |
 | 23 | Đăng nhập nhiều người dùng ở Pha 0 | 00-3 | Một người dùng cục bộ; dữ liệu vẫn có người dùng và vai trò | FR-PRJ-08, SCR-01, NFR-14 | Pha 0 |
 | 24 | Điều khoản gói thuê bao Claude có cho chạy tác tử từ ứng dụng web tự cài không | GD-06 | Đã đóng ngày 29/11/2026: hỗ trợ cả hai cách kết nối; hệ thống chạy Claude Code nguyên bản, không tự làm đăng nhập và không lưu thông tin đăng nhập thuê bao (ADR-006 của TSD) | FR-AIC-01, FR-AIC-03, API-01 | Đã chốt |
-| 25 | Ngưỡng hiệu năng và cấu hình máy tham chiếu | Mới | 2 giây P95; 30 giây cho 5.000 mã; máy tham chiếu là máy của chủ sản phẩm | NFR-09, NFR-10 | Pha 0 |
+| 25 | Ngưỡng hiệu năng và cấu hình máy tham chiếu | Mới | Đã đóng ngày 30/11/2026: 2 giây P95; 30 giây cho 5.000 mã; máy tham chiếu là máy Windows của chủ sản phẩm | NFR-09, NFR-10 | Pha 0 |
 | 26 | Hệ điều hành và trình duyệt hỗ trợ | Mới | Windows 10 trở lên, macOS, Linux; Chrome, Edge, Firefox | NFR-16, NFR-17 | TSD |
 | 27 | Có lưu nội dung nguồn vào repo không | 01-1 | Chỉ lưu đoạn trích tối đa 500 ký tự chứa số liệu | FR-S1-04 | Pha 1 |
 | 28 | Business case có bắt buộc không | 01-2 | Không bắt buộc | FR-S1-13 | Pha 1 |
