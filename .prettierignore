@@ -20,3 +20,5 @@ playwright-report
 # Thư mục riêng của bản chép trên máy chủ sản phẩm (gói đồng bộ, bản sao lưu), không thuộc repo
 /git/
 /_to_delete/
+# Khung HTML của gói miền: Prettier (glimmer) bỏ <!doctype> và đổi dấu nháy.
+packs/**/*.hbs

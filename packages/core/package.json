@@ -64,6 +64,11 @@
       "types": "./dist/project/index.d.ts",
       "default": "./dist/project/index.js"
     },
+    "./publish": {
+      "sdlc-source": "./publish/index.ts",
+      "types": "./dist/publish/index.d.ts",
+      "default": "./dist/publish/index.js"
+    },
     "./report": {
       "sdlc-source": "./report/index.ts",
       "types": "./dist/report/index.d.ts",

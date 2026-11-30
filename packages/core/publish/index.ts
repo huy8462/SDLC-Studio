@@ -1,0 +1,3 @@
+/** CMP-08 Trình xuất bản (mục 5.8 của DDD-00). */
+export * from './model.js';
+export * from './html.js';
