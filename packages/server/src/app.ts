@@ -53,6 +53,7 @@ import Fastify, {
 import openapiGlue from 'fastify-openapi-glue';
 import type { Logger } from 'pino';
 
+import { AGENT_REGISTRY } from './agents.js';
 import { AppErrorResponse, errorBody, httpStatusOf } from './errors.js';
 import { checkRequestOrigin, securityHeadersFor } from './security.js';
 import { SESSION_COOKIE, SessionStore } from './session.js';
@@ -229,7 +230,7 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
   const buffer = deps.buffer ?? new AuditBuffer(clock);
   const logger = deps.logger;
   const agents: AgentsDeps = {
-    registry: deps.agents?.registry ?? [],
+    registry: deps.agents?.registry ?? AGENT_REGISTRY,
     manager: deps.agents?.manager ?? new RunManager({ clock }),
   };
   const full = { ...deps, clock, sessions, buffer, agents };

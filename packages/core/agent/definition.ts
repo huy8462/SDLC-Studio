@@ -3,7 +3,7 @@
  * thư mục được ghi, công cụ được phép, điều kiện riêng. Gói giai đoạn đăng ký định nghĩa của mình;
  * tác tử review của cổng là định nghĩa dùng chung (TSK-057).
  */
-import type { Repo } from '../git/index.js';
+import type { CommitOptions, Repo } from '../git/index.js';
 import type { Result } from '../kernel/index.js';
 import type { Project } from '../project/model.js';
 import type { AgentRun } from './model.js';
@@ -17,6 +17,9 @@ export interface DefinitionContext {
   readonly commit: string;
   readonly target?: string;
   readonly instruction?: string;
+  /** Người chạy, làm tác giả của commit mà `finish` tạo (ví dụ `gate.review`). */
+  readonly author?: { readonly name: string; readonly email: string };
+  readonly commitOptions?: CommitOptions;
 }
 
 export interface AgentDefinition {
@@ -42,7 +45,7 @@ export interface AgentDefinition {
    * Sau khi phiên hoàn tất và đơn vị cuối đã xử lý, trước khi gỡ cây phụ: đọc tệp kết quả trong
    * cây phụ `dir` (ví dụ `review.json`). Lỗi thì lần chạy kết thúc `error` với mã của lỗi.
    */
-  finish?(dir: string, run: AgentRun): Promise<Result<void>>;
+  finish?(dir: string, run: AgentRun, ctx: DefinitionContext): Promise<Result<void>>;
 }
 
 export type AgentRegistry = readonly AgentDefinition[];

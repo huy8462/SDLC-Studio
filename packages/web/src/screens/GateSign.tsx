@@ -18,6 +18,7 @@ import {
   useResolveFlag,
   useReturn,
   useReview,
+  useRunReview,
   useSession,
   useSubmission,
   useSubmissions,
@@ -134,6 +135,7 @@ function SignBody({
   const approve = useApprove(p.projectId, p.gate, sub.seq);
   const ret = useReturn(p.projectId, p.gate, sub.seq);
   const blocker = approveBlocker(sub, review, roles);
+  const rerun = useRunReview(p.projectId, p.gate, sub.seq);
   const busy = approve.isPending || ret.isPending;
   const canReturn =
     sub.result === 'pass' && !!review && signRole !== '' && reason.trim().length >= REASON_MIN;
@@ -144,8 +146,29 @@ function SignBody({
         {blocker ? (
           <div className="alert t-yellow" role="status" data-testid="blocker">
             <span className="a-t">{t(`sign.blocker.${blocker}`)}</span>
+            {blocker === 'noReview' ? (
+              <span>
+                {t('sign.rerunHint')}{' '}
+                <Button
+                  size="xs"
+                  variant="default"
+                  loading={rerun.isPending}
+                  onClick={() =>
+                    rerun.mutate(undefined, {
+                      onSuccess: (r) =>
+                        void navigate(
+                          `/p/${encodeURIComponent(p.projectId)}/runs/${encodeURIComponent(r.runId)}`,
+                        ),
+                    })
+                  }
+                >
+                  {t('sign.rerun')}
+                </Button>
+              </span>
+            ) : null}
           </div>
         ) : null}
+        {rerun.isError ? <ErrorAlert error={rerun.error} /> : null}
         <section className="card">
           <div className="card-h">
             <h2>{t('sign.documents')}</h2>

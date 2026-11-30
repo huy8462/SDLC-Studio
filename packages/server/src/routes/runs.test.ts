@@ -2,7 +2,12 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { RunManager, type AgentDefinition, type AgentRun } from '@sdlc-studio/core/agent';
+import {
+  REVIEW_DEFINITION,
+  RunManager,
+  type AgentDefinition,
+  type AgentRun,
+} from '@sdlc-studio/core/agent';
 import { fakeSpawn } from '@sdlc-studio/core/claude';
 import { updateInstallConfig } from '@sdlc-studio/core/install';
 import { ok } from '@sdlc-studio/core/kernel';
@@ -75,11 +80,18 @@ async function call(op: string, method: 'GET' | 'POST' | 'PUT', url: string, pay
 
 async function start(manager: RunManager) {
   server = await createTestServer({
-    agents: { registry: [COMPOSE], manager },
+    agents: { registry: [COMPOSE, REVIEW_DEFINITION], manager },
     claude: {
       env: {},
       sleep: () => Promise.resolve(),
       spawn: fakeSpawn((command) => {
+        if (command.input.includes('Tác tử: review.')) {
+          writeFileSync(
+            join(command.cwd, 'review.json'),
+            JSON.stringify([{ check: 'CHK-COR-07', docId: 'BRD-01', content: 'Thiếu số đo.' }]),
+          );
+          return { lines: [RESULT] };
+        }
         const f = join(command.cwd, 'docs/BRD/brd-02.vi.md');
         mkdirSync(dirname(f), { recursive: true });
         writeFileSync(f, BRD.replaceAll('BRD-01', 'BRD-02'));
@@ -150,7 +162,7 @@ describe('điểm cuối tác tử (TSK-055)', () => {
     expect(ids2).toEqual(ids.filter((n) => n > 2));
 
     const ws = await call('getStageWorkspace', 'GET', `${P}/stages/1`);
-    expect(ws.body['agentTypes']).toEqual(['compose']);
+    expect(ws.body['agentTypes']).toEqual(['compose', 'review']);
 
     const notRunning = await server.call({ method: 'POST', url: `${P}/runs/${runId}/stop` });
     expect(notRunning.statusCode).toBe(404);
@@ -183,5 +195,48 @@ describe('điểm cuối tác tử (TSK-055)', () => {
     expect(closed).toEqual(['R20261130-080000-orph']);
     const got = await call('getRun', 'GET', `${P}/runs/R20261130-080000-orph`);
     expect(got.body).toMatchObject({ outcome: 'error', errorCode: 'SYS-01' });
+  }, 60_000);
+
+  it('nộp đạt thì tác tử review chạy; getReview có điểm gắn cờ; runReview lần hai ERR-GAT-02', async () => {
+    const manager = new RunManager({ clock: { now: () => new Date('2026-11-30T09:00:00Z') } });
+    const t = await start(manager);
+    const signed = BRD.replace(
+      '## 1. Mục tiêu',
+      [
+        '## Bảng ghi nhận thay đổi',
+        '',
+        '<!-- sdlc:changelog -->',
+        '| Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |',
+        '|---|---|---|---|---|---|',
+        '| (chưa có) | 30/11/2026 | Toàn bộ | Lập | Khởi tạo | 0.1 |',
+        '',
+        '## 1. Mục tiêu',
+      ].join('\n'),
+    );
+    await t.write({
+      'docs/BRD/brd-01.vi.md': signed,
+      'docs/BRD/brd-01.en.md': signed.replace('language: vi', 'language: en'),
+    });
+    const sub = await call('submitToGate', 'POST', `${P}/gates/1/submissions`, {
+      documents: ['BRD-01'],
+    });
+    expect(sub.status).toBe(201);
+    expect(sub.body['result']).toBe('pass');
+    const seq = Number(sub.body['seq']);
+    const runId = manager.activeOn('SDLC-STUDIO', 1);
+    expect(runId).toBeDefined();
+    const final = (await manager.done(runId ?? '')) as AgentRun;
+    expect(final).toMatchObject({ agentType: 'review', outcome: 'completed', target: `G1#${seq}` });
+    const review = await call('getReview', 'GET', `${P}/gates/1/submissions/${seq}/review`);
+    expect(review.body['runId']).toBe(final.runId);
+    expect((review.body['flags'] as { content: string }[]).at(-1)?.content).toBe('Thiếu số đo.');
+    const again = await server.call({
+      method: 'POST',
+      url: `${P}/gates/1/submissions/${seq}/review`,
+    });
+    expect([again.statusCode, (again.json() as { code: string }).code]).toEqual([
+      422,
+      'ERR-GAT-02',
+    ]);
   }, 60_000);
 });

@@ -676,7 +676,9 @@
       "noReview": "No review result yet; wait for the review agent to finish",
       "openFlags": "Some flags have no resolution",
       "noRole": "You do not hold a signing role for this gate"
-    }
+    },
+    "rerun": "Run review again",
+    "rerunHint": "If the previous review run failed or never ran (no Claude connection yet), run it again here."
   },
   "report": {
     "title": "Gate report",

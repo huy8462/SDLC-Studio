@@ -676,7 +676,9 @@
       "noReview": "Chưa có kết quả review; chờ tác tử review chạy xong",
       "openFlags": "Còn điểm gắn cờ chưa có cách xử lý",
       "noRole": "Bạn không giữ vai trò ký của cổng này"
-    }
+    },
+    "rerun": "Chạy lại review",
+    "rerunHint": "Nếu lần chạy review trước bị lỗi hoặc chưa chạy (chưa có kết nối Claude), chạy lại tại đây."
   },
   "report": {
     "title": "Báo cáo cổng",

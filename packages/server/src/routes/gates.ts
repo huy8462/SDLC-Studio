@@ -4,8 +4,13 @@
  * `approveSubmission`, `returnSubmission`, `listSignoffs`, `getGateReport`. Mỗi điểm cuối gọi đúng
  * một hàm của lõi; quyền và vai trò ký do lõi kiểm.
  */
-import { agentTypesOf, readRun } from '@sdlc-studio/core/agent';
-import type { FlagResolution, GatePart } from '@sdlc-studio/core/gate';
+import { agentTypesOf, readRun, runReview } from '@sdlc-studio/core/agent';
+import {
+  checksFor,
+  type FlagResolution,
+  type GateEngine,
+  type GatePart,
+} from '@sdlc-studio/core/gate';
 import { err, ok, type Result } from '@sdlc-studio/core/kernel';
 import {
   approveProjectSubmission,
@@ -25,6 +30,7 @@ import {
 import { projectAndActor } from '../actor.js';
 import type { Call, Outcome, RouteTable } from '../app.js';
 import { gateEngine } from '../gate-engine.js';
+import { agentDeps } from './runs.js';
 
 const body200 = <T>(r: Result<T>): Result<Outcome> => (r.ok ? ok({ body: r.value }) : r);
 const body201 = <T>(r: Result<T>): Result<Outcome> =>
@@ -47,6 +53,25 @@ async function gateCall(call: Call, withSeq = false) {
 }
 
 const text = (v: unknown) => (typeof v === 'string' ? v : '');
+
+/** Mã các CHK loại Gắn cờ của cổng, đưa vào chỉ dẫn của tác tử review. */
+const flagChecks = (engine: GateEngine, gate: number): string[] =>
+  checksFor(engine.registry, gate)
+    .filter((c) => c.kind(gate) === 'flag')
+    .map((c) => c.code);
+
+type GateCallValue = Extract<Awaited<ReturnType<typeof gateCall>>, { ok: true }>['value'];
+
+/** Chạy tác tử review cho lần nộp (mục 5.4 bước 6 của DDD-00). */
+async function startReview(call: Call, g: GateCallValue, engine: GateEngine, seq: number) {
+  const project = g.opened.project.value;
+  return runReview(
+    await agentDeps(call),
+    { code: project.code, repo: g.opened.repo, project },
+    g.actor,
+    { gate: g.gate, seq, flagChecks: flagChecks(engine, g.gate) },
+  );
+}
 
 export const gateRoutes: RouteTable = {
   getStageWorkspace: async (call) => {
@@ -85,19 +110,32 @@ export const gateRoutes: RouteTable = {
     if (!engine.ok) return engine;
     const docs = call.body['documents'];
     const part = call.body['part'];
-    return body201(
-      await submitProjectGate(
-        call.ctx,
-        g.value.opened,
-        g.value.actor,
-        {
-          gate: g.value.gate,
-          docIds: Array.isArray(docs) ? docs.map(String) : [],
-          ...(typeof part === 'string' ? { part: part as GatePart } : {}),
-        },
-        engine.value,
-      ),
+    const submitted = await submitProjectGate(
+      call.ctx,
+      g.value.opened,
+      g.value.actor,
+      {
+        gate: g.value.gate,
+        docIds: Array.isArray(docs) ? docs.map(String) : [],
+        ...(typeof part === 'string' ? { part: part as GatePart } : {}),
+      },
+      engine.value,
     );
+    // Nộp đạt: chạy tác tử review (FR-GAT-06). Chưa chạy được (chưa có kết nối, mô hình ngoài
+    // danh sách) thì cổng ở Đang soạn; người soạn bấm chạy lại review (`runReview`) sau.
+    if (submitted.ok && submitted.value.result === 'pass') {
+      await startReview(call, g.value, engine.value, submitted.value.seq);
+    }
+    return body201(submitted);
+  },
+
+  runReview: async (call) => {
+    const g = await gateCall(call, true);
+    if (!g.ok) return g;
+    const engine = await gateEngine(g.value.opened.project.value.domainPack);
+    if (!engine.ok) return engine;
+    const started = await startReview(call, g.value, engine.value, g.value.seq);
+    return started.ok ? ok({ body: started.value.run }) : started;
   },
 
   listSubmissions: async (call) => {

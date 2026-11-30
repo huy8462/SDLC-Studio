@@ -69,6 +69,11 @@ export interface StartInput {
   readonly agentType: string;
   readonly target?: string;
   readonly instruction?: string;
+  /**
+   * Commit mà cây phụ bắt đầu từ đó; mặc định đầu nhánh chính. Tác tử review dùng commit của lần
+   * nộp (mục 5.4 bước 6 của DDD-00); không mở qua điểm cuối `startRun`.
+   */
+  readonly at?: string;
 }
 
 export interface StartedRun {
@@ -155,7 +160,7 @@ async function preflight(
     const holder = deps.manager.activeCompose(p.code, input.stage);
     if (holder !== undefined) return err('ERR-AIC-06', { stage: input.stage, runId: holder });
   }
-  const head = await headCommit(p.repo);
+  const head = input.at !== undefined ? ok(input.at) : await headCommit(p.repo);
   if (!head.ok) return head;
   if (def.precondition) {
     const pre = await def.precondition(ctxOf(p, input, head.value));
@@ -164,7 +169,13 @@ async function preflight(
   return ok({ connection: connection.value, model, def, commit: head.value });
 }
 
-const ctxOf = (p: RunProject, input: StartInput, commit: string): DefinitionContext => ({
+const ctxOf = (
+  p: RunProject,
+  input: StartInput,
+  commit: string,
+  extra: Pick<DefinitionContext, 'author' | 'commitOptions'> = {},
+): DefinitionContext => ({
+  ...extra,
   repo: p.repo,
   project: p.project,
   stage: input.stage,
@@ -210,7 +221,10 @@ export async function startRun(
     units: [],
   };
   const started = await writeRun(p.repo, run, 'agent.start', author, deps.commitOptions);
-  const ctx = ctxOf(p, input, commit);
+  const ctx = ctxOf(p, input, commit, {
+    author,
+    ...(deps.commitOptions ? { commitOptions: deps.commitOptions } : {}),
+  });
   const inputs = started.ok ? await def.inputs(ctx) : started;
   if (!inputs.ok) {
     await worktreeRemove(p.repo, wt.value);
@@ -232,6 +246,7 @@ export async function startRun(
     handle,
     lock,
     author,
+    ctx,
     prompt: sessionPrompt(def, inputs.value, ctx),
   });
   deps.manager.setDone(runId, done);
@@ -246,6 +261,7 @@ interface Execution {
   readonly handle: RunHandle;
   readonly lock: string | undefined;
   readonly author: { readonly name: string; readonly email: string };
+  readonly ctx: DefinitionContext;
   readonly prompt: string;
 }
 
@@ -323,7 +339,7 @@ async function execute(deps: AgentDeps, p: RunProject, x: Execution): Promise<Ag
       errorCode = unitError.code;
     }
     if (outcome === 'completed' && def.finish) {
-      const finished = await def.finish(x.wt.dir, { ...run, units });
+      const finished = await def.finish(x.wt.dir, { ...run, units }, x.ctx);
       if (!finished.ok) {
         outcome = 'error';
         errorCode = finished.error.code;

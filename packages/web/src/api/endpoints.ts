@@ -845,3 +845,18 @@ export function useRunEvents(id: string, runId: string | undefined, live: boolea
   }, [id, runId, live, qc]);
   return events;
 }
+
+/** Chạy (lại) tác tử review cho lần nộp (`runReview`). */
+export function useRunReview(
+  id: string,
+  gate: number,
+  seq: number,
+): UseMutationResult<AgentRun, ApiError, void> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      api.call('runReview', `${gatePath(id, gate)}/submissions/${seq}/review`, { method: 'POST' }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}

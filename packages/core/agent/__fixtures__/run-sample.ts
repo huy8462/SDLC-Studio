@@ -7,7 +7,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-import type { ClaudeConnection } from '../../claude/index.js';
+import type { ClaudeCommand, ClaudeConnection } from '../../claude/index.js';
 import { fakeSpawn, type FakeScript } from '../../claude/fake.js';
 import { createTempRepo, TEST_AUTHOR, type TempRepo } from '../../git/temp-repo.js';
 import {
@@ -82,7 +82,10 @@ export interface AgentFixture {
   readonly clock: FakeClock;
   readonly manager: RunManager;
   readonly project: RunProject;
-  deps(script: (cwd: string, n: number) => FakeScript, extra?: Partial<AgentDeps>): AgentDeps;
+  deps(
+    script: (cwd: string, n: number, command: ClaudeCommand) => FakeScript,
+    extra?: Partial<AgentDeps>,
+  ): AgentDeps;
   dispose(): void;
 }
 
@@ -119,7 +122,7 @@ export async function agentFixture(
         modelCallLog: paths.modelCallLog,
         env: {},
         sleep: () => Promise.resolve(),
-        spawn: fakeSpawn((command) => script(command.cwd, n++)),
+        spawn: fakeSpawn((command) => script(command.cwd, n++, command)),
       },
       random: () => `t${String(n).padStart(3, '0')}`,
       ...extra,

@@ -144,10 +144,35 @@ describe('SCR-11 Ký duyệt', () => {
       }),
     });
     await screen.findByText('Chưa có kết quả review của lần nộp này.');
-    expect(screen.getByTestId('blocker').textContent).toBe(
+    expect(screen.getByTestId('blocker').textContent).toContain(
       'Chưa có kết quả review; chờ tác tử review chạy xong',
     );
     expect((screen.getByRole('button', { name: 'Duyệt' }) as HTMLButtonElement).disabled).toBe(
+      true,
+    );
+  });
+
+  it('chạy lại review gọi runReview rồi sang SCR-22', async () => {
+    const r = renderScreen(<GateSign />, {
+      ...route,
+      handlers: handlers([], {
+        [`GET ${G}/submissions/3/review`]: {
+          status: 404,
+          body: { code: 'SYS-03', message: 'not found' },
+        },
+        [`POST ${G}/submissions/3/review`]: {
+          status: 200,
+          body: { runId: 'R20261130-090000-abcd' },
+        },
+      }),
+    });
+    fireEvent.click(await screen.findByRole('button', { name: 'Chạy lại review' }));
+    await waitFor(() =>
+      expect(screen.getByTestId('location').textContent).toBe(
+        '/p/SDLC-STUDIO/runs/R20261130-090000-abcd',
+      ),
+    );
+    expect(r.server.calls.some((c) => c.method === 'POST' && c.path.endsWith('/review'))).toBe(
       true,
     );
   });

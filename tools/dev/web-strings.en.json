@@ -306,5 +306,7 @@
   "agentModels.default": "Default: {{model}}",
   "agentModels.save": "Save models",
   "agentModels.saved": "Models per agent saved.",
-  "agentModels.noConnection": "Claude connection not set up: save the connection first, then pick a model for each agent."
+  "agentModels.noConnection": "Claude connection not set up: save the connection first, then pick a model for each agent.",
+  "sign.rerun": "Run review again",
+  "sign.rerunHint": "If the previous review run failed or never ran (no Claude connection yet), run it again here."
 }

@@ -99,7 +99,7 @@ export async function commitUnit(
   if (changes.length === 0) return ok(undefined);
   const files = changes.map((c) => c.path);
   const reject = async (reason: string, offending: string[]): Promise<Result<UnitVerdict>> => {
-    const discarded = await discardChanges(ctx.dir);
+    const discarded = await discardChanges(ctx.dir, ctx.def.keepOut ?? []);
     if (!discarded.ok) return discarded;
     return ok({ unit: { name, status: 'rejected', files, rejectReason: reason }, offending });
   };

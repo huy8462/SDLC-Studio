@@ -70,10 +70,14 @@ export async function worktreeChanges(dir: string): Promise<Result<WorktreeChang
 }
 
 /** Bỏ mọi thay đổi chưa commit trong cây `dir` (`git checkout -- .` và `git clean -fd`). */
-export async function discardChanges(dir: string): Promise<Result<void>> {
+export async function discardChanges(
+  dir: string,
+  keep: readonly string[] = [],
+): Promise<Result<void>> {
   const reset = await git(dir, ['reset', '-q', '--hard']);
   if (!reset.ok) return reset;
-  const clean = await git(dir, ['clean', '-q', '-fd']);
+  // `keep`: tệp chưa theo dõi được giữ lại (tệp kết quả như `review.json`).
+  const clean = await git(dir, ['clean', '-q', '-fd', ...keep.flatMap((k) => ['-e', `/${k}`])]);
   return clean.ok ? ok(undefined) : clean;
 }
 

@@ -161,6 +161,14 @@ export class RunManager {
     )?.runId;
   }
 
+  /** Lần chạy chưa kết thúc của loại tác tử `agentType` trên giai đoạn (tác tử review của cổng). */
+  activeAgent(projectCode: string, stage: number, agentType: string): string | undefined {
+    return [...this.#runs.values()].find(
+      (r) =>
+        !r.ended && r.projectCode === projectCode && r.stage === stage && r.agentType === agentType,
+    )?.runId;
+  }
+
   /** Theo dõi sự kiện, phát lại từ sau `afterSeq` (tiêu đề `Last-Event-ID`). */
   subscribe(runId: string, afterSeq: number, listener: RunListener): Subscription | undefined {
     const live = this.#runs.get(runId);
