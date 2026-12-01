@@ -10,7 +10,14 @@ import { join } from 'node:path';
 import { gitText } from '@sdlc-studio/core/git';
 import { installPaths, MemorySecretStore } from '@sdlc-studio/core/install';
 import { FakeClock } from '@sdlc-studio/core/kernel';
-import { ENVIRONMENTS_FILE, type Actor, type OpenedProject } from '@sdlc-studio/core/project';
+import {
+  defaultGates,
+  defaultParams,
+  ENVIRONMENTS_FILE,
+  type Actor,
+  type OpenedProject,
+  type Project,
+} from '@sdlc-studio/core/project';
 import { createTempRepo, type TempRepo } from '@sdlc-studio/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
@@ -124,7 +131,26 @@ const environments = (address: string) => `environments:
     usesSampleData: true
 `;
 
-async function fixture(address = base) {
+const projectOf = (gate5Required = false): Project => ({
+  schemaVersion: 1,
+  code: 'DEMO',
+  name: 'Dự án thử',
+  riskLevel: 'medium',
+  domainPack: 'default',
+  domainPackVersion: '0.1',
+  sourceLanguage: 'vi',
+  mainBranch: 'main',
+  currentPhase: 3,
+  createdAt: '2026-12-01T00:00:00Z',
+  // Cổng 1 đến 5 không bắt buộc: phần thực hiện của giai đoạn 6 mở (BR-COR-25).
+  gates: defaultGates().map((g) =>
+    g.gate < 5 || (g.gate === 5 && !gate5Required) ? { ...g, required: false } : g,
+  ),
+  agentModels: [],
+  params: defaultParams(),
+});
+
+async function fixture(address = base, gate5Required = false) {
   const t: TempRepo = await createTempRepo();
   const root = mkdtempSync(join(tmpdir(), 'sdlc sit '));
   cleanup.push(() => {
@@ -143,7 +169,11 @@ async function fixture(address = base) {
     clock: new FakeClock('2026-12-02T01:00:00Z'),
     commitOptions: {},
   } as never;
-  const opened = { ref: { code: 'DEMO' }, repo: t.repo } as unknown as OpenedProject;
+  const opened = {
+    ref: { code: 'DEMO' },
+    repo: t.repo,
+    project: { value: projectOf(gate5Required) },
+  } as unknown as OpenedProject;
   const secrets = new MemorySecretStore();
   await secrets.set('sdlc-studio/environment/sit-local', TOKEN);
   const shot = join(root, 'shot.png');
@@ -281,6 +311,19 @@ describe('đợt chạy SIT (TSK-135)', () => {
         await startTestRun(f.ctx, f.opened, viewer, { build: BUILD, environment: 'SIT cục bộ' }),
       ),
     ).toBe('ERR-PRJ-05');
+    // BR-COR-25: cổng 5 bắt buộc mà chưa ký thì phần thực hiện chưa mở.
+    const closed = await fixture(base, true);
+    expect(
+      code(
+        await startTestRun(
+          closed.ctx,
+          closed.opened,
+          writer,
+          { build: BUILD, environment: 'SIT cục bộ' },
+          closed.deps,
+        ),
+      ),
+    ).toBe('ERR-GAT-01');
   });
 
   it('FR-S6-09: nhập kết quả thủ công từng bước; bước Không đạt cần nhận xét (ERR-S6-06)', async () => {

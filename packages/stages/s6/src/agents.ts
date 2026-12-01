@@ -57,6 +57,7 @@ import {
 } from './rules.js';
 import { SCRIPTS_DIR } from './api-script.js';
 import { scriptProblems, scriptTc } from './script-scan.js';
+import { executionOpen } from './sit.js';
 import { S6_FILES, TEST_DIR } from './store.js';
 
 export const S6_SKILLS = ['test-design', 'review-s6', 'test-script'] as const;
@@ -658,6 +659,9 @@ export async function checkScriptUnit(dir: string): Promise<Result<void>> {
 
 /** Điều kiện của `test-script`: bộ test case đã được duyệt (FR-S6-19) tại commit của lần chạy. */
 export async function tcSetApproved(ctx: DefinitionContext): Promise<Result<void>> {
+  // `test-script` thuộc phần thực hiện (mục 2.2 của DDD-06): cổng 5 phải Đã ký (BR-COR-25).
+  const open = await executionOpen({ repo: ctx.repo, project: { value: ctx.project } }, ctx.commit);
+  if (!open.ok) return open;
   const files = await filesUnder(ctx, [S6_FILES.approval]);
   if (!files.ok) return files;
   return files.value.includes(S6_FILES.approval)

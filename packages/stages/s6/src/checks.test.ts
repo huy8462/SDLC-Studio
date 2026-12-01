@@ -24,6 +24,7 @@ import {
   TC_APPROVAL_KIND,
 } from './checks.js';
 import { coverageOf, coverageSummary, s6ViewOf } from './coverage.js';
+import { S6_EXEC_KIND } from './exec-checks.js';
 import { s6Pack } from './pack.js';
 import { readTestCases } from './rules.js';
 import { formatBrThresholds, formatTcApproval, S6_FILES } from './store.js';
@@ -190,7 +191,13 @@ describe('CHK-S6 phần thiết kế test', () => {
     expect(rs.map((r) => r.check)).toEqual([
       'CHK-S6-01',
       'CHK-S6-02',
+      'CHK-S6-03',
+      'CHK-S6-04',
+      'CHK-S6-05',
+      'CHK-S6-06',
+      'CHK-S6-07',
       'CHK-S6-08',
+      'CHK-S6-09',
       'CHK-S6-10',
       'CHK-S6-11',
     ]);
@@ -207,7 +214,10 @@ describe('CHK-S6 phần thiết kế test', () => {
         'tỷ lệ đạt, số DEF theo mức và trạng thái, số lỗi lọt: chưa có đợt chạy SIT',
     });
     expect(messages(rs, 'CHK-S6-08')).toEqual([`${NOT_COLLECTED} (${TC_APPROVAL_KIND})`]);
-    expect(gateResult(rs)).toBe('pass');
+    // CHK của phần SIT, UAT cần hàm thu thập `s6-exec` (exec-checks.test.ts).
+    expect(messages(rs, 'CHK-S6-03')).toEqual([`${NOT_COLLECTED} (${S6_EXEC_KIND})`]);
+    const design = ['CHK-S6-01', 'CHK-S6-02', 'CHK-S6-08', 'CHK-S6-10', 'CHK-S6-11'];
+    expect(gateResult(rs.filter((x) => design.includes(x.check)))).toBe('pass');
   });
 
   it('CHK-S6-01: FR không có TC; BR dưới 1 + 2 × G + N; bảng thiếu cột Yêu cầu nguồn', async () => {
@@ -445,8 +455,8 @@ describe('CHK-S6-08: sửa kết quả mong đợi sau khi duyệt (BR-S6-05)', 
 describe('sdlc gate 6 chạy CHK của phần thiết kế', () => {
   it('sổ CHK như máy chủ (CHK-COR và gói giai đoạn 6): CHK Chặn và Thống kê của cổng 6', async () => {
     const pack = s6Pack();
-    expect(pack).toMatchObject({ stage: 6, docTypes: ['TEST'], layers: ['TC'] });
-    expect(Object.keys(pack.collectors)).toEqual([TC_APPROVAL_KIND]);
+    expect(pack).toMatchObject({ stage: 6, docTypes: ['TEST'], layers: ['TC', 'DEF'] });
+    expect(Object.keys(pack.collectors)).toEqual([TC_APPROVAL_KIND, S6_EXEC_KIND]);
     const full = createRegistry(COR_CHECKS, pack.checks);
     const rows = ROWS.filter((r) => r.code !== 'TC-AB-004');
     const snap = await snapshotOf({ [SRS_PATH]: SRS, [TEST_PATH]: testDoc(rows) });
@@ -460,6 +470,11 @@ describe('sdlc gate 6 chạy CHK của phần thiết kế', () => {
     expect(codes.filter((c) => c.startsWith('CHK-S6'))).toEqual([
       'CHK-S6-01',
       'CHK-S6-02',
+      'CHK-S6-03',
+      'CHK-S6-04',
+      'CHK-S6-05',
+      'CHK-S6-06',
+      'CHK-S6-07',
       'CHK-S6-11',
     ]);
     expect(codes.filter((c) => c.startsWith('CHK-COR')).length).toBeGreaterThan(0);

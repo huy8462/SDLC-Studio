@@ -1,7 +1,7 @@
 /**
  * Kiểm tra CHK-S6 của phần thiết kế test ở cổng 6 (mục 8 của DDD-06, mục 10 của SRS-06; TSK-106):
  * CHK-S6-01, 02 (Chặn), 08, 10 (Gắn cờ), 11 (Thống kê). Các CHK của phần SIT và UAT (03 đến 07, 09)
- * thuộc Pha 3. Mỗi CHK là hàm thuần trên ảnh chụp của bộ máy cổng; phần đọc ảnh chụp dùng chung với ma
+ * ở `exec-checks.ts` (TSK-137). Mỗi CHK là hàm thuần trên ảnh chụp của bộ máy cổng; phần đọc ảnh chụp dùng chung với ma
  * trận độ phủ (`s6ViewOf`). "Đợt" là pha hiện tại của dự án (`currentPhase`).
  *
  * CHK-S6-08 cần bản ghi duyệt `.sdlc/stages/S6/tc-approval.yaml` và cột kết quả mong đợi tại commit
@@ -35,6 +35,7 @@ import {
   type BrMinimum,
   type TestCase,
 } from './rules.js';
+import { execStatsText, S6_EXEC_CHECKS } from './exec-checks.js';
 import type { S6Data } from './store.js';
 
 /** Kết quả lỗi thành ngoại lệ để bộ máy cổng báo "CHK không chạy được". */
@@ -386,7 +387,10 @@ export function s6DesignStats(tcs: readonly TestCase[]): S6DesignStats {
 }
 
 /** Giá trị của CHK-S6-11 ở dạng chữ. */
-export function formatDesignStats(s: S6DesignStats): string {
+export function formatDesignStats(
+  s: S6DesignStats,
+  exec = 'tỷ lệ đạt, số DEF theo mức và trạng thái, số lỗi lọt: chưa có đợt chạy SIT',
+): string {
   const part = <K extends string>(
     keys: readonly K[],
     label: Readonly<Record<K, string>>,
@@ -399,21 +403,32 @@ export function formatDesignStats(s: S6DesignStats): string {
   return (
     `TC ${s.total}; theo loại: ${part(TC_KINDS, TC_KIND_LABEL, s.byKind)}; ` +
     `theo cách chạy: ${part(TC_RUN_MODES, TC_RUN_LABEL, s.byRun)}; ` +
-    'tỷ lệ đạt, số DEF theo mức và trạng thái, số lỗi lọt: chưa có đợt chạy SIT'
+    exec
   );
 }
 
 /**
- * CHK-S6-11 (thống kê): số TC theo loại và cách chạy. Tỷ lệ đạt (BR-S6-24), số DEF và số lỗi lọt
- * (BR-S6-22) thuộc phần SIT và UAT (Pha 3).
+ * CHK-S6-11 (thống kê): số TC theo loại và cách chạy; tỷ lệ đạt (BR-S6-24), số DEF theo mức và trạng
+ * thái, số lỗi lọt (BR-S6-22) từ dữ liệu thu thập `s6-exec`.
  */
 const chk11: CheckDefinition = {
   ...one('CHK-S6-11', 'stat'),
+  // Đọc `s6-exec` khi đã thu (các CHK 03 đến 07, 09 cần nó); chưa thu thì phần thực thi trống.
   run: (snap) => ({
     violations: [],
-    value: formatDesignStats(s6DesignStats(s6ViewOf(snap).tcs.map((t) => t.row))),
+    value: formatDesignStats(
+      s6DesignStats(s6ViewOf(snap).tcs.map((t) => t.row)),
+      execStatsText(snap),
+    ),
   }),
 };
 
-/** CHK-S6 của phần thiết kế test (cổng 6). */
-export const S6_CHECKS: readonly CheckDefinition[] = [chk01, chk02, chk08, chk10, chk11];
+/** CHK-S6 của cổng 6: phần thiết kế test và phần SIT, UAT, theo mã. */
+export const S6_CHECKS: readonly CheckDefinition[] = [
+  chk01,
+  chk02,
+  ...S6_EXEC_CHECKS,
+  chk08,
+  chk10,
+  chk11,
+];

@@ -39,7 +39,8 @@ export const DEF_CODE = '^DEF-[0-9]{3,}$';
 export const UC_CODE = '^UC(-[A-Z0-9]+)?-[0-9]+(\\.[0-9]+)?$';
 /** Mã yêu cầu nguồn của DEF: FR, BR, NFR, SCR, API hoặc UC. */
 export const REQUIREMENT_CODE = '^(FR|BR|NFR|SCR|API|UC)(-[A-Z0-9]+)?-[0-9]+(\\.[0-9]+)?$';
-export const CR_CODE = '^CR-[0-9]{3,}$';
+/** Mã CR như lõi cấp (`CR-01`, mục 3.2 của DDD-00). */
+export const CR_CODE = '^CR-[0-9]{2,}$';
 
 /** Độ dài nhận xét của bước Không đạt (ERR-S6-06) và lý do quyết định DEF (ERR-S6-03). */
 export const STEP_MESSAGE = { min: 5, max: 2000 } as const;

@@ -4,7 +4,8 @@
  *
  * `startTestRun(build, environment, testCases?)`:
  *
- * 1. Quyền người soạn (`document.edit`). Thiếu bản build hoặc bản build sai dạng, môi trường không có
+ * 1. Quyền người soạn (`document.edit`); phần SIT chưa mở (cổng 5 chưa Đã ký, BR-COR-25): ERR-GAT-01.
+ *    Thiếu bản build hoặc bản build sai dạng, môi trường không có
  *    trong `environments.yaml`, không phải loại `sit` hoặc không có địa chỉ: ERR-S6-01.
  * 2. Gọi thử `GET /` của môi trường qua `http.callSut`; không kết nối được trong 30 giây: ERR-S6-07
  *    (mọi mã phản hồi đều là kết nối được).
@@ -28,6 +29,7 @@ import path from 'node:path';
 
 import { runUiScript, type UiScriptOptions, type UiScriptRun } from '@sdlc-studio/core/browser';
 import { commit, headCommit, listFiles, readBlobs, type CommitFile } from '@sdlc-studio/core/git';
+import { gateView, stageOpen } from '@sdlc-studio/core/gate';
 import { callSut } from '@sdlc-studio/core/http';
 import type { SecretStore } from '@sdlc-studio/core/install';
 import { err, ok, timestamp, type Result } from '@sdlc-studio/core/kernel';
@@ -37,6 +39,7 @@ import {
   type Actor,
   type Environment,
   type OpenedProject,
+  type Project,
   type ProjectContext,
 } from '@sdlc-studio/core/project';
 
@@ -78,6 +81,21 @@ export interface StartTestRunInput {
 
 const author = (actor: Actor) => ({ name: actor.displayName, email: actor.email });
 const BUILD = new RegExp(BUILD_PATTERN);
+
+/**
+ * Phần SIT và UAT của giai đoạn 6 đã mở: cổng 5 Đã ký hoặc không bắt buộc (BR-COR-25); chưa mở là
+ * ERR-GAT-01.
+ */
+export async function executionOpen(
+  opened: Pick<OpenedProject, 'repo'> & { readonly project: { readonly value: Project } },
+  at = 'HEAD',
+): Promise<Result<void>> {
+  const view = await gateView(opened.repo, opened.project.value, undefined, at);
+  if (!view.ok) return view;
+  return stageOpen(6, 'execution', view.value.okOf)
+    ? ok(undefined)
+    : err('ERR-GAT-01', { gate: 6 });
+}
 
 /** Môi trường SIT dùng được để chạy (ERR-S6-01). */
 export function sitEnvironment(
@@ -241,6 +259,8 @@ export async function startTestRun(
   if (!build.ok) return build;
   const head = await headCommit(opened.repo);
   if (!head.ok) return head;
+  const open = await executionOpen(opened, head.value);
+  if (!open.ok) return open;
   const envs = await readEnvironments(opened.repo, head.value);
   if (!envs.ok) return envs;
   const env = sitEnvironment(envs.value, input.environment);
@@ -374,6 +394,8 @@ export async function saveManualResult(
   if (!steps.ok) return steps;
   const head = await headCommit(opened.repo);
   if (!head.ok) return head;
+  const open = await executionOpen(opened, head.value);
+  if (!open.ok) return open;
   const exec = await readS6Exec(opened.repo, head.value);
   if (!exec.ok) return exec;
   const run = exec.value.data.runs.find((r) => r.seq === seq);

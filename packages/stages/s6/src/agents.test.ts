@@ -201,10 +201,16 @@ async function repo(files: Readonly<Record<string, string>>): Promise<TempRepo> 
   return t;
 }
 
-async function ctxOf(t: TempRepo): Promise<DefinitionContext> {
+/** Cổng 1 đến 5 không bắt buộc: phần thực hiện của giai đoạn 6 mở (`test-script`, BR-COR-25). */
+const EXEC_PROJECT: Project = {
+  ...PROJECT,
+  gates: defaultGates().map((g) => (g.gate < 6 ? { ...g, required: false } : g)),
+};
+
+async function ctxOf(t: TempRepo, project: Project = PROJECT): Promise<DefinitionContext> {
   const commit = await gitText(t.repo.root, ['rev-parse', 'HEAD']);
   if (!commit.ok) throw new Error(commit.error.code);
-  return { repo: t.repo, project: PROJECT, stage: 6, commit: commit.value };
+  return { repo: t.repo, project, stage: 6, commit: commit.value };
 }
 
 interface Fixture {
@@ -217,7 +223,10 @@ interface Fixture {
 }
 
 /** Repo tạm có `files`, dự án đợt 2 với cổng 1, 2 không bắt buộc, kết nối giả. */
-async function fixture(files: Readonly<Record<string, string>>): Promise<Fixture> {
+async function fixture(
+  files: Readonly<Record<string, string>>,
+  project: Project = PROJECT,
+): Promise<Fixture> {
   const t = await createTempRepo();
   await t.write(files);
   const root = mkdtempSync(join(tmpdir(), 'sdlc tác tử s6 '));
@@ -247,7 +256,7 @@ async function fixture(files: Readonly<Record<string, string>>): Promise<Fixture
     },
     random: () => `t${String((n += 1)).padStart(3, '0')}`,
   });
-  const p: RunProject = { code: PROJECT.code, repo: t.repo, project: PROJECT };
+  const p: RunProject = { code: project.code, repo: t.repo, project };
   return {
     t,
     commands,
@@ -732,21 +741,24 @@ const b = await import(ten);
 });
 
 describe('test-script với bộ nối Claude giả (TSK-136)', () => {
-  it('điều kiện trước: bộ test case phải được duyệt', async () => {
+  it('điều kiện trước: cổng 5 Đã ký và bộ test case đã duyệt', async () => {
     const t = await repo({ [TEST_PATH]: testDoc(SCRIPT_ROWS) });
-    expect(reason((await TEST_SCRIPT_DEFINITION.precondition?.(await ctxOf(t))) ?? ok(1))).toBe(
-      'SYS-02: bộ test case chưa được duyệt',
-    );
+    const pre = async (project: Project) =>
+      reason((await TEST_SCRIPT_DEFINITION.precondition?.(await ctxOf(t, project))) ?? ok(1));
+    expect(await pre(EXEC_PROJECT)).toBe('SYS-02: bộ test case chưa được duyệt');
     await t.write({ [S6_FILES.approval]: APPROVAL });
-    expect(reason((await TEST_SCRIPT_DEFINITION.precondition?.(await ctxOf(t))) ?? ok(1))).toBe(
-      'ok',
-    );
-    const inputs = await TEST_SCRIPT_DEFINITION.inputs(await ctxOf(t));
+    expect(await pre(EXEC_PROJECT)).toBe('ok');
+    // BR-COR-25: cổng 5 bắt buộc mà chưa ký thì phần thực hiện chưa mở.
+    expect(await pre(PROJECT)).toMatch(/^ERR-GAT-01/);
+    const inputs = await TEST_SCRIPT_DEFINITION.inputs(await ctxOf(t, EXEC_PROJECT));
     expect(inputs.ok && inputs.value).toEqual([TEST_PATH]);
   });
 
   it('tệp nhập fs bị loại; kịch bản đúng được commit theo TC', async () => {
-    const f = await fixture({ [TEST_PATH]: testDoc(SCRIPT_ROWS), [S6_FILES.approval]: APPROVAL });
+    const f = await fixture(
+      { [TEST_PATH]: testDoc(SCRIPT_ROWS), [S6_FILES.approval]: APPROVAL },
+      EXEC_PROJECT,
+    );
     const bad = await f.run('test-script', (cwd) => {
       writeIn(cwd, { [UI_PATH]: `import { readFileSync } from 'node:fs';\n${UI_OK}` });
       return { lines: [say('<<unit-done: TC-AB-001>>'), RESULT] };
