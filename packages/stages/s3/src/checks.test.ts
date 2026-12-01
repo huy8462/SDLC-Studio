@@ -732,7 +732,7 @@ describe('cổng 3 trên bộ TSD, DDD của SDLC-Studio ở cây làm việc (m
     expect(gateResult(rs)).toBe('pass');
   });
 
-  it('quy tắc gán chuyển từ gen.py (__fixtures__/assignment-rules.yaml): cùng kết quả CHK-S3-01, 02; bảng gán lệch đúng 1 dòng', async () => {
+  it('quy tắc gán chuyển từ gen.py (__fixtures__/assignment-rules.yaml, nay ở docs/TSD/_data): cùng kết quả CHK-S3-01, 02; bảng gán không lệch', async () => {
     const content = {
       ...workingTree(),
       [S3_FILES.rules]: readFileSync(
@@ -744,14 +744,13 @@ describe('cổng 3 trên bộ TSD, DDD của SDLC-Studio ở cây làm việc (m
     for (const currentPhase of [2, 4]) {
       const rs = runGate(snap, { gate: 3, currentPhase, domain: {} }, registry);
       expect([messages(rs, 'CHK-S3-01'), messages(rs, 'CHK-S3-02')]).toEqual([[], []]);
-      // Bảng gán của TSD-GAN-YEU-CAU (gen.py sinh) bằng đầu ra của bộ sinh, trừ FR-CHG-01: dòng FR của
-      // SRS-00 đã đổi (thêm câu về pha, cột Pha thành 1) sau lần sinh bảng cuối.
+      // Bảng gán của TSD-GAN-YEU-CAU sinh lại ở TSK-111 bằng đúng quy tắc này.
       expect(
         rs
           .find((r) => r.check === 'CHK-S3-03')
           ?.violations.filter((v) => v.docId === 'TSD-GAN-YEU-CAU')
           .map((v) => [v.code, v.message.split(':')[0]]),
-      ).toEqual([['FR-CHG-01', 'bảng gán FR']]);
+      ).toEqual([]);
     }
   });
 });

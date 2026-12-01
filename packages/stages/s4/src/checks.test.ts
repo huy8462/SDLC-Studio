@@ -503,7 +503,7 @@ describe.skipIf(!hasPython)(
       expect(nums(value).slice(0, 5)).toEqual(nums(base.stat));
     });
 
-    it('kết quả gốc trên repo SDLC Studio (cổng 4, pha 9, chưa thu thập)', () => {
+    it('kết quả trên repo SDLC Studio (cổng 4, pha 9, sau lần chụp đủ của TSK-111)', () => {
       const baseline = Object.fromEntries(
         [...results.values()]
           .filter((r) => r.check.startsWith('CHK-S4-'))
@@ -515,26 +515,20 @@ describe.skipIf(!hasPython)(
       expect(baseline).toEqual({
         'CHK-S4-01': 'pass: 0',
         'CHK-S4-02': 'pass: 0',
-        'CHK-S4-03': 'fail: 1',
-        'CHK-S4-04': 'fail: 1',
+        'CHK-S4-03': 'pass: 0',
+        'CHK-S4-04': 'pass: 0',
         'CHK-S4-05': 'fail: 1',
-        'CHK-S4-06': 'fail: 1',
+        'CHK-S4-06': 'pass: 0',
         'CHK-S4-07': 'pass: 0',
-        'CHK-S4-08': 'fail 152/154: 2',
+        'CHK-S4-08': 'pass 154/154: 0',
         'CHK-S4-09': 'pass 768: 0',
         'CHK-S4-10': 'pass: 0',
         'CHK-S4-11': expect.stringMatching(
           /^stat SCR 77; thiết kế 384; tệp màn hình 384; luồng 68; cạnh 108; ảnh 154; /,
         ),
       });
-      expect(messages(results.get('CHK-S4-03'))).toEqual(['SCR-01: trường thiếu: Thư điện tử']);
       expect(messages(results.get('CHK-S4-05'))).toEqual([
         'Bộ quy chuẩn giao diện chưa được Trưởng thiết kế duyệt',
-      ]);
-      // SCR-03 không đổi ở commit 9246230 nên ảnh ghi commit đó không phải commit gần nhất của màn hình.
-      expect(messages(results.get('CHK-S4-08'))).toEqual([
-        expect.stringMatching(/^SCR-03: ảnh ở kích thước dien-thoai chụp tại commit 9246230/),
-        expect.stringMatching(/^SCR-03: ảnh ở kích thước may-tinh chụp tại commit 9246230/),
       ]);
       expect([...results.keys()].filter((k) => k.startsWith('CHK-COR-'))).toHaveLength(11);
     });

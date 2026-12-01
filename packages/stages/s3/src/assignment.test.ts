@@ -82,13 +82,12 @@ describe('bảng gán FR, NFR vào CMP (TSK-091)', () => {
       assignDoc.indexOf('## 4. '),
     );
     const sec4 = assignDoc.slice(assignDoc.indexOf('## 4. ')).split('\n').slice(2).join('\n');
-    // Tệp bảng gán sinh lần cuối ở CR-008; FR-CHG-01 đổi cột Pha ở Pha 1 (CR-013) nên chỉ dòng đó
-    // khác. Tệp được sinh lại bằng gói giai đoạn 3 ở TSK-111.
+    // Tệp bảng gán sinh lại bằng gói giai đoạn 3 ở TSK-111 (dòng FR-CHG-01 theo cột Pha của CR-013).
     const want = sec3.trim().split('\n');
     const got = frTable.split('\n');
     expect(got).toHaveLength(want.length);
     const differ = got.filter((l, i) => l !== want[i]).map((l) => l.split(' | ')[0]);
-    expect(differ).toEqual(['| FR-CHG-01']);
+    expect(differ).toEqual([]);
     expect(cmpTable).toBe(sec4.trim());
   });
 
