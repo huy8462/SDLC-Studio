@@ -16,11 +16,16 @@ import {
 import { err, findUp, ok, systemClock, type Result } from '@sdlc-studio/core/kernel';
 import { s1Pack, type StagePack } from '@sdlc-studio/stage-s1';
 import { s2Pack } from '@sdlc-studio/stage-s2';
+import { s3Pack } from '@sdlc-studio/stage-s3';
 
 import { CODE_LOADERS } from './routes/projects.js';
 
 /** Gói giai đoạn đã có CHK. */
-export const STAGE_PACKS: readonly StagePack[] = [s1Pack({ clock: systemClock }), s2Pack()];
+export const STAGE_PACKS: readonly StagePack[] = [
+  s1Pack({ clock: systemClock }),
+  s2Pack(),
+  s3Pack(),
+];
 
 /** Sổ CHK của bản cài đặt: 11 CHK-COR và CHK của các gói giai đoạn. */
 export const REGISTRY = createRegistry(COR_CHECKS, ...STAGE_PACKS.map((p) => p.checks));

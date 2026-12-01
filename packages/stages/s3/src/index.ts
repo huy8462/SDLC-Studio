@@ -5,3 +5,7 @@ export * from './tsd.js';
 export * from './constraints.js';
 export * from './options.js';
 export * from './assignment.js';
+export * from './generate.js';
+export * from './apispec.js';
+export * from './checks.js';
+export * from './pack.js';

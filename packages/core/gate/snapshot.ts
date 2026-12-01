@@ -30,8 +30,10 @@ export interface GateSnapshot {
   /** `docs(g)`: tệp nguồn của các loại tài liệu thuộc giai đoạn `g`, cả hai ngôn ngữ. */
   readonly docs: readonly DocumentFile[];
   /**
-   * Văn bản theo đường dẫn của từng tệp trong `docs` và của tài liệu đầu vào (tệp nguồn của các giai
-   * đoạn mà cổng `g` cần Đã ký, `STAGE_PREREQUISITES`), ví dụ bảng BRQ cho CHK-S2-01.
+   * Văn bản theo đường dẫn của từng tệp trong `docs`, của tài liệu đầu vào (tệp nguồn của các giai
+   * đoạn mà cổng `g` cần Đã ký, `STAGE_PREREQUISITES`), ví dụ bảng BRQ cho CHK-S2-01, và của tệp đặc tả
+   * máy đọc được của giai đoạn `g` (`isSpecFile`), ví dụ `docs/DDD/api/openapi.yaml` cho CHK-S3-03.
+   * Tệp đặc tả không được đọc YAML ở đây: CHK tự đọc và báo lỗi định dạng (ERR-S3-03).
    */
   readonly texts: ReadonlyMap<string, string>;
   /** Tệp `_data/*.yaml` của các loại tài liệu (mọi giai đoạn) đã đọc YAML, theo đường dẫn. */
@@ -64,6 +66,18 @@ export function inputStages(gate: number): number[] {
 /** Thư mục tài liệu của giai đoạn `stage`. */
 export function stageDirs(stage: number): string[] {
   return DOC_TYPE_REGISTRY.filter((t) => t.stage === stage).map((t) => t.dir);
+}
+
+/**
+ * Tệp đặc tả máy đọc được trong thư mục tài liệu của giai đoạn (`.yaml`, `.yml`, `.json` ngoài
+ * `_data`), ví dụ `docs/DDD/api/openapi.yaml`, `docs/DDD/api/integrations.yaml` (mục 2.1 của DDD-03).
+ */
+export function isSpecFile(path: string, dirs: readonly string[]): boolean {
+  return (
+    dirs.some((d) => path.startsWith(`${d}/`)) &&
+    /\.(ya?ml|json)$/.test(path) &&
+    !path.split('/').includes('_data')
+  );
 }
 
 /** Tệp kết quả thu thập: `.sdlc/stages/S<n>/collected/<loại>.yaml`. */
@@ -106,17 +120,21 @@ export async function buildGateSnapshot(
   if (!listed.ok) return listed;
   const dataFiles = listed.value.filter((e) => /^docs\/[^/]+\/_data\/[^/]+\.yaml$/.test(e.path));
   const collectedFiles = listed.value.filter((e) => e.path.startsWith('.sdlc/'));
+  const specFiles = listed.value.filter((e) => isSpecFile(e.path, dirs));
   const blobs = await readBlobs(repo, [
     ...docs.map((d) => d.blobHash),
     ...dataFiles.map((e) => e.blobHash),
     ...collectedFiles.map((e) => e.blobHash),
     ...inputs.map((d) => d.blobHash),
+    ...specFiles.map((e) => e.blobHash),
   ]);
   if (!blobs.ok) return blobs;
   const text = (i: number) => Buffer.from(blobs.value[i] ?? []).toString('utf8');
   const texts = new Map(docs.map((d, i) => [d.path, text(i)]));
   const inputBase = docs.length + dataFiles.length + collectedFiles.length;
   for (const [j, d] of inputs.entries()) texts.set(d.path, text(inputBase + j));
+  const specBase = inputBase + inputs.length;
+  for (const [j, e] of specFiles.entries()) texts.set(e.path, text(specBase + j));
   const data = new Map<string, unknown>();
   for (const [j, e] of dataFiles.entries()) {
     const v = parseYamlValue(text(docs.length + j), e.path);
