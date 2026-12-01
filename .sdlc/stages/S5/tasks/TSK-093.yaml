@@ -1,9 +1,9 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-093
 batch: P2
-description: 'Giai đoạn 3: skill soạn TSD, soạn DDD theo từng CMP, đọc mã nguồn hiện có'
+description: "Giai đoạn 3: skill soạn TSD, soạn DDD theo từng CMP, đọc mã nguồn hiện có"
 layer: other
-milestone: 'M2.2. Giai đoạn 3: mô hình dữ liệu, đối chiếu API, cổng 3'
+milestone: "M2.2. Giai đoạn 3: mô hình dữ liệu, đối chiếu API, cổng 3"
 cmp: CMP-23
 frCodes:
 - FR-S3-04
@@ -26,9 +26,9 @@ steps:
   - packages/stages/s3/src/agents.test.ts
   - packages/server/src/agents.ts
   brCodes: []
-  verify: 'Test với bộ nối Claude giả: đơn vị ghi ngoài `docs/TSD` bị loại'
+  verify: "Test với bộ nối Claude giả: đơn vị ghi ngoài `docs/TSD` bị loại"
 - order: 2
-  action: '`compose-ddd` theo từng CMP: đơn vị là CMP, chạy bộ sinh sau mỗi đơn vị, bắt đầu lại từ CMP chưa có'
+  action: "`compose-ddd` theo từng CMP: đơn vị là CMP, chạy bộ sinh sau mỗi đơn vị, bắt đầu lại từ CMP chưa có"
   files:
   - packages/stages/s3/src/agents.ts
   - packages/stages/s3/src/agents.test.ts
@@ -36,5 +36,6 @@ steps:
   verify: Dừng giữa chừng rồi chạy lại thì bắt đầu từ CMP chưa có
 doneCriteria: Bốn tác tử `options`, `compose-tsd`, `compose-ddd`, `review` của giai đoạn 3 có skill không chứa tên mô hình; `compose-ddd` commit theo từng CMP và soạn tiếp từ CMP chưa có. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 78a9e1a7352a73232274b3ef605e3ca375d83065

@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-009
 batch: P0
-description: 'Chỉ mục truy vết: bảng mã, tham chiếu, liên kết và bộ đệm. Mục 5.3 của DDD-00, mục 4.7 của DDD tổng quan. CodeEntry thuộc điểm cuối của Pha 1 nhưng là nền của chỉ mục nên làm ở đây.'
+description: "Chỉ mục truy vết: bảng mã, tham chiếu, liên kết và bộ đệm. Mục 5.3 của DDD-00, mục 4.7 của DDD tổng quan. CodeEntry thuộc điểm cuối của Pha 1 nhưng là nền của chỉ mục nên làm ở đây."
 layer: database
 milestone: M0.2. Lõi tài liệu và truy vết qua dòng lệnh
 cmp: CMP-03
@@ -23,22 +23,23 @@ steps:
   files:
   - packages/core/trace/model.ts
   brCodes: []
-  verify: '`tsc` đạt; test so tên thuộc tính với lược đồ trong openapi.yaml'
+  verify: "`tsc` đạt; test so tên thuộc tính với lược đồ trong openapi.yaml"
 - order: 2
-  action: 'Viết `buildIndex(commit)`: quét mọi tệp nguồn, thu mã được khai báo (bảng `declares`, chỉ thị), tham chiếu trong văn bản, liên kết giữa các tầng theo cột nguồn'
+  action: "Viết `buildIndex(commit)`: quét mọi tệp nguồn, thu mã được khai báo (bảng `declares`, chỉ thị), tham chiếu trong văn bản, liên kết giữa các tầng theo cột nguồn"
   files:
   - packages/core/trace/index-build.ts
   - packages/core/trace/index-build.test.ts
   brCodes: []
-  verify: 'Test trên dự án mẫu nhỏ: số mã, số tham chiếu, số liên kết đúng con số đếm tay ghi trong test'
+  verify: "Test trên dự án mẫu nhỏ: số mã, số tham chiếu, số liên kết đúng con số đếm tay ghi trong test"
 - order: 3
   action: Thêm bộ đệm kết quả phân tích từng tệp theo mã băm blob của git ở `<thư mục dữ liệu>/cache/<projectId>/`; xóa bộ đệm thì dựng lại được
   files:
   - packages/core/trace/cache.ts
   - packages/core/trace/cache.test.ts
   brCodes: []
-  verify: 'Test: lần chạy thứ hai chỉ phân tích lại tệp vừa đổi; kết quả có và không có bộ đệm giống nhau'
+  verify: "Test: lần chạy thứ hai chỉ phân tích lại tệp vừa đổi; kết quả có và không có bộ đệm giống nhau"
 doneCriteria: Chỉ mục của repo SDLC-Studio liệt kê đủ các mã FR, BR, SCR, API, CHK, ERR, CMP, ADR đã khai báo, kèm tệp, mục, dòng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

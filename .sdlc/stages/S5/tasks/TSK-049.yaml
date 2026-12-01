@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-049
 batch: P1
 description: Lệnh `sdlc gate` và `sdlc collect` (API-04)
@@ -28,7 +28,8 @@ steps:
   - .github/workflows/ci.yml
   brCodes: []
   verify: CI chạy lệnh và báo kết quả
-doneCriteria: '`sdlc gate 2` chạy trên repo SDLC-Studio, in kết quả CHK, mã thoát theo integrations.yaml, không ghi gì vào repo. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+doneCriteria: "`sdlc gate 2` chạy trên repo SDLC-Studio, in kết quả CHK, mã thoát theo integrations.yaml, không ghi gì vào repo. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

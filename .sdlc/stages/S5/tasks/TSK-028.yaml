@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-028
 batch: P0
-description: 'Bộ đề đánh giá bản đầu: định dạng, dự án mẫu có lỗi cài sẵn. Mục 5.12 của DDD-00; NFR-02 (chỉ dữ liệu mẫu).'
+description: "Bộ đề đánh giá bản đầu: định dạng, dự án mẫu có lỗi cài sẵn. Mục 5.12 của DDD-00; NFR-02 (chỉ dữ liệu mẫu)."
 layer: database
 milestone: M0.5. Bộ đề, hiệu năng, đóng Pha 0
 cmp: CMP-12
@@ -22,7 +22,7 @@ steps:
   - packages/core/eval/suite.ts
   - packages/core/eval/suite.test.ts
   brCodes: []
-  verify: 'Test: bộ đề thiếu `expected.yaml` bị từ chối kèm tên dự án mẫu'
+  verify: "Test: bộ đề thiếu `expected.yaml` bị từ chối kèm tên dự án mẫu"
 - order: 2
   action: Soạn dự án mẫu 'thư viện sách' gồm BRD và SRS rút gọn theo định dạng tệp nguồn, cài 1 mã trùng, 1 mã mồ côi, 1 tham chiếu tới mã không tồn tại, ghi đáp án
   files:
@@ -31,8 +31,9 @@ steps:
   - evals/library/repo/docs/BRD/brd-library.vi.md
   - evals/library/repo/docs/SRS/srs-library.vi.md
   brCodes: []
-  verify: '`sdlc check evals/library/repo` báo đúng 3 vi phạm trùng đáp án; quét bí mật trên `evals/` cho 0 phát hiện'
-doneCriteria: '`evals/` có một dự án mẫu với `expected.yaml` ghi 3 lỗi truy vết cài sẵn; mọi dữ liệu là dữ liệu mẫu. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+  verify: "`sdlc check evals/library/repo` báo đúng 3 vi phạm trùng đáp án; quét bí mật trên `evals/` cho 0 phát hiện"
+doneCriteria: "`evals/` có một dự án mẫu với `expected.yaml` ghi 3 lỗi truy vết cài sẵn; mọi dữ liệu là dữ liệu mẫu. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

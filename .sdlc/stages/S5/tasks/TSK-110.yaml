@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-110
 batch: P2
 description: Kiểm thử giao diện của Pha 2 và kiểm tra khả năng truy cập
@@ -27,5 +27,6 @@ steps:
   verify: Đạt trên Chromium trong cloud; Firefox, Edge ở CI và máy chủ sản phẩm
 doneCriteria: Luồng chọn phương án, xem bảng gán, mở prototype và ghi nhận xét, duyệt bộ test case chạy được trên Chromium; 0 vi phạm WCAG 2.2 AA mức nghiêm trọng trên màn hình mới. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 78a9e1a7352a73232274b3ef605e3ca375d83065

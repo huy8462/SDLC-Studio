@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-040
 batch: P1
 description: SCR-13 Ma trận truy vết, SCR-14 Tra cứu theo mã
@@ -16,14 +16,14 @@ dependsOn:
 - TSK-039
 steps:
 - order: 1
-  action: 'SCR-13 Ma trận truy vết: chọn tầng, lọc pha, chỉ chỗ thiếu, ô trống tô cảnh báo, tỷ lệ phủ từng cặp'
+  action: "SCR-13 Ma trận truy vết: chọn tầng, lọc pha, chỉ chỗ thiếu, ô trống tô cảnh báo, tỷ lệ phủ từng cặp"
   files:
   - packages/web/src/screens/TraceMatrix.tsx
   - packages/web/src/screens/TraceMatrix.test.tsx
   brCodes: []
   verify: Test giao diện đạt; bảng cuộn ngang trên điện thoại
 - order: 2
-  action: 'SCR-14 Tra cứu theo mã: ô tìm, mã đang tra, tầng trên, tầng dưới, mỗi mã dẫn về tài liệu khai báo'
+  action: "SCR-14 Tra cứu theo mã: ô tìm, mã đang tra, tầng trên, tầng dưới, mỗi mã dẫn về tài liệu khai báo"
   files:
   - packages/web/src/screens/CodeLookup.tsx
   - packages/web/src/screens/CodeLookup.test.tsx
@@ -34,5 +34,6 @@ steps:
   verify: Test giao diện đạt; mở mã từ ma trận đi tới SCR-14
 doneCriteria: SCR-13, SCR-14 khớp prototype, đủ bốn trạng thái, 0 vi phạm axe mức nghiêm trọng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

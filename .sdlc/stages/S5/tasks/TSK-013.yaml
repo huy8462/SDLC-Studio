@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-013
 batch: P0
 description: Cấu hình bản cài đặt, kho bí mật, `sdlc doctor`. Mục 2.3 của DDD tổng quan; mục 5.13 của DDD-00; ADR-013.
@@ -24,7 +24,7 @@ steps:
   - packages/core/install/paths.ts
   - packages/core/install/config.test.ts
   brCodes: []
-  verify: 'Test với `SDLC_HOME` trỏ tới thư mục tạm: tạo, đọc lại đúng; hai tiến trình ghi đồng thời không làm hỏng tệp'
+  verify: "Test với `SDLC_HOME` trỏ tới thư mục tạm: tạo, đọc lại đúng; hai tiến trình ghi đồng thời không làm hỏng tệp"
 - order: 2
   action: Viết giao diện `SecretStore` (`get`, `set`, `delete`) với bản thực hiện bằng `@napi-rs/keyring` và bản trong bộ nhớ cho kiểm thử
   files:
@@ -39,8 +39,9 @@ steps:
   - packages/cli/src/commands/doctor.ts
   - packages/core/install/doctor.test.ts
   brCodes: []
-  verify: 'Trên máy chủ sản phẩm: mọi dòng bắt buộc đạt; test với git giả phiên bản 2.30 báo không đạt'
-doneCriteria: '`sdlc doctor` in bảng kiểm Node.js, git, Claude Code, quyền ghi thư mục dữ liệu, kho bí mật trên máy chủ sản phẩm. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+  verify: "Trên máy chủ sản phẩm: mọi dòng bắt buộc đạt; test với git giả phiên bản 2.30 báo không đạt"
+doneCriteria: "`sdlc doctor` in bảng kiểm Node.js, git, Claude Code, quyền ghi thư mục dữ liệu, kho bí mật trên máy chủ sản phẩm. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

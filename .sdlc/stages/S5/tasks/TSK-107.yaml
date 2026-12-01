@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-107
 batch: P2
-description: 'Giai đoạn 6 (thiết kế test): skill soạn kế hoạch kiểm thử và sinh test case'
+description: "Giai đoạn 6 (thiết kế test): skill soạn kế hoạch kiểm thử và sinh test case"
 layer: other
 milestone: M2.4. Thiết kế test của giai đoạn 6
 cmp: CMP-26
@@ -22,8 +22,9 @@ steps:
   - packages/stages/s6/src/agents.test.ts
   - packages/server/src/agents.ts
   brCodes: []
-  verify: 'Test với bộ nối Claude giả: tệp test-data có số thẻ thật bị loại'
+  verify: "Test với bộ nối Claude giả: tệp test-data có số thẻ thật bị loại"
 doneCriteria: Tác tử `test-design` và phần review của giai đoạn 6 có skill; đầu vào có bảng ngưỡng tính sẵn; tệp dữ liệu kiểm thử có dữ liệu thật bị loại. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 78a9e1a7352a73232274b3ef605e3ca375d83065

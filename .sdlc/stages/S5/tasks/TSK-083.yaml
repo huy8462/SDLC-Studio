@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-083
 batch: P1
-description: 'Giai đoạn 2: quy tắc FR, BR, NFR, SCR, API, ERR; tính lại ví dụ số; quét từ mơ hồ; 11 kiểm tra CHK-S2'
+description: "Giai đoạn 2: quy tắc FR, BR, NFR, SCR, API, ERR; tính lại ví dụ số; quét từ mơ hồ; 11 kiểm tra CHK-S2"
 layer: backend
 milestone: M1.7. Giai đoạn 2 trên web, đóng Pha 1
 cmp: CMP-22
@@ -39,8 +39,9 @@ steps:
   - packages/stages/s2/src/checks.test.ts
   - packages/stages/s2/src/pack.ts
   brCodes: []
-  verify: '`sdlc gate 2` trên repo SDLC-Studio chạy đủ CHK-COR và CHK-S2'
+  verify: "`sdlc gate 2` trên repo SDLC-Studio chạy đủ CHK-COR và CHK-S2"
 doneCriteria: 11 CHK-S2 chạy trên bộ SRS của SDLC-Studio; tính lại ví dụ số và quét từ mơ hồ đúng ví dụ của SRS-02. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

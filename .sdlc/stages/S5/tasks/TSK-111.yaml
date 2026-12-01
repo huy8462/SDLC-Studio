@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-111
 batch: P2
-description: 'Đóng Pha 2: bộ TSD, DDD, UI/UX của SDLC-Studio qua cổng 3 và 4 trên sản phẩm'
+description: "Đóng Pha 2: bộ TSD, DDD, UI/UX của SDLC-Studio qua cổng 3 và 4 trên sản phẩm"
 layer: other
 milestone: M2.5. Đóng Pha 2
 cmp: CMP-17
@@ -21,14 +21,15 @@ steps:
   - tools/tsd-ddd/to-data.mjs
   - tools/dev/p2-acceptance.md
   brCodes: []
-  verify: '`sdlc gate 3`, `sdlc gate 4` 0 vi phạm Chặn'
+  verify: "`sdlc gate 3`, `sdlc gate 4` 0 vi phạm Chặn"
 - order: 2
-  action: 'Test trên máy Windows của chủ sản phẩm: build, test, chụp ảnh và axe trên 77 SCR, nộp và ký cổng 3, 4 trên bản sao'
+  action: "Test trên máy Windows của chủ sản phẩm: build, test, chụp ảnh và axe trên 77 SCR, nộp và ký cổng 3, 4 trên bản sao"
   files:
   - tools/dev/p2-acceptance.md
   brCodes: []
   verify: Mọi tiêu chí đạt hoặc có điểm ghi vào CR gộp của Pha 2
 doneCriteria: TSD, DDD, UI/UX của SDLC-Studio có 0 vi phạm Chặn ở cổng 3 và cổng 4; biên bản đóng Pha 2 ghi kết quả trên máy chủ sản phẩm. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 78a9e1a7352a73232274b3ef605e3ca375d83065

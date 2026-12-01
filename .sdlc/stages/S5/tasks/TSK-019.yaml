@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-019
 batch: P0
-description: 'Khung giao diện web: chủ đề từ bộ quy chuẩn, định tuyến, lớp gọi API, hai ngôn ngữ. Mục 5.16 của DDD-00; `docs/UIUX/tokens.json`, `docs/UIUX/strings.json`; ADR-010.'
+description: "Khung giao diện web: chủ đề từ bộ quy chuẩn, định tuyến, lớp gọi API, hai ngôn ngữ. Mục 5.16 của DDD-00; `docs/UIUX/tokens.json`, `docs/UIUX/strings.json`; ADR-010."
 layer: frontend
 milestone: M0.3. Máy chủ web và dự án
 cmp: CMP-16
@@ -21,7 +21,7 @@ steps:
   - packages/web/src/routes.tsx
   - tools/dev/tokens-to-theme.mjs
   brCodes: []
-  verify: '`npm run build -w packages/web` ra tệp tĩnh; trang trống hiển thị đúng màu và phông của bộ quy chuẩn'
+  verify: "`npm run build -w packages/web` ra tệp tĩnh; trang trống hiển thị đúng màu và phông của bộ quy chuẩn"
 - order: 2
   action: Sinh kiểu và hàm gọi API từ openapi.yaml bằng `openapi-typescript`; viết lớp gọi có xử lý 401, lỗi tải dữ liệu thành ERR-PRJ-06 kèm nút 'Thử lại'
   files:
@@ -29,7 +29,7 @@ steps:
   - packages/web/src/api/client.ts
   - packages/web/src/api/client.test.ts
   brCodes: []
-  verify: 'Test: phản hồi 503 và quá 30 giây đều cho trạng thái lỗi với ERR-PRJ-06'
+  verify: "Test: phản hồi 503 và quá 30 giây đều cho trạng thái lỗi với ERR-PRJ-06"
 - order: 3
   action: Dựng i18next với `locales/vi.json`, `locales/en.json` lấy chuỗi từ `docs/UIUX/strings.json`; thành phần khung trang và bốn trạng thái dữ liệu (đang tải, rỗng, lỗi, có dữ liệu)
   files:
@@ -39,8 +39,9 @@ steps:
   - packages/web/src/components/AppShell.tsx
   - packages/web/src/components/DataState.tsx
   brCodes: []
-  verify: 'Test: hai tệp ngôn ngữ cùng tập khóa; đổi ngôn ngữ đổi toàn bộ chuỗi của khung trang'
+  verify: "Test: hai tệp ngôn ngữ cùng tập khóa; đổi ngôn ngữ đổi toàn bộ chuỗi của khung trang"
 doneCriteria: Trang khung chạy với máy chủ thật, đổi được ngôn ngữ, lỗi tải dữ liệu hiện ERR-PRJ-06 kèm nút 'Thử lại'. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

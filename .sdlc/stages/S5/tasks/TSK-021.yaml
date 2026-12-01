@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-021
 batch: P0
 description: SCR-03 Tạo dự án, SCR-04 Tổng quan, SCR-05 Cấu hình, SCR-19 Người dùng và vai trò. Bảng trường mục 7.2 của SRS-00; prototype SCR-03, 04, 05, 19.
@@ -21,18 +21,18 @@ dependsOn:
 - TSK-018
 steps:
 - order: 1
-  action: 'Làm SCR-03 theo bảng trường: mã, tên, mô tả, đường dẫn repo, gói miền, ngôn ngữ gốc, mức rủi ro; kiểm tại chỗ và hiện lỗi máy chủ theo trường'
+  action: "Làm SCR-03 theo bảng trường: mã, tên, mô tả, đường dẫn repo, gói miền, ngôn ngữ gốc, mức rủi ro; kiểm tại chỗ và hiện lỗi máy chủ theo trường"
   files:
   - packages/web/src/screens/ProjectCreate.tsx
   - packages/web/src/screens/ProjectCreate.test.tsx
   brCodes: []
-  verify: 'Test: mã sai định dạng không gửi được; ERR-PRJ-02 hiện dưới ô đường dẫn'
+  verify: "Test: mã sai định dạng không gửi được; ERR-PRJ-02 hiện dưới ô đường dẫn"
 - order: 2
-  action: 'Làm SCR-04: 8 ô giai đoạn kèm trạng thái cổng, tỷ lệ truy vết, số CR đang mở; lối vào danh sách tài liệu'
+  action: "Làm SCR-04: 8 ô giai đoạn kèm trạng thái cổng, tỷ lệ truy vết, số CR đang mở; lối vào danh sách tài liệu"
   files:
   - packages/web/src/screens/ProjectOverview.tsx
   brCodes: []
-  verify: 'Trên dự án SDLC-Studio: 8 ô hiển thị, tỷ lệ truy vết trùng `sdlc check --format json`'
+  verify: "Trên dự án SDLC-Studio: 8 ô hiển thị, tỷ lệ truy vết trùng `sdlc check --format json`"
 - order: 3
   action: Làm SCR-05 (tên, mô tả, mức rủi ro, vai trò ký của từng cổng, tham số, bảng lưu vết) và SCR-19 (bảng người dùng, quyền hệ thống, vai trò ký)
   files:
@@ -43,5 +43,6 @@ steps:
   verify: Sửa tên dự án rồi tải lại trang thấy tên mới và một dòng lưu vết; mã dự án và đường dẫn ở dạng chỉ đọc
 doneCriteria: Tạo dự án mẫu trên web trong tối đa 5 bước nhập liệu (tiêu chí chấp nhận 1); thông báo lỗi ERR-PRJ-01 đến 04 hiện đúng trường. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

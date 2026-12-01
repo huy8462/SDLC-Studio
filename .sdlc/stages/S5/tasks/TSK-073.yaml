@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-073
 batch: P1
-description: 'Bộ đề đầy đủ: chấm theo cổng và CR mẫu, lưu và so sánh kết quả'
+description: "Bộ đề đầy đủ: chấm theo cổng và CR mẫu, lưu và so sánh kết quả"
 layer: backend
 milestone: M1.5. Yêu cầu thay đổi và bộ đề đầy đủ
 cmp: CMP-12
@@ -18,7 +18,7 @@ dependsOn:
 - TSK-069
 steps:
 - order: 1
-  action: '`runEval` chạy `runGate` cho từng giai đoạn có CHK; CR mẫu chấm theo BR-COR-24; lưu `results/<runId>.yaml`, so với lần trước; `startEvalRun`, `getEvalRun`'
+  action: "`runEval` chạy `runGate` cho từng giai đoạn có CHK; CR mẫu chấm theo BR-COR-24; lưu `results/<runId>.yaml`, so với lần trước; `startEvalRun`, `getEvalRun`"
   files:
   - packages/core/eval/run.ts
   - packages/core/eval/impact.ts
@@ -28,7 +28,8 @@ steps:
   brCodes:
   - BR-COR-24
   verify: truncate1(11, 12) = 91,6; bộ đề đi kèm báo đúng lỗi cài sẵn
-doneCriteria: '`sdlc eval` chấm theo `runGate` và CR mẫu; ví dụ 91,6 và 2 dòng thừa của SRS đúng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+doneCriteria: "`sdlc eval` chấm theo `runGate` và CR mẫu; ví dụ 91,6 và 2 dòng thừa của SRS đúng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

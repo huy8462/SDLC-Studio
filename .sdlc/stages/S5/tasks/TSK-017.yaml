@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-017
 batch: P0
-description: 'Máy chủ web: khung Fastify từ openapi.yaml, phiên, `sdlc serve`. Mục 7 của DDD tổng quan; mục 5.15 của DDD-00; ADR-009, ADR-020; NFR-14.'
+description: "Máy chủ web: khung Fastify từ openapi.yaml, phiên, `sdlc serve`. Mục 7 của DDD tổng quan; mục 5.15 của DDD-00; ADR-009, ADR-020; NFR-14."
 layer: api
 milestone: M0.3. Máy chủ web và dự án
 cmp: CMP-15
@@ -24,36 +24,37 @@ steps:
   - packages/server/src/errors.ts
   - packages/server/src/app.test.ts
   brCodes: []
-  verify: 'Test: yêu cầu sai lược đồ nhận 400 SYS-02 kèm danh sách trường; lỗi không lường trước nhận 500 SYS-01 và không lộ `cause`'
+  verify: "Test: yêu cầu sai lược đồ nhận 400 SYS-02 kèm danh sách trường; lỗi không lường trước nhận 500 SYS-01 và không lộ `cause`"
 - order: 2
-  action: 'Viết phiên cục bộ: mã khởi động 32 byte dùng một lần hết hạn sau 5 phút, cookie `sdlc_session` HttpOnly SameSite=Strict, kiểm `Host` và `Origin` (SYS-05), chỉ nghe 127.0.0.1'
+  action: "Viết phiên cục bộ: mã khởi động 32 byte dùng một lần hết hạn sau 5 phút, cookie `sdlc_session` HttpOnly SameSite=Strict, kiểm `Host` và `Origin` (SYS-05), chỉ nghe 127.0.0.1"
   files:
   - packages/server/src/session.ts
   - packages/server/src/security.ts
   - packages/server/src/session.test.ts
   brCodes: []
-  verify: 'Test: mã dùng lần hai bị từ chối; thiếu cookie nhận 401 SYS-04; `Host` lạ nhận 403 SYS-05'
+  verify: "Test: mã dùng lần hai bị từ chối; thiếu cookie nhận 401 SYS-04; `Host` lạ nhận 403 SYS-05"
 - order: 3
   action: Nối bốn điểm cuối `getSession`, `exchangeToken`, `completeSetup`, `runDoctor` tới hàm của lõi
   files:
   - packages/server/src/routes/session.ts
   - packages/server/src/routes/session.test.ts
   brCodes: []
-  verify: 'Test hợp đồng: phản hồi của bốn điểm cuối khớp lược đồ trong openapi.yaml'
+  verify: "Test hợp đồng: phản hồi của bốn điểm cuối khớp lược đồ trong openapi.yaml"
 - order: 4
-  action: 'Viết lệnh `sdlc serve [--port n] [--no-open]`: thử cổng 4680 đến 4689, ghi `serve.lock`, mở trình duyệt; phục vụ tệp tĩnh của giao diện kèm tiêu đề CSP'
+  action: "Viết lệnh `sdlc serve [--port n] [--no-open]`: thử cổng 4680 đến 4689, ghi `serve.lock`, mở trình duyệt; phục vụ tệp tĩnh của giao diện kèm tiêu đề CSP"
   files:
   - packages/cli/src/commands/serve.ts
   - packages/server/src/static.ts
   brCodes: []
-  verify: 'Trên máy chủ sản phẩm: `sdlc serve` mở trình duyệt vào trang thiết lập; `curl` từ địa chỉ mạng nội bộ không kết nối được'
+  verify: "Trên máy chủ sản phẩm: `sdlc serve` mở trình duyệt vào trang thiết lập; `curl` từ địa chỉ mạng nội bộ không kết nối được"
 - order: 5
-  action: 'Viết test hợp đồng dùng chung: mọi `operationId` đã đăng ký có trong openapi.yaml; danh sách điểm cuối chưa làm được ghi rõ theo pha'
+  action: "Viết test hợp đồng dùng chung: mọi `operationId` đã đăng ký có trong openapi.yaml; danh sách điểm cuối chưa làm được ghi rõ theo pha"
   files:
   - packages/server/src/contract.test.ts
   brCodes: []
   verify: Test đạt và in số điểm cuối đã làm trên tổng 175
-doneCriteria: '`sdlc serve` in địa chỉ có mã khởi động, trình duyệt đổi mã lấy phiên; yêu cầu từ máy khác hoặc sai `Host`, `Origin` bị từ chối. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+doneCriteria: "`sdlc serve` in địa chỉ có mã khởi động, trình duyệt đổi mã lấy phiên; yêu cầu từ máy khác hoặc sai `Host`, `Origin` bị từ chối. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

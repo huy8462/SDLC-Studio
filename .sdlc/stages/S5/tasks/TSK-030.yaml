@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-030
 batch: P0
 description: Đưa bộ skill SRS vào repo và template BRD, SRS của gói miền mặc định. TR-03; Open item 56 (tập lệnh Python là phụ thuộc tùy chọn); NFR-08 (0 tài liệu nội bộ của tổ chức). Chủ sản phẩm cung cấp bộ skill và xác nhận phần nào được công bố.
@@ -27,14 +27,15 @@ steps:
   - packs/default/templates/brd.vi.md
   - packs/default/templates/srs.vi.md
   brCodes: []
-  verify: '`parseDocument` đọc được hai template; `sdlc check` trên template báo 0 vi phạm'
+  verify: "`parseDocument` đọc được hai template; `sdlc check` trên template báo 0 vi phạm"
 - order: 3
-  action: 'Viết unit test quét thư mục skill: không có chuỗi `claude-`, `api key`, và không có từ trong danh sách tên tổ chức bị cấm'
+  action: "Viết unit test quét thư mục skill: không có chuỗi `claude-`, `api key`, và không có từ trong danh sách tên tổ chức bị cấm"
   files:
   - packages/stages/s2/skills/skills.test.ts
   brCodes: []
   verify: Test đạt; thêm thử chuỗi `claude-` vào một skill làm test đỏ
 doneCriteria: Thư mục skill của giai đoạn 2 có trong repo, không còn template ngân hàng nội bộ; test quét tên mô hình và tài liệu nội bộ đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

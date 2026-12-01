@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-033
 batch: P0
-description: 'Đóng Pha 0: đóng gói, cài trên máy chủ sản phẩm, chạy trên dự án SDLC-Studio. Điều kiện kết thúc Pha 0 ở mục 5.3 của BRD tổng quan; tiêu chí chấp nhận 1, 2, 7 của SRS-00; NFR-16; Open item 55 (tên gói npm).'
+description: "Đóng Pha 0: đóng gói, cài trên máy chủ sản phẩm, chạy trên dự án SDLC-Studio. Điều kiện kết thúc Pha 0 ở mục 5.3 của BRD tổng quan; tiêu chí chấp nhận 1, 2, 7 của SRS-00; NFR-16; Open item 55 (tên gói npm)."
 layer: other
 milestone: M0.5. Bộ đề, hiệu năng, đóng Pha 0
 cmp: CMP-17
@@ -38,5 +38,6 @@ steps:
   verify: Biên bản có kết quả đạt hoặc không đạt cho tiêu chí 1, 2, 7 kèm bằng chứng (lệnh, ảnh chụp)
 doneCriteria: Chủ sản phẩm cài bản đóng gói trên máy mình trong tối đa 10 lệnh, tạo dự án SDLC-Studio trên web, `sdlc check` và `sdlc eval` cho kết quả đúng; biên bản đóng pha ghi kết quả 3 tiêu chí chấp nhận. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

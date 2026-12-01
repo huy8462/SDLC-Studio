@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-026
 batch: P0
 description: Điểm cuối kết nối Claude. Bảng điểm cuối mục 6 của DDD-00; sơ đồ tuần tự UC-7.1.
@@ -28,5 +28,6 @@ steps:
   verify: Test hợp đồng; test quét phản hồi và nhật ký không có chuỗi khóa đã nhập
 doneCriteria: Ba điểm cuối qua test hợp đồng; không phản hồi nào chứa khóa API. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-089
 batch: P1
-description: 'Đóng Pha 1: dự án mẫu qua cổng 1 và 2, số liệu nền, tiêu chí chấp nhận 3 đến 6 và 8 đến 10 của SRS-00'
+description: "Đóng Pha 1: dự án mẫu qua cổng 1 và 2, số liệu nền, tiêu chí chấp nhận 3 đến 6 và 8 đến 10 của SRS-00"
 layer: other
 milestone: M1.7. Giai đoạn 2 trên web, đóng Pha 1
 cmp: CMP-17
@@ -24,7 +24,7 @@ steps:
   brCodes: []
   verify: Biên bản có cột kết quả cho từng tiêu chí
 - order: 2
-  action: 'Test trên máy Windows của chủ sản phẩm: build, test, `sdlc gate`, `sdlc eval`, đo NFR-09 lại'
+  action: "Test trên máy Windows của chủ sản phẩm: build, test, `sdlc gate`, `sdlc eval`, đo NFR-09 lại"
   files:
   - tools/dev/p1-acceptance.md
   - tools/dev/perf-report-p0.md
@@ -32,5 +32,6 @@ steps:
   verify: Mọi tiêu chí đạt hoặc có điểm mở ghi vào CR gộp của Pha 1
 doneCriteria: Biên bản đóng Pha 1 ghi kết quả tiêu chí 3 đến 6, 8 đến 10 của SRS-00 trên máy chủ sản phẩm; số liệu nền BO-02, BO-05, BO-06. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-015
 batch: P0
-description: 'Dự án và người dùng: mô hình dữ liệu và tệp `.sdlc/project`. Mục 3.2 và 5.5 của DDD-00.'
+description: "Dự án và người dùng: mô hình dữ liệu và tệp `.sdlc/project`. Mục 3.2 và 5.5 của DDD-00."
 layer: database
 milestone: M0.3. Máy chủ web và dự án
 cmp: CMP-05
@@ -30,15 +30,16 @@ steps:
   - packages/core/project/schema.ts
   - packages/core/project/schema.test.ts
   brCodes: []
-  verify: 'Test: tệp mẫu hợp lệ qua lược đồ; thiếu `code` hoặc `schemaVersion` bị từ chối'
+  verify: "Test: tệp mẫu hợp lệ qua lược đồ; thiếu `code` hoặc `schemaVersion` bị từ chối"
 - order: 2
   action: Viết kho đọc, ghi `.sdlc/project/project.yaml`, `users.yaml`; `schemaVersion` mới hơn bản cài đặt trả SYS-08 cho thao tác ghi
   files:
   - packages/core/project/store.ts
   - packages/core/project/store.test.ts
   brCodes: []
-  verify: 'Test tích hợp với repo tạm: ghi tạo 1 commit; đọc lại đúng; `schemaVersion` 99 trả SYS-08'
+  verify: "Test tích hợp với repo tạm: ghi tạo 1 commit; đọc lại đúng; `schemaVersion` 99 trả SYS-08"
 doneCriteria: Đọc, ghi `project.yaml` và `users.yaml` qua lược đồ; tệp sai lược đồ bị từ chối kèm tên trường. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

@@ -1,9 +1,9 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-103
 batch: P2
 description: SCR-47 Bộ quy chuẩn giao diện, SCR-48 Luồng màn hình, SCR-49 Danh sách SCR và trạng thái thiết kế
 layer: frontend
-milestone: 'M2.3. Giai đoạn 4: quy chuẩn, luồng, prototype, ảnh chụp, khả năng truy cập'
+milestone: "M2.3. Giai đoạn 4: quy chuẩn, luồng, prototype, ảnh chụp, khả năng truy cập"
 cmp: CMP-16
 frCodes:
 - FR-S4-01
@@ -32,5 +32,6 @@ steps:
   verify: Test giao diện đạt
 doneCriteria: SCR-47, SCR-48, SCR-49 khớp prototype, đủ bốn trạng thái dữ liệu. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 78a9e1a7352a73232274b3ef605e3ca375d83065

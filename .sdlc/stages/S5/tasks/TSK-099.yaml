@@ -1,9 +1,9 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-099
 batch: P2
-description: 'Giai đoạn 4: quy chuẩn, luồng theo UC, so trường với SRS, phục vụ prototype trong sandbox, 11 kiểm tra CHK-S4'
+description: "Giai đoạn 4: quy chuẩn, luồng theo UC, so trường với SRS, phục vụ prototype trong sandbox, 11 kiểm tra CHK-S4"
 layer: backend
-milestone: 'M2.3. Giai đoạn 4: quy chuẩn, luồng, prototype, ảnh chụp, khả năng truy cập'
+milestone: "M2.3. Giai đoạn 4: quy chuẩn, luồng, prototype, ảnh chụp, khả năng truy cập"
 cmp: CMP-24
 frCodes:
 - FR-S4-01
@@ -21,7 +21,7 @@ dependsOn:
 - TSK-098
 steps:
 - order: 1
-  action: '`requiredStates` (BR-S4-21), `fieldDiff` (BR-S4-03), quét giá trị ngoài bộ quy chuẩn (postcss), sinh `tokens.css`, đọc bảng trường và bảng ERR của SRS'
+  action: "`requiredStates` (BR-S4-21), `fieldDiff` (BR-S4-03), quét giá trị ngoài bộ quy chuẩn (postcss), sinh `tokens.css`, đọc bảng trường và bảng ERR của SRS"
   files:
   - packages/stages/s4/src/rules.ts
   - packages/stages/s4/src/rules.test.ts
@@ -40,7 +40,7 @@ steps:
   brCodes:
   - BR-S4-22
   - BR-S4-24
-  verify: '`sdlc gate 4` chạy đủ CHK-COR và CHK-S4'
+  verify: "`sdlc gate 4` chạy đủ CHK-COR và CHK-S4"
 - order: 3
   action: Phục vụ tệp tĩnh `docs/UIUX/prototype` tại commit nội dung, chỉ đọc, CSP `default-src 'self'`, không cookie
   files:
@@ -49,7 +49,8 @@ steps:
   - packages/server/src/app.ts
   brCodes: []
   verify: Tệp ngoài `prototype/` và đường dẫn có `..` trả 404
-doneCriteria: '`requiredStates`, `fieldDiff`, kiểm giá trị ngoài bộ quy chuẩn, sinh `tokens.css` cho cùng kết quả với `tools/uiux`; 11 CHK-S4 đăng ký vào cổng 4; máy chủ phục vụ prototype tại `/prototype/<projectId>/` với CSP chặn mạng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+doneCriteria: "`requiredStates`, `fieldDiff`, kiểm giá trị ngoài bộ quy chuẩn, sinh `tokens.css` cho cùng kết quả với `tools/uiux`; 11 CHK-S4 đăng ký vào cổng 4; máy chủ phục vụ prototype tại `/prototype/<projectId>/` với CSP chặn mạng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 78a9e1a7352a73232274b3ef605e3ca375d83065

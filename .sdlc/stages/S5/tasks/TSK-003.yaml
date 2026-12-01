@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-003
 batch: P0
-description: 'Phép thử 1: chạy Claude Code theo thuê bao từ tiến trình Node. Rủi ro 1, 2 ở mục 13 của TSD. Kết quả là báo cáo ở `tools/spikes/claude/REPORT.md`; nếu không đạt thì dừng và mở CR trên ADR-006, ADR-007.'
+description: "Phép thử 1: chạy Claude Code theo thuê bao từ tiến trình Node. Rủi ro 1, 2 ở mục 13 của TSD. Kết quả là báo cáo ở `tools/spikes/claude/REPORT.md`; nếu không đạt thì dừng và mở CR trên ADR-006, ADR-007."
 layer: integration
 milestone: M0.1. Khung repo và phép thử rủi ro
 cmp: CMP-07
@@ -19,7 +19,7 @@ steps:
   files:
   - tools/spikes/claude/run-session.mjs
   brCodes: []
-  verify: 'Trên máy chủ sản phẩm đã đăng nhập thuê bao: tập lệnh in các sự kiện và kết thúc với mã 0'
+  verify: "Trên máy chủ sản phẩm đã đăng nhập thuê bao: tập lệnh in các sự kiện và kết thúc với mã 0"
 - order: 2
   action: Chạy lại với `--allowedTools`, `--permission-mode acceptEdits`, `--add-dir`, `--append-system-prompt-file` trong một thư mục tạm là repo git, yêu cầu ghi một tệp; ghi luồng JSON thật vào tệp dữ liệu phát lại
   files:
@@ -28,7 +28,7 @@ steps:
   brCodes: []
   verify: Tệp được ghi đúng thư mục; tệp dữ liệu phát lại có dòng công cụ ghi tệp, dòng số token và dòng kết quả cuối
 - order: 3
-  action: 'Thử ba tình huống lỗi: chưa đăng nhập, tên mô hình sai, dừng tiến trình giữa chừng; ghi lại mã thoát và dòng JSON nhận được'
+  action: "Thử ba tình huống lỗi: chưa đăng nhập, tên mô hình sai, dừng tiến trình giữa chừng; ghi lại mã thoát và dòng JSON nhận được"
   files:
   - packages/core/claude/__fixtures__/session-auth-failed.jsonl
   - packages/core/claude/__fixtures__/session-stopped.jsonl
@@ -40,7 +40,8 @@ steps:
   - tools/spikes/claude/REPORT.md
   brCodes: []
   verify: Báo cáo có bảng đối chiếu tham số dự kiến và tham số thực tế; chủ sản phẩm đọc và xác nhận kết luận
-doneCriteria: 'Báo cáo ghi rõ với từng cách kết nối: chạy được hay không, lệnh đã dùng, phiên bản Claude Code, thời gian một phiên tối thiểu, cách nhận biết chưa đăng nhập và hết hạn mức. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+doneCriteria: "Báo cáo ghi rõ với từng cách kết nối: chạy được hay không, lệnh đã dùng, phiên bản Claude Code, thời gian một phiên tối thiểu, cách nhận biết chưa đăng nhập và hết hạn mức. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

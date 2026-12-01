@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-001
 batch: P0
 description: Khung repo nhiều gói, công cụ phát triển, tệp LICENSE. Phục vụ NFR-07, NFR-08, NFR-19 và quy tắc phụ thuộc ở mục 4.1 của DDD tổng quan.
@@ -21,9 +21,9 @@ steps:
   - packages/server/package.json
   - packages/web/package.json
   brCodes: []
-  verify: '`npm ci` chạy xong không lỗi; `npm ls --workspaces` liệt kê đủ các gói'
+  verify: "`npm ci` chạy xong không lỗi; `npm ls --workspaces` liệt kê đủ các gói"
 - order: 2
-  action: 'Cấu hình TypeScript 5 chế độ strict, Vitest, Prettier, ESLint 9 kèm `eslint-plugin-boundaries` theo quy tắc: core không nhập từ stages, server, web, cli; gói giai đoạn không nhập lẫn nhau'
+  action: "Cấu hình TypeScript 5 chế độ strict, Vitest, Prettier, ESLint 9 kèm `eslint-plugin-boundaries` theo quy tắc: core không nhập từ stages, server, web, cli; gói giai đoạn không nhập lẫn nhau"
   files:
   - eslint.config.js
   - vitest.config.ts
@@ -37,7 +37,7 @@ steps:
   - packages/cli/src/main.ts
   - packages/cli/src/main.test.ts
   brCodes: []
-  verify: '`npx sdlc --version` in đúng số phiên bản trong package.json; test đạt'
+  verify: "`npx sdlc --version` in đúng số phiên bản trong package.json; test đạt"
 - order: 4
   action: Thêm tệp LICENSE (Apache-2.0, chờ Open item 16) và tập lệnh kiểm giấy phép của thư viện phụ thuộc theo danh sách cho phép của ADR-022, sinh danh mục thành phần
   files:
@@ -45,8 +45,9 @@ steps:
   - tools/dev/check-licenses.mjs
   - THIRD-PARTY.md
   brCodes: []
-  verify: '`npm run licenses` đạt và sinh danh mục có tên, phiên bản, giấy phép của 100 % thư viện'
-doneCriteria: '`npm ci && npm run build && npm test && npm run lint` đạt trên máy chủ sản phẩm; `npx sdlc --version` in số phiên bản. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+  verify: "`npm run licenses` đạt và sinh danh mục có tên, phiên bản, giấy phép của 100 % thư viện"
+doneCriteria: "`npm ci && npm run build && npm test && npm run lint` đạt trên máy chủ sản phẩm; `npx sdlc --version` in số phiên bản. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

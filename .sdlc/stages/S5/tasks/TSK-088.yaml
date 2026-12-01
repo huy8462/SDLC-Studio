@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-088
 batch: P1
 description: Kiểm thử giao diện của Pha 1 và kiểm tra khả năng truy cập
@@ -21,7 +21,7 @@ dependsOn:
 - TSK-087
 steps:
 - order: 1
-  action: 'Kiểm thử giao diện các luồng của Pha 1 với bộ nối Claude giả: nộp và ký cổng 2, CR mở lại và ký lại, xuất DOCX, chạy và dừng tác tử'
+  action: "Kiểm thử giao diện các luồng của Pha 1 với bộ nối Claude giả: nộp và ký cổng 2, CR mở lại và ký lại, xuất DOCX, chạy và dừng tác tử"
   files:
   - packages/web/e2e/gate.spec.ts
   - packages/web/e2e/cr.spec.ts
@@ -38,5 +38,6 @@ steps:
   verify: 0 vi phạm mức nghiêm trọng và cao
 doneCriteria: Luồng nộp, ký, CR, xuất bản, tác tử chạy được trên Chromium, Firefox, Edge; 0 vi phạm WCAG 2.2 AA mức nghiêm trọng; 0 vi phạm CSP. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

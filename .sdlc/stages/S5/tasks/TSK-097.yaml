@@ -1,9 +1,9 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-097
 batch: P2
-description: 'Tự động hóa trình duyệt đầy đủ: mở trang, chạy bước, chụp ảnh, axe-core (API-07)'
+description: "Tự động hóa trình duyệt đầy đủ: mở trang, chạy bước, chụp ảnh, axe-core (API-07)"
 layer: integration
-milestone: 'M2.3. Giai đoạn 4: quy chuẩn, luồng, prototype, ảnh chụp, khả năng truy cập'
+milestone: "M2.3. Giai đoạn 4: quy chuẩn, luồng, prototype, ảnh chụp, khả năng truy cập"
 cmp: CMP-19
 frCodes:
 - FR-S4-07
@@ -14,15 +14,16 @@ designRefs:
 dependsOn: []
 steps:
 - order: 1
-  action: '`browser.run(job)` theo hợp đồng API-07: chỉ mở địa chỉ trong danh sách cho phép, chặn mọi yêu cầu khác; 30 giây mỗi lần mở trang, 10 giây mỗi bước; axe-core nạp từ gói cài kèm'
+  action: "`browser.run(job)` theo hợp đồng API-07: chỉ mở địa chỉ trong danh sách cho phép, chặn mọi yêu cầu khác; 30 giây mỗi lần mở trang, 10 giây mỗi bước; axe-core nạp từ gói cài kèm"
   files:
   - packages/core/browser/run.ts
   - packages/core/browser/run.test.ts
   - packages/core/browser/index.ts
   - packages/core/package.json
   brCodes: []
-  verify: 'Test trên Chromium của cloud: chụp ảnh, axe tìm đúng vi phạm cài sẵn, bước click và wait'
-doneCriteria: '`browser.run` chạy ba loại việc `screenshot`, `a11y`, `script` trên trang cục bộ; đích ngoài danh sách cho phép bị chặn; quá thời gian trả lỗi cho đúng trang. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+  verify: "Test trên Chromium của cloud: chụp ảnh, axe tìm đúng vi phạm cài sẵn, bước click và wait"
+doneCriteria: "`browser.run` chạy ba loại việc `screenshot`, `a11y`, `script` trên trang cục bộ; đích ngoài danh sách cho phép bị chặn; quá thời gian trả lỗi cho đúng trang. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 78a9e1a7352a73232274b3ef605e3ca375d83065

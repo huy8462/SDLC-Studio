@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-025
 batch: P0
-description: 'Bộ nối Claude: cấu hình kết nối, kiểm tra kết nối, danh sách mô hình (API-01). Mục 5.7 của DDD-00; hợp đồng API-01 trong integrations.yaml; ADR-006. Pha 0 làm `testConnection` và `runSession` ở mức đủ cho kiểm tra kết nối; điều phối tác tử thuộc Pha 1.'
+description: "Bộ nối Claude: cấu hình kết nối, kiểm tra kết nối, danh sách mô hình (API-01). Mục 5.7 của DDD-00; hợp đồng API-01 trong integrations.yaml; ADR-006. Pha 0 làm `testConnection` và `runSession` ở mức đủ cho kiểm tra kết nối; điều phối tác tử thuộc Pha 1."
 layer: integration
 milestone: M0.4. Tài liệu trên web và kết nối Claude
 cmp: CMP-07
@@ -28,7 +28,7 @@ steps:
   - packages/core/claude/connection.ts
   - packages/core/claude/connection.test.ts
   brCodes: []
-  verify: 'Test: sau khi lưu, `config.yaml` không chứa khóa; `getConnection` chỉ trả `last4`'
+  verify: "Test: sau khi lưu, `config.yaml` không chứa khóa; `getConnection` chỉ trả `last4`"
 - order: 2
   action: Viết `cli-flags.ts` (bảng tham số theo phiên bản Claude Code, lấy từ báo cáo TSK-003) và `runSession` chạy `claude` bằng execa với biến môi trường theo danh sách cho phép, chuẩn hóa từng dòng JSON thành `StepEvent`
   files:
@@ -45,16 +45,17 @@ steps:
   - packages/core/claude/errors.ts
   - packages/core/claude/guard.test.ts
   brCodes: []
-  verify: 'Test: mô hình ngoài danh sách không tạo tiến trình nào; mỗi lần tạo tiến trình có đúng 1 dòng nhật ký; test tĩnh xác nhận chỉ một nơi gọi `claude`'
+  verify: "Test: mô hình ngoài danh sách không tạo tiến trình nào; mỗi lần tạo tiến trình có đúng 1 dòng nhật ký; test tĩnh xác nhận chỉ một nơi gọi `claude`"
 - order: 4
-  action: 'Viết `testConnection`: một phiên một lượt, không công cụ, thời gian chờ 30 giây, ghi `ConnectionTestResult`; kèm bản giả phát lại để kiểm thử'
+  action: "Viết `testConnection`: một phiên một lượt, không công cụ, thời gian chờ 30 giây, ghi `ConnectionTestResult`; kèm bản giả phát lại để kiểm thử"
   files:
   - packages/core/claude/test-connection.ts
   - packages/core/claude/fake.ts
   - packages/core/claude/test-connection.test.ts
   brCodes: []
   verify: Test bằng bản giả cho đủ 5 giá trị `outcome`; chạy thật trên máy chủ sản phẩm cho `ok` ở cả hai cách kết nối
-doneCriteria: 'Tiêu chí chấp nhận 7 của SRS-00: kiểm tra kết nối đạt bằng thuê bao và bằng khóa API trên máy chủ sản phẩm; khóa API chỉ nằm ở kho bí mật. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+doneCriteria: "Tiêu chí chấp nhận 7 của SRS-00: kiểm tra kết nối đạt bằng thuê bao và bằng khóa API trên máy chủ sản phẩm; khóa API chỉ nằm ở kho bí mật. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

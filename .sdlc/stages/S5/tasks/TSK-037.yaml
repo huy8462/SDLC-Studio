@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-037
 batch: P1
 description: SCR-08 So sánh phiên bản
@@ -14,7 +14,7 @@ dependsOn:
 - TSK-036
 steps:
 - order: 1
-  action: 'Màn hình SCR-08 ở `/p/:projectId/doc/:docId/diff`: chọn hai phiên bản, danh sách mục kèm nhãn trạng thái, khác biệt theo dòng; nút từ SCR-07'
+  action: "Màn hình SCR-08 ở `/p/:projectId/doc/:docId/diff`: chọn hai phiên bản, danh sách mục kèm nhãn trạng thái, khác biệt theo dòng; nút từ SCR-07"
   files:
   - packages/web/src/screens/VersionDiff.tsx
   - packages/web/src/screens/VersionDiff.test.tsx
@@ -26,5 +26,6 @@ steps:
   verify: Test giao diện đạt; so ảnh chụp với prototype SCR-08
 doneCriteria: SCR-08 khớp prototype ở hai cỡ màn hình, đủ bốn trạng thái dữ liệu, 0 vi phạm axe mức nghiêm trọng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

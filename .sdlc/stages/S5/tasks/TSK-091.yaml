@@ -1,9 +1,9 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-091
 batch: P2
-description: 'Giai đoạn 3: ràng buộc, phương án, ADR, CMP, công nghệ, bảng gán FR và NFR'
+description: "Giai đoạn 3: ràng buộc, phương án, ADR, CMP, công nghệ, bảng gán FR và NFR"
 layer: backend
-milestone: 'M2.1. Giai đoạn 3: ràng buộc, phương án, ADR, bảng gán'
+milestone: "M2.1. Giai đoạn 3: ràng buộc, phương án, ADR, bảng gán"
 cmp: CMP-23
 frCodes:
 - FR-S3-01
@@ -29,7 +29,7 @@ steps:
   - BR-S3-06
   verify: Đọc đúng 26 ADR, CMP, công nghệ và mối đe dọa của TSD SDLC-Studio
 - order: 2
-  action: '`chooseArchOption` (ERR-S3-01, ERR-S3-04, sinh ADR qua `allocateCode`, một commit), `saveOptionRatings`, `supersedeAdr` (BR-S3-22)'
+  action: "`chooseArchOption` (ERR-S3-01, ERR-S3-04, sinh ADR qua `allocateCode`, một commit), `saveOptionRatings`, `supersedeAdr` (BR-S3-22)"
   files:
   - packages/stages/s3/src/options.ts
   - packages/stages/s3/src/options.test.ts
@@ -37,7 +37,7 @@ steps:
   - BR-S3-05
   - BR-S3-22
   - BR-S3-23
-  verify: 'Ví dụ của SRS-03 tiêu chí 5: một phương án thì ERR-S3-01'
+  verify: "Ví dụ của SRS-03 tiêu chí 5: một phương án thì ERR-S3-01"
 - order: 3
   action: Bộ sinh bảng gán từ `assignment-rules.yaml` và bảng FR của SRS; `getAssignment(phase)` với `AssignmentStats`
   files:
@@ -50,5 +50,6 @@ steps:
   verify: Bảng gán của SDLC-Studio giống tệp do `gen.py` sinh
 doneCriteria: Lưu ràng buộc chặn mâu thuẫn (ERR-S3-02); chọn phương án sinh ADR Đã chọn (ERR-S3-01, ERR-S3-04); bảng gán của SDLC-Studio sinh từ quy tắc gán cho cùng kết quả với `tools/tsd-ddd/gen.py`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 78a9e1a7352a73232274b3ef605e3ca375d83065

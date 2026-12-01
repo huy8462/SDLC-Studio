@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-065
 batch: P1
 description: Tác tử dịch nhận bảng thuật ngữ
@@ -14,7 +14,7 @@ dependsOn:
 - TSK-054
 steps:
 - order: 1
-  action: 'Định nghĩa tác tử `translate`: bảng thuật ngữ là tệp đầu vào bắt buộc; đơn vị là mục; sau commit cập nhật `sourceHashes`; skill giữ nguyên mã, chỉ thị, khối sơ đồ'
+  action: "Định nghĩa tác tử `translate`: bảng thuật ngữ là tệp đầu vào bắt buộc; đơn vị là mục; sau commit cập nhật `sourceHashes`; skill giữ nguyên mã, chỉ thị, khối sơ đồ"
   files:
   - packages/core/i18n/translate.ts
   - packages/core/i18n/translate.test.ts
@@ -23,5 +23,6 @@ steps:
   verify: Đầu vào phiên luôn có glossary.yaml
 doneCriteria: Tác tử dịch (giả lập trong test) dịch mục stale, cập nhật `sourceHashes` trong cùng commit của đơn vị. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

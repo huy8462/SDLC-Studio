@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-075
 batch: P1
 description: Bộ gọi HTTP ra ngoài có danh sách đích cho phép (API-06)
@@ -13,7 +13,7 @@ designRefs:
 dependsOn: []
 steps:
 - order: 1
-  action: 'CMP-20 thực hiện API-06: kiểm tra đường dẫn (HEAD rồi GET), danh sách cấm địa chỉ nội bộ, kiểm lại sau mỗi lần phân giải, thời gian chờ'
+  action: "CMP-20 thực hiện API-06: kiểm tra đường dẫn (HEAD rồi GET), danh sách cấm địa chỉ nội bộ, kiểm lại sau mỗi lần phân giải, thời gian chờ"
   files:
   - packages/core/http/fetch.ts
   - packages/core/http/fetch.test.ts
@@ -23,5 +23,6 @@ steps:
   verify: Đích 127.0.0.1, 10.x, 169.254.x bị từ chối; máy chủ thử cục bộ cho 6 lần chuyển hướng thì dừng
 doneCriteria: Gọi HTTP ra ngoài từ chối đích nội bộ và đích ngoài danh sách; tự đếm tối đa 5 lần chuyển hướng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

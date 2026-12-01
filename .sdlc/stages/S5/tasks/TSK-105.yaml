@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-105
 batch: P2
-description: 'Giai đoạn 6 (thiết kế test): duyệt bộ test case, sửa kết quả mong đợi'
+description: "Giai đoạn 6 (thiết kế test): duyệt bộ test case, sửa kết quả mong đợi"
 layer: database
 milestone: M2.4. Thiết kế test của giai đoạn 6
 cmp: CMP-26
@@ -25,5 +25,6 @@ steps:
   verify: Đọc ghi khứ hồi giữ nguyên nội dung
 doneCriteria: Đọc, ghi `.sdlc/stages/S6/tc-approval.yaml` và `docs/TEST/_data/br-thresholds.yaml` đúng lược đồ. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 78a9e1a7352a73232274b3ef605e3ca375d83065

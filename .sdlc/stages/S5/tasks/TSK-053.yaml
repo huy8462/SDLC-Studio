@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-053
 batch: P1
-description: 'Cổng git: cây làm việc phụ của lần chạy'
+description: "Cổng git: cây làm việc phụ của lần chạy"
 layer: integration
 milestone: M1.3. Tác tử soạn và review
 cmp: CMP-02
@@ -12,7 +12,7 @@ designRefs: []
 dependsOn: []
 steps:
 - order: 1
-  action: '`worktree.add` (nhánh `sdlc/run/<runId>`, ghi `core.longpaths`), `changedFiles` trong cây phụ, `worktree.remove` kèm xóa nhánh'
+  action: "`worktree.add` (nhánh `sdlc/run/<runId>`, ghi `core.longpaths`), `changedFiles` trong cây phụ, `worktree.remove` kèm xóa nhánh"
   files:
   - packages/core/git/worktree.ts
   - packages/core/git/worktree.test.ts
@@ -21,5 +21,6 @@ steps:
   verify: Test trên repo tạm có dấu cách; gỡ xong không còn nhánh, không còn thư mục
 doneCriteria: Thêm, liệt kê thay đổi, gỡ cây làm việc phụ chạy được trên Windows với đường dẫn có dấu cách và tiếng Việt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

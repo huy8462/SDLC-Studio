@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-054
 batch: P1
-description: 'Bộ điều phối tác tử: lập phiên, kiểm phạm vi ghi, commit từng đơn vị, dừng'
+description: "Bộ điều phối tác tử: lập phiên, kiểm phạm vi ghi, commit từng đơn vị, dừng"
 layer: backend
 milestone: M1.3. Tác tử soạn và review
 cmp: CMP-06
@@ -19,7 +19,7 @@ dependsOn:
 - TSK-043
 steps:
 - order: 1
-  action: '`startRun` bước 1 đến 7 của mục 5.6: quyền, ERR-AIC-01, ERR-AIC-04, ERR-GAT-01, khóa tác tử soạn ERR-AIC-06, cây phụ, bản ghi `agent.start`, lập đầu vào phiên từ `AgentDefinition`'
+  action: "`startRun` bước 1 đến 7 của mục 5.6: quyền, ERR-AIC-01, ERR-AIC-04, ERR-GAT-01, khóa tác tử soạn ERR-AIC-06, cây phụ, bản ghi `agent.start`, lập đầu vào phiên từ `AgentDefinition`"
   files:
   - packages/core/agent/start.ts
   - packages/core/agent/definition.ts
@@ -28,7 +28,7 @@ steps:
   - BR-COR-27
   verify: Tác tử soạn thứ hai trên cùng giai đoạn trả ERR-AIC-06
 - order: 2
-  action: 'Xử lý luồng sự kiện: đánh `seq`, bộ đệm phát lại, dòng `<<unit-done: ...>>`, `stalled` sau 10 phút; `commitUnit` kiểm phạm vi ghi, cấu trúc, mã, chép sang cây chính và commit `agent.unit`'
+  action: "Xử lý luồng sự kiện: đánh `seq`, bộ đệm phát lại, dòng `<<unit-done: ...>>`, `stalled` sau 10 phút; `commitUnit` kiểm phạm vi ghi, cấu trúc, mã, chép sang cây chính và commit `agent.unit`"
   files:
   - packages/core/agent/run.ts
   - packages/core/agent/unit.ts
@@ -36,7 +36,7 @@ steps:
   brCodes: []
   verify: Đơn vị ghi vào `.sdlc/` bị loại với lý do; đơn vị đạt có commit với `Sdlc-Run`
 - order: 3
-  action: 'Kết thúc và dừng: tính lượng sử dụng, chi phí, bản ghi `agent.end`, gỡ cây phụ, nhả khóa; `stopRun` dừng cả cây tiến trình trên Windows'
+  action: "Kết thúc và dừng: tính lượng sử dụng, chi phí, bản ghi `agent.end`, gỡ cây phụ, nhả khóa; `stopRun` dừng cả cây tiến trình trên Windows"
   files:
   - packages/core/agent/run.ts
   - packages/core/agent/cost.ts
@@ -45,7 +45,8 @@ steps:
   brCodes:
   - BR-COR-22
   verify: (120.000 × 3,00 + 30.000 × 15,00) ÷ 1.000.000 = 0,81; dừng giữa chừng repo không còn tệp dở
-doneCriteria: 'Một tác tử giả chạy trên cây phụ: đơn vị đạt được commit, đơn vị ghi ngoài phạm vi bị loại, dừng giữa chừng không để tệp dở. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+doneCriteria: "Một tác tử giả chạy trên cây phụ: đơn vị đạt được commit, đơn vị ghi ngoài phạm vi bị loại, dừng giữa chừng không để tệp dở. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

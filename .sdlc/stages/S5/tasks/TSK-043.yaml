@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-043
 batch: P1
 description: Hàm tính trạng thái tài liệu và cổng, mở giai đoạn, hiệu lực chữ ký
@@ -18,7 +18,7 @@ dependsOn:
 - TSK-034
 steps:
 - order: 1
-  action: '`contentCommit(g)` bỏ qua commit chỉ chạm `.sdlc`; `fullySigned`, `signoffValidity` theo mục 4.4'
+  action: "`contentCommit(g)` bỏ qua commit chỉ chạm `.sdlc`; `fullySigned`, `signoffValidity` theo mục 4.4"
   files:
   - packages/core/gate/state.ts
   - packages/core/gate/state.test.ts
@@ -27,7 +27,7 @@ steps:
   - BR-COR-26
   verify: Commit chỉ thêm hồ sơ ký không làm chữ ký hết hiệu lực; sửa tệp nguồn thì hết hiệu lực
 - order: 2
-  action: '`documentStatus`, `gateStatus`, `stageOpen` theo thứ tự xét của mục 4.2, 4.3, 4.7; `listDocuments` và tổng quan dùng trạng thái tính thay cho Nháp cố định'
+  action: "`documentStatus`, `gateStatus`, `stageOpen` theo thứ tự xét của mục 4.2, 4.3, 4.7; `listDocuments` và tổng quan dùng trạng thái tính thay cho Nháp cố định"
   files:
   - packages/core/gate/state.ts
   - packages/core/gate/stage-open.ts
@@ -39,5 +39,6 @@ steps:
   verify: Bảng test phủ 8 nhánh của trạng thái tài liệu, 5 nhánh của trạng thái cổng, 9 dòng điều kiện mở giai đoạn
 doneCriteria: Ba hàm trạng thái là hàm thuần, đi đúng mọi nhánh của mục 4.2 đến 4.4 và 4.7 của DDD-00. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

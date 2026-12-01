@@ -1,9 +1,9 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-090
 batch: P2
-description: 'Giai đoạn 3: ràng buộc kỹ thuật, phương án kiến trúc, đánh giá NFR, kết quả đối chiếu API, số liệu gán'
+description: "Giai đoạn 3: ràng buộc kỹ thuật, phương án kiến trúc, đánh giá NFR, kết quả đối chiếu API, số liệu gán"
 layer: database
-milestone: 'M2.1. Giai đoạn 3: ràng buộc, phương án, ADR, bảng gán'
+milestone: "M2.1. Giai đoạn 3: ràng buộc, phương án, ADR, bảng gán"
 cmp: CMP-23
 frCodes:
 - FR-S3-01
@@ -25,7 +25,7 @@ steps:
   brCodes: []
   verify: Lược đồ nhận ví dụ đúng, từ chối enum sai, chuỗi quá dài
 - order: 2
-  action: '`readS3Data` tại một commit và `s3DataFrom` cho ảnh chụp của cổng; ghi tệp với thứ tự khóa cố định'
+  action: "`readS3Data` tại một commit và `s3DataFrom` cho ảnh chụp của cổng; ghi tệp với thứ tự khóa cố định"
   files:
   - packages/stages/s3/src/store.ts
   - packages/stages/s3/src/store.test.ts
@@ -35,5 +35,6 @@ steps:
   verify: Đọc ghi khứ hồi giữ nguyên nội dung; tệp chưa có là danh sách rỗng
 doneCriteria: Đọc, ghi `constraints.yaml`, `options.yaml`, `assignment-rules.yaml` đúng lược đồ; tệp sai lược đồ báo ERR-TRC-01 kèm tên tệp; test đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 78a9e1a7352a73232274b3ef605e3ca375d83065
