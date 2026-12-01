@@ -70,6 +70,19 @@ export function childEnv(
   return out;
 }
 
+/** Biến tác giả của git cho commit do tác tử tạo. */
+export function gitAuthorEnv(author: {
+  readonly name: string;
+  readonly email: string;
+}): Record<string, string> {
+  return {
+    GIT_AUTHOR_NAME: author.name,
+    GIT_AUTHOR_EMAIL: author.email,
+    GIT_COMMITTER_NAME: author.name,
+    GIT_COMMITTER_EMAIL: author.email,
+  };
+}
+
 /** Yêu cầu một phiên. */
 export interface SessionRequest extends Omit<SessionFlags, 'addDirs' | 'systemPromptFile'> {
   /** Chỉ dẫn của lần chạy (đầu vào chuẩn). */
@@ -85,6 +98,11 @@ export interface SessionRequest extends Omit<SessionFlags, 'addDirs' | 'systemPr
   /** `false`: không gọi lại (kiểm tra kết nối). */
   readonly retry?: boolean;
   readonly onEvent?: (event: StepEvent) => void;
+  /**
+   * Tác giả của commit do tác tử tự tạo (tác tử `code`, TSK-127): đặt `GIT_AUTHOR_*` và
+   * `GIT_COMMITTER_*` cho tiến trình con, để commit trên nhánh TSK mang tên người giao việc.
+   */
+  readonly gitAuthor?: { readonly name: string; readonly email: string };
   /** Nút Dừng. */
   readonly signal?: AbortSignal;
 }
@@ -179,7 +197,10 @@ export async function runSession(
     },
     connection.claudeCodeVersion,
   );
-  const env = childEnv(deps.env ?? process.env, key.value, deps.platform);
+  const env = {
+    ...childEnv(deps.env ?? process.env, key.value, deps.platform),
+    ...(request.gitAuthor ? gitAuthorEnv(request.gitAuthor) : {}),
+  };
   const sleep = deps.sleep ?? defaultSleep;
   const events: StepEvent[] = [];
   let seq = 0;

@@ -20,6 +20,8 @@ export interface LiveRunInfo {
   readonly stage: number;
   readonly agentType: string;
   readonly compose: boolean;
+  /** Đối tượng của lần chạy (mã TSK của tác tử `code`). */
+  readonly target?: string;
   /**
    * `job`: thao tác lâu của máy chủ chạy nền (chụp ảnh, nộp cổng; TSK-114), dùng chung bộ đệm sự
    * kiện và SSE nhưng không phải lần chạy tác tử: không có bản ghi `AgentRun`, không tính vào lần
@@ -181,6 +183,18 @@ export class RunManager {
   }
 
   /** Lần chạy chưa kết thúc của loại tác tử `agentType` trên giai đoạn (tác tử review của cổng). */
+  /** Lần chạy chưa kết thúc của loại tác tử `agentType` trên đối tượng `target` (một TSK). */
+  activeTarget(projectCode: string, agentType: string, target: string): string | undefined {
+    return [...this.#runs.values()].find(
+      (r) =>
+        !r.ended &&
+        isAgent(r) &&
+        r.projectCode === projectCode &&
+        r.agentType === agentType &&
+        r.target === target,
+    )?.runId;
+  }
+
   activeAgent(projectCode: string, stage: number, agentType: string): string | undefined {
     return [...this.#runs.values()].find(
       (r) =>

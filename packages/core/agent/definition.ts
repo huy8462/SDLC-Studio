@@ -6,7 +6,7 @@
 import type { CommitOptions, Repo } from '../git/index.js';
 import type { Result } from '../kernel/index.js';
 import type { Project } from '../project/model.js';
-import type { AgentRun } from './model.js';
+import type { AgentRun, RunUnit } from './model.js';
 
 /** Bối cảnh khi lập đầu vào của một lần chạy. */
 export interface DefinitionContext {
@@ -45,7 +45,18 @@ export interface AgentDefinition {
    * Sau khi phiên hoàn tất và đơn vị cuối đã xử lý, trước khi gỡ cây phụ: đọc tệp kết quả trong
    * cây phụ `dir` (ví dụ `review.json`). Lỗi thì lần chạy kết thúc `error` với mã của lỗi.
    */
-  finish?(dir: string, run: AgentRun, ctx: DefinitionContext): Promise<Result<void>>;
+  finish?(
+    dir: string,
+    run: AgentRun,
+    ctx: DefinitionContext,
+  ): Promise<Result<readonly RunUnit[] | undefined>>;
+  /**
+   * Tác tử làm trên nhánh riêng và tự commit (tác tử `code` của giai đoạn 5; mục 2.2 của DDD-05,
+   * ADR-007): trả tên nhánh của lần chạy. Bộ điều phối gắn cây phụ cố định cho nhánh (dùng lại khi
+   * giao lại), không chạy `commitUnit`, cho tác tử đổi đúng ref của nhánh đó, và giữ cây phụ cùng
+   * nhánh khi lần chạy kết thúc. `finish` trả đơn vị (commit vi phạm quy ước) để ghi vào lần chạy.
+   */
+  ownBranch?(ctx: DefinitionContext): string;
   /**
    * Trước khi kiểm và commit đơn vị `unit`: sửa tệp trong cây phụ `dir` để đi cùng commit của đơn
    * vị (tác tử dịch ghi `sourceHashes`). Lỗi thì đơn vị bị loại với mã của lỗi.

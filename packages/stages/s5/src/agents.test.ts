@@ -147,6 +147,7 @@ describe('plan.json (TSK-123)', () => {
     ).toEqual(['packages/', 'packages/web/', 'tools/']);
     expect(S5_AGENTS.map((d) => [d.agentType, d.compose, d.writeFiles])).toEqual([
       ['plan', true, [PLAN_FILE]],
+      ['code', false, undefined],
     ]);
     expect(PLAN_DEFINITION.skill).not.toMatch(/claude-|opus|sonnet|haiku|fable/i);
   });

@@ -22,6 +22,7 @@ import {
   headCommit,
   runBranch,
   worktreeAdd,
+  worktreeAttach,
   worktreeRemove,
   type CommitOptions,
   type Worktree,
@@ -98,6 +99,12 @@ export function modelFor(
 }
 
 const projectDir = (deps: AgentDeps, code: string) => join(deps.paths.worktreesDir, code);
+/** Thư mục cố định của cây phụ cho nhánh riêng `branch` (`tsk/TSK-001` thành `tsk-TSK-001`). */
+export const ownBranchDir = (
+  deps: Pick<AgentDeps, 'paths'>,
+  code: string,
+  branch: string,
+): string => join(deps.paths.worktreesDir, code, branch.replace(/[\\/]/g, '-'));
 export const composeLockPath = (worktreesDir: string, code: string, stage: number): string =>
   join(worktreesDir, code, `S${stage}.compose.lock`);
 
@@ -166,6 +173,10 @@ async function preflight(
     const holder = deps.manager.activeCompose(p.code, input.stage);
     if (holder !== undefined) return err('ERR-AIC-06', { stage: input.stage, runId: holder });
   }
+  if (def.ownBranch && input.target !== undefined) {
+    const holder = deps.manager.activeTarget(p.code, input.agentType, input.target);
+    if (holder !== undefined) return err('ERR-AIC-06', { target: input.target, runId: holder });
+  }
   const head = input.at !== undefined ? ok(input.at) : await headCommit(p.repo);
   if (!head.ok) return head;
   if (def.precondition) {
@@ -208,8 +219,11 @@ export async function startRun(
     lock = taken.value;
   }
   const author = { name: actor.displayName, email: actor.email };
-  const dir = join(projectDir(deps, p.code), runId);
-  const wt = await worktreeAdd(p.repo, dir, runBranch(runId), commit);
+  const own = def.ownBranch?.(ctxOf(p, input, commit));
+  const wt =
+    own !== undefined
+      ? await worktreeAttach(p.repo, ownBranchDir(deps, p.code, own), own, commit)
+      : await worktreeAdd(p.repo, join(projectDir(deps, p.code), runId), runBranch(runId), commit);
   if (!wt.ok) {
     releaseLock(lock, runId);
     return wt;
@@ -233,7 +247,7 @@ export async function startRun(
   });
   const inputs = started.ok ? await def.inputs(ctx) : started;
   if (!inputs.ok) {
-    await worktreeRemove(p.repo, wt.value);
+    if (own === undefined) await worktreeRemove(p.repo, wt.value);
     releaseLock(lock, runId);
     return inputs;
   }
@@ -243,12 +257,14 @@ export async function startRun(
     stage: input.stage,
     agentType: input.agentType,
     compose: def.compose,
+    ...(input.target !== undefined ? { target: input.target } : {}),
   });
   const done = execute(deps, p, {
     run,
     def,
     connection,
     wt: wt.value,
+    own,
     handle,
     lock,
     author,
@@ -265,6 +281,8 @@ interface Execution {
   readonly def: AgentDefinition;
   readonly connection: ClaudeConnection;
   readonly wt: Worktree;
+  /** Nhánh riêng của tác tử tự commit (`AgentDefinition.ownBranch`). */
+  readonly own: string | undefined;
   readonly handle: RunHandle;
   readonly lock: string | undefined;
   readonly author: { readonly name: string; readonly email: string };
@@ -324,6 +342,7 @@ async function execute(deps: AgentDeps, p: RunProject, x: Execution): Promise<Ag
         ...(x.addDirs.length ? { addDirs: x.addDirs } : {}),
         model: run.model,
         allowedTools: def.allowedTools,
+        ...(x.own !== undefined ? { gitAuthor: x.author } : {}),
         permissionMode: 'acceptEdits',
         systemPromptFile: skillFile,
         projectCode: p.code,
@@ -333,7 +352,7 @@ async function execute(deps: AgentDeps, p: RunProject, x: Execution): Promise<Ag
         onEvent: (e) => {
           if (e.unitDone !== undefined) {
             handle.emit('step', e.message);
-            enqueue(e.unitDone);
+            if (x.own === undefined) enqueue(e.unitDone);
           } else if (e.kind === 'ended') {
             handle.emit('step', e.message);
           } else {
@@ -349,10 +368,10 @@ async function execute(deps: AgentDeps, p: RunProject, x: Execution): Promise<Ag
       usage = result.value.usage;
       outcome = result.value.status;
       errorCode = result.value.errorCode;
-      if (outcome === 'completed') enqueue(run.target ?? def.agentType);
+      if (outcome === 'completed' && x.own === undefined) enqueue(run.target ?? def.agentType);
     }
     await queue;
-    const ownRef = `refs/heads/${runBranch(run.runId)}`;
+    const ownRef = `refs/heads/${x.own ?? runBranch(run.runId)}`;
     const violations = await checkRefs(p.repo.root, refsBefore, (ref) => ref === ownRef);
     if (unitError !== undefined) {
       outcome = 'error';
@@ -373,6 +392,14 @@ async function execute(deps: AgentDeps, p: RunProject, x: Execution): Promise<Ag
       if (!finished.ok) {
         outcome = 'error';
         errorCode = finished.error.code;
+      } else if (finished.value) {
+        for (const u of finished.value) {
+          units.push(u);
+          handle.emit(
+            u.status === 'committed' ? 'unit_committed' : 'unit_rejected',
+            u.rejectDetail ? `${u.name}: ${u.rejectDetail}` : u.name,
+          );
+        }
       }
     }
   } catch {
@@ -392,7 +419,8 @@ async function execute(deps: AgentDeps, p: RunProject, x: Execution): Promise<Ag
     units,
   };
   await writeRun(p.repo, final, 'agent.end', x.author, deps.commitOptions);
-  await worktreeRemove(p.repo, x.wt);
+  // Cây phụ của nhánh riêng được giữ: kiểm tra, review và lần giao lại dùng tiếp (TSK-127).
+  if (x.own === undefined) await worktreeRemove(p.repo, x.wt);
   rmSync(skillFile, { force: true });
   releaseLock(x.lock, run.runId);
   handle.end(outcome);
