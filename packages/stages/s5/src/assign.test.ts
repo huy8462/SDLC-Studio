@@ -23,7 +23,7 @@ import {
   task,
   TASKS,
 } from './__fixtures__/plan.js';
-import { S5_AGENTS } from './agents.js';
+import { PLAN_DEFINITION, S5_AGENTS } from './agents.js';
 import {
   ASSIGN_INPUT_FILE,
   assignInput,
@@ -31,6 +31,7 @@ import {
   assignTask,
   branchUnits,
   CODE_DEFINITION,
+  codeDefinition,
 } from './assign.js';
 import { commitProblem, missingDefTests, refsOf, type BranchCommit } from './commit-rules.js';
 import { contextPath } from './context.js';
@@ -222,7 +223,21 @@ async function agentSetup() {
   const deps = (script: (cwd: string, command: ClaudeCommand) => FakeScript): AgentDeps => ({
     paths,
     clock,
-    registry: S5_AGENTS,
+    registry: [
+      PLAN_DEFINITION,
+      codeDefinition({
+        checks: {
+          run: (c) =>
+            Promise.resolve({
+              tool: c.tool ?? c.command[0] ?? '',
+              outcome: c.checkType === 'lint' ? 'fail' : 'pass',
+              findings: [],
+              durationMs: 1,
+              output: '',
+            }),
+        },
+      }),
+    ],
     manager,
     session: {
       secretStore: new MemorySecretStore(),
@@ -334,6 +349,11 @@ describe('giao TSK với bộ nối Claude giả (TSK-127)', () => {
     const run2 = await f.manager.done(second.value.runId);
     expect(run2?.units.every((u) => u.status === 'committed')).toBe(true);
     expect(taskFile(f.t.repo.root, 'TSK-001')).toContain('status: awaiting_accept');
+    // Kiểm tra chạy trước khi sang Chờ nhận, trên commit đầu nhánh (mục 5.3 bước 4).
+    const checks = await gitText(f.t.repo.root, ['ls-files', '.sdlc/stages/S5/checks/TSK-001']);
+    expect(checks.ok && checks.value.split('\n')).toHaveLength(8);
+    const lint = readFileSync(join(f.t.repo.root, '.sdlc/stages/S5/checks/TSK-001/3.yaml'), 'utf8');
+    expect(lint).toContain('outcome: fail');
     const log = await gitText(f.t.repo.root, ['log', '--format=%an|%s', 'main..tsk/TSK-001']);
     expect(log.ok && log.value.split('\n')).toEqual([
       'Huy|TSK-001: bỏ ghi chú khỏi docs',

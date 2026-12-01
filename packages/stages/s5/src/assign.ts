@@ -10,7 +10,7 @@
  * Tác tử `code` làm trên nhánh `tsk/<mã>` (cây làm việc cố định, lần giao lại dùng lại nhánh), không
  * giữ khóa "một tác tử soạn" và tự commit. Lúc bắt đầu, một commit chuyển TSK sang `in_progress`, ghi
  * nhánh và đóng băng gói ngữ cảnh. Lúc phiên hoàn tất, `finishCode` kiểm quy ước commit của nhánh
- * (`commit-rules.ts`): đạt thì TSK sang `awaiting_accept`, không đạt thì các commit lỗi được ghi thành
+ * (`commit-rules.ts`): đạt thì chạy kiểm tra của TSK (`checks-run.ts`) rồi TSK sang `awaiting_accept`, không đạt thì các commit lỗi được ghi thành
  * đơn vị bị loại của lần chạy và TSK giữ `in_progress`.
  */
 import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
@@ -29,6 +29,7 @@ import { commit, headCommit, taskBranch, type CommitFile } from '@sdlc-studio/co
 import { err, ok, type Result } from '@sdlc-studio/core/kernel';
 import { authorize, type Actor, type OpenedProject } from '@sdlc-studio/core/project';
 
+import { branchHead, runChecksIn, writeCheckResults, type CheckRunOptions } from './checks-run.js';
 import { branchOk, checkBranch, COMMIT_CONVENTION, type BranchCheck } from './commit-rules.js';
 import {
   contextInput,
@@ -250,8 +251,10 @@ export function branchUnits(check: BranchCheck): RunUnit[] {
  * `awaiting_accept` trong một commit (`Sdlc-Task`, `Sdlc-Run`). Trả đơn vị của lần chạy.
  */
 export async function finishCode(
+  dir: string,
   run: AgentRun,
   ctx: DefinitionContext,
+  options: CodeOptions = {},
 ): Promise<Result<RunUnit[]>> {
   const code = ctx.target ?? '';
   dropInput(code);
@@ -266,6 +269,17 @@ export async function finishCode(
   if (!check.ok) return check;
   const units = branchUnits(check.value);
   if (!branchOk(check.value) || task.status !== 'in_progress') return ok(units);
+  // Mục 5.3 bước 4: chạy kiểm tra trên commit đầu nhánh rồi mới sang Chờ nhận; kết quả không đạt
+  // không chặn Chờ nhận mà chặn việc nhận (ERR-S5-06).
+  const tip = await branchHead(ctx.repo, branch);
+  if (!tip.ok) return tip;
+  const results = await runChecksIn(dir, code, tip.value, data.value.tools, options.checks);
+  const written = await writeCheckResults(ctx.repo, results, {
+    author: authorOf(ctx),
+    runId: run.runId,
+    ...(ctx.commitOptions ? { commitOptions: ctx.commitOptions } : {}),
+  });
+  if (!written.ok) return written;
   const next: Task = { ...task, status: 'awaiting_accept' };
   const done = await commit(
     ctx.repo,
@@ -301,7 +315,13 @@ export const CODE_TOOLS: readonly string[] = [
   'Bash(npx prettier:*)',
 ];
 
-export const CODE_DEFINITION: AgentDefinition = {
+/** Tùy chọn của tác tử code (kiểm thử thay bộ chạy công cụ). */
+export interface CodeOptions {
+  readonly checks?: CheckRunOptions;
+}
+
+/** Định nghĩa tác tử `code`. */
+export const codeDefinition = (options: CodeOptions = {}): AgentDefinition => ({
   agentType: CODE_AGENT,
   stages: [5],
   compose: false,
@@ -311,8 +331,10 @@ export const CODE_DEFINITION: AgentDefinition = {
   ownBranch: (ctx) => taskBranch(ctx.target ?? ''),
   precondition: codePrecondition,
   inputs: startTask,
-  finish: (_dir, run, ctx) => finishCode(run, ctx),
-};
+  finish: (dir, run, ctx) => finishCode(dir, run, ctx, options),
+});
+
+export const CODE_DEFINITION: AgentDefinition = codeDefinition();
 
 // ---------------------------------------------------------------------------------------------
 // Điểm vào

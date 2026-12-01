@@ -28,22 +28,22 @@ tools:
     resultMode: exit_code
   - checkType: api_contract
     command:
-      - vitest
-      - run
-      - packages/server/src/contract.test.ts
-      - packages/stages/s3/src/apispec.test.ts
+      - node
+      - tools/checks/api-contract.mjs
+      - '{report}'
     cwd: .
     timeoutSeconds: 600
-    resultMode: exit_code
+    resultMode: json_map
+    jsonPath: differences
   - checkType: migration
     command:
-      - vitest
-      - run
-      - packages/core/docstore/migrate.test.ts
-      - packages/cli/src/commands/migrate.test.ts
+      - node
+      - tools/checks/data-model.mjs
+      - '{report}'
     cwd: .
     timeoutSeconds: 600
-    resultMode: exit_code
+    resultMode: json_map
+    jsonPath: differences
   - checkType: sast
     command:
       - semgrep
