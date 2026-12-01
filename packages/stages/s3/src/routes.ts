@@ -44,6 +44,7 @@ import {
   choose,
   findOption,
   insertAdr,
+  optionRefs,
   setAdrStatus,
   withRatings,
   type Lang,
@@ -210,11 +211,24 @@ export async function putConstraints(
 export async function getArchOptions(
   opened: OpenedProject,
   actor: Actor,
-): Promise<Result<readonly ArchOption[]>> {
+): Promise<Result<readonly ArchOptionView[]>> {
   const allowed = authorize(actor, 'project.read');
   if (!allowed.ok) return allowed;
   const d = await dataAtHead(opened);
-  return d.ok ? ok(d.value.data.options) : d;
+  if (!d.ok) return d;
+  const titles = new Map(d.value.data.decisions.map((x) => [x.key, x.title]));
+  return ok(
+    optionRefs(d.value.data.options).map((r) => {
+      const title = titles.get(r.option.decisionKey);
+      return { ...r.option, id: r.id, ...(title !== undefined ? { decisionTitle: title } : {}) };
+    }),
+  );
+}
+
+/** Phương án của `listArchOptions`: kèm mã trong đường dẫn và tiêu đề quyết định (CR số 14 điểm 10). */
+export interface ArchOptionView extends ArchOption {
+  readonly id: string;
+  readonly decisionTitle?: string;
 }
 
 /**

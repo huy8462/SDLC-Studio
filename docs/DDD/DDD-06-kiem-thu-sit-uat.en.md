@@ -10,7 +10,7 @@ translationOf: DDD-06
 sourceHashes:
   "1": b27c2347e11c22a7e877ee147af3b974c59221645709b58c7040d1dd473cfd55
   "2": 88d525888079a5b34a4598d2f98a3ee8a76b4ea9d83e1ea6161912b8437aad72
-  "3": b0f81f87276173d55e311038c0a1af6fe28afd582d0e22607e8812e584613350
+  "3": 71108cea5c086d1c5c196c31f233b217e326f846cfb0e9e2854505dba25bafd4
   "4": 2bbe03c78a346999c4529cd057672aa71c1ef04079d03067bccbe69a11ed9442
   "5": 1b11da3efe57a8838efc051fc516abd5f24306f54888e1a55005c95143e34208
   "6": 2096dbbbe651e92ba3540677854084e42f2a3bd378103953d6fab5f2711a6f4f
@@ -194,6 +194,9 @@ Stored in: Within TestCaseApproval. Managing component: CMP-26.
 | `commit` | commit | M |  | Edit commit |
 | `oldValue` | text | M |  | Old value |
 | `newValue` | text | M |  | New value |
+| `reason` | text | O | Required when editing after approval (DDD-06 section 5.2) | Reason for the edit |
+| `editedBy` | string | O |  | Edited by |
+| `editedAt` | datetime | O |  | Time of the edit |
 <!-- GEN:ENTITIES:END -->
 
 ### 3.3. Data held in the text

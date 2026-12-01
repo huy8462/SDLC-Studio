@@ -90,7 +90,9 @@ describe('lược đồ dữ liệu giai đoạn 3 khớp openapi.yaml (TSK-090)
   ] as const)('%s', (name, ours) => {
     const theirs = schemas.components.schemas[name];
     expect(theirs, name).toBeDefined();
-    const props = Object.keys(theirs?.properties ?? {});
+    // `id`, `decisionTitle` của ArchOption chỉ có ở `listArchOptions`, không lưu (CR số 14 điểm 10).
+    const viewOnly: readonly string[] = name === 'ArchOption' ? ['id', 'decisionTitle'] : [];
+    const props = Object.keys(theirs?.properties ?? {}).filter((p) => !viewOnly.includes(p));
     expect([...FIELDS[name]]).toEqual(props);
     expect(Object.keys(ours.properties)).toEqual(props);
     expect([...ours.required].sort()).toEqual([...(theirs?.required ?? [])].sort());

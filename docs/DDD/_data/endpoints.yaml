@@ -480,6 +480,7 @@ endpoints:
   input: "{signRole:string!, note:text}"
   output: Signoff
   errors: ERR-GAT-02, ERR-GAT-04, ERR-GAT-05, ERR-GAT-07, ERR-PRJ-04
+  successAlso: ["200"]
 - doc: DDD-00
   group: Cổng
   method: POST
@@ -1263,7 +1264,7 @@ endpoints:
   scr: SCR-49
   fr: FR-S4-03, FR-S4-04, FR-S4-06
   cmp: CMP-24
-  output: ScreenDesign[]
+  output: ScreenDesignView[]
 - doc: DDD-04
   group: Giai đoạn 4
   method: POST
@@ -1298,8 +1299,8 @@ endpoints:
   scr: SCR-51
   fr: FR-S4-07
   cmp: CMP-24
-  input: "{scr:string}"
-  output: Screenshot[]
+  input: "{scr:string, capture:boolean}"
+  output: ScreenshotView[]
 - doc: DDD-04
   group: Giai đoạn 4
   method: GET

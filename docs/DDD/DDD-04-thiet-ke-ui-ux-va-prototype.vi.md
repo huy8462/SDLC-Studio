@@ -88,6 +88,8 @@ erDiagram
     DesignTokens
     ScreenDesign
     Screenshot
+    ScreenDesignView
+    ScreenshotView
     A11yViolation
 ```
 <!-- GEN:ER:END -->
@@ -123,6 +125,7 @@ Nơi lưu: `docs/UIUX/flows.yaml`. Thành phần quản lý: CMP-24.
 | Thuộc tính | Kiểu | Bắt buộc | Ràng buộc | Mô tả |
 |---|---|---|---|---|
 | `uc` | code | M | UC tồn tại | Mã UC |
+| `name` | string | O |  | Tên UC |
 | `nodes` | list:code | M | Mỗi nút là một SCR tồn tại | Các nút |
 | `edges` | list:FlowEdge | M |  | Các cạnh |
 
@@ -167,6 +170,46 @@ Nơi lưu: `.sdlc/stages/S4/screenshots/index.yaml`; tệp ảnh cùng thư mụ
 | `highlight` | object | O | x, y, width, height tính bằng điểm ảnh | Vùng đánh dấu |
 | `takenAt` | datetime | M |  | Thời điểm chụp |
 | `environment` | string | O |  | Môi trường |
+
+#### Dòng thiết kế màn hình (`ScreenDesignView`)
+
+Nơi lưu: Không lưu; tính khi đọc từ `screens.yaml`, prototype và SRS. Thành phần quản lý: CMP-24. Một dòng của `listScreenDesigns`, gồm `ScreenDesign` và phần tính được ở mức SCR (CR số 14 điểm 11).
+
+| Thuộc tính | Kiểu | Bắt buộc | Ràng buộc | Mô tả |
+|---|---|---|---|---|
+| `scr` | code | M |  | Mã SCR |
+| `state` | string | M |  | Trạng thái |
+| `file` | path | M |  | Tệp thiết kế trong prototype |
+| `fields` | list:string | M |  | Tập trường hiển thị |
+| `noDataLoad` | boolean | M |  | Đánh dấu "không tải dữ liệu" |
+| `noDataLoadReason` | string | O |  | Lý do |
+| `designed` | boolean | M |  | Dòng có trong `screens.yaml` |
+| `fileExists` | boolean | M |  | Tệp thiết kế có trong prototype |
+| `name` | string | O | SCR ngoài SRS thì vắng | Tên màn hình theo SRS |
+| `frCodes` | list:code | O |  | FR của màn hình theo SRS |
+| `srsDocId` | string | O |  | Tài liệu SRS đặc tả màn hình |
+| `phase` | integer | O |  | Pha của màn hình theo SRS |
+| `designStatus` | enum[not_designed, missing_states, complete, field_mismatch] | M |  | Trạng thái thiết kế của SCR |
+| `requiredStates` | list:string | M | BR-S4-21; SCR ngoài SRS thì rỗng | Trạng thái bắt buộc |
+| `missingStates` | list:string | M |  | Trạng thái bắt buộc còn thiếu |
+| `missingFields` | list:string | M | BR-S4-03, của trạng thái default | Trường của SRS chưa có trong thiết kế |
+| `extraFields` | list:string | M |  | Trường có trong thiết kế mà SRS không có |
+
+#### Dòng thư viện ảnh chụp (`ScreenshotView`)
+
+Nơi lưu: Không lưu; tính khi đọc từ chỉ mục ảnh và thư mục đệm. Thành phần quản lý: CMP-24. Một dòng của `listScreenshots`, gồm `Screenshot` của giai đoạn 4 và nguồn, tính hiện tại, địa chỉ tệp (CR số 14 điểm 11).
+
+| Thuộc tính | Kiểu | Bắt buộc | Ràng buộc | Mô tả |
+|---|---|---|---|---|
+| `scr` | code | M |  | Mã SCR |
+| `state` | string | O |  | Trạng thái |
+| `viewport` | string | M |  | Kích thước |
+| `commit` | commit | O |  | Mã commit của prototype |
+| `file` | path | M |  | Tệp ảnh |
+| `takenAt` | datetime | M |  | Thời điểm chụp |
+| `source` | enum[repo, cache] | M |  | Ảnh trong repo (trạng thái default) hay trong thư mục đệm |
+| `current` | boolean | M | BR-S4-22 | Ảnh còn hiện tại |
+| `url` | string | O | Đường dẫn tương đối dưới /api/v1; vắng khi chỉ mục không có tệp | Địa chỉ tệp ảnh |
 
 #### Vi phạm khả năng truy cập (`A11yViolation`)
 
@@ -289,10 +332,10 @@ Phân tích từng tệp HTML của prototype và CSS nội tuyến (thư viện
 | `GET /projects/{projectId}/s4/tokens` | `getDesignTokens` | Bộ quy chuẩn giao diện và trạng thái duyệt | SCR-47 | FR-S4-01 | CMP-24 |  | `{tokens:DesignTokens!, approval:TokensApproval}` |  |
 | `POST /projects/{projectId}/s4/tokens/approve` | `approveDesignTokens` | Duyệt bộ quy chuẩn giao diện | SCR-47 | FR-S4-12 | CMP-24 |  | `TokensApproval` | ERR-PRJ-05 |
 | `GET /projects/{projectId}/s4/flows` | `listScreenFlows` | Luồng màn hình theo UC | SCR-48 | FR-S4-02 | CMP-24 |  | `ScreenFlow[]` |  |
-| `GET /projects/{projectId}/s4/screens` | `listScreenDesigns` | SCR, trạng thái thiết kế và khác biệt trường so với SRS | SCR-49 | FR-S4-03, FR-S4-04, FR-S4-06 | CMP-24 |  | `ScreenDesign[]` |  |
+| `GET /projects/{projectId}/s4/screens` | `listScreenDesigns` | SCR, trạng thái thiết kế và khác biệt trường so với SRS | SCR-49 | FR-S4-03, FR-S4-04, FR-S4-06 | CMP-24 |  | `ScreenDesignView[]` |  |
 | `POST /projects/{projectId}/s4/screens/{scr}/revise` | `reviseScreen` | Yêu cầu tác tử sửa một màn hình | SCR-50 | FR-S4-10 | CMP-24 | `{instruction:text!}` | `AgentRun` | ERR-S4-01, ERR-S4-05, ERR-AIC-01, ERR-AIC-06 |
 | `POST /projects/{projectId}/s4/capture` | `captureScreens` | Chụp ảnh và kiểm tra khả năng truy cập cho mọi SCR | SCR-51, SCR-52 | FR-S4-07, FR-S4-08 | CMP-24 | `{screens:list:string}` | `{screenshots:list:Screenshot!, violations:list:A11yViolation!}` | ERR-S4-04, ERR-AIC-06 |
-| `GET /projects/{projectId}/s4/screenshots` | `listScreenshots` | Thư viện ảnh chụp | SCR-51 | FR-S4-07 | CMP-24 | `{scr:string}` | `Screenshot[]` |  |
+| `GET /projects/{projectId}/s4/screenshots` | `listScreenshots` | Thư viện ảnh chụp | SCR-51 | FR-S4-07 | CMP-24 | `{scr:string, capture:boolean}` | `ScreenshotView[]` |  |
 | `GET /projects/{projectId}/s4/a11y` | `listA11yViolations` | Kết quả kiểm tra khả năng truy cập gần nhất | SCR-52 | FR-S4-08 | CMP-24 |  | `A11yViolation[]` |  |
 | `GET /projects/{projectId}/s4/comments` | `listDesignComments` | Nhận xét trên prototype | SCR-50 | FR-S4-09 | CMP-24 | `{scr:string, status:string}` | `DesignComment[]` |  |
 | `POST /projects/{projectId}/s4/comments` | `addDesignComment` | Ghi một nhận xét trên một màn hình | SCR-50 | FR-S4-09 | CMP-24 | `{scr:code!, content:text!}` | `DesignComment` | ERR-S4-02 |

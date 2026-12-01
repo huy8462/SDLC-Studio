@@ -209,7 +209,7 @@ export interface DesignComment {
 export const FIELDS = {
   DesignTokens: ['colors', 'typography', 'spacing', 'components'],
   TokensApproval: ['approvedBy', 'approvedAt', 'tokensHash'],
-  ScreenFlow: ['uc', 'nodes', 'edges'],
+  ScreenFlow: ['uc', 'name', 'nodes', 'edges'],
   FlowEdge: ['from', 'to', 'action'],
   ScreenDesign: ['scr', 'state', 'file', 'fields', 'noDataLoad', 'noDataLoadReason'],
   Screenshot: [
@@ -349,21 +349,14 @@ export const SCREEN_FLOW_SCHEMA = {
   required: ['uc', 'nodes', 'edges'],
   properties: {
     uc: code,
+    name: { type: 'string' },
     nodes: { type: 'array', minItems: 1, items: code },
     edges: { type: 'array', items: FLOW_EDGE_SCHEMA },
   },
 } as const;
 
-/** Một luồng trong `flows.yaml`: như `ScreenFlow`, thêm tên UC để hiển thị. */
-const FLOW_FILE_ITEM_SCHEMA = {
-  ...SCREEN_FLOW_SCHEMA,
-  properties: {
-    uc: code,
-    name: { type: 'string' },
-    nodes: SCREEN_FLOW_SCHEMA.properties.nodes,
-    edges: SCREEN_FLOW_SCHEMA.properties.edges,
-  },
-} as const;
+/** Một luồng trong `flows.yaml`: như `ScreenFlow` (tên UC có trong hợp đồng từ TSK-115). */
+const FLOW_FILE_ITEM_SCHEMA = SCREEN_FLOW_SCHEMA;
 
 export const SCREEN_DESIGN_SCHEMA = {
   type: 'object',

@@ -3535,6 +3535,10 @@ export interface components {
             ratings: components["schemas"]["NfrRating"][];
             /** @description Được chọn Ràng buộc: Mỗi decisionKey tối đa 1 phương án chosen */
             chosen: boolean;
+            /** @description Mã phương án trong đường dẫn Ràng buộc: Dạng <khóa quyết định>.<số thứ tự từ 1>; có ở `listArchOptions` */
+            id?: string;
+            /** @description Tiêu đề của quyết định Ràng buộc: Có ở `listArchOptions` khi quyết định có tiêu đề */
+            decisionTitle?: string;
         };
         /** Mức đáp ứng NFR */
         NfrRating: {
@@ -3605,6 +3609,8 @@ export interface components {
         ScreenFlow: {
             /** @description Mã UC Ràng buộc: UC tồn tại */
             uc: string;
+            /** @description Tên UC */
+            name?: string;
             /** @description Các nút Ràng buộc: Mỗi nút là một SCR tồn tại */
             nodes: string[];
             /** @description Các cạnh */
@@ -3666,6 +3672,73 @@ export interface components {
             takenAt: string;
             /** @description Môi trường */
             environment?: string;
+        };
+        /** Dòng thiết kế màn hình */
+        ScreenDesignView: {
+            /** @description Mã SCR */
+            scr: string;
+            /** @description Trạng thái */
+            state: string;
+            /** @description Tệp thiết kế trong prototype */
+            file: string;
+            /** @description Tập trường hiển thị */
+            fields: string[];
+            /** @description Đánh dấu "không tải dữ liệu" */
+            noDataLoad: boolean;
+            /** @description Lý do */
+            noDataLoadReason?: string;
+            /** @description Dòng có trong `screens.yaml` */
+            designed: boolean;
+            /** @description Tệp thiết kế có trong prototype */
+            fileExists: boolean;
+            /** @description Tên màn hình theo SRS Ràng buộc: SCR ngoài SRS thì vắng */
+            name?: string;
+            /** @description FR của màn hình theo SRS */
+            frCodes?: string[];
+            /** @description Tài liệu SRS đặc tả màn hình */
+            srsDocId?: string;
+            /** @description Pha của màn hình theo SRS */
+            phase?: number;
+            /**
+             * @description Trạng thái thiết kế của SCR
+             * @enum {string}
+             */
+            designStatus: "not_designed" | "missing_states" | "complete" | "field_mismatch";
+            /** @description Trạng thái bắt buộc Ràng buộc: BR-S4-21; SCR ngoài SRS thì rỗng */
+            requiredStates: string[];
+            /** @description Trạng thái bắt buộc còn thiếu */
+            missingStates: string[];
+            /** @description Trường của SRS chưa có trong thiết kế Ràng buộc: BR-S4-03, của trạng thái default */
+            missingFields: string[];
+            /** @description Trường có trong thiết kế mà SRS không có */
+            extraFields: string[];
+        };
+        /** Dòng thư viện ảnh chụp */
+        ScreenshotView: {
+            /** @description Mã SCR */
+            scr: string;
+            /** @description Trạng thái */
+            state?: string;
+            /** @description Kích thước */
+            viewport: string;
+            /** @description Mã commit của prototype */
+            commit?: string;
+            /** @description Tệp ảnh */
+            file: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm chụp
+             */
+            takenAt: string;
+            /**
+             * @description Ảnh trong repo (trạng thái default) hay trong thư mục đệm
+             * @enum {string}
+             */
+            source: "repo" | "cache";
+            /** @description Ảnh còn hiện tại Ràng buộc: BR-S4-22 */
+            current: boolean;
+            /** @description Địa chỉ tệp ảnh Ràng buộc: Đường dẫn tương đối dưới /api/v1; vắng khi chỉ mục không có tệp */
+            url?: string;
         };
         /** Vi phạm khả năng truy cập */
         A11yViolation: {
@@ -4064,6 +4137,15 @@ export interface components {
             oldValue: string;
             /** @description Giá trị mới */
             newValue: string;
+            /** @description Lý do sửa Ràng buộc: Bắt buộc khi sửa sau khi duyệt (DDD-06 mục 5.2) */
+            reason?: string;
+            /** @description Người sửa */
+            editedBy?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm sửa
+             */
+            editedAt?: string;
         };
         /** Môi trường */
         Environment: {
@@ -4412,6 +4494,24 @@ export interface components {
                 "application/json": components["schemas"]["Error"];
             };
         };
+        /** @description Yêu cầu sai lược đồ hoặc tham số: SYS-02 */
+        BadRequest: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description Không có đối tượng: SYS-03 */
+        NotFound: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["Error"];
+            };
+        };
     };
     parameters: never;
     requestBodies: never;
@@ -4469,6 +4569,7 @@ export interface operations {
                 };
                 content?: never;
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
         };
     };
@@ -4499,6 +4600,7 @@ export interface operations {
                     "application/json": components["schemas"]["User"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
         };
     };
@@ -4548,6 +4650,7 @@ export interface operations {
                 };
                 content?: never;
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
         };
     };
@@ -4592,7 +4695,9 @@ export interface operations {
                     "application/json": components["schemas"]["GlossaryTerm"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     getConnection: {
@@ -4645,6 +4750,7 @@ export interface operations {
                     "application/json": components["schemas"]["ClaudeConnection"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-AIC-01, ERR-AIC-02, ERR-AIC-03, ERR-AIC-04, ERR-AIC-05 */
             422: {
@@ -4740,6 +4846,7 @@ export interface operations {
                     "application/json": components["schemas"]["Project"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-PRJ-01, ERR-PRJ-02, ERR-PRJ-03, ERR-PRJ-04 */
             422: {
@@ -4772,7 +4879,9 @@ export interface operations {
                     "application/json": components["schemas"]["Project"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     updateProject: {
@@ -4806,7 +4915,9 @@ export interface operations {
                     "application/json": components["schemas"]["Project"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Xung đột: ERR-DOC-02 */
             409: {
                 headers: {
@@ -4847,7 +4958,9 @@ export interface operations {
                     "application/json": components["schemas"]["ProjectOverview"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     saveGateConfig: {
@@ -4876,7 +4989,9 @@ export interface operations {
                     "application/json": components["schemas"]["Project"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Xung đột: ERR-DOC-02 */
             409: {
                 headers: {
@@ -4923,7 +5038,9 @@ export interface operations {
                     "application/json": components["schemas"]["Project"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-AIC-04 */
             422: {
                 headers: {
@@ -4958,7 +5075,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     addUser: {
@@ -4988,7 +5107,9 @@ export interface operations {
                     "application/json": components["schemas"]["User"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Xung đột: ERR-DOC-02 */
             409: {
                 headers: {
@@ -5037,7 +5158,9 @@ export interface operations {
                     "application/json": components["schemas"]["RoleAssignment"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Xung đột: ERR-DOC-02 */
             409: {
                 headers: {
@@ -5082,7 +5205,9 @@ export interface operations {
                     "application/json": components["schemas"]["AuditRecord"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     getStageWorkspace: {
@@ -5106,7 +5231,9 @@ export interface operations {
                     "application/json": components["schemas"]["StageWorkspace"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     listDocuments: {
@@ -5132,7 +5259,9 @@ export interface operations {
                     "application/json": components["schemas"]["Document"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     getDocument: {
@@ -5159,7 +5288,9 @@ export interface operations {
                     "application/json": components["schemas"]["DocumentView"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-TRC-01 */
             422: {
                 headers: {
@@ -5207,7 +5338,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Xung đột: ERR-DOC-02 */
             409: {
                 headers: {
@@ -5257,7 +5390,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-DOC-03 */
             422: {
                 headers: {
@@ -5299,7 +5434,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-DOC-04, ERR-DOC-03 */
             422: {
                 headers: {
@@ -5334,7 +5471,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     compareVersions: {
@@ -5363,7 +5502,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     listOpenItems: {
@@ -5388,7 +5529,9 @@ export interface operations {
                     "application/json": components["schemas"]["OpenItem"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     checkTrace: {
@@ -5417,7 +5560,9 @@ export interface operations {
                     "application/json": components["schemas"]["TraceReport"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-TRC-01 */
             422: {
                 headers: {
@@ -5456,7 +5601,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-TRC-01 */
             422: {
                 headers: {
@@ -5489,7 +5636,9 @@ export interface operations {
                     "application/json": components["schemas"]["CodeNeighbors"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     searchCodes: {
@@ -5514,7 +5663,9 @@ export interface operations {
                     "application/json": components["schemas"]["CodeEntry"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     listGates: {
@@ -5537,7 +5688,9 @@ export interface operations {
                     "application/json": components["schemas"]["GateState"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     listSubmissions: {
@@ -5561,7 +5714,9 @@ export interface operations {
                     "application/json": components["schemas"]["Submission"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     submitToGate: {
@@ -5605,7 +5760,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Xung đột: ERR-AIC-06 */
             409: {
                 headers: {
@@ -5648,7 +5805,9 @@ export interface operations {
                     "application/json": components["schemas"]["Submission"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     getReview: {
@@ -5673,7 +5832,9 @@ export interface operations {
                     "application/json": components["schemas"]["Review"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     runReview: {
@@ -5698,7 +5859,9 @@ export interface operations {
                     "application/json": components["schemas"]["AgentRun"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-GAT-02, ERR-AIC-01, ERR-AIC-04 */
             422: {
                 headers: {
@@ -5740,7 +5903,9 @@ export interface operations {
                     "application/json": components["schemas"]["Flag"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-GAT-05 */
             422: {
                 headers: {
@@ -5773,6 +5938,15 @@ export interface operations {
         };
         responses: {
             /** @description Thành công */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Signoff"];
+                };
+            };
+            /** @description Thành công */
             201: {
                 headers: {
                     [name: string]: unknown;
@@ -5781,7 +5955,9 @@ export interface operations {
                     "application/json": components["schemas"]["Signoff"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Xung đột: ERR-GAT-07 */
             409: {
                 headers: {
@@ -5831,7 +6007,9 @@ export interface operations {
                     "application/json": components["schemas"]["ReturnRecord"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-GAT-03, ERR-GAT-05 */
             422: {
                 headers: {
@@ -5864,7 +6042,9 @@ export interface operations {
                     "application/json": components["schemas"]["SignoffView"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     listExports: {
@@ -5887,7 +6067,9 @@ export interface operations {
                     "application/json": components["schemas"]["ExportFile"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     createExport: {
@@ -5923,7 +6105,9 @@ export interface operations {
                     "application/json": components["schemas"]["ExportFile"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-PUB-01, ERR-PUB-02 */
             422: {
                 headers: {
@@ -5956,7 +6140,9 @@ export interface operations {
                     "application/octet-stream": string;
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     getTranslationStatus: {
@@ -5984,7 +6170,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     translateDocument: {
@@ -6016,7 +6204,9 @@ export interface operations {
                     "application/json": components["schemas"]["AgentRun"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Xung đột: ERR-AIC-06 */
             409: {
                 headers: {
@@ -6059,7 +6249,9 @@ export interface operations {
                     "application/json": components["schemas"]["Cr"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     createCr: {
@@ -6091,7 +6283,9 @@ export interface operations {
                     "application/json": components["schemas"]["Cr"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-CHG-01, ERR-CHG-02 */
             422: {
                 headers: {
@@ -6131,7 +6325,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-CHG-01 */
             422: {
                 headers: {
@@ -6164,7 +6360,9 @@ export interface operations {
                     "application/json": components["schemas"]["Cr"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     editImpact: {
@@ -6194,7 +6392,9 @@ export interface operations {
                     "application/json": components["schemas"]["Cr"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-CHG-02 */
             422: {
                 headers: {
@@ -6227,7 +6427,9 @@ export interface operations {
                     "application/json": components["schemas"]["Cr"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-GAT-05 */
             422: {
                 headers: {
@@ -6266,7 +6468,9 @@ export interface operations {
                     "application/json": components["schemas"]["Cr"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-CHG-03, ERR-GAT-05 */
             422: {
                 headers: {
@@ -6301,7 +6505,9 @@ export interface operations {
                     "application/json": components["schemas"]["AgentRun"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     startRun: {
@@ -6333,7 +6539,9 @@ export interface operations {
                     "application/json": components["schemas"]["AgentRun"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Xung đột: ERR-AIC-06 */
             409: {
                 headers: {
@@ -6375,7 +6583,9 @@ export interface operations {
                     "application/json": components["schemas"]["AgentRun"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     streamRunEvents: {
@@ -6399,7 +6609,9 @@ export interface operations {
                     "text/event-stream": components["schemas"]["RunEvent"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     stopRun: {
@@ -6423,7 +6635,9 @@ export interface operations {
                     "application/json": components["schemas"]["AgentRun"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     getUsageReport: {
@@ -6453,7 +6667,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     getGateReport: {
@@ -6478,7 +6694,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     listEvalRuns: {
@@ -6501,6 +6719,7 @@ export interface operations {
                     "application/json": components["schemas"]["EvalRun"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
         };
     };
@@ -6529,6 +6748,7 @@ export interface operations {
                     "application/json": components["schemas"]["EvalRun"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-AIC-01, ERR-PRJ-02 */
             422: {
@@ -6563,7 +6783,9 @@ export interface operations {
                     "application/json": components["schemas"]["EvalRun"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     getIdeaBrief: {
@@ -6586,7 +6808,9 @@ export interface operations {
                     "application/json": components["schemas"]["IdeaBrief"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     saveIdeaBrief: {
@@ -6613,7 +6837,9 @@ export interface operations {
                     "application/json": components["schemas"]["IdeaBrief"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S1-01 */
             422: {
                 headers: {
@@ -6656,7 +6882,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S1-04 */
             422: {
                 headers: {
@@ -6688,7 +6916,9 @@ export interface operations {
                     "application/json": components["schemas"]["ClarifyQuestion"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     answerClarifyQuestion: {
@@ -6720,7 +6950,9 @@ export interface operations {
                     "application/json": components["schemas"]["ClarifyQuestion"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S1-01 */
             422: {
                 headers: {
@@ -6771,7 +7003,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     markSource: {
@@ -6802,7 +7036,9 @@ export interface operations {
                     "application/json": components["schemas"]["Source"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     checkSourceLinks: {
@@ -6825,7 +7061,9 @@ export interface operations {
                     "application/json": components["schemas"]["LinkCheck"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     completeMarketReview: {
@@ -6846,7 +7084,9 @@ export interface operations {
                 };
                 content?: never;
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     decideOpenItem: {
@@ -6876,7 +7116,9 @@ export interface operations {
                     "application/json": components["schemas"]["OpenItem"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S1-03 */
             422: {
                 headers: {
@@ -6914,7 +7156,9 @@ export interface operations {
                     "application/json": components["schemas"]["Document"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-DOC-03 */
             422: {
                 headers: {
@@ -6946,7 +7190,9 @@ export interface operations {
                     "application/json": components["schemas"]["BrdReviewLine"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     answerBrdReviewLine: {
@@ -6984,7 +7230,9 @@ export interface operations {
                     "application/json": components["schemas"]["BrdReviewLine"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     createCrFromReviewLine: {
@@ -7012,7 +7260,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     listFunctions: {
@@ -7047,7 +7297,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     saveFunctions: {
@@ -7078,7 +7330,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-DOC-03 */
             422: {
                 headers: {
@@ -7110,7 +7364,9 @@ export interface operations {
                     "application/json": components["schemas"]["FunctionListApproval"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     rewriteSection: {
@@ -7141,7 +7397,9 @@ export interface operations {
                     "application/json": components["schemas"]["AgentRun"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Xung đột: ERR-AIC-06 */
             409: {
                 headers: {
@@ -7182,7 +7440,9 @@ export interface operations {
                     "application/json": components["schemas"]["VagueWordHit"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     recomputeExamples: {
@@ -7205,7 +7465,9 @@ export interface operations {
                     "application/json": components["schemas"]["ExampleResult"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S2-02 */
             422: {
                 headers: {
@@ -7247,7 +7509,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S2-04 */
             422: {
                 headers: {
@@ -7279,7 +7543,9 @@ export interface operations {
                     "application/json": components["schemas"]["TechConstraint"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     saveConstraints: {
@@ -7310,7 +7576,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S3-02 */
             422: {
                 headers: {
@@ -7342,7 +7610,9 @@ export interface operations {
                     "application/json": components["schemas"]["ArchOption"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     saveOptionRatings: {
@@ -7372,7 +7642,9 @@ export interface operations {
                     "application/json": components["schemas"]["ArchOption"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     chooseArchOption: {
@@ -7404,7 +7676,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S3-01, ERR-S3-04 */
             422: {
                 headers: {
@@ -7445,7 +7719,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-DOC-03 */
             422: {
                 headers: {
@@ -7482,7 +7758,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     getDataModel: {
@@ -7508,7 +7786,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     compareApiSpec: {
@@ -7531,7 +7811,9 @@ export interface operations {
                     "application/json": components["schemas"]["ApiDiff"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S3-03 */
             422: {
                 headers: {
@@ -7565,7 +7847,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     getDesignTokens: {
@@ -7591,7 +7875,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     approveDesignTokens: {
@@ -7614,7 +7900,9 @@ export interface operations {
                     "application/json": components["schemas"]["TokensApproval"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     listScreenFlows: {
@@ -7637,7 +7925,9 @@ export interface operations {
                     "application/json": components["schemas"]["ScreenFlow"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     listScreenDesigns: {
@@ -7657,10 +7947,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ScreenDesign"][];
+                    "application/json": components["schemas"]["ScreenDesignView"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     reviseScreen: {
@@ -7690,7 +7982,9 @@ export interface operations {
                     "application/json": components["schemas"]["AgentRun"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Xung đột: ERR-AIC-06 */
             409: {
                 headers: {
@@ -7752,7 +8046,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Xung đột: ERR-AIC-06 */
             409: {
                 headers: {
@@ -7777,6 +8073,7 @@ export interface operations {
         parameters: {
             query?: {
                 scr?: string;
+                capture?: boolean;
             };
             header?: never;
             path: {
@@ -7792,10 +8089,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Screenshot"][];
+                    "application/json": components["schemas"]["ScreenshotView"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     listA11yViolations: {
@@ -7818,7 +8117,9 @@ export interface operations {
                     "application/json": components["schemas"]["A11yViolation"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     listDesignComments: {
@@ -7844,7 +8145,9 @@ export interface operations {
                     "application/json": components["schemas"]["DesignComment"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     addDesignComment: {
@@ -7874,7 +8177,9 @@ export interface operations {
                     "application/json": components["schemas"]["DesignComment"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S4-02 */
             422: {
                 headers: {
@@ -7916,7 +8221,9 @@ export interface operations {
                     "application/json": components["schemas"]["DesignComment"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S4-03 */
             422: {
                 headers: {
@@ -7957,7 +8264,9 @@ export interface operations {
                     "application/json": components["schemas"]["ScreenDesign"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-PUB-02 */
             422: {
                 headers: {
@@ -7989,7 +8298,9 @@ export interface operations {
                     "application/json": components["schemas"]["WorkPlan"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     getWorkPlan: {
@@ -8019,7 +8330,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     saveWorkPlan: {
@@ -8053,7 +8366,9 @@ export interface operations {
                     "application/json": components["schemas"]["WorkPlan"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S5-08, ERR-S5-10 */
             422: {
                 headers: {
@@ -8086,7 +8401,9 @@ export interface operations {
                     "application/json": components["schemas"]["WorkPlan"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S5-07, ERR-S5-08 */
             422: {
                 headers: {
@@ -8125,7 +8442,9 @@ export interface operations {
                     "application/json": components["schemas"]["WorkPlan"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S5-10 */
             422: {
                 headers: {
@@ -8158,7 +8477,9 @@ export interface operations {
                     "application/json": components["schemas"]["WorkPlan"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S5-10 */
             422: {
                 headers: {
@@ -8193,7 +8514,9 @@ export interface operations {
                     "application/json": components["schemas"]["Task"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     saveTasks: {
@@ -8225,7 +8548,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S5-07, ERR-S5-10 */
             422: {
                 headers: {
@@ -8262,7 +8587,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     assignTask: {
@@ -8286,7 +8613,9 @@ export interface operations {
                     "application/json": components["schemas"]["AgentRun"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S5-01, ERR-S5-02, ERR-S5-09, ERR-AIC-01, ERR-AIC-04 */
             422: {
                 headers: {
@@ -8319,7 +8648,9 @@ export interface operations {
                     "application/json": components["schemas"]["TaskCheckResult"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S5-05 */
             422: {
                 headers: {
@@ -8352,7 +8683,9 @@ export interface operations {
                     "application/json": components["schemas"]["Task"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S5-04, ERR-S5-06 */
             422: {
                 headers: {
@@ -8391,7 +8724,9 @@ export interface operations {
                     "application/json": components["schemas"]["Task"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S5-03 */
             422: {
                 headers: {
@@ -8424,7 +8759,9 @@ export interface operations {
                     "application/json": components["schemas"]["Task"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     getCodeTrace: {
@@ -8451,7 +8788,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     getToolConfig: {
@@ -8474,7 +8813,9 @@ export interface operations {
                     "application/json": components["schemas"]["ToolConfig"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     saveToolConfig: {
@@ -8505,7 +8846,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S5-05 */
             422: {
                 headers: {
@@ -8537,7 +8880,9 @@ export interface operations {
                     "application/json": components["schemas"]["TestCaseApproval"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     approveTestCases: {
@@ -8560,7 +8905,9 @@ export interface operations {
                     "application/json": components["schemas"]["TestCaseApproval"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     editExpectedResult: {
@@ -8591,7 +8938,9 @@ export interface operations {
                     "application/json": components["schemas"]["ExpectedEdit"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     getTestCoverage: {
@@ -8618,7 +8967,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     listTestRuns: {
@@ -8641,7 +8992,9 @@ export interface operations {
                     "application/json": components["schemas"]["TestRun"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     startTestRun: {
@@ -8672,7 +9025,9 @@ export interface operations {
                     "application/json": components["schemas"]["TestRun"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S6-01, ERR-S6-07 */
             422: {
                 headers: {
@@ -8705,7 +9060,9 @@ export interface operations {
                     "application/json": components["schemas"]["TestRun"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     saveManualResult: {
@@ -8736,7 +9093,9 @@ export interface operations {
                     "application/json": components["schemas"]["TcResult"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S6-06 */
             422: {
                 headers: {
@@ -8771,7 +9130,9 @@ export interface operations {
                     "application/json": components["schemas"]["Defect"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     createDefect: {
@@ -8810,7 +9171,9 @@ export interface operations {
                     "application/json": components["schemas"]["Defect"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S6-05 */
             422: {
                 headers: {
@@ -8852,7 +9215,9 @@ export interface operations {
                     "application/json": components["schemas"]["Defect"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S6-03, ERR-S6-04 */
             422: {
                 headers: {
@@ -8886,7 +9251,9 @@ export interface operations {
                     "application/json": components["schemas"]["UatResult"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     startUat: {
@@ -8916,7 +9283,9 @@ export interface operations {
                     "application/json": components["schemas"]["UatResult"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S6-02 */
             422: {
                 headers: {
@@ -8956,7 +9325,9 @@ export interface operations {
                     "application/json": components["schemas"]["UatResult"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S6-06 */
             422: {
                 headers: {
@@ -8994,7 +9365,9 @@ export interface operations {
                     "application/json": components["schemas"]["Document"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S6-02 */
             422: {
                 headers: {
@@ -9026,7 +9399,9 @@ export interface operations {
                     "application/json": components["schemas"]["Environment"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     saveEnvironments: {
@@ -9057,7 +9432,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S7-09 */
             422: {
                 headers: {
@@ -9091,7 +9468,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S7-09 */
             422: {
                 headers: {
@@ -9125,7 +9504,9 @@ export interface operations {
                     "application/json": components["schemas"]["PerfResult"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     runPerfTest: {
@@ -9156,7 +9537,9 @@ export interface operations {
                     "application/json": components["schemas"]["PerfResult"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S7-06 */
             422: {
                 headers: {
@@ -9188,7 +9571,9 @@ export interface operations {
                     "application/json": components["schemas"]["PentestPermit"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     addPermit: {
@@ -9220,7 +9605,9 @@ export interface operations {
                     "application/json": components["schemas"]["PentestPermit"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S7-05 */
             422: {
                 headers: {
@@ -9252,7 +9639,9 @@ export interface operations {
                     "application/json": components["schemas"]["ScanRun"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     requestScan: {
@@ -9283,7 +9672,9 @@ export interface operations {
                     "application/json": components["schemas"]["ScanRun"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S7-01, ERR-S7-02, ERR-S7-03, ERR-S7-04, ERR-S7-06 */
             422: {
                 headers: {
@@ -9324,7 +9715,9 @@ export interface operations {
                     "application/json": components["schemas"]["SecurityFinding"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S7-07 */
             422: {
                 headers: {
@@ -9359,7 +9752,9 @@ export interface operations {
                     "application/json": components["schemas"]["SecurityFinding"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     changeFindingStatus: {
@@ -9392,7 +9787,9 @@ export interface operations {
                     "application/json": components["schemas"]["SecurityFinding"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     getChecklist: {
@@ -9416,7 +9813,9 @@ export interface operations {
                     "application/json": components["schemas"]["ChecklistItem"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     saveChecklistItem: {
@@ -9449,7 +9848,9 @@ export interface operations {
                     "application/json": components["schemas"]["ChecklistItem"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     listRollbackDrills: {
@@ -9472,7 +9873,9 @@ export interface operations {
                     "application/json": components["schemas"]["RollbackDrill"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     addRollbackDrill: {
@@ -9507,7 +9910,9 @@ export interface operations {
                     "application/json": components["schemas"]["RollbackDrill"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     buildEvidencePack: {
@@ -9531,7 +9936,9 @@ export interface operations {
                     "application/json": components["schemas"]["EvidencePack"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-PUB-02 */
             422: {
                 headers: {
@@ -9564,7 +9971,9 @@ export interface operations {
                     "application/octet-stream": string;
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     listReleases: {
@@ -9587,7 +9996,9 @@ export interface operations {
                     "application/json": components["schemas"]["Release"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     createRelease: {
@@ -9619,7 +10030,9 @@ export interface operations {
                     "application/json": components["schemas"]["Release"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     recordDeployment: {
@@ -9653,7 +10066,9 @@ export interface operations {
                     "application/json": components["schemas"]["Release"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S7-08 */
             422: {
                 headers: {
@@ -9685,7 +10100,9 @@ export interface operations {
                     "application/json": components["schemas"]["Alert"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     addAlert: {
@@ -9720,7 +10137,9 @@ export interface operations {
                     "application/json": components["schemas"]["Alert"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S8-01 */
             422: {
                 headers: {
@@ -9765,7 +10184,9 @@ export interface operations {
                     "application/json": components["schemas"]["Alert"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S8-01 */
             422: {
                 headers: {
@@ -9799,7 +10220,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S8-06, ERR-S8-08 */
             422: {
                 headers: {
@@ -9833,7 +10256,9 @@ export interface operations {
                     "application/json": components["schemas"]["TrialRun"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     addTrialRun: {
@@ -9868,7 +10293,9 @@ export interface operations {
                     "application/json": components["schemas"]["TrialRun"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S8-02 */
             422: {
                 headers: {
@@ -9904,7 +10331,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     captureGuideScreens: {
@@ -9938,7 +10367,9 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S8-03, ERR-S8-04, ERR-S8-05 */
             422: {
                 headers: {
@@ -9972,7 +10403,9 @@ export interface operations {
                     "application/json": components["schemas"]["Screenshot"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     getReleaseNotes: {
@@ -9998,7 +10431,9 @@ export interface operations {
                     "application/json": components["schemas"]["ReleaseNotes"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     composeReleaseNotes: {
@@ -10022,7 +10457,9 @@ export interface operations {
                     "application/json": components["schemas"]["AgentRun"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S8-07, ERR-AIC-01 */
             422: {
                 headers: {
@@ -10055,7 +10492,9 @@ export interface operations {
                     "application/json": components["schemas"]["UpdateItem"][];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     resolveUpdateItem: {
@@ -10088,7 +10527,9 @@ export interface operations {
                     "application/json": components["schemas"]["UpdateItem"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
 }

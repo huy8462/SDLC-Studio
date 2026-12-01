@@ -48,7 +48,15 @@ import { err, ok, parseYamlValue, type Result } from '@sdlc-studio/core/kernel';
 import { parseIntegrations } from './apispec.js';
 import { placeAssignment, renderCmpTable, renderFrTable } from './assignment.js';
 import { API_SPEC_FILES, assignmentOf } from './checks.js';
-import { DDD_FILES, dddDocIdOf, differences, generate, parseDddData } from './generate.js';
+import {
+  DDD_FILES,
+  GENERATOR_CONFIG_FILE,
+  dddDocIdOf,
+  differences,
+  generate,
+  parseDddData,
+  parseGeneratorConfig,
+} from './generate.js';
 import { OPTIONS_MAX } from './model.js';
 import { decisionsOutOfRange } from './options.js';
 import {
@@ -621,7 +629,12 @@ export async function prepareTsdUnit(
  * ERR-S3-03. Chưa có cả hai tệp nguồn thì không sinh.
  */
 export function regenerateDdd(dir: string, changed: ReadonlySet<string>): Result<void> {
-  const linked = [API_SPEC_FILES.integrations, DDD_FILES.entities, DDD_FILES.endpoints]
+  const linked = [
+    API_SPEC_FILES.integrations,
+    DDD_FILES.entities,
+    DDD_FILES.endpoints,
+    GENERATOR_CONFIG_FILE,
+  ]
     .map((p) => symlinkOn(dir, p))
     .filter((p) => p !== undefined);
   if (linked.length > 0)
@@ -639,10 +652,12 @@ export function regenerateDdd(dir: string, changed: ReadonlySet<string>): Result
   if (entities === undefined && endpoints === undefined) return ok(undefined);
   const data = parseDddData(entities, endpoints);
   if (!data.ok) return data;
+  const config = parseGeneratorConfig(diskText(dir, GENERATOR_CONFIG_FILE));
+  if (!config.ok) return config;
   const sources = new Map(
     [...diskTexts(dir, DDD_DIR, isDddDoc)].filter(([, text]) => !isTranslationText(text)),
   );
-  const out = generate({ ...data.value, texts: sources });
+  const out = generate({ ...data.value, texts: sources, config: config.value });
   for (const [path, text] of out) {
     const cur = diskText(dir, path);
     if (cur === text) continue;

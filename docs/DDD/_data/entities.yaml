@@ -2078,6 +2078,16 @@ entities:
     required: true
     constraint: Mỗi decisionKey tối đa 1 phương án chosen
     description: Được chọn
+  - name: id
+    type: string
+    required: false
+    constraint: Dạng <khóa quyết định>.<số thứ tự từ 1>; có ở `listArchOptions`
+    description: Mã phương án trong đường dẫn
+  - name: decisionTitle
+    type: string
+    required: false
+    constraint: Có ở `listArchOptions` khi quyết định có tiêu đề
+    description: Tiêu đề của quyết định
 - name: NfrRating
   title: Mức đáp ứng NFR
   doc: DDD-03
@@ -2202,6 +2212,10 @@ entities:
     required: true
     constraint: UC tồn tại
     description: Mã UC
+  - name: name
+    type: string
+    required: false
+    description: Tên UC
   - name: nodes
     type: list:code
     required: true
@@ -2328,6 +2342,129 @@ entities:
     type: string
     required: false
     description: Môi trường
+- name: ScreenDesignView
+  title: Dòng thiết kế màn hình
+  doc: DDD-04
+  store: Không lưu; tính khi đọc từ `screens.yaml`, prototype và SRS
+  cmp: CMP-24
+  note: Một dòng của `listScreenDesigns`, gồm `ScreenDesign` và phần tính được ở mức SCR (CR số 14 điểm 11).
+  fields:
+  - name: scr
+    type: code
+    required: true
+    description: Mã SCR
+  - name: state
+    type: string
+    required: true
+    description: Trạng thái
+  - name: file
+    type: path
+    required: true
+    description: Tệp thiết kế trong prototype
+  - name: fields
+    type: list:string
+    required: true
+    description: Tập trường hiển thị
+  - name: noDataLoad
+    type: boolean
+    required: true
+    description: Đánh dấu "không tải dữ liệu"
+  - name: noDataLoadReason
+    type: string
+    required: false
+    description: Lý do
+  - name: designed
+    type: boolean
+    required: true
+    description: Dòng có trong `screens.yaml`
+  - name: fileExists
+    type: boolean
+    required: true
+    description: Tệp thiết kế có trong prototype
+  - name: name
+    type: string
+    required: false
+    constraint: SCR ngoài SRS thì vắng
+    description: Tên màn hình theo SRS
+  - name: frCodes
+    type: list:code
+    required: false
+    description: FR của màn hình theo SRS
+  - name: srsDocId
+    type: string
+    required: false
+    description: Tài liệu SRS đặc tả màn hình
+  - name: phase
+    type: integer
+    required: false
+    description: Pha của màn hình theo SRS
+  - name: designStatus
+    type: enum[not_designed, missing_states, complete, field_mismatch]
+    required: true
+    description: Trạng thái thiết kế của SCR
+  - name: requiredStates
+    type: list:string
+    required: true
+    constraint: BR-S4-21; SCR ngoài SRS thì rỗng
+    description: Trạng thái bắt buộc
+  - name: missingStates
+    type: list:string
+    required: true
+    description: Trạng thái bắt buộc còn thiếu
+  - name: missingFields
+    type: list:string
+    required: true
+    constraint: BR-S4-03, của trạng thái default
+    description: Trường của SRS chưa có trong thiết kế
+  - name: extraFields
+    type: list:string
+    required: true
+    description: Trường có trong thiết kế mà SRS không có
+- name: ScreenshotView
+  title: Dòng thư viện ảnh chụp
+  doc: DDD-04
+  store: Không lưu; tính khi đọc từ chỉ mục ảnh và thư mục đệm
+  cmp: CMP-24
+  note: Một dòng của `listScreenshots`, gồm `Screenshot` của giai đoạn 4 và nguồn, tính hiện tại, địa chỉ tệp (CR số 14 điểm 11).
+  fields:
+  - name: scr
+    type: code
+    required: true
+    description: Mã SCR
+  - name: state
+    type: string
+    required: false
+    description: Trạng thái
+  - name: viewport
+    type: string
+    required: true
+    description: Kích thước
+  - name: commit
+    type: commit
+    required: false
+    description: Mã commit của prototype
+  - name: file
+    type: path
+    required: true
+    description: Tệp ảnh
+  - name: takenAt
+    type: datetime
+    required: true
+    description: Thời điểm chụp
+  - name: source
+    type: enum[repo, cache]
+    required: true
+    description: Ảnh trong repo (trạng thái default) hay trong thư mục đệm
+  - name: current
+    type: boolean
+    required: true
+    constraint: BR-S4-22
+    description: Ảnh còn hiện tại
+  - name: url
+    type: string
+    required: false
+    constraint: Đường dẫn tương đối dưới /api/v1; vắng khi chỉ mục không có tệp
+    description: Địa chỉ tệp ảnh
 - name: A11yViolation
   title: Vi phạm khả năng truy cập
   doc: DDD-04
@@ -3037,6 +3174,19 @@ entities:
     type: text
     required: true
     description: Giá trị mới
+  - name: reason
+    type: text
+    required: false
+    constraint: Bắt buộc khi sửa sau khi duyệt (DDD-06 mục 5.2)
+    description: Lý do sửa
+  - name: editedBy
+    type: string
+    required: false
+    description: Người sửa
+  - name: editedAt
+    type: datetime
+    required: false
+    description: Thời điểm sửa
 - name: Environment
   title: Môi trường
   doc: DDD-07

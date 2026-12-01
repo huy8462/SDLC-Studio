@@ -458,13 +458,6 @@ export const s6Routes: RouteTable = {
 const queryText = (v: unknown): string | undefined =>
   typeof v === 'string' && v !== '' ? v : undefined;
 
-/**
- * Thân JSON tuần tự hóa sẵn: bộ tuần tự hóa theo lược đồ của Fastify bỏ thuộc tính ngoài lược đồ, còn
- * dòng của giai đoạn 4 mang thêm phần tính được (trạng thái thiết kế, địa chỉ ảnh, tên UC).
- */
-const replyJson = <T>(r: Result<T>, status = 200): Result<Outcome> =>
-  r.ok ? ok({ status, json: JSON.stringify(r.value) }) : r;
-
 /** Điểm cuối giai đoạn 4 (TSK-102; mục 6 của DDD-04). */
 export const s4Routes: RouteTable = {
   getDesignTokens: async (call) => {
@@ -482,13 +475,13 @@ export const s4Routes: RouteTable = {
   listScreenFlows: async (call) => {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
-    return replyJson(await getFlows(p.value.opened, p.value.actor));
+    return reply(await getFlows(p.value.opened, p.value.actor));
   },
 
   listScreenDesigns: async (call) => {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
-    return replyJson(await getScreenDesigns(call.ctx, p.value.opened, p.value.actor));
+    return reply(await getScreenDesigns(call.ctx, p.value.opened, p.value.actor));
   },
 
   reviseScreen: async (call) => {
@@ -533,8 +526,9 @@ export const s4Routes: RouteTable = {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
     // `capture=false` (SCR-49): không chụp lại, chỉ ảnh đã có (BR-S4-22).
-    const capture = queryText(call.query['capture']) !== 'false';
-    return replyJson(
+    const flag = call.query['capture'];
+    const capture = flag !== false && queryText(flag) !== 'false';
+    return reply(
       await getScreenshots(
         call.ctx,
         p.value.opened,

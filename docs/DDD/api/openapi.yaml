@@ -95,6 +95,8 @@ paths:
       responses:
         "204":
           description: Thành công, không có nội dung
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
       x-errors:
@@ -139,6 +141,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/User"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
   /api/v1/doctor:
@@ -198,6 +202,8 @@ paths:
       responses:
         "204":
           description: Thành công, không có nội dung
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
   /api/v1/domain-packs:
@@ -252,8 +258,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/GlossaryTerm"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/connection:
     get:
       operationId: getConnection
@@ -325,6 +335,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ClaudeConnection"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
         "422":
@@ -449,6 +461,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Project"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
         "422":
@@ -487,8 +501,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Project"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     patch:
       operationId: updateProject
       summary: Sửa tên, mô tả, mức rủi ro, pha hiện tại, tham số
@@ -536,8 +554,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Project"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "409":
           description: "Xung đột: ERR-DOC-02"
           content:
@@ -578,8 +600,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ProjectOverview"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/gate-config:
     put:
       operationId: saveGateConfig
@@ -620,8 +646,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Project"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "409":
           description: "Xung đột: ERR-DOC-02"
           content:
@@ -677,8 +707,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Project"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-AIC-04"
           content:
@@ -725,8 +759,12 @@ paths:
                 required:
                 - users
                 - roles
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     post:
       operationId: addUser
       summary: Thêm người dùng vào dự án (từ Pha 3)
@@ -766,8 +804,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/User"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "409":
           description: "Xung đột: ERR-DOC-02"
           content:
@@ -833,8 +875,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/RoleAssignment"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "409":
           description: "Xung đột: ERR-DOC-02"
           content:
@@ -892,8 +938,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/AuditRecord"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/stages/{stage}:
     get:
       operationId: getStageWorkspace
@@ -925,8 +975,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/StageWorkspace"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/documents:
     get:
       operationId: listDocuments
@@ -968,8 +1022,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Document"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/documents/{docId}:
     get:
       operationId: getDocument
@@ -1015,8 +1073,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/DocumentView"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-TRC-01"
           content:
@@ -1099,8 +1161,12 @@ paths:
                 required:
                 - commit
                 - violations
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "409":
           description: "Xung đột: ERR-DOC-02"
           content:
@@ -1166,8 +1232,12 @@ paths:
                 additionalProperties: false
                 required:
                 - code
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-DOC-03"
           content:
@@ -1230,8 +1300,12 @@ paths:
                 additionalProperties: false
                 required:
                 - commit
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-DOC-04, ERR-DOC-03"
           content:
@@ -1279,8 +1353,12 @@ paths:
                 additionalProperties: false
                 required:
                 - versions
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/documents/{docId}/diff:
     get:
       operationId: compareVersions
@@ -1329,8 +1407,12 @@ paths:
                 additionalProperties: false
                 required:
                 - sections
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/open-items:
     get:
       operationId: listOpenItems
@@ -1364,8 +1446,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/OpenItem"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/trace/check:
     post:
       operationId: checkTrace
@@ -1406,8 +1492,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TraceReport"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-TRC-01"
           content:
@@ -1469,8 +1559,12 @@ paths:
                 required:
                 - rows
                 - coverage
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-TRC-01"
           content:
@@ -1509,8 +1603,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/CodeNeighbors"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/trace/codes:
     get:
       operationId: searchCodes
@@ -1543,8 +1641,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/CodeEntry"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/gates:
     get:
       operationId: listGates
@@ -1574,8 +1676,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/GateState"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/gates/{gate}/submissions:
     post:
       operationId: submitToGate
@@ -1645,8 +1751,12 @@ paths:
                 required:
                 - runId
                 additionalProperties: false
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "409":
           description: "Xung đột: ERR-AIC-06"
           content:
@@ -1698,8 +1808,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Submission"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/gates/{gate}/submissions/{seq}:
     get:
       operationId: getSubmission
@@ -1736,8 +1850,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Submission"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/gates/{gate}/submissions/{seq}/review:
     post:
       operationId: runReview
@@ -1774,8 +1892,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-GAT-02, ERR-AIC-01, ERR-AIC-04"
           content:
@@ -1820,8 +1942,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Review"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/gates/{gate}/submissions/{seq}/flags/{flagId}:
     put:
       operationId: resolveFlag
@@ -1878,8 +2004,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Flag"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-GAT-05"
           content:
@@ -1935,14 +2065,24 @@ paths:
         schema:
           type: string
       responses:
+        "200":
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Signoff"
         "201":
           description: Thành công
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Signoff"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "409":
           description: "Xung đột: ERR-GAT-07"
           content:
@@ -2011,8 +2151,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ReturnRecord"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-GAT-03, ERR-GAT-05"
           content:
@@ -2054,8 +2198,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/SignoffView"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/exports:
     post:
       operationId: createExport
@@ -2119,8 +2267,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ExportFile"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-PUB-01, ERR-PUB-02"
           content:
@@ -2156,8 +2308,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/ExportFile"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/exports/{exportId}/file:
     get:
       operationId: downloadExport
@@ -2189,8 +2345,12 @@ paths:
               schema:
                 type: string
                 format: binary
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/documents/{docId}/translation:
     get:
       operationId: getTranslationStatus
@@ -2238,8 +2398,12 @@ paths:
                 additionalProperties: false
                 required:
                 - sections
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     post:
       operationId: translateDocument
       summary: Chạy tác tử dịch cho các mục chưa đồng bộ
@@ -2289,8 +2453,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "409":
           description: "Xung đột: ERR-AIC-06"
           content:
@@ -2339,8 +2507,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Cr"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     post:
       operationId: createCr
       summary: Tạo CR
@@ -2398,8 +2570,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Cr"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-CHG-01, ERR-CHG-02"
           content:
@@ -2458,8 +2634,12 @@ paths:
                 additionalProperties: false
                 required:
                 - impact
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-CHG-01"
           content:
@@ -2499,8 +2679,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Cr"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/crs/{crCode}/impact:
     put:
       operationId: editImpact
@@ -2545,8 +2729,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Cr"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-CHG-02"
           content:
@@ -2586,8 +2774,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Cr"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-GAT-05"
           content:
@@ -2638,8 +2830,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Cr"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-CHG-03, ERR-GAT-05"
           content:
@@ -2696,8 +2892,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "409":
           description: "Xung đột: ERR-AIC-06"
           content:
@@ -2752,8 +2952,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/AgentRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/runs/{runId}:
     get:
       operationId: getRun
@@ -2785,8 +2989,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/runs/{runId}/events:
     get:
       operationId: streamRunEvents
@@ -2817,8 +3025,12 @@ paths:
             text/event-stream:
               schema:
                 $ref: "#/components/schemas/RunEvent"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/runs/{runId}/stop:
     post:
       operationId: stopRun
@@ -2849,8 +3061,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/reports/usage:
     get:
       operationId: getUsageReport
@@ -2903,8 +3119,12 @@ paths:
                 required:
                 - rows
                 - unpricedRuns
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/reports/gates:
     get:
       operationId: getGateReport
@@ -2938,8 +3158,12 @@ paths:
                 additionalProperties: false
                 required:
                 - rows
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/evals:
     get:
       operationId: listEvalRuns
@@ -2968,6 +3192,8 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/EvalRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
     post:
@@ -3005,6 +3231,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/EvalRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
         "422":
@@ -3046,8 +3274,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/EvalRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s1/idea:
     get:
       operationId: getIdeaBrief
@@ -3073,8 +3305,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/IdeaBrief"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     put:
       operationId: saveIdeaBrief
       summary: Lưu phiếu ý tưởng
@@ -3105,8 +3341,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/IdeaBrief"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S1-01"
           content:
@@ -3161,8 +3401,12 @@ paths:
                 additionalProperties: false
                 required:
                 - path
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S1-04"
           content:
@@ -3198,8 +3442,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/ClarifyQuestion"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s1/questions/{questionId}:
     put:
       operationId: answerClarifyQuestion
@@ -3247,8 +3495,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ClarifyQuestion"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S1-01"
           content:
@@ -3340,8 +3592,12 @@ paths:
                 - dataPoints
                 - claims
                 - linkChecks
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s1/sources/{sourceId}:
     put:
       operationId: markSource
@@ -3387,8 +3643,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Source"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s1/sources/check-links:
     post:
       operationId: checkSourceLinks
@@ -3416,8 +3676,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/LinkCheck"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s1/review-done:
     post:
       operationId: completeMarketReview
@@ -3439,8 +3703,12 @@ paths:
       responses:
         "204":
           description: Thành công, không có nội dung
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
       x-errors:
       - ERR-PRJ-05
   /api/v1/projects/{projectId}/s1/open-items/{itemId}:
@@ -3486,8 +3754,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/OpenItem"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S1-03"
           content:
@@ -3537,8 +3809,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Document"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-DOC-03"
           content:
@@ -3574,8 +3850,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/BrdReviewLine"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s2/brd-review/{lineId}:
     put:
       operationId: answerBrdReviewLine
@@ -3631,8 +3911,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BrdReviewLine"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s2/brd-review/{lineId}/cr:
     post:
       operationId: createCrFromReviewLine
@@ -3678,8 +3962,12 @@ paths:
                 - title
                 - description
                 - changedCodes
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s2/functions:
     get:
       operationId: listFunctions
@@ -3747,8 +4035,12 @@ paths:
                 additionalProperties: false
                 required:
                 - functions
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     put:
       operationId: saveFunctions
       summary: Sửa danh sách chức năng trước khi duyệt
@@ -3795,8 +4087,12 @@ paths:
                 additionalProperties: false
                 required:
                 - functions
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-DOC-03"
           content:
@@ -3830,8 +4126,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/FunctionListApproval"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
       x-errors:
       - ERR-PRJ-05
   /api/v1/projects/{projectId}/s2/sections/{sectionId}/rewrite:
@@ -3881,8 +4181,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "409":
           description: "Xung đột: ERR-AIC-06"
           content:
@@ -3927,8 +4231,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/VagueWordHit"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s2/examples/recompute:
     post:
       operationId: recomputeExamples
@@ -3956,8 +4264,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/ExampleResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S2-02"
           content:
@@ -4018,8 +4330,12 @@ paths:
                 additionalProperties: false
                 required:
                 - svg
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S2-04"
           content:
@@ -4055,8 +4371,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/TechConstraint"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     put:
       operationId: saveConstraints
       summary: Lưu danh sách ràng buộc
@@ -4103,8 +4423,12 @@ paths:
                 additionalProperties: false
                 required:
                 - constraints
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S3-02"
           content:
@@ -4140,8 +4464,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/ArchOption"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s3/options/{optionId}/ratings:
     put:
       operationId: saveOptionRatings
@@ -4186,8 +4514,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ArchOption"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s3/options/{optionId}/choose:
     post:
       operationId: chooseArchOption
@@ -4239,8 +4571,12 @@ paths:
                 additionalProperties: false
                 required:
                 - adr
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S3-01, ERR-S3-04"
           content:
@@ -4299,8 +4635,12 @@ paths:
                 additionalProperties: false
                 required:
                 - adr
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-DOC-03"
           content:
@@ -4350,8 +4690,12 @@ paths:
                 required:
                 - rows
                 - stats
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s3/data-model:
     get:
       operationId: getDataModel
@@ -4390,8 +4734,12 @@ paths:
                 required:
                 - entities
                 - unused
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s3/api-diff:
     post:
       operationId: compareApiSpec
@@ -4420,8 +4768,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/ApiDiff"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S3-03"
           content:
@@ -4463,8 +4815,12 @@ paths:
                 additionalProperties: false
                 required:
                 - threats
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s4/tokens:
     get:
       operationId: getDesignTokens
@@ -4498,8 +4854,12 @@ paths:
                 additionalProperties: false
                 required:
                 - tokens
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s4/tokens/approve:
     post:
       operationId: approveDesignTokens
@@ -4525,8 +4885,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TokensApproval"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
       x-errors:
       - ERR-PRJ-05
   /api/v1/projects/{projectId}/s4/flows:
@@ -4556,8 +4920,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/ScreenFlow"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s4/screens:
     get:
       operationId: listScreenDesigns
@@ -4586,9 +4954,13 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/ScreenDesign"
+                  $ref: "#/components/schemas/ScreenDesignView"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s4/screens/{scr}/revise:
     post:
       operationId: reviseScreen
@@ -4631,8 +5003,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "409":
           description: "Xung đột: ERR-AIC-06"
           content:
@@ -4703,8 +5079,12 @@ paths:
                 - screenshots
                 - violations
         "202": *a1
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "409":
           description: "Xung đột: ERR-AIC-06"
           content:
@@ -4743,6 +5123,11 @@ paths:
         required: false
         schema:
           type: string
+      - name: capture
+        in: query
+        required: false
+        schema:
+          type: boolean
       responses:
         "200":
           description: Thành công
@@ -4751,9 +5136,13 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/Screenshot"
+                  $ref: "#/components/schemas/ScreenshotView"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s4/a11y:
     get:
       operationId: listA11yViolations
@@ -4781,8 +5170,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/A11yViolation"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s4/comments:
     get:
       operationId: listDesignComments
@@ -4820,8 +5213,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/DesignComment"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     post:
       operationId: addDesignComment
       summary: Ghi một nhận xét trên một màn hình
@@ -4862,8 +5259,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/DesignComment"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S4-02"
           content:
@@ -4922,8 +5323,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/DesignComment"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S4-03"
           content:
@@ -4974,8 +5379,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/ScreenDesign"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-PUB-02"
           content:
@@ -5011,8 +5420,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/WorkPlan"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s5/plans/{planId}:
     get:
       operationId: getWorkPlan
@@ -5070,8 +5483,12 @@ paths:
                 - coveragePercent
                 - progress
                 - warnings
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     put:
       operationId: saveWorkPlan
       summary: Sửa phần tổng quan và mục thiết kế để lại của kế hoạch
@@ -5130,8 +5547,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/WorkPlan"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S5-08, ERR-S5-10"
           content:
@@ -5173,8 +5594,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/WorkPlan"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S5-07, ERR-S5-08"
           content:
@@ -5227,8 +5652,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/WorkPlan"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S5-10"
           content:
@@ -5267,8 +5696,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/WorkPlan"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S5-10"
           content:
@@ -5315,8 +5748,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Task"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     put:
       operationId: saveTasks
       summary: Sửa, gộp, tách, sắp lại TSK và bước thực hiện, trước khi duyệt hoặc trong bản sửa đổi
@@ -5368,8 +5805,12 @@ paths:
                 additionalProperties: false
                 required:
                 - tasks
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S5-07, ERR-S5-10"
           content:
@@ -5426,8 +5867,12 @@ paths:
                 - task
                 - context
                 - checks
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s5/tasks/{tsk}/assign:
     post:
       operationId: assignTask
@@ -5463,8 +5908,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S5-01, ERR-S5-02, ERR-S5-09, ERR-AIC-01, ERR-AIC-04"
           content:
@@ -5509,8 +5958,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TaskCheckResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S5-05"
           content:
@@ -5551,8 +6004,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Task"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S5-04, ERR-S5-06"
           content:
@@ -5604,8 +6061,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Task"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S5-03"
           content:
@@ -5644,8 +6105,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Task"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s5/trace:
     get:
       operationId: getCodeTrace
@@ -5684,8 +6149,12 @@ paths:
                 additionalProperties: false
                 required:
                 - rows
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s5/tools:
     get:
       operationId: getToolConfig
@@ -5713,8 +6182,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/ToolConfig"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     put:
       operationId: saveToolConfig
       summary: Lưu cấu hình công cụ kiểm tra
@@ -5761,8 +6234,12 @@ paths:
                 additionalProperties: false
                 required:
                 - tools
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S5-05"
           content:
@@ -5796,8 +6273,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TestCaseApproval"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     post:
       operationId: approveTestCases
       summary: Duyệt bộ test case
@@ -5822,8 +6303,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TestCaseApproval"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
       x-errors:
       - ERR-PRJ-05
   /api/v1/projects/{projectId}/s6/test-cases/{tc}/expected:
@@ -5871,8 +6356,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ExpectedEdit"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
       x-errors:
       - ERR-PRJ-05
   /api/v1/projects/{projectId}/s6/coverage:
@@ -5913,8 +6402,12 @@ paths:
                 additionalProperties: false
                 required:
                 - rows
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s6/runs:
     get:
       operationId: listTestRuns
@@ -5943,8 +6436,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/TestRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     post:
       operationId: startTestRun
       summary: Chạy một đợt SIT trên một bản build
@@ -5989,8 +6486,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TestRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S6-01, ERR-S6-07"
           content:
@@ -6030,8 +6531,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TestRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s6/runs/{sitRunId}/results/{tc}:
     put:
       operationId: saveManualResult
@@ -6081,8 +6586,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TcResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S6-06"
           content:
@@ -6129,8 +6638,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Defect"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     post:
       operationId: createDefect
       summary: Tạo DEF
@@ -6198,8 +6711,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Defect"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S6-05"
           content:
@@ -6261,8 +6778,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Defect"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S6-03, ERR-S6-04"
           content:
@@ -6304,8 +6825,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/UatResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s6/uat/{uc}/start:
     post:
       operationId: startUat
@@ -6348,8 +6873,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/UatResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S6-02"
           content:
@@ -6406,8 +6935,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/UatResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S6-06"
           content:
@@ -6454,8 +6987,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Document"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S6-02"
           content:
@@ -6491,8 +7028,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Environment"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     put:
       operationId: saveEnvironments
       summary: Khai báo môi trường
@@ -6540,8 +7081,12 @@ paths:
                 additionalProperties: false
                 required:
                 - environments
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S7-09"
           content:
@@ -6585,8 +7130,12 @@ paths:
                 additionalProperties: false
                 required:
                 - violations
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S7-09"
           content:
@@ -6628,8 +7177,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/PerfResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     post:
       operationId: runPerfTest
       summary: Chạy kịch bản tải qua API-11
@@ -6674,8 +7227,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PerfResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S7-06"
           content:
@@ -6711,8 +7268,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/PentestPermit"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     post:
       operationId: addPermit
       summary: Ghi nhận văn bản cho phép kèm tệp
@@ -6752,8 +7313,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PentestPermit"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S7-05"
           content:
@@ -6790,8 +7355,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/ScanRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     post:
       operationId: requestScan
       summary: Yêu cầu quét bảo mật chủ động qua API-12
@@ -6836,8 +7405,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ScanRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S7-01, ERR-S7-02, ERR-S7-03, ERR-S7-04, ERR-S7-06"
           content:
@@ -6892,8 +7465,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/SecurityFinding"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S7-07"
           content:
@@ -6940,8 +7517,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/SecurityFinding"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s7/findings/{findingId}/status:
     post:
       operationId: changeFindingStatus
@@ -6993,8 +7574,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/SecurityFinding"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s7/checklist/{rel}:
     get:
       operationId: getChecklist
@@ -7027,8 +7612,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/ChecklistItem"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s7/checklist/{rel}/{item}:
     put:
       operationId: saveChecklistItem
@@ -7080,8 +7669,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ChecklistItem"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s7/drills:
     get:
       operationId: listRollbackDrills
@@ -7109,8 +7702,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/RollbackDrill"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     post:
       operationId: addRollbackDrill
       summary: Ghi biên bản diễn tập rollback
@@ -7163,8 +7760,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/RollbackDrill"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s7/evidence/{rel}:
     post:
       operationId: buildEvidencePack
@@ -7195,8 +7796,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/EvidencePack"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-PUB-02"
           content:
@@ -7236,8 +7841,12 @@ paths:
               schema:
                 type: string
                 format: binary
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s7/releases:
     get:
       operationId: listReleases
@@ -7265,8 +7874,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Release"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     post:
       operationId: createRelease
       summary: Tạo bản ghi REL cho một bản build
@@ -7316,8 +7929,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Release"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s7/releases/{rel}/deployment:
     post:
       operationId: recordDeployment
@@ -7369,8 +7986,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Release"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S7-08"
           content:
@@ -7406,8 +8027,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Alert"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     post:
       operationId: addAlert
       summary: Khai báo một cảnh báo
@@ -7462,8 +8087,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Alert"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S8-01"
           content:
@@ -7532,8 +8161,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Alert"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S8-01"
           content:
@@ -7577,8 +8210,12 @@ paths:
                 additionalProperties: false
                 required:
                 - violations
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S8-06, ERR-S8-08"
           content:
@@ -7621,8 +8258,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/TrialRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     post:
       operationId: addTrialRun
       summary: Ghi kết quả chạy thử một mục runbook
@@ -7676,8 +8317,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TrialRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S8-02"
           content:
@@ -7732,8 +8377,12 @@ paths:
                 - missingScreens
                 - missingErrors
                 - errorHelp
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s8/capture:
     post:
       operationId: captureGuideScreens
@@ -7793,8 +8442,12 @@ paths:
                 required:
                 - screenshots
                 - failures
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S8-03, ERR-S8-04, ERR-S8-05"
           content:
@@ -7837,8 +8490,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Screenshot"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s8/release-notes/{rel}:
     post:
       operationId: composeReleaseNotes
@@ -7869,8 +8526,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AgentRun"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S8-07, ERR-AIC-01"
           content:
@@ -7917,8 +8578,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ReleaseNotes"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s8/updates/{rel}:
     get:
       operationId: listUpdateItems
@@ -7951,8 +8616,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/UpdateItem"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s8/updates/{rel}/{itemId}:
     put:
       operationId: resolveUpdateItem
@@ -8005,8 +8674,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/UpdateItem"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
 components:
   securitySchemes:
     sessionCookie:
@@ -8016,6 +8689,18 @@ components:
   responses:
     Forbidden:
       description: "Không có quyền: ERR-PRJ-05"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    BadRequest:
+      description: "Yêu cầu sai lược đồ hoặc tham số: SYS-02"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: "Không có đối tượng: SYS-03"
       content:
         application/json:
           schema:
@@ -10111,6 +10796,12 @@ components:
         chosen:
           type: boolean
           description: "Được chọn Ràng buộc: Mỗi decisionKey tối đa 1 phương án chosen"
+        id:
+          type: string
+          description: "Mã phương án trong đường dẫn Ràng buộc: Dạng <khóa quyết định>.<số thứ tự từ 1>; có ở `listArchOptions`"
+        decisionTitle:
+          type: string
+          description: "Tiêu đề của quyết định Ràng buộc: Có ở `listArchOptions` khi quyết định có tiêu đề"
       required:
       - decisionKey
       - name
@@ -10268,6 +10959,9 @@ components:
           type: string
           pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
           description: "Mã UC Ràng buộc: UC tồn tại"
+        name:
+          type: string
+          description: Tên UC
         nodes:
           type: array
           items:
@@ -10394,6 +11088,143 @@ components:
       - viewport
       - file
       - takenAt
+    ScreenDesignView:
+      type: object
+      title: Dòng thiết kế màn hình
+      x-ddd: DDD-04
+      x-cmp: CMP-24
+      x-store: Không lưu; tính khi đọc từ `screens.yaml`, prototype và SRS
+      properties:
+        scr:
+          type: string
+          pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
+          description: Mã SCR
+        state:
+          type: string
+          description: Trạng thái
+        file:
+          type: string
+          description: Tệp thiết kế trong prototype
+        fields:
+          type: array
+          items:
+            type: string
+          description: Tập trường hiển thị
+        noDataLoad:
+          type: boolean
+          description: Đánh dấu "không tải dữ liệu"
+        noDataLoadReason:
+          type: string
+          description: Lý do
+        designed:
+          type: boolean
+          description: Dòng có trong `screens.yaml`
+        fileExists:
+          type: boolean
+          description: Tệp thiết kế có trong prototype
+        name:
+          type: string
+          description: "Tên màn hình theo SRS Ràng buộc: SCR ngoài SRS thì vắng"
+        frCodes:
+          type: array
+          items:
+            type: string
+            pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
+          description: FR của màn hình theo SRS
+        srsDocId:
+          type: string
+          description: Tài liệu SRS đặc tả màn hình
+        phase:
+          type: integer
+          description: Pha của màn hình theo SRS
+        designStatus:
+          type: string
+          enum:
+          - not_designed
+          - missing_states
+          - complete
+          - field_mismatch
+          description: Trạng thái thiết kế của SCR
+        requiredStates:
+          type: array
+          items:
+            type: string
+          description: "Trạng thái bắt buộc Ràng buộc: BR-S4-21; SCR ngoài SRS thì rỗng"
+        missingStates:
+          type: array
+          items:
+            type: string
+          description: Trạng thái bắt buộc còn thiếu
+        missingFields:
+          type: array
+          items:
+            type: string
+          description: "Trường của SRS chưa có trong thiết kế Ràng buộc: BR-S4-03, của trạng thái default"
+        extraFields:
+          type: array
+          items:
+            type: string
+          description: Trường có trong thiết kế mà SRS không có
+      required:
+      - scr
+      - state
+      - file
+      - fields
+      - noDataLoad
+      - designed
+      - fileExists
+      - designStatus
+      - requiredStates
+      - missingStates
+      - missingFields
+      - extraFields
+    ScreenshotView:
+      type: object
+      title: Dòng thư viện ảnh chụp
+      x-ddd: DDD-04
+      x-cmp: CMP-24
+      x-store: Không lưu; tính khi đọc từ chỉ mục ảnh và thư mục đệm
+      properties:
+        scr:
+          type: string
+          pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
+          description: Mã SCR
+        state:
+          type: string
+          description: Trạng thái
+        viewport:
+          type: string
+          description: Kích thước
+        commit:
+          type: string
+          pattern: ^[0-9a-f]{40}$
+          description: Mã commit của prototype
+        file:
+          type: string
+          description: Tệp ảnh
+        takenAt:
+          type: string
+          format: date-time
+          description: Thời điểm chụp
+        source:
+          type: string
+          enum:
+          - repo
+          - cache
+          description: Ảnh trong repo (trạng thái default) hay trong thư mục đệm
+        current:
+          type: boolean
+          description: "Ảnh còn hiện tại Ràng buộc: BR-S4-22"
+        url:
+          type: string
+          description: "Địa chỉ tệp ảnh Ràng buộc: Đường dẫn tương đối dưới /api/v1; vắng khi chỉ mục không có tệp"
+      required:
+      - scr
+      - viewport
+      - file
+      - takenAt
+      - source
+      - current
     A11yViolation:
       type: object
       title: Vi phạm khả năng truy cập
@@ -11204,6 +12035,16 @@ components:
         newValue:
           type: string
           description: Giá trị mới
+        reason:
+          type: string
+          description: "Lý do sửa Ràng buộc: Bắt buộc khi sửa sau khi duyệt (DDD-06 mục 5.2)"
+        editedBy:
+          type: string
+          description: Người sửa
+        editedAt:
+          type: string
+          format: date-time
+          description: Thời điểm sửa
       required:
       - tc
       - commit

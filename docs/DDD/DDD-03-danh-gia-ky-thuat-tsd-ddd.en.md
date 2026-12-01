@@ -10,7 +10,7 @@ translationOf: DDD-03
 sourceHashes:
   "1": 237a2d7afc328f89b9673ec8a2b7f5c432dd2a7b48e2f81dc67941bec5b7421e
   "2": 3ccb2bc8873e01cfc2d420fdfca3986548ad50af3e2c46665da84fac5167345f
-  "3": 33db7022e79d346896ef51e3c37ba490a6603a7551ea5455ae4b1a757c6c9f13
+  "3": 19d5535765171c7fb7f1d143424688d461b4bca54cf08dd03582b60f4d795702
   "4": 20414fbe14c6d4d31aa32ad6a5ed25598f3dd14d56d74ff31f5f63203b18257f
   "5": f8832e2ed935c01d63b62e32634d24aed3ba948338314ecef89fadd895e20283
   "6": bb0613fa93f6f64d85f7fdf7fd52c592da3e78deb788cca9d94bed9489f9c28a
@@ -109,6 +109,8 @@ Stored in: `docs/TSD/_data/options.yaml`. Managing component: CMP-23.
 | `cons` | text | M |  | Disadvantages |
 | `ratings` | list:NfrRating | M | Can only be chosen when every NFR of the current phase is covered (ERR-S3-04) | Fulfilment level for each NFR |
 | `chosen` | boolean | M | At most 1 chosen option per decisionKey | Chosen |
+| `id` | string | O | Form <decision key>.<sequence number from 1>; present in `listArchOptions` | Option code in the path |
+| `decisionTitle` | string | O | Present in `listArchOptions` when the decision has a title | Title of the decision |
 
 #### NFR fulfilment level (`NfrRating`)
 

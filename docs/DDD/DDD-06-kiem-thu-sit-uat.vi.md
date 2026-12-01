@@ -182,6 +182,9 @@ Nơi lưu: Trong TestCaseApproval. Thành phần quản lý: CMP-26.
 | `commit` | commit | M |  | Commit sửa |
 | `oldValue` | text | M |  | Giá trị cũ |
 | `newValue` | text | M |  | Giá trị mới |
+| `reason` | text | O | Bắt buộc khi sửa sau khi duyệt (DDD-06 mục 5.2) | Lý do sửa |
+| `editedBy` | string | O |  | Người sửa |
+| `editedAt` | datetime | O |  | Thời điểm sửa |
 <!-- GEN:ENTITIES:END -->
 
 ### 3.3. Dữ liệu nằm trong văn bản

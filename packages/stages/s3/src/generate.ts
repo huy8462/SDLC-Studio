@@ -15,7 +15,8 @@
  * ("mỗi lược đồ trong `components.schemas` có `x-cmp` và được ít nhất một thao tác hoặc một lược đồ
  * khác tham chiếu"), vì CHK-S3-03 đòi cả bộ quy tắc đó lẫn `openapi.yaml` bằng đầu ra của bộ sinh
  * (đề nghị ghi vào yêu cầu thay đổi số 14):
- * - lược đồ `Error` có `x-cmp: CMP-15` (máy chủ web, thành phần ánh xạ lỗi sang mã ERR; `ERROR_SCHEMA_CMP`);
+ * - lược đồ `Error` có `x-cmp: CMP-15` (máy chủ web, thành phần ánh xạ lỗi sang mã ERR; `ERROR_SCHEMA_CMP`,
+ *   đổi được bằng `GENERATOR_CONFIG_FILE`);
  * - `components.schemas` chỉ có thực thể đến được bằng `$ref` từ `paths` và `components.responses`
  *   (trực tiếp hoặc qua thực thể khác). Thực thể không điểm cuối nào dùng (được phép khi có CMP quản lý,
  *   CHK-S3-09, `unused` ở mục 5.6 của DDD-03) vẫn có bảng trong DDD nhưng không có lược đồ trong
@@ -102,6 +103,8 @@ export interface DddEndpoint {
    * `runId`; tiến độ và kết quả qua `streamRunEvents`.
    */
   readonly async?: boolean;
+  /** Mã thành công khác cùng lược đồ, ví dụ `200` của `approveSubmission` khi vai trò đã ký. */
+  readonly successAlso?: readonly ('200' | '201')[];
 }
 
 export interface DddData {
@@ -163,6 +166,7 @@ export const ENDPOINT_SCHEMA = {
     inputSchema: { type: 'object' },
     outputSchema: { type: 'object' },
     async: { type: 'boolean' },
+    successAlso: { type: 'array', items: { enum: ['200', '201'] } },
   },
 } as const;
 
@@ -533,6 +537,93 @@ export const SESSION_COOKIE = 'sdlc_session';
 export const ERROR_SCHEMA_NAME = 'Error';
 export const ERROR_SCHEMA_CMP = 'CMP-15';
 
+/**
+ * Thông tin riêng của dự án trong `openapi.yaml` (TSK-115): phần `info`, địa chỉ máy chủ, tên cookie
+ * phiên, CMP của lược đồ `Error`. Đọc từ `GENERATOR_CONFIG_FILE`; khóa vắng mặt lấy giá trị của SDLC
+ * Studio (`DEFAULT_GENERATOR_CONFIG`), nên dự án không có tệp này sinh ra đúng như trước.
+ */
+export interface GeneratorConfig {
+  readonly info: {
+    readonly title: string;
+    readonly version: string;
+    readonly description: string;
+    readonly license: { readonly name: string; readonly identifier: string };
+  };
+  readonly serverUrl: string;
+  readonly sessionCookie: string;
+  readonly errorCmp: string;
+}
+
+export const GENERATOR_CONFIG_FILE = '.sdlc/project/generator.yaml';
+
+export const DEFAULT_GENERATOR_CONFIG: GeneratorConfig = {
+  info: OPENAPI_INFO,
+  serverUrl: SERVER_URL,
+  sessionCookie: SESSION_COOKIE,
+  errorCmp: ERROR_SCHEMA_CMP,
+};
+
+const validateGeneratorConfig = compileSchema<{
+  info?: Partial<Omit<GeneratorConfig['info'], 'license'>> & {
+    license?: GeneratorConfig['info']['license'];
+  };
+  serverUrl?: string;
+  sessionCookie?: string;
+  errorCmp?: string;
+}>({
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    info: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        title: text,
+        version: text,
+        description: { type: 'string' },
+        license: {
+          type: 'object',
+          additionalProperties: false,
+          required: ['name', 'identifier'],
+          properties: { name: text, identifier: text },
+        },
+      },
+    },
+    serverUrl: { type: 'string', pattern: '^https?://' },
+    sessionCookie: { type: 'string', pattern: '^[A-Za-z0-9_.-]+$' },
+    errorCmp: { type: 'string', pattern: '^CMP-[0-9]{2,3}$' },
+  },
+});
+
+/**
+ * Cấu hình bộ sinh từ giá trị YAML của `GENERATOR_CONFIG_FILE` (`undefined`: tệp vắng mặt, dùng mặc
+ * định). Sai lược đồ là ERR-TRC-01 kèm tên tệp và vị trí. Hàm thuần.
+ */
+export function generatorConfig(value: unknown): Result<GeneratorConfig> {
+  if (value === undefined || value === null) return ok(DEFAULT_GENERATOR_CONFIG);
+  const v = validateGeneratorConfig(value, { file: GENERATOR_CONFIG_FILE });
+  if (!v.ok) return v;
+  const d = DEFAULT_GENERATOR_CONFIG;
+  return ok({
+    info: {
+      title: v.value.info?.title ?? d.info.title,
+      version: v.value.info?.version ?? d.info.version,
+      description: v.value.info?.description ?? d.info.description,
+      license: v.value.info?.license ?? d.info.license,
+    },
+    serverUrl: v.value.serverUrl ?? d.serverUrl,
+    sessionCookie: v.value.sessionCookie ?? d.sessionCookie,
+    errorCmp: v.value.errorCmp ?? d.errorCmp,
+  });
+}
+
+/** Cấu hình bộ sinh từ văn bản của `GENERATOR_CONFIG_FILE` (`undefined`: tệp vắng mặt). */
+export function parseGeneratorConfig(text: string | undefined): Result<GeneratorConfig> {
+  if (text === undefined) return ok(DEFAULT_GENERATOR_CONFIG);
+  const v = parseYamlValue(text, GENERATOR_CONFIG_FILE);
+  return v.ok ? generatorConfig(v.value) : v;
+}
+
 const ERROR_REF = { $ref: SCHEMA_REF + ERROR_SCHEMA_NAME };
 const errorContent = () => ({ 'application/json': { schema: { ...ERROR_REF } } });
 
@@ -553,10 +644,10 @@ function entitySchema(e: DddEntity, names: ReadonlySet<string>): JsonSchema {
   return s;
 }
 
-const ERROR_SCHEMA = (): JsonSchema => ({
+const ERROR_SCHEMA = (cmp: string): JsonSchema => ({
   type: 'object',
   title: 'Lỗi',
-  'x-cmp': ERROR_SCHEMA_CMP,
+  'x-cmp': cmp,
   required: ['code', 'message'],
   properties: {
     code: {
@@ -587,6 +678,7 @@ function operation(ep: DddEndpoint, names: ReadonlySet<string>): JsonSchema {
     required: true,
     schema: { type: 'string' },
   }));
+  const hasPathParams = params.length > 0;
   const rq = ep.inputSchema ? structuredClone(ep.inputSchema) : must(inlineSchema(ep.input, names));
   if (rq === 'file') {
     op['requestBody'] = {
@@ -631,6 +723,7 @@ function operation(ep: DddEndpoint, names: ReadonlySet<string>): JsonSchema {
   else if (rs === undefined) success = { description: 'Thành công, không có nội dung' };
   else success = { description: 'Thành công', content: { 'application/json': { schema: rs } } };
   const responses: JsonSchema = { [successStatus(ep)]: success };
+  for (const code of ep.successAlso ?? []) responses[code] = structuredClone(success);
   if (ep.async === true) responses['202'] = ACCEPTED_RESPONSE;
   op['responses'] = responses;
   const errs = expandErrors(ep.errors);
@@ -651,6 +744,11 @@ function operation(ep: DddEndpoint, names: ReadonlySet<string>): JsonSchema {
         content: errorContent(),
       };
   }
+  // SYS-02 (400) khi có đầu vào để kiểm (tham số hoặc thân), SYS-03 (404) khi đường dẫn chỉ tới một
+  // đối tượng (CR số 13 điểm 40, CR số 14 điểm 9; TSK-115).
+  if (op['requestBody'] !== undefined || op['parameters'] !== undefined)
+    responses['400'] = { $ref: '#/components/responses/BadRequest' };
+  if (hasPathParams) responses['404'] = { $ref: '#/components/responses/NotFound' };
   responses['403'] = { $ref: '#/components/responses/Forbidden' };
   if (PUBLIC_OPERATIONS.has(ep.operation)) op['security'] = [];
   return op;
@@ -699,11 +797,12 @@ function reachableSchemas(
 export function genOpenApi(
   entities: readonly DddEntity[],
   endpoints: readonly DddEndpoint[],
+  config: GeneratorConfig = DEFAULT_GENERATOR_CONFIG,
 ): Record<string, unknown> {
   const names = new Set(entities.map((e) => e.name));
   const all: Record<string, JsonSchema> = {};
   for (const e of entities) all[e.name] = entitySchema(e, names);
-  all[ERROR_SCHEMA_NAME] = ERROR_SCHEMA();
+  all[ERROR_SCHEMA_NAME] = ERROR_SCHEMA(config.errorCmp);
   const paths: Record<string, Record<string, JsonSchema>> = {};
   for (const ep of endpoints) {
     const p = (paths[API_BASE + ep.path] ??= {});
@@ -711,6 +810,11 @@ export function genOpenApi(
   }
   const responses = {
     Forbidden: { description: 'Không có quyền: ERR-PRJ-05', content: errorContent() },
+    BadRequest: {
+      description: 'Yêu cầu sai lược đồ hoặc tham số: SYS-02',
+      content: errorContent(),
+    },
+    NotFound: { description: 'Không có đối tượng: SYS-03', content: errorContent() },
   };
   // `Forbidden` dùng `Error`, nên `Error` luôn đến được.
   const used = reachableSchemas([paths, responses], all);
@@ -718,14 +822,14 @@ export function genOpenApi(
   for (const [name, s] of Object.entries(all)) if (used.has(name)) schemas[name] = s;
   return {
     openapi: OPENAPI_VERSION,
-    info: { ...OPENAPI_INFO, license: { ...OPENAPI_INFO.license } },
-    servers: [{ url: SERVER_URL, description: 'Máy cài đặt' }],
+    info: { ...config.info, license: { ...config.info.license } },
+    servers: [{ url: config.serverUrl, description: 'Máy cài đặt' }],
     security: [{ sessionCookie: [] }],
     tags: [...new Set(endpoints.map((ep) => ep.group))].map((name) => ({ name })),
     paths,
     components: {
       securitySchemes: {
-        sessionCookie: { type: 'apiKey', in: 'cookie', name: SESSION_COOKIE },
+        sessionCookie: { type: 'apiKey', in: 'cookie', name: config.sessionCookie },
       },
       responses,
       schemas,
@@ -800,6 +904,8 @@ export function injectGenerated(
 export interface GenerateInput extends DddData {
   /** Văn bản hiện có theo đường dẫn; mọi tệp DDD trong đó (`dddDocIdOf`) được sinh lại. */
   readonly texts: ReadonlyMap<string, string>;
+  /** Cấu hình bộ sinh (`GENERATOR_CONFIG_FILE`); vắng mặt thì `DEFAULT_GENERATOR_CONFIG`. */
+  readonly config?: GeneratorConfig;
 }
 
 /**
@@ -816,7 +922,10 @@ export function generate(input: GenerateInput): Map<string, string> {
       injectGenerated(input.texts.get(path) ?? '', docId, input.entities, input.endpoints),
     );
   }
-  out.set(DDD_FILES.openapi, formatOpenApi(genOpenApi(input.entities, input.endpoints)));
+  out.set(
+    DDD_FILES.openapi,
+    formatOpenApi(genOpenApi(input.entities, input.endpoints, input.config)),
+  );
   return out;
 }
 

@@ -6,7 +6,10 @@ import { describe, expect, it } from 'vitest';
 
 import {
   DDD_FILES,
+  DEFAULT_GENERATOR_CONFIG,
   ERROR_SCHEMA_CMP,
+  generatorConfig,
+  parseGeneratorConfig,
   ddData,
   differences,
   dddDocIdOf,
@@ -51,7 +54,7 @@ const value = <T>(r: { ok: true; value: T } | { ok: false }) => (r.ok ? r.value 
 
 describe('dữ liệu nguồn của bộ DDD (TSK-092)', () => {
   it('đọc được hai tệp _data của repo', () => {
-    expect(entities).toHaveLength(107);
+    expect(entities).toHaveLength(109);
     expect(endpoints).toHaveLength(175);
     expect(entities[0]).toMatchObject({ name: 'InstallConfig', doc: 'DDD-00', cmp: 'CMP-13' });
     expect(endpoints[1]).toMatchObject({ operation: 'exchangeToken', errors: 'ERR-PRJ-05' });
@@ -205,7 +208,7 @@ describe('mã phản hồi HTTP (mục 7 của DDD tổng quan, CR số 10)', ()
     };
     const ex = doc.paths['/api/v1/session/exchange']?.['post'];
     expect(ex?.['security']).toEqual([]);
-    expect(Object.keys(ex?.['responses'] as object).sort()).toEqual(['204', '403']);
+    expect(Object.keys(ex?.['responses'] as object).sort()).toEqual(['204', '400', '403']);
     for (const p of Object.values(doc.paths))
       for (const op of Object.values(p)) {
         const res = op['responses'] as Record<string, { description?: string }>;
@@ -214,6 +217,10 @@ describe('mã phản hồi HTTP (mục 7 của DDD tổng quan, CR số 10)', ()
         expect(Boolean(res['409'])).toBe(errs.some((c) => errorStatus(c) === '409'));
         expect(Boolean(res['422'])).toBe(errs.some((c) => errorStatus(c) === '422'));
         if (op['operationId'] !== 'exchangeToken') expect(op['security']).toBeUndefined();
+        // 400 khi có đầu vào, 404 khi đường dẫn có tham số (TSK-115).
+        const params = (op['parameters'] ?? []) as { in: string }[];
+        expect(Boolean(res['400'])).toBe(params.length > 0 || op['requestBody'] !== undefined);
+        expect(Boolean(res['404'])).toBe(params.some((x) => x.in === 'path'));
       }
   });
 });
@@ -377,6 +384,61 @@ describe('lược đồ của openapi.yaml (sdlc-schema-ref, mục 6.4 của DDD
     expect(doc.components.schemas['Error']?.['x-cmp']).toBe(ERROR_SCHEMA_CMP);
   });
 
+  it('cấu hình bộ sinh: mặc định ra đúng openapi.yaml trong repo; cấu hình khác đổi info, máy chủ, cookie, CMP của Error (TSK-115)', () => {
+    const repoText = read(DDD_FILES.openapi);
+    const none = parseGeneratorConfig(undefined);
+    expect(none.ok && none.value).toBe(DEFAULT_GENERATOR_CONFIG);
+    expect(formatOpenApi(genOpenApi(entities, endpoints, DEFAULT_GENERATOR_CONFIG))).toBe(
+      formatOpenApi(genOpenApi(entities, endpoints)),
+    );
+    const viaFile = parseGeneratorConfig('{}\n');
+    if (!viaFile.ok) throw new Error('cấu hình rỗng phải hợp lệ');
+    const regen = generate({ entities, endpoints, texts: new Map(), config: viaFile.value });
+    const parsed = parseYamlValue(repoText, DDD_FILES.openapi);
+    const fresh = parseYamlValue(regen.get(DDD_FILES.openapi) ?? '', DDD_FILES.openapi);
+    expect(parsed.ok && fresh.ok && differences(parsed.value, fresh.value)).toEqual([]);
+
+    const other = parseGeneratorConfig(
+      [
+        'info:',
+        '  title: Dự án khác',
+        '  version: 1.2.3',
+        'serverUrl: https://vi-du.test',
+        'sessionCookie: other_session',
+        'errorCmp: CMP-07',
+        '',
+      ].join('\n'),
+    );
+    if (!other.ok) throw new Error(JSON.stringify(other.error));
+    const doc = genOpenApi(entities, endpoints, other.value) as {
+      info: Record<string, unknown>;
+      servers: { url: string }[];
+      components: {
+        securitySchemes: { sessionCookie: { name: string } };
+        schemas: Record<string, Record<string, unknown>>;
+      };
+    };
+    expect(doc.info).toEqual({
+      title: 'Dự án khác',
+      version: '1.2.3',
+      description: DEFAULT_GENERATOR_CONFIG.info.description,
+      license: DEFAULT_GENERATOR_CONFIG.info.license,
+    });
+    expect(doc.servers[0]?.url).toBe('https://vi-du.test');
+    expect(doc.components.securitySchemes.sessionCookie.name).toBe('other_session');
+    expect(doc.components.schemas['Error']?.['x-cmp']).toBe('CMP-07');
+  });
+
+  it('cấu hình bộ sinh sai lược đồ là ERR-TRC-01 kèm tên tệp', () => {
+    const bad = generatorConfig({ serverUrl: 'ftp://x', extra: 1 });
+    expect(bad.ok).toBe(false);
+    if (!bad.ok) {
+      expect(bad.error.code).toBe('ERR-TRC-01');
+      expect(bad.error.params['file']).toBe('.sdlc/project/generator.yaml');
+    }
+    expect(parseGeneratorConfig('info: [').ok).toBe(false);
+  });
+
   it('ref:Tên là chuỗi khóa, không làm thực thể đích có lược đồ', () => {
     const doc = genOpenApi([ent('Thing', 'ref:Other'), ent('Other')], [ep]) as {
       components: { schemas: Record<string, unknown> };
@@ -390,7 +452,7 @@ describe('lược đồ của openapi.yaml (sdlc-schema-ref, mục 6.4 của DDD
       paths: Record<string, { post: { responses: Record<string, unknown> } }>;
     };
     const responses = doc.paths['/api/v1/things/{id}']?.post.responses ?? {};
-    expect(Object.keys(responses)).toEqual(['201', '202', '403']);
+    expect(Object.keys(responses)).toEqual(['201', '202', '400', '403', '404']);
     expect(responses['202']).toEqual(ACCEPTED_RESPONSE);
   });
 
