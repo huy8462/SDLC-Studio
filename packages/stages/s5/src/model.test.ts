@@ -13,7 +13,9 @@ const yamlOf = (p: string) => {
   return v.value as Record<string, unknown>;
 };
 const TASKS = readdirSync(`${root}.sdlc/stages/S5/tasks`).map((f) => `.sdlc/stages/S5/tasks/${f}`);
-const PLANS = readdirSync(`${root}.sdlc/stages/S5/plans`).map((f) => `.sdlc/stages/S5/plans/${f}`);
+const PLANS = readdirSync(`${root}.sdlc/stages/S5/plans`)
+  .filter((f) => f.endsWith('.yaml') && !f.endsWith('.revision.yaml'))
+  .map((f) => `.sdlc/stages/S5/plans/${f}`);
 
 const reason = (r: { ok: boolean; error?: { params: Record<string, unknown> } }) =>
   r.ok ? 'đạt' : `${String(r.error?.params['path'])} ${String(r.error?.params['reason'])}`;
