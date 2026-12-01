@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, screen, waitFor } from '@testing-library/react';
+import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { renderScreen, SESSION } from '../test/render.js';
@@ -52,7 +52,8 @@ describe('SCR-04 Tổng quan dự án', () => {
     expect(screen.getAllByText('Đã ký')).toHaveLength(2);
     expect(screen.getByTestId('trace-percent').textContent).toBe('40,5 %');
     expect(screen.getByText('38,3 %')).toBeTruthy();
-    expect(screen.getByText('3')).toBeTruthy();
+    // Số CR đang mở; "3" của thanh điều hướng (nhóm giai đoạn 3) nằm ngoài `main`.
+    expect(within(screen.getByRole('main')).getByText('3')).toBeTruthy();
     expect(screen.getByText('2 / 8')).toBeTruthy();
     expect(screen.getByText('SDLC-STUDIO · nhánh main')).toBeTruthy();
   });

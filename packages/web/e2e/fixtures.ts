@@ -220,6 +220,25 @@ export const test = base.extend<{ csp: string[] }, { studio: Studio; studioName:
 
 export { expect };
 
+/** Ghi tệp vào repo tạm của luồng rồi commit lên nhánh hiện tại (dữ liệu mẫu do tác tử soạn). */
+export function commitFiles(dir: string, files: Record<string, string>, message: string): void {
+  for (const [path, text] of Object.entries(files)) {
+    mkdirSync(join(dir, path, '..'), { recursive: true });
+    writeFileSync(join(dir, path), text);
+  }
+  git(dir, ['add', '-A']);
+  git(dir, [
+    '-c',
+    'user.name=Kiểm Thử',
+    '-c',
+    'user.email=thu@example.invalid',
+    'commit',
+    '-q',
+    '-m',
+    message,
+  ]);
+}
+
 /** Gọi API với cookie phiên của trang. */
 export async function api(
   page: Page,

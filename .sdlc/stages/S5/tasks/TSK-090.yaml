@@ -16,8 +16,24 @@ designRefs:
 - ApiDiff
 - AssignmentStats
 dependsOn: []
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Kiểu và lược đồ `TechConstraint`, `ArchOption`, `NfrRating`, `ApiDiff`, `AssignmentStats`; tệp `docs/TSD/_data/constraints.yaml`, `options.yaml`, `assignment-rules.yaml`, `open-items.yaml`
+  files:
+  - packages/stages/s3/src/model.ts
+  - packages/stages/s3/src/model.test.ts
+  brCodes: []
+  verify: Lược đồ nhận ví dụ đúng, từ chối enum sai, chuỗi quá dài
+- order: 2
+  action: '`readS3Data` tại một commit và `s3DataFrom` cho ảnh chụp của cổng; ghi tệp với thứ tự khóa cố định'
+  files:
+  - packages/stages/s3/src/store.ts
+  - packages/stages/s3/src/store.test.ts
+  - packages/stages/s3/src/index.ts
+  - packages/stages/s3/package.json
+  brCodes: []
+  verify: Đọc ghi khứ hồi giữ nguyên nội dung; tệp chưa có là danh sách rỗng
+doneCriteria: Đọc, ghi `constraints.yaml`, `options.yaml`, `assignment-rules.yaml` đúng lược đồ; tệp sai lược đồ báo ERR-TRC-01 kèm tên tệp; test đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

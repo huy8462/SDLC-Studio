@@ -33,6 +33,15 @@ ERR-S2-01: The function list must be approved first
 ERR-S2-02: The numeric example lacks information to recompute
 ERR-S2-03: Some changes outside the allowed scope were discarded
 ERR-S2-04: The diagram could not be drawn
+ERR-S3-01: At least 2 options are needed to select
+ERR-S3-02: Contradicting constraints
+ERR-S3-03: Invalid API specification
+ERR-S3-04: The option has not been fully assessed against the NFRs
+ERR-S4-01: The UI design system has not been approved
+ERR-S4-02: Comment content is required
+ERR-S4-03: "A won't fix reason is required"
+ERR-S4-04: Cannot open the screen
+ERR-S4-05: Some out-of-scope changes were discarded
 ERR-TRC-01: Could not read the source file
 ERR-AIC-01: Claude connection not configured
 ERR-AIC-02: Could not authenticate with Claude

@@ -13,8 +13,17 @@ designRefs: []
 dependsOn:
 - TSK-099
 - TSK-097
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: '`captureScreens` (ERR-S4-04 cho từng cặp), thư mục đệm ảnh, kết quả a11y và luồng theo commit nội dung (mục 5.3, 5.4 của DDD-04)'
+  files:
+  - packages/stages/s4/src/capture.ts
+  - packages/stages/s4/src/capture.test.ts
+  brCodes:
+  - BR-S4-22
+  - BR-S4-24
+  verify: Chụp 2 SCR mẫu trên Chromium của cloud; ảnh default vào repo, ảnh khác vào thư mục đệm
+doneCriteria: '`captureScreens` ghi ảnh trạng thái default và `index.yaml` vào repo, ảnh khác vào thư mục đệm; kết quả a11y theo commit; bấm thử luồng theo mục 5.4 của DDD-04. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

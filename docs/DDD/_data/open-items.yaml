@@ -1,0 +1,11 @@
+# Điểm mở mà bộ DDD trích dẫn (CHK-COR-07; lược đồ OpenItem của DDD-01). Open item 56 thuộc mục 12.2
+# của TSD tổng quan; DDD-02 trích nó ở mục 2.2 nên được ghi lại ở đây (TSK-111, yêu cầu thay đổi số 14).
+
+items:
+  - no: 56
+    content: "Tập lệnh Python của bộ skill SRS (ảnh hưởng: CMP-22, TR-03, NFR-16; nguồn: mục 12.2 của TSD tổng quan)"
+    options:
+      - "Giữ Python làm phụ thuộc tùy chọn của gói giai đoạn 2; phần lõi cần viết lại bằng TypeScript"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Giữ Python làm phụ thuộc tùy chọn của gói giai đoạn 2; phần lõi cần viết lại bằng TypeScript"
+    blocking: none

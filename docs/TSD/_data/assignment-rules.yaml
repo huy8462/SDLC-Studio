@@ -1,0 +1,378 @@
+# Quy tắc gán FR vào CMP (mục 5.3 của DDD-03), chuyển từ DEFAULT và OVERRIDE của tools/tsd-ddd/gen.py.
+defaults:
+- group: PRJ
+  cmps:
+  - CMP-05
+- group: DOC
+  cmps:
+  - CMP-01
+- group: TRC
+  cmps:
+  - CMP-03
+- group: GAT
+  cmps:
+  - CMP-04
+- group: CHG
+  cmps:
+  - CMP-10
+- group: EVL
+  cmps:
+  - CMP-12
+- group: S1
+  cmps:
+  - CMP-21
+- group: S2
+  cmps:
+  - CMP-22
+- group: S3
+  cmps:
+  - CMP-23
+- group: S4
+  cmps:
+  - CMP-24
+- group: S5
+  cmps:
+  - CMP-25
+- group: S6
+  cmps:
+  - CMP-26
+- group: S7
+  cmps:
+  - CMP-27
+- group: S8
+  cmps:
+  - CMP-28
+overrides:
+- fr: FR-PRJ-03
+  mode: add
+  cmps:
+  - CMP-02
+- fr: FR-PRJ-05
+  mode: add
+  cmps:
+  - CMP-11
+- fr: FR-PRJ-08
+  mode: add
+  cmps:
+  - CMP-13
+- fr: FR-DOC-02
+  mode: add
+  cmps:
+  - CMP-16
+- fr: FR-DOC-03
+  mode: add
+  cmps:
+  - CMP-02
+- fr: FR-DOC-04
+  mode: add
+  cmps:
+  - CMP-04
+- fr: FR-DOC-07
+  mode: add
+  cmps:
+  - CMP-04
+- fr: FR-DOC-08
+  mode: add
+  cmps:
+  - CMP-02
+- fr: FR-TRC-04
+  mode: add
+  cmps:
+  - CMP-17
+- fr: FR-TRC-06
+  mode: add
+  cmps:
+  - CMP-16
+- fr: FR-TRC-08
+  mode: add
+  cmps:
+  - CMP-08
+- fr: FR-GAT-06
+  mode: add
+  cmps:
+  - CMP-06
+- fr: FR-GAT-07
+  mode: add
+  cmps:
+  - CMP-06
+- fr: FR-GAT-15
+  mode: add
+  cmps:
+  - CMP-17
+- fr: FR-GAT-16
+  mode: add
+  cmps:
+  - CMP-02
+- fr: FR-GAT-17
+  mode: add
+  cmps:
+  - CMP-11
+- fr: FR-PUB-01
+  mode: replace
+  cmps:
+  - CMP-08
+- fr: FR-PUB-02
+  mode: replace
+  cmps:
+  - CMP-08
+- fr: FR-PUB-03
+  mode: replace
+  cmps:
+  - CMP-08
+- fr: FR-PUB-04
+  mode: replace
+  cmps:
+  - CMP-08
+- fr: FR-PUB-05
+  mode: replace
+  cmps:
+  - CMP-08
+- fr: FR-PUB-06
+  mode: replace
+  cmps:
+  - CMP-09
+  - CMP-06
+- fr: FR-PUB-07
+  mode: replace
+  cmps:
+  - CMP-09
+- fr: FR-PUB-08
+  mode: replace
+  cmps:
+  - CMP-09
+- fr: FR-PUB-09
+  mode: replace
+  cmps:
+  - CMP-16
+  - CMP-13
+- fr: FR-PUB-10
+  mode: replace
+  cmps:
+  - CMP-09
+  - CMP-06
+- fr: FR-CHG-02
+  mode: add
+  cmps:
+  - CMP-03
+- fr: FR-CHG-05
+  mode: add
+  cmps:
+  - CMP-04
+- fr: FR-CHG-06
+  mode: add
+  cmps:
+  - CMP-04
+- fr: FR-CHG-07
+  mode: add
+  cmps:
+  - CMP-01
+- fr: FR-AIC-01
+  mode: replace
+  cmps:
+  - CMP-07
+  - CMP-13
+- fr: FR-AIC-02
+  mode: replace
+  cmps:
+  - CMP-07
+- fr: FR-AIC-03
+  mode: replace
+  cmps:
+  - CMP-13
+- fr: FR-AIC-04
+  mode: replace
+  cmps:
+  - CMP-07
+  - CMP-05
+- fr: FR-AIC-05
+  mode: replace
+  cmps:
+  - CMP-06
+- fr: FR-AIC-06
+  mode: replace
+  cmps:
+  - CMP-06
+  - CMP-15
+- fr: FR-AIC-07
+  mode: replace
+  cmps:
+  - CMP-06
+- fr: FR-AIC-08
+  mode: replace
+  cmps:
+  - CMP-11
+- fr: FR-AIC-09
+  mode: replace
+  cmps:
+  - CMP-11
+- fr: FR-AIC-10
+  mode: replace
+  cmps:
+  - CMP-07
+  - CMP-14
+- fr: FR-AIC-11
+  mode: replace
+  cmps:
+  - CMP-06
+- fr: FR-EVL-02
+  mode: add
+  cmps:
+  - CMP-17
+- fr: FR-S1-06
+  mode: add
+  cmps:
+  - CMP-20
+- fr: FR-S1-15
+  mode: add
+  cmps:
+  - CMP-07
+- fr: FR-S2-09
+  mode: add
+  cmps:
+  - CMP-08
+- fr: FR-S2-11
+  mode: add
+  cmps:
+  - CMP-08
+  - CMP-19
+- fr: FR-S2-12
+  mode: add
+  cmps:
+  - CMP-06
+- fr: FR-S2-15
+  mode: add
+  cmps:
+  - CMP-06
+- fr: FR-S3-12
+  mode: add
+  cmps:
+  - CMP-06
+- fr: FR-S3-14
+  mode: add
+  cmps:
+  - CMP-06
+- fr: FR-S4-05
+  mode: add
+  cmps:
+  - CMP-15
+- fr: FR-S4-07
+  mode: add
+  cmps:
+  - CMP-19
+- fr: FR-S4-08
+  mode: add
+  cmps:
+  - CMP-19
+- fr: FR-S4-10
+  mode: add
+  cmps:
+  - CMP-06
+- fr: FR-S5-04
+  mode: add
+  cmps:
+  - CMP-06
+  - CMP-07
+- fr: FR-S5-05
+  mode: add
+  cmps:
+  - CMP-02
+- fr: FR-S5-06
+  mode: add
+  cmps:
+  - CMP-02
+- fr: FR-S5-08
+  mode: add
+  cmps:
+  - CMP-18
+- fr: FR-S5-09
+  mode: add
+  cmps:
+  - CMP-18
+- fr: FR-S5-10
+  mode: add
+  cmps:
+  - CMP-18
+- fr: FR-S5-18
+  mode: add
+  cmps:
+  - CMP-06
+- fr: FR-S5-20
+  mode: add
+  cmps:
+  - CMP-03
+- fr: FR-S5-22
+  mode: add
+  cmps:
+  - CMP-03
+  - CMP-10
+- fr: FR-S6-07
+  mode: add
+  cmps:
+  - CMP-19
+  - CMP-20
+- fr: FR-S6-08
+  mode: add
+  cmps:
+  - CMP-19
+  - CMP-20
+- fr: FR-S6-12
+  mode: add
+  cmps:
+  - CMP-19
+  - CMP-20
+- fr: FR-S6-15
+  mode: add
+  cmps:
+  - CMP-08
+- fr: FR-S7-04
+  mode: add
+  cmps:
+  - CMP-18
+- fr: FR-S7-05
+  mode: add
+  cmps:
+  - CMP-18
+- fr: FR-S7-07
+  mode: add
+  cmps:
+  - CMP-18
+- fr: FR-S7-12
+  mode: add
+  cmps:
+  - CMP-08
+- fr: FR-S7-14
+  mode: add
+  cmps:
+  - CMP-18
+- fr: FR-S7-16
+  mode: add
+  cmps:
+  - CMP-18
+- fr: FR-S7-20
+  mode: add
+  cmps:
+  - CMP-18
+- fr: FR-S8-08
+  mode: add
+  cmps:
+  - CMP-19
+- fr: FR-S8-09
+  mode: add
+  cmps:
+  - CMP-19
+- fr: FR-S8-11
+  mode: add
+  cmps:
+  - CMP-19
+- fr: FR-S8-12
+  mode: add
+  cmps:
+  - CMP-08
+- fr: FR-S8-13
+  mode: add
+  cmps:
+  - CMP-19
+- fr: FR-S8-14
+  mode: add
+  cmps:
+  - CMP-18

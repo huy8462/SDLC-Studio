@@ -3,19 +3,19 @@ screens:
   - scr: SCR-01
     state: default
     file: prototype/SCR-01/default.html
-    fields: ["Tên hiển thị", "Ngôn ngữ giao diện"]
+    fields: ["Tên hiển thị", "Thư điện tử", "Ngôn ngữ giao diện"]
     noDataLoad: true
     noDataLoadReason: "Biểu mẫu thiết lập lần đầu: chưa có dữ liệu nào để tải"
   - scr: SCR-01
     state: error
     file: prototype/SCR-01/error.html
-    fields: ["Tên hiển thị", "Ngôn ngữ giao diện"]
+    fields: ["Tên hiển thị", "Thư điện tử", "Ngôn ngữ giao diện"]
     noDataLoad: true
     noDataLoadReason: "Biểu mẫu thiết lập lần đầu: chưa có dữ liệu nào để tải"
   - scr: SCR-01
     state: role-lan-chay-dau
     file: prototype/SCR-01/role-lan-chay-dau.html
-    fields: ["Tên hiển thị", "Ngôn ngữ giao diện"]
+    fields: ["Tên hiển thị", "Thư điện tử", "Ngôn ngữ giao diện"]
     noDataLoad: true
     noDataLoadReason: "Biểu mẫu thiết lập lần đầu: chưa có dữ liệu nào để tải"
   - scr: SCR-02

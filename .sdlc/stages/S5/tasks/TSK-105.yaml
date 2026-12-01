@@ -12,8 +12,18 @@ designRefs:
 - TestCaseApproval
 - ExpectedEdit
 dependsOn: []
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Kiểu và lược đồ `TestCaseApproval`, `ExpectedEdit`, ngưỡng của BR; đọc ghi tại một commit
+  files:
+  - packages/stages/s6/src/model.ts
+  - packages/stages/s6/src/store.ts
+  - packages/stages/s6/src/store.test.ts
+  - packages/stages/s6/src/index.ts
+  - packages/stages/s6/package.json
+  brCodes: []
+  verify: Đọc ghi khứ hồi giữ nguyên nội dung
+doneCriteria: Đọc, ghi `.sdlc/stages/S6/tc-approval.yaml` và `docs/TEST/_data/br-thresholds.yaml` đúng lược đồ. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

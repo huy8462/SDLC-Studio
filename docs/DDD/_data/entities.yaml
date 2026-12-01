@@ -1,0 +1,3602 @@
+# Thực thể dữ liệu của bộ DDD (mục 2.1, 5.5 của DDD-03). Nguồn của bảng trong DDD và docs/DDD/api/openapi.yaml.
+entities:
+- name: InstallConfig
+  title: Cấu hình bản cài đặt
+  doc: DDD-00
+  store: "`<thư mục dữ liệu>/config.yaml`"
+  cmp: CMP-13
+  note: Ngoài repo.
+  fields:
+  - name: schemaVersion
+    type: integer
+    required: true
+    constraint: Bằng 1 ở bản 0.1
+    description: Phiên bản lược đồ
+  - name: localUser
+    type: User
+    required: false
+    constraint: Trống trước khi qua SCR-01
+    description: Người dùng cục bộ
+  - name: projects
+    type: list:ProjectRef
+    required: true
+    constraint: Mã dự án và đường dẫn repo đều duy nhất
+    description: Sổ đăng ký dự án
+  - name: serverHost
+    type: string
+    required: true
+    constraint: Mặc định 127.0.0.1
+    description: Địa chỉ nghe của máy chủ web
+  - name: serverPort
+    type: integer
+    required: true
+    constraint: 1024..65535, mặc định 4680
+    description: Cổng của máy chủ web
+  - name: connection
+    type: ClaudeConnection
+    required: false
+    description: Kết nối Claude
+  - name: claudePath
+    type: string
+    required: false
+    constraint: Đường dẫn tuyệt đối tới tệp chạy
+    description: Vị trí Claude Code khi không có trong PATH
+- name: ProjectRef
+  title: Đăng ký dự án
+  doc: DDD-00
+  store: Trong `config.yaml`
+  cmp: CMP-13
+  fields:
+  - name: code
+    type: string
+    required: true
+    constraint: Như Project.code
+    description: Mã dự án
+  - name: repoPath
+    type: path
+    required: true
+    constraint: Đường dẫn tuyệt đối, chuẩn hóa; so sánh không phân biệt hoa thường trên Windows
+    description: Đường dẫn repo
+  - name: addedAt
+    type: datetime
+    required: true
+    description: Thời điểm gắn repo vào bản cài đặt
+- name: ClaudeConnection
+  title: Kết nối Claude
+  doc: DDD-00
+  store: Trong `config.yaml`; khóa API ở kho bí mật
+  cmp: CMP-07
+  note: Ngoài repo (FR-AIC-03).
+  fields:
+  - name: mode
+    type: enum[subscription, api_key]
+    required: true
+    description: Cách kết nối
+  - name: secretRef
+    type: string
+    required: false
+    constraint: Bắt buộc khi mode là api_key
+    description: Tên mục trong kho bí mật
+  - name: last4
+    type: string
+    required: false
+    constraint: Đúng 4 ký tự
+    description: 4 ký tự cuối của khóa API
+  - name: models
+    type: list:string
+    required: true
+    constraint: Ít nhất 1 mô hình
+    description: Danh sách mô hình được dùng
+  - name: prices
+    type: list:ModelPrice
+    required: false
+    constraint: Chỉ dùng khi mode là api_key
+    description: Bảng giá theo mô hình
+  - name: currency
+    type: string
+    required: true
+    constraint: 3 ký tự, mặc định USD
+    description: Đơn vị tiền
+  - name: claudeCodeVersion
+    type: string
+    required: false
+    description: Phiên bản Claude Code đọc được ở lần kiểm tra gần nhất
+  - name: lastTest
+    type: ConnectionTestResult
+    required: false
+    description: Kết quả kiểm tra gần nhất
+- name: ModelPrice
+  title: Đơn giá mô hình
+  doc: DDD-00
+  store: Trong `config.yaml`
+  cmp: CMP-07
+  fields:
+  - name: model
+    type: string
+    required: true
+    constraint: Thuộc ClaudeConnection.models
+    description: Mô hình
+  - name: inputPerMTok
+    type: decimal
+    required: true
+    constraint: Lớn hơn hoặc bằng 0; tối đa 4 chữ số thập phân
+    description: Đơn giá cho 1.000.000 token vào
+  - name: outputPerMTok
+    type: decimal
+    required: true
+    constraint: Lớn hơn hoặc bằng 0; tối đa 4 chữ số thập phân
+    description: Đơn giá cho 1.000.000 token ra
+- name: ConnectionTestResult
+  title: Kết quả kiểm tra kết nối
+  doc: DDD-00
+  store: Trong `config.yaml`
+  cmp: CMP-07
+  fields:
+  - name: at
+    type: datetime
+    required: true
+    description: Thời điểm kiểm tra
+  - name: outcome
+    type: enum[ok, auth_failed, quota_exceeded, unreachable, claude_code_missing]
+    required: true
+    description: Kết quả theo FR-AIC-02; giá trị cuối là kỹ thuật (ADR-006)
+- name: DoctorCheck
+  title: Mục kiểm tra công cụ
+  doc: DDD-00
+  store: Giá trị tính, không lưu
+  cmp: CMP-13
+  note: Đầu ra của `runDoctor` (yêu cầu thay đổi số 11).
+  fields:
+  - name: name
+    type: string
+    required: true
+    description: Tên mục kiểm tra (`node`, `git`, `claude_code`, `chromium`, `data_dir`, `secret_store`)
+  - name: found
+    type: string
+    required: false
+    description: Phiên bản hoặc giá trị thấy được; không thấy thì không có
+  - name: required
+    type: string
+    required: false
+    description: Phiên bản cần
+  - name: mandatory
+    type: boolean
+    required: true
+    description: "Mục bắt buộc: không đạt thì bản cài đặt không chạy được"
+  - name: ok
+    type: boolean
+    required: true
+    description: Đạt hay không
+  - name: detail
+    type: string
+    required: false
+    description: Lý do khi không đạt, hoặc ghi chú
+- name: ModelCallLog
+  title: Dòng nhật ký gọi mô hình
+  doc: DDD-00
+  store: "`<thư mục dữ liệu>/logs/model-calls.jsonl`"
+  cmp: CMP-14
+  note: Chỉ ghi thêm; không chứa nội dung tài liệu.
+  fields:
+  - name: at
+    type: datetime
+    required: true
+    description: Thời điểm gọi
+  - name: model
+    type: string
+    required: true
+    description: Mô hình
+  - name: projectCode
+    type: string
+    required: true
+    description: Dự án
+  - name: stage
+    type: integer
+    required: true
+    constraint: 0..8; 0 là kiểm tra kết nối
+    description: Giai đoạn
+  - name: runId
+    type: string
+    required: false
+    description: Lần chạy
+  - name: mode
+    type: enum[subscription, api_key]
+    required: true
+    description: Cách kết nối
+- name: Project
+  title: Dự án
+  doc: DDD-00
+  store: "`.sdlc/project/project.yaml`"
+  cmp: CMP-05
+  note: Đường dẫn repo không nằm trong tệp này.
+  fields:
+  - name: schemaVersion
+    type: integer
+    required: true
+    constraint: Bằng 1
+    description: Phiên bản lược đồ của `.sdlc`
+  - name: code
+    type: string
+    required: true
+    constraint: 3..20 ký tự; `^[A-Z0-9-]+$`; duy nhất trong bản cài đặt
+    description: Mã dự án
+  - name: name
+    type: string
+    required: true
+    constraint: 1..100 ký tự
+    description: Tên
+  - name: description
+    type: text
+    required: false
+    constraint: Tối đa 1.000 ký tự
+    description: Mô tả
+  - name: riskLevel
+    type: enum[low, medium, high]
+    required: true
+    constraint: Mặc định medium
+    description: Mức rủi ro
+  - name: domainPack
+    type: string
+    required: true
+    constraint: Không sửa sau khi tạo
+    description: Tên gói miền
+  - name: domainPackVersion
+    type: string
+    required: true
+    description: Phiên bản gói miền
+  - name: sourceLanguage
+    type: enum[vi, en]
+    required: true
+    constraint: Mặc định vi
+    description: Ngôn ngữ gốc
+  - name: mainBranch
+    type: string
+    required: true
+    constraint: Nhánh đang chọn của repo lúc tạo dự án
+    description: Nhánh chính mà hệ thống commit vào
+  - name: currentPhase
+    type: integer
+    required: true
+    constraint: 0..4
+    description: Pha hiện tại, dùng cho BR-S3-24
+  - name: createdAt
+    type: datetime
+    required: true
+    description: Ngày tạo
+  - name: gates
+    type: list:GateConfig
+    required: true
+    constraint: Đủ 8 phần tử
+    description: Cấu hình vai trò ký của từng cổng
+  - name: agentModels
+    type: list:AgentModelConfig
+    required: false
+    description: Mô hình cho từng loại tác tử
+  - name: params
+    type: ProjectParams
+    required: true
+    description: Tham số ở mục 11.2 của SRS tổng quan
+  - name: retiredDocs
+    type: list:string
+    required: false
+    description: "Mã các tài liệu Hết hiệu lực: bị thay thế hoặc dự án đóng (FR-DOC-04)"
+- name: GateConfig
+  title: Cấu hình cổng
+  doc: DDD-00
+  store: Trong `project.yaml`
+  cmp: CMP-05
+  fields:
+  - name: gate
+    type: integer
+    required: true
+    constraint: 1..8
+    description: Số cổng
+  - name: required
+    type: boolean
+    required: true
+    constraint: Trước Pha 4 luôn là true
+    description: Cổng có bắt buộc theo mức rủi ro không
+  - name: signRoles
+    type: list:string
+    required: true
+    constraint: Ít nhất 1 khi required là true
+    description: Vai trò ký mà cổng yêu cầu
+- name: AgentModelConfig
+  title: Mô hình của tác tử
+  doc: DDD-00
+  store: Trong `project.yaml`
+  cmp: CMP-05
+  fields:
+  - name: stage
+    type: integer
+    required: true
+    constraint: 1..8
+    description: Giai đoạn
+  - name: agentType
+    type: string
+    required: true
+    constraint: Loại tác tử do gói giai đoạn đăng ký
+    description: Loại tác tử
+  - name: model
+    type: string
+    required: true
+    constraint: "Thuộc ClaudeConnection.models, nếu không: ERR-AIC-04 khi chạy"
+    description: Mô hình
+- name: ProjectParams
+  title: Tham số dự án
+  doc: DDD-00
+  store: Trong `project.yaml`
+  cmp: CMP-05
+  fields:
+  - name: maxDataAgeDays
+    type: integer
+    required: true
+    constraint: 1..3650, mặc định 90
+    description: Số ngày tối đa của tuổi số liệu (BR-S1-05)
+  - name: viewports
+    type: list:Viewport
+    required: true
+    constraint: Ít nhất 1
+    description: Kích thước màn hình để chụp ảnh
+- name: User
+  title: Người dùng
+  doc: DDD-00
+  store: "`.sdlc/project/users.yaml`"
+  cmp: CMP-05
+  fields:
+  - name: id
+    type: string
+    required: true
+    constraint: "`^[a-z0-9-]{3,40}$`; duy nhất"
+    description: Định danh
+  - name: displayName
+    type: string
+    required: true
+    constraint: 1..100 ký tự
+    description: Tên hiển thị
+  - name: email
+    type: string
+    required: false
+    constraint: 3..254 ký tự, dạng `tên@miền`
+    description: Địa chỉ thư dùng làm tác giả commit; không có thì dùng `<id>@localhost` (CR số 10)
+  - name: uiLanguage
+    type: enum[vi, en]
+    required: true
+    constraint: Mặc định vi
+    description: Ngôn ngữ giao diện
+- name: RoleAssignment
+  title: Phân vai
+  doc: DDD-00
+  store: "`.sdlc/project/users.yaml`"
+  cmp: CMP-05
+  fields:
+  - name: userId
+    type: ref:User
+    required: true
+    description: Người dùng
+  - name: permissions
+    type: list:enum[admin, author, signer, viewer]
+    required: true
+    constraint: Ít nhất 1
+    description: Quyền hệ thống
+  - name: signRoles
+    type: list:string
+    required: false
+    constraint: Mỗi giá trị thuộc danh sách vai trò ký của dự án
+    description: Vai trò ký
+- name: Document
+  title: Tài liệu
+  doc: DDD-00
+  store: Phần đầu YAML của `docs/<LOẠI>/<tên>.<ngôn ngữ>.md`; `status` và `contentCommit` là giá trị tính
+  cmp: CMP-01
+  fields:
+  - name: docId
+    type: string
+    required: true
+    constraint: "`^[A-Z]{2,5}(-[A-Z0-9]+)*$`; duy nhất trong dự án"
+    description: Mã tài liệu, chung cho hai bản ngôn ngữ
+  - name: type
+    type: enum[BRD, SRS, TSD, DDD, UIUX, TEST, RELEASE, OPS, UG]
+    required: true
+    description: Loại
+  - name: stage
+    type: integer
+    required: true
+    constraint: 1..8
+    description: Giai đoạn
+  - name: language
+    type: enum[vi, en]
+    required: true
+    description: Ngôn ngữ
+  - name: translationOf
+    type: string
+    required: false
+    constraint: Chỉ có ở bản dịch
+    description: docId của bản gốc
+  - name: sourceHashes
+    type: object
+    required: false
+    constraint: Chỉ có ở bản dịch; khóa là định danh mục
+    description: Mã băm mục gốc tại lần dịch gần nhất (ADR-019)
+  - name: version
+    type: string
+    required: true
+    constraint: "`^[0-9]+\\.[0-9]+$`"
+    description: Phiên bản M.n
+  - name: title
+    type: string
+    required: true
+    constraint: 1..200 ký tự
+    description: Tiêu đề
+  - name: parent
+    type: string
+    required: false
+    description: docId của tài liệu cha
+  - name: status
+    type: enum[draft, awaiting_sign, signed, needs_update, retired]
+    required: true
+    constraint: Tính theo mục 4.2 của DDD-00
+    description: Trạng thái
+  - name: contentCommit
+    type: commit
+    required: true
+    constraint: Giá trị tính
+    description: Commit gần nhất chạm tới tệp nguồn của tài liệu
+- name: Section
+  title: Mục của tài liệu
+  doc: DDD-00
+  store: Giá trị tính từ tệp nguồn
+  cmp: CMP-01
+  fields:
+  - name: id
+    type: string
+    required: true
+    constraint: Đường dẫn tiêu đề đã chuẩn hóa (ví dụ `3/uc-1.1.-tao-du-an`), kể cả với mục có chỉ thị `sdlc:item`; mã của mục nằm ở `Declaration` (yêu cầu thay đổi số 12)
+    description: Định danh mục
+  - name: title
+    type: string
+    required: true
+    description: Tiêu đề
+  - name: level
+    type: integer
+    required: true
+    constraint: 1..6
+    description: Cấp tiêu đề
+  - name: lineStart
+    type: integer
+    required: true
+    description: Dòng đầu trong tệp nguồn
+  - name: lineEnd
+    type: integer
+    required: true
+    description: Dòng cuối
+  - name: hash
+    type: hash
+    required: true
+    constraint: SHA-256 của nội dung mục đã chuẩn hóa khoảng trắng
+    description: Mã băm nội dung
+  - name: translationStale
+    type: boolean
+    required: false
+    constraint: Chỉ có ở bản dịch
+    description: Mục "chưa cập nhật" (FR-PUB-07)
+- name: CodeEntry
+  title: Mã định danh
+  doc: DDD-00
+  store: Giá trị tính (chỉ mục)
+  cmp: CMP-03
+  fields:
+  - name: code
+    type: code
+    required: true
+    constraint: Duy nhất trong dự án theo từng ngôn ngữ
+    description: Mã
+  - name: type
+    type: string
+    required: true
+    constraint: "Tiền tố loại mã: BO, BRQ, FR, BR, NFR, UC, SCR, API, EVT, ERR, CHK, CMP, ADR, TSK, TC, DEF, REL, OPS, UG, CR"
+    description: Loại mã
+  - name: docId
+    type: string
+    required: true
+    description: Tài liệu khai báo
+  - name: language
+    type: enum[vi, en]
+    required: true
+    description: Ngôn ngữ của bản khai báo
+  - name: sectionId
+    type: string
+    required: true
+    description: Mục khai báo
+  - name: line
+    type: integer
+    required: true
+    description: Dòng khai báo
+  - name: status
+    type: enum[active, not_applicable]
+    required: true
+    description: Hiệu lực
+  - name: reason
+    type: string
+    required: false
+    constraint: Bắt buộc khi status là not_applicable
+    description: Lý do không áp dụng
+  - name: phase
+    type: integer
+    required: false
+    constraint: 0..4; đọc từ cột "Pha" của dòng khai báo
+    description: Pha
+- name: Link
+  title: Liên kết
+  doc: DDD-00
+  store: Giá trị tính (chỉ mục)
+  cmp: CMP-03
+  fields:
+  - name: from
+    type: code
+    required: true
+    description: Mã ở dòng hoặc khối khai báo
+  - name: to
+    type: code
+    required: true
+    description: Mã được tham chiếu
+  - name: docId
+    type: string
+    required: true
+    description: Tài liệu khai báo liên kết
+  - name: line
+    type: integer
+    required: true
+    description: Dòng
+- name: Violation
+  title: Vi phạm
+  doc: DDD-00
+  store: Trong TraceReport và CheckResult
+  cmp: CMP-03
+  note: "Thứ tự sắp: check, docId, line, code."
+  fields:
+  - name: kind
+    type: enum[bad_format, duplicate, dangling, orphan, rule]
+    required: true
+    constraint: 4 giá trị đầu theo FR-TRC-02; rule dùng cho CHK
+    description: Loại vi phạm
+  - name: check
+    type: string
+    required: false
+    constraint: Mã CHK khi sinh từ một CHK
+    description: Mã kiểm tra
+  - name: code
+    type: string
+    required: false
+    description: Mã liên quan
+  - name: docId
+    type: string
+    required: false
+    description: Tài liệu
+  - name: sectionId
+    type: string
+    required: false
+    description: Mục
+  - name: line
+    type: integer
+    required: false
+    description: Dòng trong tệp nguồn
+  - name: message
+    type: string
+    required: true
+    description: Mô tả theo cột "Nội dung một vi phạm" của CHK
+- name: CoverageRow
+  title: Tỷ lệ phủ của một cặp tầng
+  doc: DDD-00
+  store: Trong TraceReport
+  cmp: CMP-03
+  fields:
+  - name: upper
+    type: string
+    required: true
+    description: Tầng trên
+  - name: lower
+    type: string
+    required: true
+    description: Tầng dưới
+  - name: total
+    type: integer
+    required: true
+    constraint: Số mã còn hiệu lực ở tầng trên (B)
+    description: B của BR-COR-21
+  - name: covered
+    type: integer
+    required: true
+    constraint: Nhỏ hơn hoặc bằng total (A)
+    description: A của BR-COR-21
+  - name: percent
+    type: decimal
+    required: false
+    constraint: Cắt bỏ tới 1 chữ số thập phân; trống khi total bằng 0
+    description: Tỷ lệ phủ
+- name: TraceReport
+  title: Kết quả kiểm tra truy vết
+  doc: DDD-00
+  store: Giá trị tính; đầu ra của API-03
+  cmp: CMP-03
+  fields:
+  - name: commit
+    type: commit
+    required: true
+    description: Commit được kiểm
+  - name: violations
+    type: list:Violation
+    required: true
+    description: Danh sách vi phạm
+  - name: coverage
+    type: list:CoverageRow
+    required: true
+    description: Tỷ lệ phủ từng cặp tầng
+- name: Submission
+  title: Lần nộp
+  doc: DDD-00
+  store: "`.sdlc/gates/G<n>/submissions/<seq>.yaml`"
+  cmp: CMP-04
+  note: Không sửa sau khi ghi.
+  fields:
+  - name: gate
+    type: integer
+    required: true
+    constraint: 1..8
+    description: Cổng
+  - name: seq
+    type: integer
+    required: true
+    constraint: Tăng dần theo cổng, bắt đầu từ 1
+    description: Số thứ tự
+  - name: commit
+    type: commit
+    required: true
+    description: Commit được kiểm
+  - name: submittedBy
+    type: ref:User
+    required: true
+    description: Người nộp
+  - name: submittedAt
+    type: datetime
+    required: true
+    description: Thời điểm
+  - name: documents
+    type: list:SubmittedDoc
+    required: true
+    constraint: Ít nhất 1
+    description: Tài liệu được nộp
+  - name: result
+    type: enum[pass, fail]
+    required: true
+    constraint: fail khi có CHK loại Chặn không đạt
+    description: Kết quả tổng
+  - name: checks
+    type: list:CheckResult
+    required: true
+    description: Kết quả từng CHK
+  - name: crCodes
+    type: list:string
+    required: false
+    description: Các CR Đã duyệt mà lần nộp này thực hiện
+- name: SubmittedDoc
+  title: Tài liệu trong lần nộp
+  doc: DDD-00
+  store: Trong Submission và Signoff
+  cmp: CMP-04
+  fields:
+  - name: docId
+    type: string
+    required: true
+    description: Tài liệu
+  - name: version
+    type: string
+    required: true
+    description: Phiên bản được nộp
+  - name: previousVersion
+    type: string
+    required: false
+    description: Phiên bản Đã ký trước đó
+- name: CheckResult
+  title: Kết quả CHK
+  doc: DDD-00
+  store: Trong Submission
+  cmp: CMP-04
+  fields:
+  - name: check
+    type: string
+    required: true
+    constraint: "`^CHK-[A-Z0-9]+-[0-9]{2}$` hoặc mã CHK của gói miền"
+    description: Mã CHK
+  - name: kind
+    type: enum[block, flag, stat]
+    required: true
+    description: Loại
+  - name: outcome
+    type: enum[pass, fail, stat]
+    required: true
+    description: Kết quả
+  - name: value
+    type: string
+    required: false
+    constraint: Chỉ với loại stat
+    description: Giá trị thống kê
+  - name: violations
+    type: list:Violation
+    required: true
+    constraint: Rỗng khi pass
+    description: Danh sách vi phạm
+- name: Review
+  title: Kết quả review của lần nộp
+  doc: DDD-00
+  store: "`.sdlc/gates/G<n>/submissions/<seq>.review.yaml`"
+  cmp: CMP-04
+  note: Tệp riêng để chạy lại review mà không đổi tệp lần nộp.
+  fields:
+  - name: runId
+    type: ref:AgentRun
+    required: true
+    description: Lần chạy tác tử review
+  - name: flags
+    type: list:Flag
+    required: true
+    constraint: Có thể rỗng
+    description: Điểm gắn cờ
+- name: Flag
+  title: Điểm gắn cờ
+  doc: DDD-00
+  store: Trong Review; cách xử lý ghi ở `<seq>.resolutions.yaml`
+  cmp: CMP-04
+  fields:
+  - name: id
+    type: integer
+    required: true
+    constraint: Tăng dần trong lần nộp
+    description: Số thứ tự
+  - name: check
+    type: string
+    required: true
+    constraint: Mã một CHK loại Gắn cờ
+    description: CHK liên quan
+  - name: docId
+    type: string
+    required: true
+    description: Tài liệu
+  - name: sectionId
+    type: string
+    required: false
+    description: Mục
+  - name: line
+    type: integer
+    required: false
+    description: Dòng
+  - name: content
+    type: text
+    required: true
+    constraint: 1..2.000 ký tự
+    description: Nội dung
+  - name: resolution
+    type: enum[fixed, accepted, not_applicable]
+    required: false
+    constraint: Bắt buộc trước khi duyệt
+    description: Cách xử lý
+  - name: resolvedBy
+    type: ref:User
+    required: false
+    description: Người xử lý
+- name: Signoff
+  title: Hồ sơ ký
+  doc: DDD-00
+  store: "`.sdlc/signoffs/G<n>/<seq>-<vai trò ký>.yaml`"
+  cmp: CMP-04
+  note: Không sửa, không xóa. Hiệu lực là giá trị tính.
+  fields:
+  - name: gate
+    type: integer
+    required: true
+    constraint: 1..8
+    description: Cổng
+  - name: submissionSeq
+    type: integer
+    required: true
+    description: Lần nộp
+  - name: signer
+    type: ref:User
+    required: true
+    description: Người ký
+  - name: signRole
+    type: string
+    required: true
+    constraint: Đúng một vai trò ký (BR-COR-26)
+    description: Vai trò ký
+  - name: signedAt
+    type: datetime
+    required: true
+    description: Thời điểm
+  - name: commit
+    type: commit
+    required: true
+    constraint: Bằng Submission.commit
+    description: Mã commit của tài liệu
+  - name: documents
+    type: list:SubmittedDoc
+    required: true
+    description: Tài liệu và phiên bản
+  - name: checks
+    type: list:CheckResult
+    required: true
+    description: Kết quả từng CHK tại lần nộp
+  - name: flags
+    type: list:Flag
+    required: true
+    constraint: Mọi phần tử có resolution
+    description: Điểm gắn cờ và cách xử lý
+  - name: authorIsSigner
+    type: boolean
+    required: true
+    description: Cờ "người soạn và người ký là một" (FR-GAT-12)
+  - name: note
+    type: text
+    required: false
+    constraint: Tối đa 2.000 ký tự
+    description: Ghi chú của người ký
+- name: SignoffView
+  title: Hồ sơ ký kèm hiệu lực
+  doc: DDD-00
+  store: Giá trị tính
+  cmp: CMP-04
+  note: Mọi thuộc tính của Signoff, thêm validity (allOf trong openapi.yaml)
+  fields:
+  - name: validity
+    type: enum[valid, invalid, superseded]
+    required: true
+    description: Hiệu lực tính trên đầu nhánh (mục 4.4 của DDD-00; FR-GAT-14, FR-GAT-16)
+  schema:
+    allOf:
+    - $ref: "#/components/schemas/Signoff"
+    - type: object
+      properties:
+        validity:
+          type: string
+          enum:
+          - valid
+          - invalid
+          - superseded
+          description: Hiệu lực tính trên đầu nhánh (mục 4.4 của DDD-00; FR-GAT-14, FR-GAT-16)
+      required:
+      - validity
+- name: ReturnRecord
+  title: Bản ghi trả lại
+  doc: DDD-00
+  store: "`.sdlc/gates/G<n>/returns/<seq>.yaml`"
+  cmp: CMP-04
+  fields:
+  - name: gate
+    type: integer
+    required: true
+    description: Cổng
+  - name: submissionSeq
+    type: integer
+    required: true
+    description: Lần nộp
+  - name: by
+    type: ref:User
+    required: true
+    description: Người trả lại
+  - name: signRole
+    type: string
+    required: true
+    description: Vai trò ký
+  - name: at
+    type: datetime
+    required: true
+    description: Thời điểm
+  - name: reason
+    type: text
+    required: true
+    constraint: 10..2.000 ký tự
+    description: Lý do
+- name: GateState
+  title: Trạng thái cổng
+  doc: DDD-00
+  store: Giá trị tính
+  cmp: CMP-04
+  fields:
+  - name: gate
+    type: integer
+    required: true
+    constraint: 1..8
+    description: Cổng
+  - name: status
+    type: enum[not_open, drafting, check_failed, awaiting_sign, signed, reopened]
+    required: true
+    constraint: Tính theo mục 4.3 của DDD-00
+    description: Trạng thái
+  - name: lastSubmission
+    type: integer
+    required: false
+    description: Lần nộp gần nhất
+  - name: missingSignRoles
+    type: list:string
+    required: false
+    description: Vai trò ký còn thiếu
+  - name: reopenedBy
+    type: list:string
+    required: false
+    description: Mã các CR làm cổng mở lại
+  - name: part
+    type: enum[whole, design, execution]
+    required: true
+    constraint: Cổng 6 có hai phần mở riêng (BR-COR-25)
+    description: Phần của giai đoạn đang mở
+- name: Cr
+  title: Yêu cầu thay đổi
+  doc: DDD-00
+  store: "`.sdlc/cr/CR-<nn>.yaml`"
+  cmp: CMP-10
+  note: Trạng thái là giá trị tính.
+  fields:
+  - name: code
+    type: string
+    required: true
+    constraint: "`^CR-[0-9]{2,}$`"
+    description: Mã CR
+  - name: title
+    type: string
+    required: true
+    constraint: 1..150 ký tự
+    description: Tiêu đề
+  - name: description
+    type: text
+    required: true
+    constraint: 10..5.000 ký tự
+    description: Mô tả thay đổi
+  - name: changedCodes
+    type: list:code
+    required: true
+    constraint: Ít nhất 1; mã tồn tại và còn hiệu lực
+    description: Mã bị thay đổi
+  - name: createdBy
+    type: ref:User
+    required: true
+    description: Người tạo
+  - name: createdAt
+    type: datetime
+    required: true
+    description: Thời điểm tạo
+  - name: impact
+    type: list:ImpactLine
+    required: true
+    description: Danh sách tác động
+  - name: systemImpact
+    type: list:ImpactLine
+    required: true
+    constraint: Không sửa sau khi tạo
+    description: Danh sách do hệ thống lập trước khi người dùng sửa tay (BR-COR-24)
+  - name: decision
+    type: CrDecision
+    required: false
+    description: Quyết định
+  - name: status
+    type: enum[new, approved, in_progress, closed, rejected]
+    required: true
+    constraint: Giá trị tính
+    description: Trạng thái
+- name: ImpactLine
+  title: Dòng tác động
+  doc: DDD-00
+  store: Trong Cr
+  cmp: CMP-10
+  fields:
+  - name: stage
+    type: integer
+    required: true
+    constraint: 1..8
+    description: Giai đoạn
+  - name: docId
+    type: string
+    required: true
+    description: Tài liệu
+  - name: sectionId
+    type: string
+    required: false
+    description: Mục
+  - name: code
+    type: string
+    required: false
+    description: Mã
+  - name: gate
+    type: integer
+    required: true
+    constraint: 1..8
+    description: Cổng
+  - name: source
+    type: enum[system, manual_add, manual_remove]
+    required: true
+    description: Nguồn
+  - name: reason
+    type: string
+    required: false
+    constraint: 5..500 ký tự; bắt buộc khi source khác system
+    description: Lý do sửa tay
+- name: CrDecision
+  title: Quyết định CR
+  doc: DDD-00
+  store: Trong Cr
+  cmp: CMP-10
+  fields:
+  - name: by
+    type: ref:User
+    required: true
+    description: Người duyệt
+  - name: at
+    type: datetime
+    required: true
+    description: Thời điểm
+  - name: approved
+    type: boolean
+    required: true
+    description: Duyệt hay từ chối
+  - name: reason
+    type: text
+    required: false
+    constraint: 10..2.000 ký tự; bắt buộc khi từ chối
+    description: Lý do từ chối
+  - name: reopenedGates
+    type: list:integer
+    required: false
+    description: Các cổng chuyển sang Mở lại
+- name: AgentRun
+  title: Lần chạy tác tử
+  doc: DDD-00
+  store: "`.sdlc/runs/<năm>/<runId>.yaml`"
+  cmp: CMP-06
+  note: Không lưu nội dung hội thoại.
+  fields:
+  - name: runId
+    type: string
+    required: true
+    constraint: "`^R[0-9]{8}-[0-9]{6}-[a-z0-9]{4}$`"
+    description: Mã lần chạy
+  - name: stage
+    type: integer
+    required: true
+    constraint: 1..8
+    description: Giai đoạn
+  - name: agentType
+    type: string
+    required: true
+    constraint: compose, review, translate hoặc loại riêng của gói giai đoạn
+    description: Loại tác tử
+  - name: model
+    type: string
+    required: true
+    description: Mô hình
+  - name: connectionMode
+    type: enum[subscription, api_key]
+    required: true
+    description: Cách kết nối
+  - name: startedBy
+    type: ref:User
+    required: true
+    description: Người chạy
+  - name: startedAt
+    type: datetime
+    required: true
+    description: Bắt đầu
+  - name: endedAt
+    type: datetime
+    required: false
+    description: Kết thúc
+  - name: inputTokens
+    type: integer
+    required: false
+    description: Token vào
+  - name: outputTokens
+    type: integer
+    required: false
+    description: Token ra
+  - name: cost
+    type: decimal
+    required: false
+    constraint: Chỉ với api_key và mô hình có đơn giá (BR-COR-22)
+    description: Chi phí
+  - name: costNote
+    type: enum[priced, no_price, subscription]
+    required: false
+    description: Ghi chú chi phí
+  - name: outcome
+    type: enum[running, completed, stopped, error]
+    required: true
+    description: Kết quả
+  - name: errorCode
+    type: string
+    required: false
+    description: Mã ERR khi lỗi
+  - name: target
+    type: string
+    required: false
+    description: Tài liệu, mục, CMP hoặc TSK mà lần chạy nhắm tới
+  - name: units
+    type: list:RunUnit
+    required: true
+    description: Các đơn vị đã xử lý
+- name: RunUnit
+  title: Đơn vị của lần chạy
+  doc: DDD-00
+  store: Trong AgentRun
+  cmp: CMP-06
+  fields:
+  - name: name
+    type: string
+    required: true
+    description: "Tên đơn vị: mục, CMP, tài liệu"
+  - name: status
+    type: enum[committed, rejected]
+    required: true
+    description: Được commit hay bị loại
+  - name: commit
+    type: commit
+    required: false
+    constraint: Có khi committed
+    description: Commit trên nhánh chính
+  - name: files
+    type: list:path
+    required: true
+    description: Tệp đã ghi
+  - name: rejectReason
+    type: string
+    required: false
+    description: Mã ERR khi bị loại
+  - name: rejectDetail
+    type: string
+    required: false
+    description: Chi tiết khi bị loại (tệp, lý do), để người dùng biết sửa ở đâu
+- name: RunEvent
+  title: Sự kiện tiến độ
+  doc: DDD-00
+  store: Không lưu; đẩy qua SSE
+  cmp: CMP-06
+  fields:
+  - name: runId
+    type: string
+    required: true
+    description: Lần chạy
+  - name: seq
+    type: integer
+    required: true
+    constraint: Tăng dần
+    description: Số thứ tự
+  - name: at
+    type: datetime
+    required: true
+    description: Thời điểm
+  - name: kind
+    type: enum[step, file_written, unit_committed, unit_rejected, usage, stalled, ended]
+    required: true
+    constraint: stalled khi 10 phút không có diễn biến
+    description: Loại
+  - name: message
+    type: string
+    required: false
+    description: Mô tả bước hiện tại
+- name: AuditRecord
+  title: Bản ghi lưu vết
+  doc: DDD-00
+  store: "`.sdlc/audit/<năm>-<tháng>.jsonl`; với kết nối Claude: `<thư mục dữ liệu>/logs/audit.jsonl`"
+  cmp: CMP-14
+  note: Chỉ ghi thêm.
+  fields:
+  - name: at
+    type: datetime
+    required: true
+    description: Thời điểm
+  - name: userId
+    type: string
+    required: true
+    description: Người thao tác
+  - name: action
+    type: enum[sign, return, cr_approve, cr_reject, project_config, roles, connection]
+    required: true
+    constraint: Danh sách của NFR-15
+    description: Thao tác
+  - name: target
+    type: string
+    required: true
+    description: "Đối tượng: cổng, CR, trường cấu hình"
+  - name: result
+    type: enum[ok, denied]
+    required: true
+    description: "Kết quả: thực hiện xong hoặc bị từ chối quyền"
+  - name: baseCommit
+    type: commit
+    required: false
+    description: Commit đầu nhánh trước thao tác
+  - name: oldValue
+    type: string
+    required: false
+    constraint: Bí mật thay bằng 4 ký tự cuối
+    description: Giá trị cũ
+  - name: newValue
+    type: string
+    required: false
+    constraint: Bí mật thay bằng 4 ký tự cuối
+    description: Giá trị mới
+- name: ExportFile
+  title: Bản xuất
+  doc: DDD-00
+  store: "`<thư mục dữ liệu>/exports/`; không vào repo"
+  cmp: CMP-08
+  fields:
+  - name: id
+    type: string
+    required: true
+    description: Mã bản xuất
+  - name: docId
+    type: string
+    required: false
+    constraint: Trống với ma trận truy vết
+    description: Tài liệu
+  - name: language
+    type: enum[vi, en]
+    required: true
+    description: Ngôn ngữ
+  - name: format
+    type: enum[docx, xlsx, html, zip]
+    required: true
+    description: Định dạng
+  - name: commit
+    type: commit
+    required: true
+    description: Commit nguồn
+  - name: version
+    type: string
+    required: false
+    description: Phiên bản tài liệu
+  - name: draft
+    type: boolean
+    required: true
+    constraint: true khi tài liệu chưa ở Đã ký
+    description: Có nhãn "Bản nháp"
+  - name: fileName
+    type: string
+    required: true
+    description: Tên tệp
+- name: DomainPackInfo
+  title: Gói miền
+  doc: DDD-00
+  store: "`packs/<tên>/pack.yaml` trong bản cài đặt"
+  cmp: CMP-09
+  fields:
+  - name: name
+    type: string
+    required: true
+    description: Tên gói
+  - name: version
+    type: string
+    required: true
+    description: Phiên bản
+  - name: documentTypes
+    type: list:string
+    required: true
+    description: Loại tài liệu có template
+  - name: formats
+    type: list:string
+    required: true
+    description: Định dạng xuất có template
+  - name: glossaryCount
+    type: integer
+    required: true
+    description: Số thuật ngữ
+  - name: vagueWordCount
+    type: integer
+    required: true
+    description: Số từ mơ hồ
+  - name: extraChecks
+    type: list:string
+    required: true
+    description: Mã CHK bổ sung
+  - name: title
+    type: object
+    required: false
+    description: Tên hiển thị theo ngôn ngữ (yêu cầu thay đổi số 13, SCR-21)
+    schema:
+      type: object
+      properties:
+        vi:
+          type: string
+        en:
+          type: string
+  - name: languages
+    type: list:enum[vi, en]
+    required: false
+    description: Ngôn ngữ của template (yêu cầu thay đổi số 13, SCR-21)
+  - name: source
+    type: string
+    required: false
+    description: Thư mục gói, tương đối với bản cài đặt, ví dụ packs/default (yêu cầu thay đổi số 13, SCR-21)
+  - name: templates
+    type: list:object
+    required: false
+    description: Template tài liệu của gói (yêu cầu thay đổi số 13, SCR-21)
+    schema:
+      type: array
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+          type:
+            type: string
+          language:
+            type: string
+        required:
+        - id
+        - type
+        - language
+  - name: vagueWords
+    type: list:object
+    required: false
+    description: Danh mục từ mơ hồ kèm gợi ý viết lại (yêu cầu thay đổi số 13, SCR-21)
+    schema:
+      type: array
+      items:
+        type: object
+        properties:
+          language:
+            type: string
+          word:
+            type: string
+          hint:
+            type: string
+        required:
+        - language
+        - word
+- name: GlossaryTerm
+  title: Thuật ngữ
+  doc: DDD-00
+  store: "`packs/<tên>/glossary.yaml`"
+  cmp: CMP-09
+  fields:
+  - name: vi
+    type: string
+    required: true
+    description: Thuật ngữ tiếng Việt
+  - name: en
+    type: string
+    required: true
+    description: Thuật ngữ tiếng Anh
+  - name: avoid
+    type: list:string
+    required: false
+    description: Từ đồng nghĩa không dùng (CHK-COR-10)
+- name: EvalRun
+  title: Lần chạy bộ đề
+  doc: DDD-00
+  store: "`<đường dẫn bộ đề>/results/<runId>.yaml`"
+  cmp: CMP-12
+  fields:
+  - name: runId
+    type: string
+    required: true
+    description: Mã lần chạy
+  - name: at
+    type: datetime
+    required: true
+    description: Thời điểm
+  - name: suiteVersion
+    type: string
+    required: true
+    description: Phiên bản bộ đề
+  - name: appVersion
+    type: string
+    required: true
+    description: Phiên bản SDLC Studio chạy bộ đề (FR-EVL-03; yêu cầu thay đổi số 12)
+  - name: skillVersions
+    type: object
+    required: true
+    constraint: Khóa là tên skill
+    description: Phiên bản skill
+  - name: model
+    type: string
+    required: false
+    constraint: Trống khi chỉ chạy phần tất định
+    description: Mô hình
+  - name: stages
+    type: list:EvalStageResult
+    required: true
+    description: Kết quả theo giai đoạn
+- name: EvalStageResult
+  title: Kết quả bộ đề của một giai đoạn
+  doc: DDD-00
+  store: Trong EvalRun
+  cmp: CMP-12
+  fields:
+  - name: stage
+    type: integer
+    required: true
+    constraint: 0..8; 0 là lõi
+    description: Giai đoạn
+  - name: seededTotal
+    type: integer
+    required: true
+    description: Số lỗi cài sẵn
+  - name: seededFound
+    type: integer
+    required: true
+    description: Số lỗi được phát hiện
+  - name: detectionPercent
+    type: decimal
+    required: false
+    constraint: Cắt bỏ tới 1 chữ số thập phân
+    description: Tỷ lệ phát hiện
+  - name: impactExpected
+    type: integer
+    required: false
+    constraint: F của BR-COR-24
+    description: Số dòng tác động trong đáp án
+  - name: impactMatched
+    type: integer
+    required: false
+    constraint: E của BR-COR-24
+    description: Số dòng trùng đáp án
+  - name: impactPercent
+    type: decimal
+    required: false
+    description: Tỷ lệ theo BR-COR-24
+  - name: extraLines
+    type: integer
+    required: false
+    description: Số dòng thừa
+  - name: note
+    type: string
+    required: false
+    description: Ghi chú, ví dụ giai đoạn chưa chấm được theo cổng hoặc cổng tác động khác đáp án
+- name: Viewport
+  title: Kích thước màn hình
+  doc: DDD-00
+  store: Trong `project.yaml`
+  cmp: CMP-05
+  fields:
+  - name: name
+    type: string
+    required: true
+    constraint: Duy nhất
+    description: Tên
+  - name: width
+    type: integer
+    required: true
+    constraint: 320..3840
+    description: Chiều rộng, điểm ảnh
+  - name: height
+    type: integer
+    required: true
+    constraint: 320..3840
+    description: Chiều cao, điểm ảnh
+- name: ProjectSummary
+  title: Dòng danh sách dự án
+  doc: DDD-00
+  store: Giá trị tính
+  cmp: CMP-05
+  fields:
+  - name: code
+    type: string
+    required: true
+    description: Mã
+  - name: name
+    type: string
+    required: true
+    description: Tên
+  - name: activeStage
+    type: integer
+    required: true
+    constraint: Giai đoạn có số nhỏ nhất mà cổng chưa Đã ký
+    description: Giai đoạn đang làm
+  - name: gateStatus
+    type: string
+    required: true
+    constraint: Như GateState.status
+    description: Trạng thái cổng của giai đoạn đó
+- name: ProjectOverview
+  title: Tổng quan dự án
+  doc: DDD-00
+  store: Giá trị tính
+  cmp: CMP-11
+  fields:
+  - name: project
+    type: Project
+    required: true
+    description: Dự án
+  - name: gates
+    type: list:GateState
+    required: true
+    constraint: 8 phần tử
+    description: Trạng thái 8 cổng
+  - name: coverage
+    type: list:CoverageRow
+    required: true
+    description: Tỷ lệ truy vết từng cặp tầng
+  - name: crNew
+    type: integer
+    required: true
+    description: Số CR ở Mới
+  - name: crApproved
+    type: integer
+    required: true
+    description: Số CR ở Đã duyệt
+  - name: crInProgress
+    type: integer
+    required: true
+    description: Số CR ở Đang thực hiện
+- name: StageWorkspace
+  title: Không gian làm việc của giai đoạn
+  doc: DDD-00
+  store: Giá trị tính
+  cmp: CMP-04
+  fields:
+  - name: stage
+    type: integer
+    required: true
+    description: Giai đoạn
+  - name: gate
+    type: GateState
+    required: true
+    description: Trạng thái cổng
+  - name: inputs
+    type: list:Document
+    required: true
+    description: Tài liệu Đã ký làm đầu vào
+  - name: documents
+    type: list:Document
+    required: true
+    description: Tài liệu của giai đoạn
+  - name: agentTypes
+    type: list:string
+    required: true
+    description: Loại tác tử chạy được
+  - name: activeRun
+    type: AgentRun
+    required: false
+    description: Lần chạy đang chạy
+- name: DocumentView
+  title: Tài liệu để hiển thị
+  doc: DDD-00
+  store: Giá trị tính
+  cmp: CMP-01
+  fields:
+  - name: document
+    type: Document
+    required: true
+    description: Siêu dữ liệu
+  - name: sections
+    type: list:Section
+    required: true
+    description: Mục lục
+  - name: blob
+    type: hash
+    required: true
+    constraint: Mã băm của tệp tại lúc đọc; gửi lại khi lưu
+    description: Dấu phiên bản để phát hiện ERR-DOC-02
+  - name: violationCounts
+    type: object
+    required: true
+    constraint: Khóa là Violation.kind
+    description: Số vi phạm truy vết theo loại
+  - name: openItems
+    type: list:integer
+    required: true
+    description: Số của các điểm mở trong tài liệu
+  - name: source
+    type: string
+    required: true
+    constraint: Nguyên văn tệp nguồn tại lúc đọc, kể cả phần đầu YAML; dòng đếm từ 1 như Section.lineStart
+    description: Nội dung Markdown để giao diện dựng và soạn mục (yêu cầu thay đổi số 12)
+- name: CodeNeighbors
+  title: Mã và các mã nối với nó
+  doc: DDD-00
+  store: Giá trị tính
+  cmp: CMP-03
+  fields:
+  - name: entry
+    type: CodeEntry
+    required: true
+    description: Mã đang tra
+  - name: upper
+    type: list:CodeEntry
+    required: true
+    description: Mã ở tầng trên
+  - name: lower
+    type: list:CodeEntry
+    required: true
+    description: Mã ở tầng dưới
+- name: IdeaBrief
+  title: Phiếu ý tưởng
+  doc: DDD-01
+  store: "`docs/BRD/_data/idea.yaml`"
+  cmp: CMP-21
+  fields:
+  - name: problem
+    type: text
+    required: true
+    constraint: 10..5.000 ký tự
+    description: Vấn đề
+  - name: users
+    type: text
+    required: true
+    constraint: 10..5.000 ký tự
+    description: Người dùng dự kiến
+  - name: outcome
+    type: text
+    required: true
+    constraint: 10..5.000 ký tự
+    description: Kết quả mong muốn
+  - name: constraints
+    type: text
+    required: true
+    constraint: 10..5.000 ký tự
+    description: Ràng buộc đã biết
+  - name: attachments
+    type: list:path
+    required: false
+    constraint: Mỗi tệp tối đa 20 MB; định dạng pdf, docx, md, txt, png, jpg
+    description: Tài liệu tham khảo, lưu ở `docs/BRD/_data/attachments/`
+- name: ClarifyQuestion
+  title: Câu hỏi làm rõ
+  doc: DDD-01
+  store: "`docs/BRD/_data/questions.yaml`"
+  cmp: CMP-21
+  fields:
+  - name: id
+    type: integer
+    required: true
+    constraint: Tăng dần
+    description: Số thứ tự
+  - name: content
+    type: text
+    required: true
+    description: Nội dung câu hỏi
+  - name: status
+    type: enum[unanswered, answered, undecided]
+    required: true
+    description: Trạng thái
+  - name: answer
+    type: text
+    required: false
+    constraint: Bắt buộc khi answered
+    description: Câu trả lời
+  - name: openItem
+    type: integer
+    required: false
+    constraint: Có khi undecided
+    description: Số điểm mở liên quan
+- name: Source
+  title: Nguồn
+  doc: DDD-01
+  store: "`docs/BRD/_data/sources.yaml`"
+  cmp: CMP-21
+  fields:
+  - name: no
+    type: integer
+    required: true
+    constraint: Duy nhất trong báo cáo, không tái sử dụng
+    description: Số thứ tự
+  - name: kind
+    type: enum[url, upload, owner]
+    required: true
+    description: Loại
+  - name: ref
+    type: string
+    required: true
+    constraint: "Với url: bắt đầu bằng http hoặc https"
+    description: Đường dẫn hoặc tên tài liệu
+  - name: status
+    type: enum[used, unused]
+    required: true
+    constraint: Mặc định used
+    description: Trạng thái
+- name: LinkCheck
+  title: Kết quả kiểm tra đường dẫn
+  doc: DDD-01
+  store: "`.sdlc/stages/S1/collected/link-check.yaml` (kết quả thu thập của cổng 1)"
+  cmp: CMP-21
+  note: Đầu ra của API-06.
+  fields:
+  - name: sourceNo
+    type: integer
+    required: true
+    description: Nguồn
+  - name: checkedAt
+    type: datetime
+    required: true
+    description: Thời điểm kiểm tra
+  - name: finalStatus
+    type: integer
+    required: false
+    constraint: Trống khi quá thời gian chờ
+    description: Mã phản hồi cuối cùng
+  - name: passed
+    type: boolean
+    required: true
+    constraint: true khi finalStatus từ 200 đến 299
+    description: Đạt hay không
+- name: DataPoint
+  title: Số liệu
+  doc: DDD-01
+  store: "`docs/BRD/_data/data-points.yaml`; trong văn bản tham chiếu bằng `[[SL-n]]`"
+  cmp: CMP-21
+  fields:
+  - name: id
+    type: integer
+    required: true
+    constraint: Duy nhất
+    description: Số thứ tự
+  - name: value
+    type: string
+    required: true
+    description: Giá trị
+  - name: unit
+    type: string
+    required: false
+    description: Đơn vị
+  - name: sourceNo
+    type: integer
+    required: true
+    constraint: Nguồn tồn tại
+    description: Nguồn
+  - name: retrievedOn
+    type: date
+    required: true
+    constraint: Không sau ngày hiện tại
+    description: Ngày lấy số liệu
+  - name: excerpt
+    type: string
+    required: true
+    constraint: 1..500 ký tự
+    description: Đoạn trích của nguồn có chứa số liệu
+  - name: needsFix
+    type: boolean
+    required: true
+    constraint: true khi nguồn chuyển sang unused
+    description: Trạng thái "cần sửa"
+- name: Claim
+  title: Nhận định
+  doc: DDD-01
+  store: "`docs/BRD/_data/claims.yaml`; trong văn bản tham chiếu bằng `[[ND-n]]`"
+  cmp: CMP-21
+  fields:
+  - name: id
+    type: integer
+    required: true
+    constraint: Duy nhất
+    description: Số thứ tự
+  - name: content
+    type: text
+    required: true
+    description: Nội dung
+  - name: kind
+    type: enum[derived, unverified]
+    required: true
+    description: Suy từ nguồn hoặc chưa kiểm chứng
+  - name: sourceNos
+    type: list:integer
+    required: false
+    constraint: Ít nhất 1 khi kind là derived
+    description: Các nguồn căn cứ
+  - name: needsFix
+    type: boolean
+    required: true
+    description: Trạng thái "cần sửa"
+- name: OpenItem
+  title: Điểm mở
+  doc: DDD-01
+  store: "`docs/BRD/_data/open-items.yaml`"
+  cmp: CMP-21
+  note: Lõi đọc tệp cùng tên ở thư mục của từng loại tài liệu cho CHK-COR-07, CHK-COR-11.
+  fields:
+  - name: no
+    type: integer
+    required: true
+    constraint: Không tái sử dụng
+    description: Số
+  - name: content
+    type: text
+    required: true
+    description: Nội dung
+  - name: options
+    type: list:string
+    required: true
+    constraint: Ít nhất 2
+    description: Phương án
+  - name: recommendation
+    type: string
+    required: false
+    description: Khuyến nghị
+  - name: blocking
+    type: enum[blocks_srs, before_milestone, none]
+    required: true
+    description: Mức chặn
+  - name: decision
+    type: string
+    required: false
+    description: Phương án được chọn
+  - name: decidedOn
+    type: date
+    required: false
+    description: Ngày quyết định
+  - name: history
+    type: list:string
+    required: false
+    description: Quyết định trước đó
+- name: BrdReviewLine
+  title: Dòng đánh giá BRD
+  doc: DDD-02
+  store: "`docs/SRS/_data/brd-review.yaml`"
+  cmp: CMP-22
+  fields:
+  - name: id
+    type: integer
+    required: true
+    description: Số thứ tự
+  - name: kind
+    type: enum[missing_info, conflict, question]
+    required: true
+    description: Loại
+  - name: brqCodes
+    type: list:code
+    required: true
+    constraint: Ít nhất 1 BRQ
+    description: BRQ liên quan
+  - name: content
+    type: text
+    required: true
+    description: Nội dung
+  - name: status
+    type: enum[new, answered, open_item, cr]
+    required: true
+    description: Trạng thái
+  - name: answer
+    type: text
+    required: false
+    description: Câu trả lời
+  - name: crCode
+    type: string
+    required: false
+    constraint: Có khi status là cr
+    description: CR liên quan
+- name: FunctionItem
+  title: Chức năng
+  doc: DDD-02
+  store: "`docs/SRS/_data/functions.yaml`"
+  cmp: CMP-22
+  fields:
+  - name: no
+    type: integer
+    required: true
+    constraint: Duy nhất
+    description: Số thứ tự
+  - name: name
+    type: string
+    required: true
+    constraint: 1..150 ký tự
+    description: Tên
+  - name: phase
+    type: integer
+    required: true
+    constraint: Thuộc bảng phạm vi theo pha
+    description: Pha
+  - name: note
+    type: string
+    required: false
+    description: Ghi chú
+- name: FunctionListApproval
+  title: Duyệt danh sách chức năng
+  doc: DDD-02
+  store: "`.sdlc/stages/S2/function-approval.yaml`"
+  cmp: CMP-22
+  fields:
+  - name: approvedBy
+    type: ref:User
+    required: true
+    description: Người duyệt
+  - name: approvedAt
+    type: datetime
+    required: true
+    description: Thời điểm
+  - name: listHash
+    type: hash
+    required: true
+    constraint: Mã băm của `functions.yaml` lúc duyệt; khác thì coi là chưa duyệt
+    description: Dấu nội dung đã duyệt
+- name: NumericExample
+  title: Ví dụ số
+  doc: DDD-02
+  store: Khối `sdlc-example` trong ô "Kết quả, ghi chú" của bảng BR, hoặc `docs/SRS/_data/examples.yaml`
+  cmp: CMP-22
+  note: Theo BR-S2-21.
+  fields:
+  - name: br
+    type: code
+    required: true
+    constraint: BR tồn tại
+    description: Quy tắc
+  - name: expression
+    type: string
+    required: true
+    constraint: Chỉ gồm số, tên biến, + - * / và ngoặc
+    description: Biểu thức
+  - name: variables
+    type: object
+    required: true
+    constraint: Mỗi biến một số thập phân
+    description: Giá trị biến
+    schema:
+      type: object
+      additionalProperties:
+        type:
+        - number
+        - string
+  - name: rounding
+    type: enum[truncate, half_up, none]
+    required: true
+    description: Quy tắc làm tròn
+  - name: decimals
+    type: integer
+    required: true
+    constraint: 0..6
+    description: Số chữ số thập phân
+  - name: result
+    type: decimal
+    required: true
+    description: Kết quả khai báo
+- name: ExampleResult
+  title: Kết quả tính lại ví dụ số
+  doc: DDD-02
+  store: Giá trị tính
+  cmp: CMP-22
+  fields:
+  - name: br
+    type: code
+    required: true
+    description: Mã BR của ví dụ
+    schema:
+      type: string
+  - name: docId
+    type: string
+    required: false
+    description: Tài liệu chứa khối sdlc-example; vắng khi ví dụ ở examples.yaml
+  - name: line
+    type: integer
+    required: false
+    description: Dòng của khối
+  - name: example
+    type: NumericExample
+    required: false
+    description: Ví dụ số đã khai báo
+  - name: computed
+    type: string
+    required: false
+    description: Kết quả tính lại sau khi làm tròn; vắng khi không tính được
+  - name: matches
+    type: boolean
+    required: true
+    description: Kết quả tính lại bằng kết quả khai báo (chênh lệch 0)
+  - name: problem
+    type: string
+    required: false
+    description: Lý do không tính được (biến thiếu, chia cho 0), hoặc ERR-S2-02 khi ví dụ thiếu phần
+  - name: missing
+    type: list:string
+    required: false
+    description: Phần còn thiếu của ví dụ (ERR-S2-02)
+- name: VagueWordHit
+  title: Vị trí từ mơ hồ
+  doc: DDD-02
+  store: Giá trị tính
+  cmp: CMP-22
+  fields:
+  - name: word
+    type: string
+    required: true
+    constraint: Thuộc danh mục của gói miền
+    description: Từ
+  - name: docId
+    type: string
+    required: true
+    description: Tài liệu
+  - name: code
+    type: string
+    required: false
+    constraint: FR, BR hoặc NFR chứa từ
+    description: Mã yêu cầu
+  - name: line
+    type: integer
+    required: true
+    description: Dòng
+  - name: suggestion
+    type: string
+    required: false
+    description: Gợi ý viết lại
+- name: TechConstraint
+  title: Ràng buộc kỹ thuật
+  doc: DDD-03
+  store: "`docs/TSD/_data/constraints.yaml`"
+  cmp: CMP-23
+  fields:
+  - name: kind
+    type: enum[must_use, must_not_use, available]
+    required: true
+    constraint: Mặc định must_use
+    description: Loại
+  - name: name
+    type: string
+    required: true
+    constraint: 1..100 ký tự; không cùng lúc must_use và must_not_use (ERR-S3-02)
+    description: Tên công nghệ hoặc hạ tầng
+  - name: version
+    type: string
+    required: false
+    constraint: Tối đa 50 ký tự
+    description: Phiên bản
+  - name: note
+    type: string
+    required: false
+    constraint: Tối đa 500 ký tự
+    description: Ghi chú
+- name: ArchOption
+  title: Phương án kiến trúc
+  doc: DDD-03
+  store: "`docs/TSD/_data/options.yaml`"
+  cmp: CMP-23
+  fields:
+  - name: decisionKey
+    type: string
+    required: true
+    description: Quyết định mà phương án thuộc về
+  - name: name
+    type: string
+    required: true
+    description: Tên
+  - name: description
+    type: text
+    required: true
+    description: Mô tả
+  - name: pros
+    type: text
+    required: true
+    description: Ưu điểm
+  - name: cons
+    type: text
+    required: true
+    description: Nhược điểm
+  - name: ratings
+    type: list:NfrRating
+    required: true
+    constraint: Đủ mọi NFR của pha hiện tại mới chọn được (ERR-S3-04)
+    description: Mức đáp ứng từng NFR
+  - name: chosen
+    type: boolean
+    required: true
+    constraint: Mỗi decisionKey tối đa 1 phương án chosen
+    description: Được chọn
+- name: NfrRating
+  title: Mức đáp ứng NFR
+  doc: DDD-03
+  store: Trong ArchOption
+  cmp: CMP-23
+  fields:
+  - name: nfr
+    type: code
+    required: true
+    description: NFR
+  - name: level
+    type: enum[meets, partial, fails]
+    required: true
+    description: Mức đáp ứng (BR-S3-23)
+  - name: reason
+    type: string
+    required: true
+    constraint: 1..500 ký tự
+    description: Lý do
+- name: ApiDiff
+  title: Khác biệt API giữa SRS và DDD
+  doc: DDD-03
+  store: Giá trị tính
+  cmp: CMP-23
+  note: Theo BR-S3-21.
+  fields:
+  - name: api
+    type: code
+    required: true
+    description: Mã API của SRS
+  - name: operation
+    type: string
+    required: false
+    description: Thao tác trong DDD
+  - name: subject
+    type: enum[field, error, operation]
+    required: true
+    description: Đối tượng khác biệt
+  - name: name
+    type: string
+    required: true
+    description: Tên trường hoặc mã lỗi
+  - name: attribute
+    type: enum[missing_in_ddd, extra_in_ddd, type, required]
+    required: true
+    description: Thuộc tính khác
+  - name: srsValue
+    type: string
+    required: false
+    description: Giá trị ở SRS
+  - name: dddValue
+    type: string
+    required: false
+    description: Giá trị ở DDD
+- name: AssignmentStats
+  title: Thống kê bảng gán
+  doc: DDD-03
+  store: Giá trị tính
+  cmp: CMP-23
+  fields:
+  - name: unassignedRequirements
+    type: list:code
+    required: true
+    description: FR, NFR chưa gán CMP trong pha hiện tại
+  - name: emptyComponents
+    type: list:code
+    required: true
+    description: CMP chưa có yêu cầu và không phải hạ tầng có ADR
+- name: DesignTokens
+  title: Bộ quy chuẩn giao diện
+  doc: DDD-04
+  store: "`docs/UIUX/tokens.json`, định dạng Design Tokens của W3C"
+  cmp: CMP-24
+  fields:
+  - name: colors
+    type: object
+    required: true
+    constraint: Tên duy nhất
+    description: "Màu: tên và giá trị"
+  - name: typography
+    type: object
+    required: true
+    constraint: Tên duy nhất
+    description: "Kiểu chữ: phông, cỡ, độ đậm"
+  - name: spacing
+    type: object
+    required: true
+    constraint: Tên duy nhất
+    description: Khoảng cách
+  - name: components
+    type: list:string
+    required: true
+    description: Thành phần dùng lại
+- name: TokensApproval
+  title: Duyệt bộ quy chuẩn
+  doc: DDD-04
+  store: "`.sdlc/stages/S4/tokens-approval.yaml`"
+  cmp: CMP-24
+  fields:
+  - name: approvedBy
+    type: ref:User
+    required: true
+    constraint: Giữ vai trò ký Trưởng thiết kế
+    description: Người duyệt
+  - name: approvedAt
+    type: datetime
+    required: true
+    description: Thời điểm
+  - name: tokensHash
+    type: hash
+    required: true
+    constraint: Khác mã băm hiện tại của `tokens.json` thì về chờ duyệt
+    description: Dấu nội dung đã duyệt
+- name: ScreenFlow
+  title: Luồng màn hình
+  doc: DDD-04
+  store: "`docs/UIUX/flows.yaml`"
+  cmp: CMP-24
+  fields:
+  - name: uc
+    type: code
+    required: true
+    constraint: UC tồn tại
+    description: Mã UC
+  - name: nodes
+    type: list:code
+    required: true
+    constraint: Mỗi nút là một SCR tồn tại
+    description: Các nút
+  - name: edges
+    type: list:FlowEdge
+    required: true
+    description: Các cạnh
+- name: FlowEdge
+  title: Cạnh của luồng màn hình
+  doc: DDD-04
+  store: Trong ScreenFlow
+  cmp: CMP-24
+  fields:
+  - name: from
+    type: code
+    required: true
+    constraint: Thuộc nodes
+    description: Nút đi
+  - name: to
+    type: code
+    required: true
+    constraint: Thuộc nodes
+    description: Nút đến
+  - name: action
+    type: string
+    required: true
+    description: Thao tác chuyển màn hình
+- name: ScreenDesign
+  title: Thiết kế màn hình
+  doc: DDD-04
+  store: "`docs/UIUX/screens.yaml`; tệp HTML ở `docs/UIUX/prototype/`"
+  cmp: CMP-24
+  fields:
+  - name: scr
+    type: code
+    required: true
+    description: Mã SCR
+  - name: state
+    type: string
+    required: true
+    constraint: default, loading, empty, error hoặc role:<quyền>; mỗi cặp (scr, state) tối đa 1
+    description: Trạng thái
+  - name: file
+    type: path
+    required: true
+    constraint: Tệp HTML có thuộc tính `data-scr` bằng mã SCR
+    description: Tệp thiết kế trong prototype
+  - name: fields
+    type: list:string
+    required: true
+    description: Tập trường hiển thị
+  - name: noDataLoad
+    type: boolean
+    required: true
+    constraint: Mặc định false
+    description: Đánh dấu "không tải dữ liệu"
+  - name: noDataLoadReason
+    type: string
+    required: false
+    constraint: Bắt buộc khi noDataLoad là true
+    description: Lý do
+- name: Screenshot
+  title: Ảnh chụp
+  doc: DDD-04
+  store: "`.sdlc/stages/S4/screenshots/index.yaml`; tệp ảnh cùng thư mục"
+  cmp: CMP-24
+  note: Giai đoạn 8 dùng cùng lược đồ ở `.sdlc/stages/S8/screenshots/`.
+  fields:
+  - name: scr
+    type: code
+    required: true
+    description: Mã SCR
+  - name: state
+    type: string
+    required: false
+    constraint: Giai đoạn 4
+    description: Trạng thái
+  - name: viewport
+    type: string
+    required: true
+    description: Kích thước
+  - name: commit
+    type: commit
+    required: false
+    constraint: "Giai đoạn 4: commit của prototype"
+    description: Mã commit
+  - name: build
+    type: string
+    required: false
+    constraint: Giai đoạn 8
+    description: Mã bản build
+  - name: uiLanguage
+    type: enum[vi, en]
+    required: false
+    constraint: Giai đoạn 8
+    description: Ngôn ngữ giao diện
+  - name: ug
+    type: code
+    required: false
+    constraint: Giai đoạn 8
+    description: Mục UG
+  - name: step
+    type: integer
+    required: false
+    constraint: Giai đoạn 8
+    description: Bước của mục UG
+  - name: file
+    type: path
+    required: true
+    constraint: PNG
+    description: Tệp ảnh
+  - name: highlight
+    type: object
+    required: false
+    constraint: x, y, width, height tính bằng điểm ảnh
+    description: Vùng đánh dấu
+  - name: takenAt
+    type: datetime
+    required: true
+    description: Thời điểm chụp
+  - name: environment
+    type: string
+    required: false
+    description: Môi trường
+- name: A11yViolation
+  title: Vi phạm khả năng truy cập
+  doc: DDD-04
+  store: "`.sdlc/stages/S4/a11y/<mã commit ngắn>.yaml`"
+  cmp: CMP-24
+  fields:
+  - name: scr
+    type: code
+    required: true
+    description: Mã SCR
+  - name: state
+    type: string
+    required: true
+    description: Trạng thái
+  - name: rule
+    type: string
+    required: true
+    constraint: Mã quy tắc của axe-core
+    description: Quy tắc
+  - name: impact
+    type: enum[minor, moderate, serious, critical]
+    required: true
+    constraint: serious và critical là "nghiêm trọng" (BR-S4-24)
+    description: Mức
+  - name: element
+    type: string
+    required: true
+    description: Phần tử
+  - name: commit
+    type: commit
+    required: true
+    description: Mã commit
+- name: DesignComment
+  title: Nhận xét
+  doc: DDD-04
+  store: "`.sdlc/stages/S4/comments.yaml`"
+  cmp: CMP-24
+  fields:
+  - name: id
+    type: integer
+    required: true
+    description: Số thứ tự
+  - name: scr
+    type: code
+    required: true
+    description: Mã SCR
+  - name: content
+    type: text
+    required: true
+    constraint: 5..2.000 ký tự (ERR-S4-02)
+    description: Nội dung
+  - name: author
+    type: ref:User
+    required: true
+    description: Người ghi
+  - name: at
+    type: datetime
+    required: true
+    description: Thời điểm
+  - name: status
+    type: enum[new, fixed, to_cr, wont_fix]
+    required: true
+    description: Trạng thái
+  - name: crCode
+    type: string
+    required: false
+    constraint: Bắt buộc khi to_cr
+    description: Mã CR
+  - name: wontFixReason
+    type: string
+    required: false
+    constraint: Bắt buộc khi wont_fix (ERR-S4-03)
+    description: Lý do không sửa
+- name: WorkPlan
+  title: Kế hoạch công việc
+  doc: DDD-05
+  store: "`.sdlc/stages/S5/plans/<đợt>.yaml`"
+  cmp: CMP-25
+  note: Là kế hoạch triển khai chi tiết của đợt (FR-S5-18).
+  fields:
+  - name: batch
+    type: string
+    required: true
+    constraint: Duy nhất
+    description: Đợt
+  - name: frCodes
+    type: list:code
+    required: true
+    constraint: Ít nhất 1
+    description: FR của đợt
+  - name: defCodes
+    type: list:code
+    required: false
+    description: DEF của đợt
+  - name: version
+    type: integer
+    required: true
+    constraint: Từ 1; tăng 1 mỗi bản sửa đổi được duyệt
+    description: Số bản của kế hoạch
+  - name: status
+    type: enum[draft, approved, revising]
+    required: true
+    description: Chưa duyệt, Đã duyệt, Đang sửa đổi
+  - name: approach
+    type: text
+    required: true
+    constraint: 50..10.000 ký tự
+    description: Cách tiếp cận
+  - name: buildOrder
+    type: list:string
+    required: true
+    constraint: Giá trị của Task.layer; có đủ mọi lớp đang có TSK
+    description: Thứ tự xây theo lớp
+  - name: milestones
+    type: list:string
+    required: false
+    constraint: Mỗi tên 1..100 ký tự, không trùng
+    description: Các mốc
+  - name: risks
+    type: text
+    required: false
+    constraint: Tối đa 10.000 ký tự
+    description: Rủi ro và giả định
+  - name: baselineCommit
+    type: commit
+    required: true
+    description: "Mã commit cơ sở: commit của nhánh chính mà kế hoạch đã đối chiếu thiết kế gần nhất"
+  - name: deferred
+    type: list:DeferredItem
+    required: false
+    description: Mục thiết kế để lại
+  - name: revisions
+    type: list:PlanRevision
+    required: false
+    constraint: Tối đa 1 bản chưa duyệt
+    description: Các bản sửa đổi
+  - name: approvedBy
+    type: ref:User
+    required: false
+    description: Người duyệt
+  - name: approvedAt
+    type: datetime
+    required: false
+    description: Thời điểm duyệt
+- name: DeferredItem
+  title: Mục thiết kế để lại
+  doc: DDD-05
+  store: Trong WorkPlan
+  cmp: CMP-25
+  fields:
+  - name: ref
+    type: string
+    required: true
+    constraint: Như một phần tử của Task.designRefs
+    description: Mục thiết kế
+  - name: reason
+    type: string
+    required: true
+    constraint: 10..1.000 ký tự (ERR-S5-08)
+    description: Lý do để lại
+- name: PlanRevision
+  title: Bản sửa đổi kế hoạch
+  doc: DDD-05
+  store: Trong WorkPlan; nội dung đang soạn ở `.sdlc/stages/S5/plans/<đợt>.revision.yaml`
+  cmp: CMP-25
+  fields:
+  - name: number
+    type: integer
+    required: true
+    constraint: Bằng WorkPlan.version sau khi được duyệt
+    description: Số bản
+  - name: reason
+    type: text
+    required: true
+    constraint: 10..5.000 ký tự (ERR-S5-10)
+    description: Lý do sửa đổi
+  - name: openedBy
+    type: ref:User
+    required: true
+    description: Người mở
+  - name: openedAt
+    type: datetime
+    required: true
+    description: Thời điểm mở
+  - name: approvedBy
+    type: ref:User
+    required: false
+    description: Người duyệt
+  - name: approvedAt
+    type: datetime
+    required: false
+    description: Thời điểm duyệt
+  - name: changedTasks
+    type: list:code
+    required: true
+    description: TSK thêm, sửa, bỏ
+- name: Task
+  title: TSK
+  doc: DDD-05
+  store: "`.sdlc/stages/S5/tasks/TSK-<nnn>.yaml`"
+  cmp: CMP-25
+  note: Tầng TSK của chuỗi truy vết.
+  fields:
+  - name: code
+    type: string
+    required: true
+    constraint: "`^TSK-[0-9]{3,}$`; không cấp lại"
+    description: Mã
+  - name: batch
+    type: string
+    required: true
+    description: Đợt
+  - name: description
+    type: text
+    required: true
+    description: Mô tả
+  - name: layer
+    type: enum[database, backend, api, frontend, integration, other]
+    required: true
+    description: Lớp (BR-S5-25)
+  - name: milestone
+    type: string
+    required: false
+    constraint: Có trong WorkPlan.milestones
+    description: Mốc
+  - name: cmp
+    type: code
+    required: true
+    constraint: CMP tồn tại
+    description: Thành phần
+  - name: frCodes
+    type: list:code
+    required: false
+    constraint: Ít nhất 1 FR hoặc 1 DEF
+    description: FR liên quan
+  - name: defCodes
+    type: list:code
+    required: false
+    description: DEF liên quan
+  - name: designRefs
+    type: list:string
+    required: false
+    constraint: Mỗi phần tử là tên thực thể, operationId của điểm cuối, mã SCR hoặc mã API tồn tại
+    description: Mục thiết kế phải hiện thực
+  - name: dependsOn
+    type: list:code
+    required: false
+    constraint: Không tạo thành vòng (ERR-S5-07)
+    description: TSK phụ thuộc
+  - name: steps
+    type: list:TaskStep
+    required: false
+    constraint: Ít nhất 1 khi duyệt kế hoạch (ERR-S5-08)
+    description: Các bước thực hiện
+  - name: doneCriteria
+    type: text
+    required: true
+    description: Điều kiện hoàn thành
+  - name: needsReview
+    type: boolean
+    required: true
+    constraint: Mặc định false
+    description: Dấu cần rà lại (FR-S5-22)
+  - name: reviewCauses
+    type: list:string
+    required: false
+    constraint: Có khi needsReview là true
+    description: Mã CR và mã bị đổi khiến TSK cần rà lại
+  - name: status
+    type: enum[new, ready, in_progress, awaiting_accept, accepted, not_applicable]
+    required: true
+    description: Trạng thái
+  - name: branch
+    type: string
+    required: false
+    constraint: "`tsk/<mã>`"
+    description: Nhánh
+  - name: returnCount
+    type: integer
+    required: true
+    constraint: Mặc định 0
+    description: Số lần trả lại
+  - name: lastReturnReason
+    type: text
+    required: false
+    description: Lý do trả lại gần nhất
+  - name: mergeCommit
+    type: commit
+    required: false
+    constraint: Có khi accepted
+    description: Commit gộp nhánh
+- name: TaskStep
+  title: Bước thực hiện
+  doc: DDD-05
+  store: Trong Task
+  cmp: CMP-25
+  fields:
+  - name: order
+    type: integer
+    required: true
+    constraint: Từ 1, liên tục trong một TSK
+    description: Số thứ tự
+  - name: action
+    type: text
+    required: true
+    constraint: 10..2.000 ký tự
+    description: Việc làm
+  - name: files
+    type: list:path
+    required: false
+    constraint: Tương đối so với gốc repo; ngoài `docs/` và `.sdlc/`
+    description: Tệp dự kiến tạo hoặc sửa
+  - name: brCodes
+    type: list:code
+    required: false
+    constraint: BR tồn tại và được một FR của TSK tham chiếu
+    description: BR mà test của bước phải ghi mã
+  - name: verify
+    type: string
+    required: true
+    constraint: 1..500 ký tự
+    description: Cách kiểm tra bước xong
+- name: ContextPack
+  title: Gói ngữ cảnh
+  doc: DDD-05
+  store: "`.sdlc/stages/S5/context/TSK-<nnn>.yaml`"
+  cmp: CMP-25
+  fields:
+  - name: task
+    type: code
+    required: true
+    description: TSK
+  - name: items
+    type: list:ContextItem
+    required: true
+    description: Danh sách mục
+- name: ContextItem
+  title: Mục của gói ngữ cảnh
+  doc: DDD-05
+  store: Trong ContextPack
+  cmp: CMP-25
+  fields:
+  - name: docId
+    type: string
+    required: true
+    description: Tài liệu
+  - name: sectionId
+    type: string
+    required: true
+    description: Mục
+  - name: commit
+    type: commit
+    required: true
+    description: Mã commit của nội dung
+  - name: source
+    type: enum[system, user_add, user_remove]
+    required: true
+    description: Do hệ thống lập hay người dùng thêm, bớt
+- name: TaskCheckResult
+  title: Kết quả kiểm tra của TSK
+  doc: DDD-05
+  store: "`.sdlc/stages/S5/checks/TSK-<nnn>/<số>.yaml`"
+  cmp: CMP-25
+  note: Đầu ra của API-09.
+  fields:
+  - name: task
+    type: code
+    required: true
+    description: TSK
+  - name: commit
+    type: commit
+    required: true
+    description: Commit được kiểm
+  - name: checkType
+    type: enum[build, unit_test, lint, api_contract, migration, sast, secrets, dependencies]
+    required: true
+    description: Loại kiểm tra
+  - name: tool
+    type: string
+    required: true
+    description: Công cụ
+  - name: outcome
+    type: enum[pass, fail, not_run]
+    required: true
+    description: Kết quả
+  - name: findings
+    type: list:ToolFinding
+    required: true
+    description: Phát hiện
+- name: ToolFinding
+  title: Phát hiện của công cụ
+  doc: DDD-05
+  store: Trong TaskCheckResult và ScanRun
+  cmp: CMP-18
+  fields:
+  - name: level
+    type: enum[note, warning, error]
+    required: true
+    constraint: error là mức "cao" (BR-S5-24)
+    description: Mức theo SARIF
+  - name: location
+    type: string
+    required: false
+    description: Vị trí
+  - name: description
+    type: text
+    required: true
+    description: Mô tả
+- name: ToolConfig
+  title: Cấu hình công cụ kiểm tra
+  doc: DDD-05
+  store: "`.sdlc/project/tools.yaml`"
+  cmp: CMP-25
+  note: Dùng chung cho API-09, API-11, API-12.
+  fields:
+  - name: checkType
+    type: string
+    required: true
+    constraint: Như TaskCheckResult.checkType, hoặc load_test, active_scan
+    description: Loại kiểm tra
+  - name: command
+    type: list:string
+    required: true
+    constraint: Danh sách tham số, không qua trình thông dịch lệnh
+    description: Lệnh chạy
+  - name: cwd
+    type: path
+    required: true
+    constraint: Tương đối so với gốc repo
+    description: Thư mục chạy
+  - name: timeoutSeconds
+    type: integer
+    required: true
+    constraint: 1..86.400
+    description: Thời gian chờ
+  - name: resultMode
+    type: enum[exit_code, sarif, json_map]
+    required: true
+    description: Cách đọc kết quả
+  - name: reportPath
+    type: path
+    required: false
+    constraint: Bắt buộc khi resultMode khác exit_code
+    description: Tệp báo cáo
+  - name: highLevel
+    type: string
+    required: false
+    constraint: Mặc định error
+    description: Mức được coi là "cao"
+- name: TestRun
+  title: Đợt chạy SIT
+  doc: DDD-06
+  store: "`.sdlc/stages/S6/runs/SIT-<nnn>.yaml`"
+  cmp: CMP-26
+  fields:
+  - name: seq
+    type: integer
+    required: true
+    constraint: Tăng dần
+    description: Số thứ tự
+  - name: build
+    type: string
+    required: true
+    description: Bản build
+  - name: environment
+    type: string
+    required: true
+    constraint: Môi trường tồn tại
+    description: Môi trường
+  - name: runBy
+    type: ref:User
+    required: true
+    description: Người chạy
+  - name: startedAt
+    type: datetime
+    required: true
+    description: Bắt đầu
+  - name: endedAt
+    type: datetime
+    required: false
+    description: Kết thúc
+  - name: results
+    type: list:TcResult
+    required: true
+    description: Kết quả từng TC
+- name: TcResult
+  title: Kết quả TC
+  doc: DDD-06
+  store: Trong TestRun
+  cmp: CMP-26
+  fields:
+  - name: tc
+    type: code
+    required: true
+    description: Mã TC
+  - name: build
+    type: string
+    required: true
+    description: Bản build
+  - name: outcome
+    type: enum[pass, fail, not_run]
+    required: true
+    description: Kết quả
+  - name: steps
+    type: list:StepResult
+    required: true
+    description: Kết quả từng bước
+  - name: evidence
+    type: list:path
+    required: false
+    constraint: Ở `.sdlc/stages/S6/evidence/`; không chứa thông tin xác thực
+    description: Bằng chứng
+  - name: def
+    type: code
+    required: false
+    description: DEF liên quan
+  - name: manual
+    type: boolean
+    required: true
+    description: Nhập thủ công
+- name: StepResult
+  title: Kết quả một bước
+  doc: DDD-06
+  store: Trong TcResult và UatResult
+  cmp: CMP-26
+  fields:
+  - name: step
+    type: integer
+    required: true
+    description: Số bước
+  - name: outcome
+    type: enum[pass, fail]
+    required: true
+    description: Kết quả
+  - name: message
+    type: string
+    required: false
+    description: Thông báo lỗi hoặc nhận xét
+- name: Defect
+  title: DEF
+  doc: DDD-06
+  store: "`.sdlc/stages/S6/defects/DEF-<nnn>.yaml`"
+  cmp: CMP-26
+  note: Tầng DEF của chuỗi truy vết.
+  fields:
+  - name: code
+    type: string
+    required: true
+    constraint: "`^DEF-[0-9]{3,}$`"
+    description: Mã
+  - name: tc
+    type: code
+    required: false
+    constraint: TC phát hiện
+    description: TC
+  - name: uatStep
+    type: string
+    required: false
+    constraint: Kịch bản và bước UAT
+    description: Bước UAT phát hiện
+  - name: requirement
+    type: code
+    required: false
+    constraint: Bắt buộc, trừ khi outOfScope
+    description: Mã yêu cầu
+  - name: outOfScope
+    type: boolean
+    required: true
+    constraint: true thì phải có crCode (ERR-S6-05)
+    description: Ngoài yêu cầu
+  - name: crCode
+    type: string
+    required: false
+    description: Mã CR
+  - name: build
+    type: string
+    required: true
+    description: Bản build
+  - name: severity
+    type: enum[critical, high, medium, low]
+    required: true
+    description: Mức nghiêm trọng
+  - name: reproSteps
+    type: text
+    required: true
+    description: Bước tái hiện
+  - name: evidence
+    type: list:path
+    required: false
+    description: Bằng chứng
+  - name: status
+    type: enum[new, fixing, awaiting_retest, closed, not_a_defect, deferred]
+    required: true
+    description: Trạng thái
+  - name: source
+    type: enum[sit, uat, performance, security]
+    required: true
+    description: Nguồn
+  - name: decisionReason
+    type: text
+    required: false
+    constraint: Bắt buộc với not_a_defect, deferred (ERR-S6-03)
+    description: Lý do
+  - name: decidedBy
+    type: ref:User
+    required: false
+    constraint: Bắt buộc với not_a_defect, deferred
+    description: Người quyết định
+  - name: fixBuild
+    type: string
+    required: false
+    description: Bản build chứa bản sửa
+  - name: history
+    type: list:StatusChange
+    required: true
+    description: Lịch sử trạng thái
+- name: StatusChange
+  title: Thay đổi trạng thái
+  doc: DDD-06
+  store: Trong Defect, SecurityFinding
+  cmp: CMP-26
+  fields:
+  - name: at
+    type: datetime
+    required: true
+    description: Thời điểm
+  - name: by
+    type: ref:User
+    required: true
+    description: Người đổi
+  - name: from
+    type: string
+    required: true
+    description: Trạng thái cũ
+  - name: to
+    type: string
+    required: true
+    description: Trạng thái mới
+- name: UatResult
+  title: Kết quả UAT
+  doc: DDD-06
+  store: "`.sdlc/stages/S6/uat/<mã UC>-<bản build>.yaml`"
+  cmp: CMP-26
+  fields:
+  - name: uc
+    type: code
+    required: true
+    description: Kịch bản theo UC
+  - name: build
+    type: string
+    required: true
+    description: Bản build
+  - name: steps
+    type: list:StepResult
+    required: true
+    constraint: Bước fail bắt buộc có message (ERR-S6-06)
+    description: Kết quả từng bước
+  - name: recordedBy
+    type: ref:User
+    required: true
+    description: Người ghi
+  - name: recordedAt
+    type: datetime
+    required: true
+    description: Thời điểm
+- name: TestCaseApproval
+  title: Duyệt bộ test case
+  doc: DDD-06
+  store: "`.sdlc/stages/S6/tc-approval.yaml`"
+  cmp: CMP-26
+  fields:
+  - name: approvedBy
+    type: ref:User
+    required: true
+    description: Người duyệt
+  - name: approvedAt
+    type: datetime
+    required: true
+    description: Thời điểm
+  - name: commit
+    type: commit
+    required: true
+    description: Commit của bộ TC lúc duyệt
+  - name: expectedEdits
+    type: list:ExpectedEdit
+    required: true
+    description: Lịch sử sửa kết quả mong đợi sau khi duyệt
+- name: ExpectedEdit
+  title: Lần sửa kết quả mong đợi
+  doc: DDD-06
+  store: Trong TestCaseApproval
+  cmp: CMP-26
+  fields:
+  - name: tc
+    type: code
+    required: true
+    description: TC
+  - name: commit
+    type: commit
+    required: true
+    description: Commit sửa
+  - name: oldValue
+    type: text
+    required: true
+    description: Giá trị cũ
+  - name: newValue
+    type: text
+    required: true
+    description: Giá trị mới
+- name: Environment
+  title: Môi trường
+  doc: DDD-07
+  store: "`.sdlc/project/environments.yaml`"
+  cmp: CMP-27
+  fields:
+  - name: name
+    type: string
+    required: true
+    constraint: Duy nhất
+    description: Tên
+  - name: kind
+    type: enum[dev, sit, performance, rehearsal, production]
+    required: true
+    constraint: Tối đa 1 môi trường production
+    description: Loại
+  - name: address
+    type: string
+    required: false
+    description: Địa chỉ
+  - name: isProduction
+    type: boolean
+    required: true
+    description: Đánh dấu production
+  - name: usesSampleData
+    type: boolean
+    required: true
+    constraint: Mặc định false
+    description: Dùng dữ liệu mẫu (SRS-08)
+  - name: sizing
+    type: string
+    required: false
+    description: "Cấu hình: số máy, bộ xử lý, bộ nhớ"
+  - name: secretRef
+    type: string
+    required: false
+    description: Tên mục thông tin xác thực trong kho bí mật
+- name: PerfResult
+  title: Kết quả đo hiệu năng
+  doc: DDD-07
+  store: "`.sdlc/stages/S7/perf/<bản build>.yaml`"
+  cmp: CMP-27
+  note: Đầu ra của API-11.
+  fields:
+  - name: nfr
+    type: code
+    required: true
+    description: NFR
+  - name: scenario
+    type: path
+    required: true
+    constraint: Tệp kịch bản ở `docs/RELEASE/perf/`
+    description: Kịch bản tải
+  - name: build
+    type: string
+    required: true
+    description: Bản build
+  - name: environment
+    type: string
+    required: true
+    constraint: Không phải production
+    description: Môi trường
+  - name: sizing
+    type: string
+    required: true
+    description: Cấu hình môi trường đo
+  - name: metric
+    type: string
+    required: true
+    description: Chỉ số
+  - name: comparator
+    type: enum[lte, lt, gte, gt]
+    required: true
+    description: Phép so sánh
+  - name: threshold
+    type: decimal
+    required: true
+    description: Ngưỡng
+  - name: measured
+    type: decimal
+    required: true
+    description: Giá trị đo
+  - name: passed
+    type: boolean
+    required: true
+    constraint: Theo BR-S7-23
+    description: Đạt hay không
+  - name: at
+    type: datetime
+    required: true
+    description: Thời điểm
+- name: PentestPermit
+  title: Văn bản cho phép
+  doc: DDD-07
+  store: "`.sdlc/stages/S7/permits/<số>.yaml`; tệp đính kèm cùng thư mục"
+  cmp: CMP-27
+  fields:
+  - name: id
+    type: integer
+    required: true
+    description: Số thứ tự
+  - name: targetSystem
+    type: string
+    required: true
+    description: Hệ thống đích
+  - name: addresses
+    type: list:string
+    required: true
+    constraint: Ít nhất 1; tên máy, địa chỉ IP hoặc dải CIDR
+    description: Phạm vi
+  - name: includesProduction
+    type: boolean
+    required: true
+    description: Có gồm production
+  - name: startsAt
+    type: datetime
+    required: true
+    description: Bắt đầu
+  - name: endsAt
+    type: datetime
+    required: true
+    constraint: Sau startsAt (ERR-S7-05)
+    description: Kết thúc
+  - name: grantedBy
+    type: string
+    required: true
+    description: Người cho phép
+  - name: file
+    type: path
+    required: true
+    description: Tệp văn bản
+- name: ScanRun
+  title: Lần quét hoặc lần từ chối
+  doc: DDD-07
+  store: "`.sdlc/stages/S7/scans/<số>.yaml`"
+  cmp: CMP-27
+  note: Không sửa, không xóa.
+  fields:
+  - name: id
+    type: integer
+    required: true
+    description: Số thứ tự
+  - name: permit
+    type: integer
+    required: false
+    constraint: Trống khi bị từ chối vì không có văn bản
+    description: Văn bản cho phép
+  - name: address
+    type: string
+    required: true
+    description: Địa chỉ đích
+  - name: tool
+    type: string
+    required: true
+    description: Công cụ
+  - name: requestedBy
+    type: ref:User
+    required: true
+    description: Người yêu cầu
+  - name: requestedAt
+    type: datetime
+    required: true
+    description: Thời điểm yêu cầu
+  - name: outcome
+    type: enum[completed, stopped_at_deadline, failed, refused]
+    required: true
+    description: Kết quả
+  - name: refusalCode
+    type: string
+    required: false
+    constraint: ERR-S7-01 đến ERR-S7-04 khi refused
+    description: Lý do từ chối
+  - name: startedAt
+    type: datetime
+    required: false
+    description: Bắt đầu
+  - name: endedAt
+    type: datetime
+    required: false
+    description: Kết thúc
+  - name: build
+    type: string
+    required: false
+    description: Bản build
+- name: SecurityFinding
+  title: Phát hiện bảo mật
+  doc: DDD-07
+  store: "`.sdlc/stages/S7/findings/<số>.yaml`"
+  cmp: CMP-27
+  fields:
+  - name: id
+    type: integer
+    required: true
+    description: Số thứ tự
+  - name: description
+    type: text
+    required: true
+    description: Mô tả
+  - name: level
+    type: enum[low, medium, high, critical]
+    required: true
+    description: Mức
+  - name: location
+    type: string
+    required: true
+    description: Vị trí
+  - name: repro
+    type: text
+    required: false
+    description: Cách tái hiện
+  - name: recommendation
+    type: text
+    required: false
+    description: Khuyến nghị
+  - name: status
+    type: enum[new, in_progress, resolved, risk_accepted]
+    required: true
+    description: Trạng thái xử lý
+  - name: acceptReason
+    type: text
+    required: false
+    constraint: Bắt buộc khi risk_accepted
+    description: Lý do chấp nhận rủi ro
+  - name: acceptedBy
+    type: ref:User
+    required: false
+    constraint: Bắt buộc khi risk_accepted
+    description: Người quyết định
+  - name: def
+    type: code
+    required: false
+    description: DEF liên quan
+  - name: build
+    type: string
+    required: true
+    description: Bản build
+  - name: source
+    type: enum[tool, external_report]
+    required: true
+    description: Nguồn
+  - name: scan
+    type: integer
+    required: false
+    description: Lần quét
+- name: ChecklistItem
+  title: Mục checklist go-live
+  doc: DDD-07
+  store: "`.sdlc/stages/S7/checklist/<REL>.yaml`"
+  cmp: CMP-27
+  fields:
+  - name: key
+    type: string
+    required: true
+    constraint: "8 mục cố định: build, config, data, backup, monitoring, communication, rollback, ops_docs; dự án thêm được mục"
+    description: Tên mục
+  - name: owner
+    type: string
+    required: true
+    description: Người chịu trách nhiệm
+  - name: done
+    type: boolean
+    required: true
+    constraint: "Với ops_docs: giá trị tính từ trạng thái cổng 8 (BR-S7-25), chỉ đọc"
+    description: Hoàn thành
+  - name: note
+    type: string
+    required: false
+    description: Ghi chú
+- name: RollbackDrill
+  title: Biên bản diễn tập rollback
+  doc: DDD-07
+  store: "`.sdlc/stages/S7/drills/<số>.yaml`"
+  cmp: CMP-27
+  fields:
+  - name: build
+    type: string
+    required: true
+    description: Bản build
+  - name: environment
+    type: string
+    required: true
+    constraint: Không phải production
+    description: Môi trường
+  - name: performedBy
+    type: string
+    required: true
+    description: Người thực hiện
+  - name: date
+    type: date
+    required: true
+    description: Ngày
+  - name: actualMinutes
+    type: integer
+    required: true
+    constraint: Lớn hơn 0
+    description: Thời gian thực tế
+  - name: passed
+    type: boolean
+    required: true
+    description: Kết quả
+- name: EvidencePack
+  title: Gói bằng chứng
+  doc: DDD-07
+  store: "`.sdlc/stages/S7/evidence/<REL>.yaml`; tệp nén ở thư mục dữ liệu"
+  cmp: CMP-27
+  fields:
+  - name: rel
+    type: code
+    required: true
+    description: REL
+  - name: components
+    type: list:EvidenceComponent
+    required: true
+    constraint: Đủ 9 thành phần của FR-S7-12
+    description: Thành phần
+  - name: commit
+    type: commit
+    required: true
+    description: Mã commit lúc lập gói
+  - name: fileHash
+    type: hash
+    required: false
+    description: Mã băm của tệp nén
+- name: EvidenceComponent
+  title: Thành phần gói bằng chứng
+  doc: DDD-07
+  store: Trong EvidencePack
+  cmp: CMP-27
+  fields:
+  - name: key
+    type: enum[scope, signoffs, acceptance, performance, security, open_defects, checklist, rollback_plan, rollback_drill]
+    required: true
+    description: Thành phần
+  - name: present
+    type: boolean
+    required: true
+    description: Có hay thiếu
+  - name: source
+    type: string
+    required: false
+    description: Tệp hoặc bản ghi nguồn
+- name: Release
+  title: REL
+  doc: DDD-07
+  store: "`.sdlc/stages/S7/releases/REL-<phiên bản>.yaml`"
+  cmp: CMP-27
+  note: Tầng REL của chuỗi truy vết.
+  fields:
+  - name: code
+    type: string
+    required: true
+    constraint: "`^REL-[0-9]+\\.[0-9]+\\.[0-9]+$`; duy nhất"
+    description: Mã
+  - name: build
+    type: string
+    required: true
+    description: Bản build
+  - name: frCodes
+    type: list:code
+    required: true
+    description: FR trong bản phát hành
+  - name: defCodes
+    type: list:code
+    required: false
+    description: DEF trong bản phát hành
+  - name: status
+    type: enum[planned, deployed, failed, rolled_back]
+    required: true
+    constraint: Theo BR-S7-24
+    description: Trạng thái
+  - name: deployedAt
+    type: datetime
+    required: false
+    description: Thời điểm triển khai
+  - name: deployedBy
+    type: ref:User
+    required: false
+    constraint: Giữ vai trò ký Vận hành
+    description: Người thực hiện
+  - name: result
+    type: text
+    required: false
+    description: Kết quả
+- name: Alert
+  title: Cảnh báo
+  doc: DDD-08
+  store: "`docs/OPS/_data/alerts.yaml`"
+  cmp: CMP-28
+  fields:
+  - name: name
+    type: string
+    required: true
+    constraint: Duy nhất trong dự án (ERR-S8-01)
+    description: Tên
+  - name: meaning
+    type: text
+    required: true
+    description: Ý nghĩa
+  - name: level
+    type: enum[info, warning, critical]
+    required: true
+    description: Mức
+  - name: emitter
+    type: string
+    required: true
+    description: Nguồn phát
+  - name: cmp
+    type: code
+    required: false
+    description: CMP liên quan
+  - name: ops
+    type: code
+    required: false
+    constraint: Thiếu thì CHK-S8-03 không đạt
+    description: Mục OPS xử lý
+- name: TrialRun
+  title: Kết quả chạy thử
+  doc: DDD-08
+  store: "`.sdlc/stages/S8/trials/<số>.yaml`"
+  cmp: CMP-28
+  note: Không sửa, không xóa.
+  fields:
+  - name: ops
+    type: code
+    required: true
+    constraint: Mục OPS loại thao tác
+    description: Mục OPS
+  - name: contentHash
+    type: hash
+    required: true
+    constraint: Mã băm nội dung mục lúc chạy thử (BR-S8-21)
+    description: Mã băm nội dung
+  - name: runBy
+    type: string
+    required: true
+    description: Người chạy
+  - name: date
+    type: date
+    required: true
+    description: Ngày
+  - name: environment
+    type: string
+    required: true
+    constraint: Không phải production (ERR-S8-02)
+    description: Môi trường
+  - name: build
+    type: string
+    required: true
+    description: Bản build
+  - name: passed
+    type: boolean
+    required: true
+    description: Kết quả
+  - name: note
+    type: string
+    required: false
+    description: Ghi chú
+- name: ErrorHelp
+  title: Mục xử lý lỗi
+  doc: DDD-08
+  store: Bảng `declares=UGERR` trong `docs/UG/*.md`
+  cmp: CMP-28
+  fields:
+  - name: err
+    type: code
+    required: true
+    constraint: ERR có đánh dấu hiển thị cho người dùng cuối; mỗi ERR đúng 1 mục
+    description: Mã ERR
+  - name: message
+    type: string
+    required: true
+    description: Thông báo
+  - name: cause
+    type: text
+    required: true
+    description: Nguyên nhân
+  - name: fix
+    type: text
+    required: true
+    description: Cách xử lý
+  - name: ug
+    type: code
+    required: true
+    description: Mục UG chứa
+- name: ReleaseNotes
+  title: Release notes
+  doc: DDD-08
+  store: "`docs/OPS/release-notes/REL-<phiên bản>.<ngôn ngữ>.md`"
+  cmp: CMP-28
+  fields:
+  - name: rel
+    type: code
+    required: true
+    description: REL
+  - name: language
+    type: enum[vi, en]
+    required: true
+    constraint: Mỗi REL 1 bản cho mỗi ngôn ngữ
+    description: Ngôn ngữ
+  - name: frCodes
+    type: list:code
+    required: true
+    description: FR được nêu
+  - name: defCodes
+    type: list:code
+    required: true
+    description: DEF được nêu
+- name: UpdateItem
+  title: Mục cần cập nhật
+  doc: DDD-08
+  store: "`.sdlc/stages/S8/updates/<REL>.yaml`"
+  cmp: CMP-28
+  fields:
+  - name: rel
+    type: code
+    required: true
+    description: REL
+  - name: target
+    type: code
+    required: true
+    constraint: Mục OPS hoặc UG
+    description: Mục
+  - name: cause
+    type: list:string
+    required: true
+    constraint: Mã SCR, FR, CMP hoặc tên cảnh báo đã đổi
+    description: Lý do
+  - name: status
+    type: enum[pending, updated, no_change]
+    required: true
+    description: Trạng thái
+  - name: noChangeReason
+    type: string
+    required: false
+    constraint: Bắt buộc khi no_change
+    description: Lý do không cần đổi
+- name: CaptureStepFailure
+  title: Bước không chụp được
+  doc: DDD-08
+  store: "`.sdlc/stages/S8/screenshots/failures.yaml`"
+  cmp: CMP-28
+  fields:
+  - name: ug
+    type: code
+    required: true
+    description: Mục UG
+  - name: step
+    type: integer
+    required: true
+    description: Bước
+  - name: build
+    type: string
+    required: true
+    description: Bản build
+  - name: uiLanguage
+    type: enum[vi, en]
+    required: true
+    description: Ngôn ngữ giao diện
+  - name: error
+    type: string
+    required: true
+    constraint: ERR-S8-05 kèm thông báo của trình duyệt
+    description: Lỗi

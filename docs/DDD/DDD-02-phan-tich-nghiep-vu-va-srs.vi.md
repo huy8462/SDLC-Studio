@@ -5,14 +5,14 @@ type: DDD
 stage: 3
 title: "DDD-02. Gói giai đoạn 2: phân tích nghiệp vụ và SRS"
 language: vi
-version: "0.3"
+version: "0.4"
 ---
 # DDD-02. Gói giai đoạn 2: phân tích nghiệp vụ và SRS
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-02 |
-| Phiên bản | 0.3 |
+| Phiên bản | 0.4 |
 | Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 12; bản 0.3 theo yêu cầu thay đổi số 13 (kết quả Pha 1), chủ sản phẩm duyệt ngày 01/12/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.vi.md) bản 0.1 |
@@ -27,6 +27,7 @@ version: "0.3"
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
 | 0.1 | 29/11/2026 | Mục 2.1; mục 2.2 | SRS tổng quan chỉ khai báo NFR; skill của tác tử `compose`, `review` là hai thư mục gộp từ bộ skill SRS; ghi vị trí skill và template | Yêu cầu thay đổi số 12: kết quả làm TSK-030 | 0.2 |
 | 0.2 | 01/12/2026 | Cuối mục 2, mục 3, mục 5 | `decimal.js`; danh mục đơn vị NFR; skill `scope`; `scanVagueWords` ở lõi; gắn khối `sdlc-example` với BR; cột "Quy tắc"; cách nhận BR có công thức; CHK-S2-01 qua con cháu; kiểm phạm vi qua `beforeUnit`; quyền của các điểm cuối | Yêu cầu thay đổi số 13: kết quả làm TSK-034 đến TSK-089 (Pha 1), chủ sản phẩm duyệt ngày 01/12/2026 | 0.3 |
+| 0.3 | 01/12/2026 | Mục 3 (`NumericExample`, `ExampleResult`); mục 5 (`answerBrdReviewLine`, `listFunctions`, `recomputeExamples`, `renderDiagram`) | `NumericExample.variables` nhận số hoặc chuỗi; thực thể `ExampleResult` là đầu ra của `recomputeExamples`; `answerBrdReviewLine` nhận khuyến nghị, trạng thái và mã CR; `listFunctions` trả bảng phạm vi; `renderDiagram` giới hạn độ dài và loại sơ đồ | Yêu cầu thay đổi số 14: kết quả làm TSK-090 đến TSK-111 (Pha 2) | 0.4 |
 
 ## 1. Phạm vi
 
@@ -69,9 +70,9 @@ Bổ sung theo yêu cầu thay đổi số 13 (Pha 1): thư viện `decimal.js` 
 ```mermaid
 erDiagram
     FunctionListApproval }o--|| User : approvedBy
+    ExampleResult }o--|| NumericExample : example
     BrdReviewLine
     FunctionItem
-    NumericExample
     VagueWordHit
 ```
 <!-- GEN:ER:END -->
@@ -126,6 +127,21 @@ Nơi lưu: Khối `sdlc-example` trong ô "Kết quả, ghi chú" của bảng B
 | `rounding` | enum[truncate, half_up, none] | M |  | Quy tắc làm tròn |
 | `decimals` | integer | M | 0..6 | Số chữ số thập phân |
 | `result` | decimal | M |  | Kết quả khai báo |
+
+#### Kết quả tính lại ví dụ số (`ExampleResult`)
+
+Nơi lưu: Giá trị tính. Thành phần quản lý: CMP-22.
+
+| Thuộc tính | Kiểu | Bắt buộc | Ràng buộc | Mô tả |
+|---|---|---|---|---|
+| `br` | code | M |  | Mã BR của ví dụ |
+| `docId` | string | O |  | Tài liệu chứa khối sdlc-example; vắng khi ví dụ ở examples.yaml |
+| `line` | integer | O |  | Dòng của khối |
+| `example` | NumericExample | O |  | Ví dụ số đã khai báo |
+| `computed` | string | O |  | Kết quả tính lại sau khi làm tròn; vắng khi không tính được |
+| `matches` | boolean | M |  | Kết quả tính lại bằng kết quả khai báo (chênh lệch 0) |
+| `problem` | string | O |  | Lý do không tính được (biến thiếu, chia cho 0), hoặc ERR-S2-02 khi ví dụ thiếu phần |
+| `missing` | list:string | O |  | Phần còn thiếu của ví dụ (ERR-S2-02) |
 
 #### Vị trí từ mơ hồ (`VagueWordHit`)
 
@@ -239,15 +255,15 @@ Bổ sung theo yêu cầu thay đổi số 13 (Pha 1): BR được coi là "có 
 |---|---|---|---|---|---|---|---|---|
 | **Giai đoạn 2** | | | | | | | | |
 | `GET /projects/{projectId}/s2/brd-review` | `getBrdReview` | Báo cáo đánh giá BRD và câu hỏi | SCR-31 | FR-S2-01 | CMP-22 |  | `BrdReviewLine[]` |  |
-| `PUT /projects/{projectId}/s2/brd-review/{lineId}` | `answerBrdReviewLine` | Trả lời một câu hỏi của báo cáo đánh giá | SCR-31 | FR-S2-01 | CMP-22 | `{answer:text!}` | `BrdReviewLine` |  |
+| `PUT /projects/{projectId}/s2/brd-review/{lineId}` | `answerBrdReviewLine` | Trả lời một câu hỏi của báo cáo đánh giá | SCR-31 | FR-S2-01 | CMP-22 | `{answer:text, recommendation:string, status:enum[answered, open_item, cr], crCode:string}` | `BrdReviewLine` |  |
 | `POST /projects/{projectId}/s2/brd-review/{lineId}/cr` | `createCrFromReviewLine` | Mở biểu mẫu CR trên BRD đã điền sẵn từ một câu hỏi | SCR-31 | FR-S2-02 | CMP-22 |  | `{title:string!, description:text!, changedCodes:list:code!}` |  |
-| `GET /projects/{projectId}/s2/functions` | `listFunctions` | Phạm vi theo pha và danh sách chức năng | SCR-32 | FR-S2-03 | CMP-22 |  | `{functions:list:FunctionItem!, approval:FunctionListApproval}` |  |
+| `GET /projects/{projectId}/s2/functions` | `listFunctions` | Phạm vi theo pha và danh sách chức năng | SCR-32 | FR-S2-03 | CMP-22 |  | `{functions:list:FunctionItem!, approval:FunctionListApproval, scope:object}` |  |
 | `PUT /projects/{projectId}/s2/functions` | `saveFunctions` | Sửa danh sách chức năng trước khi duyệt | SCR-32 | FR-S2-03 | CMP-22 | `{functions:list:FunctionItem!}` | `{functions:list:FunctionItem!}` | ERR-DOC-03 |
 | `POST /projects/{projectId}/s2/functions/approve` | `approveFunctions` | Duyệt danh sách chức năng | SCR-32 | FR-S2-16 | CMP-22 |  | `FunctionListApproval` | ERR-PRJ-05 |
 | `POST /projects/{projectId}/s2/sections/{sectionId}/rewrite` | `rewriteSection` | Yêu cầu tác tử viết lại một mục | SCR-33, SCR-34, SCR-35 | FR-S2-12 | CMP-22 | `{docId:string!, instruction:text!}` | `AgentRun` | ERR-S2-01, ERR-S2-03, ERR-AIC-01, ERR-AIC-06 |
 | `GET /projects/{projectId}/s2/vague-words` | `scanVagueWords` | Quét từ mơ hồ trong phát biểu FR, BR, NFR | SCR-37 | FR-S2-13 | CMP-22 |  | `VagueWordHit[]` |  |
-| `POST /projects/{projectId}/s2/examples/recompute` | `recomputeExamples` | Tính lại mọi ví dụ số bằng bộ tính tất định | SCR-37 | FR-S2-06 | CMP-22 |  | `NumericExample[]` | ERR-S2-02 |
-| `POST /projects/{projectId}/s2/diagrams/render` | `renderDiagram` | Vẽ sơ đồ từ mô tả văn bản | SCR-36 | FR-S2-11 | CMP-22 | `{source:text!, type:string!}` | `{svg:text!}` | ERR-S2-04 |
+| `POST /projects/{projectId}/s2/examples/recompute` | `recomputeExamples` | Tính lại mọi ví dụ số bằng bộ tính tất định | SCR-37 | FR-S2-06 | CMP-22 |  | `ExampleResult[]` | ERR-S2-02 |
+| `POST /projects/{projectId}/s2/diagrams/render` | `renderDiagram` | Vẽ sơ đồ từ mô tả văn bản | SCR-36 | FR-S2-11 | CMP-22 | `{source:text!, type:enum[flowchart, sequence, state, usecase]!}` | `{svg:text!}` | ERR-S2-04 |
 <!-- GEN:ENDPOINTS:END -->
 
 ## 7. Sơ đồ tuần tự

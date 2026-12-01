@@ -1,0 +1,40 @@
+/* Kiểu riêng của SCR-47 (TSK-103), lấy từ prototype giai đoạn 4 (docs/UIUX/prototype/assets/proto.css:
+   .swatch, .swatches, .spacebar). Màu, cỡ chữ, khoảng cách chỉ dùng biến của bộ quy chuẩn (BR-S4-04);
+   màu nền của ô màu và chiều rộng của thanh khoảng cách là giá trị của bộ quy chuẩn đang xem. */
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  color: var(--color-dimmed);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+}
+.swatch .chip {
+  height: 2.5rem;
+  border: 1px solid var(--color-gray-2);
+  border-radius: var(--radius-sm);
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  gap: var(--spacing-xxs);
+}
+.spacebar {
+  height: 0.75rem;
+  background: var(--color-primary-4);
+  border-radius: var(--radius-sm);
+}
+.field .hint {
+  color: var(--color-dimmed);
+  font-size: var(--font-size-xs);
+}
+.file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-gray-0);
+}

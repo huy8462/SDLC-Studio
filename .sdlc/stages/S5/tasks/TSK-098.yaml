@@ -19,8 +19,18 @@ designRefs:
 - A11yViolation
 - DesignComment
 dependsOn: []
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Kiểu và lược đồ tám thực thể; đọc `docs/UIUX` và `.sdlc/stages/S4` tại một commit và từ ảnh chụp của cổng
+  files:
+  - packages/stages/s4/src/model.ts
+  - packages/stages/s4/src/store.ts
+  - packages/stages/s4/src/store.test.ts
+  - packages/stages/s4/src/index.ts
+  - packages/stages/s4/package.json
+  brCodes: []
+  verify: Đọc đủ 77 SCR, luồng và bộ quy chuẩn của SDLC-Studio
+doneCriteria: Đọc, ghi `tokens.json`, `flows.yaml`, `screens.yaml`, `tokens-approval.yaml`, `comments.yaml`, ảnh chụp và kết quả a11y đúng lược đồ; đọc được dữ liệu UI/UX của SDLC-Studio. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

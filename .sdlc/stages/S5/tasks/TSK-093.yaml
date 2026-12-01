@@ -14,8 +14,27 @@ defCodes: []
 designRefs: []
 dependsOn:
 - TSK-091
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Skill `arch-options`, `tsd`, `ddd`, `review-s3`; `AgentDefinition` với phạm vi ghi, điều kiện trước (ràng buộc đã lưu, phương án đã chọn, TSD có CMP)
+  files:
+  - packages/stages/s3/skills/arch-options/SKILL.md
+  - packages/stages/s3/skills/tsd/SKILL.md
+  - packages/stages/s3/skills/ddd/SKILL.md
+  - packages/stages/s3/skills/review-s3/SKILL.md
+  - packages/stages/s3/src/agents.ts
+  - packages/stages/s3/src/agents.test.ts
+  - packages/server/src/agents.ts
+  brCodes: []
+  verify: 'Test với bộ nối Claude giả: đơn vị ghi ngoài `docs/TSD` bị loại'
+- order: 2
+  action: '`compose-ddd` theo từng CMP: đơn vị là CMP, chạy bộ sinh sau mỗi đơn vị, bắt đầu lại từ CMP chưa có'
+  files:
+  - packages/stages/s3/src/agents.ts
+  - packages/stages/s3/src/agents.test.ts
+  brCodes: []
+  verify: Dừng giữa chừng rồi chạy lại thì bắt đầu từ CMP chưa có
+doneCriteria: Bốn tác tử `options`, `compose-tsd`, `compose-ddd`, `review` của giai đoạn 3 có skill không chứa tên mô hình; `compose-ddd` commit theo từng CMP và soạn tiếp từ CMP chưa có. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

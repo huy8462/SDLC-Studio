@@ -72,7 +72,7 @@ def load_scrs(frs):
     """Pha của SCR: cột Pha ở SRS-00; ở SRS-01 đến SRS-08 là pha nhỏ nhất của các FR trong cột FR."""
     scrs = {}
     for f in sorted(os.listdir(os.path.join(ROOT, 'docs/SRS'))):
-        if not re.match(r'SRS-0\d', f): continue
+        if not re.match(r'SRS-0\d', f) or f.endswith('.en.md'): continue
         for line in rd('docs/SRS/' + f).splitlines():
             c = [x.strip() for x in line.strip().strip('|').split(' | ')]
             if len(c) >= 5 and re.match(r'^SCR-\d+$', c[0]) and c[0] not in scrs:

@@ -2500,33 +2500,6 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        /** Cấu hình bản cài đặt */
-        InstallConfig: {
-            /** @description Phiên bản lược đồ Ràng buộc: Bằng 1 ở bản 0.1 */
-            schemaVersion: number;
-            localUser?: components["schemas"]["User"];
-            /** @description Sổ đăng ký dự án Ràng buộc: Mã dự án và đường dẫn repo đều duy nhất */
-            projects: components["schemas"]["ProjectRef"][];
-            /** @description Địa chỉ nghe của máy chủ web Ràng buộc: Mặc định 127.0.0.1 */
-            serverHost: string;
-            /** @description Cổng của máy chủ web Ràng buộc: 1024..65535, mặc định 4680 */
-            serverPort: number;
-            connection?: components["schemas"]["ClaudeConnection"];
-            /** @description Vị trí Claude Code khi không có trong PATH Ràng buộc: Đường dẫn tuyệt đối tới tệp chạy */
-            claudePath?: string;
-        };
-        /** Đăng ký dự án */
-        ProjectRef: {
-            /** @description Mã dự án Ràng buộc: Như Project.code */
-            code: string;
-            /** @description Đường dẫn repo Ràng buộc: Đường dẫn tuyệt đối, chuẩn hóa; so sánh không phân biệt hoa thường trên Windows */
-            repoPath: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm gắn repo vào bản cài đặt
-             */
-            addedAt: string;
-        };
         /** Kết nối Claude */
         ClaudeConnection: {
             /**
@@ -2584,27 +2557,6 @@ export interface components {
             ok: boolean;
             /** @description Lý do khi không đạt, hoặc ghi chú */
             detail?: string;
-        };
-        /** Dòng nhật ký gọi mô hình */
-        ModelCallLog: {
-            /**
-             * Format: date-time
-             * @description Thời điểm gọi
-             */
-            at: string;
-            /** @description Mô hình */
-            model: string;
-            /** @description Dự án */
-            projectCode: string;
-            /** @description Giai đoạn Ràng buộc: 0..8; 0 là kiểm tra kết nối */
-            stage: number;
-            /** @description Lần chạy */
-            runId?: string;
-            /**
-             * @description Cách kết nối
-             * @enum {string}
-             */
-            mode: "subscription" | "api_key";
         };
         /** Dự án */
         Project: {
@@ -2772,17 +2724,6 @@ export interface components {
             reason?: string;
             /** @description Pha Ràng buộc: 0..4; đọc từ cột "Pha" của dòng khai báo */
             phase?: number;
-        };
-        /** Liên kết */
-        Link: {
-            /** @description Mã ở dòng hoặc khối khai báo */
-            from: string;
-            /** @description Mã được tham chiếu */
-            to: string;
-            /** @description Tài liệu khai báo liên kết */
-            docId: string;
-            /** @description Dòng */
-            line: number;
         };
         /** Vi phạm */
         Violation: {
@@ -3114,6 +3055,8 @@ export interface components {
             files: string[];
             /** @description Mã ERR khi bị loại */
             rejectReason?: string;
+            /** @description Chi tiết khi bị loại (tệp, lý do), để người dùng biết sửa ở đâu */
+            rejectDetail?: string;
         };
         /** Sự kiện tiến độ */
         RunEvent: {
@@ -3203,22 +3146,22 @@ export interface components {
             vagueWordCount: number;
             /** @description Mã CHK bổ sung */
             extraChecks: string[];
-            /** @description Tên hiển thị theo ngôn ngữ (CR-013, SCR-21) */
+            /** @description Tên hiển thị theo ngôn ngữ (yêu cầu thay đổi số 13, SCR-21) */
             title?: {
                 vi?: string;
                 en?: string;
             };
-            /** @description Ngôn ngữ của template (CR-013, SCR-21) */
+            /** @description Ngôn ngữ của template (yêu cầu thay đổi số 13, SCR-21) */
             languages?: ("vi" | "en")[];
-            /** @description Thư mục gói, tương đối với bản cài đặt, ví dụ packs/default (CR-013, SCR-21) */
+            /** @description Thư mục gói, tương đối với bản cài đặt, ví dụ packs/default (yêu cầu thay đổi số 13, SCR-21) */
             source?: string;
-            /** @description Template tài liệu của gói (CR-013, SCR-21) */
+            /** @description Template tài liệu của gói (yêu cầu thay đổi số 13, SCR-21) */
             templates?: {
                 id: string;
                 type: string;
                 language: string;
             }[];
-            /** @description Danh mục từ mơ hồ kèm gợi ý viết lại (CR-013, SCR-21) */
+            /** @description Danh mục từ mơ hồ kèm gợi ý viết lại (yêu cầu thay đổi số 13, SCR-21) */
             vagueWords?: {
                 language: string;
                 word: string;

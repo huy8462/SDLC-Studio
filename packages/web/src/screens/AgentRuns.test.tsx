@@ -54,7 +54,13 @@ const OLD = {
     endedAt: '2026-11-29T08:12:00Z',
     units: [
       { name: 'BRD-02', status: 'committed', commit: '9d1e2aa77', files: ['docs/BRD/a.vi.md'] },
-      { name: 'Hỏng', status: 'rejected', files: ['.sdlc/x.yaml'], rejectReason: 'ERR-PRJ-05' },
+      {
+        name: 'Hỏng',
+        status: 'rejected',
+        files: ['.sdlc/x.yaml'],
+        rejectReason: 'ERR-PRJ-05',
+        rejectDetail: 'files: .sdlc/x.yaml',
+      },
     ],
   }),
   runId: 'R20261129-080000-old1',
@@ -135,6 +141,9 @@ describe('SCR-22 Tiến độ tác tử', () => {
     expect(document.querySelector('[data-unit="BRD-02"]')?.textContent).toContain('commit 9d1e2aa');
     expect(document.querySelector('[data-unit="Hỏng"]')?.textContent).toContain(
       'bị loại: ERR-PRJ-05',
+    );
+    expect(document.querySelector('[data-unit="Hỏng"]')?.textContent).toContain(
+      '(files: .sdlc/x.yaml)',
     );
     expect(screen.getByText(/1 đơn vị đã commit/)).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Dừng' })).toBeNull();

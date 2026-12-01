@@ -123,13 +123,25 @@ describe('kiểu của chỉ mục khớp lược đồ trong openapi.yaml (đi�
   const schemas = (
     openapi.ok ? (openapi.value as { components: { schemas: Record<string, Schema> } }) : undefined
   )?.components.schemas;
+  // Thực thể không thao tác nào dùng tới (ví dụ `Link`) không có trong openapi.yaml (mục 6.4 của DDD
+  // tổng quan, TSK-111): lấy tên thuộc tính từ nguồn sinh `docs/DDD/_data/entities.yaml`.
+  const data = parseYamlValue(
+    readFileSync(new URL('../../../docs/DDD/_data/entities.yaml', import.meta.url), 'utf8'),
+  );
+  const entities = (
+    data.ok
+      ? (data.value as { entities: { name: string; fields: { name: string }[] }[] })
+      : undefined
+  )?.entities;
+  const propertyNames = (name: string) =>
+    schemas?.[name]
+      ? Object.keys(schemas[name].properties)
+      : (entities?.find((e) => e.name === name)?.fields.map((f) => f.name) ?? []);
 
   it.each(Object.keys(TRACE_FIELDS) as (keyof typeof TRACE_FIELDS)[])(
     'tên thuộc tính của %s trùng lược đồ',
     (name) => {
-      expect([...TRACE_FIELDS[name]].sort()).toEqual(
-        Object.keys(schemas?.[name]?.properties ?? {}).sort(),
-      );
+      expect([...TRACE_FIELDS[name]].sort()).toEqual(propertyNames(name).sort());
     },
   );
 

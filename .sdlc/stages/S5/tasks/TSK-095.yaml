@@ -16,8 +16,20 @@ designRefs:
 - SCR-41
 dependsOn:
 - TSK-094
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: SCR-39 Ràng buộc kỹ thuật, SCR-40 So sánh phương án (bảng NFR × phương án, chọn kèm lý do), SCR-41 ADR
+  files:
+  - packages/web/src/screens/s3/Constraints.tsx
+  - packages/web/src/screens/s3/ArchOptions.tsx
+  - packages/web/src/screens/s3/Adrs.tsx
+  - packages/web/src/screens/s3/s3a.test.tsx
+  - packages/web/src/routes.tsx
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  brCodes: []
+  verify: Test giao diện đạt
+doneCriteria: SCR-39, SCR-40, SCR-41 khớp prototype, đủ bốn trạng thái dữ liệu. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

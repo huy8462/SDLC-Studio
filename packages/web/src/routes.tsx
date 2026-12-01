@@ -1,7 +1,7 @@
 /**
  * Bảng đường dẫn của giao diện web theo mục 5.16 của DDD-00. Mốc M0.3 có SCR-01 đến SCR-05 và
  * SCR-19; mốc M0.4 thêm SCR-07, SCR-20 và danh sách tài liệu của giai đoạn (phần đầu của SCR-06); mốc M1.1
- * thêm SCR-08, SCR-13, SCR-14; mốc M1.2 thay danh sách tài liệu bằng SCR-06 đầy đủ và thêm SCR-10, SCR-11, SCR-12, SCR-18; mốc M1.3 thêm SCR-22; mốc M1.4 thêm SCR-09, SCR-21; mốc M1.5 thêm SCR-15, SCR-16, SCR-23; mốc M1.6 thêm màn hình của gói giai đoạn 1 (SCR-25 đến SCR-29) dưới `/p/:projectId/stage/1/`; mốc M1.7 thêm màn hình của gói giai đoạn 2 (SCR-31 đến SCR-37) dưới `/p/:projectId/stage/2/`; đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
+ * thêm SCR-08, SCR-13, SCR-14; mốc M1.2 thay danh sách tài liệu bằng SCR-06 đầy đủ và thêm SCR-10, SCR-11, SCR-12, SCR-18; mốc M1.3 thêm SCR-22; mốc M1.4 thêm SCR-09, SCR-21; mốc M1.5 thêm SCR-15, SCR-16, SCR-23; mốc M1.6 thêm màn hình của gói giai đoạn 1 (SCR-25 đến SCR-29) dưới `/p/:projectId/stage/1/`; mốc M1.7 thêm màn hình của gói giai đoạn 2 (SCR-31 đến SCR-37) dưới `/p/:projectId/stage/2/`; mốc M2.2 thêm SCR-39 đến SCR-46 dưới `/p/:projectId/stage/3/`; mốc M2.3 thêm SCR-47 đến SCR-52 dưới `/p/:projectId/stage/4/`; mốc M2.4 thêm SCR-57 đến SCR-59 dưới `/p/:projectId/stage/6/`; đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
  */
 import { Navigate, type RouteObject } from 'react-router';
 
@@ -18,6 +18,23 @@ import { Functions } from './screens/s2/Functions.js';
 import { Quality } from './screens/s2/Quality.js';
 import { Screens } from './screens/s2/Screens.js';
 import { SpecTables } from './screens/s2/SpecTables.js';
+import { Adrs } from './screens/s3/Adrs.js';
+import { ApiSpec } from './screens/s3/ApiSpec.js';
+import { ArchOptions } from './screens/s3/ArchOptions.js';
+import { Architecture } from './screens/s3/Architecture.js';
+import { Assignment } from './screens/s3/Assignment.js';
+import { Constraints } from './screens/s3/Constraints.js';
+import { DataModel } from './screens/s3/DataModel.js';
+import { Threats } from './screens/s3/Threats.js';
+import { A11y } from './screens/s4/A11y.js';
+import { Prototype } from './screens/s4/Prototype.js';
+import { Screenshots } from './screens/s4/Screenshots.js';
+import { DesignTokens } from './screens/s4/DesignTokens.js';
+import { ScreenFlows } from './screens/s4/ScreenFlows.js';
+import { ScreenList } from './screens/s4/ScreenList.js';
+import { Coverage } from './screens/s6/Coverage.js';
+import { TestCases } from './screens/s6/TestCases.js';
+import { TestPlan } from './screens/s6/TestPlan.js';
 import { ClaudeConnection } from './screens/ClaudeConnection.js';
 import { CodeLookup } from './screens/CodeLookup.js';
 import { CrDetail } from './screens/CrDetail.js';
@@ -64,6 +81,23 @@ export const ROUTE_TABLE = [
   { path: '/p/:projectId/stage/2/api', scr: 'SCR-35', element: <Apis /> },
   { path: '/p/:projectId/stage/2/diagrams', scr: 'SCR-36', element: <Diagrams /> },
   { path: '/p/:projectId/stage/2/quality', scr: 'SCR-37', element: <Quality /> },
+  { path: '/p/:projectId/stage/3/constraints', scr: 'SCR-39', element: <Constraints /> },
+  { path: '/p/:projectId/stage/3/options', scr: 'SCR-40', element: <ArchOptions /> },
+  { path: '/p/:projectId/stage/3/adrs/:adr?', scr: 'SCR-41', element: <Adrs /> },
+  { path: '/p/:projectId/stage/3/architecture', scr: 'SCR-42', element: <Architecture /> },
+  { path: '/p/:projectId/stage/3/assignment', scr: 'SCR-43', element: <Assignment /> },
+  { path: '/p/:projectId/stage/3/data-model', scr: 'SCR-44', element: <DataModel /> },
+  { path: '/p/:projectId/stage/3/api-spec', scr: 'SCR-45', element: <ApiSpec /> },
+  { path: '/p/:projectId/stage/3/threats', scr: 'SCR-46', element: <Threats /> },
+  { path: '/p/:projectId/stage/4/tokens', scr: 'SCR-47', element: <DesignTokens /> },
+  { path: '/p/:projectId/stage/4/flows', scr: 'SCR-48', element: <ScreenFlows /> },
+  { path: '/p/:projectId/stage/4/screens', scr: 'SCR-49', element: <ScreenList /> },
+  { path: '/p/:projectId/stage/4/prototype/:scr?', scr: 'SCR-50', element: <Prototype /> },
+  { path: '/p/:projectId/stage/4/screenshots', scr: 'SCR-51', element: <Screenshots /> },
+  { path: '/p/:projectId/stage/4/a11y', scr: 'SCR-52', element: <A11y /> },
+  { path: '/p/:projectId/stage/6/test-plan', scr: 'SCR-57', element: <TestPlan /> },
+  { path: '/p/:projectId/stage/6/test-cases/:tc?', scr: 'SCR-58', element: <TestCases /> },
+  { path: '/p/:projectId/stage/6/coverage', scr: 'SCR-59', element: <Coverage /> },
   { path: '/p/:projectId/doc/:docId', scr: 'SCR-07', element: <DocumentView /> },
   { path: '/p/:projectId/doc/:docId/diff', scr: 'SCR-08', element: <VersionDiff /> },
   { path: '/p/:projectId/export', scr: 'SCR-09', element: <Export /> },

@@ -19,8 +19,19 @@ designRefs:
 - SCR-52
 dependsOn:
 - TSK-102
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: SCR-50 Prototype trong iframe `sandbox="allow-scripts"`, đổi kích thước, nhận xét và sửa bằng lời; SCR-51 Thư viện ảnh; SCR-52 Kết quả khả năng truy cập
+  files:
+  - packages/web/src/screens/s4/Prototype.tsx
+  - packages/web/src/screens/s4/Screenshots.tsx
+  - packages/web/src/screens/s4/A11y.tsx
+  - packages/web/src/screens/s4/s4b.test.tsx
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  brCodes: []
+  verify: Test giao diện đạt
+doneCriteria: SCR-50 nhúng prototype trong iframe sandbox, ghi và xử lý nhận xét, sửa một màn hình bằng lời; SCR-51, SCR-52 khớp prototype. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

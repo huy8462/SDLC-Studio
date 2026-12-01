@@ -107,6 +107,7 @@
     "@napi-rs/keyring": "2.1.2",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
+    "axe-core": "4.11.4",
     "diff": "8.0.4",
     "docx": "9.15.4",
     "execa": "10.2.1",

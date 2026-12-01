@@ -3,12 +3,13 @@
  * các màn hình của Pha 1 (SCR-06, 08 đến 16, 18, 21 đến 23, 25 đến 29, 31 đến 37). Mỗi
  * màn hình được tìm theo `data-scr` ở phần tử gốc, đợi hết trạng thái đang tải, rồi kiểm; không
  * được có vi phạm mức critical hoặc serious. Chạy trên máy chủ riêng để thấy SCR-01 trước khi thiết
- * lập lần đầu.
+ * lập lần đầu. Màn hình của Pha 2 (SCR-39 đến 52, 57 đến 59; TSK-110) kiểm trên bản sao repo
+ * SDLC-Studio có thêm phương án kiến trúc và test case mẫu để các màn hình ở trạng thái có dữ liệu.
  */
 import { readdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-import { api, axeSerious, ensureProject, expect, test } from './fixtures.js';
+import { api, axeSerious, commitFiles, ensureProject, expect, test } from './fixtures.js';
 
 /** Bộ đề đi kèm của repo; lần chạy của kiểm thử bị xóa sau khi kiểm. */
 const EVAL_RESULTS = fileURLToPath(new URL('../../../evals/results/', import.meta.url));
@@ -95,4 +96,84 @@ test('màn hình của Pha 0 và Pha 1 không có vi phạm axe mức critical, 
     await rm(`${EVAL_RESULTS}${run.runId}.yaml`, { force: true });
     if (before.length === 0) await rm(EVAL_RESULTS, { recursive: true, force: true });
   }
+});
+
+const TEST_DOC = `---
+sdlc: 1
+id: TEST-A11Y
+type: TEST
+stage: 6
+title: Test case mẫu
+language: vi
+version: "0.1"
+---
+# Test case mẫu
+
+## Bảng ghi nhận thay đổi
+
+<!-- sdlc:changelog -->
+| Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
+|---|---|---|---|---|---|
+| (chưa có) | 01/12/2026 | Toàn bộ | Lập | Khởi tạo | 0.1 |
+
+## 1. Test case
+
+<!-- sdlc:table declares=TC -->
+| Mã | Yêu cầu nguồn | Điều kiện trước | Dữ liệu | Các bước | Kết quả mong đợi | Loại | Cách chạy | Ưu tiên |
+|---|---|---|---|---|---|---|---|---|
+| TC-A11Y-001 | FR-PRJ-01 | Đã cài đặt | Mã dự án mẫu | Tạo dự án | Dự án được tạo | Thuận | Tự động | Bắt buộc |
+`;
+
+const OPTIONS = `decisions:
+- key: luu-tru
+  title: Cách lưu dữ liệu
+items:
+- decisionKey: luu-tru
+  name: Tệp YAML trong git
+  description: Lưu mọi dữ liệu thành tệp trong repo.
+  pros: Đơn giản
+  cons: Chậm khi lớn
+  ratings: []
+  chosen: false
+- decisionKey: luu-tru
+  name: Cơ sở dữ liệu nhúng
+  description: Lưu vào một tệp cơ sở dữ liệu.
+  pros: Nhanh
+  cons: Thêm phụ thuộc
+  ratings: []
+  chosen: false
+`;
+
+test('màn hình của Pha 2 không có vi phạm axe mức critical, serious', async ({ page, studio }) => {
+  test.setTimeout(300_000);
+  const dir = studio.repo('self');
+  commitFiles(
+    dir,
+    { 'docs/TSD/_data/options.yaml': OPTIONS, 'docs/TEST/test-case-a11y.vi.md': TEST_DOC },
+    'TSK-110: dữ liệu mẫu cho kiểm axe',
+  );
+  await page.goto(`${studio.origin}/projects`);
+  await ensureProject(page, studio, 'PHA2', dir);
+  const o = `${studio.origin}/p/PHA2/stage`;
+  const screens: [string, string][] = [
+    ['3/constraints', 'SCR-39'],
+    ['3/options', 'SCR-40'],
+    ['3/adrs', 'SCR-41'],
+    ['3/adrs/ADR-001', 'SCR-41'],
+    ['3/architecture', 'SCR-42'],
+    ['3/assignment', 'SCR-43'],
+    ['3/data-model', 'SCR-44'],
+    ['3/api-spec', 'SCR-45'],
+    ['3/threats', 'SCR-46'],
+    ['4/tokens', 'SCR-47'],
+    ['4/flows', 'SCR-48'],
+    ['4/screens', 'SCR-49'],
+    ['4/prototype/SCR-02', 'SCR-50'],
+    ['4/screenshots', 'SCR-51'],
+    ['4/a11y', 'SCR-52'],
+    ['6/test-plan', 'SCR-57'],
+    ['6/test-cases', 'SCR-58'],
+    ['6/coverage', 'SCR-59'],
+  ];
+  for (const [path, scr] of screens) await check(page, `${o}/${path}`, scr);
 });

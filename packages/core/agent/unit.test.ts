@@ -54,12 +54,14 @@ describe('commitUnit (TSK-054 bước 2)', () => {
       { repo: f.t.repo, dir, def: COMPOSE, runId: 'R20261130-080000-hong', author: TEST_AUTHOR },
       'Hỏng',
     );
-    expect(r.ok && r.value?.unit).toEqual({
+    expect(r.ok && r.value?.unit).toMatchObject({
       name: 'Hỏng',
       status: 'rejected',
       files: ['docs/BRD/hong.vi.md'],
       rejectReason: 'ERR-TRC-01',
     });
+    // Chi tiết nêu tệp sai (test Windows Pha 2).
+    expect(r.ok && r.value?.unit.rejectDetail).toMatch(/^file: docs\/BRD\/hong\.vi\.md/);
     expect((await worktreeChanges(dir)).ok && (await worktreeChanges(dir))).toEqual({
       ok: true,
       value: [],

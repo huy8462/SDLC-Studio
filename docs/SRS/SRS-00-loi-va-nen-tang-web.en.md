@@ -5,7 +5,7 @@ type: SRS
 stage: 2
 title: SRS-00. Shared core and web platform
 language: en
-version: "0.7"
+version: "0.8"
 translationOf: SRS-00
 sourceHashes:
   "1": d6237a9248d8a0c611eacd9c27614dc90a95d2c58e200353e931c240cfe652bf
@@ -15,13 +15,13 @@ sourceHashes:
   "5": b8908122719fcc29df394e612ef1bebbba0061ee71c55453acb850b4b1ef5987
   "6": 4217e222f3c354672e04919fb095bab398023323c7aabb4c30ea3dca4d3fef70
   "7": e477dcb44cc6458aad84d3650bc08e22c3f5d171c06db7e1046601dc98242b3e
-  "8": 35e04554b0dc9a93969daeff99cfcdd159598bd3bdc51191fb00caef7a15acbd
+  "8": 03246fca50ed11876e29611becfee9032d0ac807fee9d3b5db8cb1a896a3ef42
   "9": c517a1054fb9cfcbec7330c850dd314026b0476255df2745af4acf74eeeaa191
   "10": 59e62a6cf4bd09fc5d27ec5352997d6ddb75343b97fd64aa93283c92aa89c46e
   "11": c2e8e5faed178792df1d3d69a423f2f83d4afeab07a03c592c61540c53a3978f
   "12": 99a031661c197c418726cdb4e6cf1165bbc445e70ef1874e69c29efd7593211e
   "13": 22710f149eaa536dbd85059a9894e4747d3ce74e98be89ba11feddf880d4d2de
-  bang-ghi-nhan-thay-doi: 5d0dbb5763a6664969850c239c39e62547ebe1d384edaa21241a754a02d051a7
+  bang-ghi-nhan-thay-doi: 3d1ae21df999944e8ac900a64940788c139950393b1cc2b7c0a81b9de7f5e03e
 ---
 # SRS-00. Shared core and web platform
 
@@ -47,6 +47,7 @@ sourceHashes:
 | 0.4 | 29/11/2026 | FR-PRJ-02, FR-PUB-07, FR-GAT-13, FR-AIC-01, FR-AIC-05; BR table in section 5 | FRs now refer to BR-COR-08, BR-COR-26, BR-COR-27, API-01, API-02; split the BR table: BR-COR-01, BR-COR-04 (clarifications of BRD-00 rules) moved to a lookup table | Change request no. 8: content fixes for 142 traceability violations, approved by the product owner on 29/11/2026 | 0.5 |
 | 0.5 | 29/11/2026 | Section 7.2 (SCR-01 field table) | Added optional field 2 "Email"; interface language becomes field 3 | Change request no. 11: result of TSK-020 | 0.6 |
 | 0.6 | 30/11/2026 | FR-CHG-01; BR table in section 5; after the BR table | The Phase column of FR-CHG-01 is now a single number; added Scope, WHEN, THEN labels to BR-COR-23 to 27; added numeric example blocks for BR-COR-21, 23, 24 | Change request no. 13: result of TSK-089, running gates 1 and 2 on SDLC Studio's own documents | 0.7 |
+| 0.7 | 01/12/2026 | Section 8.3 (API-03, API-04, API-05) | The outputs of API-03 and API-05 are written as field names with the explanation in parentheses; exit code 2 of API-04 names ERR-TRC-01, of API-05 names ERR-AIC-01 | Change request no. 14: result of TSK-111, comparing the SRS APIs with the detailed specification (CHK-S3-04) | 0.8 |
 
 All content is in the (proposed) state, except the points that fall under the product owner's decisions in section 13.1 of the overview BRD. Scope by phase, the code system, NFRs and open items follow the overview SRS and are not repeated here.
 
@@ -643,8 +644,8 @@ Command names, field names and formats are proposed by the author; the detailed 
 | Command (proposed) | `sdlc check` | `sdlc gate <số cổng>` | `sdlc eval` |
 | Related FRs | FR-TRC-01 to 04 | FR-GAT-15 | FR-EVL-02, FR-EVL-03 |
 | Input | Repo path (default: current folder) | Repo path; gate number from 1 to 8 | Suite path; stages to run (default: all) |
-| Output | List of violations (type, code, document, location); coverage of each layer pair; as a table for human readers and in a structured form for machines | Result of each Blocking and Statistic CHK; list of violations | By stage: rate of seeded defects detected; rate per BR-COR-24; number of extra rows |
-| Exit code | 0: no violations; 1: at least one violation; 2: cannot run (ERR-TRC-01) | 0: all Blocking CHKs passed; 1: a Blocking CHK failed; 2: cannot run | 0: run completed; 2: cannot run |
+| Output | List of violations (type, code, document, location); coverage of each layer pair (both as a table for human readers and in a structured form for machines) | Result of each Blocking and Statistic CHK; list of violations | Results by stage (rate of seeded defects detected, rate per BR-COR-24, number of extra rows) |
+| Exit code | 0: no violations; 1: at least one violation; 2: cannot run (ERR-TRC-01) | 0: all Blocking CHKs passed; 1: a Blocking CHK failed; 2: cannot run (ERR-TRC-01) | 0: run completed; 2: cannot run (ERR-AIC-01 when the part that needs an agent has no Claude connection) |
 | Constraints | No web server needed (NFR-19); no AI model calls; no internet needed | Same as API-03; does not run the review agent | Parts that need an agent need the Claude connection |
 
 ## 9. Error codes

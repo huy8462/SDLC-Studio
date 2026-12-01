@@ -17,8 +17,27 @@ defCodes: []
 designRefs: []
 dependsOn:
 - TSK-105
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: 'Đọc bảng TC (9 cột), đếm G và N của BR (BR-S6-21), số TC tối thiểu, TC từ ví dụ số và từ API, quét dữ liệu giả (`sample: true`, mẫu dữ liệu cá nhân của gói miền)'
+  files:
+  - packages/stages/s6/src/rules.ts
+  - packages/stages/s6/src/rules.test.ts
+  brCodes:
+  - BR-S6-21
+  verify: Ví dụ đếm ngưỡng của SRS-06 là test
+- order: 2
+  action: Ma trận độ phủ; CHK-S6 phần thiết kế; `StagePack` của giai đoạn 6 (loại TEST, tầng TC)
+  files:
+  - packages/stages/s6/src/coverage.ts
+  - packages/stages/s6/src/checks.ts
+  - packages/stages/s6/src/checks.test.ts
+  - packages/stages/s6/src/pack.ts
+  - packages/server/src/gate-engine.ts
+  brCodes:
+  - BR-S6-05
+  verify: '`sdlc gate 6` chạy CHK của phần thiết kế'
+doneCriteria: Đếm G, N và số TC tối thiểu cho mọi BR của SRS-00; ma trận độ phủ FR, BR, SCR, API; CHK-S6-01, 02, 08, 10, 11 đăng ký cho phần thiết kế của cổng 6. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

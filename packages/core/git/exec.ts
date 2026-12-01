@@ -8,7 +8,7 @@
  * - Thời gian chờ mỗi lệnh 30 giây.
  * - Phiên bản git tối thiểu 2.40; thiếu git hoặc thấp hơn thì SYS-07.
  */
-import { execFile } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 
 import { err, ok, type Result } from '../kernel/index.js';
 
@@ -90,6 +90,37 @@ export function gitRaw(
     child.stdin?.on('error', () => undefined);
     child.stdin?.end(options.input ?? '');
   });
+}
+
+/**
+ * Chạy đồng bộ một lệnh git phải thành công (cho mã chỉ có thể chạy đồng bộ, ví dụ hàm `run` của một
+ * CHK cần đọc thêm tệp tại commit của ảnh chụp). Cùng cấu hình cố định, biến môi trường và thời gian
+ * chờ như `git`. Không có git là SYS-07; mã thoát khác 0, quá thời gian chờ là SYS-01.
+ */
+export function gitSync(
+  cwd: string,
+  args: readonly string[],
+  options: Pick<GitOptions, 'input' | 'timeoutMs'> = {},
+): Result<Buffer> {
+  try {
+    return ok(
+      execFileSync('git', [...GIT_FIXED_ARGS, ...args], {
+        cwd,
+        env: gitEnv(),
+        ...(options.input === undefined ? {} : { input: options.input }),
+        maxBuffer: 1024 * 1024 * 1024,
+        timeout: options.timeoutMs ?? GIT_TIMEOUT_MS,
+        windowsHide: true,
+        stdio: ['pipe', 'pipe', 'pipe'],
+      }),
+    );
+  } catch (e) {
+    const x = e as NodeJS.ErrnoException & { stderr?: Buffer | string };
+    if (x.code === 'ENOENT') return err('SYS-07', { tool: 'git' }, e);
+    const stderr = x.stderr === undefined ? '' : x.stderr.toString();
+    const reason = stderr.trim().split('\n')[0] || (x.message.split('\n')[0] ?? '');
+    return err('SYS-01', { command: `git ${args[0] ?? ''}`, reason }, e);
+  }
 }
 
 function spawnFailure(args: readonly string[], e: GitSpawnError): Result<never> {

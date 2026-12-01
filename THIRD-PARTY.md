@@ -2,7 +2,7 @@
 
 Tệp sinh tự động bằng `npm run licenses` từ `package-lock.json`; không sửa tay. Chính sách giấy phép theo ADR-022: thư viện liên kết vào sản phẩm chỉ mang MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0, CC0-1.0, Unlicense, BlueOak-1.0.0, 0BSD. SDLC Studio phát hành theo Apache-2.0 (tệp `LICENSE`).
 
-Tổng: 732 thư viện (366 liên kết vào sản phẩm, 366 công cụ phát triển). Theo giấy phép: MIT: 606; ISC: 52; Apache-2.0: 25; BSD-3-Clause: 15; MPL-2.0: 14; BSD-2-Clause: 9; BlueOak-1.0.0: 6; (MIT OR CC0-1.0): 1; (MPL-2.0 OR Apache-2.0): 1; 0BSD: 1; Python-2.0: 1; Unlicense: 1.
+Tổng: 732 thư viện (371 liên kết vào sản phẩm, 361 công cụ phát triển). Theo giấy phép: MIT: 606; ISC: 52; Apache-2.0: 25; BSD-3-Clause: 15; MPL-2.0: 14; BSD-2-Clause: 9; BlueOak-1.0.0: 6; (MIT OR CC0-1.0): 1; (MPL-2.0 OR Apache-2.0): 1; 0BSD: 1; Python-2.0: 1; Unlicense: 1.
 
 ## 1. Thư viện liên kết vào sản phẩm
 
@@ -106,6 +106,7 @@ Tổng: 732 thư viện (366 liên kết vào sản phẩm, 366 công cụ phát
 | ajv-formats | 3.0.1 | MIT |
 | atomic-sleep | 1.0.0 | MIT |
 | avvio | 9.3.1 | MIT |
+| axe-core | 4.11.4 | MPL-2.0 |
 | bail | 2.0.2 | MIT |
 | balanced-match | 4.0.4 | MIT |
 | brace-expansion | 5.1.0 | MIT |
@@ -283,6 +284,7 @@ Tổng: 732 thư viện (366 liên kết vào sản phẩm, 366 công cụ phát
 | minimatch | 11.0.9 | BlueOak-1.0.0 |
 | minipass | 7.1.3 | BlueOak-1.0.0 |
 | ms | 2.1.3 | MIT |
+| nanoid | 3.3.20 | MIT |
 | nanoid | 6.0.2 | MIT |
 | npm-run-path | 6.0.0 | MIT |
 | on-exit-leak-free | 2.1.2 | MIT |
@@ -292,12 +294,14 @@ Tổng: 732 thư viện (366 liên kết vào sản phẩm, 366 công cụ phát
 | path-data-parser | 0.1.0 | MIT |
 | path-key | 4.0.0 | MIT |
 | path-scurry | 3.0.3 | BlueOak-1.0.0 |
+| picocolors | 1.1.1 | ISC |
 | pino | 10.4.0 | MIT |
 | pino-abstract-transport | 3.0.0 | MIT |
 | pino-std-serializers | 7.1.0 | MIT |
 | playwright-core | 1.63.0 | Apache-2.0 |
 | points-on-curve | 0.2.0 | MIT |
 | points-on-path | 0.2.1 | MIT |
+| postcss | 8.5.34 | MIT |
 | pretty-ms | 9.3.1 | MIT |
 | process-warning | 5.1.1 | MIT |
 | property-information | 7.2.0 | MIT |
@@ -335,6 +339,7 @@ Tổng: 732 thư viện (366 liên kết vào sản phẩm, 366 công cụ phát
 | setprototypeof | 1.2.0 | ISC |
 | signal-exit | 4.1.0 | ISC |
 | sonic-boom | 4.2.1 | MIT |
+| source-map-js | 1.2.4 | BSD-3-Clause |
 | space-separated-tokens | 2.0.2 | MIT |
 | split2 | 4.2.0 | ISC |
 | statuses | 2.0.2 | MIT |
@@ -486,7 +491,6 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | assertion-error | 2.0.1 | MIT |
 | async-function | 1.0.0 | MIT |
 | available-typed-arrays | 1.0.7 | MIT |
-| axe-core | 4.11.4 | MPL-2.0 |
 | balanced-match | 1.0.2 | MIT |
 | bcp-47 | 2.1.2 | MIT |
 | bcp-47-match | 2.0.3 | MIT |
@@ -640,7 +644,6 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | minimatch | 3.1.5 | ISC |
 | minimatch | 5.1.9 | ISC |
 | minimist | 1.2.8 | MIT |
-| nanoid | 3.3.20 | MIT |
 | napi-postinstall | 0.3.8 | MIT |
 | napi-windows-process-start-time | 0.1.0 | MIT |
 | natural-compare | 1.4.0 | MIT |
@@ -663,13 +666,11 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | path-exists | 4.0.0 | MIT |
 | path-key | 3.1.1 | MIT |
 | path-parse | 1.0.7 | MIT |
-| picocolors | 1.1.1 | ISC |
 | picomatch | 4.0.7 | MIT |
 | playwright | 1.63.0 | Apache-2.0 |
 | playwright-core | 1.65.1 | Apache-2.0 |
 | pluralize | 8.0.0 | MIT |
 | possible-typed-array-names | 1.1.0 | MIT |
-| postcss | 8.5.34 | MIT |
 | prelude-ls | 1.2.1 | MIT |
 | prettier | 3.10.1 | MIT |
 | pretty-format | 27.5.1 | MIT |
@@ -697,7 +698,6 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | side-channel-map | 1.0.1 | MIT |
 | side-channel-weakmap | 1.0.2 | MIT |
 | source-map | 0.6.1 | BSD-3-Clause |
-| source-map-js | 1.2.4 | BSD-3-Clause |
 | stable-hash-x | 0.2.0 | MIT |
 | std-env | 4.3.0 | MIT |
 | stop-iteration-iterator | 1.1.0 | MIT |

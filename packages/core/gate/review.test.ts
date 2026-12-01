@@ -143,7 +143,7 @@ describe('tác tử review của cổng (TSK-057)', () => {
     if (!started.ok) throw new Error(started.error.code);
     const final = await started.value.done;
     expect(final.outcome).toBe('completed');
-    expect(final.units).toEqual([
+    expect(final.units).toMatchObject([
       {
         name: 'G1#1',
         status: 'rejected',

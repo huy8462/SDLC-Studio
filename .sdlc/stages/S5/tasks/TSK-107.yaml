@@ -12,8 +12,18 @@ defCodes: []
 designRefs: []
 dependsOn:
 - TSK-106
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Skill `test-design` (theo bộ skill srs-test-support), `review-s6`; `AgentDefinition` với bảng G, N tính sẵn; `beforeUnit` quét dữ liệu giả
+  files:
+  - packages/stages/s6/skills/test-design/SKILL.md
+  - packages/stages/s6/skills/review-s6/SKILL.md
+  - packages/stages/s6/src/agents.ts
+  - packages/stages/s6/src/agents.test.ts
+  - packages/server/src/agents.ts
+  brCodes: []
+  verify: 'Test với bộ nối Claude giả: tệp test-data có số thẻ thật bị loại'
+doneCriteria: Tác tử `test-design` và phần review của giai đoạn 6 có skill; đầu vào có bảng ngưỡng tính sẵn; tệp dữ liệu kiểm thử có dữ liệu thật bị loại. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

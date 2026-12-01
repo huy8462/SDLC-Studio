@@ -90,7 +90,7 @@ contracts:
           properties:
             status: {$ref: '#/definitions/RunStatus', x-srs-field: Trạng thái}
             filesWritten: {type: array, items: {type: string}, x-srs-field: Danh sách tệp đã ghi}
-            events: {type: array, items: {$ref: '#/definitions/StepEvent'}, x-srs-field: Diễn biến từng bước, description: Phát dần theo luồng trong lúc chạy}
+            events: {type: array, items: {$ref: '#/definitions/StepEvent'}, x-srs-field: Diễn biến từng bước để hiển thị tiến độ, description: Phát dần theo luồng trong lúc chạy}
             usage: {$ref: '#/definitions/Usage', x-srs-field: Token vào và token ra hoặc lượng sử dụng do gói thuê bao báo}
             errorCode: {type: string, x-srs-field: Mã lỗi}
 
@@ -177,7 +177,7 @@ contracts:
           required: [gate]
           properties:
             repoPath: {type: string, default: ., x-srs-field: Đường dẫn repo}
-            gate: {type: integer, minimum: 1, maximum: 8, x-srs-field: Số cổng}
+            gate: {type: integer, minimum: 1, maximum: 8, x-srs-field: Số cổng từ 1 đến 8}
             format: {type: string, enum: [table, json], default: table, x-technical: true, x-adr: ADR-011}
         output:
           type: object
@@ -210,7 +210,7 @@ contracts:
             stages:
               type: array
               items: {$ref: 'openapi.yaml#/components/schemas/EvalStageResult'}
-              x-srs-field: Theo từng giai đoạn - tỷ lệ lỗi cài sẵn được phát hiện, tỷ lệ theo BR-COR-24, số dòng thừa
+              x-srs-field: Kết quả theo từng giai đoạn (tỷ lệ lỗi cài sẵn được phát hiện, tỷ lệ theo BR-COR-24, số dòng thừa)
 
   - x-srs-api: API-06
     name: Kiểm tra đường dẫn nguồn
@@ -279,6 +279,22 @@ contracts:
             images: {type: array, x-srs-field: Tệp ảnh, items: {type: object, required: [path, hash], properties: {path: {type: string}, hash: {type: string}, step: {type: integer}, box: {type: object, x-srs-field: Tọa độ của phần tử được thao tác, properties: {x: {type: number}, y: {type: number}, width: {type: number}, height: {type: number}}}}}}
             a11yViolations: {type: array, x-srs-field: Danh sách vi phạm khả năng truy cập, items: {type: object, required: [rule, impact, target], properties: {rule: {type: string}, impact: {type: string, enum: [minor, moderate, serious, critical]}, target: {type: string}}}}
             steps: {type: array, x-srs-field: Kết quả từng bước, items: {type: object, required: [index, pass], properties: {index: {type: integer}, pass: {type: boolean}, error: {type: string}}}}
+      - operationId: browser.captureGuide
+        description: Cách gọi browser.run của giai đoạn 8 (SRS-08 mục 8, DDD-08 mục 7) để chụp ảnh hướng dẫn sử dụng theo kịch bản của mục UG; mỗi bước có capture là true
+        input:
+          type: object
+          required: [environmentUrl, script, uiLanguage, viewport]
+          properties:
+            environmentUrl: {type: string, format: uri, x-srs-field: Địa chỉ môi trường dùng dữ liệu mẫu, description: Môi trường đã qua kiểm tra BR-S8-23}
+            script: {type: string, x-srs-field: Kịch bản chụp của mục UG, description: 'Đường dẫn capture/<UG>.yaml'}
+            accountRef: {type: string, x-srs-field: Tài khoản mẫu theo vai trò, description: Tên mục trong kho bí mật}
+            uiLanguage: {type: string, enum: [vi, en], x-srs-field: Ngôn ngữ giao diện}
+            viewport: {type: object, required: [width, height], properties: {width: {const: 1440}, height: {const: 900}}, x-srs-field: Kích thước cửa sổ 1440 x 900 điểm ảnh}
+        output:
+          type: object
+          required: [images]
+          properties:
+            images: {type: array, x-srs-field: Tệp ảnh PNG cho từng bước, items: {type: object, required: [path, hash, step], properties: {path: {type: string}, hash: {type: string}, step: {type: integer}, box: {type: object, x-srs-field: Tọa độ của phần tử được thao tác ở bước đó (dùng làm vùng đánh dấu), properties: {x: {type: number}, y: {type: number}, width: {type: number}, height: {type: number}}}}}}
 
   - x-srs-api: API-08
     name: Tác tử code
