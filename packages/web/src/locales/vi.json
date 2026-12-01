@@ -44,7 +44,15 @@
     "screens": "Màn hình và wireframe",
     "api": "Bảng API và mã lỗi",
     "diagrams": "Sơ đồ",
-    "quality": "Từ mơ hồ và ví dụ số"
+    "quality": "Từ mơ hồ và ví dụ số",
+    "constraints": "Ràng buộc kỹ thuật",
+    "archOptions": "So sánh phương án kiến trúc",
+    "adrs": "ADR",
+    "architecture": "Sơ đồ kiến trúc và CMP",
+    "assignment": "Bảng gán FR, NFR vào CMP",
+    "dataModel": "Mô hình dữ liệu",
+    "apiSpec": "Đặc tả API và đối chiếu",
+    "threats": "Mô hình mối đe dọa"
   },
   "state": {
     "loading": "Đang tải dữ liệu",
@@ -200,6 +208,22 @@
     "ERR-S2-04": {
       "message": "Không vẽ được sơ đồ",
       "action": "Sửa mô tả sơ đồ"
+    },
+    "ERR-S3-01": {
+      "message": "Cần ít nhất 2 phương án để chọn",
+      "action": "Yêu cầu tác tử nêu thêm phương án"
+    },
+    "ERR-S3-02": {
+      "message": "Ràng buộc mâu thuẫn",
+      "action": "Sửa một trong hai dòng"
+    },
+    "ERR-S3-03": {
+      "message": "Đặc tả API không hợp lệ",
+      "action": "Sửa đặc tả"
+    },
+    "ERR-S3-04": {
+      "message": "Phương án chưa được đánh giá đủ theo NFR",
+      "action": "Bổ sung mức đáp ứng và lý do"
     }
   },
   "lang": {
@@ -633,7 +657,10 @@
     "research": "Tác tử nghiên cứu thị trường",
     "brd-review": "Tác tử đánh giá BRD",
     "scope": "Tác tử phạm vi",
-    "rewrite": "Tác tử viết lại"
+    "rewrite": "Tác tử viết lại",
+    "options": "Tác tử phương án kiến trúc",
+    "compose-tsd": "Tác tử soạn TSD",
+    "compose-ddd": "Tác tử soạn DDD"
   },
   "workspace": {
     "title": "Không gian làm việc của giai đoạn",
@@ -1402,6 +1429,264 @@
       "missing": "thiếu {{parts}}",
       "noVague": "Không có từ mơ hồ trong phát biểu yêu cầu.",
       "noExamples": "SRS chưa có ví dụ số."
+    }
+  },
+  "s3b": {
+    "common": {
+      "at": "{{doc}}, dòng {{line}}",
+      "cr": "Tạo CR trên SRS",
+      "crFor": "Tạo CR trên SRS cho {{code}}"
+    },
+    "arch": {
+      "title": "Sơ đồ kiến trúc và CMP",
+      "sub": "Ba mức sơ đồ: ngữ cảnh, khối triển khai, thành phần. Bảng CMP nêu trách nhiệm của từng thành phần.",
+      "toAssignment": "Xem bảng gán yêu cầu",
+      "emptyTitle": "Chưa có sơ đồ kiến trúc",
+      "emptyBody": "Tác tử kiến trúc vẽ sơ đồ và lập bảng thành phần sau khi phương án được chọn.",
+      "toOptions": "Mở so sánh phương án",
+      "levels": "Mức sơ đồ",
+      "level": {
+        "context": "Mức 1: ngữ cảnh",
+        "container": "Mức 2: khối triển khai",
+        "component": "Mức 3: thành phần"
+      },
+      "diagramOf": {
+        "context": "Sơ đồ ngữ cảnh hệ thống",
+        "container": "Sơ đồ khối triển khai",
+        "component": "Sơ đồ thành phần"
+      },
+      "noDiagram": "TSD chưa có sơ đồ ở mức này.",
+      "cmps": "Thành phần (CMP)",
+      "noCmps": "TSD chưa có bảng thành phần.",
+      "colCode": "Mã",
+      "colName": "Thành phần",
+      "colResponsibility": "Trách nhiệm",
+      "colLocation": "Thư mục",
+      "colPhase": "Pha",
+      "techs": "Công nghệ",
+      "noTechs": "TSD chưa có bảng công nghệ.",
+      "colTech": "Công nghệ",
+      "colVersion": "Phiên bản",
+      "colLicense": "Giấy phép",
+      "colReason": "Dùng cho",
+      "colAdr": "ADR"
+    },
+    "assign": {
+      "title": "Bảng gán FR, NFR vào CMP",
+      "sub": "Mỗi FR và NFR phải nằm ở ít nhất một CMP, và mỗi CMP phải có ít nhất một yêu cầu. Cổng 3 chặn khi còn ô trống.",
+      "unassignedBadge": "{{n}} yêu cầu chưa gán",
+      "allAssigned": "Đã gán đủ yêu cầu",
+      "edit": "Sửa bảng gán",
+      "editHint": "Bảng gán được sinh từ quy tắc gán; sửa bằng cách chạy lại tác tử soạn TSD ở không gian giai đoạn 3",
+      "emptyTitle": "Chưa gán yêu cầu vào thành phần",
+      "emptyBody": "Bảng gán được lập khi tác tử kiến trúc soạn TSD.",
+      "toArchitecture": "Xem sơ đồ kiến trúc",
+      "assigned": "Yêu cầu đã gán",
+      "phaseHint": "đến pha {{n}}",
+      "unassigned": "Yêu cầu chưa gán",
+      "emptyCmps": "CMP chưa có yêu cầu",
+      "ofCmps": "trên {{n}} CMP",
+      "filters": "Lọc bảng gán",
+      "kind": "Loại yêu cầu",
+      "kindOpt": {
+        "all": "FR và NFR",
+        "FR": "FR",
+        "NFR": "NFR"
+      },
+      "columns": "CMP hiển thị",
+      "allCmps": "Mọi CMP",
+      "onlyUnassigned": "Chỉ yêu cầu chưa gán",
+      "matrix": "Ma trận yêu cầu và CMP",
+      "caption": "Hiện {{rows}} yêu cầu và {{cols}} trên {{total}} CMP",
+      "colRequirement": "Yêu cầu",
+      "colPhase": "Pha",
+      "colActions": "Thao tác",
+      "cell": "{{code}} gán vào {{cmp}}",
+      "toDataModel": "Xem mô hình dữ liệu"
+    },
+    "model": {
+      "title": "Mô hình dữ liệu",
+      "sub": "Thực thể, thuộc tính và nơi lưu. Với SDLC Studio, nơi lưu là tệp trong repo chứ không phải bảng cơ sở dữ liệu.",
+      "unusedBadge": "{{n}} thực thể chưa được sử dụng",
+      "toApiSpec": "Xem đặc tả API",
+      "emptyTitle": "Chưa có mô hình dữ liệu",
+      "emptyBody": "Mô hình dữ liệu được lập khi tác tử thiết kế chi tiết soạn DDD.",
+      "toAssignment": "Xem bảng gán yêu cầu",
+      "doc": "Tài liệu DDD",
+      "entity": "Thực thể",
+      "erOf": "Sơ đồ quan hệ thực thể của {{doc}}",
+      "fieldsOf": "Thuộc tính của {{name}}",
+      "unused": "Chưa được sử dụng",
+      "store": "{{title}}. Nơi lưu: {{store}}.",
+      "colField": "Thuộc tính",
+      "colType": "Kiểu",
+      "colRequired": "Bắt buộc",
+      "colConstraint": "Ràng buộc",
+      "colDescription": "Mô tả",
+      "usage": "Nơi sử dụng",
+      "colWhere": "Nơi sử dụng",
+      "colKind": "Loại",
+      "kindEndpoint": "Điểm cuối",
+      "kindCmp": "Thành phần quản lý",
+      "kindDoc": "Tài liệu DDD"
+    },
+    "api": {
+      "title": "Đặc tả API và đối chiếu",
+      "sub": "Đặc tả API chi tiết được đối chiếu với danh mục API và mã lỗi của SRS. Khác biệt phải được giải quyết bằng sửa đặc tả hoặc CR trên SRS.",
+      "diffBadge": "{{n}} khác biệt",
+      "noDiffBadge": "Không có khác biệt",
+      "run": "Chạy đối chiếu",
+      "emptyTitle": "Chưa có đặc tả API chi tiết",
+      "emptyBody": "Tác tử thiết kế chi tiết soạn đặc tả API từ danh mục API của SRS.",
+      "toDataModel": "Xem mô hình dữ liệu",
+      "specError": "Đặc tả API chi tiết không đọc được theo định dạng đã chọn",
+      "specErrorAt": "Vị trí: {{at}}. Cách xử lý: Sửa đặc tả rồi chạy đối chiếu lại.",
+      "endpoints": "Điểm cuối",
+      "apisWithDiff": "API của SRS có khác biệt",
+      "diffs": "Khác biệt với SRS",
+      "endpointList": "Điểm cuối theo mã API",
+      "search": "Lọc điểm cuối",
+      "noEndpoints": "Không có điểm cuối phù hợp.",
+      "colRoute": "Phương thức và đường dẫn",
+      "colOperation": "Thao tác",
+      "colScr": "SCR",
+      "colFr": "FR",
+      "colErrors": "Mã lỗi",
+      "diffList": "Khác biệt với SRS",
+      "notRun": "Chưa đối chiếu được vì đặc tả API chi tiết không đọc được.",
+      "noDiffs": "Đặc tả API chi tiết khớp với SRS.",
+      "colSubject": "Đối tượng",
+      "colSrs": "Trong SRS",
+      "colDdd": "Trong đặc tả chi tiết",
+      "colKind": "Loại khác biệt",
+      "colActions": "Thao tác",
+      "none": "Không có",
+      "subject": {
+        "field": "trường {{name}}",
+        "error": "mã lỗi {{name}}",
+        "operation": "thao tác {{name}}"
+      },
+      "attr": {
+        "missing_in_ddd": "Thiếu ở đặc tả",
+        "extra_in_ddd": "Thừa ở đặc tả",
+        "type": "Khác kiểu",
+        "required": "Khác tính bắt buộc"
+      },
+      "openSpec": "Mở đặc tả",
+      "openSpecFor": "Mở đặc tả của {{op}}",
+      "toThreats": "Xem mô hình mối đe dọa"
+    },
+    "threats": {
+      "title": "Mô hình mối đe dọa",
+      "sub": "Mỗi mối đe dọa phải có ít nhất một biện pháp. Dòng chưa có biện pháp bị gắn cờ ở cổng 3.",
+      "openBadge": "{{n}} mối đe dọa chưa có biện pháp",
+      "allMitigated": "Mọi mối đe dọa đã có biện pháp",
+      "emptyTitle": "Chưa có mô hình mối đe dọa",
+      "emptyBody": "Tác tử kiến trúc lập bảng tài sản, ranh giới tin cậy và mối đe dọa khi soạn TSD.",
+      "toArchitecture": "Xem sơ đồ kiến trúc",
+      "assets": "Tài sản và ranh giới tin cậy",
+      "colAsset": "Tài sản",
+      "colBoundary": "Ranh giới tin cậy",
+      "colCount": "Số mối đe dọa",
+      "openShort": "{{n}} chưa có biện pháp",
+      "list": "Mối đe dọa và biện pháp",
+      "colNo": "Mã",
+      "colThreat": "Mối đe dọa",
+      "colMitigation": "Biện pháp",
+      "colOwners": "Yêu cầu",
+      "noMitigation": "Chưa có biện pháp",
+      "noOwner": "Chưa ghi NFR hoặc CMP",
+      "toWorkspace": "Về không gian giai đoạn"
+    }
+  },
+  "s3a": {
+    "constraints": {
+      "title": "Ràng buộc kỹ thuật",
+      "sub": "Tác tử kiến trúc chỉ đề xuất phương án nằm trong các ràng buộc này và cảnh báo khi một phương án chạm công nghệ bị cấm.",
+      "toOptions": "Sang so sánh phương án",
+      "addTitle": "Thêm ràng buộc",
+      "add": "Thêm ràng buộc",
+      "kind": "Loại",
+      "kinds": {
+        "must_use": "Bắt buộc dùng",
+        "must_not_use": "Không được dùng",
+        "available": "Sẵn có"
+      },
+      "name": "Tên công nghệ hoặc hạ tầng",
+      "nameHint": "1 đến 100 ký tự.",
+      "version": "Phiên bản",
+      "note": "Ghi chú",
+      "actions": "Thao tác",
+      "remove": "Xóa",
+      "noneOfKind": "Chưa có",
+      "emptyTitle": "Chưa có ràng buộc kỹ thuật nào",
+      "emptyBody": "Khai báo công nghệ bắt buộc dùng, không được dùng và hạ tầng sẵn có trước khi tác tử nêu phương án kiến trúc.",
+      "confirmNone": "Xác nhận không có ràng buộc"
+    },
+    "options": {
+      "title": "So sánh phương án kiến trúc",
+      "sub": "Mỗi phương án được chấm theo từng NFR kèm lý do. Lựa chọn của bạn được ghi thành một ADR.",
+      "toAdrs": "Xem ADR",
+      "table": "Bảng so sánh theo NFR",
+      "nfr": "NFR",
+      "levels": {
+        "meets": "Đáp ứng",
+        "partial": "Một phần",
+        "fails": "Không"
+      },
+      "unrated": "Chưa có",
+      "pros": "Ưu điểm",
+      "cons": "Nhược điểm",
+      "forbidden": "Phương án chạm ràng buộc «Không được dùng»",
+      "chosen": "Phương án được chọn",
+      "edit": "Sửa",
+      "level": "Mức",
+      "reason": "Lý do",
+      "ratingError": "Bổ sung mức đáp ứng và lý do",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "chooseTitle": "Chọn phương án",
+      "picked": "Phương án được chọn",
+      "pickError": "Chọn phương án",
+      "reasonLabel": "Lý do chọn",
+      "reasonHint": "10 đến 2.000 ký tự; ghi vào phần «quyết định» của ADR.",
+      "reasonError": "10 đến 2.000 ký tự.",
+      "rechooseHint": "Quyết định này đã có phương án được chọn. Chọn phương án khác sẽ tạo ADR mới và chuyển ADR hiện có sang Bị thay thế.",
+      "choose": "Chọn và tạo ADR",
+      "emptyTitle": "Chưa có phương án kiến trúc",
+      "emptyBody": "Chạy tác tử kiến trúc để nêu ít nhất hai phương án và đánh giá theo từng NFR.",
+      "toConstraints": "Mở ràng buộc kỹ thuật"
+    },
+    "adrs": {
+      "title": "ADR",
+      "sub": "Mỗi quyết định kiến trúc là một ADR: bối cảnh, các phương án, quyết định và hệ quả. ADR bị thay thế vẫn giữ lại để tra.",
+      "toArchitecture": "Xem sơ đồ kiến trúc",
+      "tabs": "Trạng thái ADR",
+      "statuses": {
+        "chosen": "Đã chấp nhận",
+        "proposed": "Đề xuất",
+        "superseded": "Bị thay thế"
+      },
+      "list": "Bảng dữ liệu",
+      "code": "Mã",
+      "colTitle": "Tiêu đề",
+      "status": "Trạng thái",
+      "date": "Ngày",
+      "context": "Bối cảnh",
+      "options": "Phương án",
+      "decision": "Quyết định",
+      "consequences": "Hệ quả",
+      "related": "Yêu cầu liên quan",
+      "replacedBy": "Thay thế",
+      "none": "Không",
+      "supersede": "Thay thế",
+      "reason": "Lý do",
+      "reasonHint": "10 đến 2.000 ký tự.",
+      "cancel": "Hủy",
+      "emptyTitle": "Chưa có ADR nào",
+      "emptyBody": "ADR được tạo khi bạn chọn một phương án kiến trúc.",
+      "toOptions": "Mở so sánh phương án",
+      "emptyTab": "Chưa có"
     }
   }
 }

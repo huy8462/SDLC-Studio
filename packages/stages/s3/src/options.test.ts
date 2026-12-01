@@ -5,6 +5,7 @@ import type { ArchOption } from './model.js';
 import {
   adrFromChoice,
   adrReplacing,
+  choiceAdrs,
   choose,
   decisionsOutOfRange,
   findOption,
@@ -164,5 +165,62 @@ describe('phương án kiến trúc và ADR (TSK-091, FR-S3-02, FR-S3-03)', () =
       'Bị thay thế bởi ADR-002',
     );
     expect(setAdrStatus(ADR_DOC, 'ADR-009', 'chosen', 'vi').ok).toBe(false);
+  });
+
+  it('đổi trạng thái giữ nguyên ô có dấu |: thoát lại khi viết dòng', () => {
+    const doc = ADR_DOC.replace(
+      '| ADR-001 | Kiểu kiến trúc |',
+      '| ADR-001 | Redis \\| Memcached |',
+    );
+    expect(readAdrRows(doc)[0]?.title).toBe('Redis | Memcached');
+    const out = setAdrStatus(doc, 'ADR-001', 'superseded', 'vi', 'ADR-002');
+    if (!out.ok) throw new Error(out.error.code);
+    expect(out.value).toContain(
+      '| ADR-001 | Redis \\| Memcached | Bị thay thế bởi ADR-002 | NFR-01 | ADR-002 |',
+    );
+    expect(readAdrRows(out.value)[0]).toMatchObject({
+      title: 'Redis | Memcached',
+      status: 'superseded',
+      nfrs: ['NFR-01'],
+      replacedBy: 'ADR-002',
+    });
+  });
+
+  it('lý do có CR đơn lẻ, U+2028 hay ký tự điều khiển không làm vỡ bảng ADR', () => {
+    const reason = 'Lý do hợp lệ\r| Trạng thái | Đã chọn |\u2028x\u0007y';
+    const out = insertAdr(
+      ADR_DOC,
+      'ADR-002',
+      adrReplacing({ code: 'ADR-001', title: 'Kiểu kiến trúc', nfrs: ['NFR-01'] }, reason, 'vi'),
+      'vi',
+    );
+    if (!out.ok) throw new Error(out.error.code);
+    for (const ch of ['\r', '\u2028', '\u0007']) expect(out.value).not.toContain(ch);
+    expect(out.value).toContain('| Quyết định | Lý do hợp lệ \\| Trạng thái \\| Đã chọn \\| xy |');
+  });
+
+  it('ADR của lựa chọn trước trong cùng quyết định nhận theo tiêu đề; bối cảnh ghi mã bị thay', () => {
+    const first = adrFromChoice(
+      { key: 'style', title: 'Kiểu' },
+      'style',
+      A,
+      [B],
+      'Đủ NFR của pha',
+      'vi',
+    );
+    const doc = insertAdr(ADR_DOC, 'ADR-002', first, 'vi');
+    if (!doc.ok) throw new Error(doc.error.code);
+    expect(choiceAdrs(doc.value, { key: 'style', title: 'Kiểu' }, 'style', A)).toEqual(['ADR-002']);
+    expect(choiceAdrs(doc.value, { key: 'style', title: 'Kiểu' }, 'style', B)).toEqual([]);
+    const next = adrFromChoice(
+      { key: 'style', title: 'Kiểu' },
+      'style',
+      B,
+      [A],
+      'Đổi theo NFR mới',
+      'vi',
+      ['ADR-002'],
+    );
+    expect(next.context).toBe('Thay ADR-002. Kiểu');
   });
 });

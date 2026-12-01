@@ -146,7 +146,39 @@ const LABELS: Record<Lang, Record<string, string>> = {
   },
 };
 
-/** Bước 4: ADR Đã chọn lập từ phương án được chọn (mục 5.2 của DDD-03). */
+/** Tiêu đề ADR lập từ phương án `option` của một quyết định (`adrFromChoice`). */
+export function choiceTitle(
+  decision: ArchDecision | undefined,
+  decisionKey: string,
+  option: Pick<ArchOption, 'name'>,
+): string {
+  return `${decision?.title ?? decisionKey}: ${option.name}`;
+}
+
+const sameText = (a: string, b: string) =>
+  a.replace(/\s+/g, ' ').trim() === b.replace(/\s+/g, ' ').trim();
+
+/**
+ * ADR Đã chọn của sổ `text` đã lập khi chọn phương án `option` của quyết định (nhận theo tiêu đề
+ * `choiceTitle`). Chọn lại trong một quyết định đã có lựa chọn thì các ADR này chuyển Bị thay thế
+ * (BR-S3-22). Hàm thuần.
+ */
+export function choiceAdrs(
+  text: string,
+  decision: ArchDecision | undefined,
+  decisionKey: string,
+  option: Pick<ArchOption, 'name'>,
+): string[] {
+  const title = choiceTitle(decision, decisionKey, option);
+  return readAdrRows(text)
+    .filter((r) => r.status === 'chosen' && sameText(r.title, title))
+    .map((r) => r.code);
+}
+
+/**
+ * Bước 4: ADR Đã chọn lập từ phương án được chọn (mục 5.2 của DDD-03). `replaces` là các ADR của lựa
+ * chọn trước trong cùng quyết định, sẽ chuyển Bị thay thế; bối cảnh ghi các mã này.
+ */
 export function adrFromChoice(
   decision: ArchDecision | undefined,
   decisionKey: string,
@@ -154,13 +186,15 @@ export function adrFromChoice(
   others: readonly ArchOption[],
   reason: string,
   lang: Lang,
+  replaces: readonly string[] = [],
 ): AdrContent {
   const L = LABELS[lang];
   const title = decision?.title ?? decisionKey;
+  const context = decision?.context?.trim() || title;
   return {
-    title: `${title}: ${chosen.name}`,
+    title: choiceTitle(decision, decisionKey, chosen),
     status: 'chosen',
-    context: decision?.context?.trim() || title,
+    context: replaces.length > 0 ? `${L['replaces']} ${replaces.join(', ')}. ${context}` : context,
     decision: `${chosen.name}. ${chosen.description} ${L['reason']}: ${reason.trim()}`,
     rejected:
       others.length > 0 ? others.map((o) => `${o.name}: ${o.cons}`).join('; ') : (L['none'] ?? ''),
@@ -169,9 +203,16 @@ export function adrFromChoice(
   };
 }
 
+/**
+ * Một ô bảng Markdown an toàn: mọi kiểu ngắt dòng (kể cả CR đơn lẻ, U+0085, U+2028, U+2029) thành dấu
+ * cách vì trình hiển thị CommonMark coi chúng là hết dòng và làm vỡ bảng; ký tự điều khiển khác bị bỏ;
+ * `|` thành `\|`.
+ */
 const esc = (s: string) =>
   s
-    .replace(/\r?\n+/g, ' ')
+    .replace(/[\r\n\u0085\u2028\u2029]+/g, ' ')
+    // eslint-disable-next-line no-control-regex
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '')
     .replace(/\|/g, '\\|')
     .trim();
 
@@ -237,10 +278,11 @@ export function setAdrStatus(
   const label = esc(statusText(status, lang, replacedBy));
   const cells = [...row.cells];
   const si = columnOf(table.header, /^(trạng thái|status)$/i);
-  if (si >= 0) cells[si] = label;
   const ri = columnOf(table.header, /^(adr thay thế|superseded by|replaced by)$/i);
   if (ri >= 0 && replacedBy) cells[ri] = replacedBy;
-  lines[row.line - 1] = `| ${cells.join(' | ')} |`;
+  // `row.cells` đã bỏ thoát `\|`; thoát lại mọi ô khi viết dòng (nhãn trạng thái đã thoát sẵn).
+  const out = cells.map((c, i) => (i === si ? label : esc(c)));
+  lines[row.line - 1] = `| ${out.join(' | ')} |`;
   const detail = readAdrDetails(text).find((d) => d.code === code);
   if (detail) {
     const prose = proseMask(lines);

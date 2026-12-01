@@ -9,6 +9,7 @@ import {
   assignmentStats,
   cmpsOf,
   compressCodes,
+  placeAssignment,
   renderCmpTable,
   renderFrTable,
   shortStatement,
@@ -135,5 +136,38 @@ describe('bảng gán FR, NFR vào CMP (TSK-091)', () => {
       unassignedRequirements: ['FR-B-01', 'NFR-01'],
       emptyComponents: ['CMP-03'],
     });
+  });
+
+  it('đặt bảng gán sinh ra vào khối GEN của TSD (mục 5.3 của DDD-03)', () => {
+    const tables = {
+      ASSIGN_FR: '| FR | CMP chính |\n|---|---|\n| FR-A-01 | CMP-01 |',
+      ASSIGN_CMP: '',
+    };
+    const tsd = '# TSD\n\n## 8. Gán yêu cầu vào thành phần\n\nQuy tắc.\n\n## 9. Triển khai\n\nX.\n';
+    const placed = placeAssignment(
+      new Map([
+        ['docs/TSD/tsd.vi.md', tsd],
+        ['docs/TSD/adr.vi.md', '# ADR\n'],
+      ]),
+      tables,
+    );
+    expect([...placed.keys()]).toEqual(['docs/TSD/tsd.vi.md']);
+    expect(placed.get('docs/TSD/tsd.vi.md')).toBe(
+      '# TSD\n\n## 8. Gán yêu cầu vào thành phần\n\nQuy tắc.\n\n<!-- GEN:ASSIGN_FR:BEGIN -->\n' +
+        '| FR | CMP chính |\n|---|---|\n| FR-A-01 | CMP-01 |\n<!-- GEN:ASSIGN_FR:END -->\n\n## 9. Triển khai\n\nX.\n',
+    );
+    // Đã có khối: chỉ thay phần giữa; đúng đầu ra thì không đổi.
+    const again = placed.get('docs/TSD/tsd.vi.md') ?? '';
+    expect(placeAssignment(new Map([['docs/TSD/tsd.vi.md', again]]), tables).size).toBe(0);
+    const changed = placeAssignment(new Map([['docs/TSD/tsd.vi.md', again]]), {
+      ...tables,
+      ASSIGN_FR: '| FR | CMP chính |\n|---|---|\n| FR-A-01 | CMP-02 |',
+    });
+    expect(changed.get('docs/TSD/tsd.vi.md')).toContain(
+      '| FR-A-01 | CMP-02 |\n<!-- GEN:ASSIGN_FR:END -->',
+    );
+    // TSD đã có bảng gán viết tay (bộ TSD cũ): để nguyên cho CHK-S3-03 so.
+    const hand = '# TSD\n\n| FR | CMP chính |\n|---|---|\n| FR-A-01 | CMP-09 |\n';
+    expect(placeAssignment(new Map([['docs/TSD/tsd.vi.md', hand]]), tables).size).toBe(0);
   });
 });

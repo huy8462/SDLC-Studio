@@ -1,5 +1,5 @@
 /**
- * Điểm cuối của gói giai đoạn (tiền tố `/projects/{projectId}/s<n>/`; TSK-079, TSK-085). Gói giai đoạn cung
+ * Điểm cuối của gói giai đoạn (tiền tố `/projects/{projectId}/s<n>/`; TSK-079, TSK-085, TSK-094). Gói giai đoạn cung
  * cấp hàm nghiệp vụ (kiểm quyền, đọc, ghi một commit); tệp này chỉ đọc tham số và trả mã HTTP.
  */
 import { startRun } from '@sdlc-studio/core/agent';
@@ -35,6 +35,18 @@ import {
   type RenderSvg,
   type ReviewAnswer,
 } from '@sdlc-studio/stage-s2';
+import {
+  chooseOption,
+  diffApiSpec,
+  getArchOptions,
+  getAssignmentTable,
+  getConstraints,
+  getDataModelView,
+  getThreats,
+  putConstraints,
+  putOptionRatings,
+  replaceAdr,
+} from '@sdlc-studio/stage-s3';
 
 import { projectAndActor } from '../actor.js';
 import type { Outcome, RouteTable } from '../app.js';
@@ -279,5 +291,105 @@ export const s2Routes: RouteTable = {
       await drawDiagram(p.value.actor, text(call.body['source']), text(call.body['type']), render),
       201,
     );
+  },
+};
+
+/** Tham số truy vấn `phase` (số nguyên không âm); vắng mặt thì `undefined`, sai dạng thì SYS-02. */
+function phaseOf(value: unknown): Result<number | undefined> {
+  if (value === undefined || value === '') return ok(undefined);
+  const n = typeof value === 'number' ? value : Number(value);
+  return Number.isInteger(n) && n >= 0 ? ok(n) : err('SYS-02', { field: 'phase' });
+}
+
+/** Điểm cuối giai đoạn 3 (TSK-094; mục 6 của DDD-03). */
+export const s3Routes: RouteTable = {
+  listConstraints: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await getConstraints(p.value.opened, p.value.actor));
+  },
+
+  saveConstraints: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await putConstraints(call.ctx, p.value.opened, p.value.actor, call.body['constraints']),
+    );
+  },
+
+  listArchOptions: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await getArchOptions(p.value.opened, p.value.actor));
+  },
+
+  saveOptionRatings: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await putOptionRatings(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['optionId'] ?? '',
+        call.body['ratings'],
+      ),
+    );
+  },
+
+  chooseArchOption: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await chooseOption(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['optionId'] ?? '',
+        text(call.body['reason']),
+      ),
+      201,
+    );
+  },
+
+  supersedeAdr: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await replaceAdr(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['adr'] ?? '',
+        text(call.body['reason']),
+      ),
+      201,
+    );
+  },
+
+  getAssignment: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const phase = phaseOf(call.query['phase']);
+    if (!phase.ok) return phase;
+    return reply(await getAssignmentTable(call.ctx, p.value.opened, p.value.actor, phase.value));
+  },
+
+  getDataModel: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await getDataModelView(call.ctx, p.value.opened, p.value.actor));
+  },
+
+  compareApiSpec: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await diffApiSpec(call.ctx, p.value.opened, p.value.actor));
+  },
+
+  listThreats: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await getThreats(call.ctx, p.value.opened, p.value.actor));
   },
 };

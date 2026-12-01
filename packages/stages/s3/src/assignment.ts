@@ -5,6 +5,8 @@
  * theo từng FR) và bảng FR của SRS; bảng gán NFR đọc từ TSD (cột cách đáp ứng). Bộ sinh là hàm thuần,
  * đầu ra ổn định theo thứ tự khai báo, thay phần bảng của `tools/tsd-ddd/gen.py`.
  */
+import { allTables, columnOf, proseMask } from '@sdlc-studio/core/docstore';
+
 import type { AssignmentRules, AssignmentStats } from './model.js';
 import type { CmpRow, NfrAssignmentRow, SrsReq } from './tsd.js';
 
@@ -214,4 +216,85 @@ export function renderAssignmentDoc(
     CMP_TABLE: renderCmpTable(rows, cmps),
   };
   return head.replace(/\{\{([A-Z_]+)\}\}/g, (m, k: string) => values[k] ?? m);
+}
+
+/** Khối GEN của bảng gán trong TSD: bảng gán FR và bảng "Yêu cầu của từng CMP". */
+export const ASSIGN_BLOCKS = ['ASSIGN_FR', 'ASSIGN_CMP'] as const;
+export type AssignBlock = (typeof ASSIGN_BLOCKS)[number];
+
+const beginOf = (k: AssignBlock) => `<!-- GEN:${k}:BEGIN -->`;
+const endOf = (k: AssignBlock) => `<!-- GEN:${k}:END -->`;
+const blockRe = (k: AssignBlock) => new RegExp(`(${beginOf(k)})[\\s\\S]*?(${endOf(k)})`, 'g');
+
+/** Văn bản có cặp dòng GEN của khối `k`. */
+export const hasAssignBlock = (text: string, k: AssignBlock) =>
+  text.includes(beginOf(k)) && text.includes(endOf(k));
+
+/** Bảng viết tay cùng loại với khối `k` (bảng gán FR: cột FR và CMP chính; bảng CMP: cột CMP và Số FR). */
+function hasHandTable(text: string, k: AssignBlock): boolean {
+  const cols: readonly RegExp[] =
+    k === 'ASSIGN_FR'
+      ? [/^fr$/i, /^(cmp chính|main cmp|primary cmp|primary component)$/i]
+      : [/^cmp$/i, /^(số fr|fr count|number of frs)$/i];
+  return allTables(text).some((t) => cols.every((c) => columnOf(t.header, c) >= 0));
+}
+
+const SECTION =
+  /^#{1,6}\s+(\d+(\.\d+)*\.?\s+)?(gán yêu cầu|requirements? assignment|assigning requirements)/iu;
+const HEADING = /^(#{1,6})\s/;
+
+/** Dòng chèn khối mới: cuối mục "Gán yêu cầu vào thành phần"; không có mục đó thì cuối tệp. */
+function insertAt(text: string): number | undefined {
+  const lines = text.split('\n');
+  const prose = proseMask(lines);
+  const start = lines.findIndex((l, i) => prose[i] && SECTION.test(l));
+  if (start < 0) return undefined;
+  const level = (HEADING.exec(lines[start] ?? '')?.[1] ?? '').length;
+  const next = lines.findIndex(
+    (l, i) => i > start && prose[i] && (HEADING.exec(l)?.[1]?.length ?? 7) <= level,
+  );
+  return next < 0 ? lines.length : next;
+}
+
+/**
+ * Đặt bảng gán sinh ra vào các văn bản TSD ngôn ngữ gốc `texts` (theo đường dẫn); trả các văn bản đã đổi.
+ * Khối GEN đã có ở tệp nào thì thay phần giữa cặp dòng GEN. Chưa có ở tệp nào: TSD đã có bảng cùng loại
+ * viết tay (bộ TSD viết trước khi có khối GEN) thì để nguyên cho CHK-S3-03 so; không thì thêm khối vào
+ * cuối mục "Gán yêu cầu vào thành phần" của tệp đầu tiên có mục đó, không có thì cuối tệp TSD đầu tiên
+ * có bảng `declares=CMP`, không có nữa thì cuối tệp TSD đầu tiên. Bảng rỗng thì không thêm khối mới.
+ * Hàm thuần.
+ */
+export function placeAssignment(
+  texts: ReadonlyMap<string, string>,
+  tables: Readonly<Record<AssignBlock, string>>,
+): Map<string, string> {
+  const cur = new Map(texts);
+  const paths = [...cur.keys()].sort();
+  for (const k of ASSIGN_BLOCKS) {
+    const content = tables[k].trim();
+    const filled = paths.filter((p) => hasAssignBlock(cur.get(p) ?? '', k));
+    for (const p of filled)
+      cur.set(
+        p,
+        (cur.get(p) ?? '').replace(blockRe(k), (_m, a: string, b: string) =>
+          content === '' ? `${a}\n${b}` : `${a}\n${content}\n${b}`,
+        ),
+      );
+    if (filled.length > 0 || content === '') continue;
+    if (paths.some((p) => hasHandTable(cur.get(p) ?? '', k))) continue;
+    const target =
+      paths.find((p) => insertAt(cur.get(p) ?? '') !== undefined) ??
+      paths.find((p) => /sdlc:table\s+declares=CMP\b/.test(cur.get(p) ?? '')) ??
+      paths[0];
+    if (target === undefined) continue;
+    const text = cur.get(target) ?? '';
+    const lines = text.replace(/\n+$/, '').split('\n');
+    const at = Math.min(insertAt(text) ?? lines.length, lines.length);
+    const before = lines.slice(0, at);
+    while (before.length > 0 && (before.at(-1) ?? '').trim() === '') before.pop();
+    const block = ['', beginOf(k), content, endOf(k), ''];
+    const after = lines.slice(at);
+    cur.set(target, [...before, ...block, ...after].join('\n').replace(/\n*$/, '\n'));
+  }
+  return new Map([...cur].filter(([p, t]) => texts.get(p) !== t));
 }

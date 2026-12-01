@@ -53,6 +53,8 @@ describe('đọc TSD của SDLC-Studio (TSK-091)', () => {
 
   it('nhãn trạng thái ADR', () => {
     expect(adrStatusOf('Đã chọn')).toBe('chosen');
+    // Nhãn hiển thị của SCR-41 (strings.json), người sửa tay TSD có thể chép lại.
+    expect(adrStatusOf('Đã chấp nhận')).toBe('chosen');
     expect(adrStatusOf('Bị thay thế bởi ADR-024')).toBe('superseded');
     expect(adrStatusOf('Proposed')).toBe('proposed');
     expect(adrStatusOf('?')).toBeUndefined();

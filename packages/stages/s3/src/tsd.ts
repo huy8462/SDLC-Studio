@@ -28,7 +28,8 @@ export const ADR_STATUS_LABEL: Readonly<Record<'vi' | 'en', Record<AdrStatus, st
 export function adrStatusOf(label: string): AdrStatus | undefined {
   const l = label.trim().toLocaleLowerCase('vi');
   if (/^(đề xuất|proposed)/.test(l)) return 'proposed';
-  if (/^(đã chọn|chosen|accepted)/.test(l)) return 'chosen';
+  // "Đã chấp nhận" là nhãn hiển thị trên SCR-41 (strings.json), người sửa tay TSD có thể chép lại.
+  if (/^(đã chọn|đã chấp nhận|chosen|accepted)/.test(l)) return 'chosen';
   if (/^(bị thay thế|superseded)/.test(l)) return 'superseded';
   return undefined;
 }

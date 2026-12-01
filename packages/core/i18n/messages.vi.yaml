@@ -36,6 +36,10 @@ ERR-S2-01: Cần duyệt danh sách chức năng trước
 ERR-S2-02: Ví dụ số chưa đủ thông tin để tính lại
 ERR-S2-03: Một số thay đổi ngoài phạm vi đã bị loại
 ERR-S2-04: Không vẽ được sơ đồ
+ERR-S3-01: Cần ít nhất 2 phương án để chọn
+ERR-S3-02: Ràng buộc mâu thuẫn
+ERR-S3-03: Đặc tả API không hợp lệ
+ERR-S3-04: Phương án chưa được đánh giá đủ theo NFR
 ERR-TRC-01: Không đọc được tệp nguồn
 ERR-AIC-01: Chưa cấu hình kết nối Claude
 ERR-AIC-02: Không xác thực được với Claude

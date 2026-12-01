@@ -96,12 +96,38 @@ export const S2_PATHS: Readonly<Record<(typeof S2_SCREENS)[number], string>> = {
   quality: 'quality',
 };
 
+/**
+ * Màn hình của gói giai đoạn 3 và đoạn đường dẫn sau `/stage/3/`: SCR-39 đến SCR-41 (TSK-095), rồi
+ * SCR-42 đến SCR-46 (TSK-096).
+ */
+export const S3_SCREENS = [
+  'constraints',
+  'archOptions',
+  'adrs',
+  'architecture',
+  'assignment',
+  'dataModel',
+  'apiSpec',
+  'threats',
+] as const;
+export const S3_PATHS: Readonly<Record<(typeof S3_SCREENS)[number], string>> = {
+  constraints: 'constraints',
+  archOptions: 'options',
+  adrs: 'adrs',
+  architecture: 'architecture',
+  assignment: 'assignment',
+  dataModel: 'data-model',
+  apiSpec: 'api-spec',
+  threats: 'threats',
+};
+
 function ProjectNav({ project }: { readonly project: ShellProject }) {
   const { t } = useTranslation();
   const location = useLocation();
   const base = `/p/${encodeURIComponent(project.code)}`;
   const stageOne = location.pathname.startsWith(`${base}/stage/1/`);
   const stageTwo = location.pathname.startsWith(`${base}/stage/2/`);
+  const stageThree = location.pathname.startsWith(`${base}/stage/3/`);
   return (
     <nav className="nav" aria-label={t('nav.label')}>
       <h2>{t('nav.project')}</h2>
@@ -147,6 +173,21 @@ function ProjectNav({ project }: { readonly project: ShellProject }) {
           {S2_SCREENS.map((s) => (
             <li key={s}>
               <NavLink to={`${base}/stage/2/${S2_PATHS[s]}`} end>
+                <span>{t(`nav.${s}`)}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <details open={stageThree}>
+        <summary>
+          <span className="n">3</span>
+          <span className="lbl">{t('stage.3')}</span>
+        </summary>
+        <ul>
+          {S3_SCREENS.map((s) => (
+            <li key={s}>
+              <NavLink to={`${base}/stage/3/${S3_PATHS[s]}`} end>
                 <span>{t(`nav.${s}`)}</span>
               </NavLink>
             </li>
