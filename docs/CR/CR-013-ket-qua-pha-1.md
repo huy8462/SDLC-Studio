@@ -5,7 +5,7 @@
 | Mã | CR số 13 |
 | Ngày | 30/11/2026 |
 | Người đề xuất | Claude, khi làm trọn Pha 1 theo quy tắc "làm trọn một lần, duyệt một lần cho mỗi pha" |
-| Trạng thái | Chờ duyệt. Đã áp dụng trong pha: `openapi.yaml` (mục 1), tài liệu yêu cầu (mục 4). Áp dụng khi duyệt: DDD-00, DDD-01, DDD-02 (mục 2) |
+| Trạng thái | Đã duyệt: chủ sản phẩm duyệt toàn bộ ngày 01/12/2026, chọn đóng Pha 1 và chuyển phép thử khóa API (tiêu chí 7) sang Pha 2. Đã áp dụng: `openapi.yaml` (mục 1), tài liệu yêu cầu (mục 4), DDD-00 0.9, DDD-01 0.2, DDD-02 0.3 (mục 2) |
 | Người soạn | Claude |
 | Căn cứ | Kế hoạch đợt P1 (`docs/PLAN/PLAN-P1.md`, TSK-034 đến TSK-089); DDD-00, DDD-01, DDD-02; SRS-00, SRS-01, SRS-02; prototype giai đoạn 4 |
 

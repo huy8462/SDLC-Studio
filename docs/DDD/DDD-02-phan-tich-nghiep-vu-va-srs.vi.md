@@ -5,15 +5,15 @@ type: DDD
 stage: 3
 title: "DDD-02. Gói giai đoạn 2: phân tích nghiệp vụ và SRS"
 language: vi
-version: "0.2"
+version: "0.3"
 ---
 # DDD-02. Gói giai đoạn 2: phân tích nghiệp vụ và SRS
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-02 |
-| Phiên bản | 0.2 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026 |
+| Phiên bản | 0.3 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 12; bản 0.3 theo yêu cầu thay đổi số 13 (kết quả Pha 1), chủ sản phẩm duyệt ngày 01/12/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.vi.md) bản 0.1 |
 | SRS nguồn | [SRS-02](../SRS/SRS-02-phan-tich-nghiep-vu-va-srs.vi.md), đã ký 28/11/2026 |
@@ -26,6 +26,7 @@ version: "0.2"
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
 | 0.1 | 29/11/2026 | Mục 2.1; mục 2.2 | SRS tổng quan chỉ khai báo NFR; skill của tác tử `compose`, `review` là hai thư mục gộp từ bộ skill SRS; ghi vị trí skill và template | Yêu cầu thay đổi số 12: kết quả làm TSK-030 | 0.2 |
+| 0.2 | 01/12/2026 | Cuối mục 2, mục 3, mục 5 | `decimal.js`; danh mục đơn vị NFR; skill `scope`; `scanVagueWords` ở lõi; gắn khối `sdlc-example` với BR; cột "Quy tắc"; cách nhận BR có công thức; CHK-S2-01 qua con cháu; kiểm phạm vi qua `beforeUnit`; quyền của các điểm cuối | Yêu cầu thay đổi số 13: kết quả làm TSK-034 đến TSK-089 (Pha 1), chủ sản phẩm duyệt ngày 01/12/2026 | 0.3 |
 
 ## 1. Phạm vi
 
@@ -55,6 +56,9 @@ Tệp dữ liệu trong `docs/SRS/_data/`: `brd-review.yaml`, `functions.yaml`, 
 Bộ skill SRS sẵn có được dùng lại sau khi thay template ngân hàng bằng template của gói miền (FR-S2-14). Việc chuyển đổi gồm: bỏ mọi tham chiếu tới template và thuật ngữ của một ngân hàng cụ thể; thay bước xuất DOCX, HTML của skill bằng lời gọi trình xuất bản của lõi; thêm chỉ thị `sdlc:table` và `sdlc:item` vào khung đầu ra. Tập lệnh Python của bộ skill không được lõi gọi (chờ xác nhận, Open item 56). Skill nằm ở `packages/stages/s2/skills/<loại tác tử>/SKILL.md` theo mục 4.1 của DDD tổng quan; template ở `packs/default/templates/<loại>/<tên>@<n>.<ngôn ngữ>.md` (yêu cầu thay đổi số 12).
 
 `compose` soạn lần lượt theo thứ tự cố định của template: mô tả chung, quy trình, use case, FR, BR, dữ liệu, SCR, API, ERR, CHK, tiêu chí chấp nhận, truy vết (FR-S2-15). Sau mỗi mục, bộ điều phối commit; nếu lần chạy dừng giữa chừng, lần chạy sau đọc danh sách mục đã có nội dung khác chữ mẫu và tiếp từ mục kế.
+
+Bổ sung theo yêu cầu thay đổi số 13 (Pha 1): thư viện `decimal.js` cho tính lại ví dụ số. Danh mục đơn vị NFR đặt trong gói giai đoạn 2. Thêm skill `scope` cho tác tử kiểm phạm vi. `scanVagueWords` đặt ở lõi để CHK-COR và CHK-S2 dùng chung.
+
 
 ## 3. Mô hình dữ liệu
 
@@ -163,6 +167,9 @@ result: "95.1"
 ```
 ````
 
+Bổ sung theo yêu cầu thay đổi số 13 (Pha 1): khối `sdlc-example` gắn với BR theo khóa `br`, không có khóa thì gắn với BR gần nhất phía trước. Bảng BR nhận cột "Quy tắc" là tên của BR.
+
+
 ## 4. Trạng thái
 
 <!-- sdlc:diagram type=state ref=Dòng đánh giá BRD -->
@@ -221,6 +228,9 @@ Tập mục được phép sửa = mục được chọn, cộng mọi mục (tr
 |---|---|
 | Trả lời dòng đánh giá, sửa danh sách chức năng, viết lại một mục | Người soạn |
 | Duyệt danh sách chức năng | Người ký giữ vai trò ký của cổng 2 |
+
+Bổ sung theo yêu cầu thay đổi số 13 (Pha 1): BR được coi là "có công thức" khi cột quy tắc có dấu `=` và một toán tử số học giữa hai toán hạng là số, tên biến viết hoa ngắn hoặc ngoặc; mã có gạch nối như FR-S2-12 không tính là phép trừ. CHK-S2-01 nhận BRQ cha qua mọi tầng con cháu. Kiểm phạm vi khi viết lại chạy qua `beforeUnit`, sai trả ERR-S2-03. `saveFunctions` và `answerBrdReviewLine` đòi quyền `document.edit`; `approveFunctions` đòi quyền `gate.approve` của người giữ vai trò ký cổng 2; `createCrFromReviewLine` đòi quyền `cr.create` và chỉ trả dữ liệu điền sẵn, không tự tạo CR.
+
 
 ## 6. Điểm cuối
 
