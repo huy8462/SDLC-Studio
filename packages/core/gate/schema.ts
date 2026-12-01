@@ -83,7 +83,8 @@ export const SUBMISSION_SCHEMA = {
     commit: COMMIT,
     submittedBy: USER,
     submittedAt: DATETIME,
-    documents: { type: 'array', minItems: 1, items: SUBMITTED_DOC_SCHEMA },
+    // Rỗng với cổng không có tài liệu (cổng 5); `submitToGate` kiểm các cổng khác.
+    documents: { type: 'array', items: SUBMITTED_DOC_SCHEMA },
     result: { type: 'string', enum: ['pass', 'fail'] },
     checks: { type: 'array', items: CHECK_RESULT_SCHEMA },
     crCodes: { type: 'array', items: { type: 'string' } },

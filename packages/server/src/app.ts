@@ -71,7 +71,7 @@ import { registerStatic } from './static.js';
 /** Đường dẫn gốc của API. */
 export const API_PREFIX = '/api/v1';
 
-/** Đặc tả của giao diện giữa trình duyệt và máy chủ, sinh từ tools/tsd-ddd. */
+/** Đặc tả của giao diện giữa trình duyệt và máy chủ, sinh từ docs/DDD/_data. */
 export const OPENAPI_PATH =
   findUp(import.meta.url, 'docs/DDD/api/openapi.yaml') ??
   fileURLToPath(new URL('../../../docs/DDD/api/openapi.yaml', import.meta.url));

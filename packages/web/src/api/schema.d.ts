@@ -2816,7 +2816,7 @@ export interface components {
              * @description Thời điểm
              */
             submittedAt: string;
-            /** @description Tài liệu được nộp Ràng buộc: Ít nhất 1 */
+            /** @description Tài liệu được nộp Ràng buộc: Ít nhất 1, trừ cổng 5 (giai đoạn không có tài liệu) */
             documents: components["schemas"]["SubmittedDoc"][];
             /**
              * @description Kết quả tổng Ràng buộc: fail khi có CHK loại Chặn không đạt

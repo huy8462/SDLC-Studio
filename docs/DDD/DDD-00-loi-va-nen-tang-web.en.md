@@ -10,7 +10,7 @@ translationOf: DDD-00
 sourceHashes:
   "1": 6675028b13dd0e66ed84dfd231312c91fede52240a2446bef9f61e62332606c6
   "2": d6da9512a9eadb1c45f5d2e9281085141a602226b2c031c9e13ae3a9a6bda2b4
-  "3": 4094ffd439fa45108f7ee3850a0d542a4090c950fe008a7cc595193beae4219b
+  "3": 3c19c5b42f52efc1a240271b774a4aaefeab92fda136f1ffb49520ac75c40d32
   "4": c6666be9c25319a931ffe6694b0e64c0f4a09e60f7a897fb1dc54db490241d5e
   "5": c3cad839a4a28fd8b324d8c628a2d8e1a9caca83482173109f8af78cb69020c6
   "6": 28645f832e705e4633d7247e4c33b3e884c36dfa38de6a10587e86db9c5eb8f9
@@ -440,7 +440,7 @@ Stored in: `.sdlc/gates/G<n>/submissions/<seq>.yaml`. Managing component: CMP-04
 | `commit` | commit | M |  | Checked commit |
 | `submittedBy` | ref:User | M |  | Submitter |
 | `submittedAt` | datetime | M |  | Time |
-| `documents` | list:SubmittedDoc | M | At least 1 | Submitted documents |
+| `documents` | list:SubmittedDoc | M | At least 1, except gate 5 (a stage without documents) | Submitted documents |
 | `result` | enum[pass, fail] | M | fail when a Blocking CHK fails | Overall result |
 | `checks` | list:CheckResult | M |  | Result of each CHK |
 | `crCodes` | list:string | O |  | Approved CRs that this submission implements |

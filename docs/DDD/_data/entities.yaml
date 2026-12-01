@@ -664,7 +664,7 @@ entities:
   - name: documents
     type: list:SubmittedDoc
     required: true
-    constraint: Ít nhất 1
+    constraint: Ít nhất 1, trừ cổng 5 (giai đoạn không có tài liệu)
     description: Tài liệu được nộp
   - name: result
     type: enum[pass, fail]

@@ -428,7 +428,7 @@ Nơi lưu: `.sdlc/gates/G<n>/submissions/<seq>.yaml`. Thành phần quản lý: 
 | `commit` | commit | M |  | Commit được kiểm |
 | `submittedBy` | ref:User | M |  | Người nộp |
 | `submittedAt` | datetime | M |  | Thời điểm |
-| `documents` | list:SubmittedDoc | M | Ít nhất 1 | Tài liệu được nộp |
+| `documents` | list:SubmittedDoc | M | Ít nhất 1, trừ cổng 5 (giai đoạn không có tài liệu) | Tài liệu được nộp |
 | `result` | enum[pass, fail] | M | fail khi có CHK loại Chặn không đạt | Kết quả tổng |
 | `checks` | list:CheckResult | M |  | Kết quả từng CHK |
 | `crCodes` | list:string | O |  | Các CR Đã duyệt mà lần nộp này thực hiện |

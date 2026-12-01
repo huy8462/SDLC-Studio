@@ -6,10 +6,10 @@
  * `<!-- GEN:<khối>:END -->` của từng tệp DDD: bảng thực thể (`ENTITIES`), sơ đồ quan hệ (`ER`), bảng
  * điểm cuối (`ENDPOINTS`).
  *
- * Đây là bản chuyển sang TypeScript của `tools/tsd-ddd/gen.py` (`ent_md`, `er_md`, `ep_md`, `js_type`,
- * `inline_schema`, `expand_err`, `gen_openapi`, `inject`): văn bản Markdown giống từng byte với bản
- * Python; `openapi.yaml` được ghi bằng `stringifyYaml` của lõi nên cách trình bày khác PyYAML. Bảng gán
- * yêu cầu (phần còn lại của gen.py) nằm ở `assignment.ts`.
+ * Đây là bản chuyển sang TypeScript của `tools/tsd-ddd/gen.py` cũ (`ent_md`, `er_md`, `ep_md`, `js_type`,
+ * `inline_schema`, `expand_err`, `gen_openapi`, `inject`; bản Python đã bỏ ở TSK-141): văn bản Markdown
+ * giống từng byte với bản Python; `openapi.yaml` được ghi bằng `stringifyYaml` của lõi. Bảng gán yêu
+ * cầu (phần còn lại của gen.py) nằm ở `assignment.ts`.
  *
  * Khác `gen_openapi` ở hai chỗ, để đầu ra đạt quy tắc `sdlc-schema-ref` của mục 6.4 của DDD tổng quan
  * ("mỗi lược đồ trong `components.schemas` có `x-cmp` và được ít nhất một thao tác hoặc một lược đồ
@@ -522,11 +522,11 @@ export function endpointsMarkdown(eps: readonly DddEndpoint[]): string {
 // ---------------------------------------------------------------- openapi.yaml
 
 export const OPENAPI_VERSION = '3.1.0';
-/** Phần `info` của `openapi.yaml`, giữ nguyên như gen.py đã ghi. */
+/** Phần `info` của `openapi.yaml`. */
 export const OPENAPI_INFO = {
   title: 'SDLC Studio: giao diện giữa trình duyệt và máy chủ',
   version: '0.2.0',
-  description: 'Sinh từ tools/tsd-ddd/spec bằng tools/tsd-ddd/gen.py. Không sửa tay tệp này.',
+  description: 'Sinh từ docs/DDD/_data bằng gói giai đoạn 3. Không sửa tay tệp này.',
   license: { name: 'Apache-2.0', identifier: 'Apache-2.0' },
 } as const;
 export const API_BASE = '/api/v1';

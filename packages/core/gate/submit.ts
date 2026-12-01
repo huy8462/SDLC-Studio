@@ -21,7 +21,7 @@ import {
   type SubmittedDoc,
 } from './model.js';
 import { gateResult, runGate } from './run.js';
-import { buildGateSnapshot } from './snapshot.js';
+import { buildGateSnapshot, stageDirs } from './snapshot.js';
 import { readGateInputs, stageOpen, upstreamGates } from './stage-open.js';
 import {
   documentStatus,
@@ -147,7 +147,9 @@ export async function submitToGate(
   const allowed = authorize(actor, 'gate.submit');
   if (!allowed.ok) return allowed;
   if (!Number.isInteger(gate) || gate < 1 || gate > 8) return err('SYS-02', { gate });
-  if (input.docIds.length === 0) return err('SYS-02', { docIds: 0 });
+  // Cổng của giai đoạn không có loại tài liệu nào (cổng 5: nội dung là mã nguồn) nộp không kèm tài
+  // liệu (TSK-141); cổng khác phải có ít nhất một tài liệu.
+  if (input.docIds.length === 0 && stageDirs(gate).length > 0) return err('SYS-02', { docIds: 0 });
   const view = await gateView(repo, project, engine.activeCrs);
   if (!view.ok) return view;
   const v = view.value;

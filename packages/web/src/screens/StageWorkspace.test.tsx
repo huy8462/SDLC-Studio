@@ -85,6 +85,41 @@ describe('SCR-06 Không gian làm việc của giai đoạn', () => {
     expect(post?.body).toEqual({ documents: ['SRS-00'] });
   });
 
+  it('cổng 5 không có tài liệu vẫn nộp được, gửi danh sách tài liệu rỗng (TSK-141)', async () => {
+    const r = renderScreen(<StageWorkspace />, {
+      path: '/p/SDLC-STUDIO/stage/5',
+      route: '/p/:projectId/stage/:n',
+      handlers: {
+        'GET /session': SESSION,
+        'GET /projects/SDLC-STUDIO/stages/5': {
+          status: 200,
+          body: {
+            ...WS,
+            stage: 5,
+            gate: { gate: 5, status: 'draft', part: 'whole', missingSignRoles: [] },
+            inputs: [],
+            documents: [],
+            agentTypes: [],
+          },
+        },
+        'POST /projects/SDLC-STUDIO/gates/5/submissions': {
+          status: 201,
+          body: { gate: 5, seq: 1 },
+        },
+      },
+    });
+    await waitFor(() =>
+      expect(document.querySelector('main')?.getAttribute('data-state')).not.toBe('loading'),
+    );
+    const button = screen.getByRole('button', { name: 'Nộp vào cổng' }) as HTMLButtonElement;
+    expect(button.disabled).toBe(false);
+    fireEvent.click(button);
+    await waitFor(() =>
+      expect(screen.getByTestId('location').textContent).toBe('/p/SDLC-STUDIO/gate/5/checks/1'),
+    );
+    expect(r.server.calls.find((c) => c.method === 'POST')?.body).toEqual({ documents: [] });
+  });
+
   it('giai đoạn Chưa mở hiện lý do và khóa nút nộp', async () => {
     renderScreen(<StageWorkspace />, {
       path: '/p/SDLC-STUDIO/stage/5',

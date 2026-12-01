@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: "SDLC Studio: giao diện giữa trình duyệt và máy chủ"
   version: 0.2.0
-  description: Sinh từ tools/tsd-ddd/spec bằng tools/tsd-ddd/gen.py. Không sửa tay tệp này.
+  description: Sinh từ docs/DDD/_data bằng gói giai đoạn 3. Không sửa tay tệp này.
   license:
     name: Apache-2.0
     identifier: Apache-2.0
@@ -9496,7 +9496,7 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/SubmittedDoc"
-          description: "Tài liệu được nộp Ràng buộc: Ít nhất 1"
+          description: "Tài liệu được nộp Ràng buộc: Ít nhất 1, trừ cổng 5 (giai đoạn không có tài liệu)"
         result:
           type: string
           enum:

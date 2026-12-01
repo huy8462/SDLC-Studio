@@ -70,6 +70,12 @@ export function groupDocs(docs: readonly DocumentMeta[]): DocRow[] {
   return [...rows.values()];
 }
 
+/**
+ * Giai đoạn không có loại tài liệu nào: cổng nộp không kèm tài liệu (cổng 5, nội dung là mã nguồn;
+ * TSK-141).
+ */
+export const NO_DOC_STAGES: readonly number[] = [5];
+
 /** Tài liệu được nộp: mọi tài liệu của giai đoạn trừ tài liệu đã ngừng dùng. */
 export function submittable(ws: Workspace): string[] {
   return groupDocs(ws.documents)
@@ -314,7 +320,10 @@ export function StageWorkspace() {
   const base = `/p/${encodeURIComponent(projectId)}`;
   const data = ws.data;
   const docIds = data ? submittable(data) : [];
-  const canSubmit = data !== undefined && data.gate.status !== 'not_open' && docIds.length > 0;
+  const canSubmit =
+    data !== undefined &&
+    data.gate.status !== 'not_open' &&
+    (docIds.length > 0 || NO_DOC_STAGES.includes(stage));
   const onSubmit = () =>
     submit.mutate(
       { documents: docIds },
