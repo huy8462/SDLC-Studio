@@ -34,6 +34,8 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run lint
+      - name: Cài Chromium cho test vẽ sơ đồ (CMP-19, `sdlc diagram`)
+        run: npx playwright install --with-deps chromium
       - run: npm test
       - name: Kiểm giấy phép thư viện (ADR-022) và danh mục THIRD-PARTY.md
         run: npm run licenses -- --check
