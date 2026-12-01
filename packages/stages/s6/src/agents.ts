@@ -13,7 +13,15 @@
  * Phạm vi ghi do bộ điều phối của lõi kiểm (`writeDirs`); `beforeUnit` của `test-design` thu hẹp trong
  * `docs/TEST` và quét dữ liệu giả (FR-S6-05, NFR-02) trước khi lõi kiểm và commit đơn vị.
  */
-import { lstatSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  lstatSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -354,7 +362,9 @@ export async function writeComputedInput(
   }
   sweepStaleComputedDirs();
   ensureExitHook();
-  const dir = mkdtempSync(join(tmpdir(), `${COMPUTED_PREFIX}${process.pid}-`));
+  // Dạng dài (`realpath`): `%TEMP%` trên Windows có thể ở dạng 8.3 (`ADMINI~1`), còn `--add-dir` luôn
+  // dạng dài; chỉ dẫn và `--add-dir` phải cùng một đường dẫn (test Windows Pha 2).
+  const dir = realpathSync.native(mkdtempSync(join(tmpdir(), `${COMPUTED_PREFIX}${process.pid}-`)));
   COMPUTED_DIRS.set(ctx, dir);
   LIVE_DIRS.add(dir);
   FINALIZER.register(ctx, dir, ctx);

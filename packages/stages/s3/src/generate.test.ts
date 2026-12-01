@@ -38,8 +38,9 @@ if (!data.ok) throw new Error(JSON.stringify(data.error));
 const { entities, endpoints } = data.value;
 
 /** Mọi tệp DDD của bộ SDLC-Studio (như glob `DDD-*.md` của gen.py). */
+// Bản tiếng Anh (`.en.md`) do tác tử dịch viết, bộ sinh chỉ sinh bản gốc.
 const dddPaths = readdirSync(`${root}docs/DDD`)
-  .filter((f) => /^DDD-.*\.md$/.test(f))
+  .filter((f) => /^DDD-.*\.md$/.test(f) && !f.endsWith('.en.md'))
   .sort()
   .map((f) => `docs/DDD/${f}`);
 const texts = new Map(dddPaths.map((p) => [p, read(p)]));

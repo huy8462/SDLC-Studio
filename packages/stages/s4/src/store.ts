@@ -9,6 +9,7 @@
  */
 import { Buffer } from 'node:buffer';
 import { createHash } from 'node:crypto';
+import { join } from 'node:path';
 
 import type { GateSnapshot } from '@sdlc-studio/core/gate';
 import { listFiles, readBlobs, readFileAt, type Repo } from '@sdlc-studio/core/git';
@@ -152,7 +153,8 @@ export function screenshotCachePath(
   commit: string,
   file: string,
 ): string {
-  return `${dataDir.replace(/[\\/]+$/, '')}/cache/${projectId}/s4/screenshots/${commit}/${file}`;
+  // `join` theo dấu gạch của hệ điều hành: chỉ dẫn gửi tác tử và `--add-dir` cùng một dạng (test Windows).
+  return join(dataDir, 'cache', projectId, 's4', 'screenshots', commit, ...file.split('/'));
 }
 
 const isA11yReport = (path: string) => /^\.sdlc\/stages\/S4\/a11y\/[^/]+\.yaml$/.test(path);

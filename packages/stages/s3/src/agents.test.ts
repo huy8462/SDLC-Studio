@@ -45,6 +45,7 @@ import {
   optionsProblems,
   pendingCmps,
   prepareDddUnit,
+  regenerateDdd,
   prepareTsdUnit,
   S3_AGENTS,
   S3_REVIEW_DEFINITION,
@@ -484,7 +485,7 @@ describe('kiểm đơn vị của options và compose-tsd', () => {
   const edit = (t: TempRepo, files: Readonly<Record<string, string>>) =>
     writeIn(t.repo.root, files);
   const reset = (t: TempRepo) => {
-    execFileSync('git', ['checkout', '--', '.'], { cwd: t.repo.root });
+    execFileSync('git', ['-c', 'core.autocrlf=false', 'checkout', '--', '.'], { cwd: t.repo.root });
     execFileSync('git', ['clean', '-fdq'], { cwd: t.repo.root });
   };
   const reason = (r: { ok: boolean; error?: { code: string; params: Record<string, unknown> } }) =>
@@ -657,6 +658,23 @@ describe('kiểm đơn vị của options và compose-tsd', () => {
     const again = readFileSync(join(t.repo.root, TSD_PATH), 'utf8');
     expect(again.match(/GEN:ASSIGN_FR:BEGIN/g)).toHaveLength(1);
     expect(again).toContain('| FR-AB-02 | 0 | CMP-01 | CMP-03 | Hệ thống kiểm cổng |');
+  });
+
+  it('bộ sinh DDD bỏ qua bản dịch (translationOf): khối GEN của bản en giữ nguyên', async () => {
+    const en = dddDoc('01', 'CMP-01', 'Documents')
+      .replace('language: vi', 'language: en\ntranslationOf: DDD-01')
+      .replace('<!-- GEN:ENTITIES:BEGIN -->', '<!-- GEN:ENTITIES:BEGIN -->\nTranslated block');
+    const t = await repo({
+      [DDD_FILES.entities]: ENTITIES,
+      'docs/DDD/ddd-01-tai-lieu.vi.md': dddDoc('01', 'CMP-01', 'Tài liệu'),
+      'docs/DDD/ddd-01-tai-lieu.en.md': en,
+    });
+    const r = regenerateDdd(t.repo.root, new Set([DDD_FILES.entities]));
+    expect(r.ok).toBe(true);
+    expect(readFileSync(inRepo(t, 'docs/DDD/ddd-01-tai-lieu.en.md'), 'utf8')).toBe(en);
+    expect(readFileSync(inRepo(t, 'docs/DDD/ddd-01-tai-lieu.vi.md'), 'utf8')).toContain(
+      '`TaiLieu`',
+    );
   });
 
   it('compose-ddd: bộ sinh không ghi qua liên kết tượng trưng ra ngoài cây phụ (ERR-PRJ-05)', async () => {

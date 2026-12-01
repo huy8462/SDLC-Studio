@@ -87,6 +87,12 @@ const isTsdDoc = (path: string) => isTopMarkdown(path, TSD_DIR);
 const isDddDetail = (path: string) => /^DDD-\d{2}$/.test(dddDocIdOf(path) ?? '');
 const isDddDoc = (path: string) => dddDocIdOf(path) !== undefined;
 
+/** Bản dịch (`translationOf` trong front matter): khối GEN của bản dịch do tác tử dịch viết, bộ sinh bỏ qua. */
+function isTranslationText(text: string): boolean {
+  const fm = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(text);
+  return fm !== null && /^translationOf:/m.test(fm[1] ?? '');
+}
+
 const cmpNumber = (code: string) => Number(code.slice(4));
 const byCmp = (a: string, b: string) => cmpNumber(a) - cmpNumber(b) || a.localeCompare(b);
 
@@ -633,7 +639,10 @@ export function regenerateDdd(dir: string, changed: ReadonlySet<string>): Result
   if (entities === undefined && endpoints === undefined) return ok(undefined);
   const data = parseDddData(entities, endpoints);
   if (!data.ok) return data;
-  const out = generate({ ...data.value, texts: diskTexts(dir, DDD_DIR, isDddDoc) });
+  const sources = new Map(
+    [...diskTexts(dir, DDD_DIR, isDddDoc)].filter(([, text]) => !isTranslationText(text)),
+  );
+  const out = generate({ ...data.value, texts: sources });
   for (const [path, text] of out) {
     const cur = diskText(dir, path);
     if (cur === text) continue;

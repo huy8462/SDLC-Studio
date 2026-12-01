@@ -59,7 +59,7 @@ async function fixture(files: Readonly<Record<string, string>>): Promise<AgentFi
 
 const read = (t: TempRepo, path: string) => readFileSync(join(t.repo.root, path), 'utf8');
 const reset = (t: TempRepo) => {
-  execFileSync('git', ['checkout', '--', '.'], { cwd: t.repo.root });
+  execFileSync('git', ['-c', 'core.autocrlf=false', 'checkout', '--', '.'], { cwd: t.repo.root });
   execFileSync('git', ['clean', '-fdq'], { cwd: t.repo.root });
 };
 
