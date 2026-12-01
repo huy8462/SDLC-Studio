@@ -61,7 +61,8 @@
     "screenList": "Danh sách SCR và trạng thái thiết kế",
     "prototype": "Prototype và nhận xét",
     "screenshots": "Thư viện ảnh chụp",
-    "a11y": "Kết quả khả năng truy cập"
+    "a11y": "Kết quả khả năng truy cập",
+    "usageReport": "Báo cáo thời gian và chi phí"
   },
   "state": {
     "loading": "Đang tải dữ liệu",
@@ -2058,5 +2059,38 @@
       "colElement": "Phần tử",
       "openViolating": "Mở màn hình có vi phạm"
     }
+  },
+  "usage": {
+    "title": "Báo cáo thời gian và chi phí",
+    "sub": "Thời gian và lượng sử dụng ghi từ mỗi lần chạy tác tử. Chi phí chỉ tính cho kết nối bằng khóa API, theo bảng giá đã cấu hình.",
+    "editPrices": "Sửa bảng giá",
+    "range": "Khoảng ngày",
+    "from": "Từ ngày",
+    "to": "Đến ngày",
+    "rangeError": "Ngày bắt đầu phải không sau ngày kết thúc",
+    "totalTime": "Tổng thời gian tác tử",
+    "runsCount": "{{n}} lần chạy",
+    "tokensIn": "Token vào",
+    "tokensOut": "Token ra",
+    "millions": "{{v}} triệu",
+    "cost": "Chi phí ước tính",
+    "unpricedHint": "{{n}} lần chạy chưa có đơn giá",
+    "unpricedNote": "{{n}} lần chạy dùng mô hình chưa có đơn giá trong bảng giá, không cộng vào chi phí. Thêm đơn giá ở trang Kết nối Claude để các lần chạy sau được tính.",
+    "subscription": "Thuê bao",
+    "byStage": "Theo giai đoạn",
+    "byAgent": "Theo loại tác tử",
+    "colStage": "Giai đoạn",
+    "colAgent": "Loại tác tử",
+    "colRuns": "Số lần chạy",
+    "colTime": "Thời gian chạy",
+    "colTokensIn": "Token vào (triệu)",
+    "colTokensOut": "Token ra (triệu)",
+    "colCost": "Chi phí",
+    "colCostIn": "Chi phí ({{currency}})",
+    "colCompleted": "Tỷ lệ hoàn tất",
+    "total": "Tổng",
+    "hoursMinutes": "{{h}} giờ {{m}} phút",
+    "emptyTitle": "Chưa có lần chạy tác tử nào",
+    "emptyBody": "Báo cáo có số liệu khi tác tử chạy xong trong khoảng ngày đã chọn."
   }
 }

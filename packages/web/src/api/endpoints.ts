@@ -653,6 +653,50 @@ export function useGateReport(id: string): UseQueryResult<GateReportRow[], ApiEr
   });
 }
 
+/** Một dòng của báo cáo thời gian và chi phí (`UsageReportRow` ở `packages/core/report/usage.ts`). */
+export interface UsageReportRow {
+  readonly stage?: number;
+  readonly agentType?: string;
+  readonly runs: number;
+  readonly completed: number;
+  readonly durationSeconds: number;
+  readonly inputTokens: number;
+  readonly outputTokens: number;
+  readonly cost?: string;
+  readonly pricedRuns: number;
+  readonly subscriptionRuns: number;
+  readonly unpricedRuns: number;
+}
+
+export interface UsageReport {
+  readonly rows: readonly UsageReportRow[];
+  readonly totalCost?: string;
+  readonly unpricedRuns: number;
+}
+
+/** Báo cáo thời gian và chi phí (`getUsageReport`) trong khoảng ngày; `enabled` false thì không gọi. */
+export function useUsageReport(
+  id: string,
+  range: { readonly from?: string; readonly to?: string },
+  enabled = true,
+): UseQueryResult<UsageReport, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: ['project', id, 'usageReport', range.from ?? '', range.to ?? ''],
+    enabled,
+    queryFn: async ({ signal }) => {
+      const r = await api.call('getUsageReport', `/projects/${enc(id)}/reports/usage`, {
+        signal,
+        query: {
+          ...(range.from ? { from: range.from } : {}),
+          ...(range.to ? { to: range.to } : {}),
+        },
+      });
+      return r as unknown as UsageReport;
+    },
+  });
+}
+
 /**
  * Nộp vào cổng (`submitToGate`). Chạy nền (TSK-114): `onProgress` nhận `checks` (đang chạy CHK) rồi
  * `review` (đang khởi động tác tử review).

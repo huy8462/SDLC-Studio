@@ -44,3 +44,8 @@ export function runCost(
   const rounded = (total + 500_000n) / 1_000_000n;
   return { cost: fromScaled(rounded), costNote: 'priced' };
 }
+
+/** Tổng các chi phí dạng chuỗi (BR-COR-22), tính bằng số nguyên; danh sách rỗng là "0.00". */
+export function sumCosts(costs: readonly string[]): string {
+  return fromScaled(costs.reduce((acc, c) => acc + toScaled(c), 0n));
+}

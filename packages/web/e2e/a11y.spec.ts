@@ -1,6 +1,6 @@
 /**
  * Kiểm axe-core trên 8 màn hình của Pha 0 (TSK-032 bước 2; NFR-17): SCR-01 đến 05, 07, 19, 20, cùng
- * các màn hình của Pha 1 (SCR-06, 08 đến 16, 18, 21 đến 23, 25 đến 29, 31 đến 37). Mỗi
+ * các màn hình của Pha 1 (SCR-06, 08 đến 16, 18, 21 đến 23, 25 đến 29, 31 đến 37) và SCR-17 (TSK-116). Mỗi
  * màn hình được tìm theo `data-scr` ở phần tử gốc, đợi hết trạng thái đang tải, rồi kiểm; không
  * được có vi phạm mức critical hoặc serious. Chạy trên máy chủ riêng để thấy SCR-01 trước khi thiết
  * lập lần đầu. Màn hình của Pha 2 (SCR-39 đến 52, 57 đến 59; TSK-110) kiểm trên bản sao repo
@@ -68,6 +68,7 @@ test('màn hình của Pha 0 và Pha 1 không có vi phạm axe mức critical, 
   await check(page, `${o}/p/A11Y/gate/1/checks`, 'SCR-10');
   await check(page, `${o}/p/A11Y/gate/1/sign/1`, 'SCR-11');
   await check(page, `${o}/p/A11Y/gate/1/signoffs`, 'SCR-12');
+  await check(page, `${o}/p/A11Y/reports/usage`, 'SCR-17'); // trạng thái rỗng (TSK-116)
   await check(page, `${o}/p/A11Y/reports/gates`, 'SCR-18');
   await check(page, `${o}/p/A11Y/runs`, 'SCR-22'); // trạng thái rỗng
   await check(page, `${o}/p/A11Y/settings/users`, 'SCR-19');

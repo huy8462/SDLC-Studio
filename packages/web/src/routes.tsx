@@ -45,6 +45,7 @@ import { Evals } from './screens/Evals.js';
 import { Export } from './screens/Export.js';
 import { GateChecks } from './screens/GateChecks.js';
 import { GateReport } from './screens/GateReport.js';
+import { UsageReport } from './screens/UsageReport.js';
 import { GateSign } from './screens/GateSign.js';
 import { NotFound } from './screens/NotFound.js';
 import { ProjectCreate } from './screens/ProjectCreate.js';
@@ -109,6 +110,7 @@ export const ROUTE_TABLE = [
   { path: '/p/:projectId/cr', scr: 'SCR-15', element: <CrList /> },
   { path: '/p/:projectId/cr/new', scr: 'SCR-16', element: <CrDetail /> },
   { path: '/p/:projectId/cr/:crCode', scr: 'SCR-16', element: <CrDetail /> },
+  { path: '/p/:projectId/reports/usage', scr: 'SCR-17', element: <UsageReport /> },
   { path: '/p/:projectId/reports/gates', scr: 'SCR-18', element: <GateReport /> },
   { path: '/p/:projectId/runs/:runId?', scr: 'SCR-22', element: <AgentRuns /> },
   { path: '/evals', scr: 'SCR-23', element: <Evals /> },

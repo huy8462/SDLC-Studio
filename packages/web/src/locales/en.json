@@ -61,7 +61,8 @@
     "screenList": "SCR list and design status",
     "prototype": "Prototype and comments",
     "screenshots": "Screenshot library",
-    "a11y": "Accessibility results"
+    "a11y": "Accessibility results",
+    "usageReport": "Time and cost report"
   },
   "state": {
     "loading": "Loading data",
@@ -2058,5 +2059,38 @@
       "colElement": "Element",
       "openViolating": "Open the screen with violations"
     }
+  },
+  "usage": {
+    "title": "Time and cost report",
+    "sub": "Time and usage recorded from every agent run. Cost is only calculated for API key connections, using the configured price list.",
+    "editPrices": "Edit price list",
+    "range": "Date range",
+    "from": "From",
+    "to": "To",
+    "rangeError": "The start date must not be after the end date",
+    "totalTime": "Total agent time",
+    "runsCount": "{{n}} runs",
+    "tokensIn": "Input tokens",
+    "tokensOut": "Output tokens",
+    "millions": "{{v}} million",
+    "cost": "Estimated cost",
+    "unpricedHint": "{{n}} runs without a price",
+    "unpricedNote": "{{n}} runs used a model with no price in the price list and are not included in the cost. Add a price on the Claude connection page so later runs are counted.",
+    "subscription": "Subscription",
+    "byStage": "By stage",
+    "byAgent": "By agent type",
+    "colStage": "Stage",
+    "colAgent": "Agent type",
+    "colRuns": "Runs",
+    "colTime": "Run time",
+    "colTokensIn": "Input tokens (million)",
+    "colTokensOut": "Output tokens (million)",
+    "colCost": "Cost",
+    "colCostIn": "Cost ({{currency}})",
+    "colCompleted": "Completed rate",
+    "total": "Total",
+    "hoursMinutes": "{{h}} h {{m}} min",
+    "emptyTitle": "No agent runs yet",
+    "emptyBody": "The report has figures once agents finish runs in the selected date range."
   }
 }

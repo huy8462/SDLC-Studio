@@ -280,6 +280,11 @@ function ProjectNav({ project }: { readonly project: ShellProject }) {
           </NavLink>
         </li>
         <li>
+          <NavLink to={`${base}/reports/usage`} end>
+            <span>{t('nav.usageReport')}</span>
+          </NavLink>
+        </li>
+        <li>
           <NavLink to={`${base}/reports/gates`} end>
             <span>{t('nav.gateReport')}</span>
           </NavLink>
