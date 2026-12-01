@@ -301,6 +301,8 @@ async function fixture(files: Readonly<Record<string, string>>): Promise<Fixture
 }
 
 const inRepo = (t: TempRepo, path: string) => join(t.repo.root, path);
+/** Tác giả cho `git commit` trong test: máy CI không có user.name, user.email. */
+const TEST_AUTHOR = ['-c', 'user.name=Test', '-c', 'user.email=test@example.invalid'];
 const read = (t: TempRepo, path: string) => readFileSync(inRepo(t, path), 'utf8');
 
 async function ctxOf(t: TempRepo) {
@@ -644,7 +646,7 @@ describe('kiểm đơn vị của options và compose-tsd', () => {
     );
     // Commit đơn vị rồi chạy CHK-S3-03 trên ảnh chụp: bảng khớp đầu ra của bộ sinh.
     execFileSync('git', ['add', '-A'], { cwd: t.repo.root });
-    execFileSync('git', ['commit', '-qm', 'đơn vị'], { cwd: t.repo.root });
+    execFileSync('git', [...TEST_AUTHOR, 'commit', '-qm', 'đơn vị'], { cwd: t.repo.root });
     const snap = await buildGateSnapshot(t.repo, 'HEAD', 3);
     if (!snap.ok) throw new Error(snap.error.code);
     const parsed = {
@@ -684,7 +686,7 @@ describe('kiểm đơn vị của options và compose-tsd', () => {
     mkdirSync(join(t.repo.root, 'docs/DDD/api'), { recursive: true });
     symlinkSync(outside, join(t.repo.root, 'docs/DDD/api/openapi.yaml'));
     execFileSync('git', ['add', '-A'], { cwd: t.repo.root });
-    execFileSync('git', ['commit', '-qm', 'liên kết'], { cwd: t.repo.root });
+    execFileSync('git', [...TEST_AUTHOR, 'commit', '-qm', 'liên kết'], { cwd: t.repo.root });
     edit(t, { 'docs/DDD/ddd-tong-quan.vi.md': dddDoc('TQ', '', 'Tổng quan') });
     expect(reason(await prepareDddUnit(t.repo.root, 'tong-quan'))).toBe(
       'ERR-PRJ-05: docs/DDD/api/openapi.yaml là liên kết tượng trưng',

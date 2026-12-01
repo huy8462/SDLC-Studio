@@ -27,6 +27,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Đủ lịch sử: CHK-S4 tìm commit nội dung và kết quả chụp ảnh theo lịch sử git.
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: 24
