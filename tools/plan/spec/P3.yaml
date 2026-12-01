@@ -75,6 +75,7 @@ tasks:
     ms: M3.1
     cmp: CMP-23
     fr: [FR-S3-09, FR-S3-10]
+    ent: [ExampleResult, SignoffView, ScreenDesignView, ScreenshotView]
     est: 2
     note: "CR số 14 mục 5 (điểm 40 đến 43); CR số 13 điểm 40. Sửa câu chữ ở DDD tổng quan mục 6.4, mục 7 và SRS-03 SCR-40 (điểm 41) ghi vào CR gộp của đợt"
     done: "`openapi.yaml` sinh lại có phản hồi 400, 404 dùng chung và các thuộc tính của điểm 9, 10 CR số 14; test hợp đồng vẫn đạt và không còn thao tác gửi JSON tuần tự sẵn để né lược đồ; `THREAT`, `TECH` là loại không mã trong sổ loại mã của lõi; thông tin riêng của SDLC Studio trong bộ sinh đọc từ cấu hình dự án; CHK-S3-03 còn 0 vi phạm."
@@ -142,7 +143,7 @@ tasks:
     ms: M3.2
     cmp: CMP-25
     fr: [FR-S5-10]
-    ops: [getToolConfig, saveToolConfig]
+    ops: [getToolConfig, saveToolConfig, testToolConfig]
     scr: [SCR-56]
     deps: [p3-tools, p3-s5data]
     est: 2

@@ -4,3 +4,7 @@ export * from './store.js';
 export * from './task-codes.js';
 export * from './routes.js';
 export * from './tools-config.js';
+export * from './coverage.js';
+export * from './plan.js';
+export * from './progress.js';
+export * from './render.js';

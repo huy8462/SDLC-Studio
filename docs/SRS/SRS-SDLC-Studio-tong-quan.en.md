@@ -15,7 +15,7 @@ sourceHashes:
   "5": d972c0b1d34674dff977aaf0944996d4aa4e89a3050b4dc5e1163893de3e091c
   "6": feb2c3cd90d33811094c4bc7300b330799191153d17691a50ea329a7860605e7
   "7": 3e11c57240a7dea7401176207abfba27815f96f4291234bd5e1bc616c848d51e
-  "8": d2c1c0c532539be5fa24a9cd9d6f6d07856c6e04dc9410e959d8d1743ed130d2
+  "8": 766814eb201a59cc44b7c633aa233adf8651d8964cce2db1be91f2290c115b13
   "9": 884ded054aa8b4a4147a9bdd7268df74662298616d01d7b08dd976f0d980e220
   "10": 68b8fadf7699a76fbe7abcb140f9ebeec653d940e65e53b445fd68330ea18c32
   "11": c6b3cbe5bf046957b70fcbe0675215eb99a3a7eecd90d2a73b035c56a4a78be4
@@ -413,21 +413,21 @@ Each screen is specified in section 7 of the corresponding detailed SRS. Every s
 All are new interfaces. There is no existing interface to reuse.
 
 <!-- sdlc:table declares=API -->
-| Code | Name | Caller | Provider | Specified in | FR |
-|---|---|---|---|---|---|
-| API-01 | Claude connection | SDLC Studio | Claude | SRS-00 section 8 | FR-AIC-01 |
-| API-02 | Project git repo | SDLC Studio | Local git | SRS-00 section 8 | FR-PRJ-02 |
-| API-03 | Traceability check command | CI, user | SDLC Studio | SRS-00 section 8 | FR-TRC-04 |
-| API-04 | Gate run command | CI, user | SDLC Studio | SRS-00 section 8 | FR-GAT-15 |
-| API-05 | Evaluation suite run command | CI, user | SDLC Studio | SRS-00 section 8 | FR-EVL-02 |
-| API-06 | Source link check | SDLC Studio | Public websites | SRS-01 section 8 | FR-S1-06 |
-| API-07 | Browser automation | SDLC Studio | Project tool | SRS-04 section 8 | FR-S6-07, FR-S8-08 |
-| API-08 | Coding agent | SDLC Studio | Coding agent on Claude | SRS-05 section 8 | FR-S5-04, FR-S5-19 |
-| API-09 | Project check tools | SDLC Studio | Project tool | SRS-05 section 8 | FR-S5-08, FR-S5-10 |
-| API-10 | System under test | SDLC Studio | SIT environment | SRS-06 section 8 | FR-S6-07 |
-| API-11 | Load testing tool | SDLC Studio | Project tool | SRS-07 section 8 | FR-S7-04 |
-| API-12 | Active security scanning tool | SDLC Studio | Project tool | SRS-07 section 8 | FR-S7-07 |
-| API-13 | Pentest report import | User | SDLC Studio | SRS-07 section 8 | FR-S7-20 |
+| Code | Name | Caller | Provider | Specified in | FR | Phase |
+|---|---|---|---|---|---|---|
+| API-01 | Claude connection | SDLC Studio | Claude | SRS-00 section 8 | FR-AIC-01 | 0 |
+| API-02 | Project git repo | SDLC Studio | Local git | SRS-00 section 8 | FR-PRJ-02 | 0 |
+| API-03 | Traceability check command | CI, user | SDLC Studio | SRS-00 section 8 | FR-TRC-04 | 0 |
+| API-04 | Gate run command | CI, user | SDLC Studio | SRS-00 section 8 | FR-GAT-15 | 1 |
+| API-05 | Evaluation suite run command | CI, user | SDLC Studio | SRS-00 section 8 | FR-EVL-02 | 0 |
+| API-06 | Source link check | SDLC Studio | Public websites | SRS-01 section 8 | FR-S1-06 | 1 |
+| API-07 | Browser automation | SDLC Studio | Project tool | SRS-04 section 8 | FR-S6-07, FR-S8-08 | 2 |
+| API-08 | Coding agent | SDLC Studio | Coding agent on Claude | SRS-05 section 8 | FR-S5-04, FR-S5-19 | 3 |
+| API-09 | Project check tools | SDLC Studio | Project tool | SRS-05 section 8 | FR-S5-08, FR-S5-10 | 3 |
+| API-10 | System under test | SDLC Studio | SIT environment | SRS-06 section 8 | FR-S6-07 | 3 |
+| API-11 | Load testing tool | SDLC Studio | Project tool | SRS-07 section 8 | FR-S7-04 | 4 |
+| API-12 | Active security scanning tool | SDLC Studio | Project tool | SRS-07 section 8 | FR-S7-07 | 4 |
+| API-13 | Pentest report import | User | SDLC Studio | SRS-07 section 8 | FR-S7-20 | 4 |
 
 ## 9. Impact assessment
 

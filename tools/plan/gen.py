@@ -163,8 +163,12 @@ class Model:
                 here = [t['code'] for t in self.tasks.values() if t['batch'] == b and it in t['designRefs']]
                 earlier = [t['code'] for t in self.tasks.values()
                            if BATCHES.index(t['batch']) < order and it in t['designRefs']]
-                rows.append(dict(kind=kind, ref=it, tasks=here, earlier=earlier, deferred=deferred.get(it),
-                                 covered=bool(here or earlier or it in deferred)))
+                # DDD-05 mục 5.1: TSK Đã nhận của mọi đợt khác; mục thêm vào thiết kế sau khi đợt đã duyệt
+                # (ví dụ thực thể xem của TSK-115) được TSK của đợt sau phủ.
+                later = [t['code'] for t in self.tasks.values()
+                         if BATCHES.index(t['batch']) > order and it in t['designRefs']]
+                rows.append(dict(kind=kind, ref=it, tasks=here, earlier=earlier, later=later, deferred=deferred.get(it),
+                                 covered=bool(here or earlier or later or it in deferred)))
         total = len(rows); cov = sum(r['covered'] for r in rows)
         pct = 100.0 if total == 0 else round(cov / total * 100, 1)
         return rows, cov, total, pct
@@ -395,10 +399,10 @@ def gen_batch_md(m, b, baseline, check):
     A('## 6. Bảng phủ thiết kế\n')
     A(f'Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng {total} mục, được phủ {cov} mục, tỷ lệ phủ {vn(pct)} %.\n')
     kc = Counter(r['kind'] for r in rows)
-    A('| Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại |\n|---|---|---|---|---|')
+    A('| Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại | Có TSK ở đợt sau |\n|---|---|---|---|---|---|')
     for k in ['Thực thể', 'Điểm cuối', 'Màn hình', 'Tích hợp']:
         kr = [r for r in rows if r['kind'] == k]
-        A(f'| {k} | {len(kr)} | {sum(1 for r in kr if r["tasks"])} | {sum(1 for r in kr if not r["tasks"] and r["earlier"])} | {sum(1 for r in kr if not r["tasks"] and not r["earlier"] and r["deferred"])} |')
+        A(f'| {k} | {len(kr)} | {sum(1 for r in kr if r["tasks"])} | {sum(1 for r in kr if not r["tasks"] and r["earlier"])} | {sum(1 for r in kr if not r["tasks"] and not r["earlier"] and r["deferred"])} | {sum(1 for r in kr if not r["tasks"] and not r["earlier"] and not r["deferred"] and r["later"])} |')
     A('')
     A('| Loại | Mục thiết kế | TSK hiện thực | Ghi chú |\n|---|---|---|---|')
     for r in rows:
@@ -410,6 +414,7 @@ def gen_batch_md(m, b, baseline, check):
         note = ''
         if not r['tasks'] and r['earlier']: note = 'Đã có TSK ở đợt trước: ' + ', '.join(r['earlier'])
         elif not r['tasks'] and r['deferred']: note = 'Để lại'
+        elif not r['tasks'] and r['later']: note = 'Có TSK ở đợt sau: ' + ', '.join(r['later'])
         elif not r['covered']: note = 'CHƯA PHỦ'
         A(f'| {r["kind"]} | {name} | {", ".join(r["tasks"]) or "Không"} | {note} |')
     A('')

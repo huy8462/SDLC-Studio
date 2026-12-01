@@ -16,7 +16,7 @@
 
 38 FR có cột Pha bằng 3 trong bảng gán yêu cầu của TSD: FR-AIC-08, FR-AIC-09, FR-S5-01 đến 23, FR-S6-07 đến 17, FR-S6-20, FR-S6-21.
 
-Đợt có 30 TSK, tổng 77 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 7 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 62 mục; tỷ lệ phủ 100,0 %.
+Đợt có 30 TSK, tổng 77 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 7 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 63 mục; tỷ lệ phủ 100,0 %.
 
 ## 2. Cách tiếp cận
 
@@ -142,7 +142,7 @@ Thứ tự là một sắp xếp tô-pô của đồ thị phụ thuộc. Cột 
 |---|---|
 | Lớp, mốc, thành phần | Backend; M3.1. Nền an toàn, tồn đọng Pha 2 và báo cáo chi phí; CMP-23 Gói giai đoạn 3 |
 | FR | FR-S3-09, FR-S3-10 |
-| Mục thiết kế phải hiện thực | Không có mục thiết kế riêng (việc khung, công cụ, kiểm thử) |
+| Mục thiết kế phải hiện thực | Thực thể: `ExampleResult`, `SignoffView`, `ScreenDesignView`, `ScreenshotView` |
 | Phụ thuộc | Không |
 | Căn cứ thiết kế | CR số 14 mục 5 (điểm 40 đến 43); CR số 13 điểm 40. Sửa câu chữ ở DDD tổng quan mục 6.4, mục 7 và SRS-03 SCR-40 (điểm 41) ghi vào CR gộp của đợt |
 | Điều kiện hoàn thành | `openapi.yaml` sinh lại có phản hồi 400, 404 dùng chung và các thuộc tính của điểm 9, 10 CR số 14; test hợp đồng vẫn đạt và không còn thao tác gửi JSON tuần tự sẵn để né lược đồ; `THREAT`, `TECH` là loại không mã trong sổ loại mã của lõi; thông tin riêng của SDLC Studio trong bộ sinh đọc từ cấu hình dự án; CHK-S3-03 còn 0 vi phạm. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. |
@@ -237,7 +237,7 @@ Thứ tự là một sắp xếp tô-pô của đồ thị phụ thuộc. Cột 
 |---|---|
 | Lớp, mốc, thành phần | Frontend; M3.2. Bộ chạy công cụ và kế hoạch triển khai trên sản phẩm; CMP-25 Gói giai đoạn 5 |
 | FR | FR-S5-10 |
-| Mục thiết kế phải hiện thực | Điểm cuối: `getToolConfig`, `saveToolConfig`; Màn hình: SCR-56 |
+| Mục thiết kế phải hiện thực | Điểm cuối: `getToolConfig`, `saveToolConfig`, `testToolConfig`; Màn hình: SCR-56 |
 | Phụ thuộc | TSK-118, TSK-119 |
 | Điều kiện hoàn thành | SCR-56 lưu cấu hình 8 loại kiểm tra của SDLC-Studio (build, unit_test, lint, api_contract, migration, sast, secrets, dependencies) vào `tools.yaml` trong một commit; `cwd` thoát repo, lệnh rỗng bị từ chối; nút chạy thử một loại hiện kết quả. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. |
 | Nhánh | `tsk/TSK-120` |
@@ -634,14 +634,14 @@ Thứ tự là một sắp xếp tô-pô của đồ thị phụ thuộc. Cột 
 
 ## 6. Bảng phủ thiết kế
 
-Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 62 mục, được phủ 62 mục, tỷ lệ phủ 100,0 %.
+Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 63 mục, được phủ 63 mục, tỷ lệ phủ 100,0 %.
 
-| Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại |
-|---|---|---|---|---|
-| Thực thể | 20 | 16 | 4 | 0 |
-| Điểm cuối | 29 | 29 | 0 | 0 |
-| Màn hình | 10 | 10 | 0 | 0 |
-| Tích hợp | 3 | 3 | 0 | 0 |
+| Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại | Có TSK ở đợt sau |
+|---|---|---|---|---|---|
+| Thực thể | 20 | 16 | 4 | 0 | 0 |
+| Điểm cuối | 30 | 30 | 0 | 0 | 0 |
+| Màn hình | 10 | 10 | 0 | 0 | 0 |
+| Tích hợp | 3 | 3 | 0 | 0 | 0 |
 
 | Loại | Mục thiết kế | TSK hiện thực | Ghi chú |
 |---|---|---|---|
@@ -683,6 +683,7 @@ Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 62 mụ
 | Điểm cuối | `getCodeTrace` | TSK-131 |  |
 | Điểm cuối | `getToolConfig` | TSK-120 |  |
 | Điểm cuối | `saveToolConfig` | TSK-120 |  |
+| Điểm cuối | `testToolConfig` | TSK-120 |  |
 | Điểm cuối | `listTestRuns` | TSK-138 |  |
 | Điểm cuối | `startTestRun` | TSK-138 |  |
 | Điểm cuối | `getTestRun` | TSK-138 |  |

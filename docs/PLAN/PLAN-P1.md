@@ -16,7 +16,7 @@
 
 81 FR có cột Pha bằng 1 trong bảng gán yêu cầu của TSD: FR-AIC-04 đến 07, FR-AIC-11, FR-CHG-01 đến 09, FR-DOC-04, FR-DOC-07 đến 09, FR-EVL-02, FR-EVL-03, FR-GAT-01 đến 17, FR-PUB-01 đến 10, FR-S1-01 đến 16, FR-S2-01 đến 13, FR-S2-15, FR-S2-16, FR-TRC-06 đến 08.
 
-Đợt có 56 TSK, tổng 121 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 12 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 131 mục; tỷ lệ phủ 100,0 %.
+Đợt có 56 TSK, tổng 121 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 12 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 133 mục; tỷ lệ phủ 100,0 %.
 
 ## 2. Cách tiếp cận
 
@@ -1076,14 +1076,14 @@ Thứ tự là một sắp xếp tô-pô của đồ thị phụ thuộc. Cột 
 
 ## 6. Bảng phủ thiết kế
 
-Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 131 mục, được phủ 131 mục, tỷ lệ phủ 100,0 %.
+Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 133 mục, được phủ 133 mục, tỷ lệ phủ 100,0 %.
 
-| Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại |
-|---|---|---|---|---|
-| Thực thể | 41 | 32 | 9 | 0 |
-| Điểm cuối | 62 | 62 | 0 | 0 |
-| Màn hình | 26 | 26 | 0 | 0 |
-| Tích hợp | 2 | 2 | 0 | 0 |
+| Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại | Có TSK ở đợt sau |
+|---|---|---|---|---|---|
+| Thực thể | 43 | 32 | 9 | 0 | 2 |
+| Điểm cuối | 62 | 62 | 0 | 0 | 0 |
+| Màn hình | 26 | 26 | 0 | 0 | 0 |
+| Tích hợp | 2 | 2 | 0 | 0 | 0 |
 
 | Loại | Mục thiết kế | TSK hiện thực | Ghi chú |
 |---|---|---|---|
@@ -1103,6 +1103,7 @@ Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 131 m�
 | Thực thể | `DomainPackInfo` (Gói miền) | TSK-064 |  |
 | Thực thể | `EvalRun` (Lần chạy bộ đề) | Không | Đã có TSK ở đợt trước: TSK-028 |
 | Thực thể | `EvalStageResult` (Kết quả bộ đề của một giai đoạn) | Không | Đã có TSK ở đợt trước: TSK-028 |
+| Thực thể | `ExampleResult` (Kết quả tính lại ví dụ số) | Không | Có TSK ở đợt sau: TSK-115 |
 | Thực thể | `ExportFile` (Bản xuất) | TSK-059 |  |
 | Thực thể | `Flag` (Điểm gắn cờ) | TSK-041 |  |
 | Thực thể | `FunctionItem` (Chức năng) | TSK-082 |  |
@@ -1122,6 +1123,7 @@ Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 131 m�
 | Thực thể | `RunEvent` (Sự kiện tiến độ) | TSK-052 |  |
 | Thực thể | `RunUnit` (Đơn vị của lần chạy) | TSK-052 |  |
 | Thực thể | `Signoff` (Hồ sơ ký) | TSK-041 |  |
+| Thực thể | `SignoffView` (Hồ sơ ký kèm hiệu lực) | Không | Có TSK ở đợt sau: TSK-115 |
 | Thực thể | `Source` (Nguồn) | TSK-076 |  |
 | Thực thể | `StageWorkspace` (Không gian làm việc của giai đoạn) | TSK-041 |  |
 | Thực thể | `Submission` (Lần nộp) | TSK-041 |  |

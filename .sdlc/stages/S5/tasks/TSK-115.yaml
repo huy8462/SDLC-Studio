@@ -9,7 +9,11 @@ frCodes:
 - FR-S3-09
 - FR-S3-10
 defCodes: []
-designRefs: []
+designRefs:
+- ExampleResult
+- SignoffView
+- ScreenDesignView
+- ScreenshotView
 dependsOn: []
 steps:
 - order: 1

@@ -16,7 +16,7 @@
 
 35 FR có cột Pha bằng 2 trong bảng gán yêu cầu của TSD: FR-S3-01 đến 14, FR-S4-01 đến 13, FR-S6-01 đến 06, FR-S6-18, FR-S6-19.
 
-Đợt có 22 TSK, tổng 59,5 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 7 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 62 mục; tỷ lệ phủ 100,0 %.
+Đợt có 22 TSK, tổng 59,5 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 7 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 64 mục; tỷ lệ phủ 100,0 %.
 
 ## 2. Cách tiếp cận
 
@@ -455,14 +455,14 @@ Thứ tự là một sắp xếp tô-pô của đồ thị phụ thuộc. Cột 
 
 ## 6. Bảng phủ thiết kế
 
-Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 62 mục, được phủ 62 mục, tỷ lệ phủ 100,0 %.
+Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 64 mục, được phủ 64 mục, tỷ lệ phủ 100,0 %.
 
-| Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại |
-|---|---|---|---|---|
-| Thực thể | 18 | 15 | 3 | 0 |
-| Điểm cuối | 26 | 26 | 0 | 0 |
-| Màn hình | 17 | 17 | 0 | 0 |
-| Tích hợp | 1 | 1 | 0 | 0 |
+| Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại | Có TSK ở đợt sau |
+|---|---|---|---|---|---|
+| Thực thể | 20 | 15 | 3 | 0 | 2 |
+| Điểm cuối | 26 | 26 | 0 | 0 | 0 |
+| Màn hình | 17 | 17 | 0 | 0 | 0 |
+| Tích hợp | 1 | 1 | 0 | 0 | 0 |
 
 | Loại | Mục thiết kế | TSK hiện thực | Ghi chú |
 |---|---|---|---|
@@ -478,8 +478,10 @@ Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 62 mụ
 | Thực thể | `NfrRating` (Mức đáp ứng NFR) | TSK-090 |  |
 | Thực thể | `RunUnit` (Đơn vị của lần chạy) | Không | Đã có TSK ở đợt trước: TSK-052 |
 | Thực thể | `ScreenDesign` (Thiết kế màn hình) | TSK-098 |  |
+| Thực thể | `ScreenDesignView` (Dòng thiết kế màn hình) | Không | Có TSK ở đợt sau: TSK-115 |
 | Thực thể | `ScreenFlow` (Luồng màn hình) | TSK-098 |  |
 | Thực thể | `Screenshot` (Ảnh chụp) | TSK-098 |  |
+| Thực thể | `ScreenshotView` (Dòng thư viện ảnh chụp) | Không | Có TSK ở đợt sau: TSK-115 |
 | Thực thể | `TechConstraint` (Ràng buộc kỹ thuật) | TSK-090 |  |
 | Thực thể | `TestCaseApproval` (Duyệt bộ test case) | TSK-105 |  |
 | Thực thể | `TokensApproval` (Duyệt bộ quy chuẩn) | TSK-098 |  |

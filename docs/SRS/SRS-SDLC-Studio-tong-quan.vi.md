@@ -394,21 +394,21 @@ Tổng cộng 77 màn hình. Bản 0.1 đặc tả bảng trường và kiểm t
 Tất cả là giao diện mới. Chưa có giao diện nào sẵn có để dùng lại.
 
 <!-- sdlc:table declares=API -->
-| Mã | Tên | Bên gọi | Bên cung cấp | Đặc tả ở | FR |
-|---|---|---|---|---|---|
-| API-01 | Kết nối Claude | SDLC Studio | Claude | SRS-00 mục 8 | FR-AIC-01 |
-| API-02 | Repo git của dự án | SDLC Studio | git cục bộ | SRS-00 mục 8 | FR-PRJ-02 |
-| API-03 | Lệnh kiểm tra truy vết | CI, người dùng | SDLC Studio | SRS-00 mục 8 | FR-TRC-04 |
-| API-04 | Lệnh chạy cổng | CI, người dùng | SDLC Studio | SRS-00 mục 8 | FR-GAT-15 |
-| API-05 | Lệnh chạy bộ đề đánh giá | CI, người dùng | SDLC Studio | SRS-00 mục 8 | FR-EVL-02 |
-| API-06 | Kiểm tra đường dẫn nguồn | SDLC Studio | Trang web công khai | SRS-01 mục 8 | FR-S1-06 |
-| API-07 | Tự động hóa trình duyệt | SDLC Studio | Công cụ của dự án | SRS-04 mục 8 | FR-S6-07, FR-S8-08 |
-| API-08 | Tác tử code | SDLC Studio | Tác tử code trên Claude | SRS-05 mục 8 | FR-S5-04, FR-S5-19 |
-| API-09 | Công cụ kiểm tra của dự án | SDLC Studio | Công cụ của dự án | SRS-05 mục 8 | FR-S5-08, FR-S5-10 |
-| API-10 | Hệ thống được kiểm thử | SDLC Studio | Môi trường SIT | SRS-06 mục 8 | FR-S6-07 |
-| API-11 | Công cụ kiểm thử tải | SDLC Studio | Công cụ của dự án | SRS-07 mục 8 | FR-S7-04 |
-| API-12 | Công cụ quét bảo mật chủ động | SDLC Studio | Công cụ của dự án | SRS-07 mục 8 | FR-S7-07 |
-| API-13 | Nhập báo cáo pentest | Người dùng | SDLC Studio | SRS-07 mục 8 | FR-S7-20 |
+| Mã | Tên | Bên gọi | Bên cung cấp | Đặc tả ở | FR | Pha |
+|---|---|---|---|---|---|---|
+| API-01 | Kết nối Claude | SDLC Studio | Claude | SRS-00 mục 8 | FR-AIC-01 | 0 |
+| API-02 | Repo git của dự án | SDLC Studio | git cục bộ | SRS-00 mục 8 | FR-PRJ-02 | 0 |
+| API-03 | Lệnh kiểm tra truy vết | CI, người dùng | SDLC Studio | SRS-00 mục 8 | FR-TRC-04 | 0 |
+| API-04 | Lệnh chạy cổng | CI, người dùng | SDLC Studio | SRS-00 mục 8 | FR-GAT-15 | 1 |
+| API-05 | Lệnh chạy bộ đề đánh giá | CI, người dùng | SDLC Studio | SRS-00 mục 8 | FR-EVL-02 | 0 |
+| API-06 | Kiểm tra đường dẫn nguồn | SDLC Studio | Trang web công khai | SRS-01 mục 8 | FR-S1-06 | 1 |
+| API-07 | Tự động hóa trình duyệt | SDLC Studio | Công cụ của dự án | SRS-04 mục 8 | FR-S6-07, FR-S8-08 | 2 |
+| API-08 | Tác tử code | SDLC Studio | Tác tử code trên Claude | SRS-05 mục 8 | FR-S5-04, FR-S5-19 | 3 |
+| API-09 | Công cụ kiểm tra của dự án | SDLC Studio | Công cụ của dự án | SRS-05 mục 8 | FR-S5-08, FR-S5-10 | 3 |
+| API-10 | Hệ thống được kiểm thử | SDLC Studio | Môi trường SIT | SRS-06 mục 8 | FR-S6-07 | 3 |
+| API-11 | Công cụ kiểm thử tải | SDLC Studio | Công cụ của dự án | SRS-07 mục 8 | FR-S7-04 | 4 |
+| API-12 | Công cụ quét bảo mật chủ động | SDLC Studio | Công cụ của dự án | SRS-07 mục 8 | FR-S7-07 | 4 |
+| API-13 | Nhập báo cáo pentest | Người dùng | SDLC Studio | SRS-07 mục 8 | FR-S7-20 | 4 |
 
 ## 9. Đánh giá tác động
 

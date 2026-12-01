@@ -11,6 +11,7 @@ defCodes: []
 designRefs:
 - getToolConfig
 - saveToolConfig
+- testToolConfig
 - SCR-56
 dependsOn:
 - TSK-118
