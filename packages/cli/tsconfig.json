@@ -15,6 +15,9 @@
       "path": "../stages/s5"
     },
     {
+      "path": "../stages/s6"
+    },
+    {
       "path": "../server"
     }
   ]
