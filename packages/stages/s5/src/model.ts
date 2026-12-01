@@ -261,7 +261,7 @@ export const WORK_PLAN_SCHEMA = {
   },
 } as const;
 
-const STEP_SCHEMA = {
+export const STEP_SCHEMA = {
   type: 'object',
   additionalProperties: false,
   required: ['order', 'action', 'verify'],

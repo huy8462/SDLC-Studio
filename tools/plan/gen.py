@@ -286,9 +286,16 @@ def desc_text(t):
     return t['title'] + ('. ' + t['note'] if t.get('note') else '')
 
 
+def product_owned(full):
+    # Tệp .sdlc do SDLC Studio ghi lại (sdlc plan import, duyệt kế hoạch) thuộc về sản phẩm: không ghi đè.
+    if not os.path.exists(full): return False
+    with open(full, encoding='utf-8') as f: return 'Ghi bằng SDLC Studio' in f.readline()
+
+
 def write(path, text, check):
     full = os.path.join(ROOT, path)
     if check: return
+    if path.startswith('.sdlc/') and product_owned(full): return
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, 'w', encoding='utf-8', newline='\n') as f: f.write(text)
 
