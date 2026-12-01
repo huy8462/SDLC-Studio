@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+/** SCR-56 Cấu hình công cụ kiểm tra (TSK-120), SCR-53 Kế hoạch triển khai (TSK-125). */
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -14,6 +15,19 @@ import {
   toolsOf,
   type ToolConfig,
 } from './ToolConfig.js';
+import type { Task, WorkPlan, WorkPlanView } from '../../api/s5.js';
+import {
+  editScope,
+  editTasks,
+  filterTasks,
+  frWithoutTask,
+  mergeTasks,
+  planStats,
+  splitTask,
+  taskOrder,
+  tasksBody,
+} from './plan-text.js';
+import { pickPlan, shortMilestone, techLeadRoles, WorkPlanScreen } from './WorkPlan.js';
 
 afterEach(cleanup);
 
@@ -210,5 +224,342 @@ describe('SCR-56 Cấu hình công cụ kiểm tra (TSK-120)', () => {
     expect(
       (within(card('build')).getByLabelText(/Thư mục chạy/) as HTMLInputElement).readOnly,
     ).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// SCR-53 Kế hoạch triển khai (TSK-125)
+
+const STEP = (order: number) => ({
+  order,
+  action: `Viết mã của bước ${order}`,
+  files: [`src/b${order}.ts`],
+  verify: 'Test đạt',
+});
+const TSK = (code: string, over: Partial<Task> = {}): Task => ({
+  code,
+  batch: 'P1',
+  description: `Việc ${code}`,
+  layer: 'backend',
+  milestone: 'M1',
+  cmp: 'CMP-01',
+  frCodes: ['FR-A-01'],
+  steps: [STEP(1), STEP(2)],
+  doneCriteria: 'Test đạt',
+  needsReview: false,
+  status: 'new',
+  returnCount: 0,
+  ...over,
+});
+const PLAN_P1: WorkPlan = {
+  batch: 'P1',
+  frCodes: ['FR-A-01', 'FR-A-02'],
+  version: 1,
+  status: 'draft',
+  approach: 'Làm từ dữ liệu ra giao diện: thực thể, điểm cuối rồi màn hình, mỗi bước có test.',
+  buildOrder: ['backend', 'frontend'],
+  milestones: ['M1', 'M2'],
+  baselineCommit: 'a'.repeat(40),
+};
+const T1 = TSK('TSK-001', { designRefs: ['Item'] });
+const T2 = TSK('TSK-002', { layer: 'frontend', milestone: 'M2', dependsOn: ['TSK-001'] });
+const T3 = TSK('TSK-003', { needsReview: true, reviewCauses: ['CR-01: FR-A-01'] });
+const viewOfPlan = (plan: WorkPlan, tasks: Task[], extra: object = {}) => ({
+  plan,
+  tasks,
+  coverage: [
+    { kind: 'entity', ref: 'Item', tasks: ['TSK-001'], earlier: [], covered: true },
+    { kind: 'endpoint', ref: 'getItem', tasks: [], earlier: [], covered: false },
+  ],
+  coveragePercent: '50',
+  progress: [
+    {
+      group: 'layer',
+      key: 'backend',
+      total: 2,
+      byStatus: {
+        new: 2,
+        ready: 0,
+        in_progress: 0,
+        awaiting_accept: 0,
+        accepted: 0,
+        not_applicable: 0,
+      },
+      waiting: 0,
+      needsReview: 1,
+    },
+  ],
+  warnings: [{ task: 'TSK-003', steps: 12, files: 3 }],
+  ...extra,
+});
+const PROJECT = {
+  status: 200,
+  body: {
+    code: 'SDLC-STUDIO',
+    name: 'SDLC Studio',
+    gates: [{ gate: 5, signRoles: ['Trưởng nhóm kỹ thuật', 'Lập trình viên'] }],
+  },
+};
+const PLANS = `${API}/s5/plans`;
+
+function renderPlan(
+  plans: WorkPlan[],
+  view: object | undefined,
+  permissions = ['author', 'signer'],
+  extra: Record<string, unknown> = {},
+  path = '/p/SDLC-STUDIO/stage/5/plans',
+) {
+  return renderScreen(<WorkPlanScreen />, {
+    path,
+    route: path.endsWith('/plans')
+      ? '/p/:projectId/stage/5/plans'
+      : '/p/:projectId/stage/5/plans/:planId',
+    handlers: {
+      'GET /session': SESSION,
+      [`GET ${API}`]: PROJECT,
+      [`GET ${API}/users`]: {
+        status: 200,
+        body: {
+          users: [{ id: 'minh-an', displayName: 'Minh An' }],
+          roles: [{ userId: 'minh-an', permissions, signRoles: ['Trưởng nhóm kỹ thuật'] }],
+        },
+      },
+      [`GET ${PLANS}`]: { status: 200, body: plans },
+      ...(view ? { [`GET ${PLANS}/P1`]: { status: 200, body: view } } : {}),
+      ...(extra as Record<string, never>),
+    },
+  });
+}
+const row = (code: string) => document.querySelector(`tr[data-task="${code}"]`) as HTMLElement;
+const tableReady = () => waitFor(() => expect(screen.getByTestId('task-table')).toBeTruthy());
+
+describe('SCR-53 Kế hoạch triển khai (TSK-125)', () => {
+  const E = (tasks: Task[]) => editTasks(tasks);
+
+  it('hàm thuần: thứ tự tô-pô, tách, gộp, lọc, số liệu, đợt mặc định', () => {
+    const t2 = { ...T2, dependsOn: ['TSK-003'] };
+    expect(taskOrder(E([T1, t2, T3]), ['backend', 'frontend']).map((x) => x.key)).toEqual([
+      'TSK-001',
+      'TSK-003',
+      'TSK-002',
+    ]);
+    // Cùng bậc: lớp theo thứ tự xây trước mã.
+    expect(
+      taskOrder(E([T2, { ...T1, layer: 'frontend' }]), ['frontend', 'backend']).map((x) => x.key),
+    ).toEqual(['TSK-001', 'TSK-002']);
+    // Tách: nửa sau các bước sang TSK mới phụ thuộc TSK gốc.
+    const split = splitTask(E([T1, T2]), 'TSK-001', 'moi-1');
+    expect(split.map((x) => [x.key, x.code, x.steps?.map((s) => s.order), x.dependsOn])).toEqual([
+      ['TSK-001', 'TSK-001', [1], undefined],
+      ['moi-1', undefined, [1], ['TSK-001']],
+      ['TSK-002', 'TSK-002', [1, 2], ['TSK-001']],
+    ]);
+    expect(split[1]?.steps?.[0]?.action).toBe('Viết mã của bước 2');
+    // Gộp TSK-001 vào TSK-003: TSK-001 Không áp dụng, TSK-002 chuyển sang phụ thuộc TSK-003.
+    const merged = mergeTasks(E([T1, T2, T3]), 'TSK-001', 'TSK-003');
+    expect(merged.map((x) => [x.key, x.status, x.dependsOn ?? []])).toEqual([
+      ['TSK-001', 'not_applicable', []],
+      ['TSK-002', 'new', ['TSK-003']],
+      ['TSK-003', 'new', []],
+    ]);
+    expect(merged[2]?.steps?.map((s) => s.order)).toEqual([1, 2, 3, 4]);
+    expect(merged[2]?.designRefs).toEqual(['Item']);
+    // TSK mới chưa lưu bị gộp thì bỏ khỏi bảng.
+    expect(mergeTasks(split, 'moi-1', 'TSK-002').map((x) => x.key)).toEqual(['TSK-001', 'TSK-002']);
+    expect(tasksBody(split)[1]).not.toHaveProperty('key');
+    expect(
+      filterTasks(E([T1, T2, T3]), { status: '', layer: 'frontend', milestone: '' }),
+    ).toHaveLength(1);
+    expect(frWithoutTask(PLAN_P1, E([T1, T2]))).toEqual(['FR-A-02']);
+    expect(editScope('in_progress')).toBe('steps');
+    expect(['M3.1. Nền an toàn', 'M1: lưu', 'M2', 'Giao diện'].map(shortMilestone)).toEqual([
+      'M3.1',
+      'M1',
+      'M2',
+      'Giao diện',
+    ]);
+    expect(editScope('accepted')).toBe('none');
+    const stats = planStats(
+      viewOfPlan(PLAN_P1, []) as unknown as WorkPlanView,
+      E([{ ...T1, status: 'ready' }, { ...T2, status: 'ready' }, T3]),
+    );
+    expect([
+      stats.total,
+      stats.waiting,
+      stats.needsReview.length,
+      stats.covered,
+      stats.missing,
+    ]).toEqual([3, ['TSK-002 ← TSK-001'], 1, 1, 1]);
+    expect(
+      pickPlan([
+        { ...PLAN_P1, batch: 'P2', status: 'approved' },
+        { ...PLAN_P1, status: 'approved' },
+      ]),
+    ).toBe('P2');
+    expect(
+      pickPlan([
+        { ...PLAN_P1, batch: 'P2' },
+        { ...PLAN_P1, status: 'approved' },
+      ]),
+    ).toBe('P2');
+    expect(
+      techLeadRoles([{ gate: 5, signRoles: ['Lập trình viên', 'Trưởng nhóm kỹ thuật'] }]),
+    ).toEqual(['Trưởng nhóm kỹ thuật']);
+  });
+
+  it('kế hoạch Chưa duyệt: số liệu, bảng TSK theo thứ tự; gộp 2 TSK thì TSK bị gộp hiện Không áp dụng; lưu và duyệt', async () => {
+    const r = renderPlan([PLAN_P1], viewOfPlan(PLAN_P1, [T1, T2, T3]), ['author', 'signer'], {
+      [`PUT ${API}/s5/tasks`]: { status: 200, body: { tasks: [], created: [] } },
+      [`POST ${PLANS}/P1/approve`]: {
+        status: 400,
+        body: { code: 'ERR-S5-07', message: 'FR-A-02 chưa có TSK' },
+      },
+    });
+    await tableReady();
+    const stats = screen.getByTestId('plan-stats');
+    expect(within(stats).getByText('3 Mới')).toBeTruthy();
+    expect(within(stats).getByText('1 / 2')).toBeTruthy();
+    expect(screen.getByText('Bản 1 · Chưa duyệt')).toBeTruthy();
+    expect(screen.getByText('1 FR chưa có TSK')).toBeTruthy();
+    expect(
+      [...document.querySelectorAll('tr[data-task]')].map((x) => x.getAttribute('data-task')),
+    ).toEqual(['TSK-001', 'TSK-003', 'TSK-002']);
+    expect(within(row('TSK-003')).getByText('Cần rà lại')).toBeTruthy();
+    expect(within(row('TSK-003')).getByText('Nên tách')).toBeTruthy();
+    // Gộp TSK-002 vào TSK-001.
+    fireEvent.click(screen.getByRole('button', { name: 'Gộp TSK-002 vào TSK khác' }));
+    expect(screen.getByTestId('merging')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Gộp vào TSK-001' }));
+    expect(within(row('TSK-002')).getByText('Không áp dụng')).toBeTruthy();
+    expect(row('TSK-002').getAttribute('data-status')).toBe('not_applicable');
+    expect(within(screen.getByTestId('task-editor')).getByText('Bước 4 trên 4')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu TSK' }));
+    await waitFor(() => expect(r.server.calls.some((c) => c.method === 'PUT')).toBe(true));
+    const body = r.server.calls.find((c) => c.method === 'PUT')?.body as {
+      planId: string;
+      tasks: Task[];
+    };
+    expect(body.planId).toBe('P1');
+    expect(body.tasks.map((x) => [x.code, x.status])).toEqual([
+      ['TSK-001', 'new'],
+      ['TSK-002', 'not_applicable'],
+      ['TSK-003', 'new'],
+    ]);
+    // Duyệt bị từ chối: hiện mã lỗi.
+    fireEvent.click(screen.getByRole('button', { name: 'Duyệt kế hoạch' }));
+    await waitFor(() => expect(screen.getByText(/ERR-S5-07/)).toBeTruthy());
+  });
+
+  it('tách TSK thêm dòng TSK mới; sửa bước trong thẻ sửa', async () => {
+    renderPlan([PLAN_P1], viewOfPlan(PLAN_P1, [T1, T2]));
+    await tableReady();
+    fireEvent.click(screen.getByRole('button', { name: 'Tách TSK-001' }));
+    const editor = screen.getByTestId('task-editor');
+    expect(within(editor).getByRole('heading', { name: /TSK mới/ })).toBeTruthy();
+    expect(document.querySelectorAll('tr[data-task]')).toHaveLength(3);
+    fireEvent.click(within(editor).getByRole('button', { name: 'Thêm bước' }));
+    expect(within(editor).getByText('Bước 2 trên 2')).toBeTruthy();
+  });
+
+  it('kế hoạch Đã duyệt: chỉ xem; mở bản sửa đổi cần lý do 10 ký tự', async () => {
+    const approved: WorkPlan = {
+      ...PLAN_P1,
+      status: 'approved',
+      approvedBy: 'Minh An',
+      approvedAt: '2026-12-01T03:00:00Z',
+    };
+    const r = renderPlan(
+      [approved],
+      viewOfPlan(approved, [
+        { ...T1, status: 'ready' },
+        { ...T2, status: 'accepted' },
+      ]),
+      ['author', 'signer'],
+      {
+        [`POST ${PLANS}/P1/revisions`]: { status: 201, body: { ...approved, status: 'revising' } },
+      },
+    );
+    await tableReady();
+    expect(screen.queryByRole('button', { name: 'Lưu TSK' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Duyệt kế hoạch' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Tách/ })).toBeNull();
+    expect(within(screen.getByTestId('revisions')).getByText('Lần duyệt đầu')).toBeTruthy();
+    const open = screen.getByRole('button', { name: 'Mở bản sửa đổi' });
+    fireEvent.change(screen.getByLabelText(/Lý do sửa đổi/), { target: { value: 'ngắn' } });
+    fireEvent.click(open);
+    await waitFor(() => expect(screen.getByText('Từ 10 đến 5000 ký tự')).toBeTruthy());
+    expect(r.server.calls.some((c) => c.method === 'POST')).toBe(false);
+    fireEvent.change(screen.getByLabelText(/Lý do sửa đổi/), {
+      target: { value: 'CR-01 đổi BR, thêm TSK cho phần sửa' },
+    });
+    fireEvent.click(open);
+    await waitFor(() =>
+      expect(r.server.calls.find((c) => c.method === 'POST')?.body).toEqual({
+        reason: 'CR-01 đổi BR, thêm TSK cho phần sửa',
+      }),
+    );
+  });
+
+  it('kế hoạch Đang sửa đổi: hiện bản đang mở, TSK đang làm chỉ sửa bước; hủy bản sửa đổi', async () => {
+    const revising: WorkPlan = {
+      ...PLAN_P1,
+      status: 'revising',
+      approvedBy: 'Minh An',
+      approvedAt: '2026-12-01T03:00:00Z',
+      revisions: [
+        {
+          number: 2,
+          reason: 'Đổi thứ tự xây theo lớp',
+          openedBy: 'Minh An',
+          openedAt: '2026-12-01T04:00:00Z',
+          changedTasks: [],
+        },
+      ],
+    };
+    const r = renderPlan(
+      [revising],
+      viewOfPlan(
+        revising,
+        [
+          { ...T1, status: 'in_progress' },
+          { ...T2, status: 'ready' },
+        ],
+        {
+          revision: { number: 2, reason: 'Đổi thứ tự xây theo lớp', changedTasks: ['TSK-002'] },
+        },
+      ),
+      ['author', 'signer'],
+      { [`DELETE ${PLANS}/P1/revisions/current`]: { status: 200, body: { ...revising } } },
+      '/p/SDLC-STUDIO/stage/5/plans/P1',
+    );
+    await tableReady();
+    expect(screen.getByTestId('revising').textContent).toContain('Bản sửa đổi 2 đang mở');
+    expect(screen.getByRole('button', { name: 'Duyệt bản sửa đổi' })).toBeTruthy();
+    expect(within(row('TSK-002')).getByText('Thay đổi')).toBeTruthy();
+    // TSK đang làm: không tách, gộp; thẻ sửa chỉ cho sửa bước.
+    expect(within(row('TSK-001')).queryByRole('button', { name: /Tách/ })).toBeNull();
+    fireEvent.click(within(row('TSK-001')).getByRole('button', { name: 'TSK-001' }));
+    const editor = screen.getByTestId('task-editor');
+    expect(within(editor).getByText(/chỉ sửa bước thực hiện/)).toBeTruthy();
+    expect((within(editor).getByLabelText(/Công việc/) as HTMLInputElement).readOnly).toBe(true);
+    expect(
+      (within(editor).getAllByLabelText(/Bước: việc làm/)[0] as HTMLTextAreaElement).readOnly,
+    ).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Hủy bản sửa đổi' }));
+    await waitFor(() => expect(r.server.calls.some((c) => c.method === 'DELETE')).toBe(true));
+  });
+
+  it('chưa có kế hoạch: trạng thái rỗng kèm nút lập bằng tác tử; người xem không sửa được', async () => {
+    renderPlan([], undefined);
+    await waitFor(() => expect(screen.getByText('Chưa có kế hoạch triển khai')).toBeTruthy());
+    expect(screen.getByRole('button', { name: 'Lập kế hoạch bằng tác tử' })).toBeTruthy();
+    cleanup();
+    renderPlan([PLAN_P1], viewOfPlan(PLAN_P1, [T1]), ['viewer']);
+    await tableReady();
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Lưu TSK' })).toBeNull());
+    expect(screen.queryByRole('button', { name: 'Lưu tổng quan' })).toBeNull();
+    expect(
+      screen.getByRole('button', { name: 'Duyệt kế hoạch' }).getAttribute('aria-disabled'),
+    ).toBe('true');
   });
 });

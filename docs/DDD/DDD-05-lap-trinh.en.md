@@ -13,7 +13,7 @@ sourceHashes:
   "3": 5c95d08f6ef19fad0590a090cfb262b03489078bd328d83f799d1abc744950db
   "4": b443a2ae4f831e8eace7764e7f39aea494ffa0467ddd32082dbaedf6b5340101
   "5": 6f433417752bbfdce1c006c67b5e5abcb15c76e1bcf5e726de00ff0302e4fd9b
-  "6": b6769bdc62cffbad45f6faeb1e09bdd3798d63c2a4176397b31cfe20de581ec3
+  "6": 8e1425f932f050fa9b92e5ef01d25bf548a15ef0fd90b7604c356c901023f788
   "7": 16c9496f07a09d1f5775e790ca5227caa82cecfeed8d0243f6427ceea8816f4a
   "8": 469adb56afbfb63e98495bf62554e76dfa50274a187a515ce9355bb0ed712c07
   "9": 0de615e788c3f34864d28f7f12e55d521d7cd5041e36219c80e8926bdf650f76
@@ -378,7 +378,7 @@ The re-review marker is set at two points in time:
 |---|---|---|---|---|---|---|---|---|
 | **Stage 5** | | | | | | | | |
 | `GET /projects/{projectId}/s5/plans` | `listWorkPlans` | Work plans by iteration | SCR-53 | FR-S5-01 | CMP-25 |  | `WorkPlan[]` |  |
-| `GET /projects/{projectId}/s5/plans/{planId}` | `getWorkPlan` | Detailed implementation plan of the iteration with the design coverage table and progress | SCR-53 | FR-S5-18, FR-S5-20, FR-S5-23 | CMP-25 |  | `{plan:WorkPlan!, coverage:list:object!, coveragePercent:decimal!, progress:list:object!, warnings:list:object!, revision:object}` |  |
+| `GET /projects/{projectId}/s5/plans/{planId}` | `getWorkPlan` | Detailed implementation plan of the iteration with the design coverage table and progress | SCR-53 | FR-S5-18, FR-S5-20, FR-S5-23 | CMP-25 |  | `{plan:WorkPlan!, tasks:list:Task!, coverage:list:object!, coveragePercent:decimal!, progress:list:object!, warnings:list:object!, revision:object}` |  |
 | `PUT /projects/{projectId}/s5/plans/{planId}` | `saveWorkPlan` | Edit the overview and the deferred design items of the plan | SCR-53 | FR-S5-18, FR-S5-20, FR-S5-21 | CMP-25 | `{approach:text!, buildOrder:list:string!, milestones:list:string, risks:text, deferred:list:DeferredItem}` | `WorkPlan` | ERR-S5-08, ERR-S5-10 |
 | `POST /projects/{projectId}/s5/plans/{planId}/approve` | `approveWorkPlan` | Approve the work plan or the open revision | SCR-53 | FR-S5-17, FR-S5-20, FR-S5-21 | CMP-25 |  | `WorkPlan` | ERR-S5-07, ERR-S5-08, ERR-PRJ-05 |
 | `POST /projects/{projectId}/s5/plans/{planId}/revisions` | `openPlanRevision` | Open a revision of an approved plan | SCR-53 | FR-S5-21 | CMP-25 | `{reason:text!}` | `WorkPlan` | ERR-S5-10 |

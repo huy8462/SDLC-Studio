@@ -366,7 +366,7 @@ Dấu cần rà lại được gắn ở hai thời điểm:
 |---|---|---|---|---|---|---|---|---|
 | **Giai đoạn 5** | | | | | | | | |
 | `GET /projects/{projectId}/s5/plans` | `listWorkPlans` | Kế hoạch công việc theo đợt | SCR-53 | FR-S5-01 | CMP-25 |  | `WorkPlan[]` |  |
-| `GET /projects/{projectId}/s5/plans/{planId}` | `getWorkPlan` | Kế hoạch triển khai chi tiết của đợt kèm bảng phủ thiết kế và tiến độ | SCR-53 | FR-S5-18, FR-S5-20, FR-S5-23 | CMP-25 |  | `{plan:WorkPlan!, coverage:list:object!, coveragePercent:decimal!, progress:list:object!, warnings:list:object!, revision:object}` |  |
+| `GET /projects/{projectId}/s5/plans/{planId}` | `getWorkPlan` | Kế hoạch triển khai chi tiết của đợt kèm bảng phủ thiết kế và tiến độ | SCR-53 | FR-S5-18, FR-S5-20, FR-S5-23 | CMP-25 |  | `{plan:WorkPlan!, tasks:list:Task!, coverage:list:object!, coveragePercent:decimal!, progress:list:object!, warnings:list:object!, revision:object}` |  |
 | `PUT /projects/{projectId}/s5/plans/{planId}` | `saveWorkPlan` | Sửa phần tổng quan và mục thiết kế để lại của kế hoạch | SCR-53 | FR-S5-18, FR-S5-20, FR-S5-21 | CMP-25 | `{approach:text!, buildOrder:list:string!, milestones:list:string, risks:text, deferred:list:DeferredItem}` | `WorkPlan` | ERR-S5-08, ERR-S5-10 |
 | `POST /projects/{projectId}/s5/plans/{planId}/approve` | `approveWorkPlan` | Duyệt kế hoạch công việc hoặc bản sửa đổi đang mở | SCR-53 | FR-S5-17, FR-S5-20, FR-S5-21 | CMP-25 |  | `WorkPlan` | ERR-S5-07, ERR-S5-08, ERR-PRJ-05 |
 | `POST /projects/{projectId}/s5/plans/{planId}/revisions` | `openPlanRevision` | Mở bản sửa đổi của kế hoạch đã duyệt | SCR-53 | FR-S5-21 | CMP-25 | `{reason:text!}` | `WorkPlan` | ERR-S5-10 |

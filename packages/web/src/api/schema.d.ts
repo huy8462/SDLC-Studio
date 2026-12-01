@@ -8347,6 +8347,7 @@ export interface operations {
                 content: {
                     "application/json": {
                         plan: components["schemas"]["WorkPlan"];
+                        tasks: components["schemas"]["Task"][];
                         coverage: Record<string, never>[];
                         coveragePercent: string;
                         progress: Record<string, never>[];

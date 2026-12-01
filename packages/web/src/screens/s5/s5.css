@@ -11,3 +11,44 @@ ul.findings {
   padding-left: var(--spacing-lg);
   font-size: var(--font-size-sm);
 }
+
+/* SCR-53 (TSK-125). */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+.code.bad {
+  border-color: var(--color-red-2);
+  background: var(--color-red-0);
+  color: var(--color-red-8);
+}
+
+.hint,
+.field > .label {
+  font-size: var(--font-size-sm);
+}
+
+.hint {
+  color: var(--color-dimmed);
+}
+
+ol.build-order {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxs);
+  margin: var(--spacing-xxs) 0;
+  padding-left: var(--spacing-lg);
+}
+
+ol.build-order li > .row {
+  display: inline-flex;
+  margin-left: var(--spacing-xs);
+}
+
+fieldset[data-step] {
+  border: 1px solid var(--color-gray-2);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-sm);
+}

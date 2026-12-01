@@ -66,6 +66,8 @@ export {
 export interface WorkPlanView {
   /** Kế hoạch; khi `revising` là nội dung đã áp tệp nháp của bản sửa đổi. */
   readonly plan: WorkPlan;
+  /** TSK của đợt theo mã (cả TSK Không áp dụng); khi `revising` là TSK đã áp tệp nháp. */
+  readonly tasks: readonly Task[];
   readonly coverage: readonly CoverageRow[];
   readonly coveragePercent: number;
   readonly progress: readonly ProgressRow[];
@@ -87,6 +89,9 @@ export function workPlanView(
   const c = planCoverage(plan, tasks, model);
   return {
     plan,
+    tasks: tasks
+      .filter((t) => t.batch === plan.batch)
+      .sort((a, b) => numberOf(a.code) - numberOf(b.code)),
     coverage: c.rows,
     coveragePercent: c.coveragePercent,
     progress: planProgress(plan, tasks),

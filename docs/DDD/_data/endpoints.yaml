@@ -1377,7 +1377,7 @@ endpoints:
   scr: SCR-53
   fr: FR-S5-18, FR-S5-20, FR-S5-23
   cmp: CMP-25
-  output: "{plan:WorkPlan!, coverage:list:object!, coveragePercent:decimal!, progress:list:object!, warnings:list:object!, revision:object}"
+  output: "{plan:WorkPlan!, tasks:list:Task!, coverage:list:object!, coveragePercent:decimal!, progress:list:object!, warnings:list:object!, revision:object}"
 - doc: DDD-05
   group: Giai đoạn 5
   method: PUT
