@@ -328,7 +328,10 @@ describe('lập kế hoạch và gộp chỉ mục (hàm thuần)', () => {
     // Yêu cầu giống hệt dùng chung kết quả, hoặc (nếu tới sau khi xong) đọc thư mục đệm đã đủ.
     expect(again.value.screenshots).toHaveLength(18);
     expect(again.value === all.value || again.value.captured === 0).toBe(true);
-    expect(one.value.captured).toBe(0);
+    // Ba yêu cầu đọc commit nội dung song song nên thứ tự vào hàng đợi không cố định: yêu cầu chỉ
+    // SCR-02 hoặc tới sau (không chụp gì), hoặc tới trước (chụp đủ 8 ảnh của SCR-02).
+    expect([0, 8]).toContain(one.value.captured);
+    expect(one.value.screenshots).toHaveLength(8);
     const cache = await readScreenshotCache(dataDir, content);
     expect(cache.screenshots).toHaveLength(18);
   });
