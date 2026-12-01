@@ -39,7 +39,7 @@ const V2_1: CliFlagTable = {
       const list = f.allowedTools.join(',');
       args.push('--tools', list, '--allowedTools', list);
     }
-    for (const dir of f.addDirs ?? []) args.push('--add-dir', dir);
+    for (const dir of compactDirs(f.addDirs ?? [])) args.push('--add-dir', dir);
     if (f.permissionMode !== undefined) args.push('--permission-mode', f.permissionMode);
     if (f.systemPromptFile !== undefined) {
       args.push('--append-system-prompt-file', f.systemPromptFile);
@@ -47,6 +47,46 @@ const V2_1: CliFlagTable = {
     return args;
   },
 };
+
+/** Số `--add-dir` tối đa trên một dòng lệnh (giới hạn 8.191 ký tự của `cmd.exe`, test Windows Pha 2). */
+export const MAX_ADD_DIRS = 8;
+
+/** Thư mục cha của `p` theo cả hai kiểu dấu phân cách; gốc thì trả chính nó. */
+function parentOf(p: string): string {
+  const trimmed = p.replace(/[\\/]+$/, '');
+  const at = Math.max(trimmed.lastIndexOf('/'), trimmed.lastIndexOf('\\'));
+  if (at <= 0) return trimmed || p;
+  const up = trimmed.slice(0, at);
+  // `C:` thành `C:\` để vẫn là đường dẫn tuyệt đối.
+  return /^[A-Za-z]:$/.test(up) ? up + trimmed[at] : up;
+}
+
+const norm = (p: string) => p.replace(/\\/g, '/').replace(/\/+$/, '').toLowerCase();
+const inside = (child: string, dir: string) =>
+  norm(child) === norm(dir) || norm(child).startsWith(norm(dir) + '/');
+
+/**
+ * Gộp danh sách thư mục cho `--add-dir`: bỏ thư mục nằm trong thư mục khác của danh sách; còn quá
+ * `max` thì thay từng nhóm cùng cha bằng thư mục cha (lặp tới khi đủ ít). Review cổng 4 trên Windows
+ * nhận 77 thư mục ảnh, dòng lệnh qua `cmd.exe` dài quá giới hạn nên phiên không khởi động được.
+ */
+export function compactDirs(dirs: readonly string[], max = MAX_ADD_DIRS): string[] {
+  let list = [...new Set(dirs)];
+  const prune = (xs: string[]) =>
+    xs.filter(
+      (d, i) => !xs.some((o, j) => j !== i && inside(d, o) && !(norm(d) === norm(o) && j > i)),
+    );
+  list = prune(list);
+  while (list.length > max) {
+    // Thư mục sâu nhất đi lên cha trước, để các nhánh ngắn không bị kéo lên gốc.
+    const depth = (p: string) => norm(p).split('/').length;
+    const deepest = Math.max(...list.map(depth));
+    const next = prune(list.map((d) => (depth(d) === deepest ? parentOf(d) : d)));
+    if (next.length === list.length && next.every((d, i) => d === list[i])) break;
+    list = [...new Set(next)];
+  }
+  return list;
+}
 
 /** Các bảng, mới nhất trước. */
 export const CLI_FLAG_TABLES: readonly CliFlagTable[] = [V2_1];

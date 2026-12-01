@@ -33,7 +33,7 @@ version: "0.10"
 | 0.6 | 29/11/2026 | Mục 3.2 (thêm `DoctorCheck`); mục 5.16; mục 6 (`runDoctor`) | Thêm thực thể `DoctorCheck` làm đầu ra của `runDoctor`; giao diện web nạp biến CSS và lớp toàn cục của Mantine bằng tệp CSS sinh sẵn từ `docs/UIUX/tokens.json`, `MantineProvider` chạy với `withCssVariables` và `withGlobalClasses` bằng false, không dùng thuộc tính kiểu theo khung nhìn | Yêu cầu thay đổi số 11: kết quả làm TSK-019 đến TSK-021; tiêu đề CSP `default-src 'self'` chặn thẻ `<style>` mà Mantine chèn | 0.7 |
 | 0.7 | 29/11/2026 | Mục 3.2 (`DocumentView`, `EvalRun`, `Section`); mục 5.1; mục 5.7; mục 5.9; mục 5.12; mục 5.16; mục 5.17; mục 6 (`saveConnection`, `testConnection`); sơ đồ UC-7.1 ở mục 7.7 | `DocumentView` thêm `source`, giao diện dựng Markdown; bộ nối Claude: thêm biến môi trường được truyền, kiểm tra kết nối trước khi ghi kho bí mật, mã lỗi và kết quả của hai điểm cuối kết nối, hướng dẫn đăng nhập thuê bao thay nút; `EvalRun` thêm `appVersion`, lược đồ bộ đề; template gói miền có hậu tố ngôn ngữ; sơ đồ vẽ trong khung riêng; `sdlc eval` bỏ trống bộ đề dùng bộ đề đi kèm | Yêu cầu thay đổi số 12: kết quả làm TSK-022 đến TSK-033 (Pha 0) | 0.8 |
 | 0.8 | 01/12/2026 | Mục 4.2 (bước 2); mục 4.3 (bước 2); mục 4.4; mục 4.7; cuối các mục 5.1, 5.2, 5.4, 5.6, 5.8, 5.9, 5.10, 5.12, 5.16; mục 8 | Câu chữ trạng thái theo sơ đồ (Chờ ký đòi lần nộp chưa đủ chữ ký; cổng không có vai trò ký không "đủ chữ ký"); cổng Mở lại coi như đã ký khi mở giai đoạn sau; phiên bản tài liệu và `draft`; bộ nhớ đệm của CMP-02; tăng phiên bản khi nộp, hiệu lực hồ sơ ký; trường mới của `AgentDefinition`, SSE, review; xuất bản; so bản dịch; CR và bộ đề; đường dẫn màn hình Pha 1; `CheckContext` và CHK-COR | Yêu cầu thay đổi số 13: kết quả làm TSK-034 đến TSK-089 (Pha 1), chủ sản phẩm duyệt ngày 01/12/2026 | 0.9 |
-| 0.9 | 01/12/2026 | Mục 3.2 (`DomainPackInfo`, `EvalStageResult`, `SignoffView`); mục 6 (`saveSection`, `listSignoffs`, `getEvalRun`) | `DomainPackInfo` thêm tên hiển thị, ngôn ngữ, thư mục, template và từ mơ hồ; `EvalStageResult` thêm `note`; thực thể `SignoffView` (hồ sơ ký kèm hiệu lực) là đầu ra của `listSignoffs`; `saveSection` nhận `confirmUnsigned`; `getEvalRun` nhận `suitePath`. Dữ liệu sinh đặt ở `docs/DDD/_data`, `openapi.yaml` sinh lại từ đó | Yêu cầu thay đổi số 14: kết quả làm TSK-090 đến TSK-111 (Pha 2) | 0.10 |
+| 0.9 | 01/12/2026 | Mục 3.2 (`DomainPackInfo`, `EvalStageResult`, `RunUnit`, `SignoffView`); mục 6 (`saveSection`, `listSignoffs`, `getEvalRun`) | `DomainPackInfo` thêm tên hiển thị, ngôn ngữ, thư mục, template và từ mơ hồ; `EvalStageResult` thêm `note`; thực thể `SignoffView` (hồ sơ ký kèm hiệu lực) là đầu ra của `listSignoffs`; `saveSection` nhận `confirmUnsigned`; `getEvalRun` nhận `suitePath`; `RunUnit` thêm `rejectDetail` (tệp và lý do khi đơn vị bị loại). Dữ liệu sinh đặt ở `docs/DDD/_data`, `openapi.yaml` sinh lại từ đó | Yêu cầu thay đổi số 14: kết quả làm TSK-090 đến TSK-111 (Pha 2) | 0.10 |
 
 ## 1. Phạm vi
 
@@ -608,6 +608,7 @@ Nơi lưu: Trong AgentRun. Thành phần quản lý: CMP-06.
 | `commit` | commit | O | Có khi committed | Commit trên nhánh chính |
 | `files` | list:path | M |  | Tệp đã ghi |
 | `rejectReason` | string | O |  | Mã ERR khi bị loại |
+| `rejectDetail` | string | O |  | Chi tiết khi bị loại (tệp, lý do), để người dùng biết sửa ở đâu |
 
 #### Sự kiện tiến độ (`RunEvent`)
 

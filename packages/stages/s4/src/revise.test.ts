@@ -238,7 +238,7 @@ describe('reviseScreen với bộ nối Claude giả (FR-S4-10)', () => {
         [S4_FILES.tokens]: TOKENS_JSON.replace('#13699b', '#000000'),
       }),
     );
-    expect(tokens.units).toEqual([
+    expect(tokens.units).toMatchObject([
       {
         name: 'SCR-01',
         status: 'rejected',

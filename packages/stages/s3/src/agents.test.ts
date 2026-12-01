@@ -688,7 +688,7 @@ describe('chạy tác tử giai đoạn 3 với bộ nối Claude giả', () => 
       return { lines: [say('<<unit-done: options>>'), RESULT] };
     });
     expect(final.outcome).toBe('completed');
-    expect(final.units).toEqual([
+    expect(final.units).toMatchObject([
       {
         name: 'options',
         status: 'rejected',

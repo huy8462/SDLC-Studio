@@ -3055,6 +3055,8 @@ export interface components {
             files: string[];
             /** @description Mã ERR khi bị loại */
             rejectReason?: string;
+            /** @description Chi tiết khi bị loại (tệp, lý do), để người dùng biết sửa ở đâu */
+            rejectDetail?: string;
         };
         /** Sự kiện tiến độ */
         RunEvent: {

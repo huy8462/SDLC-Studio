@@ -1148,6 +1148,10 @@ entities:
     type: string
     required: false
     description: Mã ERR khi bị loại
+  - name: rejectDetail
+    type: string
+    required: false
+    description: Chi tiết khi bị loại (tệp, lý do), để người dùng biết sửa ở đâu
 - name: RunEvent
   title: Sự kiện tiến độ
   doc: DDD-00

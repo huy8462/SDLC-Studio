@@ -589,7 +589,7 @@ describe('test-design với bộ nối Claude giả', () => {
       return { lines: [say('<<unit-done: test-data>>'), RESULT] };
     });
     expect(final.outcome).toBe('completed');
-    expect(final.units).toEqual([
+    expect(final.units).toMatchObject([
       { name: 'test-data', status: 'rejected', files: [DATA_PATH], rejectReason: 'SYS-02' },
     ]);
     expect(existsSync(inRepo(f.t, DATA_PATH))).toBe(false);

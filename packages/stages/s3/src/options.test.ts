@@ -147,6 +147,18 @@ describe('phương án kiến trúc và ADR (TSK-091, FR-S3-02, FR-S3-03)', () =
     expect(d).toMatchObject({ context: 'Một người, tự cài', nfrs: 'NFR-01' });
     expect(d?.decision).toMatch(/Lý do chọn: Đáp ứng đủ NFR$/);
     expect(insertAdr(out.value, 'ADR-002', content, 'vi').ok).toBe(false);
+    // TSD chưa có sổ ADR (dự án mới, test Windows Pha 2): thêm mục sổ ADR rồi ghi ADR đầu tiên.
+    const fresh = insertAdr(
+      '# TSD\n\n## 1. Kiến trúc hiện trạng\n\nChưa có.\n',
+      'ADR-001',
+      content,
+      'vi',
+    );
+    if (!fresh.ok) throw new Error(fresh.error.code);
+    expect(fresh.value).toContain('## Sổ ADR\n\n<!-- sdlc:table declares=ADR -->');
+    expect(readAdrRows(fresh.value).map((r) => [r.code, r.status])).toEqual([
+      ['ADR-001', 'chosen'],
+    ]);
   });
 
   it('thay ADR (BR-S3-22): ADR mới Đã chọn, ADR cũ Bị thay thế, ghi mã thay', () => {

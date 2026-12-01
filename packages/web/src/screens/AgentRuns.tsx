@@ -151,6 +151,7 @@ function RunCard({ projectId, run }: { readonly projectId: string; readonly run:
                       <span>
                         {t('runs.rejected', { reason: u.rejectReason ?? '' })}{' '}
                         {t(`errors.${u.rejectReason ?? ''}.message`, { defaultValue: '' })}
+                        {u.rejectDetail ? <span className="mono"> ({u.rejectDetail})</span> : null}
                       </span>
                     )}
                   </div>

@@ -9102,6 +9102,9 @@ components:
         rejectReason:
           type: string
           description: Mã ERR khi bị loại
+        rejectDetail:
+          type: string
+          description: Chi tiết khi bị loại (tệp, lý do), để người dùng biết sửa ở đâu
       required:
       - name
       - status

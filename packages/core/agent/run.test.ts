@@ -116,7 +116,7 @@ describe('bộ điều phối tác tử (TSK-054)', () => {
     const final = await started.value.done;
     expect(final.outcome).toBe('completed');
     expect(final.costNote).toBe('subscription');
-    expect(final.units).toEqual([
+    expect(final.units).toMatchObject([
       {
         name: 'Hỏng',
         status: 'rejected',

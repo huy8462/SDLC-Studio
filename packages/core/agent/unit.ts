@@ -23,7 +23,7 @@ import {
   type Repo,
   type WorktreeChange,
 } from '../git/index.js';
-import { ok, parseYamlValue, type Result } from '../kernel/index.js';
+import { ok, parseYamlValue, type AppError, type Result } from '../kernel/index.js';
 import type { AgentDefinition } from './definition.js';
 import type { RunUnit } from './model.js';
 
@@ -75,16 +75,33 @@ export function outOfScope(
 }
 
 /** Lỗi cấu trúc đầu tiên của các tệp được ghi; không có thì `undefined`. */
-function structureError(dir: string, changes: readonly WorktreeChange[]): string | undefined {
+const verdictOf = (e: AppError, file: string) => {
+  const detail = errorDetail(e, file);
+  return detail === undefined ? { code: e.code } : { code: e.code, detail };
+};
+
+/** Chi tiết đọc được của một lỗi: các tham số, dạng `khóa: giá trị` ngăn bằng dấu chấm phẩy. */
+export function errorDetail(e: AppError, file?: string): string | undefined {
+  const parts: string[] = file === undefined ? [] : [`file: ${file}`];
+  for (const [k, v] of Object.entries(e.params ?? {}))
+    if (v !== undefined && !(k === 'file' && v === file)) parts.push(`${k}: ${String(v)}`);
+  const text = parts.join('; ');
+  return text === '' ? undefined : text.slice(0, 2000);
+}
+
+function structureError(
+  dir: string,
+  changes: readonly WorktreeChange[],
+): { code: string; detail?: string } | undefined {
   for (const c of changes) {
     if (c.kind === 'deleted') continue;
     const bytes = readFileSync(join(dir, c.path));
     if (c.path.endsWith('.md')) {
       const parsed = parseDocument(c.path, bytes);
-      if (!parsed.ok) return parsed.error.code;
+      if (!parsed.ok) return verdictOf(parsed.error, c.path);
     } else if (/(^|\/)_data\/[^/]+\.ya?ml$/.test(c.path)) {
       const parsed = parseYamlValue(bytes.toString('utf8'), c.path);
-      if (!parsed.ok) return parsed.error.code;
+      if (!parsed.ok) return verdictOf(parsed.error, c.path);
     }
   }
   return undefined;
@@ -108,16 +125,27 @@ export async function commitUnit(
   const changes = listed.value.filter((c) => !keepOut.has(c.path));
   if (empty && changes.length === 0) return ok(undefined);
   const files = changes.map((c) => c.path);
-  const reject = async (reason: string, offending: string[]): Promise<Result<UnitVerdict>> => {
+  const reject = async (
+    reason: string,
+    offending: string[],
+    detail?: string,
+  ): Promise<Result<UnitVerdict>> => {
     const discarded = await discardChanges(ctx.dir, ctx.def.keepOut ?? []);
     if (!discarded.ok) return discarded;
-    return ok({ unit: { name, status: 'rejected', files, rejectReason: reason }, offending });
+    const unit: RunUnit = {
+      name,
+      status: 'rejected',
+      files,
+      rejectReason: reason,
+      ...(detail === undefined ? {} : { rejectDetail: detail }),
+    };
+    return ok({ unit, offending });
   };
-  if (!prepared.ok) return reject(prepared.error.code, files);
+  if (!prepared.ok) return reject(prepared.error.code, files, errorDetail(prepared.error));
   const outside = outOfScope(ctx.def, ctx.dir, changes);
-  if (outside.length > 0) return reject(OUT_OF_SCOPE, outside);
+  if (outside.length > 0) return reject(OUT_OF_SCOPE, outside, `files: ${outside.join(', ')}`);
   const broken = structureError(ctx.dir, changes);
-  if (broken !== undefined) return reject(broken, files);
+  if (broken !== undefined) return reject(broken.code, files, broken.detail);
 
   const written = changes.filter((c) => c.kind !== 'deleted');
   const done = await commit(

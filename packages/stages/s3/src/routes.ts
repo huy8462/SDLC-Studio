@@ -255,13 +255,20 @@ function nfrsInPhase(rows: readonly AssignmentRow[], phase: number): string[] {
 }
 
 /** Sổ ADR: TSD bản gốc đầu tiên có bảng `declares=ADR`. */
+/**
+ * TSD giữ sổ ADR: tệp có bảng `declares=ADR`; chưa tệp nào có thì TSD tổng quan (hoặc TSD đầu tiên),
+ * nơi `insertAdr` thêm mục sổ ADR. Chưa có TSD nào thì không có.
+ */
 function adrRegister(snap: GateSnapshot): DocumentFile | undefined {
-  return tsdSources(snap).find((f) =>
-    declaredTables(textOf(snap, f)).some((t) => t.kind === 'ADR'),
+  const sources = tsdSources(snap);
+  return (
+    sources.find((f) => declaredTables(textOf(snap, f)).some((t) => t.kind === 'ADR')) ??
+    sources.find((f) => /tong-quan|overview/i.test(f.path)) ??
+    sources[0]
   );
 }
 
-const NO_REGISTER = { reason: 'chưa có sổ ADR (bảng sdlc:table declares=ADR trong TSD)' };
+const NO_REGISTER = { reason: 'chưa có TSD để ghi sổ ADR; chạy tác tử options để lập khung TSD' };
 
 /**
  * `chooseArchOption` (mục 5.2, sơ đồ UC-13.2): dưới 2 phương án cùng quyết định là ERR-S3-01; thiếu mức

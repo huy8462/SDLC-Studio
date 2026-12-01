@@ -127,6 +127,9 @@ const LABELS: Record<Lang, Record<string, string>> = {
     replaces: 'Thay',
     supersededBy: 'bởi',
     none: '(không có)',
+    register: 'Sổ ADR',
+    code: 'Mã',
+    title: 'Tiêu đề',
   },
   en: {
     item: 'Item',
@@ -143,6 +146,9 @@ const LABELS: Record<Lang, Record<string, string>> = {
     replaces: 'Replaces',
     supersededBy: 'by',
     none: '(none)',
+    register: 'ADR register',
+    code: 'Code',
+    title: 'Title',
   },
 };
 
@@ -231,8 +237,27 @@ const ADR_COLUMNS: readonly [RegExp, (code: string, a: AdrContent, lang: Lang) =
   [/^(adr thay thế|superseded by|replaced by)$/i, (_c, a) => a.replacedBy ?? ''],
 ];
 
-/** Thêm một ADR vào sổ ADR: một dòng cuối bảng `declares=ADR` và một mục chi tiết cuối tệp. */
-export function insertAdr(text: string, code: string, a: AdrContent, lang: Lang): Result<string> {
+/** Mục sổ ADR rỗng (bảng `declares=ADR` chưa có dòng) thêm vào cuối một TSD chưa có sổ ADR. */
+export function withAdrTable(text: string, lang: Lang): string {
+  if (declaredTables(text).some((t) => t.kind === 'ADR')) return text;
+  const L = LABELS[lang];
+  const section = [
+    `## ${L['register']}`,
+    '',
+    '<!-- sdlc:table declares=ADR -->',
+    `| ${L['code']} | ${L['title']} | ${L['status']} | ${L['nfrs']} |`,
+    '|---|---|---|---|',
+    '',
+  ];
+  return text.replace(/\n*$/, '\n\n') + section.join('\n');
+}
+
+/**
+ * Thêm một ADR vào sổ ADR: một dòng cuối bảng `declares=ADR` và một mục chi tiết cuối tệp. TSD chưa có
+ * bảng thì thêm mục sổ ADR trước (test Windows Pha 2: dự án mới không chọn được phương án).
+ */
+export function insertAdr(text0: string, code: string, a: AdrContent, lang: Lang): Result<string> {
+  const text = withAdrTable(text0, lang);
   const table = declaredTables(text).find((t) => t.kind === 'ADR');
   if (!table) return err('ERR-TRC-01', { reason: 'sổ ADR không có bảng declares=ADR' });
   if (readAdrRows(text).some((r) => r.code === code)) return err('SYS-02', { field: 'adr', code });
