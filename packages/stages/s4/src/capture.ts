@@ -108,6 +108,8 @@ export interface CaptureDeps extends S4PackDeps {
   readonly dataDir?: string;
   /** Mã dự án trong đường dẫn của thư mục đệm và của máy chủ tạm. */
   readonly projectId?: string;
+  /** Sau mỗi việc (ảnh, kiểm tra, luồng): số việc đã xong và tổng số việc (TSK-114). */
+  readonly onProgress?: (done: number, total: number) => void;
 }
 
 /** Một việc chụp: một cặp (SCR, trạng thái) ở một kích thước. */
@@ -646,11 +648,21 @@ export async function runCapture(
   const halt = (r: Result<BrowserRunOutput>) => {
     if (!r.ok && r.error.code === 'SYS-07') stop ??= r;
   };
+  let finished = 0;
+  // Đếm việc đã xong để báo tiến độ (TSK-114).
+  const counted =
+    (f: (job: Job) => Promise<JobOut>) =>
+    async (job: Job): Promise<JobOut> => {
+      const out = await f(job);
+      finished += 1;
+      deps.onProgress?.(finished, jobs.length);
+      return out;
+    };
   try {
     const outs = await mapLimit(
       jobs,
       deps.concurrency ?? BROWSER_CONCURRENCY,
-      async (job): Promise<JobOut> => {
+      counted(async (job): Promise<JobOut> => {
         if (stop) return { kind: 'skip' };
         if (job.kind === 'shot') {
           const { design: d, viewport: vp } = job.shot;
@@ -747,7 +759,7 @@ export async function runCapture(
         );
         halt(r);
         return { kind: 'flow', run: flowRunFrom(job.flow, r) };
-      },
+      }),
     );
     if (stop) return stop;
 

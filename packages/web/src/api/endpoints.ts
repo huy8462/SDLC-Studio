@@ -653,16 +653,27 @@ export function useGateReport(id: string): UseQueryResult<GateReportRow[], ApiEr
   });
 }
 
-/** Nộp vào cổng (`submitToGate`). */
+/**
+ * Nộp vào cổng (`submitToGate`). Chạy nền (TSK-114): `onProgress` nhận `checks` (đang chạy CHK) rồi
+ * `review` (đang khởi động tác tử review).
+ */
 export function useSubmitToGate(
   id: string,
   gate: number,
+  onProgress?: (message: string) => void,
 ): UseMutationResult<Submission, ApiError, { documents: string[] }> {
   const api = useApi();
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (body) =>
-      api.call('submitToGate', `${gatePath(id, gate)}/submissions`, { method: 'POST', body }),
+      api.call('submitToGate', `${gatePath(id, gate)}/submissions`, {
+        method: 'POST',
+        body,
+        job: {
+          events: (runId) => runEventsUrl(id, runId),
+          ...(onProgress ? { onProgress } : {}),
+        },
+      }),
     onSuccess: () => invalidateDocs(qc, id),
   });
 }

@@ -97,6 +97,11 @@ export interface DddEndpoint {
   readonly inputSchema?: JsonSchema;
   /** Lược đồ JSON viết sẵn của đầu ra, thay cho lược đồ dựng từ `output` (vẫn là nguồn của bảng). */
   readonly outputSchema?: JsonSchema;
+  /**
+   * Thao tác lâu chạy nền được (CR-015, TSK-114): yêu cầu có `Prefer: respond-async` nhận 202 kèm
+   * `runId`; tiến độ và kết quả qua `streamRunEvents`.
+   */
+  readonly async?: boolean;
 }
 
 export interface DddData {
@@ -157,6 +162,7 @@ export const ENDPOINT_SCHEMA = {
     errors: text,
     inputSchema: { type: 'object' },
     outputSchema: { type: 'object' },
+    async: { type: 'boolean' },
   },
 } as const;
 
@@ -312,6 +318,22 @@ export const CONFLICT_ERRORS: ReadonlySet<string> = new Set([
 ]);
 /** Thao tác không cần cookie phiên: bước đổi mã khởi động lấy phiên (CR số 10). */
 export const PUBLIC_OPERATIONS: ReadonlySet<string> = new Set(['exchangeToken']);
+/** Phản hồi 202 của thao tác chạy nền (`DddEndpoint.async`). */
+export const ACCEPTED_RESPONSE: JsonSchema = {
+  description:
+    'Đã nhận, chạy nền (yêu cầu có tiêu đề Prefer: respond-async); theo dõi bằng streamRunEvents, sự kiện ended mang kết quả',
+  content: {
+    'application/json': {
+      schema: {
+        type: 'object',
+        properties: { runId: { type: 'string', description: 'Lần chạy nền' } },
+        required: ['runId'],
+        additionalProperties: false,
+      },
+    },
+  },
+};
+
 /** Thao tác POST có tiền tố này trả 200 (tính, kiểm, chạy), không phải 201 (tạo mới). */
 export const NON_CREATING_PREFIXES = ['preview', 'test', 'check', 'run', 'compare'] as const;
 
@@ -609,6 +631,7 @@ function operation(ep: DddEndpoint, names: ReadonlySet<string>): JsonSchema {
   else if (rs === undefined) success = { description: 'Thành công, không có nội dung' };
   else success = { description: 'Thành công', content: { 'application/json': { schema: rs } } };
   const responses: JsonSchema = { [successStatus(ep)]: success };
+  if (ep.async === true) responses['202'] = ACCEPTED_RESPONSE;
   op['responses'] = responses;
   const errs = expandErrors(ep.errors);
   if (errs.length > 0) {

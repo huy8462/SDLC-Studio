@@ -37,7 +37,9 @@ import {
   findUp,
   isAppError,
   parseYamlValue,
+  serverTimingHeader,
   systemClock,
+  withTimings,
   type AppError,
   type Clock,
   type Result,
@@ -61,6 +63,7 @@ import { registerPrototype } from './prototype.js';
 import { registerScreenshotFiles } from './routes/s4-files.js';
 import { checkRequestOrigin, securityHeadersFor } from './security.js';
 import { SESSION_COOKIE, SessionStore } from './session.js';
+import { warmProjects } from './warm.js';
 import { registerStatic } from './static.js';
 
 /** Đường dẫn gốc của API. */
@@ -100,6 +103,11 @@ export interface ServerDeps {
   readonly agents?: Partial<AgentsDeps>;
   /** Vẽ sơ đồ khi xuất bản (CMP-19); kiểm thử thay bằng bản giả. */
   readonly renderDiagrams?: CreateExportOptions['render'];
+  /**
+   * Làm nóng bộ đệm phân tích tài liệu của các dự án khi khởi động và khi tạo dự án (TSK-114);
+   * `sdlc serve` bật, kiểm thử để tắt.
+   */
+  readonly warmCache?: boolean;
 }
 
 export interface AgentsDeps {
@@ -146,7 +154,7 @@ export function attachmentHeader(fileName: string): string {
 export interface Call {
   readonly request: FastifyRequest;
   readonly deps: Required<Pick<ServerDeps, 'paths' | 'version' | 'doctorDeps'>> &
-    Pick<ServerDeps, 'claude' | 'renderDiagrams'> & {
+    Pick<ServerDeps, 'claude' | 'renderDiagrams' | 'warmCache'> & {
       readonly agents: AgentsDeps;
       readonly clock: Clock;
       readonly sessions: SessionStore;
@@ -342,7 +350,11 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
           };
           let result: Result<Outcome>;
           try {
-            result = await handler(call);
+            const run = await withTimings(() => handler(call));
+            result = run.value;
+            // Thời gian theo phần (TSK-114; NFR-09), xem trong công cụ phát triển của trình duyệt.
+            if (run.timings.size > 0)
+              reply.header('Server-Timing', serverTimingHeader(run.timings));
           } catch (e) {
             if (isAppError(e)) throw new AppErrorResponse(e);
             throw e;
@@ -409,6 +421,9 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
   // Lần chạy tác tử còn `running` từ lần chạy máy chủ trước là mồ côi: đóng với SYS-01 (TSK-052).
   app.addHook('onReady', async () => {
     await closeOrphans(full);
+    if (deps.warmCache === true) {
+      void warmProjects({ paths: deps.paths, ...deps.projectContext });
+    }
   });
 
   if (deps.auditFlushTimer !== false) {

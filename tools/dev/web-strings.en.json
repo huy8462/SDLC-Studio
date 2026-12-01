@@ -688,5 +688,8 @@
   "s4a.status.not_designed": "Not designed",
   "s4a.status.missing_states": "Missing states",
   "s4a.status.field_mismatch": "Differs from the field table",
-  "s4a.status.complete": "All states present"
+  "s4a.status.complete": "All states present",
+  "s4b.shots.progress": "{{progress}} jobs done (screenshots, checks, flow runs).",
+  "workspace.progress.checks": "Running the gate checks…",
+  "workspace.progress.review": "Checks passed, starting the review agent…"
 }

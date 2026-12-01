@@ -413,7 +413,8 @@ endpoints:
   cmp: CMP-04
   input: "{documents:list:string!, part:enum[whole, design, execution]}"
   output: Submission
-  errors: ERR-GAT-06, ERR-DOC-01, ERR-TRC-01, ERR-PRJ-04, ERR-S7-10
+  errors: ERR-GAT-06, ERR-DOC-01, ERR-TRC-01, ERR-PRJ-04, ERR-S7-10, ERR-AIC-06
+  async: true
 - doc: DDD-00
   group: Cổng
   method: GET
@@ -1286,7 +1287,8 @@ endpoints:
   cmp: CMP-24
   input: "{screens:list:string}"
   output: "{screenshots:list:Screenshot!, violations:list:A11yViolation!}"
-  errors: ERR-S4-04
+  errors: ERR-S4-04, ERR-AIC-06
+  async: true
 - doc: DDD-04
   group: Giai đoạn 4
   method: GET

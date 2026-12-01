@@ -24,7 +24,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useParams, useSearchParams } from 'react-router';
 
 import { ApiError, isApiError, type Ok } from '../../api/client.js';
-import { useApi, useSession } from '../../api/endpoints.js';
+import { runEventsUrl, useApi, useSession } from '../../api/endpoints.js';
 import { AppShell, PageHeader, Screen } from '../../components/AppShell.js';
 import { EmptyState, ErrorAlert, LoadingBlock } from '../../components/DataState.js';
 import { Badge } from '../../components/StatusBadge.js';
@@ -172,9 +172,13 @@ function useScreenshots(
 
 export type CaptureOutcome = Ok<'captureScreens'>;
 
-/** `captureScreens`; thành công hay ERR-S4-04 (đã ghi phần chụp được) đều nạp lại ảnh và vi phạm. */
+/**
+ * `captureScreens`; thành công hay ERR-S4-04 (đã ghi phần chụp được) đều nạp lại ảnh và vi phạm.
+ * Chạy nền (TSK-114): `onProgress` nhận `<đã xong>/<tổng số việc>`.
+ */
 export function useCapture(
   projectId: string,
+  onProgress?: (message: string) => void,
 ): UseMutationResult<CaptureOutcome, ApiError, readonly string[]> {
   const api = useApi();
   const qc = useQueryClient();
@@ -184,6 +188,10 @@ export function useCapture(
         method: 'POST',
         body: screens.length > 0 ? { screens: [...screens] } : {},
         timeoutMs: CAPTURE_TIMEOUT_MS,
+        job: {
+          events: (runId) => runEventsUrl(projectId, runId),
+          ...(onProgress ? { onProgress } : {}),
+        },
       }),
     onSettled: () => qc.invalidateQueries({ queryKey: s4Keys.all(projectId) }),
   });
@@ -217,7 +225,8 @@ export function Screenshots() {
   const roles = useS4Roles(projectId);
   const viewports = useViewports(projectId);
   const stateLabel = useStateLabel();
-  const capture = useCapture(projectId);
+  const [progress, setProgress] = useState<string | undefined>();
+  const capture = useCapture(projectId, setProgress);
   const [capturing, setCapturing] = useState<string | undefined>();
   const rows = designedRows(designs.data ?? []);
   const codes = scrCodes(rows);
@@ -247,7 +256,13 @@ export function Screenshots() {
   const run = (screens: readonly string[]) => {
     if (locked) return;
     setCapturing(screens[0] ?? '*');
-    capture.mutate(screens, { onSettled: () => setCapturing(undefined) });
+    setProgress(undefined);
+    capture.mutate(screens, {
+      onSettled: () => {
+        setCapturing(undefined);
+        setProgress(undefined);
+      },
+    });
   };
   const stats = shotStats(rows, list, viewports, scr);
   const protoLink = (code: string, st?: string) =>
@@ -275,6 +290,11 @@ export function Screenshots() {
         />
         {locked && state === 'default' ? (
           <S4RoleNotice held={roles.held} needs={t('s4b.shots.needs')} />
+        ) : null}
+        {capture.isPending && progress !== undefined ? (
+          <p className="dim" role="status" data-testid="job-progress">
+            {t('s4b.shots.progress', { progress })}
+          </p>
         ) : null}
         {capture.isError ? <CaptureError error={capture.error} /> : null}
         {capture.isSuccess ? (

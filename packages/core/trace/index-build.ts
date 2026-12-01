@@ -13,7 +13,7 @@ import {
   type Snapshot,
 } from '../docstore/index.js';
 import { readFileAt } from '../git/index.js';
-import { ok, parseYamlValue, type Result } from '../kernel/index.js';
+import { ok, parseYamlValue, timed, type Result } from '../kernel/index.js';
 import type { CodeEntry, Index, IndexLink, IndexRef, LinkDirection } from './model.js';
 
 /** Một mã nạp từ tệp YAML trong `.sdlc`: vị trí khai báo là tệp YAML, không gắn với một ngôn ngữ. */
@@ -173,14 +173,16 @@ export async function buildIndex(
 ): Promise<Result<Index>> {
   const files = await loadDocumentFiles(snap, options);
   if (!files.ok) return files;
-  const codes: LoadedCode[] = [];
-  const refs: LoadedRef[] = [];
-  for (const loader of options.loaders ?? []) {
-    const entries = await loader(snap);
-    if (!entries.ok) return entries;
-    codes.push(...entries.value.codes);
-    refs.push(...entries.value.refs);
-  }
-  const language = options.sourceLanguage ?? (await projectLanguage(snap));
-  return ok(indexFromFiles(snap.commit, files.value, language, { codes, refs }));
+  return timed('index', async () => {
+    const codes: LoadedCode[] = [];
+    const refs: LoadedRef[] = [];
+    for (const loader of options.loaders ?? []) {
+      const entries = await loader(snap);
+      if (!entries.ok) return entries;
+      codes.push(...entries.value.codes);
+      refs.push(...entries.value.refs);
+    }
+    const language = options.sourceLanguage ?? (await projectLanguage(snap));
+    return ok(indexFromFiles(snap.commit, files.value, language, { codes, refs }));
+  });
 }

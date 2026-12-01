@@ -717,7 +717,11 @@
     "agents": "Tác tử của giai đoạn",
     "run": "Chạy",
     "runAgent": "Chạy {{agent}}",
-    "viewRun": "Xem tiến độ"
+    "viewRun": "Xem tiến độ",
+    "progress": {
+      "checks": "Đang chạy các kiểm tra của cổng…",
+      "review": "Kiểm tra đạt, đang khởi động tác tử review…"
+    }
   },
   "gateTabs": {
     "label": "Màn hình của cổng {{n}}",
@@ -2025,7 +2029,8 @@
       "recaptureOne": "Chụp lại {{scr}}",
       "openPrototype": "Mở prototype",
       "captured": "Đã chụp {{shots}} ảnh, ghi {{violations}} vi phạm khả năng truy cập.",
-      "failedScr": "Màn hình không mở được: {{scr}}."
+      "failedScr": "Màn hình không mở được: {{scr}}.",
+      "progress": "Đã xong {{progress}} việc (chụp ảnh, kiểm tra, bấm thử luồng)."
     },
     "a11y": {
       "title": "Kết quả khả năng truy cập",

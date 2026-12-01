@@ -82,6 +82,10 @@ describe('điểm cuối nhóm tài liệu, phần đọc (TSK-022)', () => {
 
     const missing = await server.call({ method: 'GET', url: `${BASE}/documents/SRS-99` });
     expect(missing.statusCode).toBe(404);
+
+    // Thời gian theo phần trong tiêu đề Server-Timing (TSK-114; NFR-09).
+    const timed = await server.call({ method: 'GET', url: `${BASE}/documents/SRS-01` });
+    expect(String(timed.headers['server-timing'])).toMatch(/(^|, )view;dur=\d+\.\d/);
   });
 
   it('mở SRS-00 của repo SDLC-Studio trả đủ số mục đếm được trong tệp', async () => {

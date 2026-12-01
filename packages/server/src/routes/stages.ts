@@ -69,6 +69,7 @@ import {
 } from '@sdlc-studio/stage-s6';
 
 import { projectAndActor } from '../actor.js';
+import { maybeJob } from '../jobs.js';
 import type { Outcome, RouteTable } from '../app.js';
 import { gateEngine } from '../gate-engine.js';
 import { uploadedFile } from '../multipart.js';
@@ -506,7 +507,26 @@ export const s4Routes: RouteTable = {
   captureScreens: async (call) => {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
-    return reply(await capture(call.ctx, p.value.opened, p.value.actor, call.body['screens']), 201);
+    const { opened, actor } = p.value;
+    // Chụp mọi SCR mất vài phút: chạy nền khi trình duyệt yêu cầu (TSK-114).
+    return maybeJob(
+      call,
+      { projectCode: opened.project.value.code, stage: 4, type: 's4.capture' },
+      async (progress) => {
+        let last = 0;
+        const onProgress = (done: number, total: number): void => {
+          // Báo khoảng mỗi 5% để luồng sự kiện không quá dày.
+          if (done === total || done - last >= Math.max(1, Math.floor(total / 20))) {
+            last = done;
+            progress(`${done}/${total}`);
+          }
+        };
+        return reply(
+          await capture(call.ctx, opened, actor, call.body['screens'], { capture: { onProgress } }),
+          201,
+        );
+      },
+    );
   },
 
   listScreenshots: async (call) => {

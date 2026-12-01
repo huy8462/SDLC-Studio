@@ -13,7 +13,7 @@ sourceHashes:
   "3": 479e4b58f2f77359f13dfe48163bc6a0e56e0b777c5bd27049325b98d6c95357
   "4": c6666be9c25319a931ffe6694b0e64c0f4a09e60f7a897fb1dc54db490241d5e
   "5": c3cad839a4a28fd8b324d8c628a2d8e1a9caca83482173109f8af78cb69020c6
-  "6": 7e8e94958463cab319595aba588862de3038ca1c38252aca2447d120ddf97dd7
+  "6": 28645f832e705e4633d7247e4c33b3e884c36dfa38de6a10587e86db9c5eb8f9
   "7": 30ee7d06a9873fce02f38b3602fdd86caf65eb585986e292591c84fb3e57ef17
   "8": dfcfe80520c229fdf2edbb00204e50d8cea4fcda75d1a973cfab5d3919ba5c45
   "9": 5440130187830e152ccce8a46a95792f03a5eb3450f1653e514dabdc7e9809be
@@ -1383,7 +1383,7 @@ The table below is generated from `tools/tsd-ddd/spec/endpoints.txt`; the full s
 | `GET /projects/{projectId}/trace/codes` | `searchCodes` | Search codes by prefix or by words in the statement | SCR-14 | FR-TRC-07 | CMP-03 | `{q:string!}` | `CodeEntry[]` |  |
 | **Gates** | | | | | | | | |
 | `GET /projects/{projectId}/gates` | `listGates` | Status of the 8 gates | SCR-04, SCR-18 | FR-GAT-01, FR-GAT-02 | CMP-04 |  | `GateState[]` |  |
-| `POST /projects/{projectId}/gates/{gate}/submissions` | `submitToGate` | Submit to the gate: bump versions, run CHKs, run review on pass | SCR-06, SCR-10 | FR-GAT-04, FR-GAT-05, FR-GAT-06, FR-GAT-16, FR-DOC-07, FR-CHG-06 | CMP-04 | `{documents:list:string!, part:enum[whole, design, execution]}` | `Submission` | ERR-GAT-06, ERR-DOC-01, ERR-TRC-01, ERR-PRJ-04, ERR-S7-10 |
+| `POST /projects/{projectId}/gates/{gate}/submissions` | `submitToGate` | Submit to the gate: bump versions, run CHKs, run review on pass | SCR-06, SCR-10 | FR-GAT-04, FR-GAT-05, FR-GAT-06, FR-GAT-16, FR-DOC-07, FR-CHG-06 | CMP-04 | `{documents:list:string!, part:enum[whole, design, execution]}` | `Submission` | ERR-GAT-06, ERR-DOC-01, ERR-TRC-01, ERR-PRJ-04, ERR-S7-10, ERR-AIC-06 |
 | `GET /projects/{projectId}/gates/{gate}/submissions` | `listSubmissions` | Submissions of a gate | SCR-10, SCR-18 | FR-GAT-17 | CMP-04 |  | `Submission[]` |  |
 | `GET /projects/{projectId}/gates/{gate}/submissions/{seq}` | `getSubmission` | Result of each CHK and each violation | SCR-10 | FR-GAT-03, FR-GAT-05 | CMP-04 |  | `Submission` |  |
 | `POST /projects/{projectId}/gates/{gate}/submissions/{seq}/review` | `runReview` | Rerun the review agent for the submission | SCR-10, SCR-11 | FR-GAT-06 | CMP-04 |  | `AgentRun` | ERR-GAT-02, ERR-AIC-01, ERR-AIC-04 |

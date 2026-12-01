@@ -4,7 +4,6 @@
  * `listUsers`, `addUser`, `assignRoles`, `listAudit`. Mỗi điểm cuối gọi đúng một hàm của lõi.
  */
 import { listAudit, type AuditQuery } from '@sdlc-studio/core/audit';
-import { loadCrCodes } from '@sdlc-studio/core/change';
 import { ok, type Result } from '@sdlc-studio/core/kernel';
 import {
   addUser,
@@ -22,13 +21,12 @@ import {
   type ProjectPatch,
 } from '@sdlc-studio/core/project';
 import { getProjectOverview } from '@sdlc-studio/core/report';
-import { loadTaskCodes } from '@sdlc-studio/stage-s5';
 
 import { localUser, projectAndActor } from '../actor.js';
 import type { Outcome, RouteTable } from '../app.js';
+import { CODE_LOADERS, warmProject } from '../warm.js';
 
-/** Bộ nạp mã của gói giai đoạn, như của `sdlc check`, để web và dòng lệnh cho cùng tỷ lệ phủ. */
-export const CODE_LOADERS = [loadTaskCodes, loadCrCodes];
+export { CODE_LOADERS };
 
 const body200 = <T>(r: Result<T>): Result<Outcome> => (r.ok ? ok({ body: r.value }) : r);
 const body201 = <T>(r: Result<T>): Result<Outcome> =>
@@ -59,7 +57,9 @@ export const projectRoutes: RouteTable = {
       domainPack: String(b['domainPack']),
       sourceLanguage: b['sourceLanguage'] as CreateProjectInput['sourceLanguage'],
     };
-    return body201(await createProject(call.ctx, user.value, input));
+    const created = await createProject(call.ctx, user.value, input);
+    if (created.ok && call.deps.warmCache === true) void warmProject(call.ctx, input.code);
+    return body201(created);
   },
 
   getProject: async (call) => {

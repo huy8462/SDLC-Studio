@@ -36,3 +36,26 @@ test('UC-14.3: mở prototype và ghi nhận xét', async ({ page, studio, csp }
   );
   expect(csp).toEqual([]);
 });
+
+test('chụp lại một SCR chạy nền: 202 kèm runId, kết quả qua luồng sự kiện (TSK-114)', async ({
+  page,
+  studio,
+  csp,
+}) => {
+  test.setTimeout(240_000);
+  await page.goto(`${studio.origin}/projects`);
+  await ensureProject(page, studio, 'PHA2', studio.repo('self'));
+  await page.goto(`${studio.origin}/p/PHA2/stage/4/screenshots?scr=SCR-02`);
+  const main = page.locator('main[data-scr="SCR-51"]');
+  await expect(main).toHaveAttribute('data-state', 'default', { timeout: 120_000 });
+  const accepted = page.waitForResponse(
+    (r) => r.url().endsWith('/s4/capture') && r.request().method() === 'POST',
+  );
+  await main.getByRole('button', { name: 'Chụp lại SCR-02' }).click();
+  const r = await accepted;
+  expect(r.status()).toBe(202);
+  expect(r.request().headers()['prefer']).toBe('respond-async');
+  // Kết quả đến qua sự kiện `ended`: thông báo số ảnh đã chụp.
+  await expect(main.getByText(/^Đã chụp \d+ ảnh/)).toBeVisible({ timeout: 180_000 });
+  expect(csp).toEqual([]);
+});

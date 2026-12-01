@@ -437,7 +437,13 @@ export function sortScreenshotViews<T extends Screenshot>(
 export interface S4RouteDeps {
   readonly capture?: Pick<
     Parameters<typeof ensureScreenshotCache>[2],
-    'runBrowser' | 'serve' | 'viewports' | 'concurrency' | 'openTimeoutMs' | 'stepTimeoutMs'
+    | 'runBrowser'
+    | 'serve'
+    | 'viewports'
+    | 'concurrency'
+    | 'openTimeoutMs'
+    | 'stepTimeoutMs'
+    | 'onProgress'
   >;
 }
 

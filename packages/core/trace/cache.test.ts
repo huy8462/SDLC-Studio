@@ -3,7 +3,8 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import type { LoadStats } from '../docstore/index.js';
+import { loadDocumentFiles, type LoadStats } from '../docstore/index.js';
+import { withTimings } from '../kernel/index.js';
 import { removeDir, tempDir } from '../git/temp-repo.js';
 import { cacheDirFor, createDiskCache } from './cache.js';
 import { createFixtureRepo, fixtureFiles } from './fixture-repo.js';
@@ -45,6 +46,19 @@ describe('bộ đệm phân tích theo mã băm blob (mục 4.7 của DDD tổng
     });
     const [, afterSave] = await run(next);
     expect(afterSave).toEqual({ parsed: 1, cached: 1 });
+  });
+
+  it('hai lần đọc cùng lúc trên cùng commit dùng chung một lần phân tích (TSK-114)', async () => {
+    const a: LoadStats = { parsed: 0, cached: 0 };
+    const b: LoadStats = { parsed: 0, cached: 0 };
+    const snap = { repo: t.repo, commit: t.head };
+    const [x, y] = await Promise.all([
+      loadDocumentFiles(snap, { cache: createDiskCache(dir), stats: a }),
+      withTimings(() => loadDocumentFiles(snap, { cache: createDiskCache(dir), stats: b })),
+    ]);
+    expect(x.ok && y.value.ok && x.value === y.value.value).toBe(true);
+    expect(a.parsed + b.parsed).toBe(2);
+    expect([...y.timings.keys()]).toEqual(['wait']);
   });
 
   it('kết quả có và không có bộ đệm giống nhau từng byte', async () => {

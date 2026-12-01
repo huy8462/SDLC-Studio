@@ -1371,7 +1371,7 @@ Bảng dưới sinh từ `tools/tsd-ddd/spec/endpoints.txt`; đặc tả đầy 
 | `GET /projects/{projectId}/trace/codes` | `searchCodes` | Tìm mã theo tiền tố hoặc theo từ trong phát biểu | SCR-14 | FR-TRC-07 | CMP-03 | `{q:string!}` | `CodeEntry[]` |  |
 | **Cổng** | | | | | | | | |
 | `GET /projects/{projectId}/gates` | `listGates` | Trạng thái 8 cổng | SCR-04, SCR-18 | FR-GAT-01, FR-GAT-02 | CMP-04 |  | `GateState[]` |  |
-| `POST /projects/{projectId}/gates/{gate}/submissions` | `submitToGate` | Nộp vào cổng: tăng phiên bản, chạy CHK, khi đạt thì chạy review | SCR-06, SCR-10 | FR-GAT-04, FR-GAT-05, FR-GAT-06, FR-GAT-16, FR-DOC-07, FR-CHG-06 | CMP-04 | `{documents:list:string!, part:enum[whole, design, execution]}` | `Submission` | ERR-GAT-06, ERR-DOC-01, ERR-TRC-01, ERR-PRJ-04, ERR-S7-10 |
+| `POST /projects/{projectId}/gates/{gate}/submissions` | `submitToGate` | Nộp vào cổng: tăng phiên bản, chạy CHK, khi đạt thì chạy review | SCR-06, SCR-10 | FR-GAT-04, FR-GAT-05, FR-GAT-06, FR-GAT-16, FR-DOC-07, FR-CHG-06 | CMP-04 | `{documents:list:string!, part:enum[whole, design, execution]}` | `Submission` | ERR-GAT-06, ERR-DOC-01, ERR-TRC-01, ERR-PRJ-04, ERR-S7-10, ERR-AIC-06 |
 | `GET /projects/{projectId}/gates/{gate}/submissions` | `listSubmissions` | Các lần nộp của một cổng | SCR-10, SCR-18 | FR-GAT-17 | CMP-04 |  | `Submission[]` |  |
 | `GET /projects/{projectId}/gates/{gate}/submissions/{seq}` | `getSubmission` | Kết quả từng CHK và từng vi phạm | SCR-10 | FR-GAT-03, FR-GAT-05 | CMP-04 |  | `Submission` |  |
 | `POST /projects/{projectId}/gates/{gate}/submissions/{seq}/review` | `runReview` | Chạy lại tác tử review cho lần nộp | SCR-10, SCR-11 | FR-GAT-06 | CMP-04 |  | `AgentRun` | ERR-GAT-02, ERR-AIC-01, ERR-AIC-04 |

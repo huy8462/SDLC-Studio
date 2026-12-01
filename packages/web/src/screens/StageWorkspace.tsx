@@ -7,6 +7,7 @@
  * của CMP-04); nút nộp bị khóa.
  */
 import { Button, Table } from '@mantine/core';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 
@@ -308,7 +309,8 @@ export function StageWorkspace() {
   const stage = Number(n);
   const session = useSession();
   const ws = useStageWorkspace(projectId, stage);
-  const submit = useSubmitToGate(projectId, stage);
+  const [progress, setProgress] = useState<string | undefined>();
+  const submit = useSubmitToGate(projectId, stage, setProgress);
   const base = `/p/${encodeURIComponent(projectId)}`;
   const data = ws.data;
   const docIds = data ? submittable(data) : [];
@@ -337,6 +339,11 @@ export function StageWorkspace() {
             </Button>
           }
         />
+        {submit.isPending && (progress === 'checks' || progress === 'review') ? (
+          <p className="dim" role="status" data-testid="job-progress">
+            {t(`workspace.progress.${progress}`)}
+          </p>
+        ) : null}
         {submit.isError ? <ErrorAlert error={submit.error} /> : null}
         <DataState query={ws}>{(w) => <WorkspaceBody ws={w} base={base} />}</DataState>
       </Screen>

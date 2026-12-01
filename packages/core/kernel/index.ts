@@ -14,3 +14,4 @@ export * from './schema.js';
 export * from './fs.js';
 export * from './json.js';
 export * from './find-up.js';
+export * from './timing.js';

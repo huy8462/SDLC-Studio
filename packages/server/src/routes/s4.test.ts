@@ -374,6 +374,46 @@ describe('điểm cuối giai đoạn 4 (TSK-102)', () => {
     });
   });
 
+  it('chụp ảnh chạy nền với Prefer: respond-async: 202 kèm runId, tiến độ và kết quả qua sự kiện (TSK-114; Chromium thật)', async () => {
+    const manager = new RunManager({ clock: { now: () => new Date('2026-11-29T12:00:00Z') } });
+    await start(manager);
+    const r = await server.call({
+      method: 'POST',
+      url: `${P}/capture`,
+      payload: {},
+      headers: { prefer: 'respond-async' },
+    });
+    expect(r.statusCode, r.body).toBe(202);
+    const body = r.json() as { runId: string };
+    expect(matchesContract('captureScreens', 202, body).errors).toBe('');
+    // Việc cùng loại đang chạy: 409 kèm runId của việc đó.
+    const again = await server.call({
+      method: 'POST',
+      url: `${P}/capture`,
+      payload: {},
+      headers: { prefer: 'respond-async' },
+    });
+    expect([again.statusCode, (again.json() as { code: string }).code]).toEqual([
+      409,
+      'ERR-AIC-06',
+    ]);
+    // Việc nền không phải lần chạy tác tử của giai đoạn.
+    expect(manager.activeOn('SDLC-STUDIO', 4)).toBeUndefined();
+    const ended = await new Promise<string>((resolve) => {
+      const sub = manager.subscribe(body.runId, 0, (e) => {
+        if (e.kind === 'ended') resolve(e.message ?? '');
+      });
+      const last = sub?.replay.find((e) => e.kind === 'ended');
+      if (last) resolve(last.message ?? '');
+    });
+    const events = manager.subscribe(body.runId, 0, () => {})?.replay ?? [];
+    expect(events.filter((e) => e.kind === 'step').at(-1)?.message).toMatch(/^(\d+)\/\1$/);
+    const result = JSON.parse(ended) as { status: number; body: { screenshots: unknown[] } };
+    expect(result.status).toBe(201);
+    expect(result.body.screenshots).toHaveLength(4);
+    expect(matchesContract('captureScreens', 201, result.body).errors).toBe('');
+  });
+
   it('chụp ảnh, kiểm tra khả năng truy cập, thư viện ảnh, tệp ảnh (Chromium thật)', async () => {
     const t = await start();
     expect(await call('listA11yViolations', 'GET', `${P}/a11y`)).toEqual([]);

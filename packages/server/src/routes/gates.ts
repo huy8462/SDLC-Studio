@@ -30,6 +30,7 @@ import {
 import { projectAndActor } from '../actor.js';
 import type { Call, Outcome, RouteTable } from '../app.js';
 import { gateEngine } from '../gate-engine.js';
+import { maybeJob } from '../jobs.js';
 import { agentDeps } from './runs.js';
 
 const body200 = <T>(r: Result<T>): Result<Outcome> => (r.ok ? ok({ body: r.value }) : r);
@@ -110,23 +111,34 @@ export const gateRoutes: RouteTable = {
     if (!engine.ok) return engine;
     const docs = call.body['documents'];
     const part = call.body['part'];
-    const submitted = await submitProjectGate(
-      call.ctx,
-      g.value.opened,
-      g.value.actor,
-      {
-        gate: g.value.gate,
-        docIds: Array.isArray(docs) ? docs.map(String) : [],
-        ...(typeof part === 'string' ? { part: part as GatePart } : {}),
+    const gate = g.value.gate;
+    // Nộp cổng 4 có thể mất vài phút (chụp lại ảnh, bấm thử luồng): chạy nền khi trình duyệt yêu
+    // cầu (TSK-114).
+    return maybeJob(
+      call,
+      { projectCode: g.value.opened.project.value.code, stage: gate, type: 'gate.submit' },
+      async (progress) => {
+        progress('checks');
+        const submitted = await submitProjectGate(
+          call.ctx,
+          g.value.opened,
+          g.value.actor,
+          {
+            gate,
+            docIds: Array.isArray(docs) ? docs.map(String) : [],
+            ...(typeof part === 'string' ? { part: part as GatePart } : {}),
+          },
+          engine.value,
+        );
+        // Nộp đạt: chạy tác tử review (FR-GAT-06). Chưa chạy được (chưa có kết nối, mô hình ngoài
+        // danh sách) thì cổng ở Đang soạn; người soạn bấm chạy lại review (`runReview`) sau.
+        if (submitted.ok && submitted.value.result === 'pass') {
+          progress('review');
+          await startReview(call, g.value, engine.value, submitted.value.seq);
+        }
+        return body201(submitted);
       },
-      engine.value,
     );
-    // Nộp đạt: chạy tác tử review (FR-GAT-06). Chưa chạy được (chưa có kết nối, mô hình ngoài
-    // danh sách) thì cổng ở Đang soạn; người soạn bấm chạy lại review (`runReview`) sau.
-    if (submitted.ok && submitted.value.result === 'pass') {
-      await startReview(call, g.value, engine.value, submitted.value.seq);
-    }
-    return body201(submitted);
   },
 
   runReview: async (call) => {

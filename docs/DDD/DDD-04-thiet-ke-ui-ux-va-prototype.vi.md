@@ -291,7 +291,7 @@ Phân tích từng tệp HTML của prototype và CSS nội tuyến (thư viện
 | `GET /projects/{projectId}/s4/flows` | `listScreenFlows` | Luồng màn hình theo UC | SCR-48 | FR-S4-02 | CMP-24 |  | `ScreenFlow[]` |  |
 | `GET /projects/{projectId}/s4/screens` | `listScreenDesigns` | SCR, trạng thái thiết kế và khác biệt trường so với SRS | SCR-49 | FR-S4-03, FR-S4-04, FR-S4-06 | CMP-24 |  | `ScreenDesign[]` |  |
 | `POST /projects/{projectId}/s4/screens/{scr}/revise` | `reviseScreen` | Yêu cầu tác tử sửa một màn hình | SCR-50 | FR-S4-10 | CMP-24 | `{instruction:text!}` | `AgentRun` | ERR-S4-01, ERR-S4-05, ERR-AIC-01, ERR-AIC-06 |
-| `POST /projects/{projectId}/s4/capture` | `captureScreens` | Chụp ảnh và kiểm tra khả năng truy cập cho mọi SCR | SCR-51, SCR-52 | FR-S4-07, FR-S4-08 | CMP-24 | `{screens:list:string}` | `{screenshots:list:Screenshot!, violations:list:A11yViolation!}` | ERR-S4-04 |
+| `POST /projects/{projectId}/s4/capture` | `captureScreens` | Chụp ảnh và kiểm tra khả năng truy cập cho mọi SCR | SCR-51, SCR-52 | FR-S4-07, FR-S4-08 | CMP-24 | `{screens:list:string}` | `{screenshots:list:Screenshot!, violations:list:A11yViolation!}` | ERR-S4-04, ERR-AIC-06 |
 | `GET /projects/{projectId}/s4/screenshots` | `listScreenshots` | Thư viện ảnh chụp | SCR-51 | FR-S4-07 | CMP-24 | `{scr:string}` | `Screenshot[]` |  |
 | `GET /projects/{projectId}/s4/a11y` | `listA11yViolations` | Kết quả kiểm tra khả năng truy cập gần nhất | SCR-52 | FR-S4-08 | CMP-24 |  | `A11yViolation[]` |  |
 | `GET /projects/{projectId}/s4/comments` | `listDesignComments` | Nhận xét trên prototype | SCR-50 | FR-S4-09 | CMP-24 | `{scr:string, status:string}` | `DesignComment[]` |  |

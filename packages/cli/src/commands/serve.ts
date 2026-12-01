@@ -135,6 +135,7 @@ export async function startServe(
         sessions,
         logger,
         doctorDeps: deps.doctorDeps ?? defaultDoctorDeps,
+        warmCache: true,
       },
       ROUTES,
     );

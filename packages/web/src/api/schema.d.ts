@@ -5593,7 +5593,28 @@ export interface operations {
                     "application/json": components["schemas"]["Submission"];
                 };
             };
+            /** @description Đã nhận, chạy nền (yêu cầu có tiêu đề Prefer: respond-async); theo dõi bằng streamRunEvents, sự kiện ended mang kết quả */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Lần chạy nền */
+                        runId: string;
+                    };
+                };
+            };
             403: components["responses"]["Forbidden"];
+            /** @description Xung đột: ERR-AIC-06 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-GAT-06, ERR-DOC-01, ERR-TRC-01, ERR-PRJ-04, ERR-S7-10 */
             422: {
                 headers: {
@@ -7719,7 +7740,28 @@ export interface operations {
                     };
                 };
             };
+            /** @description Đã nhận, chạy nền (yêu cầu có tiêu đề Prefer: respond-async); theo dõi bằng streamRunEvents, sự kiện ended mang kết quả */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Lần chạy nền */
+                        runId: string;
+                    };
+                };
+            };
             403: components["responses"]["Forbidden"];
+            /** @description Xung đột: ERR-AIC-06 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S4-04 */
             422: {
                 headers: {

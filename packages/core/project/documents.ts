@@ -41,7 +41,7 @@ import {
   type SectionTranslation,
 } from '../i18n/index.js';
 import { headCommit, type Repo } from '../git/index.js';
-import { err, ok, type Result } from '../kernel/index.js';
+import { err, ok, timed, type Result } from '../kernel/index.js';
 import {
   checkTrace,
   createDiskCache,
@@ -140,7 +140,9 @@ export async function statusResolver(
   opened: { readonly repo: Repo; readonly project: { readonly value: Project } },
   commit: string,
 ): Promise<Result<NonNullable<LoadOptions['statusOf']>>> {
-  const inputs = await readGateInputs(opened.repo, commit, opened.project.value);
+  const inputs = await timed('gate', () =>
+    readGateInputs(opened.repo, commit, opened.project.value),
+  );
   if (!inputs.ok) return inputs;
   return ok(documentStatusResolver(inputs.value, opened.project.value.retiredDocs));
 }
@@ -169,13 +171,17 @@ export async function openDocumentView(
   const statusOf = await statusResolver(opened, report.value.commit);
   if (!statusOf.ok) return statusOf;
   const snap = { repo: opened.repo, commit: report.value.commit };
-  const view = await getDocumentView(snap, docId, language, documentCounts(report.value, docId), {
-    ...cache,
-    statusOf: statusOf.value,
-  });
+  const view = await timed('view', () =>
+    getDocumentView(snap, docId, language, documentCounts(report.value, docId), {
+      ...cache,
+      statusOf: statusOf.value,
+    }),
+  );
   if (!view.ok || view.value.document.translationOf === undefined) return view;
   // Bản dịch: mục thuộc mục cấp 2 đã lệch so với bản gốc mang dấu "chưa cập nhật" (FR-PUB-07).
-  const status = await documentTranslationStatus(snap, docId, language, cache);
+  const status = await timed('translation', () =>
+    documentTranslationStatus(snap, docId, language, cache),
+  );
   if (!status.ok) return status;
   return ok({ ...view.value, sections: markStale(view.value.sections, status.value) });
 }

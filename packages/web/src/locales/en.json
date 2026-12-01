@@ -717,7 +717,11 @@
     "agents": "Stage agents",
     "run": "Run",
     "runAgent": "Run {{agent}}",
-    "viewRun": "View progress"
+    "viewRun": "View progress",
+    "progress": {
+      "checks": "Running the gate checks…",
+      "review": "Checks passed, starting the review agent…"
+    }
   },
   "gateTabs": {
     "label": "Gate {{n}} screens",
@@ -2025,7 +2029,8 @@
       "recaptureOne": "Recapture {{scr}}",
       "openPrototype": "Open the prototype",
       "captured": "Took {{shots}} screenshots and recorded {{violations}} accessibility violations.",
-      "failedScr": "Screens that could not be opened: {{scr}}."
+      "failedScr": "Screens that could not be opened: {{scr}}.",
+      "progress": "{{progress}} jobs done (screenshots, checks, flow runs)."
     },
     "a11y": {
       "title": "Accessibility results",

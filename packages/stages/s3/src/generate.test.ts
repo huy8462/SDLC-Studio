@@ -22,6 +22,7 @@ import {
   generatedDrift,
   genOpenApi,
   inlineSchema,
+  ACCEPTED_RESPONSE,
   injectGenerated,
   parseDddData,
   splitTop,
@@ -381,6 +382,16 @@ describe('lược đồ của openapi.yaml (sdlc-schema-ref, mục 6.4 của DDD
       components: { schemas: Record<string, unknown> };
     };
     expect(Object.keys(doc.components.schemas)).toEqual(['Thing', 'Error']);
+  });
+
+  it('điểm cuối async có thêm phản hồi 202 kèm runId (CR-015, TSK-114)', () => {
+    const post: DddEndpoint = { ...ep, method: 'POST', operation: 'makeThing', async: true };
+    const doc = genOpenApi([ent('Thing')], [post]) as {
+      paths: Record<string, { post: { responses: Record<string, unknown> } }>;
+    };
+    const responses = doc.paths['/api/v1/things/{id}']?.post.responses ?? {};
+    expect(Object.keys(responses)).toEqual(['201', '202', '403']);
+    expect(responses['202']).toEqual(ACCEPTED_RESPONSE);
   });
 
   it('không có điểm cuối thì chỉ có Error', () => {

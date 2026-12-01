@@ -1632,8 +1632,27 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Submission"
+        "202": &a1
+          description: "Đã nhận, chạy nền (yêu cầu có tiêu đề Prefer: respond-async); theo dõi bằng streamRunEvents, sự kiện ended mang kết quả"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  runId:
+                    type: string
+                    description: Lần chạy nền
+                required:
+                - runId
+                additionalProperties: false
         "403":
           $ref: "#/components/responses/Forbidden"
+        "409":
+          description: "Xung đột: ERR-AIC-06"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-GAT-06, ERR-DOC-01, ERR-TRC-01, ERR-PRJ-04, ERR-S7-10"
           content:
@@ -1646,6 +1665,7 @@ paths:
       - ERR-TRC-01
       - ERR-PRJ-04
       - ERR-S7-10
+      - ERR-AIC-06
     get:
       operationId: listSubmissions
       summary: Các lần nộp của một cổng
@@ -4682,8 +4702,15 @@ paths:
                 required:
                 - screenshots
                 - violations
+        "202": *a1
         "403":
           $ref: "#/components/responses/Forbidden"
+        "409":
+          description: "Xung đột: ERR-AIC-06"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S4-04"
           content:
@@ -4692,6 +4719,7 @@ paths:
                 $ref: "#/components/schemas/Error"
       x-errors:
       - ERR-S4-04
+      - ERR-AIC-06
   /api/v1/projects/{projectId}/s4/screenshots:
     get:
       operationId: listScreenshots
