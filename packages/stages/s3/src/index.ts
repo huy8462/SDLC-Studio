@@ -1,2 +1,3 @@
-// Gói rỗng, dựng ở TSK-001. Nội dung được thêm ở các TSK sau theo kế hoạch đợt.
-export {};
+/** Gói giai đoạn 3: đánh giá kỹ thuật, TSD và DDD (CMP-23; DDD-03). */
+export * from './model.js';
+export * from './store.js';

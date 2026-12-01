@@ -18,7 +18,16 @@
       "path": "../stages/s2"
     },
     {
+      "path": "../stages/s3"
+    },
+    {
+      "path": "../stages/s4"
+    },
+    {
       "path": "../stages/s5"
+    },
+    {
+      "path": "../stages/s6"
     }
   ]
 }
