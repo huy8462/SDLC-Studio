@@ -13,3 +13,4 @@ export * from './view.js';
 export * from './version.js';
 export * from './open-items.js';
 export * from './versions.js';
+export * from './tables.js';
