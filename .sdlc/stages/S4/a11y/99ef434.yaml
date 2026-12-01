@@ -1,0 +1,10 @@
+# Thực thể A11yViolation của DDD-04: một lần kiểm tra khả năng truy cập.
+checkedAt: 2026-12-01T09:34:43Z
+commit: 99ef434d26491d8d5f3741a05ad146b8e69c2753
+checked: 384
+summary:
+  critical: 0
+  serious: 0
+  moderate: 0
+  minor: 0
+violations: []

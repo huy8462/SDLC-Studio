@@ -1,0 +1,9 @@
+kind: a11y
+commit: 99ef434d26491d8d5f3741a05ad146b8e69c2753
+at: 2026-12-01T09:34:43Z
+result:
+  checkedAt: 2026-12-01T09:34:43Z
+  commit: 99ef434d26491d8d5f3741a05ad146b8e69c2753
+  checked: 384
+  violations: []
+  failed: []
