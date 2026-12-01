@@ -49,7 +49,7 @@ import {
   type ExpectedEdit,
   type TestCaseApproval,
 } from './model.js';
-import { readTestCases, TC_COLUMNS } from './rules.js';
+import { readTestCases, TC_COLUMNS, type TestCase } from './rules.js';
 import { appendExpectedEdit, formatTcApproval, readS6Data, s6File, type S6Read } from './store.js';
 
 type Ctx = Pick<ProjectContext, 'paths' | 'clock' | 'commitOptions'>;
@@ -107,6 +107,25 @@ async function testFilesAt(
       text: Buffer.from(blobs.value[i] ?? []).toString('utf8'),
     })),
   );
+}
+
+/** Mọi TC của các tài liệu TEST ngôn ngữ gốc tại `at`, theo thứ tự tệp rồi dòng; mã trùng lấy lần đầu. */
+export async function testCasesAt(
+  ctx: Ctx,
+  opened: OpenedProject,
+  at: string,
+): Promise<Result<TestCase[]>> {
+  const files = await testFilesAt(ctx, opened, at);
+  if (!files.ok) return files;
+  const seen = new Set<string>();
+  const out: TestCase[] = [];
+  for (const f of files.value)
+    for (const tc of readTestCases(f.text)) {
+      if (seen.has(tc.code)) continue;
+      seen.add(tc.code);
+      out.push(tc);
+    }
+  return ok(out);
 }
 
 async function write(
