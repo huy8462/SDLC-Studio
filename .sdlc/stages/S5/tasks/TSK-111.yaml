@@ -30,5 +30,5 @@ steps:
   verify: Mọi tiêu chí đạt hoặc có điểm ghi vào CR gộp của Pha 2
 doneCriteria: TSD, DDD, UI/UX của SDLC-Studio có 0 vi phạm Chặn ở cổng 3 và cổng 4; biên bản đóng Pha 2 ghi kết quả trên máy chủ sản phẩm. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

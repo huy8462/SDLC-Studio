@@ -48,5 +48,5 @@ steps:
   verify: 'Tiêu chí 3 của SRS-03: đúng 3 vi phạm thuộc CHK-S3-04, CHK-S3-01, CHK-S3-05'
 doneCriteria: Bộ sinh DDD (thực thể, điểm cuối, openapi.yaml) cho cùng kết quả với `gen.py`; 5 quy tắc riêng và bộ quy tắc OpenAPI chạy trên openapi.yaml của SDLC-Studio; 12 CHK-S3 đăng ký vào cổng 3. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

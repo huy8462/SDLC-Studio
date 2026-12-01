@@ -33,5 +33,5 @@ steps:
   verify: Test giao diện đạt
 doneCriteria: SCR-50 nhúng prototype trong iframe sandbox, ghi và xử lý nhận xét, sửa một màn hình bằng lời; SCR-51, SCR-52 khớp prototype. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

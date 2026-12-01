@@ -2,6 +2,7 @@
 batch: P2
 name: "Pha 2. Thiết kế"
 weeks: 7
+approved: {by: "Huy", at: "2026-12-01T04:08:27Z", date: "01/12/2026"}
 approach: >-
   Không thêm chức năng lõi; ba gói giai đoạn dùng lại khung tài liệu, cổng, tác tử, CR của Pha 1.
   Gói giai đoạn 3 làm trước, trong đó phần đối chiếu đặc tả API và bảng gán yêu cầu chuyển từ tập lệnh `tools/tsd-ddd` hiện có sang mã của sản phẩm.

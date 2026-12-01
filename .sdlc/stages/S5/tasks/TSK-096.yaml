@@ -42,5 +42,5 @@ steps:
   verify: Test giao diện đạt
 doneCriteria: Năm màn hình giai đoạn 3 khớp prototype; từ SCR-43 và SCR-45 mở được biểu mẫu CR trên SRS đã điền mã. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

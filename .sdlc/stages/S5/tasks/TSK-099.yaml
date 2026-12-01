@@ -51,5 +51,5 @@ steps:
   verify: Tệp ngoài `prototype/` và đường dẫn có `..` trả 404
 doneCriteria: '`requiredStates`, `fieldDiff`, kiểm giá trị ngoài bộ quy chuẩn, sinh `tokens.css` cho cùng kết quả với `tools/uiux`; 11 CHK-S4 đăng ký vào cổng 4; máy chủ phục vụ prototype tại `/prototype/<projectId>/` với CSP chặn mạng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

@@ -36,5 +36,5 @@ steps:
   verify: Dừng giữa chừng rồi chạy lại thì bắt đầu từ CMP chưa có
 doneCriteria: Bốn tác tử `options`, `compose-tsd`, `compose-ddd`, `review` của giai đoạn 3 có skill không chứa tên mô hình; `compose-ddd` commit theo từng CMP và soạn tiếp từ CMP chưa có. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

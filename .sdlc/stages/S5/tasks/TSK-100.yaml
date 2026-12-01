@@ -25,5 +25,5 @@ steps:
   verify: Chụp 2 SCR mẫu trên Chromium của cloud; ảnh default vào repo, ảnh khác vào thư mục đệm
 doneCriteria: '`captureScreens` ghi ảnh trạng thái default và `index.yaml` vào repo, ảnh khác vào thư mục đệm; kết quả a11y theo commit; bấm thử luồng theo mục 5.4 của DDD-04. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

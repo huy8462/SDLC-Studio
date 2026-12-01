@@ -35,5 +35,5 @@ steps:
   verify: Đọc ghi khứ hồi giữ nguyên nội dung; tệp chưa có là danh sách rỗng
 doneCriteria: Đọc, ghi `constraints.yaml`, `options.yaml`, `assignment-rules.yaml` đúng lược đồ; tệp sai lược đồ báo ERR-TRC-01 kèm tên tệp; test đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

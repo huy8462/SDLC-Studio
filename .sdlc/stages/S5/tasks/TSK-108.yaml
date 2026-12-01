@@ -28,5 +28,5 @@ steps:
   verify: Test hợp đồng đạt
 doneCriteria: 4 điểm cuối đạt test hợp đồng; sửa kết quả mong đợi sau duyệt đòi lý do 10 đến 2.000 ký tự. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

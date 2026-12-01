@@ -25,5 +25,5 @@ steps:
   verify: 'Test với bộ nối Claude giả: tệp test-data có số thẻ thật bị loại'
 doneCriteria: Tác tử `test-design` và phần review của giai đoạn 6 có skill; đầu vào có bảng ngưỡng tính sẵn; tệp dữ liệu kiểm thử có dữ liệu thật bị loại. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

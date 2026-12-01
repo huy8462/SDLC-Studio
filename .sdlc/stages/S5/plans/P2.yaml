@@ -38,7 +38,7 @@ frCodes:
 - FR-S6-19
 defCodes: []
 version: 1
-status: draft
+status: approved
 approach: Không thêm chức năng lõi; ba gói giai đoạn dùng lại khung tài liệu, cổng, tác tử, CR của Pha 1. Gói giai đoạn 3 làm trước, trong đó phần đối chiếu đặc tả API và bảng gán yêu cầu chuyển từ tập lệnh `tools/tsd-ddd` hiện có sang mã của sản phẩm. Gói giai đoạn 4 cần bộ tự động hóa trình duyệt đầy đủ (chụp ảnh, kiểm tra khả năng truy cập); phần sinh prototype chuyển từ `tools/uiux`. Cuối đợt là phần thiết kế test của giai đoạn 6. Kết thúc đợt, bộ TSD, DDD, UI/UX hiện có của SDLC-Studio được nộp lại vào cổng 3 và cổng 4 trên sản phẩm.
 buildOrder:
 - integration
@@ -57,3 +57,5 @@ risks: '(1) Chuyển hai bộ tập lệnh Python (`tools/tsd-ddd`, `tools/uiux`
 baselineCommit: 3133ff8
 deferred: []
 revisions: []
+approvedBy: Huy
+approvedAt: '2026-12-01T04:08:27Z'

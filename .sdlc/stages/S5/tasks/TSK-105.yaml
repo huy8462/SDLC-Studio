@@ -25,5 +25,5 @@ steps:
   verify: Đọc ghi khứ hồi giữ nguyên nội dung
 doneCriteria: Đọc, ghi `.sdlc/stages/S6/tc-approval.yaml` và `docs/TEST/_data/br-thresholds.yaml` đúng lược đồ. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

@@ -50,5 +50,5 @@ steps:
   verify: Bảng gán của SDLC-Studio giống tệp do `gen.py` sinh
 doneCriteria: Lưu ràng buộc chặn mâu thuẫn (ERR-S3-02); chọn phương án sinh ADR Đã chọn (ERR-S3-01, ERR-S3-04); bảng gán của SDLC-Studio sinh từ quy tắc gán cho cùng kết quả với `tools/tsd-ddd/gen.py`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

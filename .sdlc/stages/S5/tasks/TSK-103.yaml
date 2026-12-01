@@ -32,5 +32,5 @@ steps:
   verify: Test giao diện đạt
 doneCriteria: SCR-47, SCR-48, SCR-49 khớp prototype, đủ bốn trạng thái dữ liệu. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

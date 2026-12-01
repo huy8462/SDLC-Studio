@@ -36,5 +36,5 @@ steps:
   verify: Tác tử sửa `tokens.json` hoặc SCR khác thì đơn vị bị loại
 doneCriteria: Bốn tác tử `tokens`, `compose`, `revise`, `review` của giai đoạn 4; `revise` sửa ngoài phạm vi một SCR bị loại với ERR-S4-05; `importDesign` nhận tệp nén đúng quy ước. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

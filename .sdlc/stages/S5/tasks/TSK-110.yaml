@@ -27,5 +27,5 @@ steps:
   verify: Đạt trên Chromium trong cloud; Firefox, Edge ở CI và máy chủ sản phẩm
 doneCriteria: Luồng chọn phương án, xem bảng gán, mở prototype và ghi nhận xét, duyệt bộ test case chạy được trên Chromium; 0 vi phạm WCAG 2.2 AA mức nghiêm trọng trên màn hình mới. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

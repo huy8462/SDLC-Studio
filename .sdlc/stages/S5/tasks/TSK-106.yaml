@@ -39,5 +39,5 @@ steps:
   verify: '`sdlc gate 6` chạy CHK của phần thiết kế'
 doneCriteria: Đếm G, N và số TC tối thiểu cho mọi BR của SRS-00; ma trận độ phủ FR, BR, SCR, API; CHK-S6-01, 02, 08, 10, 11 đăng ký cho phần thiết kế của cổng 6. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0
