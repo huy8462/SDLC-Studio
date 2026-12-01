@@ -16,3 +16,6 @@ export * from './context.js';
 export * from './commit-rules.js';
 export * from './assign.js';
 export * from './checks-run.js';
+export * from './review.js';
+export * from './accept.js';
+export * from './code-trace.js';

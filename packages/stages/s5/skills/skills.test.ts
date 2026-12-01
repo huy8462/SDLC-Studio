@@ -33,6 +33,7 @@ const FORBIDDEN: readonly { readonly label: string; readonly pattern: RegExp }[]
 const NAMES: Readonly<Record<S5Skill, string>> = {
   'work-plan': 's5-work-plan',
   'code-task': 's5-code-task',
+  'review-task': 's5-review-task',
 };
 
 async function listFiles(dir: string): Promise<string[]> {

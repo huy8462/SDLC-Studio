@@ -30,6 +30,7 @@ import { commit, listFiles, type CommitFile } from '@sdlc-studio/core/git';
 import { compileSchema, err, ok, stringifyYaml, type Result } from '@sdlc-studio/core/kernel';
 
 import { CODE_DEFINITION } from './assign.js';
+import { TASK_REVIEW_DEFINITION } from './review.js';
 import {
   designItems,
   designKind,
@@ -49,7 +50,7 @@ import {
 import { applyPlanEdit, applyTaskEdits, live, numberOf, tskCode, without } from './plan-edit.js';
 import { formatPlan, formatTask, planPath, readS5Data, S5_DIR, taskPath } from './store.js';
 
-export const S5_SKILLS = ['work-plan', 'code-task'] as const;
+export const S5_SKILLS = ['work-plan', 'code-task', 'review-task'] as const;
 export type S5Skill = (typeof S5_SKILLS)[number];
 
 /** Nội dung `skills/<tên>/SKILL.md` của gói giai đoạn 5. */
@@ -481,4 +482,8 @@ export const PLAN_DEFINITION: AgentDefinition = {
 };
 
 /** Tác tử của gói giai đoạn 5. */
-export const S5_AGENTS: readonly AgentDefinition[] = [PLAN_DEFINITION, CODE_DEFINITION];
+export const S5_AGENTS: readonly AgentDefinition[] = [
+  PLAN_DEFINITION,
+  CODE_DEFINITION,
+  TASK_REVIEW_DEFINITION,
+];

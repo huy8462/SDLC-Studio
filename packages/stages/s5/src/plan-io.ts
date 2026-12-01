@@ -14,6 +14,8 @@ import {
   type ProjectContext,
 } from '@sdlc-studio/core/project';
 
+import type { Link } from '@sdlc-studio/core/trace';
+
 import { designModel, type DesignModel } from './coverage.js';
 import type { Task, WorkPlan } from './model.js';
 import { readS5Data, type S5Data } from './store.js';
@@ -43,6 +45,8 @@ export interface PlanContext {
   readonly data: S5Data;
   readonly model: DesignModel;
   readonly cmps: ReadonlySet<string>;
+  /** Liên kết của chỉ mục (truy vết FR xuống BR). */
+  readonly links: readonly Pick<Link, 'from' | 'to'>[];
 }
 
 /** Dữ liệu giai đoạn 5, mô hình thiết kế và mã CMP ở đầu nhánh. */
@@ -62,7 +66,7 @@ export async function planContext(ctx: Ctx, opened: OpenedProject): Promise<Resu
   const cmps = new Set(
     s.index.codes.filter((c) => c.type === 'CMP' && c.status === 'active').map((c) => c.code),
   );
-  return ok({ head: head.value, data: data.value, model, cmps });
+  return ok({ head: head.value, data: data.value, model, cmps, links: s.index.links });
 }
 
 export const tasksOf = (data: S5Data): Task[] => [...data.tasks.values()];

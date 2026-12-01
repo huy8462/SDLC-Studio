@@ -23,7 +23,9 @@ import {
   type AgentDeps,
   type AgentRun,
   type DefinitionContext,
+  type RunProject,
   type RunUnit,
+  type StartedRun,
 } from '@sdlc-studio/core/agent';
 import { commit, headCommit, taskBranch, type CommitFile } from '@sdlc-studio/core/git';
 import { err, ok, type Result } from '@sdlc-studio/core/kernel';
@@ -44,6 +46,7 @@ import {
 import { checkDesignDrift } from './drift.js';
 import type { Task, TaskStatus, WorkPlan } from './model.js';
 import type { Ctx } from './plan-io.js';
+import { startTaskReview } from './review.js';
 import { pendingTasks } from './revision.js';
 import { formatTask, readS5Data, taskPath, type S5Data } from './store.js';
 import { missingBlocking } from './tools-config.js';
@@ -349,7 +352,7 @@ export async function assignTask(
   agent: AgentDeps,
   actor: Actor,
   code: string,
-): Promise<Result<AgentRun>> {
+): Promise<Result<StartedRun>> {
   const allowed = authorize(actor, 'document.edit');
   if (!allowed.ok) return allowed;
   const head = await headCommit(opened.repo);
@@ -367,10 +370,36 @@ export async function assignTask(
   const checked = assignProblem(data.value, code);
   if (!checked.ok) return checked;
   const project = opened.project.value;
-  const started = await startRun(agent, { code: project.code, repo: opened.repo, project }, actor, {
+  const p: RunProject = { code: project.code, repo: opened.repo, project };
+  const started = await startRun(agent, p, actor, {
     stage: 5,
     agentType: CODE_AGENT,
     target: code,
   });
-  return started.ok ? ok(started.value.run) : started;
+  if (!started.ok) return started;
+  return ok({
+    run: started.value.run,
+    done: started.value.done.then((run) => reviewAfter(agent, p, actor, run)),
+  });
+}
+
+/**
+ * Sau lần chạy `code` hoàn tất mà TSK đã sang Chờ nhận: chạy tác tử review trên commit đầu nhánh
+ * (mục 5.3 bước 4). Lỗi của review không đổi trạng thái TSK; trả lần chạy `code`.
+ */
+async function reviewAfter(
+  agent: AgentDeps,
+  p: RunProject,
+  actor: Actor,
+  run: AgentRun,
+): Promise<AgentRun> {
+  if (run.outcome !== 'completed' || run.target === undefined) return run;
+  const head = await headCommit(p.repo);
+  if (!head.ok) return run;
+  const data = await readS5Data(p.repo, head.value);
+  const task = data.ok ? data.value.tasks.get(run.target) : undefined;
+  if (task?.status !== 'awaiting_accept') return run;
+  const review = await startTaskReview(agent, p, actor, task);
+  if (review.ok) await review.value.done;
+  return run;
 }

@@ -2854,6 +2854,53 @@ entities:
     type: list:ToolFinding
     required: true
     description: Phát hiện
+- name: TaskReview
+  title: Kết quả review của TSK
+  doc: DDD-05
+  store: "`.sdlc/stages/S5/reviews/TSK-<nnn>.yaml`"
+  cmp: CMP-25
+  note: Lần review gần nhất của tác tử review trên nhánh TSK; ghi đè ở mỗi lần review.
+  fields:
+  - name: task
+    type: code
+    required: true
+    description: TSK
+  - name: commit
+    type: commit
+    required: true
+    description: Commit đầu nhánh TSK được review
+  - name: runId
+    type: string
+    required: true
+    description: Lần chạy của tác tử review
+  - name: flags
+    type: list:TaskFlag
+    required: true
+    description: Điểm gắn cờ
+- name: TaskFlag
+  title: Điểm gắn cờ của review TSK
+  doc: DDD-05
+  store: Trong TaskReview
+  cmp: CMP-25
+  fields:
+  - name: check
+    type: code
+    required: true
+    constraint: Mã CHK loại Gắn cờ của giai đoạn 5
+    description: Kiểm tra
+  - name: file
+    type: path
+    required: false
+    description: Tệp
+  - name: line
+    type: integer
+    required: false
+    constraint: Từ 1
+    description: Dòng
+  - name: content
+    type: text
+    required: true
+    description: Nội dung
 - name: ToolFinding
   title: Phát hiện của công cụ
   doc: DDD-05

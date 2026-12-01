@@ -33,6 +33,7 @@ import {
   CODE_DEFINITION,
   codeDefinition,
 } from './assign.js';
+import { TASK_REVIEW_DEFINITION } from './review.js';
 import { commitProblem, missingDefTests, refsOf, type BranchCommit } from './commit-rules.js';
 import { contextPath } from './context.js';
 import type { Task } from './model.js';
@@ -188,7 +189,7 @@ describe('tệp giao việc (API-08)', () => {
   });
 
   it('định nghĩa tác tử code: nhánh riêng, không khóa soạn, công cụ an toàn', () => {
-    expect(S5_AGENTS.map((d) => d.agentType)).toEqual(['plan', 'code']);
+    expect(S5_AGENTS.map((d) => d.agentType)).toEqual(['plan', 'code', 'task-review']);
     expect(CODE_DEFINITION.compose).toBe(false);
     expect(unsafeTools(CODE_DEFINITION.allowedTools)).toEqual([]);
     expect(CODE_DEFINITION.skill).toContain('# Làm một TSK trên nhánh riêng');
@@ -225,6 +226,7 @@ async function agentSetup() {
     clock,
     registry: [
       PLAN_DEFINITION,
+      TASK_REVIEW_DEFINITION,
       codeDefinition({
         checks: {
           run: (c) =>
@@ -246,6 +248,14 @@ async function agentSetup() {
       sleep: () => Promise.resolve(),
       spawn: fakeSpawn((command) => {
         commands.push(command);
+        // Phiên của tác tử review TSK: một điểm gắn cờ.
+        if ((command.input ?? '').includes('Tác tử: task-review')) {
+          writeFileSync(
+            join(command.cwd, 'review.json'),
+            JSON.stringify([{ check: 'CHK-S5-11', file: 'src/a.ts', content: 'Ngoài phạm vi' }]),
+          );
+          return { lines: [RESULT] };
+        }
         return script(command.cwd, command);
       }),
     },
@@ -316,7 +326,7 @@ describe('giao TSK với bộ nối Claude giả (TSK-127)', () => {
       'TSK-001',
     );
     if (!first.ok) throw new Error(JSON.stringify(first.error));
-    const run1 = await f.manager.done(first.value.runId);
+    const run1 = await first.value.done;
     expect(run1?.outcome).toBe('completed');
     expect(run1?.units.map((u) => u.status)).toEqual(['committed', 'rejected']);
     expect(run1?.units[1]).toMatchObject({ rejectReason: 'ERR-PRJ-05' });
@@ -346,7 +356,7 @@ describe('giao TSK với bộ nối Claude giả (TSK-127)', () => {
       'TSK-001',
     );
     if (!second.ok) throw new Error(JSON.stringify(second.error));
-    const run2 = await f.manager.done(second.value.runId);
+    const run2 = await second.value.done;
     expect(run2?.units.every((u) => u.status === 'committed')).toBe(true);
     expect(taskFile(f.t.repo.root, 'TSK-001')).toContain('status: awaiting_accept');
     // Kiểm tra chạy trước khi sang Chờ nhận, trên commit đầu nhánh (mục 5.3 bước 4).
@@ -354,6 +364,15 @@ describe('giao TSK với bộ nối Claude giả (TSK-127)', () => {
     expect(checks.ok && checks.value.split('\n')).toHaveLength(8);
     const lint = readFileSync(join(f.t.repo.root, '.sdlc/stages/S5/checks/TSK-001/3.yaml'), 'utf8');
     expect(lint).toContain('outcome: fail');
+    // Tác tử review chạy sau khi TSK sang Chờ nhận, trên commit đầu nhánh (CHK-S5-11).
+    const review = readFileSync(
+      join(f.t.repo.root, '.sdlc/stages/S5/reviews/TSK-001.yaml'),
+      'utf8',
+    );
+    const tip = await gitText(f.t.repo.root, ['rev-parse', 'tsk/TSK-001']);
+    expect(review).toContain(`commit: ${tip.ok ? tip.value : ''}`);
+    expect(review).toContain('check: CHK-S5-11');
+    expect(f.commands.filter((c) => (c.input ?? '').includes('task-review'))).toHaveLength(1);
     const log = await gitText(f.t.repo.root, ['log', '--format=%an|%s', 'main..tsk/TSK-001']);
     expect(log.ok && log.value.split('\n')).toEqual([
       'Huy|TSK-001: bỏ ghi chú khỏi docs',

@@ -58,6 +58,8 @@ export const TOOL_ENV_ALLOWLIST: readonly string[] = [
   'NUMBER_OF_PROCESSORS',
   'PROCESSOR_ARCHITECTURE',
   'OS',
+  // Nơi cài trình duyệt của Playwright khi khác mặc định (test vẽ sơ đồ, chụp màn hình).
+  'PLAYWRIGHT_BROWSERS_PATH',
   // Proxy và chứng chỉ gốc của proxy.
   'HTTP_PROXY',
   'HTTPS_PROXY',

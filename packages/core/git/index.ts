@@ -7,3 +7,4 @@ export * from './lock.js';
 export * from './commit.js';
 export * from './worktree.js';
 export * from './own-commits.js';
+export * from './merge.js';

@@ -65,6 +65,7 @@ erDiagram
     Task }o--o{ TaskStep : steps
     ContextPack }o--o{ ContextItem : items
     TaskCheckResult }o--o{ ToolFinding : findings
+    TaskReview }o--o{ TaskFlag : flags
     ToolConfig
 ```
 <!-- GEN:ER:END -->
@@ -186,6 +187,28 @@ Nơi lưu: `.sdlc/stages/S5/checks/TSK-<nnn>/<số>.yaml`. Thành phần quản 
 | `tool` | string | M |  | Công cụ |
 | `outcome` | enum[pass, fail, not_run] | M |  | Kết quả |
 | `findings` | list:ToolFinding | M |  | Phát hiện |
+
+#### Kết quả review của TSK (`TaskReview`)
+
+Nơi lưu: `.sdlc/stages/S5/reviews/TSK-<nnn>.yaml`. Thành phần quản lý: CMP-25. Lần review gần nhất của tác tử review trên nhánh TSK; ghi đè ở mỗi lần review.
+
+| Thuộc tính | Kiểu | Bắt buộc | Ràng buộc | Mô tả |
+|---|---|---|---|---|
+| `task` | code | M |  | TSK |
+| `commit` | commit | M |  | Commit đầu nhánh TSK được review |
+| `runId` | string | M |  | Lần chạy của tác tử review |
+| `flags` | list:TaskFlag | M |  | Điểm gắn cờ |
+
+#### Điểm gắn cờ của review TSK (`TaskFlag`)
+
+Nơi lưu: Trong TaskReview. Thành phần quản lý: CMP-25.
+
+| Thuộc tính | Kiểu | Bắt buộc | Ràng buộc | Mô tả |
+|---|---|---|---|---|
+| `check` | code | M | Mã CHK loại Gắn cờ của giai đoạn 5 | Kiểm tra |
+| `file` | path | O |  | Tệp |
+| `line` | integer | O | Từ 1 | Dòng |
+| `content` | text | M |  | Nội dung |
 
 #### Phát hiện của công cụ (`ToolFinding`)
 

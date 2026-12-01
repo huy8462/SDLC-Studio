@@ -10,7 +10,7 @@ translationOf: DDD-05
 sourceHashes:
   "1": 16d412948b732977abae4fd0c245243e5a2ae111e6b3c2bcd2d926c178c69eab
   "2": d11d8d5b8b45414cee64a729b1f9be0b256d5528a2ea569e529bbcdfe653f5cd
-  "3": 5c95d08f6ef19fad0590a090cfb262b03489078bd328d83f799d1abc744950db
+  "3": 651e6ef1ca7d553af8f254a90b08772be5e5549dd2e497b56c0cc7881b203c9c
   "4": b443a2ae4f831e8eace7764e7f39aea494ffa0467ddd32082dbaedf6b5340101
   "5": 6f433417752bbfdce1c006c67b5e5abcb15c76e1bcf5e726de00ff0302e4fd9b
   "6": 8e1425f932f050fa9b92e5ef01d25bf548a15ef0fd90b7604c356c901023f788
@@ -77,6 +77,7 @@ erDiagram
     Task }o--o{ TaskStep : steps
     ContextPack }o--o{ ContextItem : items
     TaskCheckResult }o--o{ ToolFinding : findings
+    TaskReview }o--o{ TaskFlag : flags
     ToolConfig
 ```
 <!-- GEN:ER:END -->
@@ -198,6 +199,28 @@ Stored in: `.sdlc/stages/S5/checks/TSK-<nnn>/<số>.yaml`. Managing component: C
 | `tool` | string | M |  | Tool |
 | `outcome` | enum[pass, fail, not_run] | M |  | Outcome |
 | `findings` | list:ToolFinding | M |  | Findings |
+
+#### TSK review result (`TaskReview`)
+
+Stored in: `.sdlc/stages/S5/reviews/TSK-<nnn>.yaml`. Managing component: CMP-25. The latest review by the review agent on the TSK branch; overwritten on each review.
+
+| Attribute | Type | Required | Constraint | Description |
+|---|---|---|---|---|
+| `task` | code | M |  | TSK |
+| `commit` | commit | M |  | Head commit of the TSK branch that was reviewed |
+| `runId` | string | M |  | Run of the review agent |
+| `flags` | list:TaskFlag | M |  | Flags |
+
+#### TSK review flag (`TaskFlag`)
+
+Stored in: Inside TaskReview. Managing component: CMP-25.
+
+| Attribute | Type | Required | Constraint | Description |
+|---|---|---|---|---|
+| `check` | code | M | Code of a stage 5 Flag-type CHK | Check |
+| `file` | path | O |  | File |
+| `line` | integer | O | From 1 | Line |
+| `content` | text | M |  | Content |
 
 #### Tool finding (`ToolFinding`)
 
