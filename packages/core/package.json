@@ -98,6 +98,11 @@
       "sdlc-source": "./trace/index.ts",
       "types": "./dist/trace/index.d.ts",
       "default": "./dist/trace/index.js"
+    },
+    "./tools": {
+      "sdlc-source": "./tools/index.ts",
+      "types": "./dist/tools/index.d.ts",
+      "default": "./dist/tools/index.js"
     }
   },
   "files": [

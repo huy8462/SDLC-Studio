@@ -6,13 +6,14 @@
  * không. Hàm không ném lỗi: mục không kiểm được là mục không đạt, kèm lý do.
  */
 import { randomBytes } from 'node:crypto';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { execa } from 'execa';
 
 import { gitRaw, isSupportedGitVersion, parseGitVersion } from '../git/index.js';
+import { resolveCommand, toolName, type ToolConfig } from '../tools/index.js';
 import { secretKey, type SecretStore } from './secret-store.js';
 
 export const DOCTOR_ITEMS = [
@@ -232,4 +233,89 @@ export async function runDoctor(deps: DoctorDeps): Promise<DoctorReport> {
 /** Mọi mục bắt buộc đều đạt. */
 export function doctorPassed(report: DoctorReport): boolean {
   return report.checks.every((c) => c.ok || !c.mandatory);
+}
+
+const isFile = (f: string): boolean => {
+  try {
+    return statSync(f).isFile();
+  } catch {
+    return false;
+  }
+};
+
+const readText = (f: string): string | undefined => {
+  try {
+    return readFileSync(f, 'utf8');
+  } catch {
+    return undefined;
+  }
+};
+
+/** Phụ thuộc của `checkProjectTools`. */
+export interface ToolCheckDeps {
+  readonly runCommand?: RunCommand;
+  readonly platform?: NodeJS.Platform;
+  readonly env?: NodeJS.ProcessEnv;
+  readonly exists?: (file: string) => boolean;
+  readonly readText?: (file: string) => string | undefined;
+}
+
+/**
+ * Kiểm các công cụ khai báo trong `tools.yaml` của dự án (TSK-118; API-09): lệnh có trên máy không
+ * (`node_modules/.bin` của repo rồi `PATH`), phiên bản (`--version`). Mỗi lệnh một dòng
+ * `tool:<dự án>:<công cụ>`, kèm các loại kiểm tra dùng lệnh đó. Không bắt buộc: bản cài đặt vẫn chạy,
+ * nhưng kiểm tra của TSK dùng công cụ thiếu sẽ "không chạy được".
+ */
+export async function checkProjectTools(
+  projectCode: string,
+  root: string,
+  tools: readonly ToolConfig[],
+  deps: ToolCheckDeps = {},
+): Promise<DoctorCheck[]> {
+  const platform = deps.platform ?? process.platform;
+  const env = deps.env ?? process.env;
+  const sep = platform === 'win32' ? ';' : ':';
+  const pathValue = Object.entries(env).find(([k]) => k.toUpperCase() === 'PATH')?.[1] ?? '';
+  const pathExt = Object.entries(env).find(([k]) => k.toUpperCase() === 'PATHEXT')?.[1];
+  const byCommand = new Map<string, { name: string; types: string[] }>();
+  for (const t of tools) {
+    const cmd = t.command[0] ?? '';
+    const entry = byCommand.get(cmd) ?? { name: toolName(t), types: [] };
+    if (!entry.types.includes(t.checkType)) entry.types.push(t.checkType);
+    byCommand.set(cmd, entry);
+  }
+  const out: DoctorCheck[] = [];
+  for (const [cmd, { name, types }] of byCommand) {
+    const label = `tool:${projectCode}:${name}`;
+    const resolved = resolveCommand([cmd], {
+      platform,
+      cwd: root,
+      dirs: [join(root, 'node_modules', '.bin'), ...pathValue.split(sep).filter((d) => d !== '')],
+      ...(pathExt !== undefined ? { pathExt } : {}),
+      exists: deps.exists ?? isFile,
+      readText: deps.readText ?? readText,
+    });
+    if (resolved === undefined) {
+      out.push({
+        name: label,
+        mandatory: false,
+        ok: false,
+        detail: `Không tìm thấy lệnh ${cmd}; loại kiểm tra không chạy được: ${types.join(', ')}`,
+      });
+      continue;
+    }
+    const version =
+      resolved.verbatim === true
+        ? undefined
+        : await (deps.runCommand ?? execaRun)(resolved.file, [...resolved.args, '--version']);
+    const found = version?.code === 0 ? parseVersion(version.stdout)?.join('.') : undefined;
+    out.push({
+      name: label,
+      mandatory: false,
+      ok: true,
+      ...(found !== undefined ? { found } : {}),
+      detail: `Dùng cho: ${types.join(', ')}`,
+    });
+  }
+  return out;
 }

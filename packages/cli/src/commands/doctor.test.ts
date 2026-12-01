@@ -1,3 +1,4 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { audit, commitWithAudit } from '@sdlc-studio/core/audit';
@@ -7,7 +8,7 @@ import { createTempRepo, removeDir, TEST_AUTHOR, tempDir } from '@sdlc-studio/co
 import { afterAll, describe, expect, it } from 'vitest';
 
 import { createProgram } from '../program.js';
-import { auditChecks, checkLabel } from './doctor.js';
+import { auditChecks, checkLabel, toolChecks } from './doctor.js';
 
 const dir = tempDir('sdlc doctor cli ');
 afterAll(() => removeDir(dir));
@@ -107,5 +108,39 @@ describe('sdlc doctor', () => {
     } finally {
       t.dispose();
     }
+  });
+});
+
+describe('sdlc doctor: công cụ của dự án (TSK-118)', () => {
+  it('đọc tools.yaml của dự án đã đăng ký; tệp sai là một dòng không đạt; nhãn dễ đọc', async () => {
+    const good = join(dir, 'du-an-tot');
+    const bad = join(dir, 'du-an-sai');
+    for (const [root, text] of [
+      [
+        good,
+        `tools:\n  - checkType: build\n    command: ["${process.execPath.replaceAll('\\', '/')}", "-e", ""]\n    cwd: .\n    timeoutSeconds: 60\n    resultMode: exit_code\n  - checkType: sast\n    command: [khong-co-semgrep-xyz]\n    cwd: .\n    timeoutSeconds: 60\n    resultMode: exit_code\n`,
+      ],
+      [bad, 'tools: 1\n'],
+    ] as const) {
+      mkdirSync(join(root, '.sdlc/project'), { recursive: true });
+      writeFileSync(join(root, '.sdlc/project/tools.yaml'), text);
+    }
+    const at = '2026-12-02T08:00:00Z';
+    const checks = await toolChecks([
+      { code: 'TOT', repoPath: good, addedAt: at },
+      { code: 'SAI', repoPath: bad, addedAt: at },
+      { code: 'TRONG', repoPath: join(dir, 'khong-co'), addedAt: at },
+    ]);
+    expect(checks.map((c) => [c.name, c.ok])).toEqual([
+      ['tool:TOT:node', true],
+      ['tool:TOT:khong-co-semgrep-xyz', false],
+      ['tools:SAI', false],
+    ]);
+    expect(checks[0]?.found).toBe(process.versions.node);
+    expect(checks[1]?.detail).toBe(
+      'Không tìm thấy lệnh khong-co-semgrep-xyz; loại kiểm tra không chạy được: sast',
+    );
+    expect(checkLabel('tool:TOT:semgrep')).toBe('Công cụ semgrep của TOT');
+    expect(checkLabel('tools:SAI')).toBe('Cấu hình công cụ của SAI');
   });
 });

@@ -293,6 +293,7 @@ describe('kiểm thử tĩnh: chỉ một nơi tạo tiến trình claude', () =
     'core/install/doctor.ts': 'chỉ chạy claude --version',
     'cli/src/commands/serve.ts': 'mở trình duyệt',
     'core/browser/render.ts': 'chạy trình cài Chromium của playwright-core (sdlc setup browsers)',
+    'core/tools/run.ts': 'chạy công cụ của dự án theo tools.yaml (API-09), từ chối lệnh claude',
   };
   const packagesDir = fileURLToPath(new URL('../../', import.meta.url));
 
