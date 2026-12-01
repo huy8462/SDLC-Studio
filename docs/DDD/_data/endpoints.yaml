@@ -1456,7 +1456,7 @@ endpoints:
   scr: SCR-54
   fr: FR-S5-03, FR-S5-11, FR-S5-14, FR-S5-19
   cmp: CMP-25
-  output: "{task:Task!, context:ContextPack!, checks:list:TaskCheckResult!}"
+  output: "{task:Task!, context:ContextPack!, checks:list:TaskCheckResult!, review:TaskReview}"
 - doc: DDD-05
   group: Giai đoạn 5
   method: POST
@@ -1467,7 +1467,7 @@ endpoints:
   fr: FR-S5-04, FR-S5-05, FR-S5-07, FR-S5-16, FR-S5-19, FR-S5-22
   cmp: CMP-25
   output: AgentRun
-  errors: ERR-S5-01, ERR-S5-02, ERR-S5-09, ERR-AIC-01, ERR-AIC-04
+  errors: ERR-S5-01, ERR-S5-02, ERR-S5-09, ERR-AIC-01, ERR-AIC-04, ERR-AIC-06
 - doc: DDD-05
   group: Giai đoạn 5
   method: POST
@@ -1477,8 +1477,9 @@ endpoints:
   scr: SCR-54
   fr: FR-S5-08, FR-S5-09, FR-S5-10
   cmp: CMP-25
-  output: TaskCheckResult
-  errors: ERR-S5-05
+  output: "{results:list:TaskCheckResult!}"
+  errors: ERR-S5-05, ERR-AIC-06
+  async: true
 - doc: DDD-05
   group: Giai đoạn 5
   method: POST
@@ -1489,7 +1490,7 @@ endpoints:
   fr: FR-S5-05, FR-S5-06, FR-S5-15
   cmp: CMP-25
   output: Task
-  errors: ERR-S5-04, ERR-S5-06
+  errors: ERR-S5-04, ERR-S5-06, ERR-AIC-06
 - doc: DDD-05
   group: Giai đoạn 5
   method: POST

@@ -11,7 +11,9 @@ frCodes:
 - FR-S5-12
 - FR-S5-15
 defCodes: []
-designRefs: []
+designRefs:
+- TaskReview
+- TaskFlag
 dependsOn:
 - TSK-127
 - TSK-128

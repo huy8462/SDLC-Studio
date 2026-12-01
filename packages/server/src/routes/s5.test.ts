@@ -319,3 +319,96 @@ describe('kế hoạch triển khai (TSK-124)', () => {
     expect([cancelled['status'], cancelled['version']]).toEqual(['approved', 1]);
   }, 60_000);
 });
+
+// ---------------------------------------------------------------------------------------------
+// TSK: chi tiết, kiểm tra, nhận, trả lại, truy vết (TSK-131)
+
+describe('điểm cuối TSK (TSK-131)', () => {
+  it('xem TSK kèm gói ngữ cảnh, kết quả kiểm tra và review; trạng thái sai bị từ chối', async () => {
+    expect(Object.keys(ROUTES)).toEqual(
+      expect.arrayContaining([
+        'getTask',
+        'assignTask',
+        'runTaskChecks',
+        'acceptTask',
+        'returnTask',
+        'confirmTaskReview',
+        'getCodeTrace',
+      ]),
+    );
+    const sha = 'b'.repeat(40);
+    await start({
+      'README.md': '# Mẫu\n',
+      'docs/SRS/srs-mau.vi.md': SRS,
+      'docs/TSD/tsd-mau.vi.md': TSD,
+      'docs/DDD/_data/entities.yaml': stringifyYaml({ entities: [{ name: 'Item', fields: [] }] }),
+      'docs/DDD/_data/endpoints.yaml': stringifyYaml({
+        endpoints: [{ operation: 'getItem', fr: 'FR-A-01', output: 'Item' }],
+      }),
+      [planPath('P1')]: formatPlan({
+        ...PLAN,
+        status: 'approved',
+        approvedBy: 'Lan',
+        approvedAt: '2026-12-01T00:00:00Z',
+      }),
+      [taskPath('TSK-001')]: formatTask({
+        ...TSK1,
+        status: 'ready',
+        needsReview: true,
+        reviewCauses: ['Item đổi'],
+      }),
+      '.sdlc/stages/S5/checks/TSK-001/1.yaml': stringifyYaml({
+        task: 'TSK-001',
+        commit: sha,
+        checkType: 'build',
+        tool: 'npm run build',
+        outcome: 'pass',
+        findings: [],
+      }),
+      '.sdlc/stages/S5/reviews/TSK-001.yaml': stringifyYaml({
+        task: 'TSK-001',
+        commit: sha,
+        runId: 'r1',
+        flags: [{ check: 'CHK-S5-11', file: 'src/b.ts', content: 'Tệp ngoài phạm vi TSK' }],
+      }),
+    });
+    const view = await call('getTask', 'GET', `${P}/tasks/TSK-001`);
+    expect((view['task'] as Task).code).toBe('TSK-001');
+    expect((view['context'] as { task: string }).task).toBe('TSK-001');
+    expect((view['checks'] as { checkType: string }[]).map((c) => c.checkType)).toEqual(['build']);
+    expect(view['review']).toMatchObject({ runId: 'r1', flags: [{ check: 'CHK-S5-11' }] });
+    expect(await fails('GET', `${P}/tasks/TSK-404`)).toMatchObject({ status: 404, code: 'SYS-03' });
+
+    // TSK Sẵn sàng: chưa chạy kiểm tra, nhận, trả lại được.
+    expect(await fails('POST', `${P}/tasks/TSK-001/checks`)).toMatchObject({ code: 'SYS-02' });
+    expect(await fails('POST', `${P}/tasks/TSK-001/accept`)).toMatchObject({ code: 'ERR-DOC-01' });
+    expect(await fails('POST', `${P}/tasks/TSK-001/return`, { reason: 'ngắn' })).toMatchObject({
+      code: 'ERR-S5-03',
+    });
+    expect(
+      await fails('POST', `${P}/tasks/TSK-001/return`, { reason: 'Thiếu test cho BR-A-01' }),
+    ).toMatchObject({ code: 'ERR-DOC-01' });
+
+    const confirmed = await call(
+      'confirmTaskReview',
+      'POST',
+      `${P}/tasks/TSK-001/confirm-review`,
+      undefined,
+      201,
+    );
+    expect(confirmed['needsReview']).toBe(false);
+
+    const trace = await call('getCodeTrace', 'GET', `${P}/trace?phase=1`);
+    expect(trace['rows']).toEqual([
+      {
+        fr: 'FR-A-01',
+        tasks: [{ code: 'TSK-001', status: 'ready' }],
+        files: [],
+        tests: [],
+        accepted: false,
+      },
+      { fr: 'FR-A-02', tasks: [], files: [], tests: [], accepted: false },
+    ]);
+    expect(await fails('GET', `${P}/trace?phase=x`)).toMatchObject({ code: 'SYS-02' });
+  }, 60_000);
+});

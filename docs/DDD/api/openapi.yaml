@@ -5874,6 +5874,8 @@ paths:
                     type: array
                     items:
                       $ref: "#/components/schemas/TaskCheckResult"
+                  review:
+                    $ref: "#/components/schemas/TaskReview"
                 additionalProperties: false
                 required:
                 - task
@@ -5926,6 +5928,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          description: "Xung đột: ERR-AIC-06"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S5-01, ERR-S5-02, ERR-S5-09, ERR-AIC-01, ERR-AIC-04"
           content:
@@ -5938,6 +5946,7 @@ paths:
       - ERR-S5-09
       - ERR-AIC-01
       - ERR-AIC-04
+      - ERR-AIC-06
   /api/v1/projects/{projectId}/s5/tasks/{tsk}/checks:
     post:
       operationId: runTaskChecks
@@ -5969,13 +5978,28 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/TaskCheckResult"
+                type: object
+                properties:
+                  results:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/TaskCheckResult"
+                additionalProperties: false
+                required:
+                - results
+        "202": *a1
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          description: "Xung đột: ERR-AIC-06"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S5-05"
           content:
@@ -5984,6 +6008,7 @@ paths:
                 $ref: "#/components/schemas/Error"
       x-errors:
       - ERR-S5-05
+      - ERR-AIC-06
   /api/v1/projects/{projectId}/s5/tasks/{tsk}/accept:
     post:
       operationId: acceptTask
@@ -6022,6 +6047,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          description: "Xung đột: ERR-AIC-06"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "422":
           description: "Vi phạm quy tắc nghiệp vụ: ERR-S5-04, ERR-S5-06"
           content:
@@ -6031,6 +6062,7 @@ paths:
       x-errors:
       - ERR-S5-04
       - ERR-S5-06
+      - ERR-AIC-06
   /api/v1/projects/{projectId}/s5/tasks/{tsk}/return:
     post:
       operationId: returnTask
@@ -11784,6 +11816,57 @@ components:
       - tool
       - outcome
       - findings
+    TaskReview:
+      type: object
+      title: Kết quả review của TSK
+      x-ddd: DDD-05
+      x-cmp: CMP-25
+      x-store: "`.sdlc/stages/S5/reviews/TSK-<nnn>.yaml`"
+      properties:
+        task:
+          type: string
+          pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
+          description: TSK
+        commit:
+          type: string
+          pattern: ^[0-9a-f]{40}$
+          description: Commit đầu nhánh TSK được review
+        runId:
+          type: string
+          description: Lần chạy của tác tử review
+        flags:
+          type: array
+          items:
+            $ref: "#/components/schemas/TaskFlag"
+          description: Điểm gắn cờ
+      required:
+      - task
+      - commit
+      - runId
+      - flags
+    TaskFlag:
+      type: object
+      title: Điểm gắn cờ của review TSK
+      x-ddd: DDD-05
+      x-cmp: CMP-25
+      x-store: Trong TaskReview
+      properties:
+        check:
+          type: string
+          pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
+          description: "Kiểm tra Ràng buộc: Mã CHK loại Gắn cờ của giai đoạn 5"
+        file:
+          type: string
+          description: Tệp
+        line:
+          type: integer
+          description: "Dòng Ràng buộc: Từ 1"
+        content:
+          type: string
+          description: Nội dung
+      required:
+      - check
+      - content
     ToolFinding:
       type: object
       title: Phát hiện của công cụ

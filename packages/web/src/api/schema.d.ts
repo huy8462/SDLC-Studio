@@ -3969,6 +3969,28 @@ export interface components {
             /** @description Phát hiện */
             findings: components["schemas"]["ToolFinding"][];
         };
+        /** Kết quả review của TSK */
+        TaskReview: {
+            /** @description TSK */
+            task: string;
+            /** @description Commit đầu nhánh TSK được review */
+            commit: string;
+            /** @description Lần chạy của tác tử review */
+            runId: string;
+            /** @description Điểm gắn cờ */
+            flags: components["schemas"]["TaskFlag"][];
+        };
+        /** Điểm gắn cờ của review TSK */
+        TaskFlag: {
+            /** @description Kiểm tra Ràng buộc: Mã CHK loại Gắn cờ của giai đoạn 5 */
+            check: string;
+            /** @description Tệp */
+            file?: string;
+            /** @description Dòng Ràng buộc: Từ 1 */
+            line?: number;
+            /** @description Nội dung */
+            content: string;
+        };
         /** Phát hiện của công cụ */
         ToolFinding: {
             /**
@@ -8611,6 +8633,7 @@ export interface operations {
                         task: components["schemas"]["Task"];
                         context: components["schemas"]["ContextPack"];
                         checks: components["schemas"]["TaskCheckResult"][];
+                        review?: components["schemas"]["TaskReview"];
                     };
                 };
             };
@@ -8643,6 +8666,15 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            /** @description Xung đột: ERR-AIC-06 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S5-01, ERR-S5-02, ERR-S5-09, ERR-AIC-01, ERR-AIC-04 */
             422: {
                 headers: {
@@ -8672,12 +8704,35 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TaskCheckResult"];
+                    "application/json": {
+                        results: components["schemas"]["TaskCheckResult"][];
+                    };
+                };
+            };
+            /** @description Đã nhận, chạy nền (yêu cầu có tiêu đề Prefer: respond-async); theo dõi bằng streamRunEvents, sự kiện ended mang kết quả */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Lần chạy nền */
+                        runId: string;
+                    };
                 };
             };
             400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            /** @description Xung đột: ERR-AIC-06 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S5-05 */
             422: {
                 headers: {
@@ -8713,6 +8768,15 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            /** @description Xung đột: ERR-AIC-06 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
             /** @description Vi phạm quy tắc nghiệp vụ: ERR-S5-04, ERR-S5-06 */
             422: {
                 headers: {

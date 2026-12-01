@@ -233,7 +233,7 @@ describe('bảng phủ của kế hoạch P0 đến P3 của SDLC-Studio', () =>
           return [plan.batch, `${c.total} ${c.coveragePercent}`];
         }),
       );
-      expect(result).toEqual({ P0: '63 100', P1: '133 100', P2: '64 100', P3: '63 100' });
+      expect(result).toEqual({ P0: '63 100', P1: '133 100', P2: '64 100', P3: '65 100' });
       expect(sizeWarnings(all)).toEqual([]);
     } finally {
       t.dispose();

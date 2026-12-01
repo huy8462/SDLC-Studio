@@ -16,7 +16,7 @@
 
 38 FR có cột Pha bằng 3 trong bảng gán yêu cầu của TSD: FR-AIC-08, FR-AIC-09, FR-S5-01 đến 23, FR-S6-07 đến 17, FR-S6-20, FR-S6-21.
 
-Đợt có 30 TSK, tổng 77 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 7 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 63 mục; tỷ lệ phủ 100,0 %.
+Đợt có 30 TSK, tổng 77 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 7 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 65 mục; tỷ lệ phủ 100,0 %.
 
 ## 2. Cách tiếp cận
 
@@ -404,7 +404,7 @@ Thứ tự là một sắp xếp tô-pô của đồ thị phụ thuộc. Cột 
 |---|---|
 | Lớp, mốc, thành phần | Backend; M3.3. Giao TSK cho tác tử code, kiểm tra và nhận; CMP-25 Gói giai đoạn 5 |
 | FR | FR-S5-05, FR-S5-06, FR-S5-12, FR-S5-15 |
-| Mục thiết kế phải hiện thực | Không có mục thiết kế riêng (việc khung, công cụ, kiểm thử) |
+| Mục thiết kế phải hiện thực | Thực thể: `TaskReview`, `TaskFlag` |
 | Phụ thuộc | TSK-127, TSK-128 |
 | Căn cứ thiết kế | Mục 5.5, 5.6 của DDD-05 |
 | Điều kiện hoàn thành | Nhận khi mọi loại Chặn `pass` trên đúng commit đầu nhánh, gộp bằng `git.mergeTask` với thông điệp `<TSK>: merge` và dòng `Refs` gom lại; xung đột thì hủy gộp và ERR-S5-04; trả lại không lý do là ERR-S5-03; `getCodeTrace` liệt kê TSK, tệp, test của mỗi FR từ lịch sử git. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. |
@@ -634,11 +634,11 @@ Thứ tự là một sắp xếp tô-pô của đồ thị phụ thuộc. Cột 
 
 ## 6. Bảng phủ thiết kế
 
-Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 63 mục, được phủ 63 mục, tỷ lệ phủ 100,0 %.
+Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 65 mục, được phủ 65 mục, tỷ lệ phủ 100,0 %.
 
 | Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại | Có TSK ở đợt sau |
 |---|---|---|---|---|---|
-| Thực thể | 20 | 16 | 4 | 0 | 0 |
+| Thực thể | 22 | 18 | 4 | 0 | 0 |
 | Điểm cuối | 30 | 30 | 0 | 0 | 0 |
 | Màn hình | 10 | 10 | 0 | 0 | 0 |
 | Tích hợp | 3 | 3 | 0 | 0 | 0 |
@@ -657,6 +657,8 @@ Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 63 mụ
 | Thực thể | `StepResult` (Kết quả một bước) | TSK-134 |  |
 | Thực thể | `Task` (TSK) | TSK-119 |  |
 | Thực thể | `TaskCheckResult` (Kết quả kiểm tra của TSK) | TSK-119 |  |
+| Thực thể | `TaskFlag` (Điểm gắn cờ của review TSK) | TSK-129 |  |
+| Thực thể | `TaskReview` (Kết quả review của TSK) | TSK-129 |  |
 | Thực thể | `TaskStep` (Bước thực hiện) | TSK-119 |  |
 | Thực thể | `TcResult` (Kết quả TC) | TSK-134 |  |
 | Thực thể | `TestRun` (Đợt chạy SIT) | TSK-134 |  |

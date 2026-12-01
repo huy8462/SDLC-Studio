@@ -62,17 +62,26 @@ import {
   reviseScreen,
 } from '@sdlc-studio/stage-s4';
 import {
+  acceptTask,
   approveWorkPlan,
+  assignTask,
   cancelPlanRevision,
   checkDesignDrift,
+  CODE_AGENT,
+  confirmTaskReview,
+  getCodeTrace,
+  getTask,
   getToolConfig,
   getWorkPlan,
   listTasks,
   listWorkPlans,
   openPlanRevision,
   putToolConfig,
+  returnTask,
+  runTaskChecks,
   saveTasks,
   saveWorkPlan,
+  TASK_REVIEW_AGENT,
   testToolConfig,
 } from '@sdlc-studio/stage-s5';
 import {
@@ -84,7 +93,7 @@ import {
 
 import { projectAndActor } from '../actor.js';
 import { maybeJob } from '../jobs.js';
-import type { Outcome, RouteTable } from '../app.js';
+import type { Call, Outcome, RouteTable } from '../app.js';
 import { gateEngine } from '../gate-engine.js';
 import { uploadedFile } from '../multipart.js';
 import { agentDeps } from './runs.js';
@@ -472,6 +481,24 @@ export const s6Routes: RouteTable = {
 const queryText = (v: unknown): string | undefined =>
   typeof v === 'string' && v !== '' ? v : undefined;
 
+/** Loại việc nền chạy kiểm tra của một TSK (mỗi TSK một việc). */
+const taskChecksJob = (tsk: string) => `s5.task-checks:${tsk}`;
+
+/**
+ * Lần chạy đang làm trên TSK: tác tử `code`, tác tử review của TSK hoặc việc nền chạy kiểm tra
+ * (ERR-AIC-06 cho chạy kiểm tra và nhận TSK).
+ */
+const taskBusy =
+  (call: Pick<Call, 'deps'>, projectCode: string, jobs = true) =>
+  (tsk: string): string | undefined => {
+    const m = call.deps.agents.manager;
+    return (
+      m.activeTarget(projectCode, CODE_AGENT, tsk) ??
+      m.activeTarget(projectCode, TASK_REVIEW_AGENT, tsk) ??
+      (jobs ? m.activeJob(projectCode, taskChecksJob(tsk)) : undefined)
+    );
+  };
+
 /** Điểm cuối giai đoạn 5 (mục 6 của DDD-05). */
 export const s5Routes: RouteTable = {
   getToolConfig: async (call) => {
@@ -586,6 +613,100 @@ export const s5Routes: RouteTable = {
         ...(status ? { status } : {}),
       }),
     );
+  },
+
+  // TSK: giao, kiểm tra, nhận, trả lại, truy vết (TSK-131; mục 5.3 đến 5.6 của DDD-05).
+  getTask: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await getTask(p.value.opened, p.value.actor, call.params['tsk'] ?? ''));
+  },
+
+  assignTask: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    const started = await assignTask(
+      call.ctx,
+      opened,
+      await agentDeps(call),
+      actor,
+      call.params['tsk'] ?? '',
+    );
+    return started.ok ? ok({ status: 201, body: started.value.run }) : started;
+  },
+
+  runTaskChecks: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    const tsk = call.params['tsk'] ?? '';
+    // Việc nền của chính lần gọi này không tính là bận; hai lần chạy cùng TSK do `maybeJob` chặn.
+    const busy = taskBusy(call, opened.project.value.code, false);
+    // Tám loại kiểm tra (kể cả `npm ci` lần đầu) mất nhiều phút: chạy nền khi trình duyệt yêu cầu.
+    return maybeJob(
+      call,
+      { projectCode: opened.project.value.code, stage: 5, type: taskChecksJob(tsk) },
+      async (_progress, signal) => {
+        const results = await runTaskChecks(call.ctx, opened, actor, tsk, {
+          busy,
+          ...(signal ? { signal } : {}),
+        });
+        return results.ok ? ok({ body: { results: results.value } }) : results;
+      },
+    );
+  },
+
+  acceptTask: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    return reply(
+      await acceptTask(call.ctx, opened, actor, call.params['tsk'] ?? '', {
+        busy: taskBusy(call, opened.project.value.code),
+      }),
+      201,
+    );
+  },
+
+  returnTask: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await returnTask(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['tsk'] ?? '',
+        call.body['reason'],
+      ),
+      201,
+    );
+  },
+
+  confirmTaskReview: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await confirmTaskReview(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['tsk'] ?? '',
+        call.ctx.clock,
+      ),
+      201,
+    );
+  },
+
+  getCodeTrace: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const raw: unknown = call.query['phase'];
+    const phase =
+      raw === undefined || raw === '' ? p.value.opened.project.value.currentPhase : Number(raw);
+    if (!Number.isInteger(phase) || phase < 0) return err('SYS-02', { phase: String(raw) });
+    return reply(await getCodeTrace(call.ctx, p.value.opened, p.value.actor, phase));
   },
 
   saveTasks: async (call) => {

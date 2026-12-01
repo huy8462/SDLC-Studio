@@ -21,3 +21,4 @@ export * from './accept.js';
 export * from './code-trace.js';
 export * from './checks.js';
 export * from './pack.js';
+export * from './task-view.js';

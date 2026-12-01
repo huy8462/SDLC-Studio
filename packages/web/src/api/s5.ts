@@ -11,7 +11,7 @@ import {
 } from '@tanstack/react-query';
 
 import type { ApiError, Body, Ok, Schemas } from './client.js';
-import { useApi } from './endpoints.js';
+import { runEventsUrl, useApi, type AgentRun } from './endpoints.js';
 
 export type WorkPlan = Schemas['WorkPlan'];
 export type Task = Schemas['Task'];
@@ -204,6 +204,123 @@ export function useCancelRevision(
     mutationFn: () =>
       api.call('cancelPlanRevision', `${s5Path(id)}/plans/${enc(batch)}/revisions/current`, {
         method: 'DELETE',
+      }),
+    onSuccess: refresh,
+  });
+}
+
+// ---------------------------------------------------------------- TSK (TSK-131; SCR-54, SCR-55)
+
+export type TaskCheckResult = Schemas['TaskCheckResult'];
+export type TaskReview = Schemas['TaskReview'];
+export type TaskView = Ok<'getTask'>;
+
+/** Dòng truy vết FR tới mã nguồn (`getCodeTrace`; lược đồ chỉ ghi `list:object`). */
+export interface CodeTraceRow {
+  readonly fr: string;
+  readonly tasks: readonly { readonly code: string; readonly status: TaskStatus }[];
+  readonly files: readonly string[];
+  readonly tests: readonly string[];
+  readonly accepted: boolean;
+}
+
+const taskKey = (id: string, tsk: string) => ['project', id, 's5', 'task', tsk] as const;
+
+export function useTask(id: string, tsk: string): UseQueryResult<TaskView, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: taskKey(id, tsk),
+    queryFn: ({ signal }) => api.call('getTask', `${s5Path(id)}/tasks/${enc(tsk)}`, { signal }),
+  });
+}
+
+export function useCodeTrace(
+  id: string,
+  phase: number | undefined,
+): UseQueryResult<CodeTraceRow[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: ['project', id, 's5', 'trace', phase ?? 'current'] as const,
+    queryFn: async ({ signal }) => {
+      const r = await api.call('getCodeTrace', `${s5Path(id)}/trace`, {
+        signal,
+        ...(phase === undefined ? {} : { query: { phase } }),
+      });
+      return r.rows as unknown as CodeTraceRow[];
+    },
+  });
+}
+
+/** Giao TSK cho tác tử code; trả lần chạy (theo dõi trên luồng sự kiện của lần chạy). */
+export function useAssignTask(
+  id: string,
+  tsk: string,
+): UseMutationResult<AgentRun, ApiError, void> {
+  const api = useApi();
+  const refresh = useRefresh(id);
+  return useMutation({
+    mutationFn: () =>
+      api.call('assignTask', `${s5Path(id)}/tasks/${enc(tsk)}/assign`, { method: 'POST' }),
+    onSuccess: refresh,
+  });
+}
+
+/** Chạy 8 loại kiểm tra của TSK (việc nền, có thể mất nhiều phút). */
+export function useRunTaskChecks(
+  id: string,
+  tsk: string,
+  onProgress?: (message: string) => void,
+): UseMutationResult<TaskCheckResult[], ApiError, void> {
+  const api = useApi();
+  const refresh = useRefresh(id);
+  return useMutation({
+    mutationFn: async () =>
+      (
+        await api.call('runTaskChecks', `${s5Path(id)}/tasks/${enc(tsk)}/checks`, {
+          method: 'POST',
+          job: {
+            events: (runId) => runEventsUrl(id, runId),
+            ...(onProgress ? { onProgress } : {}),
+          },
+        })
+      ).results,
+    onSuccess: refresh,
+  });
+}
+
+export function useAcceptTask(id: string, tsk: string): UseMutationResult<Task, ApiError, void> {
+  const api = useApi();
+  const refresh = useRefresh(id);
+  return useMutation({
+    mutationFn: () =>
+      api.call('acceptTask', `${s5Path(id)}/tasks/${enc(tsk)}/accept`, { method: 'POST' }),
+    onSuccess: refresh,
+  });
+}
+
+export function useReturnTask(id: string, tsk: string): UseMutationResult<Task, ApiError, string> {
+  const api = useApi();
+  const refresh = useRefresh(id);
+  return useMutation({
+    mutationFn: (reason) =>
+      api.call('returnTask', `${s5Path(id)}/tasks/${enc(tsk)}/return`, {
+        method: 'POST',
+        body: { reason },
+      }),
+    onSuccess: refresh,
+  });
+}
+
+export function useConfirmTaskReview(
+  id: string,
+  tsk: string,
+): UseMutationResult<Task, ApiError, void> {
+  const api = useApi();
+  const refresh = useRefresh(id);
+  return useMutation({
+    mutationFn: () =>
+      api.call('confirmTaskReview', `${s5Path(id)}/tasks/${enc(tsk)}/confirm-review`, {
+        method: 'POST',
       }),
     onSuccess: refresh,
   });
