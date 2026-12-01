@@ -74,7 +74,8 @@ describe('điểm cuối kết nối Claude (TSK-026)', () => {
       models: ['claude-haiku-5-5'],
       prices: [{ model: 'claude-haiku-5-5', inputPerMTok: '1', outputPerMTok: '5.25' }],
     });
-    expect(spawn.calls[0]?.env['ANTHROPIC_API_KEY']).toBe(KEY);
+    expect(spawn.calls[0]?.secret).toBe(KEY);
+    expect(spawn.calls[0]?.env).not.toHaveProperty('ANTHROPIC_API_KEY');
     expect(await store.get('sdlc-studio/claude/api-key')).toEqual({ ok: true, value: KEY });
 
     const got = await send('getConnection', 'GET', URL, undefined, 200);

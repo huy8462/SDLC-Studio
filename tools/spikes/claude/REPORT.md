@@ -107,3 +107,22 @@ Hệ quả cho CMP-07: mọi đường dẫn truyền cho `claude` (cwd, `--add-
 
 - Tình huống api-key: chờ chủ sản phẩm đặt biến người dùng `ANTHROPIC_API_KEY` trên máy rồi chạy `node claude/run-session.mjs api-key`.
 - Hai tệp `session-write-file.jsonl` và `session-stopped.jsonl` được chép lại từ báo cáo của lượt chạy: chữ ký của khối thinking thay bằng `<SIGNATURE>`, bài văn trong lời gọi Write của `session-stopped.jsonl` bị cắt (`<TRUNCATED 1385>`). Mọi dòng và trường khác giữ nguyên.
+
+## 8. Khóa API và lệnh con của tác tử (TSK-112, Pha 3)
+
+Cờ bảo mật 1 của review cổng 3 (Pha 2): khóa API truyền cho `claude` qua `ANTHROPIC_API_KEY`, nên lệnh mà tác tử chạy bằng công cụ Bash (tiến trình con) đọc được khóa bằng `env`.
+
+Phép thử: `node tools/spikes/claude/apikey-env.mjs --claude <đường dẫn claude>`. Tập lệnh dựng máy chủ Messages API giả trên 127.0.0.1 (`ANTHROPIC_BASE_URL`), không cần khóa thật và không gọi Anthropic: lần gọi đầu "mô hình" yêu cầu Bash chạy lệnh in môi trường (trên Linux thêm đọc ống số 3 và môi trường của các tiến trình tổ tiên), lần sau kết thúc. Khóa là một chuỗi canh ngẫu nhiên; máy chủ giả ghi lại khóa nhận được ở tiêu đề `x-api-key`.
+
+Kết quả trên máy đám mây (Linux, Claude Code 2.1.333, 02/12/2026):
+
+| Cách đưa khóa | Phiên chạy | Khóa tới API | Lệnh con thấy khóa |
+|---|---|---|---|
+| `ANTHROPIC_API_KEY` (Pha 0 đến Pha 2) | Có | Có | **Có** |
+| Thêm `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1` | Không: Claude Code đòi `bubblewrap` trên Linux | | |
+| `apiKeyHelper` trong `--settings` (tệp khóa tạm quyền 600) | Có | Có | Không thấy trong môi trường, nhưng tệp khóa tạm và lệnh helper vẫn đọc được bằng shell |
+| `CLAUDE_CODE_API_KEY_FILE_DESCRIPTOR=3`, khóa ghi vào ống số 3 | Có | Có | **Không**: môi trường không có khóa lẫn tên biến, ống số 3 không còn ở lệnh con |
+
+Chọn cách cuối: khóa không bao giờ nằm trong biến môi trường hay trên đĩa. Mã: `ClaudeCommand.secret` (`packages/core/claude/guard.ts`), `childEnv` (`session.ts`); test tạo tiến trình thật ở `session.test.ts`.
+
+Rủi ro còn lại: tác tử có shell chạy cùng tài khoản hệ điều hành với `claude`, nên về lý thuyết vẫn có thể đọc bộ nhớ của tiến trình `claude`; biện pháp bổ sung là danh sách lệnh shell được phép của tác tử code (TSK-113). Trên Windows chưa thử (`claude.cmd` chạy qua `cmd.exe`): chạy lại tập lệnh này trong buổi test Windows cuối Pha 3; nếu ống số 3 không qua được `cmd.exe` thì dùng `apiKeyHelper` cho Windows và ghi vào CR gộp của pha.

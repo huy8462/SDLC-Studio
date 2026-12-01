@@ -39,10 +39,16 @@ export const ENV_ALLOWLIST: readonly string[] = [
   'CLAUDE_CONFIG_DIR',
 ];
 
+/** Biến báo Claude Code đọc khóa API từ ống số 3 (phép thử TSK-112). */
+export const API_KEY_FD_VAR = 'CLAUDE_CODE_API_KEY_FILE_DESCRIPTOR';
+export const API_KEY_FD = '3';
+
 /**
  * Biến môi trường của tiến trình con: chỉ các biến trong danh sách cho phép (biến proxy nhận cả
- * chữ thường), cộng `ANTHROPIC_API_KEY` khi dùng khóa API. Trên Windows tên biến không phân biệt
- * hoa thường.
+ * chữ thường). Khi dùng khóa API, khóa không nằm trong biến môi trường mà đi qua ống số 3
+ * (`ClaudeCommand.secret`); môi trường chỉ có `CLAUDE_CODE_API_KEY_FILE_DESCRIPTOR=3`. Claude Code
+ * đọc ống một lần và không truyền biến này cho lệnh con, nên lệnh do tác tử chạy không thấy khóa
+ * (TSK-112, cờ bảo mật 1 của review cổng 3). Trên Windows tên biến không phân biệt hoa thường.
  */
 export function childEnv(
   source: NodeJS.ProcessEnv,
@@ -60,7 +66,7 @@ export function childEnv(
     const allowed = platform === 'win32' || proxy ? wanted.has(lower) : ENV_ALLOWLIST.includes(key);
     if (allowed) out[key] = value;
   }
-  if (apiKey !== undefined) out['ANTHROPIC_API_KEY'] = apiKey;
+  if (apiKey !== undefined) out[API_KEY_FD_VAR] = API_KEY_FD;
   return out;
 }
 
@@ -186,7 +192,13 @@ export async function runSession(
         projectCode: request.projectCode,
         stage: request.stage,
         ...(request.runId !== undefined ? { runId: request.runId } : {}),
-        command: { args, cwd: paths.value.cwd, env, input: request.prompt },
+        command: {
+          args,
+          cwd: paths.value.cwd,
+          env,
+          input: request.prompt,
+          ...(key.value !== undefined ? { secret: key.value } : {}),
+        },
       },
       deps,
     );

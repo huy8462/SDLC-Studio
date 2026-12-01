@@ -245,9 +245,11 @@ describe('lệnh và biến môi trường của tiến trình con (mục 5.7 c�
       LANG: 'vi_VN.UTF-8',
       https_proxy: 'http://p',
     });
-    expect(childEnv(source, 'sk-ant-moi-0000000000000', 'linux')['ANTHROPIC_API_KEY']).toBe(
-      'sk-ant-moi-0000000000000',
-    );
+    // TSK-112: khóa không vào biến môi trường; chỉ có biến báo đọc khóa từ ống số 3.
+    const keyed = childEnv(source, 'sk-ant-moi-0000000000000', 'linux');
+    expect(keyed).not.toHaveProperty('ANTHROPIC_API_KEY');
+    expect(keyed['CLAUDE_CODE_API_KEY_FILE_DESCRIPTOR']).toBe('3');
+    expect(JSON.stringify(keyed)).not.toContain('sk-ant-moi');
     expect(
       childEnv(
         { Path: 'C:\\x', SystemRoot: 'C:\\Windows', UserProfile: 'C:\\u' },
@@ -275,7 +277,8 @@ describe('lệnh và biến môi trường của tiến trình con (mục 5.7 c�
     await store.set('sdlc-studio/claude/api-key', 'sk-ant-api03-ABCDEFGHIJKLMNOPWXYZ');
     const r = await runSession(keyed, request(), deps(spawn, { secretStore: store }));
     expect(r.ok && r.value.usage.source).toBe('api_tokens');
-    expect(spawn.calls[0]?.env['ANTHROPIC_API_KEY']).toBe('sk-ant-api03-ABCDEFGHIJKLMNOPWXYZ');
+    expect(spawn.calls[0]?.secret).toBe('sk-ant-api03-ABCDEFGHIJKLMNOPWXYZ');
+    expect(JSON.stringify(spawn.calls[0]?.env)).not.toContain('ABCDEFGH');
     const calls = await readModelCalls(log);
     expect(calls.ok && calls.value[0]?.mode).toBe('api_key');
     expect(await readFile(log, 'utf8')).not.toContain('ABCDEFGH');
