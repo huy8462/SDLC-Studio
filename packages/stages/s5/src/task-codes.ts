@@ -1,8 +1,8 @@
 /**
  * Bộ chuyển nạp mã TSK vào chỉ mục truy vết (mục 5.3 của DDD-00; mục 3.2 của DDD-05; CR-007).
  *
- * Mỗi tệp `.sdlc/stages/S5/tasks/TSK-*.yaml` khai báo một mã TSK. Trường `frCodes` và `cmp` thành
- * tham chiếu từ mã TSK tới FR, CMP; chỉ mục lập liên kết từ các tham chiếu này như với tham chiếu
+ * Mỗi tệp `.sdlc/stages/S5/tasks/TSK-*.yaml` khai báo một mã TSK. Trường `frCodes`, `defCodes` và
+ * `cmp` thành tham chiếu từ mã TSK tới FR, DEF, CMP (TSK-119); chỉ mục lập liên kết từ các tham chiếu này như với tham chiếu
  * trong vùng khai báo của tệp Markdown. Vị trí khai báo là tệp YAML và dòng của khóa tương ứng.
  */
 import { listFiles, readBlobs } from '@sdlc-studio/core/git';
@@ -39,6 +39,10 @@ export function taskCodes(path: string, text: string): Result<LoadedCodes> {
   if (!Array.isArray(frCodes) || frCodes.some((c) => typeof c !== 'string')) {
     return bad('trường `frCodes` phải là danh sách mã');
   }
+  const defCodes = task['defCodes'] ?? [];
+  if (!Array.isArray(defCodes) || defCodes.some((c) => typeof c !== 'string')) {
+    return bad('trường `defCodes` phải là danh sách mã');
+  }
   const cmp = task['cmp'];
   if (cmp !== undefined && cmp !== null && typeof cmp !== 'string') {
     return bad('trường `cmp` phải là một mã CMP');
@@ -61,6 +65,10 @@ export function taskCodes(path: string, text: string): Result<LoadedCodes> {
   const listStart = lineOf(lines, /^frCodes:/);
   for (const fr of frCodes as string[]) {
     ref(fr, lineOf(lines, new RegExp(`^\\s*-\\s*['"]?${escape(fr)}['"]?\\s*$`), listStart));
+  }
+  const defStart = lineOf(lines, /^defCodes:/);
+  for (const def of defCodes as string[]) {
+    ref(def, lineOf(lines, new RegExp(`^\\s*-\\s*['"]?${escape(def)}['"]?\\s*$`), defStart));
   }
   return ok({ codes: [entry], refs });
 }
