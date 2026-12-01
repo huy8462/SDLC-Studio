@@ -32,13 +32,14 @@ export interface JobInfo {
 }
 
 /**
- * Chạy `work` như việc nền nếu yêu cầu muốn, ngược lại chạy đồng bộ. Một việc cùng loại đang chạy
+ * Chạy `work` như việc nền nếu yêu cầu muốn, ngược lại chạy đồng bộ. Việc nền nhận `signal` của lần
+ * chạy (nút Dừng, `stopRun`). Một việc cùng loại đang chạy
  * trên dự án thì ERR-AIC-06 kèm `runId` của việc đó.
  */
 export async function maybeJob(
   call: Pick<Call, 'request' | 'deps' | 'lang'>,
   info: JobInfo,
-  work: (progress: (message: string) => void) => Promise<Result<Outcome>>,
+  work: (progress: (message: string) => void, signal?: AbortSignal) => Promise<Result<Outcome>>,
 ): Promise<Result<Outcome>> {
   if (!wantsAsync(call)) return work(() => {});
   const manager = call.deps.agents.manager;
@@ -61,11 +62,11 @@ export async function maybeJob(
 async function runJob(
   handle: RunHandle,
   lang: Call['lang'],
-  work: (progress: (message: string) => void) => Promise<Result<Outcome>>,
+  work: (progress: (message: string) => void, signal?: AbortSignal) => Promise<Result<Outcome>>,
 ): Promise<void> {
   let result: JobResult;
   try {
-    const r = await work((message) => handle.emit('step', message));
+    const r = await work((message) => handle.emit('step', message), handle.signal);
     result = r.ok
       ? { status: r.value.status ?? 200, body: bodyOf(r.value) }
       : { status: httpStatusOf(r.error.code), error: errorBody(r.error, lang) };

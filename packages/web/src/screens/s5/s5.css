@@ -1,0 +1,13 @@
+/* Kiểu riêng của SCR-56 (TSK-120). Màu, cỡ chữ, khoảng cách chỉ dùng biến của bộ quy chuẩn (BR-S4-04). */
+
+pre.tool-output {
+  max-height: 16rem;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+ul.findings {
+  margin: 0;
+  padding-left: var(--spacing-lg);
+  font-size: var(--font-size-sm);
+}

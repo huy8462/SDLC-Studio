@@ -55,7 +55,7 @@ const value = <T>(r: { ok: true; value: T } | { ok: false }) => (r.ok ? r.value 
 describe('dữ liệu nguồn của bộ DDD (TSK-092)', () => {
   it('đọc được hai tệp _data của repo', () => {
     expect(entities).toHaveLength(109);
-    expect(endpoints).toHaveLength(175);
+    expect(endpoints).toHaveLength(176);
     expect(entities[0]).toMatchObject({ name: 'InstallConfig', doc: 'DDD-00', cmp: 'CMP-13' });
     expect(endpoints[1]).toMatchObject({ operation: 'exchangeToken', errors: 'ERR-PRJ-05' });
     expect(endpoints[1]?.scr).toBeUndefined();

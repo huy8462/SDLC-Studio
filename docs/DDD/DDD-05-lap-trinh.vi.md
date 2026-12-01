@@ -204,12 +204,14 @@ Nơi lưu: `.sdlc/project/tools.yaml`. Thành phần quản lý: CMP-25. Dùng c
 | Thuộc tính | Kiểu | Bắt buộc | Ràng buộc | Mô tả |
 |---|---|---|---|---|
 | `checkType` | string | M | Như TaskCheckResult.checkType, hoặc load_test, active_scan | Loại kiểm tra |
+| `tool` | string | O | Mặc định tên tệp của tham số đầu của lệnh | Tên công cụ |
 | `command` | list:string | M | Danh sách tham số, không qua trình thông dịch lệnh | Lệnh chạy |
 | `cwd` | path | M | Tương đối so với gốc repo | Thư mục chạy |
 | `timeoutSeconds` | integer | M | 1..86.400 | Thời gian chờ |
-| `resultMode` | enum[exit_code, sarif, json_map] | M |  | Cách đọc kết quả |
-| `reportPath` | path | O | Bắt buộc khi resultMode khác exit_code | Tệp báo cáo |
-| `highLevel` | string | O | Mặc định error | Mức được coi là "cao" |
+| `resultMode` | enum[exit_code, sarif, junit, json_map] | M |  | Cách đọc kết quả |
+| `reportPath` | path | O | Bắt buộc khi resultMode khác exit_code và lệnh không có {report} (báo cáo ở thư mục tạm) | Tệp báo cáo |
+| `highLevel` | enum[note, warning, error] | O | Mặc định error; bắt buộc với sast, secrets, dependencies | Mức được coi là "cao" |
+| `jsonPath` | string | O | Với json_map; khóa cách nhau bằng dấu chấm, trống thì gốc là mảng | Vị trí mảng khác biệt |
 <!-- GEN:ENTITIES:END -->
 
 "Thay đổi mã" của SRS-05 không lưu thành tệp: nó được đọc từ lịch sử git của nhánh chính (commit, tệp đã đổi, mã ghi ở thông điệp và trong tệp test) qua hàm `codeChanges(task)`.
@@ -378,8 +380,9 @@ Dấu cần rà lại được gắn ở hai thời điểm:
 | `POST /projects/{projectId}/s5/tasks/{tsk}/return` | `returnTask` | Trả lại TSK kèm lý do | SCR-54 | FR-S5-15 | CMP-25 | `{reason:text!}` | `Task` | ERR-S5-03 |
 | `POST /projects/{projectId}/s5/tasks/{tsk}/confirm-review` | `confirmTaskReview` | Xác nhận đã rà TSK mang dấu cần rà lại | SCR-54 | FR-S5-22 | CMP-25 |  | `Task` |  |
 | `GET /projects/{projectId}/s5/trace` | `getCodeTrace` | Mỗi FR: các TSK, tệp mã nguồn, unit test | SCR-55 | FR-S5-12 | CMP-25 | `{phase:integer}` | `{rows:list:object!}` |  |
-| `GET /projects/{projectId}/s5/tools` | `getToolConfig` | Cấu hình công cụ kiểm tra | SCR-56 | FR-S5-10 | CMP-25 |  | `ToolConfig[]` |  |
-| `PUT /projects/{projectId}/s5/tools` | `saveToolConfig` | Lưu cấu hình công cụ kiểm tra | SCR-56 | FR-S5-10 | CMP-25 | `{tools:list:ToolConfig!}` | `{tools:list:ToolConfig!}` | ERR-S5-05 |
+| `GET /projects/{projectId}/s5/tools` | `getToolConfig` | Cấu hình công cụ kiểm tra | SCR-56 | FR-S5-10 | CMP-25 |  | `{tools:list:ToolConfig!, isDefault:boolean!, missingBlocking:list:string!}` |  |
+| `PUT /projects/{projectId}/s5/tools` | `saveToolConfig` | Lưu cấu hình công cụ kiểm tra | SCR-56 | FR-S5-10 | CMP-25 | `{tools:list:ToolConfig!}` | `{tools:list:ToolConfig!, missingBlocking:list:string!}` |  |
+| `POST /projects/{projectId}/s5/tools/test` | `testToolConfig` | Chạy thử một cấu hình công cụ kiểm tra | SCR-56 | FR-S5-10 | CMP-25 | `{tool:ToolConfig!}` | `{tool:string!, outcome:enum[pass, fail, not_run]!, exitCode:integer, findings:list:ToolFinding!, durationMs:integer!, reason:string, output:text!, via:enum[direct, node, cmd]}` | ERR-AIC-06 |
 <!-- GEN:ENDPOINTS:END -->
 
 ## 7. Sơ đồ tuần tự

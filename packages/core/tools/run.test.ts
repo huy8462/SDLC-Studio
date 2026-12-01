@@ -210,5 +210,10 @@ describe('tools.run (API-09; TSK-118)', () => {
       'tools:\n  - checkType: lint\n    command: [eslint]\n    cwd: .\n    timeoutSeconds: 60\n    resultMode: sarif\n',
     );
     expect(noReport.ok || noReport.error.params['path']).toBe('/tools/0/reportPath');
+    // `{report}` trong lệnh: báo cáo ghi vào thư mục tạm, không cần reportPath.
+    const temp = parseToolsFile(
+      'tools:\n  - checkType: unit_test\n    command: [vitest, run, --reporter=junit, "--outputFile={report}"]\n    cwd: .\n    timeoutSeconds: 60\n    resultMode: junit\n',
+    );
+    expect(temp.ok).toBe(true);
   });
 });

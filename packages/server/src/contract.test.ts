@@ -14,7 +14,7 @@ const spec = loadSpec() as {
 describe('hợp đồng API', () => {
   it('mọi operationId đã đăng ký có trong openapi.yaml', () => {
     const all = operationIds(spec);
-    expect(all).toHaveLength(175);
+    expect(all).toHaveLength(176);
     const missing = Object.keys(ROUTES).filter((id) => !all.includes(id));
     expect(missing).toEqual([]);
 

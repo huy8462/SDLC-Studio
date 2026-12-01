@@ -61,6 +61,7 @@ import {
   resolveComment,
   reviseScreen,
 } from '@sdlc-studio/stage-s4';
+import { getToolConfig, putToolConfig, testToolConfig } from '@sdlc-studio/stage-s5';
 import {
   approveTcSet,
   editExpectedValue,
@@ -451,6 +452,34 @@ export const s6Routes: RouteTable = {
     const phase = phaseOf(call.query['phase']);
     if (!phase.ok) return phase;
     return reply(await getCoverageMatrix(call.ctx, p.value.opened, p.value.actor, phase.value));
+  },
+};
+
+/** Điểm cuối giai đoạn 5 (mục 6 của DDD-05). */
+export const s5Routes: RouteTable = {
+  getToolConfig: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await getToolConfig(p.value.opened, p.value.actor));
+  },
+
+  saveToolConfig: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await putToolConfig(call.ctx, p.value.opened, p.value.actor, call.body['tools']));
+  },
+
+  testToolConfig: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    // Build, unit test có thể chạy nhiều phút: chạy nền khi trình duyệt yêu cầu (TSK-120).
+    return maybeJob(
+      call,
+      { projectCode: opened.project.value.code, stage: 5, type: 's5.tool-try' },
+      async (_progress, signal) =>
+        reply(await testToolConfig(opened, actor, call.body['tool'], signal ? { signal } : {})),
+    );
   },
 };
 

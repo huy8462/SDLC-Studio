@@ -62,7 +62,8 @@
     "prototype": "Prototype and comments",
     "screenshots": "Screenshot library",
     "a11y": "Accessibility results",
-    "usageReport": "Time and cost report"
+    "usageReport": "Time and cost report",
+    "toolConfig": "Check tool configuration"
   },
   "state": {
     "loading": "Loading data",
@@ -254,6 +255,10 @@
     "ERR-S4-05": {
       "message": "Some out-of-scope changes were discarded",
       "action": "Edit the design system on the design system screen if needed"
+    },
+    "ERR-S5-05": {
+      "message": "The check could not run",
+      "action": "Check the tool configuration on SCR-56"
     }
   },
   "lang": {
@@ -2092,5 +2097,62 @@
     "hoursMinutes": "{{h}} h {{m}} min",
     "emptyTitle": "No agent runs yet",
     "emptyBody": "The report has figures once agents finish runs in the selected date range."
+  },
+  "s5": {
+    "tools": {
+      "title": "Check tool configuration",
+      "sub": "SDLC Studio does not bundle check tools. You declare the project's command for each type; the system runs it and reads the result.",
+      "save": "Save configuration",
+      "saved": "Configuration saved in one commit.",
+      "defaultNote": "The project has no configuration yet. This is the default configuration for Node.js projects (tsc, Vitest, ESLint, Semgrep, Gitleaks, OSV-Scanner); select Save configuration to write it to the repo.",
+      "missingTitle": "Blocking check types not configured: TSKs cannot be accepted until they are",
+      "checkTypes": "Check types",
+      "configured": "Configured",
+      "notConfigured": "Not configured",
+      "command": "Run command",
+      "commandHint": "One argument per line, not passed through a command interpreter. {report}: report file; {ref}: commit to check. No secrets. Leave empty: this type is not configured.",
+      "cwd": "Working folder",
+      "cwdHint": "Relative path inside the repo; . is the repo root.",
+      "timeout": "Timeout",
+      "timeoutHint": "Minutes, from {{min}} to {{max}}.",
+      "resultMode": "Result reading method",
+      "modes": {
+        "exit_code": "By exit code",
+        "sarif": "SARIF report file",
+        "junit": "JUnit report file",
+        "json_map": "Mapped JSON report file"
+      },
+      "reportPath": "Report file",
+      "reportPathHint": "Relative path inside the repo. Leave empty when the command has {report} (report written to a temporary folder).",
+      "highLevel": "Level regarded as \"high\"",
+      "highLevelHint": "Findings at this level or above fail the check. Secret scan: choose note so every finding blocks.",
+      "jsonPath": "Location of the difference array",
+      "jsonPathHint": "Dot-separated keys; leave empty when the root is the array.",
+      "test": "Try it",
+      "exitCode": "exit code",
+      "output": "Tool output",
+      "outcome": {
+        "pass": "Pass",
+        "fail": "Fail",
+        "not_run": "Could not run"
+      },
+      "checks": {
+        "build": "Build",
+        "unit_test": "Unit test",
+        "lint": "Coding standard",
+        "api_contract": "API contract",
+        "migration": "Migration",
+        "sast": "Static code scan",
+        "secrets": "Secret scan",
+        "dependencies": "Dependency scan"
+      },
+      "errors": {
+        "tooLong": "The command is longer than {{max}} characters",
+        "cwd": "A relative path inside the repo",
+        "minutes": "From {{min}} to {{max}} minutes",
+        "reportPath": "Enter a report file or use {report} in the command",
+        "highLevel": "Choose the level regarded as \"high\""
+      }
+    }
   }
 }

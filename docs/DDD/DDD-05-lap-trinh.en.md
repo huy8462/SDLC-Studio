@@ -10,10 +10,10 @@ translationOf: DDD-05
 sourceHashes:
   "1": 16d412948b732977abae4fd0c245243e5a2ae111e6b3c2bcd2d926c178c69eab
   "2": d11d8d5b8b45414cee64a729b1f9be0b256d5528a2ea569e529bbcdfe653f5cd
-  "3": ca76ee8b159160d48982e740788e38bda6ea867b194513afe69d947812f69ae9
+  "3": 5c95d08f6ef19fad0590a090cfb262b03489078bd328d83f799d1abc744950db
   "4": b443a2ae4f831e8eace7764e7f39aea494ffa0467ddd32082dbaedf6b5340101
   "5": 6f433417752bbfdce1c006c67b5e5abcb15c76e1bcf5e726de00ff0302e4fd9b
-  "6": b57783cf26d5e81daf4542d28b6e5eeeb8fe5c7f5adb7ee832cf1f29f33f3ce7
+  "6": 9e4cae44acf4bff660478aa24ad688f06b71b4e7153f08edbc7b631f9e40e6c6
   "7": 16c9496f07a09d1f5775e790ca5227caa82cecfeed8d0243f6427ceea8816f4a
   "8": 469adb56afbfb63e98495bf62554e76dfa50274a187a515ce9355bb0ed712c07
   "9": 0de615e788c3f34864d28f7f12e55d521d7cd5041e36219c80e8926bdf650f76
@@ -216,12 +216,14 @@ Stored in: `.sdlc/project/tools.yaml`. Managing component: CMP-25. Shared by API
 | Attribute | Type | Required | Constraint | Description |
 |---|---|---|---|---|
 | `checkType` | string | M | Same as TaskCheckResult.checkType, or load_test, active_scan | Check type |
+| `tool` | string | O | Defaults to the file name of the command's first argument | Tool name |
 | `command` | list:string | M | Argument list, not passed through a command interpreter | Run command |
 | `cwd` | path | M | Relative to the repo root | Working folder |
 | `timeoutSeconds` | integer | M | 1..86,400 | Timeout |
-| `resultMode` | enum[exit_code, sarif, json_map] | M |  | Result reading method |
-| `reportPath` | path | O | Required when resultMode is not exit_code | Report file |
-| `highLevel` | string | O | Default error | Level regarded as "high" |
+| `resultMode` | enum[exit_code, sarif, junit, json_map] | M |  | Result reading method |
+| `reportPath` | path | O | Required when resultMode is not exit_code and the command has no {report} (report in a temporary folder) | Report file |
+| `highLevel` | enum[note, warning, error] | O | Default error; required for sast, secrets, dependencies | Level regarded as "high" |
+| `jsonPath` | string | O | For json_map; dot-separated keys, empty means the root is the array | Location of the difference array |
 <!-- GEN:ENTITIES:END -->
 
 The "code change" of SRS-05 is not stored as a file: it is read from the git history of the main branch (commits, changed files, codes recorded in messages and in test files) through the function `codeChanges(task)`.
@@ -390,8 +392,9 @@ The re-review marker is set at two points in time:
 | `POST /projects/{projectId}/s5/tasks/{tsk}/return` | `returnTask` | Return the TSK with a reason | SCR-54 | FR-S5-15 | CMP-25 | `{reason:text!}` | `Task` | ERR-S5-03 |
 | `POST /projects/{projectId}/s5/tasks/{tsk}/confirm-review` | `confirmTaskReview` | Confirm that a TSK carrying the re-review marker has been re-reviewed | SCR-54 | FR-S5-22 | CMP-25 |  | `Task` |  |
 | `GET /projects/{projectId}/s5/trace` | `getCodeTrace` | For each FR: the TSKs, source files, unit tests | SCR-55 | FR-S5-12 | CMP-25 | `{phase:integer}` | `{rows:list:object!}` |  |
-| `GET /projects/{projectId}/s5/tools` | `getToolConfig` | Check tool configuration | SCR-56 | FR-S5-10 | CMP-25 |  | `ToolConfig[]` |  |
-| `PUT /projects/{projectId}/s5/tools` | `saveToolConfig` | Save the check tool configuration | SCR-56 | FR-S5-10 | CMP-25 | `{tools:list:ToolConfig!}` | `{tools:list:ToolConfig!}` | ERR-S5-05 |
+| `GET /projects/{projectId}/s5/tools` | `getToolConfig` | Check tool configuration | SCR-56 | FR-S5-10 | CMP-25 |  | `{tools:list:ToolConfig!, isDefault:boolean!, missingBlocking:list:string!}` |  |
+| `PUT /projects/{projectId}/s5/tools` | `saveToolConfig` | Save the check tool configuration | SCR-56 | FR-S5-10 | CMP-25 | `{tools:list:ToolConfig!}` | `{tools:list:ToolConfig!, missingBlocking:list:string!}` |  |
+| `POST /projects/{projectId}/s5/tools/test` | `testToolConfig` | Try one check tool configuration | SCR-56 | FR-S5-10 | CMP-25 | `{tool:ToolConfig!}` | `{tool:string!, outcome:enum[pass, fail, not_run]!, exitCode:integer, findings:list:ToolFinding!, durationMs:integer!, reason:string, output:text!, via:enum[direct, node, cmd]}` | ERR-AIC-06 |
 <!-- GEN:ENDPOINTS:END -->
 
 ## 7. Sequence diagrams

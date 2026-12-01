@@ -94,6 +94,7 @@ describe('khung trang', () => {
       '/p/SDLC-STUDIO/stage/4/prototype',
       '/p/SDLC-STUDIO/stage/4/screenshots',
       '/p/SDLC-STUDIO/stage/4/a11y',
+      '/p/SDLC-STUDIO/stage/5/tools',
       '/p/SDLC-STUDIO/stage/6/test-plan',
       '/p/SDLC-STUDIO/stage/6/test-cases',
       '/p/SDLC-STUDIO/stage/6/coverage',

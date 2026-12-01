@@ -1855,6 +1855,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{projectId}/s5/tools/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Chạy thử một cấu hình công cụ kiểm tra */
+        post: operations["testToolConfig"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{projectId}/s6/test-cases/approval": {
         parameters: {
             query?: never;
@@ -3968,6 +3985,8 @@ export interface components {
         ToolConfig: {
             /** @description Loại kiểm tra Ràng buộc: Như TaskCheckResult.checkType, hoặc load_test, active_scan */
             checkType: string;
+            /** @description Tên công cụ Ràng buộc: Mặc định tên tệp của tham số đầu của lệnh */
+            tool?: string;
             /** @description Lệnh chạy Ràng buộc: Danh sách tham số, không qua trình thông dịch lệnh */
             command: string[];
             /** @description Thư mục chạy Ràng buộc: Tương đối so với gốc repo */
@@ -3978,11 +3997,16 @@ export interface components {
              * @description Cách đọc kết quả
              * @enum {string}
              */
-            resultMode: "exit_code" | "sarif" | "json_map";
-            /** @description Tệp báo cáo Ràng buộc: Bắt buộc khi resultMode khác exit_code */
+            resultMode: "exit_code" | "sarif" | "junit" | "json_map";
+            /** @description Tệp báo cáo Ràng buộc: Bắt buộc khi resultMode khác exit_code và lệnh không có {report} (báo cáo ở thư mục tạm) */
             reportPath?: string;
-            /** @description Mức được coi là "cao" Ràng buộc: Mặc định error */
-            highLevel?: string;
+            /**
+             * @description Mức được coi là "cao" Ràng buộc: Mặc định error; bắt buộc với sast, secrets, dependencies
+             * @enum {string}
+             */
+            highLevel?: "note" | "warning" | "error";
+            /** @description Vị trí mảng khác biệt Ràng buộc: Với json_map; khóa cách nhau bằng dấu chấm, trống thì gốc là mảng */
+            jsonPath?: string;
         };
         /** Đợt chạy SIT */
         TestRun: {
@@ -8810,7 +8834,11 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ToolConfig"][];
+                    "application/json": {
+                        tools: components["schemas"]["ToolConfig"][];
+                        isDefault: boolean;
+                        missingBlocking: string[];
+                    };
                 };
             };
             400: components["responses"]["BadRequest"];
@@ -8843,14 +8871,69 @@ export interface operations {
                 content: {
                     "application/json": {
                         tools: components["schemas"]["ToolConfig"][];
+                        missingBlocking: string[];
                     };
                 };
             };
             400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
-            /** @description Vi phạm quy tắc nghiệp vụ: ERR-S5-05 */
-            422: {
+        };
+    };
+    testToolConfig: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    tool: components["schemas"]["ToolConfig"];
+                };
+            };
+        };
+        responses: {
+            /** @description Thành công */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        tool: string;
+                        /** @enum {string} */
+                        outcome: "pass" | "fail" | "not_run";
+                        exitCode?: number;
+                        findings: components["schemas"]["ToolFinding"][];
+                        durationMs: number;
+                        reason?: string;
+                        output: string;
+                        /** @enum {string} */
+                        via?: "direct" | "node" | "cmd";
+                    };
+                };
+            };
+            /** @description Đã nhận, chạy nền (yêu cầu có tiêu đề Prefer: respond-async); theo dõi bằng streamRunEvents, sự kiện ended mang kết quả */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Lần chạy nền */
+                        runId: string;
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            /** @description Xung đột: ERR-AIC-06 */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

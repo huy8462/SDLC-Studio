@@ -1,4 +1,6 @@
-/** Gói giai đoạn 5 (CMP-25): bộ nạp mã TSK cho chỉ mục truy vết (CR-007), mô hình và kho dữ liệu (TSK-119). */
+/** Gói giai đoạn 5 (CMP-25): bộ nạp mã TSK cho chỉ mục truy vết (CR-007), mô hình và kho dữ liệu (TSK-119), cấu hình công cụ (TSK-120). */
 export * from './model.js';
 export * from './store.js';
 export * from './task-codes.js';
+export * from './routes.js';
+export * from './tools-config.js';

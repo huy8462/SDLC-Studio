@@ -1,7 +1,7 @@
 /**
  * Bảng đường dẫn của giao diện web theo mục 5.16 của DDD-00. Mốc M0.3 có SCR-01 đến SCR-05 và
  * SCR-19; mốc M0.4 thêm SCR-07, SCR-20 và danh sách tài liệu của giai đoạn (phần đầu của SCR-06); mốc M1.1
- * thêm SCR-08, SCR-13, SCR-14; mốc M1.2 thay danh sách tài liệu bằng SCR-06 đầy đủ và thêm SCR-10, SCR-11, SCR-12, SCR-18; mốc M1.3 thêm SCR-22; mốc M1.4 thêm SCR-09, SCR-21; mốc M1.5 thêm SCR-15, SCR-16, SCR-23; mốc M1.6 thêm màn hình của gói giai đoạn 1 (SCR-25 đến SCR-29) dưới `/p/:projectId/stage/1/`; mốc M1.7 thêm màn hình của gói giai đoạn 2 (SCR-31 đến SCR-37) dưới `/p/:projectId/stage/2/`; mốc M2.2 thêm SCR-39 đến SCR-46 dưới `/p/:projectId/stage/3/`; mốc M2.3 thêm SCR-47 đến SCR-52 dưới `/p/:projectId/stage/4/`; mốc M2.4 thêm SCR-57 đến SCR-59 dưới `/p/:projectId/stage/6/`; đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
+ * thêm SCR-08, SCR-13, SCR-14; mốc M1.2 thay danh sách tài liệu bằng SCR-06 đầy đủ và thêm SCR-10, SCR-11, SCR-12, SCR-18; mốc M1.3 thêm SCR-22; mốc M1.4 thêm SCR-09, SCR-21; mốc M1.5 thêm SCR-15, SCR-16, SCR-23; mốc M1.6 thêm màn hình của gói giai đoạn 1 (SCR-25 đến SCR-29) dưới `/p/:projectId/stage/1/`; mốc M1.7 thêm màn hình của gói giai đoạn 2 (SCR-31 đến SCR-37) dưới `/p/:projectId/stage/2/`; mốc M2.2 thêm SCR-39 đến SCR-46 dưới `/p/:projectId/stage/3/`; mốc M2.3 thêm SCR-47 đến SCR-52 dưới `/p/:projectId/stage/4/`; mốc M2.4 thêm SCR-57 đến SCR-59 dưới `/p/:projectId/stage/6/`; mốc M3.2 thêm SCR-56 dưới `/p/:projectId/stage/5/`; đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
  */
 import { Navigate, type RouteObject } from 'react-router';
 
@@ -29,6 +29,7 @@ import { Threats } from './screens/s3/Threats.js';
 import { A11y } from './screens/s4/A11y.js';
 import { Prototype } from './screens/s4/Prototype.js';
 import { Screenshots } from './screens/s4/Screenshots.js';
+import { ToolConfigScreen } from './screens/s5/ToolConfig.js';
 import { DesignTokens } from './screens/s4/DesignTokens.js';
 import { ScreenFlows } from './screens/s4/ScreenFlows.js';
 import { ScreenList } from './screens/s4/ScreenList.js';
@@ -96,6 +97,7 @@ export const ROUTE_TABLE = [
   { path: '/p/:projectId/stage/4/prototype/:scr?', scr: 'SCR-50', element: <Prototype /> },
   { path: '/p/:projectId/stage/4/screenshots', scr: 'SCR-51', element: <Screenshots /> },
   { path: '/p/:projectId/stage/4/a11y', scr: 'SCR-52', element: <A11y /> },
+  { path: '/p/:projectId/stage/5/tools', scr: 'SCR-56', element: <ToolConfigScreen /> },
   { path: '/p/:projectId/stage/6/test-plan', scr: 'SCR-57', element: <TestPlan /> },
   { path: '/p/:projectId/stage/6/test-cases/:tc?', scr: 'SCR-58', element: <TestCases /> },
   { path: '/p/:projectId/stage/6/coverage', scr: 'SCR-59', element: <Coverage /> },

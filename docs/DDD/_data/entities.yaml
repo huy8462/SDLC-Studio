@@ -2885,6 +2885,11 @@ entities:
     required: true
     constraint: Như TaskCheckResult.checkType, hoặc load_test, active_scan
     description: Loại kiểm tra
+  - name: tool
+    type: string
+    required: false
+    constraint: Mặc định tên tệp của tham số đầu của lệnh
+    description: Tên công cụ
   - name: command
     type: list:string
     required: true
@@ -2901,19 +2906,24 @@ entities:
     constraint: 1..86.400
     description: Thời gian chờ
   - name: resultMode
-    type: enum[exit_code, sarif, json_map]
+    type: enum[exit_code, sarif, junit, json_map]
     required: true
     description: Cách đọc kết quả
   - name: reportPath
     type: path
     required: false
-    constraint: Bắt buộc khi resultMode khác exit_code
+    constraint: Bắt buộc khi resultMode khác exit_code và lệnh không có {report} (báo cáo ở thư mục tạm)
     description: Tệp báo cáo
   - name: highLevel
+    type: enum[note, warning, error]
+    required: false
+    constraint: Mặc định error; bắt buộc với sast, secrets, dependencies
+    description: Mức được coi là "cao"
+  - name: jsonPath
     type: string
     required: false
-    constraint: Mặc định error
-    description: Mức được coi là "cao"
+    constraint: Với json_map; khóa cách nhau bằng dấu chấm, trống thì gốc là mảng
+    description: Vị trí mảng khác biệt
 - name: TestRun
   title: Đợt chạy SIT
   doc: DDD-06

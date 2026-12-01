@@ -1532,7 +1532,7 @@ endpoints:
   scr: SCR-56
   fr: FR-S5-10
   cmp: CMP-25
-  output: ToolConfig[]
+  output: "{tools:list:ToolConfig!, isDefault:boolean!, missingBlocking:list:string!}"
 - doc: DDD-05
   group: Giai đoạn 5
   method: PUT
@@ -1543,8 +1543,20 @@ endpoints:
   fr: FR-S5-10
   cmp: CMP-25
   input: "{tools:list:ToolConfig!}"
-  output: "{tools:list:ToolConfig!}"
-  errors: ERR-S5-05
+  output: "{tools:list:ToolConfig!, missingBlocking:list:string!}"
+- doc: DDD-05
+  group: Giai đoạn 5
+  method: POST
+  path: /projects/{projectId}/s5/tools/test
+  operation: testToolConfig
+  summary: Chạy thử một cấu hình công cụ kiểm tra
+  scr: SCR-56
+  fr: FR-S5-10
+  cmp: CMP-25
+  input: "{tool:ToolConfig!}"
+  output: "{tool:string!, outcome:enum[pass, fail, not_run]!, exitCode:integer, findings:list:ToolFinding!, durationMs:integer!, reason:string, output:text!, via:enum[direct, node, cmd]}"
+  errors: ERR-AIC-06
+  async: true
 - doc: DDD-06
   group: Giai đoạn 6
   method: GET

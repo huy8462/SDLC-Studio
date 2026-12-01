@@ -89,7 +89,8 @@ const TOOL_CONFIG_SCHEMA = {
   },
 } as const;
 
-const validateToolsFile = compileSchema<ToolsFile>({
+/** Lược đồ của `tools.yaml` (`{tools: ToolConfig[]}`); chưa kiểm `toolConfigProblem`. */
+export const validateToolsFile = compileSchema<ToolsFile>({
   type: 'object',
   additionalProperties: false,
   required: ['tools'],
@@ -119,7 +120,7 @@ export function insideRoot(root: string, rel: string): string | undefined {
 
 /**
  * Lỗi nghiệp vụ của một cấu hình ngoài lược đồ: `cwd`, `reportPath` thoát khỏi repo; thiếu
- * `reportPath` khi đọc báo cáo. Đạt thì `undefined`.
+ * `reportPath` (và `{report}` trong lệnh) khi đọc báo cáo. Đạt thì `undefined`.
  */
 export function toolConfigProblem(
   config: ToolConfig,
@@ -131,8 +132,16 @@ export function toolConfigProblem(
     return { field: 'command', reason: 'không chạy Claude Code như một công cụ kiểm tra' };
   if (insideRoot('/repo', config.cwd) === undefined)
     return { field: 'cwd', reason: 'cwd phải là đường dẫn tương đối nằm trong repo' };
-  if (config.resultMode !== 'exit_code' && config.reportPath === undefined)
-    return { field: 'reportPath', reason: `resultMode ${config.resultMode} cần reportPath` };
+  // Lệnh có `{report}` mà không khai báo tệp báo cáo: báo cáo ghi vào thư mục tạm ngoài repo.
+  if (
+    config.resultMode !== 'exit_code' &&
+    config.reportPath === undefined &&
+    !config.command.some((a) => a.includes('{report}'))
+  )
+    return {
+      field: 'reportPath',
+      reason: `resultMode ${config.resultMode} cần reportPath hoặc {report} trong lệnh`,
+    };
   if (config.reportPath !== undefined && insideRoot('/repo', config.reportPath) === undefined)
     return { field: 'reportPath', reason: 'reportPath phải là đường dẫn tương đối nằm trong repo' };
   return undefined;

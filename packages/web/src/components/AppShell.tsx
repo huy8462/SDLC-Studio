@@ -144,6 +144,15 @@ export const S4_PATHS = {
 } as const;
 
 /**
+ * Màn hình của gói giai đoạn 5 và đoạn đường dẫn sau `/stage/5/`: SCR-56 (TSK-120); SCR-53 đến SCR-55
+ * thêm khi làm.
+ */
+export const S5_SCREENS = ['toolConfig'] as const;
+export const S5_PATHS: Readonly<Record<(typeof S5_SCREENS)[number], string>> = {
+  toolConfig: 'tools',
+};
+
+/**
  * Màn hình phần thiết kế test của gói giai đoạn 6 (SCR-57 đến SCR-59, TSK-109) và đoạn đường dẫn sau
  * `/stage/6/`. Phần SIT, UAT (SCR-60 đến SCR-64) thêm ở Pha 3.
  */
@@ -162,6 +171,7 @@ function ProjectNav({ project }: { readonly project: ShellProject }) {
   const stageTwo = location.pathname.startsWith(`${base}/stage/2/`);
   const stageThree = location.pathname.startsWith(`${base}/stage/3/`);
   const stageFour = location.pathname.startsWith(`${base}/stage/4/`);
+  const stageFive = location.pathname.startsWith(`${base}/stage/5/`);
   const stageSix = location.pathname.startsWith(`${base}/stage/6/`);
   return (
     <nav className="nav" aria-label={t('nav.label')}>
@@ -238,6 +248,21 @@ function ProjectNav({ project }: { readonly project: ShellProject }) {
           {S4_SCREENS.map((s) => (
             <li key={s}>
               <NavLink to={`${base}/stage/4/${S4_PATHS[s]}`}>
+                <span>{t(`nav.${s}`)}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <details open={stageFive}>
+        <summary>
+          <span className="n">5</span>
+          <span className="lbl">{t('stage.5')}</span>
+        </summary>
+        <ul>
+          {S5_SCREENS.map((s) => (
+            <li key={s}>
+              <NavLink to={`${base}/stage/5/${S5_PATHS[s]}`}>
                 <span>{t(`nav.${s}`)}</span>
               </NavLink>
             </li>

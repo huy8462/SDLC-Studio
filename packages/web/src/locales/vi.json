@@ -62,7 +62,8 @@
     "prototype": "Prototype và nhận xét",
     "screenshots": "Thư viện ảnh chụp",
     "a11y": "Kết quả khả năng truy cập",
-    "usageReport": "Báo cáo thời gian và chi phí"
+    "usageReport": "Báo cáo thời gian và chi phí",
+    "toolConfig": "Cấu hình công cụ kiểm tra"
   },
   "state": {
     "loading": "Đang tải dữ liệu",
@@ -254,6 +255,10 @@
     "ERR-S4-05": {
       "message": "Một số thay đổi ngoài phạm vi đã bị loại",
       "action": "Sửa bộ quy chuẩn trên màn hình bộ quy chuẩn nếu cần"
+    },
+    "ERR-S5-05": {
+      "message": "Kiểm tra không chạy được",
+      "action": "Kiểm tra cấu hình công cụ trên SCR-56"
     }
   },
   "lang": {
@@ -2092,5 +2097,62 @@
     "hoursMinutes": "{{h}} giờ {{m}} phút",
     "emptyTitle": "Chưa có lần chạy tác tử nào",
     "emptyBody": "Báo cáo có số liệu khi tác tử chạy xong trong khoảng ngày đã chọn."
+  },
+  "s5": {
+    "tools": {
+      "title": "Cấu hình công cụ kiểm tra",
+      "sub": "SDLC Studio không kèm sẵn công cụ kiểm tra. Bạn khai báo lệnh của dự án cho từng loại; hệ thống chạy và đọc kết quả.",
+      "save": "Lưu cấu hình",
+      "saved": "Đã lưu cấu hình trong một commit.",
+      "defaultNote": "Dự án chưa có cấu hình. Đây là cấu hình mặc định cho dự án Node.js (tsc, Vitest, ESLint, Semgrep, Gitleaks, OSV-Scanner); bấm Lưu cấu hình để ghi vào repo.",
+      "missingTitle": "Loại kiểm tra Chặn chưa cấu hình: TSK sẽ không nhận được cho tới khi cấu hình",
+      "checkTypes": "Loại kiểm tra",
+      "configured": "Đã cấu hình",
+      "notConfigured": "Chưa cấu hình",
+      "command": "Lệnh chạy",
+      "commandHint": "Mỗi dòng một tham số, không qua trình thông dịch lệnh. {report}: tệp báo cáo; {ref}: commit cần kiểm. Không chứa thông tin bí mật. Để trống: loại này chưa cấu hình.",
+      "cwd": "Thư mục chạy",
+      "cwdHint": "Đường dẫn tương đối trong repo; . là gốc repo.",
+      "timeout": "Thời gian chờ",
+      "timeoutHint": "Phút, từ {{min}} đến {{max}}.",
+      "resultMode": "Cách đọc kết quả",
+      "modes": {
+        "exit_code": "Theo mã thoát",
+        "sarif": "Tệp báo cáo SARIF",
+        "junit": "Tệp báo cáo JUnit",
+        "json_map": "Tệp báo cáo JSON có ánh xạ"
+      },
+      "reportPath": "Tệp báo cáo",
+      "reportPathHint": "Đường dẫn tương đối trong repo. Để trống khi lệnh có {report} (báo cáo ghi vào thư mục tạm).",
+      "highLevel": "Mức được coi là \"cao\"",
+      "highLevelHint": "Phát hiện ở mức này trở lên làm kiểm tra không đạt. Quét bí mật: chọn note để mọi phát hiện đều chặn.",
+      "jsonPath": "Vị trí mảng khác biệt",
+      "jsonPathHint": "Các khóa cách nhau bằng dấu chấm; để trống khi gốc là mảng.",
+      "test": "Chạy thử",
+      "exitCode": "mã thoát",
+      "output": "Đầu ra của công cụ",
+      "outcome": {
+        "pass": "Đạt",
+        "fail": "Không đạt",
+        "not_run": "Không chạy được"
+      },
+      "checks": {
+        "build": "Build",
+        "unit_test": "Unit test",
+        "lint": "Quy chuẩn mã",
+        "api_contract": "Hợp đồng API",
+        "migration": "Migration",
+        "sast": "Quét mã tĩnh",
+        "secrets": "Quét bí mật",
+        "dependencies": "Quét thư viện phụ thuộc"
+      },
+      "errors": {
+        "tooLong": "Lệnh dài quá {{max}} ký tự",
+        "cwd": "Đường dẫn tương đối nằm trong repo",
+        "minutes": "Từ {{min}} đến {{max}} phút",
+        "reportPath": "Nhập tệp báo cáo hoặc dùng {report} trong lệnh",
+        "highLevel": "Chọn mức được coi là \"cao\""
+      }
+    }
   }
 }

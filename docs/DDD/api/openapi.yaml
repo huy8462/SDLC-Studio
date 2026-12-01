@@ -6179,9 +6179,23 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/ToolConfig"
+                type: object
+                properties:
+                  tools:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ToolConfig"
+                  isDefault:
+                    type: boolean
+                  missingBlocking:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: false
+                required:
+                - tools
+                - isDefault
+                - missingBlocking
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":
@@ -6231,23 +6245,106 @@ paths:
                     type: array
                     items:
                       $ref: "#/components/schemas/ToolConfig"
+                  missingBlocking:
+                    type: array
+                    items:
+                      type: string
                 additionalProperties: false
                 required:
                 - tools
+                - missingBlocking
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
-        "422":
-          description: "Vi phạm quy tắc nghiệp vụ: ERR-S5-05"
+  /api/v1/projects/{projectId}/s5/tools/test:
+    post:
+      operationId: testToolConfig
+      summary: Chạy thử một cấu hình công cụ kiểm tra
+      tags:
+      - Giai đoạn 5
+      x-ddd: DDD-05
+      x-cmp: CMP-25
+      x-scr:
+      - SCR-56
+      x-fr:
+      - FR-S5-10
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tool:
+                  $ref: "#/components/schemas/ToolConfig"
+              additionalProperties: false
+              required:
+              - tool
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tool:
+                    type: string
+                  outcome:
+                    type: string
+                    enum:
+                    - pass
+                    - fail
+                    - not_run
+                  exitCode:
+                    type: integer
+                  findings:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ToolFinding"
+                  durationMs:
+                    type: integer
+                  reason:
+                    type: string
+                  output:
+                    type: string
+                  via:
+                    type: string
+                    enum:
+                    - direct
+                    - node
+                    - cmd
+                additionalProperties: false
+                required:
+                - tool
+                - outcome
+                - findings
+                - durationMs
+                - output
+        "202": *a1
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: "Xung đột: ERR-AIC-06"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
       x-errors:
-      - ERR-S5-05
+      - ERR-AIC-06
   /api/v1/projects/{projectId}/s6/test-cases/approval:
     get:
       operationId: getTestCaseApproval
@@ -11707,6 +11804,9 @@ components:
         checkType:
           type: string
           description: "Loại kiểm tra Ràng buộc: Như TaskCheckResult.checkType, hoặc load_test, active_scan"
+        tool:
+          type: string
+          description: "Tên công cụ Ràng buộc: Mặc định tên tệp của tham số đầu của lệnh"
         command:
           type: array
           items:
@@ -11723,14 +11823,22 @@ components:
           enum:
           - exit_code
           - sarif
+          - junit
           - json_map
           description: Cách đọc kết quả
         reportPath:
           type: string
-          description: "Tệp báo cáo Ràng buộc: Bắt buộc khi resultMode khác exit_code"
+          description: "Tệp báo cáo Ràng buộc: Bắt buộc khi resultMode khác exit_code và lệnh không có {report} (báo cáo ở thư mục tạm)"
         highLevel:
           type: string
-          description: 'Mức được coi là "cao" Ràng buộc: Mặc định error'
+          enum:
+          - note
+          - warning
+          - error
+          description: 'Mức được coi là "cao" Ràng buộc: Mặc định error; bắt buộc với sast, secrets, dependencies'
+        jsonPath:
+          type: string
+          description: "Vị trí mảng khác biệt Ràng buộc: Với json_map; khóa cách nhau bằng dấu chấm, trống thì gốc là mảng"
       required:
       - checkType
       - command
