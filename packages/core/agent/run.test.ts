@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -126,6 +127,28 @@ describe('bộ điều phối tác tử (TSK-054)', () => {
     ]);
     expect(existsSync(join(f.t.repo.root, '.sdlc/hack.yaml'))).toBe(false);
     expect(existsSync(join(f.t.repo.root, 'docs/BRD/x.vi.md'))).toBe(false);
+  });
+
+  it('tác tử tự commit lên nhánh chính qua .git dùng chung: lần chạy lỗi ERR-PRJ-05, nhánh trở về như cũ (TSK-113)', async () => {
+    const f = await fixture();
+    const before = await gitText(f.t.repo.root, ['rev-parse', 'main']);
+    const deps = f.deps((cwd) => {
+      // Tác tử có shell: commit trong cây phụ rồi đẩy nhánh chính tới commit đó.
+      const g = (...a: string[]) =>
+        execFileSync('git', ['-c', 'user.name=x', '-c', 'user.email=x@x', ...a], { cwd });
+      g('commit', '-q', '--allow-empty', '-m', 'giả hồ sơ ký');
+      g('update-ref', 'refs/heads/main', 'HEAD');
+      return { lines: [say('Xong.'), RESULT()] };
+    });
+    const started = await startRun(deps, f.project, actor, { stage: 1, agentType: 'compose' });
+    if (!started.ok) throw new Error(started.error.code);
+    const final = await started.value.done;
+    expect(final).toMatchObject({ outcome: 'error', errorCode: 'ERR-PRJ-05' });
+    const log = await gitText(f.t.repo.root, ['log', '--format=%s', 'main']);
+    expect(log.ok && log.value).not.toContain('giả hồ sơ ký');
+    const after = await gitText(f.t.repo.root, ['rev-parse', 'main~1']);
+    // Nhánh chính chỉ thêm commit agent.start, agent.end của lõi.
+    expect(before.ok && after.ok && after.value).not.toBe('');
   });
 
   it('tác tử soạn thứ hai trên cùng giai đoạn trả ERR-AIC-06 (BR-COR-27); dừng giữa chừng không để tệp dở', async () => {

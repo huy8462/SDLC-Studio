@@ -34,6 +34,7 @@ import type { Repo } from '../git/index.js';
 import { runCost } from './cost.js';
 import {
   definitionFor,
+  unsafeTools,
   sessionPrompt,
   type AgentDefinition,
   type AgentRegistry,
@@ -43,6 +44,7 @@ import { newRunId, type AgentRun, type RunOutcome, type RunUnit } from './model.
 import type { RunHandle, RunManager } from './run.js';
 import { writeRun } from './store.js';
 import { commitUnit, type UnitContext } from './unit.js';
+import { checkRefs, snapshotRefs } from './ref-guard.js';
 
 export interface AgentDeps {
   readonly paths: Pick<InstallPaths, 'config' | 'worktreesDir'>;
@@ -143,6 +145,10 @@ async function preflight(
   if (!allowed.ok) return allowed;
   const def = definitionFor(deps.registry, input.stage, input.agentType);
   if (def === undefined) return err('SYS-02', { agentType: input.agentType, stage: input.stage });
+  const unsafe = unsafeTools(def.allowedTools);
+  if (unsafe.length > 0) {
+    return err('SYS-02', { agentType: input.agentType, unsafeTools: unsafe.join(', ') });
+  }
   const connection = await getConnection(deps.paths as InstallPaths);
   if (!connection.ok) return connection;
   if (connection.value === undefined) return err('ERR-AIC-01', {});
@@ -308,6 +314,8 @@ async function execute(deps: AgentDeps, p: RunProject, x: Execution): Promise<Ag
   const skillFile = `${x.wt.dir}.skill.md`;
   try {
     writeFileSync(skillFile, def.skill);
+    // TSK-113: chụp ref trước phiên để phát hiện tác tử tự đổi nhánh chính hoặc ref khác.
+    const refsBefore = await snapshotRefs(p.repo.root);
     const result = await runSession(
       x.connection,
       {
@@ -344,9 +352,21 @@ async function execute(deps: AgentDeps, p: RunProject, x: Execution): Promise<Ag
       if (outcome === 'completed') enqueue(run.target ?? def.agentType);
     }
     await queue;
+    const ownRef = `refs/heads/${runBranch(run.runId)}`;
+    const violations = await checkRefs(p.repo.root, refsBefore, (ref) => ref === ownRef);
     if (unitError !== undefined) {
       outcome = 'error';
       errorCode = unitError.code;
+    }
+    if (violations.length > 0) {
+      outcome = 'error';
+      errorCode = 'ERR-PRJ-05';
+      for (const v of violations) {
+        handle.emit(
+          'step',
+          `Tác tử đổi ref ${v.ref} (${v.before ?? 'chưa có'} → ${v.after ?? 'đã xóa'}); ${v.restored ? 'đã khôi phục' : 'chưa khôi phục, cần người dùng xem'}`,
+        );
+      }
     }
     if (outcome === 'completed' && def.finish) {
       const finished = await def.finish(x.wt.dir, { ...run, units }, x.ctx);

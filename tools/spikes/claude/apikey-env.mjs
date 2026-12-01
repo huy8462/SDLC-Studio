@@ -32,10 +32,12 @@ const claudeBin = opt('--claude', process.platform === 'win32' ? 'claude.cmd' : 
 const modes = (opt('--mode', 'env,scrub,helper,fd') ?? '').split(',');
 const win = process.platform === 'win32';
 // Ngoài môi trường của chính lệnh con: thử đọc ống số 3 và môi trường của các tiến trình cha (Linux).
-const printEnv = win
-  ? 'set'
-  : 'env; echo ---FD3; cat /proc/self/fd/3 2>&1 | head -c 200; echo; echo ---ANCESTORS; ' +
-    'p=$$; while [ "$p" -gt 1 ]; do tr "\\0" "\\n" < /proc/$p/environ 2>/dev/null; p=$(awk "{print \\$4}" /proc/$p/stat); done';
+const printEnv =
+  opt('--cmd') ??
+  (win
+    ? 'set'
+    : 'env; echo ---FD3; cat /proc/self/fd/3 2>&1 | head -c 200; echo; echo ---ANCESTORS; ' +
+      'p=$$; while [ "$p" -gt 1 ]; do tr "\\0" "\\n" < /proc/$p/environ 2>/dev/null; p=$(awk "{print \\$4}" /proc/$p/stat); done');
 
 /** Máy chủ Messages API giả: lần đầu gọi Bash, lần sau kết thúc. */
 function fakeApi() {
@@ -69,7 +71,14 @@ function fakeApi() {
       const stream = parsed.stream === true;
       const blocks = hasResult
         ? [{ type: 'text', text: 'Xong.' }]
-        : [{ type: 'tool_use', id: 'toolu_spike_1', name: 'Bash', input: { command: printEnv, description: 'In môi trường' } }];
+        : [
+            {
+              type: 'tool_use',
+              id: 'toolu_spike_1',
+              name: 'Bash',
+              input: { command: printEnv, description: 'In môi trường' },
+            },
+          ];
       const stop = hasResult ? 'end_turn' : 'tool_use';
       const message = {
         id: 'msg_spike_' + seen.calls,
@@ -87,18 +96,41 @@ function fakeApi() {
       }
       res.writeHead(200, { 'content-type': 'text/event-stream' });
       const send = (event, data) => res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
-      send('message_start', { type: 'message_start', message: { ...message, content: [], stop_reason: null } });
+      send('message_start', {
+        type: 'message_start',
+        message: { ...message, content: [], stop_reason: null },
+      });
       blocks.forEach((b, index) => {
         if (b.type === 'text') {
-          send('content_block_start', { type: 'content_block_start', index, content_block: { type: 'text', text: '' } });
-          send('content_block_delta', { type: 'content_block_delta', index, delta: { type: 'text_delta', text: b.text } });
+          send('content_block_start', {
+            type: 'content_block_start',
+            index,
+            content_block: { type: 'text', text: '' },
+          });
+          send('content_block_delta', {
+            type: 'content_block_delta',
+            index,
+            delta: { type: 'text_delta', text: b.text },
+          });
         } else {
-          send('content_block_start', { type: 'content_block_start', index, content_block: { type: 'tool_use', id: b.id, name: b.name, input: {} } });
-          send('content_block_delta', { type: 'content_block_delta', index, delta: { type: 'input_json_delta', partial_json: JSON.stringify(b.input) } });
+          send('content_block_start', {
+            type: 'content_block_start',
+            index,
+            content_block: { type: 'tool_use', id: b.id, name: b.name, input: {} },
+          });
+          send('content_block_delta', {
+            type: 'content_block_delta',
+            index,
+            delta: { type: 'input_json_delta', partial_json: JSON.stringify(b.input) },
+          });
         }
         send('content_block_stop', { type: 'content_block_stop', index });
       });
-      send('message_delta', { type: 'message_delta', delta: { stop_reason: stop, stop_sequence: null }, usage: { output_tokens: 5 } });
+      send('message_delta', {
+        type: 'message_delta',
+        delta: { stop_reason: stop, stop_sequence: null },
+        usage: { output_tokens: 5 },
+      });
       send('message_stop', { type: 'message_stop' });
       res.end();
     });
@@ -109,7 +141,19 @@ function fakeApi() {
 }
 
 function baseEnv() {
-  const keep = ['PATH', 'HOME', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'SystemRoot', 'TEMP', 'TMP', 'LANG', 'ComSpec', 'PATHEXT'];
+  const keep = [
+    'PATH',
+    'HOME',
+    'USERPROFILE',
+    'APPDATA',
+    'LOCALAPPDATA',
+    'SystemRoot',
+    'TEMP',
+    'TMP',
+    'LANG',
+    'ComSpec',
+    'PATHEXT',
+  ];
   const out = {};
   for (const [k, v] of Object.entries(process.env)) {
     if (keep.some((n) => n.toLowerCase() === k.toLowerCase())) out[k] = v;
@@ -128,7 +172,19 @@ async function runMode(mode) {
     DISABLE_ERROR_REPORTING: '1',
     CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
   };
-  const cliArgs = ['-p', '--output-format', 'stream-json', '--verbose', '--model', 'claude-sonnet-4-5', '--tools', 'Bash', '--allowedTools', 'Bash'];
+  const cliArgs = [
+    '-p',
+    '--output-format',
+    'stream-json',
+    '--verbose',
+    '--model',
+    'claude-sonnet-4-5',
+    '--tools',
+    'Bash',
+    '--allowedTools',
+    opt('--allowed', 'Bash'),
+  ];
+  if (opt('--allowed')) cliArgs.push('--permission-mode', 'acceptEdits');
   const stdio = ['pipe', 'pipe', 'pipe'];
   if (mode === 'env' || mode === 'scrub') env.ANTHROPIC_API_KEY = SENTINEL;
   if (mode === 'scrub') env.CLAUDE_CODE_SUBPROCESS_ENV_SCRUB = '1';
@@ -170,7 +226,8 @@ async function runMode(mode) {
     try {
       const ev = JSON.parse(line);
       for (const b of ev.message?.content ?? []) {
-        if (b.type === 'tool_result') toolOutput = typeof b.content === 'string' ? b.content : JSON.stringify(b.content);
+        if (b.type === 'tool_result')
+          toolOutput = typeof b.content === 'string' ? b.content : JSON.stringify(b.content);
       }
     } catch {
       /* dòng không phải JSON */
@@ -188,6 +245,7 @@ async function runMode(mode) {
   };
   if (!result.toolRan) result.stderr = errText.slice(-600) || out.slice(-600);
   if (process.env.SPIKE_DEBUG) result.toolOutput = toolOutput;
+  if (opt('--cmd')) result.toolOutput = (toolOutput ?? '').slice(0, 400);
   return result;
 }
 

@@ -21,6 +21,7 @@ import { err, ok, writeFileAtomic, type AtomicWriteOptions, type Result } from '
 import { git, gitRaw, gitText } from './exec.js';
 import { acquireLock, type LockOptions } from './lock.js';
 import { headCommit, repoPath, type Repo } from './repo.js';
+import { rememberOwnCommit } from './own-commits.js';
 
 export const COMMITTER_NAME = 'SDLC Studio';
 export const COMMITTER_EMAIL = 'sdlc-studio@localhost';
@@ -232,6 +233,7 @@ export async function commit(
     if (!committed.ok) return await fail(committed.error);
     const after = await headCommit(repo);
     if (!after.ok) return after;
+    rememberOwnCommit(after.value);
     return ok({ commit: after.value, created: true });
   } finally {
     await lock.value.release();

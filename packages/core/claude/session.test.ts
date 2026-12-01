@@ -74,7 +74,11 @@ describe.skipIf(process.platform === 'win32')('khóa API không lộ cho lệnh 
         clock: new FakeClock('2026-12-02T00:00:00Z'),
         secretStore: store,
         claudePath: await fakeClaude(),
-        env: { PATH: process.env['PATH'] ?? '', HOME: dir, ANTHROPIC_API_KEY: 'sk-ant-cua-may-chu' },
+        env: {
+          PATH: process.env['PATH'] ?? '',
+          HOME: dir,
+          ANTHROPIC_API_KEY: 'sk-ant-cua-may-chu',
+        },
         sleep: async () => {},
       },
     );

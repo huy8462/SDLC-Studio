@@ -8,3 +8,4 @@ export * from './unit.js';
 export * from './start.js';
 // Tác tử review của cổng (TSK-057): ở `gate/review.ts` nhưng xuất ở đây để tránh vòng nhập.
 export * from '../gate/review.js';
+export * from './ref-guard.js';
