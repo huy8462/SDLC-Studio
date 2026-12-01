@@ -840,15 +840,9 @@ describe('bộ đặc tả API của SDLC-Studio (đầu vào của TSK-111)', (
     ]);
   });
 
-  it('openapi.yaml của repo (đầu ra cũ của gen.py): 4 vi phạm sdlc-schema-ref, hết khi sinh lại', () => {
+  it('openapi.yaml của repo (sinh lại ở TSK-111) đạt mọi quy tắc của checkOpenApi', () => {
     expect(openapi.ok).toBe(true);
-    const ps = checkOpenApi(openapi.ok ? openapi.value : undefined, ctx);
-    expect(ps.map((p) => `${p.rule} @ ${p.pointer}: ${p.message}`)).toEqual([
-      'sdlc-schema-ref @ components.schemas.InstallConfig: Lược đồ "InstallConfig" không được thao tác hay lược đồ nào tham chiếu',
-      'sdlc-schema-ref @ components.schemas.ModelCallLog: Lược đồ "ModelCallLog" không được thao tác hay lược đồ nào tham chiếu',
-      'sdlc-schema-ref @ components.schemas.Link: Lược đồ "Link" không được thao tác hay lược đồ nào tham chiếu',
-      'sdlc-schema-ref @ components.schemas.Error: Lược đồ "Error" thiếu x-cmp',
-    ]);
+    expect(checkOpenApi(openapi.ok ? openapi.value : undefined, ctx)).toEqual([]);
   });
 
   it('đầu ra của genOpenApi trên _data của repo đạt mọi quy tắc của checkOpenApi', () => {
@@ -893,22 +887,6 @@ describe('bộ đặc tả API của SDLC-Studio (đầu vào của TSK-111)', (
     ]);
   });
 
-  const DIFFS_PHASE_2 = [
-    'API-01 field missing_in_ddd: diễn biến từng bước để hiển thị tiến độ',
-    'API-03 field missing_in_ddd: ở dạng bảng cho người đọc và dạng có cấu trúc cho máy đọc',
-    'API-04 field missing_in_ddd: số cổng từ 1 đến 8',
-    'API-04 error extra_in_ddd: ERR-TRC-01',
-    'API-05 field missing_in_ddd: Theo từng giai đoạn: tỷ lệ lỗi cài sẵn được phát hiện',
-    'API-05 field missing_in_ddd: tỷ lệ theo BR-COR-24',
-    'API-05 field missing_in_ddd: số dòng thừa',
-    'API-05 error extra_in_ddd: ERR-AIC-01',
-    'API-07 field missing_in_ddd: Địa chỉ môi trường dùng dữ liệu mẫu',
-    'API-07 field missing_in_ddd: kịch bản chụp của mục UG',
-    'API-07 field missing_in_ddd: kích thước cửa sổ 1440 x 900 điểm ảnh',
-    'API-07 field missing_in_ddd: Tệp ảnh PNG cho từng bước',
-    'API-07 field missing_in_ddd: tọa độ của phần tử được thao tác ở bước đó (dùng làm vùng đánh dấu)',
-  ];
-
   const DIFFS_LATER = [
     'API-08 field missing_in_ddd: lý do trả lại của lần trước nếu có',
     'API-09 field missing_in_ddd: danh sách phát hiện (mức, vị trí, mô tả) khi đọc theo tệp báo cáo',
@@ -917,7 +895,7 @@ describe('bộ đặc tả API của SDLC-Studio (đầu vào của TSK-111)', (
     'API-13 field missing_in_ddd: Tệp báo cáo ở định dạng có cấu trúc do dự án cấu hình',
   ];
 
-  it('compareApiSpec: khác biệt hiện có ở Pha 2 (API-01 đến 07) và khi xét mọi pha', () => {
+  it('compareApiSpec: Pha 2 (API-01 đến 07) không còn khác biệt sau TSK-111; các pha sau còn', () => {
     const parsed = parseIntegrations(integrationsText);
     if (!parsed.ok) throw new Error(parsed.error.code);
     const apis = srsApis(srsTexts);
@@ -935,7 +913,7 @@ describe('bộ đặc tả API của SDLC-Studio (đầu vào của TSK-111)', (
       'API-06',
       'API-07',
     ]);
-    expect(show(2)).toEqual(DIFFS_PHASE_2);
-    expect(show(9)).toEqual([...DIFFS_PHASE_2, ...DIFFS_LATER]);
+    expect(show(2)).toEqual([]);
+    expect(show(9)).toEqual(DIFFS_LATER);
   });
 });

@@ -44,114 +44,12 @@ const dddPaths = readdirSync(`${root}docs/DDD`)
   .map((f) => `docs/DDD/${f}`);
 const texts = new Map(dddPaths.map((p) => [p, read(p)]));
 
-/**
- * Chỗ `docs/DDD/api/openapi.yaml` của repo đã bị sửa tay sau lần chạy gen.py cuối, chưa đưa về nguồn
- * (`tools/tsd-ddd/spec/*.txt`, nay là `docs/DDD/_data/*.yaml`). Đã chứng minh lệch nằm ở tệp repo chứ
- * không ở bản chuyển: chạy `python3 tools/tsd-ddd/gen.py` trên một bản sao (docs/SRS, docs/TSD,
- * docs/DDD, tools/tsd-ddd) ngoài repo cho `openapi.yaml` bằng đúng `genOpenApi` (không chỗ khác nào), và
- * khác tệp repo đúng ở các chỗ dưới đây; các tệp Markdown DDD-* thì gen.py cho đúng từng byte như repo.
- * Sửa tay đến từ TSK-048 (SignoffView), TSK-067 (DomainPackInfo, CR-013), TSK-070 (confirmUnsigned),
- * TSK-073, TSK-074 (bộ đề), TSK-079, TSK-081 (nguồn giai đoạn 1), TSK-085 (giai đoạn 2). Khi nguồn được
- * bổ sung, xóa dòng tương ứng ở đây.
- */
-const op = (path: string, method: string, rest: string) =>
-  `/paths/${`/api/v1${path}`.replaceAll('/', '~1')}/${method}/${rest}`;
-const JSON_BODY = 'requestBody/content/application~1json/schema';
-const JSON_200 = 'responses/200/content/application~1json/schema';
-const HAND_EDITED = [
-  op(
-    '/projects/{projectId}/documents/{docId}/sections/{sectionId}',
-    'put',
-    `${JSON_BODY}/properties/confirmUnsigned`,
-  ),
-  op('/projects/{projectId}/gates/{gate}/signoffs', 'get', `${JSON_200}/items/$ref`),
-  op('/evals/{evalRunId}', 'get', 'parameters/1'),
-  op('/projects/{projectId}/s1/sources', 'get', `${JSON_200}/properties/report`),
-  op('/projects/{projectId}/s1/sources', 'get', `${JSON_200}/properties/linkChecks`),
-  op('/projects/{projectId}/s1/sources', 'get', `${JSON_200}/required/3`),
-  op('/projects/{projectId}/s1/sources/check-links', 'post', `${JSON_200}/$ref`),
-  op('/projects/{projectId}/s1/sources/check-links', 'post', `${JSON_200}/type`),
-  op('/projects/{projectId}/s1/sources/check-links', 'post', `${JSON_200}/items`),
-  op(
-    '/projects/{projectId}/s2/brd-review/{lineId}',
-    'put',
-    `${JSON_BODY}/properties/answer/maxLength`,
-  ),
-  op(
-    '/projects/{projectId}/s2/brd-review/{lineId}',
-    'put',
-    `${JSON_BODY}/properties/recommendation`,
-  ),
-  op('/projects/{projectId}/s2/brd-review/{lineId}', 'put', `${JSON_BODY}/properties/status`),
-  op('/projects/{projectId}/s2/brd-review/{lineId}', 'put', `${JSON_BODY}/properties/crCode`),
-  op('/projects/{projectId}/s2/brd-review/{lineId}', 'put', `${JSON_BODY}/required`),
-  op('/projects/{projectId}/s2/functions', 'get', `${JSON_200}/properties/scope`),
-  op(
-    '/projects/{projectId}/s2/examples/recompute',
-    'post',
-    'responses/201/content/application~1json/schema/items/$ref',
-  ),
-  op(
-    '/projects/{projectId}/s2/diagrams/render',
-    'post',
-    `${JSON_BODY}/properties/source/maxLength`,
-  ),
-  op('/projects/{projectId}/s2/diagrams/render', 'post', `${JSON_BODY}/properties/type/enum`),
-  '/components/schemas/DomainPackInfo/properties/title',
-  '/components/schemas/DomainPackInfo/properties/languages',
-  '/components/schemas/DomainPackInfo/properties/source',
-  '/components/schemas/DomainPackInfo/properties/templates',
-  '/components/schemas/DomainPackInfo/properties/vagueWords',
-  '/components/schemas/EvalStageResult/properties/note',
-  '/components/schemas/LinkCheck/x-store',
-  '/components/schemas/NumericExample/properties/variables/additionalProperties',
-  '/components/schemas/SignoffView',
-  '/components/schemas/ExampleResult',
-];
-
-/**
- * Chỗ `genOpenApi` cố ý khác `gen_openapi` (đề nghị ghi vào yêu cầu thay đổi số 14, xem đầu
- * generate.ts): `Error` có `x-cmp`; bỏ lược đồ của thực thể không thao tác nào dùng tới (`ProjectRef`
- * chỉ được `InstallConfig` dùng). Hết khi `openapi.yaml` của repo được sinh lại.
- */
-const NOT_GEN_PY = [
-  '/components/schemas/Error/x-cmp',
-  '/components/schemas/InstallConfig',
-  '/components/schemas/ProjectRef',
-  '/components/schemas/ModelCallLog',
-  '/components/schemas/Link',
-];
-const KNOWN = [...HAND_EDITED, ...NOT_GEN_PY].sort();
-
-const unesc = (k: string) => k.replaceAll('~1', '/').replaceAll('~0', '~');
-
-/** Bản sao của `repo` mà tại mỗi chỗ trong `pointers` lấy theo `gen` (xóa khi `gen` không có). */
-function revert(repo: unknown, gen: unknown, pointers: readonly string[]): unknown {
-  const out = structuredClone(repo);
-  // Đi từ cuối lên để xóa phần tử mảng không làm lệch chỉ số của chỗ khác.
-  for (const p of [...pointers].reverse()) {
-    const keys = p.split('/').slice(1).map(unesc);
-    const last = keys.pop() ?? '';
-    let a = out as Record<string, unknown>;
-    let g = gen as Record<string, unknown> | undefined;
-    for (const k of keys) {
-      a = a[k] as Record<string, unknown>;
-      g = g?.[k] as Record<string, unknown> | undefined;
-    }
-    const want = g?.[last];
-    if (want !== undefined) a[last] = structuredClone(want);
-    else if (Array.isArray(a)) a.splice(Number(last), 1);
-    else Reflect.deleteProperty(a, last);
-  }
-  return out;
-}
-
 const names = new Set(['User', 'Project']);
 const value = <T>(r: { ok: true; value: T } | { ok: false }) => (r.ok ? r.value : 'LỖI');
 
 describe('dữ liệu nguồn của bộ DDD (TSK-092)', () => {
   it('đọc được hai tệp _data của repo', () => {
-    expect(entities).toHaveLength(105);
+    expect(entities).toHaveLength(107);
     expect(endpoints).toHaveLength(175);
     expect(entities[0]).toMatchObject({ name: 'InstallConfig', doc: 'DDD-00', cmp: 'CMP-13' });
     expect(endpoints[1]).toMatchObject({ operation: 'exchangeToken', errors: 'ERR-PRJ-05' });
@@ -413,14 +311,11 @@ describe('so với tệp của repo (đầu ra của gen.py)', () => {
     expect(injectGenerated(emptied, 'DDD-03', entities, endpoints)).toBe(t);
   });
 
-  it('genOpenApi bằng openapi.yaml của repo, trừ các chỗ đã sửa tay và các chỗ khác gen.py đã biết', () => {
+  it('genOpenApi bằng openapi.yaml của repo (sinh lại ở TSK-111, các chỗ sửa tay đã về _data)', () => {
     const repo = parseYamlValue(read(DDD_FILES.openapi));
     if (!repo.ok) throw new Error(JSON.stringify(repo.error));
     const doc = genOpenApi(entities, endpoints);
-    // Mọi chỗ khác nằm trong danh sách đã biết (HAND_EDITED, NOT_GEN_PY); ngoài đó hai bên bằng nhau.
-    const diffs = differences(repo.value, doc);
-    expect([...diffs].sort()).toEqual(KNOWN);
-    expect(doc).toEqual(revert(repo.value, doc, diffs));
+    expect(differences(repo.value, doc)).toEqual([]);
     const back = parseYamlValue(formatOpenApi(doc));
     expect(back.ok && back.value).toEqual(doc);
   });
@@ -441,14 +336,13 @@ describe('so với tệp của repo (đầu ra của gen.py)', () => {
       }
   });
 
-  it('generate trên repo: tệp DDD không lệch; openapi.yaml lệch đúng các chỗ sửa tay (CHK-S3-03)', () => {
+  it('generate trên repo: tệp DDD và openapi.yaml không lệch (CHK-S3-03)', () => {
     const out = generate({ entities, endpoints, texts });
     expect([...out.keys()]).toEqual([...dddPaths, DDD_FILES.openapi]);
     for (const p of dddPaths) expect(out.get(p)).toBe(texts.get(p));
     const current = new Map([...texts, [DDD_FILES.openapi, read(DDD_FILES.openapi)]]);
     const drift = generatedDrift(current, out);
-    expect(drift.filter((d) => d.path !== DDD_FILES.openapi)).toEqual([]);
-    expect(drift.map((d) => d.pointer ?? '').sort()).toEqual(KNOWN);
+    expect(drift).toEqual([]);
   });
 });
 
@@ -491,6 +385,45 @@ describe('lược đồ của openapi.yaml (sdlc-schema-ref, mục 6.4 của DDD
   it('không có điểm cuối thì chỉ có Error', () => {
     const doc = genOpenApi([ent('Thing')], []) as { components: { schemas: object } };
     expect(Object.keys(doc.components.schemas)).toEqual(['Error']);
+  });
+
+  it('lược đồ viết sẵn: thuộc tính, thực thể, đầu vào và đầu ra của điểm cuối (TSK-111)', () => {
+    const obj = { type: 'object', additionalProperties: { type: ['number', 'string'] } };
+    const thing: DddEntity = {
+      ...ent('Thing'),
+      fields: [{ name: 'vars', type: 'object', required: false, description: 'Biến', schema: obj }],
+    };
+    const view: DddEntity = {
+      ...ent('View'),
+      schema: { allOf: [{ $ref: '#/components/schemas/Thing' }, { type: 'object' }] },
+    };
+    const body = { type: 'object', properties: { a: { type: 'string', maxLength: 5 } } };
+    const doc = genOpenApi(
+      [thing, view],
+      [
+        { ...ep, output: 'View', outputSchema: { $ref: '#/components/schemas/View' } },
+        { ...ep, method: 'PUT', operation: 'putThing', input: '{a:string}', inputSchema: body },
+      ],
+    ) as {
+      paths: Record<string, Record<string, Record<string, unknown>>>;
+      components: { schemas: Record<string, Record<string, unknown>> };
+    };
+    const s = doc.components.schemas;
+    expect(Object.keys(s)).toEqual(['Thing', 'View', 'Error']);
+    expect(s['Thing']?.['properties']).toEqual({ vars: { ...obj, description: 'Biến' } });
+    expect(s['View']).toEqual({
+      title: 'View',
+      'x-ddd': 'DDD-01',
+      'x-cmp': 'CMP-01',
+      'x-store': 'tệp',
+      allOf: view.schema?.['allOf'],
+    });
+    const put = doc.paths['/api/v1/things/{id}']?.['put'];
+    expect(put?.['requestBody']).toEqual({
+      required: true,
+      content: { 'application/json': { schema: body } },
+    });
+    expect(obj.additionalProperties).toEqual({ type: ['number', 'string'] });
   });
 });
 

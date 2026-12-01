@@ -5,14 +5,14 @@ type: DDD
 stage: 3
 title: "DDD-01. Gói giai đoạn 1: nghiên cứu thị trường và BRD"
 language: vi
-version: "0.2"
+version: "0.3"
 ---
 # DDD-01. Gói giai đoạn 1: nghiên cứu thị trường và BRD
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-01 |
-| Phiên bản | 0.2 |
+| Phiên bản | 0.3 |
 | Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 13 (kết quả Pha 1), chủ sản phẩm duyệt ngày 01/12/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.vi.md) bản 0.1 |
@@ -26,6 +26,7 @@ version: "0.2"
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
 | 0.1 | 01/12/2026 | Cuối mục 3, mục 5, mục 8 | `IdeaBrief.attachments` nhận xlsx; thực thể `MarketReview`; nơi lưu kết quả kiểm tra đường dẫn; `StagePack` trong gói giai đoạn; tầng cổng 1 là BRQ; CHK-S1-04 qua cột Cha; tên skill; số điểm mở mới; quyền quyết định điểm mở | Yêu cầu thay đổi số 13: kết quả làm TSK-034 đến TSK-089 (Pha 1), chủ sản phẩm duyệt ngày 01/12/2026 | 0.2 |
+| 0.2 | 01/12/2026 | Mục 3 (`LinkCheck`); mục 5 (`listSources`, `checkSourceLinks`) | Nơi lưu kết quả kiểm tra đường dẫn là kết quả thu thập của cổng 1; `listSources` trả thêm báo cáo thị trường và kết quả kiểm tra đường dẫn; `checkSourceLinks` trả danh sách | Yêu cầu thay đổi số 14: kết quả làm TSK-090 đến TSK-111 (Pha 2) | 0.3 |
 
 ## 1. Phạm vi
 
@@ -112,7 +113,7 @@ Nơi lưu: `docs/BRD/_data/sources.yaml`. Thành phần quản lý: CMP-21.
 
 #### Kết quả kiểm tra đường dẫn (`LinkCheck`)
 
-Nơi lưu: `.sdlc/stages/S1/link-checks/<mã commit ngắn>.yaml`. Thành phần quản lý: CMP-21. Đầu ra của API-06.
+Nơi lưu: `.sdlc/stages/S1/collected/link-check.yaml` (kết quả thu thập của cổng 1). Thành phần quản lý: CMP-21. Đầu ra của API-06.
 
 | Thuộc tính | Kiểu | Bắt buộc | Ràng buộc | Mô tả |
 |---|---|---|---|---|
@@ -245,9 +246,9 @@ Bổ sung theo yêu cầu thay đổi số 13 (Pha 1): `StagePack` định nghĩ
 | `POST /projects/{projectId}/s1/idea/attachments` | `uploadIdeaAttachment` | Đính kèm tệp cho phiếu ý tưởng | SCR-25 | FR-S1-01 | CMP-21 | `file` | `{path:path!}` | ERR-S1-04 |
 | `GET /projects/{projectId}/s1/questions` | `listClarifyQuestions` | Câu hỏi làm rõ | SCR-26 | FR-S1-02 | CMP-21 |  | `ClarifyQuestion[]` |  |
 | `PUT /projects/{projectId}/s1/questions/{questionId}` | `answerClarifyQuestion` | Trả lời hoặc bỏ qua một câu hỏi kèm lý do | SCR-26 | FR-S1-02 | CMP-21 | `{status:enum[answered, undecided]!, answer:text}` | `ClarifyQuestion` | ERR-S1-01 |
-| `GET /projects/{projectId}/s1/sources` | `listSources` | Nguồn, số liệu và nhận định của báo cáo thị trường | SCR-27 | FR-S1-03, FR-S1-04, FR-S1-05, FR-S1-16 | CMP-21 |  | `{sources:list:Source!, dataPoints:list:DataPoint!, claims:list:Claim!}` |  |
+| `GET /projects/{projectId}/s1/sources` | `listSources` | Nguồn, số liệu và nhận định của báo cáo thị trường | SCR-27 | FR-S1-03, FR-S1-04, FR-S1-05, FR-S1-16 | CMP-21 |  | `{sources:list:Source!, dataPoints:list:DataPoint!, claims:list:Claim!, report:object, linkChecks:list:LinkCheck!}` |  |
 | `PUT /projects/{projectId}/s1/sources/{sourceId}` | `markSource` | Đánh dấu nguồn "không dùng" hoặc dùng lại | SCR-27 | FR-S1-07 | CMP-21 | `{status:enum[used, unused]!}` | `Source` |  |
-| `POST /projects/{projectId}/s1/sources/check-links` | `checkSourceLinks` | Kiểm tra từng đường dẫn nguồn qua API-06 | SCR-27 | FR-S1-06 | CMP-21 |  | `LinkCheck` |  |
+| `POST /projects/{projectId}/s1/sources/check-links` | `checkSourceLinks` | Kiểm tra từng đường dẫn nguồn qua API-06 | SCR-27 | FR-S1-06 | CMP-21 |  | `LinkCheck[]` |  |
 | `POST /projects/{projectId}/s1/review-done` | `completeMarketReview` | Ghi nhận đã rà soát xong báo cáo thị trường | SCR-27 | FR-S1-03 | CMP-21 |  |  | ERR-PRJ-05 |
 | `PUT /projects/{projectId}/s1/open-items/{itemId}` | `decideOpenItem` | Chọn phương án cho một điểm mở | SCR-29 | FR-S1-11, FR-S1-12 | CMP-21 | `{decision:string!}` | `OpenItem` | ERR-S1-03 |
 | `POST /projects/{projectId}/s1/brd/split` | `splitBrd` | Tách BRD thành BRD tổng quan và các BRD chi tiết | SCR-28 | FR-S1-14 | CMP-21 | `{parts:list:object!}` | `Document[]` | ERR-DOC-03 |

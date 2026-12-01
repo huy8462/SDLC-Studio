@@ -54,6 +54,8 @@ export interface DddField {
   readonly required: boolean;
   readonly constraint?: string;
   readonly description: string;
+  /** Lược đồ JSON viết sẵn thay cho lược đồ của `type` (ví dụ đối tượng lồng); mô tả vẫn do bộ sinh thêm. */
+  readonly schema?: JsonSchema;
 }
 
 /** Thực thể dữ liệu (`entities.yaml`). `doc` là mã tài liệu DDD: `DDD-nn` hoặc `DDD-TQ`. */
@@ -65,6 +67,12 @@ export interface DddEntity {
   readonly cmp: string;
   readonly note?: string;
   readonly fields: readonly DddField[];
+  /**
+   * Lược đồ JSON viết sẵn thay cho lược đồ dựng từ `fields` (ví dụ `allOf` mở rộng thực thể khác), cho
+   * `openapi.yaml`; `fields` vẫn là nguồn của bảng trong DDD. Phần đầu (`title`, `x-ddd`, `x-cmp`,
+   * `x-store`) vẫn do bộ sinh ghi.
+   */
+  readonly schema?: JsonSchema;
 }
 
 /**
@@ -85,6 +93,10 @@ export interface DddEndpoint {
   readonly input?: string;
   readonly output?: string;
   readonly errors?: string;
+  /** Lược đồ JSON viết sẵn của đầu vào, thay cho lược đồ dựng từ `input` (vẫn là nguồn của bảng). */
+  readonly inputSchema?: JsonSchema;
+  /** Lược đồ JSON viết sẵn của đầu ra, thay cho lược đồ dựng từ `output` (vẫn là nguồn của bảng). */
+  readonly outputSchema?: JsonSchema;
 }
 
 export interface DddData {
@@ -106,6 +118,7 @@ export const FIELD_SCHEMA = {
     required: { type: 'boolean' },
     constraint: text,
     description: text,
+    schema: { type: 'object' },
   },
 } as const;
 
@@ -121,6 +134,7 @@ export const ENTITY_SCHEMA = {
     cmp: { type: 'string', pattern: CMP },
     note: text,
     fields: { type: 'array', items: FIELD_SCHEMA },
+    schema: { type: 'object' },
   },
 } as const;
 
@@ -141,6 +155,8 @@ export const ENDPOINT_SCHEMA = {
     input: text,
     output: text,
     errors: text,
+    inputSchema: { type: 'object' },
+    outputSchema: { type: 'object' },
   },
 } as const;
 
@@ -502,20 +518,15 @@ function entitySchema(e: DddEntity, names: ReadonlySet<string>): JsonSchema {
   const props: Record<string, JsonSchema> = {};
   const req: string[] = [];
   for (const f of e.fields) {
-    const sch = must(fieldSchema(f.type, names));
+    const sch = f.schema ? structuredClone(f.schema) : must(fieldSchema(f.type, names));
     if (!('$ref' in sch))
       sch['description'] = f.description + (f.constraint ? ' Ràng buộc: ' + f.constraint : '');
     props[f.name] = sch;
     if (f.required) req.push(f.name);
   }
-  const s: JsonSchema = {
-    type: 'object',
-    title: e.title,
-    'x-ddd': e.doc,
-    'x-cmp': e.cmp,
-    'x-store': e.store,
-    properties: props,
-  };
+  const head: JsonSchema = { title: e.title, 'x-ddd': e.doc, 'x-cmp': e.cmp, 'x-store': e.store };
+  if (e.schema) return { ...head, ...structuredClone(e.schema) };
+  const s: JsonSchema = { type: 'object', ...head, properties: props };
   if (req.length > 0) s['required'] = req;
   return s;
 }
@@ -554,7 +565,7 @@ function operation(ep: DddEndpoint, names: ReadonlySet<string>): JsonSchema {
     required: true,
     schema: { type: 'string' },
   }));
-  const rq = must(inlineSchema(ep.input, names));
+  const rq = ep.inputSchema ? structuredClone(ep.inputSchema) : must(inlineSchema(ep.input, names));
   if (rq === 'file') {
     op['requestBody'] = {
       required: true,
@@ -581,7 +592,9 @@ function operation(ep: DddEndpoint, names: ReadonlySet<string>): JsonSchema {
   }
   if (params.length > 0 || (ep.method === 'GET' && typeof rq === 'object'))
     op['parameters'] = params;
-  const rs = must(inlineSchema(ep.output, names));
+  const rs = ep.outputSchema
+    ? structuredClone(ep.outputSchema)
+    : must(inlineSchema(ep.output, names));
   let success: JsonSchema;
   if (rs === 'file')
     success = {

@@ -840,6 +840,31 @@ entities:
     required: false
     constraint: Tối đa 2.000 ký tự
     description: Ghi chú của người ký
+- name: SignoffView
+  title: Hồ sơ ký kèm hiệu lực
+  doc: DDD-00
+  store: Giá trị tính
+  cmp: CMP-04
+  note: Mọi thuộc tính của Signoff, thêm validity (allOf trong openapi.yaml)
+  fields:
+  - name: validity
+    type: enum[valid, invalid, superseded]
+    required: true
+    description: Hiệu lực tính trên đầu nhánh (mục 4.4 của DDD-00; FR-GAT-14, FR-GAT-16)
+  schema:
+    allOf:
+    - $ref: "#/components/schemas/Signoff"
+    - type: object
+      properties:
+        validity:
+          type: string
+          enum:
+          - valid
+          - invalid
+          - superseded
+          description: Hiệu lực tính trên đầu nhánh (mục 4.4 của DDD-00; FR-GAT-14, FR-GAT-16)
+      required:
+      - validity
 - name: ReturnRecord
   title: Bản ghi trả lại
   doc: DDD-00
@@ -1267,6 +1292,62 @@ entities:
     type: list:string
     required: true
     description: Mã CHK bổ sung
+  - name: title
+    type: object
+    required: false
+    description: Tên hiển thị theo ngôn ngữ (yêu cầu thay đổi số 13, SCR-21)
+    schema:
+      type: object
+      properties:
+        vi:
+          type: string
+        en:
+          type: string
+  - name: languages
+    type: list:enum[vi, en]
+    required: false
+    description: Ngôn ngữ của template (yêu cầu thay đổi số 13, SCR-21)
+  - name: source
+    type: string
+    required: false
+    description: Thư mục gói, tương đối với bản cài đặt, ví dụ packs/default (yêu cầu thay đổi số 13, SCR-21)
+  - name: templates
+    type: list:object
+    required: false
+    description: Template tài liệu của gói (yêu cầu thay đổi số 13, SCR-21)
+    schema:
+      type: array
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+          type:
+            type: string
+          language:
+            type: string
+        required:
+        - id
+        - type
+        - language
+  - name: vagueWords
+    type: list:object
+    required: false
+    description: Danh mục từ mơ hồ kèm gợi ý viết lại (yêu cầu thay đổi số 13, SCR-21)
+    schema:
+      type: array
+      items:
+        type: object
+        properties:
+          language:
+            type: string
+          word:
+            type: string
+          hint:
+            type: string
+        required:
+        - language
+        - word
 - name: GlossaryTerm
   title: Thuật ngữ
   doc: DDD-00
@@ -1363,6 +1444,10 @@ entities:
     type: integer
     required: false
     description: Số dòng thừa
+  - name: note
+    type: string
+    required: false
+    description: Ghi chú, ví dụ giai đoạn chưa chấm được theo cổng hoặc cổng tác động khác đáp án
 - name: Viewport
   title: Kích thước màn hình
   doc: DDD-00
@@ -1608,7 +1693,7 @@ entities:
 - name: LinkCheck
   title: Kết quả kiểm tra đường dẫn
   doc: DDD-01
-  store: "`.sdlc/stages/S1/link-checks/<mã commit ngắn>.yaml`"
+  store: "`.sdlc/stages/S1/collected/link-check.yaml` (kết quả thu thập của cổng 1)"
   cmp: CMP-21
   note: Đầu ra của API-06.
   fields:
@@ -1840,6 +1925,12 @@ entities:
     required: true
     constraint: Mỗi biến một số thập phân
     description: Giá trị biến
+    schema:
+      type: object
+      additionalProperties:
+        type:
+        - number
+        - string
   - name: rounding
     type: enum[truncate, half_up, none]
     required: true
@@ -1853,6 +1944,46 @@ entities:
     type: decimal
     required: true
     description: Kết quả khai báo
+- name: ExampleResult
+  title: Kết quả tính lại ví dụ số
+  doc: DDD-02
+  store: Giá trị tính
+  cmp: CMP-22
+  fields:
+  - name: br
+    type: code
+    required: true
+    description: Mã BR của ví dụ
+    schema:
+      type: string
+  - name: docId
+    type: string
+    required: false
+    description: Tài liệu chứa khối sdlc-example; vắng khi ví dụ ở examples.yaml
+  - name: line
+    type: integer
+    required: false
+    description: Dòng của khối
+  - name: example
+    type: NumericExample
+    required: false
+    description: Ví dụ số đã khai báo
+  - name: computed
+    type: string
+    required: false
+    description: Kết quả tính lại sau khi làm tròn; vắng khi không tính được
+  - name: matches
+    type: boolean
+    required: true
+    description: Kết quả tính lại bằng kết quả khai báo (chênh lệch 0)
+  - name: problem
+    type: string
+    required: false
+    description: Lý do không tính được (biến thiếu, chia cho 0), hoặc ERR-S2-02 khi ví dụ thiếu phần
+  - name: missing
+    type: list:string
+    required: false
+    description: Phần còn thiếu của ví dụ (ERR-S2-02)
 - name: VagueWordHit
   title: Vị trí từ mơ hồ
   doc: DDD-02

@@ -267,9 +267,30 @@ endpoints:
   scr: SCR-07
   fr: FR-DOC-03, FR-TRC-05, FR-CHG-07
   cmp: CMP-01
-  input: "{content:text!, baseHash:hash!, language:enum[vi, en]!}"
+  input: "{content:text!, baseHash:hash!, language:enum[vi, en]!, confirmUnsigned:boolean}"
   output: "{commit:commit!, violations:list:Violation!}"
   errors: ERR-DOC-02, ERR-DOC-03, ERR-PRJ-04
+  inputSchema:
+    type: object
+    properties:
+      content:
+        type: string
+      baseHash:
+        type: string
+        pattern: ^[0-9a-f]{64}$
+      language:
+        type: string
+        enum:
+        - vi
+        - en
+      confirmUnsigned:
+        type: boolean
+        description: Xác nhận sửa tài liệu Đã ký khi không có CR (ERR-DOC-03 với details.confirmable)
+    additionalProperties: false
+    required:
+    - content
+    - baseHash
+    - language
 - doc: DDD-00
   group: Tài liệu
   method: POST
@@ -479,7 +500,7 @@ endpoints:
   scr: SCR-12
   fr: FR-GAT-14
   cmp: CMP-04
-  output: Signoff[]
+  output: SignoffView[]
 - doc: DDD-00
   group: Xuất bản và song ngữ
   method: POST
@@ -722,6 +743,7 @@ endpoints:
   fr: FR-EVL-03
   cmp: CMP-12
   output: EvalRun
+  input: "{suitePath:string}"
 - doc: DDD-01
   group: Giai đoạn 1
   method: GET
@@ -787,7 +809,64 @@ endpoints:
   scr: SCR-27
   fr: FR-S1-03, FR-S1-04, FR-S1-05, FR-S1-16
   cmp: CMP-21
-  output: "{sources:list:Source!, dataPoints:list:DataPoint!, claims:list:Claim!}"
+  output: "{sources:list:Source!, dataPoints:list:DataPoint!, claims:list:Claim!, report:object, linkChecks:list:LinkCheck!}"
+  outputSchema:
+    type: object
+    properties:
+      sources:
+        type: array
+        items:
+          $ref: "#/components/schemas/Source"
+      dataPoints:
+        type: array
+        items:
+          $ref: "#/components/schemas/DataPoint"
+      claims:
+        type: array
+        items:
+          $ref: "#/components/schemas/Claim"
+      report:
+        description: Báo cáo thị trường hiện có (bản gốc) và lần rà soát gần nhất; không có khi chưa có báo cáo
+        type: object
+        properties:
+          docId:
+            type: string
+          language:
+            type: string
+            enum:
+            - vi
+            - en
+          review:
+            type: object
+            properties:
+              reviewer:
+                type: string
+              at:
+                type: string
+                format: date-time
+              current:
+                description: false khi báo cáo đổi sau lần rà soát (ERR-S1-05)
+                type: boolean
+            additionalProperties: false
+            required:
+            - reviewer
+            - at
+            - current
+        additionalProperties: false
+        required:
+        - docId
+        - language
+      linkChecks:
+        description: Kết quả kiểm tra đường dẫn của lần thu thập gần nhất
+        type: array
+        items:
+          $ref: "#/components/schemas/LinkCheck"
+    additionalProperties: false
+    required:
+    - sources
+    - dataPoints
+    - claims
+    - linkChecks
 - doc: DDD-01
   group: Giai đoạn 1
   method: PUT
@@ -808,7 +887,7 @@ endpoints:
   scr: SCR-27
   fr: FR-S1-06
   cmp: CMP-21
-  output: LinkCheck
+  output: LinkCheck[]
 - doc: DDD-01
   group: Giai đoạn 1
   method: POST
@@ -862,8 +941,29 @@ endpoints:
   scr: SCR-31
   fr: FR-S2-01
   cmp: CMP-22
-  input: "{answer:text!}"
+  input: "{answer:text, recommendation:string, status:enum[answered, open_item, cr], crCode:string}"
   output: BrdReviewLine
+  inputSchema:
+    type: object
+    properties:
+      answer:
+        type: string
+        maxLength: 5000
+      recommendation:
+        type: string
+        maxLength: 500
+        description: Khuyến nghị cho điểm mở, dùng khi status = open_item
+      status:
+        type: string
+        description: answered (mặc định, cần answer), open_item (thêm điểm mở của SRS), cr (đã tạo CR trên BRD từ dòng, cần crCode)
+        enum:
+        - answered
+        - open_item
+        - cr
+      crCode:
+        type: string
+        pattern: ^CR-[0-9]+$
+    additionalProperties: false
 - doc: DDD-02
   group: Giai đoạn 2
   method: POST
@@ -883,7 +983,51 @@ endpoints:
   scr: SCR-32
   fr: FR-S2-03
   cmp: CMP-22
-  output: "{functions:list:FunctionItem!, approval:FunctionListApproval}"
+  output: "{functions:list:FunctionItem!, approval:FunctionListApproval, scope:object}"
+  outputSchema:
+    type: object
+    properties:
+      functions:
+        type: array
+        items:
+          $ref: "#/components/schemas/FunctionItem"
+      approval:
+        $ref: "#/components/schemas/FunctionListApproval"
+      scope:
+        type: object
+        description: Bảng phạm vi theo pha của SRS (cột đầu Pha) và các pha của bảng
+        properties:
+          header:
+            type: array
+            items:
+              type: string
+          rows:
+            type: array
+            items:
+              type: array
+              items:
+                type: string
+          phases:
+            type: array
+            items:
+              type: object
+              properties:
+                no:
+                  type: integer
+                label:
+                  type: string
+              additionalProperties: false
+              required:
+              - no
+              - label
+        additionalProperties: false
+        required:
+        - header
+        - rows
+        - phases
+    additionalProperties: false
+    required:
+    - functions
 - doc: DDD-02
   group: Giai đoạn 2
   method: PUT
@@ -938,7 +1082,7 @@ endpoints:
   scr: SCR-37
   fr: FR-S2-06
   cmp: CMP-22
-  output: NumericExample[]
+  output: ExampleResult[]
   errors: ERR-S2-02
 - doc: DDD-02
   group: Giai đoạn 2
@@ -949,9 +1093,26 @@ endpoints:
   scr: SCR-36
   fr: FR-S2-11
   cmp: CMP-22
-  input: "{source:text!, type:string!}"
+  input: "{source:text!, type:enum[flowchart, sequence, state, usecase]!}"
   output: "{svg:text!}"
   errors: ERR-S2-04
+  inputSchema:
+    type: object
+    properties:
+      source:
+        type: string
+        maxLength: 20000
+      type:
+        type: string
+        enum:
+        - flowchart
+        - sequence
+        - state
+        - usecase
+    additionalProperties: false
+    required:
+    - source
+    - type
 - doc: DDD-03
   group: Giai đoạn 3
   method: GET

@@ -1,0 +1,50 @@
+# Đối tượng có trạng thái của bộ SRS (CHK-S3-08). Lập từ mục 11 của DDD tổng quan (danh mục sơ đồ
+# trạng thái) theo TSK-111, yêu cầu thay đổi số 14; `source` là tài liệu DDD có sơ đồ trạng thái.
+
+items:
+  - name: Tài liệu
+    source: DDD-00
+  - name: Cổng
+    source: DDD-00
+  - name: CR
+    source: DDD-00
+  - name: Lần chạy tác tử
+    source: DDD-00
+  - name: Hồ sơ ký
+    source: DDD-00
+  - name: Câu hỏi làm rõ
+    source: DDD-01
+  - name: Điểm mở
+    source: DDD-01
+  - name: Dòng đánh giá BRD
+    source: DDD-02
+  - name: Danh sách chức năng
+    source: DDD-02
+  - name: ADR
+    source: DDD-03
+  - name: Bộ quy chuẩn giao diện
+    source: DDD-04
+  - name: Nhận xét
+    source: DDD-04
+  - name: Thiết kế màn hình
+    source: DDD-04
+  - name: TSK
+    source: DDD-05
+  - name: Kế hoạch công việc
+    source: DDD-05
+  - name: DEF
+    source: DDD-06
+  - name: Kết quả TC
+    source: DDD-06
+  - name: Bộ test case
+    source: DDD-06
+  - name: Văn bản cho phép
+    source: DDD-07
+  - name: Phát hiện bảo mật
+    source: DDD-07
+  - name: REL
+    source: DDD-07
+  - name: Mục OPS
+    source: DDD-08
+  - name: Mục cần cập nhật
+    source: DDD-08

@@ -710,47 +710,26 @@ const summary = (rs: CheckResult[]) =>
   );
 
 describe('cổng 3 trên bộ TSD, DDD của SDLC-Studio ở cây làm việc (mốc của TSK-111)', () => {
-  it('Pha 2: CHK-S3-03 có 37 vi phạm, CHK-S3-04 có 13, CHK-S3-08 có 1; các CHK chặn khác đạt', async () => {
+  it('Pha 2: mọi CHK của cổng 3 đạt (sau TSK-111: openapi.yaml sinh lại, đặc tả API khớp SRS)', async () => {
     const snap = await snapshotOf(workingTree());
     const rs = runGate(snap, { gate: 3, currentPhase: 2, domain: {} }, registry);
     expect(summary(rs)).toEqual({
       'CHK-S3-01': 'pass 0',
       'CHK-S3-02': 'pass 0',
-      'CHK-S3-03': 'fail 37',
-      'CHK-S3-04': 'fail 13',
+      'CHK-S3-03': 'pass 0',
+      'CHK-S3-04': 'pass 0',
       'CHK-S3-05': 'pass 0',
       'CHK-S3-06': 'pass 0',
       'CHK-S3-07': 'pass 0',
-      // Repo chưa có docs/DDD/_data/stateful-objects.yaml (TSK-093 lập).
-      'CHK-S3-08': 'fail 1',
+      'CHK-S3-08': 'pass 0',
       'CHK-S3-09': 'pass 0',
       'CHK-S3-10': 'pass 0 (16)',
       'CHK-S3-11': 'pass 0 (20)',
       'CHK-S3-12':
-        'stat 0 (ADR: Đề xuất 23, Đã chọn 0, Bị thay thế 0; CMP 28; công nghệ 39; thực thể 105; ' +
+        'stat 0 (ADR: Đề xuất 23, Đã chọn 0, Bị thay thế 0; CMP 28; công nghệ 39; thực thể 107; ' +
         'điểm cuối 175; sơ đồ: component 2, container 1, context 1, er 9, sequence 68, state 23)',
     });
-    // CHK-S3-03: openapi.yaml của repo là đầu ra cũ của gen.py, có 28 chỗ bị sửa tay và 5 chỗ khác bộ
-    // sinh hiện nay (Error có x-cmp, bỏ 4 lược đồ không thao tác nào dùng; báo cáo của generate.ts),
-    // và 4 vi phạm sdlc-schema-ref mà bộ sinh hiện nay không còn tạo ra. Sinh lại tệp thì còn 28.
-    const c3 = messages(rs, 'CHK-S3-03');
-    expect(c3.filter((m) => m.startsWith('docs/DDD/api/openapi.yaml: khác đầu ra'))).toHaveLength(
-      33,
-    );
-    expect(c3.filter((m) => m.startsWith('openapi.yaml, '))).toEqual([
-      'openapi.yaml, components.schemas.Error: [sdlc-schema-ref] Lược đồ "Error" thiếu x-cmp',
-      'openapi.yaml, components.schemas.InstallConfig: [sdlc-schema-ref] Lược đồ "InstallConfig" không được thao tác hay lược đồ nào tham chiếu',
-      'openapi.yaml, components.schemas.Link: [sdlc-schema-ref] Lược đồ "Link" không được thao tác hay lược đồ nào tham chiếu',
-      'openapi.yaml, components.schemas.ModelCallLog: [sdlc-schema-ref] Lược đồ "ModelCallLog" không được thao tác hay lược đồ nào tham chiếu',
-    ]);
-    // CHK-S3-04: 11 trường SRS chưa có trong DDD, 2 mã lỗi DDD thừa (API-01 đến API-07).
-    const c4 = messages(rs, 'CHK-S3-04');
-    expect(c4.filter((m) => m.includes('thiếu trường'))).toHaveLength(11);
-    expect(c4.filter((m) => m.includes('mã lỗi'))).toEqual([
-      'API-04: mã lỗi ERR-TRC-01 có ở DDD nhưng SRS không ghi',
-      'API-05: mã lỗi ERR-AIC-01 có ở DDD nhưng SRS không ghi',
-    ]);
-    expect(gateResult(rs)).toBe('fail');
+    expect(gateResult(rs)).toBe('pass');
   });
 
   it('quy tắc gán chuyển từ gen.py (__fixtures__/assignment-rules.yaml): cùng kết quả CHK-S3-01, 02; bảng gán lệch đúng 1 dòng', async () => {

@@ -5,7 +5,7 @@ type: SRS
 stage: 2
 title: SRS-00. Lõi dùng chung và nền tảng web
 language: vi
-version: "0.7"
+version: "0.8"
 ---
 # SRS-00. Lõi dùng chung và nền tảng web
 
@@ -31,6 +31,7 @@ version: "0.7"
 | 0.4 | 29/11/2026 | FR-PRJ-02, FR-PUB-07, FR-GAT-13, FR-AIC-01, FR-AIC-05; bảng BR mục 5 | FR dẫn tới BR-COR-08, BR-COR-26, BR-COR-27, API-01, API-02; tách bảng BR: BR-COR-01, BR-COR-04 (làm rõ quy tắc của BRD-00) thành bảng tra | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.5 |
 | 0.5 | 29/11/2026 | Mục 7.2 (bảng trường SCR-01) | Thêm trường 2 "Thư điện tử" không bắt buộc; ngôn ngữ giao diện thành trường 3 | Yêu cầu thay đổi số 11: kết quả làm TSK-020 | 0.6 |
 | 0.6 | 30/11/2026 | FR-CHG-01; bảng BR mục 5; sau bảng BR | Cột Pha của FR-CHG-01 thành một số; thêm nhãn Phạm vi, KHI, THÌ cho BR-COR-23 đến 27; thêm khối ví dụ số cho BR-COR-21, 23, 24 | Yêu cầu thay đổi số 13: kết quả TSK-089, chạy cổng 1, 2 trên tài liệu của chính SDLC Studio | 0.7 |
+| 0.7 | 01/12/2026 | Mục 8.3 (API-03, API-04, API-05) | Đầu ra của API-03 và API-05 viết thành tên trường kèm phần giải thích trong ngoặc; mã thoát 2 của API-04 nêu ERR-TRC-01, của API-05 nêu ERR-AIC-01 | Yêu cầu thay đổi số 14: kết quả TSK-111, đối chiếu API của SRS với đặc tả chi tiết (CHK-S3-04) | 0.8 |
 
 Toàn bộ nội dung ở trạng thái (đề xuất), trừ các điểm thuộc quyết định của chủ sản phẩm ở mục 13.1 của BRD tổng quan. Phạm vi theo pha, hệ mã, NFR và Open item theo SRS tổng quan, không nhắc lại ở đây.
 
@@ -627,8 +628,8 @@ Tên lệnh, tên trường và định dạng do người soạn đề xuất; 
 | Lệnh (đề xuất) | `sdlc check` | `sdlc gate <số cổng>` | `sdlc eval` |
 | FR liên quan | FR-TRC-01 đến 04 | FR-GAT-15 | FR-EVL-02, FR-EVL-03 |
 | Đầu vào | Đường dẫn repo (mặc định: thư mục hiện tại) | Đường dẫn repo; số cổng từ 1 đến 8 | Đường dẫn bộ đề; giai đoạn cần chạy (mặc định: tất cả) |
-| Đầu ra | Danh sách vi phạm (loại, mã, tài liệu, vị trí); tỷ lệ phủ từng cặp tầng; ở dạng bảng cho người đọc và dạng có cấu trúc cho máy đọc | Kết quả từng CHK loại Chặn và Thống kê; danh sách vi phạm | Theo từng giai đoạn: tỷ lệ lỗi cài sẵn được phát hiện; tỷ lệ theo BR-COR-24; số dòng thừa |
-| Mã thoát | 0: không có vi phạm; 1: có ít nhất một vi phạm; 2: không chạy được (ERR-TRC-01) | 0: mọi CHK Chặn đạt; 1: có CHK Chặn không đạt; 2: không chạy được | 0: chạy xong; 2: không chạy được |
+| Đầu ra | Danh sách vi phạm (loại, mã, tài liệu, vị trí); tỷ lệ phủ từng cặp tầng (cả hai ở dạng bảng cho người đọc và dạng có cấu trúc cho máy đọc) | Kết quả từng CHK loại Chặn và Thống kê; danh sách vi phạm | Kết quả theo từng giai đoạn (tỷ lệ lỗi cài sẵn được phát hiện, tỷ lệ theo BR-COR-24, số dòng thừa) |
+| Mã thoát | 0: không có vi phạm; 1: có ít nhất một vi phạm; 2: không chạy được (ERR-TRC-01) | 0: mọi CHK Chặn đạt; 1: có CHK Chặn không đạt; 2: không chạy được (ERR-TRC-01) | 0: chạy xong; 2: không chạy được (ERR-AIC-01 khi phần cần tác tử chưa có kết nối Claude) |
 | Ràng buộc | Không cần máy chủ web (NFR-19); không gọi mô hình AI; không cần internet | Như API-03; không chạy tác tử review | Phần cần tác tử thì cần kết nối Claude |
 
 ## 9. Mã lỗi

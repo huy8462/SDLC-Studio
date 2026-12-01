@@ -1,0 +1,49 @@
+# Điểm mở của bộ TSD (CHK-COR-07; lược đồ OpenItem của DDD-01). Sinh từ bảng ở mục 12.2 của TSD
+# tổng quan theo TSK-111 (yêu cầu thay đổi số 14); bảng trong tài liệu vẫn là nơi đọc, tệp này là nơi
+# máy kiểm.
+
+items:
+  - no: 53
+    content: "Việc công bố SDLC Studio như một sản phẩm chạy Claude Code có cần thỏa thuận riêng với Anthropic không (ảnh hưởng: ADR-006, tài liệu cài đặt; chốt trước: Công bố mã nguồn)"
+    options:
+      - "Dùng trên máy của chủ sản phẩm theo ADR-006; trước khi công bố rộng, hỏi Anthropic theo trang Legal and compliance"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Dùng trên máy của chủ sản phẩm theo ADR-006; trước khi công bố rộng, hỏi Anthropic theo trang Legal and compliance"
+    blocking: before_milestone
+  - no: 54
+    content: "Thư viện thành phần giao diện (ảnh hưởng: CMP-16, ADR-010)"
+    options:
+      - "Mantine"
+      - "Phương án khác do chủ sản phẩm chọn"
+    blocking: none
+    decision: "Mantine"
+    decidedOn: "2026-11-29"
+  - no: 55
+    content: "Tên gói npm và tên lệnh (ảnh hưởng: mục 9.2, tài liệu cài đặt)"
+    options:
+      - "Lệnh sdlc; tên gói sdlc-studio"
+      - "Phương án khác do chủ sản phẩm chọn"
+    blocking: none
+    decision: "Lệnh sdlc; tên gói sdlc-studio (yêu cầu thay đổi số 12)"
+    decidedOn: "2026-11-30"
+  - no: 56
+    content: "Tập lệnh Python của bộ skill SRS (ảnh hưởng: CMP-22, TR-03, NFR-16)"
+    options:
+      - "Giữ Python làm phụ thuộc tùy chọn của gói giai đoạn 2; phần lõi cần viết lại bằng TypeScript"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Giữ Python làm phụ thuộc tùy chọn của gói giai đoạn 2; phần lõi cần viết lại bằng TypeScript"
+    blocking: none
+  - no: 57
+    content: "Mô hình Claude mặc định cho từng loại tác tử (ảnh hưởng: SCR-20)"
+    options:
+      - "Không đặt mặc định trong mã (FR-AIC-11); tài liệu cài đặt gợi ý mô hình theo loại tác tử"
+      - "Phương án khác do chủ sản phẩm chọn"
+    recommendation: "Không đặt mặc định trong mã (FR-AIC-11); tài liệu cài đặt gợi ý mô hình theo loại tác tử"
+    blocking: none
+  - no: 58
+    content: "Ngưỡng cảnh báo cỡ TSK và việc chỉ cảnh báo hay chặn duyệt kế hoạch (ảnh hưởng: BR-S5-27, CMP-25; chốt trước: Pha 3)"
+    options:
+      - "Chỉ cảnh báo; hơn 10 bước hoặc hơn 15 tệp dự kiến"
+      - "Chặn duyệt kế hoạch khi vượt ngưỡng"
+    recommendation: "Chỉ cảnh báo; hơn 10 bước hoặc hơn 15 tệp dự kiến"
+    blocking: before_milestone

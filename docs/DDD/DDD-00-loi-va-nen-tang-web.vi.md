@@ -5,14 +5,14 @@ type: DDD
 stage: 3
 title: DDD-00. Lõi và nền tảng web
 language: vi
-version: "0.9"
+version: "0.10"
 ---
 # DDD-00. Lõi và nền tảng web
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-00 |
-| Phiên bản | 0.9 |
+| Phiên bản | 0.10 |
 | Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 7 (kết quả chạy thử ở mốc M0.2), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 9 (kết quả làm TSK-013, TSK-014), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.6 theo yêu cầu thay đổi số 10 (kết quả làm TSK-015 đến TSK-018), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.7 theo yêu cầu thay đổi số 11 (kết quả làm TSK-019 đến TSK-021), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.8 theo yêu cầu thay đổi số 12 (kết quả Pha 0), chủ sản phẩm duyệt ngày 30/11/2026; bản 0.9 theo yêu cầu thay đổi số 13 (kết quả Pha 1), chủ sản phẩm duyệt ngày 01/12/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.vi.md) bản 0.7 |
@@ -33,6 +33,7 @@ version: "0.9"
 | 0.6 | 29/11/2026 | Mục 3.2 (thêm `DoctorCheck`); mục 5.16; mục 6 (`runDoctor`) | Thêm thực thể `DoctorCheck` làm đầu ra của `runDoctor`; giao diện web nạp biến CSS và lớp toàn cục của Mantine bằng tệp CSS sinh sẵn từ `docs/UIUX/tokens.json`, `MantineProvider` chạy với `withCssVariables` và `withGlobalClasses` bằng false, không dùng thuộc tính kiểu theo khung nhìn | Yêu cầu thay đổi số 11: kết quả làm TSK-019 đến TSK-021; tiêu đề CSP `default-src 'self'` chặn thẻ `<style>` mà Mantine chèn | 0.7 |
 | 0.7 | 29/11/2026 | Mục 3.2 (`DocumentView`, `EvalRun`, `Section`); mục 5.1; mục 5.7; mục 5.9; mục 5.12; mục 5.16; mục 5.17; mục 6 (`saveConnection`, `testConnection`); sơ đồ UC-7.1 ở mục 7.7 | `DocumentView` thêm `source`, giao diện dựng Markdown; bộ nối Claude: thêm biến môi trường được truyền, kiểm tra kết nối trước khi ghi kho bí mật, mã lỗi và kết quả của hai điểm cuối kết nối, hướng dẫn đăng nhập thuê bao thay nút; `EvalRun` thêm `appVersion`, lược đồ bộ đề; template gói miền có hậu tố ngôn ngữ; sơ đồ vẽ trong khung riêng; `sdlc eval` bỏ trống bộ đề dùng bộ đề đi kèm | Yêu cầu thay đổi số 12: kết quả làm TSK-022 đến TSK-033 (Pha 0) | 0.8 |
 | 0.8 | 01/12/2026 | Mục 4.2 (bước 2); mục 4.3 (bước 2); mục 4.4; mục 4.7; cuối các mục 5.1, 5.2, 5.4, 5.6, 5.8, 5.9, 5.10, 5.12, 5.16; mục 8 | Câu chữ trạng thái theo sơ đồ (Chờ ký đòi lần nộp chưa đủ chữ ký; cổng không có vai trò ký không "đủ chữ ký"); cổng Mở lại coi như đã ký khi mở giai đoạn sau; phiên bản tài liệu và `draft`; bộ nhớ đệm của CMP-02; tăng phiên bản khi nộp, hiệu lực hồ sơ ký; trường mới của `AgentDefinition`, SSE, review; xuất bản; so bản dịch; CR và bộ đề; đường dẫn màn hình Pha 1; `CheckContext` và CHK-COR | Yêu cầu thay đổi số 13: kết quả làm TSK-034 đến TSK-089 (Pha 1), chủ sản phẩm duyệt ngày 01/12/2026 | 0.9 |
+| 0.9 | 01/12/2026 | Mục 3.2 (`DomainPackInfo`, `EvalStageResult`, `SignoffView`); mục 6 (`saveSection`, `listSignoffs`, `getEvalRun`) | `DomainPackInfo` thêm tên hiển thị, ngôn ngữ, thư mục, template và từ mơ hồ; `EvalStageResult` thêm `note`; thực thể `SignoffView` (hồ sơ ký kèm hiệu lực) là đầu ra của `listSignoffs`; `saveSection` nhận `confirmUnsigned`; `getEvalRun` nhận `suitePath`. Dữ liệu sinh đặt ở `docs/DDD/_data`, `openapi.yaml` sinh lại từ đó | Yêu cầu thay đổi số 14: kết quả làm TSK-090 đến TSK-111 (Pha 2) | 0.10 |
 
 ## 1. Phạm vi
 
@@ -152,6 +153,7 @@ erDiagram
     DoctorCheck
     ModelCallLog
     Link
+    SignoffView
     RunEvent
     AuditRecord
     ExportFile
@@ -495,6 +497,14 @@ Nơi lưu: `.sdlc/signoffs/G<n>/<seq>-<vai trò ký>.yaml`. Thành phần quản
 | `authorIsSigner` | boolean | M |  | Cờ "người soạn và người ký là một" (FR-GAT-12) |
 | `note` | text | O | Tối đa 2.000 ký tự | Ghi chú của người ký |
 
+#### Hồ sơ ký kèm hiệu lực (`SignoffView`)
+
+Nơi lưu: Giá trị tính. Thành phần quản lý: CMP-04. Mọi thuộc tính của Signoff, thêm validity (allOf trong openapi.yaml)
+
+| Thuộc tính | Kiểu | Bắt buộc | Ràng buộc | Mô tả |
+|---|---|---|---|---|
+| `validity` | enum[valid, invalid, superseded] | M |  | Hiệu lực tính trên đầu nhánh (mục 4.4 của DDD-00; FR-GAT-14, FR-GAT-16) |
+
 #### Bản ghi trả lại (`ReturnRecord`)
 
 Nơi lưu: `.sdlc/gates/G<n>/returns/<seq>.yaml`. Thành phần quản lý: CMP-04.
@@ -654,6 +664,11 @@ Nơi lưu: `packs/<tên>/pack.yaml` trong bản cài đặt. Thành phần quả
 | `glossaryCount` | integer | M |  | Số thuật ngữ |
 | `vagueWordCount` | integer | M |  | Số từ mơ hồ |
 | `extraChecks` | list:string | M |  | Mã CHK bổ sung |
+| `title` | object | O |  | Tên hiển thị theo ngôn ngữ (yêu cầu thay đổi số 13, SCR-21) |
+| `languages` | list:enum[vi, en] | O |  | Ngôn ngữ của template (yêu cầu thay đổi số 13, SCR-21) |
+| `source` | string | O |  | Thư mục gói, tương đối với bản cài đặt, ví dụ packs/default (yêu cầu thay đổi số 13, SCR-21) |
+| `templates` | list:object | O |  | Template tài liệu của gói (yêu cầu thay đổi số 13, SCR-21) |
+| `vagueWords` | list:object | O |  | Danh mục từ mơ hồ kèm gợi ý viết lại (yêu cầu thay đổi số 13, SCR-21) |
 
 #### Thuật ngữ (`GlossaryTerm`)
 
@@ -693,6 +708,7 @@ Nơi lưu: Trong EvalRun. Thành phần quản lý: CMP-12.
 | `impactMatched` | integer | O | E của BR-COR-24 | Số dòng trùng đáp án |
 | `impactPercent` | decimal | O |  | Tỷ lệ theo BR-COR-24 |
 | `extraLines` | integer | O |  | Số dòng thừa |
+| `note` | string | O |  | Ghi chú, ví dụ giai đoạn chưa chấm được theo cổng hoặc cổng tác động khác đáp án |
 
 #### Kích thước màn hình (`Viewport`)
 
@@ -1341,7 +1357,7 @@ Bảng dưới sinh từ `tools/tsd-ddd/spec/endpoints.txt`; đặc tả đầy 
 | `GET /projects/{projectId}/stages/{stage}` | `getStageWorkspace` | Tài liệu, trạng thái cổng, lần chạy và thao tác của một giai đoạn | SCR-06 | FR-GAT-02, FR-DOC-04 | CMP-04 |  | `StageWorkspace` |  |
 | `GET /projects/{projectId}/documents` | `listDocuments` | Danh sách tài liệu, lọc theo giai đoạn | SCR-06 | FR-DOC-01, FR-DOC-04 | CMP-01 | `{stage:integer, language:enum[vi, en]}` | `Document[]` |  |
 | `GET /projects/{projectId}/documents/{docId}` | `getDocument` | Tài liệu theo mục, mục lục, mã, ba trạng thái thông tin | SCR-07 | FR-DOC-02, FR-DOC-09 | CMP-01 | `{language:enum[vi, en], commit:commit}` | `DocumentView` | ERR-TRC-01 |
-| `PUT /projects/{projectId}/documents/{docId}/sections/{sectionId}` | `saveSection` | Lưu một mục: ghi tệp, commit, chạy lại kiểm tra truy vết | SCR-07 | FR-DOC-03, FR-TRC-05, FR-CHG-07 | CMP-01 | `{content:text!, baseHash:hash!, language:enum[vi, en]!}` | `{commit:commit!, violations:list:Violation!}` | ERR-DOC-02, ERR-DOC-03, ERR-PRJ-04 |
+| `PUT /projects/{projectId}/documents/{docId}/sections/{sectionId}` | `saveSection` | Lưu một mục: ghi tệp, commit, chạy lại kiểm tra truy vết | SCR-07 | FR-DOC-03, FR-TRC-05, FR-CHG-07 | CMP-01 | `{content:text!, baseHash:hash!, language:enum[vi, en]!, confirmUnsigned:boolean}` | `{commit:commit!, violations:list:Violation!}` | ERR-DOC-02, ERR-DOC-03, ERR-PRJ-04 |
 | `POST /projects/{projectId}/documents/{docId}/codes` | `allocateCode` | Cấp mã kế tiếp cho một mục mới | SCR-07 | FR-DOC-05 | CMP-01 | `{prefix:string!}` | `{code:code!}` | ERR-DOC-03 |
 | `POST /projects/{projectId}/documents/{docId}/items/{code}/retire` | `retireItem` | Bỏ một mục có mã, giữ mã với ghi chú | SCR-07 | FR-DOC-06 | CMP-01 | `{reason:string!}` | `{commit:commit!}` | ERR-DOC-04, ERR-DOC-03 |
 | `GET /projects/{projectId}/documents/{docId}/versions` | `listVersions` | Các phiên bản và bảng ghi nhận thay đổi | SCR-08 | FR-DOC-07 | CMP-01 |  | `{versions:list:object!}` |  |
@@ -1362,7 +1378,7 @@ Bảng dưới sinh từ `tools/tsd-ddd/spec/endpoints.txt`; đặc tả đầy 
 | `PUT /projects/{projectId}/gates/{gate}/submissions/{seq}/flags/{flagId}` | `resolveFlag` | Chọn cách xử lý cho một điểm gắn cờ | SCR-11 | FR-GAT-09 | CMP-04 | `{resolution:enum[fixed, accepted, not_applicable]!}` | `Flag` | ERR-GAT-05 |
 | `POST /projects/{projectId}/gates/{gate}/submissions/{seq}/approve` | `approveSubmission` | Duyệt: ghi hồ sơ ký cho một vai trò ký | SCR-11 | FR-GAT-08, FR-GAT-10, FR-GAT-11, FR-GAT-12, FR-GAT-13 | CMP-04 | `{signRole:string!, note:text}` | `Signoff` | ERR-GAT-02, ERR-GAT-04, ERR-GAT-05, ERR-GAT-07, ERR-PRJ-04 |
 | `POST /projects/{projectId}/gates/{gate}/submissions/{seq}/return` | `returnSubmission` | Trả lại kèm lý do | SCR-11 | FR-GAT-08 | CMP-04 | `{signRole:string!, reason:text!}` | `ReturnRecord` | ERR-GAT-03, ERR-GAT-05 |
-| `GET /projects/{projectId}/gates/{gate}/signoffs` | `listSignoffs` | Lịch sử hồ sơ ký và hiệu lực của từng hồ sơ | SCR-12 | FR-GAT-14 | CMP-04 |  | `Signoff[]` |  |
+| `GET /projects/{projectId}/gates/{gate}/signoffs` | `listSignoffs` | Lịch sử hồ sơ ký và hiệu lực của từng hồ sơ | SCR-12 | FR-GAT-14 | CMP-04 |  | `SignoffView[]` |  |
 | **Xuất bản và song ngữ** | | | | | | | | |
 | `POST /projects/{projectId}/exports` | `createExport` | Xuất tài liệu, bảng đặc tả hoặc ma trận truy vết | SCR-09, SCR-13 | FR-PUB-01, FR-PUB-02, FR-PUB-03, FR-PUB-04, FR-TRC-08 | CMP-08 | `{kind:enum[document, spec_table, trace_matrix]!, docId:string, table:string, format:enum[docx, html, xlsx]!, language:enum[vi, en]!}` | `ExportFile` | ERR-PUB-01, ERR-PUB-02 |
 | `GET /projects/{projectId}/exports` | `listExports` | Các bản xuất đã tạo | SCR-09 | FR-PUB-03 | CMP-08 |  | `ExportFile[]` |  |
@@ -1388,7 +1404,7 @@ Bảng dưới sinh từ `tools/tsd-ddd/spec/endpoints.txt`; đặc tả đầy 
 | **Bộ đề đánh giá** | | | | | | | | |
 | `GET /evals` | `listEvalRuns` | Các lần chạy bộ đề và kết quả theo giai đoạn | SCR-23 | FR-EVL-01, FR-EVL-03 | CMP-12 | `{suitePath:path}` | `EvalRun[]` |  |
 | `POST /evals` | `startEvalRun` | Chạy bộ đề (cùng lõi với API-05) | SCR-23 | FR-EVL-02, FR-EVL-03 | CMP-12 | `{suitePath:path!, stages:list:integer}` | `EvalRun` | ERR-AIC-01, ERR-PRJ-02 |
-| `GET /evals/{evalRunId}` | `getEvalRun` | Kết quả một lần chạy, so với lần trước | SCR-23 | FR-EVL-03 | CMP-12 |  | `EvalRun` |  |
+| `GET /evals/{evalRunId}` | `getEvalRun` | Kết quả một lần chạy, so với lần trước | SCR-23 | FR-EVL-03 | CMP-12 | `{suitePath:string}` | `EvalRun` |  |
 <!-- GEN:ENDPOINTS:END -->
 
 ## 7. Sơ đồ tuần tự của từng UC
