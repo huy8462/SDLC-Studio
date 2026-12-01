@@ -1677,7 +1677,7 @@ endpoints:
   scr: SCR-62
   fr: FR-S6-10
   cmp: CMP-26
-  input: "{tc:code, uatStep:string, requirement:code, outOfScope:boolean, crCode:string, build:string!, severity:enum[critical, high, medium, low]!, reproSteps:text!, source:enum[sit, uat, performance, security]!}"
+  input: "{tc:code, uatStep:string, requirement:code, outOfScope:boolean, crCode:string, build:string!, severity:enum[critical, high, medium, low], reproSteps:text!, source:enum[sit, uat, performance, security]!}"
   output: Defect
   errors: ERR-S6-05
 - doc: DDD-06
@@ -1702,7 +1702,7 @@ endpoints:
   fr: FR-S6-13
   cmp: CMP-26
   input: "{build:string}"
-  output: UatResult[]
+  output: "{scripts:list:object!, results:list:UatResult!}"
 - doc: DDD-06
   group: Giai đoạn 6
   method: POST

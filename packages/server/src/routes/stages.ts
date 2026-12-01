@@ -87,9 +87,21 @@ import {
 } from '@sdlc-studio/stage-s5';
 import {
   approveTcSet,
+  changeDefectStatus,
+  composeAcceptanceReport,
+  createDefect,
   editExpectedValue,
   getCoverageMatrix,
   getTcApproval,
+  getTestRun,
+  listDefects,
+  listTestRuns,
+  listUatResults,
+  saveManualResult,
+  saveUatResult,
+  startTestRun,
+  startUat,
+  type SitDeps,
 } from '@sdlc-studio/stage-s6';
 
 import { projectAndActor } from '../actor.js';
@@ -97,6 +109,7 @@ import { maybeJob } from '../jobs.js';
 import type { Call, Outcome, RouteTable } from '../app.js';
 import { gateEngine } from '../gate-engine.js';
 import { uploadedFile } from '../multipart.js';
+import { CODE_LOADERS } from './projects.js';
 import { agentDeps } from './runs.js';
 
 const reply = <T>(r: Result<T>, status = 200): Result<Outcome> =>
@@ -476,7 +489,160 @@ export const s6Routes: RouteTable = {
     if (!phase.ok) return phase;
     return reply(await getCoverageMatrix(call.ctx, p.value.opened, p.value.actor, phase.value));
   },
+
+  // Phần SIT, UAT (TSK-138; mục 5.3 đến 5.7 của DDD-06).
+  listTestRuns: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await listTestRuns(p.value.opened, p.value.actor));
+  },
+
+  startTestRun: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    const deps = await sitDeps(call);
+    // Một đợt gọi môi trường SIT cho từng TC: chạy nền khi trình duyệt yêu cầu (mục 5.3).
+    return maybeJob(
+      call,
+      { projectCode: opened.project.value.code, stage: 6, type: 's6.sit-run' },
+      async (progress, signal) =>
+        reply(await startTestRun(call.ctx, opened, actor, call.body, deps, progress, signal), 201),
+    );
+  },
+
+  getTestRun: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const seq = sitRunOf(call.params['sitRunId']);
+    if (!seq.ok) return seq;
+    return reply(await getTestRun(p.value.opened, p.value.actor, seq.value));
+  },
+
+  saveManualResult: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const seq = sitRunOf(call.params['sitRunId']);
+    if (!seq.ok) return seq;
+    return reply(
+      await saveManualResult(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        seq.value,
+        call.params['tc'] ?? '',
+        call.body['steps'],
+      ),
+    );
+  },
+
+  listDefects: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await listDefects(p.value.opened, p.value.actor, {
+        status: queryText(call.query['status']),
+        severity: queryText(call.query['severity']),
+      }),
+    );
+  },
+
+  createDefect: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await createDefect(call.ctx, p.value.opened, p.value.actor, call.body, {
+        loaders: CODE_LOADERS,
+      }),
+      201,
+    );
+  },
+
+  changeDefectStatus: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    const def = call.params['def'] ?? '';
+    const deps = await sitDeps(call);
+    // Sang Chờ kiểm thử lại thì chạy một đợt SIT (FR-S6-12): chạy nền khi trình duyệt yêu cầu.
+    return maybeJob(
+      call,
+      { projectCode: opened.project.value.code, stage: 6, type: `s6.defect:${def}` },
+      async (progress, signal) => {
+        const r = await changeDefectStatus(
+          call.ctx,
+          opened,
+          actor,
+          def,
+          call.body,
+          deps,
+          progress,
+          signal,
+        );
+        return r.ok ? ok({ status: 201, body: r.value.defect }) : r;
+      },
+    );
+  },
+
+  listUatResults: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await listUatResults(call.ctx, p.value.opened, p.value.actor, queryText(call.query['build'])),
+    );
+  },
+
+  startUat: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await startUat(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['uc'] ?? '',
+        call.body['build'],
+      ),
+      201,
+    );
+  },
+
+  saveUatResult: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await saveUatResult(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['uc'] ?? '',
+        call.body['build'],
+        call.body['steps'],
+      ),
+    );
+  },
+
+  composeAcceptanceReport: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await composeAcceptanceReport(call.ctx, p.value.opened, p.value.actor, call.body['build']),
+      201,
+    );
+  },
 };
+
+/** Số thứ tự đợt SIT từ tham số đường dẫn (`SIT-001` hoặc `1`); sai dạng thì SYS-02. */
+function sitRunOf(value: string | undefined): Result<number> {
+  const m = /^(?:SIT-)?0*([1-9][0-9]*)$/.exec(value ?? '');
+  return m?.[1] ? ok(Number(m[1])) : err('SYS-02', { field: 'sitRunId' });
+}
+
+/** Kho bí mật cho thông tin xác thực của môi trường SIT (API-10). */
+async function sitDeps(call: Pick<Call, 'deps'>): Promise<SitDeps> {
+  const secrets = call.deps.claude?.secretStore ?? (await call.deps.doctorDeps()).secretStore;
+  return { secrets };
+}
 
 /** Tham số truy vấn dạng chuỗi; vắng hoặc rỗng thì `undefined`. */
 const queryText = (v: unknown): string | undefined =>

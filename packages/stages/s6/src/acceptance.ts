@@ -13,11 +13,12 @@
  */
 import { Buffer } from 'node:buffer';
 
-import { parseDocument } from '@sdlc-studio/core/docstore';
+import { parseDocument, type Document } from '@sdlc-studio/core/docstore';
 import { commit, headCommit, readBlobs, listFiles } from '@sdlc-studio/core/git';
 import { err, ok, stringifyYaml, timestamp, type Result } from '@sdlc-studio/core/kernel';
 import {
   authorize,
+  listProjectDocuments,
   statusResolver,
   type Actor,
   type OpenedProject,
@@ -257,7 +258,7 @@ export async function composeAcceptanceReport(
   opened: OpenedProject,
   actor: Actor,
   rawBuild: unknown,
-): Promise<Result<{ path: string; build: string }>> {
+): Promise<Result<Document>> {
   const allowed = authorize(actor, 'document.edit');
   if (!allowed.ok) return allowed;
   const build = typeof rawBuild === 'string' ? rawBuild.trim() : '';
@@ -322,5 +323,9 @@ export async function composeAcceptanceReport(
     },
     ctx.commitOptions,
   );
-  return done.ok ? ok({ path, build }) : done;
+  if (!done.ok) return done;
+  const docs = await listProjectDocuments(ctx, opened, actor, { stage: 6, language: lang });
+  if (!docs.ok) return docs;
+  const doc = docs.value.find((d) => d.docId === ACCEPTANCE_ID && d.language === lang);
+  return doc ? ok(doc) : err('SYS-03', { docId: ACCEPTANCE_ID });
 }

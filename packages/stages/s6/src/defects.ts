@@ -6,8 +6,8 @@
  *   `crCode` là CR đang có (ERR-S6-05). `severity` vắng thì lấy mức gợi ý theo BR-S6-25 từ ưu tiên
  *   của TC phát hiện (hoặc ưu tiên cao nhất của các TC có cùng mã yêu cầu): Bắt buộc là `high`, còn
  *   lại `medium`; người kiểm thử chọn lại được. Mã DEF cấp qua `.sdlc/counters.yaml` trong cùng commit.
- * - `changeDefectStatus`: chỉ nhận chuyển có trong sơ đồ DEF (ERR-DOC-01). Hoãn: người gọi giữ một vai
- *   trò ký của cổng 6, có lý do (ERR-S6-03). Không phải lỗi: có lý do, `decidedBy` là người gọi.
+ * - `changeDefectStatus`: chỉ nhận chuyển có trong sơ đồ DEF (ERR-DOC-01). Hoãn: người gọi giữ vai trò
+ *   ký Trưởng nhóm kiểm thử của cổng 6 (mục 5.7), có lý do (ERR-S6-03). Không phải lỗi: có lý do, `decidedBy` là người gọi.
  *   Chờ kiểm thử lại: có `fixBuild`; hệ thống chạy một đợt SIT trên `fixBuild` gồm TC phát hiện lỗi và
  *   mọi TC có cùng mã yêu cầu (FR-S6-12), rồi TC phát hiện lỗi Đạt thì DEF sang Đã đóng, Không đạt thì
  *   về Đang sửa. Đã đóng bằng tay: TC phát hiện lỗi phải Đạt trên `fixBuild`; DEF từ UAT cần bước UAT
@@ -27,7 +27,6 @@ import {
   readEnvironments,
   type Actor,
   type OpenedProject,
-  type Project,
   type ProjectContext,
   type TraceOptions,
 } from '@sdlc-studio/core/project';
@@ -50,7 +49,7 @@ import {
 import { defectPath, formatDefect, nextDefectCode, readS6Exec } from './exec-store.js';
 import { tcOutcome } from './outcome.js';
 import type { TcPriority, TestCase } from './rules.js';
-import { testCasesAt } from './routes.js';
+import { testCasesAt, testLeadSignRoles } from './routes.js';
 import { executionOpen, startTestRun, type SitDeps } from './sit.js';
 
 type Ctx = Pick<ProjectContext, 'paths' | 'clock' | 'commitOptions'>;
@@ -164,11 +163,6 @@ export function closeProblem(
   const step = result?.steps.find((s) => s.step === at.step);
   return step?.outcome === 'pass' ? ok(undefined) : fail;
 }
-
-/** Vai trò ký của cổng 6 (BR-S6-06, CHK-S6-06). */
-export const gate6SignRoles = (project: Pick<Project, 'gates'>): string[] => [
-  ...(project.gates.find((g) => g.gate === 6)?.signRoles ?? []),
-];
 
 function oneLine(raw: unknown): string {
   return typeof raw === 'string' ? raw.normalize('NFC').replace(LINE_BREAK, ' ').trim() : '';
@@ -436,7 +430,7 @@ async function writeDefect(
 }
 
 /**
- * `changeDefectStatus` (FR-S6-11, FR-S6-12). Hoãn cần một vai trò ký của cổng 6 (`gate.approve`),
+ * `changeDefectStatus` (FR-S6-11, FR-S6-12). Hoãn cần vai trò ký Trưởng nhóm kiểm thử (`gate.approve`),
  * chuyển khác cần quyền người soạn. Sang Chờ kiểm thử lại có TC phát hiện lỗi thì chạy đợt SIT kiểm thử
  * lại trên `fixBuild` ở môi trường SIT đầu tiên có địa chỉ, rồi chuyển tiếp theo kết quả.
  */
@@ -452,7 +446,7 @@ export async function changeDefectStatus(
 ): Promise<Result<ChangeStatusOutput>> {
   const allowed =
     input.to === 'deferred'
-      ? authorize(actor, 'gate.approve', { signRoles: gate6SignRoles(opened.project.value) })
+      ? authorize(actor, 'gate.approve', { signRoles: testLeadSignRoles(opened.project.value) })
       : authorize(actor, 'document.edit');
   if (!allowed.ok) return allowed;
   if (!DEF_PATTERN.test(code)) return err('SYS-02', { field: 'def' });

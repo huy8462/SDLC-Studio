@@ -6894,7 +6894,6 @@ paths:
               additionalProperties: false
               required:
               - build
-              - severity
               - reproSteps
               - source
       parameters:
@@ -7021,9 +7020,20 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/UatResult"
+                type: object
+                properties:
+                  scripts:
+                    type: array
+                    items:
+                      type: object
+                  results:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/UatResult"
+                additionalProperties: false
+                required:
+                - scripts
+                - results
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":

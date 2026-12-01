@@ -9355,7 +9355,7 @@ export interface operations {
                     crCode?: string;
                     build: string;
                     /** @enum {string} */
-                    severity: "critical" | "high" | "medium" | "low";
+                    severity?: "critical" | "high" | "medium" | "low";
                     reproSteps: string;
                     /** @enum {string} */
                     source: "sit" | "uat" | "performance" | "security";
@@ -9449,7 +9449,10 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["UatResult"][];
+                    "application/json": {
+                        scripts: Record<string, never>[];
+                        results: components["schemas"]["UatResult"][];
+                    };
                 };
             };
             400: components["responses"]["BadRequest"];

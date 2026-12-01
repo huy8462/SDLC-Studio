@@ -398,7 +398,12 @@ describe('UAT và biên bản nghiệm thu (TSK-137)', () => {
     expect(def.ok && def.value.code).toBe('DEF-001');
 
     const report = await composeAcceptanceReport(f.ctx, f.opened, writer, BUILD);
-    expect(report.ok && report.value.path).toBe(acceptancePath('vi'));
+    expect(report.ok && report.value).toMatchObject({
+      docId: 'TEST-NGHIEM-THU',
+      type: 'TEST',
+      language: 'vi',
+      version: '0.1',
+    });
     const file = await readFileAt(f.t.repo, 'HEAD', acceptancePath('vi'));
     const text = file.ok ? file.value.content : '';
     expect(text).toContain('build: 3716475a1b2c');
