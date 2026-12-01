@@ -5,6 +5,8 @@
  * được có vi phạm mức critical hoặc serious. Chạy trên máy chủ riêng để thấy SCR-01 trước khi thiết
  * lập lần đầu. Màn hình của Pha 2 (SCR-39 đến 52, 57 đến 59; TSK-110) kiểm trên bản sao repo
  * SDLC-Studio có thêm phương án kiến trúc và test case mẫu để các màn hình ở trạng thái có dữ liệu.
+ * SCR-54, SCR-55 (`s5.spec.ts`), SCR-60 đến SCR-64 (`s6-exec.spec.ts`) và SCR-17 có dữ liệu
+ * (`usage.spec.ts`) được kiểm axe trong luồng của chúng (TSK-140).
  */
 import { readdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
