@@ -930,5 +930,9 @@
   "s5.trace.phaseN": "Phase {{n}}",
   "s5.trace.files": "Source files",
   "s5.trace.notAccepted": "No accepted TSK",
-  "s5.trace.empty": "This phase has no FR."
+  "s5.trace.empty": "This phase has no FR.",
+  "agentType.plan": "Planning agent",
+  "agentType.code": "Coding agent",
+  "agentType.task-review": "TSK review agent",
+  "agentType.test-script": "Test automation agent"
 }

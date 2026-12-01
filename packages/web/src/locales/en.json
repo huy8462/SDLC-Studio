@@ -700,7 +700,11 @@
     "compose-ddd": "DDD drafting agent",
     "tokens": "Design tokens agent",
     "revise": "Screen revision agent",
-    "test-design": "Test design agent"
+    "test-design": "Test design agent",
+    "plan": "Planning agent",
+    "code": "Coding agent",
+    "task-review": "TSK review agent",
+    "test-script": "Test automation agent"
   },
   "workspace": {
     "title": "Stage workspace",

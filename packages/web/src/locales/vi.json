@@ -700,7 +700,11 @@
     "compose-ddd": "Tác tử soạn DDD",
     "tokens": "Tác tử bộ quy chuẩn giao diện",
     "revise": "Tác tử sửa màn hình",
-    "test-design": "Tác tử thiết kế test"
+    "test-design": "Tác tử thiết kế test",
+    "plan": "Tác tử lập kế hoạch",
+    "code": "Tác tử viết mã",
+    "task-review": "Tác tử review TSK",
+    "test-script": "Tác tử viết kịch bản tự động"
   },
   "workspace": {
     "title": "Không gian làm việc của giai đoạn",

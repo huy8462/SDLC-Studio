@@ -7,6 +7,7 @@ export * from './defect-codes.js';
 export * from './outcome.js';
 export * from './api-script.js';
 export * from './sit.js';
+export * from './script-scan.js';
 export * from './rules.js';
 export * from './coverage.js';
 export * from './checks.js';

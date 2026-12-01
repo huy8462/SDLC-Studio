@@ -2,7 +2,7 @@
  * Tác tử của giai đoạn 6, phần thiết kế test (mục 2.2, 5.1 của DDD-06; TSK-107; FR-S6-02, FR-S6-18):
  * soạn kế hoạch kiểm thử, bộ test case, kịch bản UAT và dữ liệu kiểm thử (`test-design`), và phần skill
  * riêng của tác tử review cổng 6 (CHK-S6-10). Nội dung skill đọc từ `skills/<thư mục>/SKILL.md` của gói.
- * Tác tử `test-script` của phần SIT thuộc Pha 3.
+ * Tác tử `test-script` của phần SIT (TSK-136) viết kịch bản tự động cho TC tự động của bộ đã duyệt.
  *
  * Bảng tính sẵn (mục 5.1 của DDD-06): trước phiên, gói tính cho từng BR của đợt `G`, `N`, số TC tối
  * thiểu `1 + 2 × G + N` (đã áp dòng sửa của `br-thresholds.yaml`), cặp giá trị biên của từng ngưỡng, ô
@@ -55,9 +55,11 @@ import {
   type TestCase,
   type TestDataFinding,
 } from './rules.js';
+import { SCRIPTS_DIR } from './api-script.js';
+import { scriptProblems, scriptTc } from './script-scan.js';
 import { S6_FILES, TEST_DIR } from './store.js';
 
-export const S6_SKILLS = ['test-design', 'review-s6'] as const;
+export const S6_SKILLS = ['test-design', 'review-s6', 'test-script'] as const;
 export type S6Skill = (typeof S6_SKILLS)[number];
 
 /** Nội dung `skills/<tên>/SKILL.md` của gói giai đoạn 6. */
@@ -613,5 +615,82 @@ export const S6_REVIEW_DEFINITION: AgentDefinition = {
   },
 };
 
+// ---------------------------------------------------------------- tác tử viết kịch bản (TSK-136)
+
+export const TEST_SCRIPT_AGENT = 'test-script';
+const DDD_API_DIR = 'docs/DDD/api';
+const UIUX_DIR = 'docs/UIUX';
+
+/**
+ * Đơn vị của `test-script` trong cây phụ `dir` (đơn vị là một TC): chỉ ghi hoặc sửa tệp kịch bản
+ * `scripts/ui/<TC>.spec.ts`, `scripts/api/<TC>.yaml` của TC tự động trong bộ test case tại HEAD của cây
+ * phụ; không xóa, không liên kết tượng trưng (OUT_OF_SCOPE). Nội dung theo `scriptProblems`: tệp giao
+ * diện chỉ nhập `@playwright/test` và ghi mã TC, tệp API đúng lược đồ (SYS-02).
+ */
+export async function checkScriptUnit(dir: string): Promise<Result<void>> {
+  const changes = await worktreeChanges(dir);
+  if (!changes.ok) return changes;
+  const offending: string[] = [];
+  const written: string[] = [];
+  for (const c of changes.value) {
+    const link = symlinkOn(dir, c.path);
+    if (link !== undefined) offending.push(`${link} (liên kết tượng trưng)`);
+    else if (!c.path.startsWith(`${SCRIPTS_DIR}/`) || scriptTc(c.path) === undefined)
+      offending.push(c.path);
+    else if (c.kind === 'deleted') offending.push(`${c.path} (không xóa kịch bản)`);
+    else written.push(c.path);
+  }
+  if (offending.length > 0) return err(OUT_OF_SCOPE, { files: offending.join(', ') });
+  const docs = await headDocs(dir);
+  if (!docs.ok) return docs;
+  const cases = new Map<string, TestCase>();
+  for (const text of docs.value.values()) {
+    if (isTranslationText(text)) continue;
+    for (const t of readTestCases(text)) if (!cases.has(t.code)) cases.set(t.code, t);
+  }
+  const problems = written.flatMap((p) =>
+    scriptProblems(p, readFileSync(join(dir, p), 'utf8'), cases),
+  );
+  return problems.length === 0
+    ? ok(undefined)
+    : err('SYS-02', { files: written.join(', '), reason: listed(problems) });
+}
+
+/** Điều kiện của `test-script`: bộ test case đã được duyệt (FR-S6-19) tại commit của lần chạy. */
+export async function tcSetApproved(ctx: DefinitionContext): Promise<Result<void>> {
+  const files = await filesUnder(ctx, [S6_FILES.approval]);
+  if (!files.ok) return files;
+  return files.value.includes(S6_FILES.approval)
+    ? ok(undefined)
+    : err('SYS-02', { file: S6_FILES.approval, reason: 'bộ test case chưa được duyệt' });
+}
+
+export const TEST_SCRIPT_DEFINITION: AgentDefinition = {
+  agentType: TEST_SCRIPT_AGENT,
+  stages: [6],
+  compose: true,
+  skill: readSkill('test-script'),
+  writeDirs: [SCRIPTS_DIR],
+  allowedTools: [...READ, 'Write', 'Edit'],
+  inputs: async (ctx) => {
+    const files = await filesUnder(ctx, [TEST_DIR, DDD_API_DIR, UIUX_DIR]);
+    if (!files.ok) return files;
+    return ok(
+      files.value.filter(
+        (p) =>
+          (p.startsWith(`${TEST_DIR}/`) && (isDesignDoc(p) || p.startsWith(`${SCRIPTS_DIR}/`))) ||
+          p === `${DDD_API_DIR}/openapi.yaml` ||
+          (p.startsWith(`${UIUX_DIR}/`) && p.endsWith('.md')),
+      ),
+    );
+  },
+  precondition: tcSetApproved,
+  beforeUnit: (dir) => checkScriptUnit(dir),
+};
+
 /** Tác tử của gói giai đoạn 6; đặt trước định nghĩa dùng chung trong sổ để được chọn trước. */
-export const S6_AGENTS: readonly AgentDefinition[] = [TEST_DESIGN_DEFINITION, S6_REVIEW_DEFINITION];
+export const S6_AGENTS: readonly AgentDefinition[] = [
+  TEST_DESIGN_DEFINITION,
+  TEST_SCRIPT_DEFINITION,
+  S6_REVIEW_DEFINITION,
+];

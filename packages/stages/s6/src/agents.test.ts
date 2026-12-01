@@ -40,8 +40,12 @@ import {
   sweepStaleComputedDirs,
   tcTableProblems,
   TEST_DESIGN_DEFINITION,
+  TEST_SCRIPT_DEFINITION,
 } from './agents.js';
+import { scriptImports, scriptProblems } from './script-scan.js';
+import { readTestCases } from './rules.js';
 import { luhnValid, PUBLIC_TEST_CARD_NUMBERS } from './rules.js';
+import { formatTcApproval } from './store.js';
 import { formatBrThresholds, S6_FILES } from './store.js';
 
 // ---------------------------------------------------------------- dữ liệu mẫu
@@ -272,7 +276,8 @@ const computedPath = (command: ClaudeCommand | undefined, name: string) =>
 
 describe('tác tử giai đoạn 6 (TSK-107)', () => {
   it('sổ tác tử: test-design ghi docs/TEST; review cổng 6 thay định nghĩa dùng chung', () => {
-    expect(S6_AGENTS.map((d) => d.agentType)).toEqual(['test-design', 'review']);
+    expect(S6_AGENTS.map((d) => d.agentType)).toEqual(['test-design', 'test-script', 'review']);
+    expect(TEST_SCRIPT_DEFINITION.writeDirs).toEqual(['docs/TEST/scripts']);
     expect(TEST_DESIGN_DEFINITION.writeDirs).toEqual(['docs/TEST']);
     expect(TEST_DESIGN_DEFINITION.compose).toBe(true);
     expect(S6_REVIEW_DEFINITION.writeFiles).toEqual(['review.json']);
@@ -646,5 +651,125 @@ describe('test-design với bộ nối Claude giả', () => {
     // Đích không đúng dạng: định nghĩa dùng chung từ chối, không tính bảng.
     const bad = await S6_REVIEW_DEFINITION.inputs({ ...ctx, target: 'G6' });
     expect(bad.ok ? 'ok' : bad.error.code).toBe('SYS-02');
+  });
+});
+
+// ---------------------------------------------------------------- tác tử viết kịch bản (TSK-136)
+
+const SCRIPT_ROWS = [
+  row('TC-AB-001', 'FR-AB-01', 'Tuổi = 30', 'Không gắn cờ', 'Giao diện'),
+  row('TC-AB-002', 'BR-AB-21', 'Tuổi = 90', 'Mã 200', 'API'),
+  row('TC-AB-003', 'BR-AB-21', 'Tuổi = 91', 'Gắn cờ', 'Biên').replace('Tự động', 'Thủ công'),
+];
+const APPROVAL = formatTcApproval({
+  approvedBy: 'huy',
+  approvedAt: '2026-12-01T08:00:00Z',
+  commit: 'a'.repeat(40),
+  expectedEdits: [],
+});
+const UI_OK = `import { test, expect } from '@playwright/test';
+
+// TC-AB-001: bước 1 mở danh sách, bước 2 xem cột cờ.
+test('TC-AB-001 Không gắn cờ khi tuổi 30', async ({ page }) => {
+  await page.goto('/danh-sach');
+  await expect(page.getByRole('cell', { name: 'Không gắn cờ' })).toBeVisible();
+});
+`;
+const API_OK = `tc: TC-AB-002
+steps:
+  - method: GET
+    path: /api/khach?tuoi=90
+    expect: {status: 200}
+`;
+const UI_PATH = 'docs/TEST/scripts/ui/TC-AB-001.spec.ts';
+const API_PATH = 'docs/TEST/scripts/api/TC-AB-002.yaml';
+
+describe('kiểm kịch bản tự động (TSK-136)', () => {
+  it('đọc mọi câu nhập module, bỏ qua chú thích', () => {
+    const text = `import { test } from '@playwright/test';
+import fs from 'node:fs';
+import type { Page } from "@playwright/test";
+export * from './khac.js';
+// import x from 'trong-chu-thich';
+/* require('cung-trong-chu-thich') */
+const a = require('child_process');
+const b = await import(ten);
+`;
+    expect(scriptImports(text).map((u) => u.module ?? '(động)')).toEqual([
+      '@playwright/test',
+      'node:fs',
+      '@playwright/test',
+      './khac.js',
+      'child_process',
+      '(động)',
+    ]);
+  });
+
+  it('chỗ sai: tệp ngoài chỗ, TC thủ công hay lạ, sai loại, thiếu mã TC, nhập module khác', () => {
+    const cases = new Map(readTestCases(testDoc(SCRIPT_ROWS)).map((c) => [c.code, c]));
+    expect(scriptProblems(UI_PATH, UI_OK, cases)).toEqual([]);
+    expect(scriptProblems(API_PATH, API_OK, cases)).toEqual([]);
+    expect(scriptProblems('docs/TEST/scripts/ui/helper.ts', '', cases)[0]).toContain('chỉ ghi');
+    expect(scriptProblems('docs/TEST/scripts/ui/TC-AB-003.spec.ts', 'TC-AB-003', cases)).toEqual([
+      'docs/TEST/scripts/ui/TC-AB-003.spec.ts: TC-AB-003 là TC thủ công',
+    ]);
+    expect(
+      scriptProblems('docs/TEST/scripts/ui/TC-AB-009.spec.ts', 'TC-AB-009', cases)[0],
+    ).toContain('không có trong bộ test case');
+    expect(scriptProblems('docs/TEST/scripts/api/TC-AB-001.yaml', API_OK, cases)[0]).toContain(
+      'là TC giao diện',
+    );
+    expect(scriptProblems(UI_PATH, UI_OK.replaceAll('TC-AB-001', 'TC'), cases)).toEqual([
+      `${UI_PATH}: tệp phải ghi mã TC-AB-001`,
+    ]);
+    expect(scriptProblems(UI_PATH, `import fs from 'fs';\n${UI_OK}`, cases)).toEqual([
+      `${UI_PATH}: chỉ được nhập @playwright/test, không nhập fs`,
+    ]);
+    expect(scriptProblems(API_PATH, 'tc: TC-AB-002\nsteps: []\n', cases)[0]).toContain(
+      'kịch bản API sai',
+    );
+  });
+});
+
+describe('test-script với bộ nối Claude giả (TSK-136)', () => {
+  it('điều kiện trước: bộ test case phải được duyệt', async () => {
+    const t = await repo({ [TEST_PATH]: testDoc(SCRIPT_ROWS) });
+    expect(reason((await TEST_SCRIPT_DEFINITION.precondition?.(await ctxOf(t))) ?? ok(1))).toBe(
+      'SYS-02: bộ test case chưa được duyệt',
+    );
+    await t.write({ [S6_FILES.approval]: APPROVAL });
+    expect(reason((await TEST_SCRIPT_DEFINITION.precondition?.(await ctxOf(t))) ?? ok(1))).toBe(
+      'ok',
+    );
+    const inputs = await TEST_SCRIPT_DEFINITION.inputs(await ctxOf(t));
+    expect(inputs.ok && inputs.value).toEqual([TEST_PATH]);
+  });
+
+  it('tệp nhập fs bị loại; kịch bản đúng được commit theo TC', async () => {
+    const f = await fixture({ [TEST_PATH]: testDoc(SCRIPT_ROWS), [S6_FILES.approval]: APPROVAL });
+    const bad = await f.run('test-script', (cwd) => {
+      writeIn(cwd, { [UI_PATH]: `import { readFileSync } from 'node:fs';\n${UI_OK}` });
+      return { lines: [say('<<unit-done: TC-AB-001>>'), RESULT] };
+    });
+    expect(bad.outcome).toBe('completed');
+    expect(bad.units).toMatchObject([
+      { name: 'TC-AB-001', status: 'rejected', files: [UI_PATH], rejectReason: 'SYS-02' },
+    ]);
+    expect(existsSync(inRepo(f.t, UI_PATH))).toBe(false);
+
+    const good = await f.run('test-script', (cwd) => {
+      writeIn(cwd, { [UI_PATH]: UI_OK });
+      return { lines: [say('<<unit-done: TC-AB-001>>'), RESULT] };
+    });
+    expect(good.units).toMatchObject([
+      { name: 'TC-AB-001', status: 'committed', files: [UI_PATH] },
+    ]);
+    expect(readFileSync(inRepo(f.t, UI_PATH), 'utf8')).toBe(UI_OK);
+
+    const outside = await f.run('test-script', (cwd) => {
+      writeIn(cwd, { [API_PATH]: API_OK, [TEST_PATH]: testDoc(SCRIPT_ROWS.slice(0, 2)) });
+      return { lines: [say('<<unit-done: TC-AB-002>>'), RESULT] };
+    });
+    expect(outside.units).toMatchObject([{ status: 'rejected', rejectReason: 'ERR-PRJ-05' }]);
   });
 });
