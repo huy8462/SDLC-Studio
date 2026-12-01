@@ -3,8 +3,9 @@
  *
  * Dòng đọc bằng `getTestCoverage` cho đợt là pha hiện tại của dự án: mỗi FR, BR, SCR, API của đợt có
  * số TC, số TC tối thiểu (BR theo BR-S6-21, API theo FR-S6-04) và kết quả lần chạy gần nhất. Mã chưa có
- * TC tô đỏ (chặn cổng 6); mã có TC nhưng dưới số tối thiểu được đánh dấu. Kết quả lần chạy thuộc phần
- * SIT (Pha 3) nên ở Pha 2 là "Chưa chạy". Thẻ lọc theo loại mã giữ trong địa chỉ trang (`?kind=`).
+ * TC tô đỏ (chặn cổng 6); mã có TC nhưng dưới số tối thiểu được đánh dấu. Kết quả lần chạy lấy từ đợt
+ * chạy SIT gần nhất có TC của mã (TSK-139); nút "Mở đợt chạy SIT" mở SCR-60. Thẻ lọc theo loại mã giữ
+ * trong địa chỉ trang (`?kind=`).
  * "Xuất XLSX" xuất ma trận truy vết đủ tầng (`createExport`, gồm tầng TC) như SCR-13.
  */
 import { Button } from '@mantine/core';
@@ -227,6 +228,9 @@ export function Coverage() {
             <div className="row">
               <Button component={Link} variant="default" to={s6Link(projectId, 'testCases')}>
                 {t('s6.cov.toTestCases')}
+              </Button>
+              <Button component={Link} variant="default" to={s6Link(projectId, 'testRuns')}>
+                {t('s6.cov.toRuns')}
               </Button>
             </div>
           </div>

@@ -6685,6 +6685,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TestRun"
+        "202": *a1
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":
@@ -6976,6 +6977,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Defect"
+        "202": *a1
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":

@@ -153,14 +153,27 @@ export const S5_PATHS: Readonly<Record<(typeof S5_SCREENS)[number], string>> = {
 };
 
 /**
- * Màn hình phần thiết kế test của gói giai đoạn 6 (SCR-57 đến SCR-59, TSK-109) và đoạn đường dẫn sau
- * `/stage/6/`. Phần SIT, UAT (SCR-60 đến SCR-64) thêm ở Pha 3.
+ * Màn hình của gói giai đoạn 6 trên thanh điều hướng và đoạn đường dẫn sau `/stage/6/`: thiết kế test
+ * (SCR-57 đến SCR-59, TSK-109), SIT, UAT (SCR-60, SCR-62 đến SCR-64, TSK-139). SCR-61 mở từ một đợt
+ * chạy nên không có mục riêng.
  */
-export const S6_SCREENS = ['testPlan', 'testCases', 'coverage'] as const;
+export const S6_SCREENS = [
+  'testPlan',
+  'testCases',
+  'coverage',
+  'testRuns',
+  'defects',
+  'uat',
+  'acceptance',
+] as const;
 export const S6_PATHS: Readonly<Record<(typeof S6_SCREENS)[number], string>> = {
   testPlan: 'test-plan',
   testCases: 'test-cases',
   coverage: 'coverage',
+  testRuns: 'runs',
+  defects: 'defects',
+  uat: 'uat',
+  acceptance: 'acceptance',
 };
 
 function ProjectNav({ project }: { readonly project: ShellProject }) {

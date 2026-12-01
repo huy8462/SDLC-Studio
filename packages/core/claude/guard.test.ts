@@ -294,6 +294,7 @@ describe('kiểm thử tĩnh: chỉ một nơi tạo tiến trình claude', () =
     'cli/src/commands/serve.ts': 'mở trình duyệt',
     'core/browser/render.ts': 'chạy trình cài Chromium của playwright-core (sdlc setup browsers)',
     'core/tools/run.ts': 'chạy công cụ của dự án theo tools.yaml (API-09), từ chối lệnh claude',
+    'core/browser/script.ts': 'chạy kịch bản Playwright của TC tự động trong đợt SIT (TSK-135)',
   };
   const packagesDir = fileURLToPath(new URL('../../', import.meta.url));
 

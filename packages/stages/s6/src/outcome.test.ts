@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { withLastResults, type TestCoverageRow } from './coverage.js';
 import type { TcResult, TestRun } from './exec-model.js';
 import {
   manualSteps,
@@ -123,5 +124,50 @@ describe('kết quả thủ công (FR-S6-09)', () => {
     expect(pass.ok && pass.value.result.outcome).toBe('pass');
     const missing = withManualResult(base, 'TC-A-404', steps.value);
     expect(missing.ok ? '' : missing.error.code).toBe('SYS-03');
+  });
+});
+
+describe('kết quả lần chạy gần nhất của ma trận độ phủ (SCR-59)', () => {
+  const row = (code: string, tcs: string[]): TestCoverageRow => ({
+    code,
+    kind: 'FR',
+    docId: 'SRS-01',
+    tcCount: tcs.length,
+    tcs,
+    missing: tcs.length === 0,
+    belowMinimum: false,
+  });
+
+  it('lấy đợt mới nhất có TC của mã, trên bản build của đợt đó', () => {
+    const runs = [
+      run(1, [res('TC-A-001', 'fail'), res('TC-A-002', 'pass')]),
+      run(2, [res('TC-A-001', 'pass', 'build-b')], 'build-b'),
+      { ...run(3, [res('TC-A-003', 'not_run')]), endedAt: '2026-12-02T02:00:00Z' },
+    ];
+    const rows = withLastResults(
+      [
+        row('FR-A-01', ['TC-A-001']),
+        row('FR-A-02', ['TC-A-002']),
+        row('FR-A-03', ['TC-A-001', 'TC-A-002']),
+        row('FR-A-04', ['TC-A-003']),
+        row('FR-A-05', []),
+      ],
+      runs,
+    );
+    expect(rows.map((r) => [r.code, r.lastResult, r.lastRunAt])).toEqual([
+      // Đợt 2 trên build-b: TC-A-001 Đạt.
+      ['FR-A-01', 'pass', '2026-12-02T01:00:00Z'],
+      ['FR-A-02', 'pass', '2026-12-02T01:00:00Z'],
+      // Đợt 2 có TC-A-001; TC-A-002 chưa chạy trên build-b.
+      ['FR-A-03', 'not_run', '2026-12-02T01:00:00Z'],
+      ['FR-A-04', 'not_run', '2026-12-02T02:00:00Z'],
+      ['FR-A-05', undefined, undefined],
+    ]);
+    // Không đạt hoặc không ổn định là fail.
+    const flaky = withLastResults(
+      [row('FR-A-01', ['TC-A-001'])],
+      [run(1, [res('TC-A-001', 'pass')]), run(2, [res('TC-A-001', 'fail')])],
+    );
+    expect(flaky[0]?.lastResult).toBe('fail');
   });
 });

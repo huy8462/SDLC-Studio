@@ -9226,6 +9226,18 @@ export interface operations {
                     "application/json": components["schemas"]["TestRun"];
                 };
             };
+            /** @description Đã nhận, chạy nền (yêu cầu có tiêu đề Prefer: respond-async); theo dõi bằng streamRunEvents, sự kiện ended mang kết quả */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Lần chạy nền */
+                        runId: string;
+                    };
+                };
+            };
             400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
@@ -9414,6 +9426,18 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Defect"];
+                };
+            };
+            /** @description Đã nhận, chạy nền (yêu cầu có tiêu đề Prefer: respond-async); theo dõi bằng streamRunEvents, sự kiện ended mang kết quả */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Lần chạy nền */
+                        runId: string;
+                    };
                 };
             };
             400: components["responses"]["BadRequest"];

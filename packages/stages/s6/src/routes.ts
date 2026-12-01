@@ -41,7 +41,8 @@ import {
   type ProjectContext,
 } from '@sdlc-studio/core/project';
 
-import { coverageOf, type TestCoverageRow } from './coverage.js';
+import { coverageOf, withLastResults, type TestCoverageRow } from './coverage.js';
+import { readS6Exec } from './exec-store.js';
 import {
   EDIT_REASON_MAX,
   EDIT_REASON_MIN,
@@ -403,5 +404,8 @@ export async function getCoverageMatrix(
   const snap = await buildGateSnapshot(opened.repo, head.value, 6, projectCache(ctx, opened));
   if (!snap.ok) return snap;
   const rows = coverageOf(snap.value, phase ?? opened.project.value.currentPhase);
-  return rows.ok ? ok({ rows: rows.value }) : rows;
+  if (!rows.ok) return rows;
+  const exec = await readS6Exec(opened.repo, head.value);
+  if (!exec.ok) return exec;
+  return ok({ rows: withLastResults(rows.value, exec.value.data.runs) });
 }

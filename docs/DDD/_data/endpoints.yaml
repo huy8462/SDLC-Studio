@@ -1635,6 +1635,7 @@ endpoints:
   input: "{build:string!, environment:string!, testCases:list:string}"
   output: TestRun
   errors: ERR-S6-01, ERR-S6-07
+  async: true
 - doc: DDD-06
   group: Giai đoạn 6
   method: GET
@@ -1692,6 +1693,7 @@ endpoints:
   input: "{to:enum[fixing, awaiting_retest, closed, not_a_defect, deferred]!, decisionReason:text, fixBuild:string}"
   output: Defect
   errors: ERR-S6-03, ERR-S6-04
+  async: true
 - doc: DDD-06
   group: Giai đoạn 6
   method: GET
