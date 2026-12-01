@@ -1,0 +1,64 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-127
+batch: P3
+description: 'Giai đoạn 5: giao TSK cho tác tử code (API-08), nhánh và cây làm việc riêng, quy ước commit. Mục 5.3, 9 của DDD-05; skill `code-task` làm lần lượt từng bước và ghi bước làm khác kế hoạch'
+layer: backend
+milestone: M3.3. Giao TSK cho tác tử code, kiểm tra và nhận
+cmp: CMP-25
+frCodes:
+- FR-S5-04
+- FR-S5-05
+- FR-S5-06
+- FR-S5-07
+- FR-S5-16
+defCodes: []
+designRefs:
+- API-08
+dependsOn:
+- TSK-126
+- TSK-122
+- TSK-118
+- TSK-112
+- TSK-113
+steps:
+- order: 1
+  action: 'Skill `code-task` (theo bước, unit test ghi mã BR, test ghi mã DEF, quy ước commit) và `AgentDefinition` loại `code`: phạm vi ghi là cây làm việc trừ `docs/`, `.sdlc/`; danh sách lệnh shell được phép của `p3-sec-git`'
+  files:
+  - packages/stages/s5/skills/code-task/SKILL.md
+  - packages/stages/s5/src/agents.ts
+  - packages/stages/s5/src/agents.test.ts
+  brCodes:
+  - BR-S5-01
+  - BR-S5-03
+  - BR-S5-04
+  - BR-S5-06
+  - BR-S5-07
+  verify: Skill không chứa tên mô hình; test với bộ nối giả đạt
+- order: 2
+  action: '`assignTask`: điều kiện trước theo thứ tự, nhánh và cây làm việc (dùng lại khi giao lại), chạy qua bộ điều phối không khóa một tác tử soạn, chuyển `in_progress`'
+  files:
+  - packages/stages/s5/src/assign.ts
+  - packages/stages/s5/src/assign.test.ts
+  - packages/core/agent/start.ts
+  - packages/core/git/worktree.ts
+  brCodes:
+  - BR-S5-02
+  - BR-S5-08
+  - BR-S5-22
+  - BR-S5-23
+  verify: 'Ví dụ SRS-05: giao khi phụ thuộc chưa nhận thì ERR-S5-02'
+- order: 3
+  action: 'Sau phiên: kiểm commit theo quy ước (dòng đầu `<TSK>: `, dòng `Refs`), không chạm `docs/`, `.sdlc/`; TSK có DEF phải có tệp test chứa mã DEF; chạy kiểm tra và review rồi chuyển `awaiting_accept`'
+  files:
+  - packages/stages/s5/src/commit-rules.ts
+  - packages/stages/s5/src/commit-rules.test.ts
+  - packages/stages/s5/src/assign.ts
+  brCodes:
+  - BR-S5-01
+  - BR-S5-07
+  - BR-S5-21
+  verify: 'Test: commit thiếu `Refs` bị báo kèm mã commit'
+doneCriteria: Giao TSK kiểm đủ 5 điều kiện (ERR-S5-01, 02, 09, 05, ERR-AIC-01, 04); tạo `tsk/<mã>` và cây làm việc phụ; tác tử commit trên nhánh đó; commit sai quy ước hoặc chạm `docs/`, `.sdlc/` bị báo và TSK không sang Chờ nhận; nhiều TSK không phụ thuộc nhau chạy song song; lần giao lại đưa lý do trả lại vào đầu vào. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

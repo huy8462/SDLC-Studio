@@ -1,0 +1,35 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-133
+batch: P3
+description: 'Bộ gọi hệ thống được kiểm thử `http.callSut` (API-10) và đọc môi trường kiểm thử. Mục 9 của DDD-06; `environments.yaml` thuộc CMP-27 (Pha 4): đợt này chỉ đọc tệp viết tay, không có điểm cuối và SCR-65'
+layer: integration
+milestone: M3.4. Đợt SIT, sổ lỗi, UAT và biên bản nghiệm thu
+cmp: CMP-20
+frCodes:
+- FR-S6-08
+defCodes: []
+designRefs:
+- Environment
+- API-10
+dependsOn: []
+steps:
+- order: 1
+  action: '`callSut(environment, request)` trong `packages/core/http`: kiểm nguồn gốc, thời gian chờ, che tiêu đề, bằng chứng yêu cầu và phản hồi'
+  files:
+  - packages/core/http/call-sut.ts
+  - packages/core/http/call-sut.test.ts
+  - packages/core/http/index.ts
+  brCodes:
+  - BR-S6-04
+  verify: 'Test: địa chỉ tuyệt đối khác nguồn gốc bị từ chối; tiêu đề `Authorization` không có trong bằng chứng'
+- order: 2
+  action: Bộ đọc `.sdlc/project/environments.yaml` (chỉ đọc) theo lược đồ `Environment`
+  files:
+  - packages/core/project/environments.ts
+  - packages/core/project/environments.test.ts
+  brCodes: []
+  verify: Tệp sai lược đồ báo ERR-TRC-01
+doneCriteria: '`http.callSut` chỉ gọi địa chỉ gốc của môi trường đã chọn, thời gian chờ 30 giây, không gọi lại, lấy thông tin xác thực từ kho bí mật theo `secretRef` lúc gọi và che tiêu đề xác thực trong bằng chứng; đọc `environments.yaml` đúng lược đồ `Environment` của DDD-07. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: new
+returnCount: 0

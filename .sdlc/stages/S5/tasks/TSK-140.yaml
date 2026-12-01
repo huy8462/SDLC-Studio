@@ -1,0 +1,32 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-140
+batch: P3
+description: Test giao diện đầu cuối của giai đoạn 5, 6 và báo cáo chi phí; chụp lại prototype của màn hình mới
+layer: other
+milestone: M3.5. Đóng Pha 3
+cmp: CMP-16
+frCodes:
+- FR-AIC-09
+- FR-S5-11
+- FR-S6-08
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-125
+- TSK-132
+- TSK-139
+- TSK-120
+steps:
+- order: 1
+  action: '`s5.spec.ts`, `s6-exec.spec.ts`, `usage.spec.ts` với dự án thử và bộ nối Claude giả'
+  files:
+  - packages/web/e2e/s5.spec.ts
+  - packages/web/e2e/s6-exec.spec.ts
+  - packages/web/e2e/usage.spec.ts
+  - packages/web/e2e/fixtures.ts
+  brCodes: []
+  verify: Chromium và Edge đạt trên máy đám mây và máy Windows
+doneCriteria: Playwright (Chromium, Edge) có luồng UC-15.1 đến 15.5, UC-16.2 đến 16.5 và SCR-17 trên dự án thử; Edge đạt với thời gian chờ mặc định. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

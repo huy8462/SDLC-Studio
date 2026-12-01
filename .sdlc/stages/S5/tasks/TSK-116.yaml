@@ -1,0 +1,48 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-116
+batch: P3
+description: Báo cáo thời gian và chi phí theo giai đoạn và loại tác tử (SCR-17)
+layer: backend
+milestone: M3.1. Nền an toàn, tồn đọng Pha 2 và báo cáo chi phí
+cmp: CMP-11
+frCodes:
+- FR-AIC-08
+- FR-AIC-09
+defCodes: []
+designRefs:
+- getUsageReport
+- SCR-17
+dependsOn: []
+steps:
+- order: 1
+  action: '`usageReport(project, from, to)`: gom các lần chạy tác tử (`AgentRun`, `RunUnit`) theo giai đoạn và loại tác tử; tổng thời gian, token, chi phí bằng số nguyên như `runCost`; đếm lần chạy chưa có đơn giá'
+  files:
+  - packages/core/report/usage.ts
+  - packages/core/report/usage.test.ts
+  - packages/core/report/index.ts
+  brCodes:
+  - BR-COR-22
+  verify: 'Ví dụ: 2 lần chạy 1.000.000 token vào, giá 3, thì chi phí 6.00; lần chạy thuê bao không cộng chi phí'
+- order: 2
+  action: Điểm cuối `getUsageReport` (quyền `project.read`, SYS-02 khi `from` sau `to`) và dòng lệnh `sdlc report usage`
+  files:
+  - packages/server/src/routes/reports.ts
+  - packages/server/src/routes/reports.test.ts
+  - packages/server/src/routes/index.ts
+  - packages/cli/src/commands/report.ts
+  brCodes: []
+  verify: Test hợp đồng đạt với `openapi.yaml`
+- order: 3
+  action: 'SCR-17 theo prototype: bộ lọc khoảng ngày, bảng theo giai đoạn và loại tác tử, dòng tổng, ghi chú lần chạy chưa có đơn giá; chuỗi hai ngôn ngữ'
+  files:
+  - packages/web/src/screens/UsageReport.tsx
+  - packages/web/src/screens/UsageReport.test.tsx
+  - packages/web/src/routes.tsx
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  brCodes: []
+  verify: Test giao diện đạt; axe 0 vi phạm
+doneCriteria: SCR-17 của SDLC-Studio hiện thời gian chạy, token vào, ra, chi phí theo giai đoạn và theo loại tác tử trong khoảng ngày chọn; lần chạy bằng thuê bao ghi "Thuê bao", mô hình chưa có đơn giá được đếm vào `unpricedRuns`; tổng khớp với tổng của các lần chạy. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

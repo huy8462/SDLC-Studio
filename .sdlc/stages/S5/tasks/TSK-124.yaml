@@ -1,0 +1,42 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-124
+batch: P3
+description: Điểm cuối kế hoạch triển khai của giai đoạn 5
+layer: api
+milestone: M3.2. Bộ chạy công cụ và kế hoạch triển khai trên sản phẩm
+cmp: CMP-25
+frCodes:
+- FR-S5-01
+- FR-S5-02
+- FR-S5-15
+- FR-S5-17
+- FR-S5-18
+- FR-S5-19
+- FR-S5-20
+- FR-S5-21
+- FR-S5-23
+defCodes: []
+designRefs:
+- listWorkPlans
+- getWorkPlan
+- saveWorkPlan
+- approveWorkPlan
+- openPlanRevision
+- cancelPlanRevision
+- listTasks
+- saveTasks
+dependsOn:
+- TSK-122
+steps:
+- order: 1
+  action: Đăng ký 8 thao tác vào bảng đường của giai đoạn 5, kiểm quyền, trả mã lỗi theo mục 7 DDD tổng quan
+  files:
+  - packages/stages/s5/src/routes.ts
+  - packages/stages/s5/src/routes.test.ts
+  - packages/server/src/routes/stages.ts
+  brCodes: []
+  verify: Test hợp đồng và test quyền đạt
+doneCriteria: 8 điểm cuối đúng `openapi.yaml`, quyền theo mục 5.7 của DDD-05 (duyệt cần vai trò ký Trưởng nhóm kỹ thuật của cổng 5); test hợp đồng đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

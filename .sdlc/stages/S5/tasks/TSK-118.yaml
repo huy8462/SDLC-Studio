@@ -1,0 +1,49 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-118
+batch: P3
+description: Bộ chạy công cụ ngoài `tools.run` (API-09), chạy được `.cmd` trên Windows (cờ bảo mật 4 của review cổng 3). Mục 9 của DDD-05 (API-09); DDD tổng quan mục 6 (bộ nối chỉ chạy lệnh có trong `tools.yaml`)
+layer: integration
+milestone: M3.2. Bộ chạy công cụ và kế hoạch triển khai trên sản phẩm
+cmp: CMP-18
+frCodes:
+- FR-S5-10
+defCodes: []
+designRefs:
+- ToolFinding
+- API-09
+dependsOn:
+- TSK-113
+steps:
+- order: 1
+  action: 'Gói `packages/core/tools`: `runTool(config, ref, reportPath)` với execa, danh sách tham số, thời gian chờ, dừng cả cây (như `guard.ts`), biến môi trường theo danh sách cho phép; trên Windows phân giải tệp `.cmd` của npm thành `node <tệp js>` đọc từ lớp vỏ, không phân giải được thì chạy qua `cmd.exe /d /s /c` với từng tham số được thoát theo quy tắc của cmd'
+  files:
+  - packages/core/tools/run.ts
+  - packages/core/tools/run.test.ts
+  - packages/core/tools/win-shim.ts
+  - packages/core/tools/win-shim.test.ts
+  - packages/core/tools/index.ts
+  - packages/core/package.json
+  brCodes:
+  - BR-S5-23
+  verify: 'Test: tham số có dấu cách, dấu nháy, `&`, `|` truyền nguyên vẹn; quá thời gian chờ thì cả cây dừng và kết quả `not_run`'
+- order: 2
+  action: 'Bộ đọc kết quả: mã thoát; SARIF 2.1 (mức, tệp, dòng, quy tắc) với ngưỡng `highLevel`; JUnit (số test không đạt); JSON có ánh xạ (số khác biệt)'
+  files:
+  - packages/core/tools/results.ts
+  - packages/core/tools/results.test.ts
+  - packages/core/tools/__fixtures__/eslint.sarif
+  - packages/core/tools/__fixtures__/vitest.junit.xml
+  brCodes:
+  - BR-S5-24
+  verify: Ví dụ SARIF có 1 phát hiện `warning`, `highLevel` = error thì đạt; đổi thành `error` thì không đạt
+- order: 3
+  action: '`sdlc doctor` kiểm các công cụ khai báo trong `tools.yaml` của dự án (có lệnh, phiên bản)'
+  files:
+  - packages/core/install/doctor.ts
+  - packages/core/install/doctor.test.ts
+  brCodes: []
+  verify: Thiếu Semgrep thì doctor báo tên công cụ và loại kiểm tra bị ảnh hưởng
+doneCriteria: '`tools.run` chạy lệnh dạng danh sách tham số, thay `{ref}`, `{report}`, có thời gian chờ và dừng cả cây tiến trình; đọc kết quả theo mã thoát, SARIF, JUnit, JSON có ánh xạ ra `ToolFinding`; trên Windows chạy được `npm`, `npx`, `tsc`, `vitest`, `eslint` cài bằng npm mà không mở shell với chuỗi lệnh ghép; `cwd` thoát khỏi repo bị từ chối. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: new
+returnCount: 0

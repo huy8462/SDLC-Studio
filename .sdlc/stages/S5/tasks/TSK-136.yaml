@@ -1,0 +1,27 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-136
+batch: P3
+description: 'Giai đoạn 6: tác tử viết kịch bản tự động (skill test-script)'
+layer: other
+milestone: M3.4. Đợt SIT, sổ lỗi, UAT và biên bản nghiệm thu
+cmp: CMP-26
+frCodes:
+- FR-S6-07
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-135
+steps:
+- order: 1
+  action: Skill `test-script`, `AgentDefinition` (phạm vi ghi `docs/TEST/scripts`), quét câu lệnh `import`, `require` khi commit đơn vị
+  files:
+  - packages/stages/s6/skills/test-script/SKILL.md
+  - packages/stages/s6/src/agents.ts
+  - packages/stages/s6/src/agents.test.ts
+  - packages/stages/s6/src/script-scan.ts
+  brCodes: []
+  verify: 'Test với bộ nối giả: tệp nhập `fs` bị loại'
+doneCriteria: Tác tử `test-script` viết `scripts/ui/<TC>.spec.ts` và `scripts/api/<TC>.yaml` cho TC tự động của bộ đã duyệt, mỗi tệp ghi mã TC, commit theo TC; tệp giao diện nhập module khác `@playwright/test` bị loại. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

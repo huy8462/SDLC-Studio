@@ -1,0 +1,63 @@
+# WorkPlan theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py từ tools/plan/spec; không sửa tay.
+batch: P3
+frCodes:
+- FR-AIC-08
+- FR-AIC-09
+- FR-S5-01
+- FR-S5-02
+- FR-S5-03
+- FR-S5-04
+- FR-S5-05
+- FR-S5-06
+- FR-S5-07
+- FR-S5-08
+- FR-S5-09
+- FR-S5-10
+- FR-S5-11
+- FR-S5-12
+- FR-S5-13
+- FR-S5-14
+- FR-S5-15
+- FR-S5-16
+- FR-S5-17
+- FR-S5-18
+- FR-S5-19
+- FR-S5-20
+- FR-S5-21
+- FR-S5-22
+- FR-S5-23
+- FR-S6-07
+- FR-S6-08
+- FR-S6-09
+- FR-S6-10
+- FR-S6-11
+- FR-S6-12
+- FR-S6-13
+- FR-S6-14
+- FR-S6-15
+- FR-S6-16
+- FR-S6-17
+- FR-S6-20
+- FR-S6-21
+defCodes: []
+version: 1
+status: draft
+approach: 'Đầu đợt (mốc M3.1) xử lý các điểm mở mà Pha 2 chuyển sang, trước mọi chức năng mới, vì tác tử code của giai đoạn 5 sẽ chạy lệnh tùy ý trên máy người dùng: ba cờ bảo mật của review cổng 3 (khóa API lộ cho lệnh con qua biến môi trường; tác tử có shell ghi được nhánh chính và hồ sơ ký qua `.git` dùng chung; tệp `.cmd` trên Windows), thao tác lâu quá 300 giây và lần mở SRS-00 đầu tiên chậm trên Edge, phép thử khóa API (tiêu chí 7 của SRS-00, chờ chủ sản phẩm đặt khóa), các điểm 40 đến 43 của CR số 14, và báo cáo thời gian, chi phí (SCR-17) vì số liệu chi phí cần cho chính Pha 3. Sau đó làm bộ chạy công cụ ngoài (CMP-18) và cấu hình công cụ, rồi phần kế hoạch triển khai của giai đoạn 5; khi phần này chạy được thì nạp kế hoạch P0 đến P3 đang có ở `.sdlc/stages/S5` vào sản phẩm (P0 đến P2 nhận trạng thái Đã nhận theo commit gộp của PR số 4, 5, 6). Tiếp theo là gói ngữ cảnh, giao TSK cho tác tử code, kiểm tra của TSK, nhận và trả lại. Từ mốc M3.4, ít nhất một TSK của đợt được giao qua
+  chính sản phẩm (dự án mẫu là SDLC-Studio). Cuối đợt là phần thực thi của giai đoạn 6 (đợt SIT, sổ lỗi, UAT, biên bản nghiệm thu) và đóng đợt: cổng 5, cổng 6 của dự án mẫu ký trên sản phẩm. Môi trường kiểm thử của giai đoạn 6 (`environments.yaml`) thuộc CMP-27 ở Pha 4; đợt này chỉ đọc tệp do người dùng viết tay, chưa có SCR-65.'
+buildOrder:
+- integration
+- database
+- backend
+- api
+- frontend
+- other
+milestones:
+- M3.1. Nền an toàn, tồn đọng Pha 2 và báo cáo chi phí
+- M3.2. Bộ chạy công cụ và kế hoạch triển khai trên sản phẩm
+- M3.3. Giao TSK cho tác tử code, kiểm tra và nhận
+- M3.4. Đợt SIT, sổ lỗi, UAT và biên bản nghiệm thu
+- M3.5. Đóng Pha 3
+risks: '(1) Cách giấu khóa API khỏi lệnh con phụ thuộc tính năng của Claude Code (biến tẩy môi trường hoặc `apiKeyHelper`): chọn bằng phép thử, không theo tài liệu; không cách nào đạt thì chặn chạy tác tử code với khóa API và ghi vào CR. (2) Công cụ mặc định của dự án mẫu (Semgrep, OSV-Scanner, Gitleaks) chưa có trên máy Windows của chủ sản phẩm: `sdlc doctor` báo thiếu, cấu hình mặc định cho phép tắt từng loại kèm lý do; kiểm tra loại Chặn bị tắt thì TSK không nhận được (BR-S5-23). (3) Tác tử code chạy lâu và tốn token: giao TSK thử nhỏ trước; báo cáo chi phí (M3.1) có trước khi giao TSK thật. (4) Phép thử khóa API phụ thuộc chủ sản phẩm đặt `ANTHROPIC_API_KEY`; chưa đặt thì chuyển tiếp như Pha 1, Pha 2 và không chặn đóng đợt. Giả định: Pha 2 đã đóng (PR số 6 gộp ngày 01/12/2026); số điểm ước lượng theo cách của P0 đến P2.'
+baselineCommit: 78a9e1a
+deferred: []
+revisions: []

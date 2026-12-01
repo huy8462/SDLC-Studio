@@ -1,0 +1,37 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-123
+batch: P3
+description: Tác tử lập kế hoạch (skill work-plan) và nạp kế hoạch P0 đến P3 của SDLC-Studio
+layer: other
+milestone: M3.2. Bộ chạy công cụ và kế hoạch triển khai trên sản phẩm
+cmp: CMP-25
+frCodes:
+- FR-S5-01
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-121
+steps:
+- order: 1
+  action: Skill `work-plan` và `AgentDefinition` loại `plan` (đầu vào, điều kiện trước cổng 3, 4 Đã ký, chỉ ghi `plan.json`); bộ chuyển `plan.json` thành tệp kế hoạch, cấp mã qua `counters.yaml`
+  files:
+  - packages/stages/s5/skills/work-plan/SKILL.md
+  - packages/stages/s5/src/agents.ts
+  - packages/stages/s5/src/agents.test.ts
+  - packages/server/src/agents.ts
+  brCodes:
+  - BR-S5-08
+  - BR-S5-25
+  verify: 'Test với bộ nối giả: `plan.json` sai lược đồ thì lần chạy lỗi và không tạo tệp'
+- order: 2
+  action: 'Lệnh `sdlc plan import`: đặt `status = accepted`, `mergeCommit` cho TSK của P0, P1, P2 theo commit gộp của PR số 4, 5, 6 (đọc từ lịch sử git), sinh lại bản đọc; không đổi mã TSK'
+  files:
+  - packages/cli/src/commands/plan.ts
+  - packages/stages/s5/src/import.ts
+  - packages/stages/s5/src/import.test.ts
+  brCodes: []
+  verify: 'Chạy trên SDLC-Studio: 111 TSK Đã nhận, P3 Đã duyệt, `planCoverage` cả 4 đợt 100,0 %'
+doneCriteria: Skill `work-plan` không chứa tên mô hình; tác tử ghi `plan.json`, CMP-25 kiểm lược đồ và mã rồi tạo kế hoạch Chưa duyệt; `sdlc plan import` đưa P0 đến P2 về trạng thái Đã nhận theo commit gộp của PR số 4, 5, 6 và P3 giữ trạng thái đã duyệt; SCR-53 mở được cả 4 đợt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

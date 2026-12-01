@@ -1,0 +1,48 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-138
+batch: P3
+description: Điểm cuối thực thi của giai đoạn 6
+layer: api
+milestone: M3.4. Đợt SIT, sổ lỗi, UAT và biên bản nghiệm thu
+cmp: CMP-26
+frCodes:
+- FR-S6-08
+- FR-S6-09
+- FR-S6-10
+- FR-S6-11
+- FR-S6-12
+- FR-S6-13
+- FR-S6-14
+- FR-S6-15
+- FR-S6-16
+- FR-S6-17
+- FR-S6-20
+- FR-S6-21
+defCodes: []
+designRefs:
+- listTestRuns
+- startTestRun
+- getTestRun
+- saveManualResult
+- listDefects
+- createDefect
+- changeDefectStatus
+- listUatResults
+- startUat
+- saveUatResult
+- composeAcceptanceReport
+dependsOn:
+- TSK-137
+steps:
+- order: 1
+  action: Đăng ký 11 thao tác vào bảng đường của giai đoạn 6, kiểm quyền
+  files:
+  - packages/stages/s6/src/routes.ts
+  - packages/stages/s6/src/routes.test.ts
+  - packages/server/src/routes/stages.ts
+  brCodes: []
+  verify: Test hợp đồng và test quyền đạt
+doneCriteria: 11 điểm cuối đúng `openapi.yaml`; quyền theo mục 5.7 DDD-06 (Hoãn cần vai trò ký Trưởng nhóm kiểm thử, ghi UAT cần vai trò Người dùng nghiệp vụ); test hợp đồng đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

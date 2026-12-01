@@ -15,8 +15,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from design import (ROOT, rd, expand, load_frs, load_cmps, load_endpoints, load_entities, load_scrs,
                     load_apis, load_brs, refs_in)
 
-BATCHES = ['P0', 'P1', 'P2']
-PHASE = {'P0': 0, 'P1': 1, 'P2': 2}
+BATCHES = ['P0', 'P1', 'P2', 'P3']
+PHASE = {'P0': 0, 'P1': 1, 'P2': 2, 'P3': 3}
+# Kế hoạch tổng quan (đã ký) chỉ tổng hợp ba đợt đầu; đợt P3 lập khi mở Pha 3 và chỉ sinh PLAN-P3.md cùng tệp máy đọc.
+OVERVIEW_BATCHES = ['P0', 'P1', 'P2']
 LAYERS = ['database', 'backend', 'api', 'frontend', 'integration', 'other']
 LAYER_VI = {'database': 'Cơ sở dữ liệu', 'backend': 'Backend', 'api': 'API', 'frontend': 'Frontend',
             'integration': 'Tích hợp', 'other': 'Khác'}
@@ -253,8 +255,12 @@ class Model:
         chk('Pha 0 đến 2: mỗi thực thể mà điểm cuối của ba pha tham chiếu có TSK khai báo', miss, ', '.join(miss))
         miss = [n for n in self.unreferenced if n not in declared and self.cmps.get(self.ents[n]['cmp'].strip(' |'), {}).get('phase', 9) <= 2]
         chk('Pha 0 đến 2: thực thể không qua điểm cuối (cấu hình, nhật ký) có TSK khai báo', miss, ', '.join(miss))
-        dup = [r for r, c in Counter(r for t in self.tasks.values() for r in t['designRefs'] if self.kind(r) in ('Điểm cuối', 'Màn hình')).items() if c > 1]
+        dup = [r for r, c in Counter(r for t in self.tasks.values() if t['batch'] in OVERVIEW_BATCHES for r in t['designRefs'] if self.kind(r) in ('Điểm cuối', 'Màn hình')).items() if c > 1]
         if dup: self.notes.append('Mục thiết kế có hơn một TSK (làm dần qua nhiều TSK): ' + ', '.join(sorted(dup, key=code_sort)))
+        for b in BATCHES:
+            if b in OVERVIEW_BATCHES: continue
+            dup = [r for r, c in Counter(r for t in self.tasks.values() if t['batch'] == b for r in t['designRefs'] if self.kind(r) in ('Điểm cuối', 'Màn hình')).items() if c > 1]
+            if dup: self.notes.append(f'{b}: mục thiết kế có hơn một TSK (làm dần qua nhiều TSK): ' + ', '.join(sorted(dup, key=code_sort)))
         codes = [t['code'] for t in self.tasks.values()]
         chk('Mã TSK duy nhất, đúng dạng TSK-nnn', len(codes) != len(set(codes)) or any(not re.match(r'^TSK-[0-9]{3,}$', c) for c in codes), '')
         return res
@@ -287,8 +293,13 @@ def dump(obj):
     return yaml.safe_dump(obj, allow_unicode=True, sort_keys=False, width=1000)
 
 
+def batch_baseline(spec, baseline):
+    return spec.get('baseline', {}).get('commit', baseline)
+
+
 def gen_sdlc(m, b, baseline, check):
     spec = m.batches[b]
+    baseline = batch_baseline(spec, baseline)
     plan = dict(batch=b, frCodes=m.batch_frs(b), defCodes=[], version=1, status='approved' if spec.get('approved') else 'draft',
                 approach=spec['approach'].strip(), buildOrder=spec['buildOrder'],
                 milestones=[ms_label(spec, x['id']) for x in spec['milestones']],
@@ -310,6 +321,7 @@ def task_link(code):
 
 def gen_batch_md(m, b, baseline, check):
     spec = m.batches[b]; p = PHASE[b]
+    date = spec.get('date', DATE)
     ts = m.topo(b) or [t for t in m.tasks.values() if t['batch'] == b]
     rows, cov, total, pct = m.coverage(b)
     frs = m.batch_frs(b)
@@ -327,9 +339,12 @@ def gen_batch_md(m, b, baseline, check):
         A('| Trạng thái | Chưa duyệt. Chờ chủ sản phẩm ký; ký xong thì kế hoạch chuyển Đã duyệt và mọi TSK chuyển Sẵn sàng |')
     else:
         A('| Trạng thái | Chưa duyệt. Bản này có danh sách TSK và bảng phủ thiết kế; bước thực hiện soạn khi mở đợt, sau đó mới trình chủ sản phẩm duyệt để giao TSK (BR-S5-08) |')
-    A(f'| Ngày lập | {DATE} |')
+    A(f'| Ngày lập | {date} |')
     A(f'| Đợt | {b}, số bản 1 |')
-    A(f'| Mã commit cơ sở của thiết kế | `{baseline[:7]}` (nhánh `claude/project-thread-oeuomv`: SRS tổng quan 0.6, TSD 0.4, DDD tổng quan 0.3, prototype 0.2) |')
+    if spec.get('baseline'):
+        A(f'| Mã commit cơ sở của thiết kế | `{spec["baseline"]["commit"]}` ({spec["baseline"]["note"]}) |')
+    else:
+        A(f'| Mã commit cơ sở của thiết kế | `{baseline[:7]}` (nhánh `claude/project-thread-oeuomv`: SRS tổng quan 0.6, TSD 0.4, DDD tổng quan 0.3, prototype 0.2) |')
     A('| Tài liệu cha | [Kế hoạch triển khai tổng quan](PLAN-SDLC-Studio-tong-quan.md) |')
     A(f'| Dữ liệu máy đọc | `.sdlc/stages/S5/plans/{b}.yaml` và các tệp `.sdlc/stages/S5/tasks/TSK-nnn.yaml`, đúng lược đồ WorkPlan, Task, TaskStep của DDD-05 |')
     A('| Cách sinh | `python3 tools/plan/gen.py` từ `tools/plan/spec/' + b + '.yaml`; không sửa tay tệp này |\n')
@@ -409,7 +424,7 @@ def gen_batch_md(m, b, baseline, check):
     A(spec['risks'].strip() + '\n')
     A('## 9. Lịch sử bản sửa đổi\n')
     A('| Số bản | Ngày | Lý do | Người duyệt | TSK thay đổi |\n|---|---|---|---|---|')
-    A(f'| 1 | {DATE} | Lập lần đầu | {(spec['approved']['by'] + ', ' + spec['approved']['date']) if spec.get('approved') else '(chưa duyệt)'} | {ts[0]["code"]} đến {ts[-1]["code"]} |')
+    A(f'| 1 | {date} | Lập lần đầu | {(spec['approved']['by'] + ', ' + spec['approved']['date']) if spec.get('approved') else '(chưa duyệt)'} | {ts[0]["code"]} đến {ts[-1]["code"]} |')
     A('')
     write(f'docs/PLAN/PLAN-{b}.md', '\n'.join(L), check)
     return dict(tasks=len(ts), pts=pts, frs=len(frs), total=total, pct=pct, weeks=spec['weeks'], steps=sum(len(t['steps']) for t in ts))
@@ -432,7 +447,7 @@ def later_packages(m):
                 by[owner]['scr'].append(s)
         for a, v in m.apis.items():
             if v['phase'] == p: by[api_cmp[a]]['api'].append(a)
-        done = set(r for t in m.tasks.values() for r in t['designRefs'])
+        done = set(r for t in m.tasks.values() if t['batch'] in OVERVIEW_BATCHES for r in t['designRefs'])
         for c in sorted(by):
             x = by[c]
             out.append((p, c, m.cmps[c]['name'], x['fr'], x['ops'], x['scr'], sorted(x['ent'] - done), x['api']))
@@ -441,21 +456,24 @@ def later_packages(m):
 
 def gen_overview(m, stats, results, baseline, check):
     tpl = rd('tools/plan/spec/overview.md')
+    later = tuple(f'{b}:' for b in BATCHES if b not in OVERVIEW_BATCHES)
+    results = [r for r in results if not r[0].startswith(later)]
+    notes = [n for n in m.notes if not n.startswith(later)]
     rep = {}
     # bảng tổng hợp
     L = ['| Đợt | Pha | Số FR | Số TSK | Số bước | Điểm | Số tuần | Tuần | Mục thiết kế | Tỷ lệ phủ | Mức chi tiết | Tài liệu |', '|---|---|---|---|---|---|---|---|---|---|---|---|']
     wk = 0
-    for b in BATCHES:
+    for b in OVERVIEW_BATCHES:
         s = stats[b]; a, wk = wk + 1, wk + s['weeks']
         detail = 'TSK có bước thực hiện, trình ký' if s['steps'] else 'TSK, phụ thuộc, bảng phủ; bước soạn khi mở đợt'
         L.append(f'| {b} | {m.batches[b]["name"]} | {s["frs"]} | {s["tasks"]} | {s["steps"]} | {num(s["pts"])} | {s["weeks"]} | {a} đến {wk} | {s["total"]} | {vn(s["pct"])} % | {detail} | [PLAN-{b}](PLAN-{b}.md) |')
     rep['SUMMARY'] = '\n'.join(L)
     rep['WEEKS_P02'] = str(wk)
-    rep['TASKS_P02'] = str(sum(stats[b]['tasks'] for b in BATCHES))
-    rep['FRS_P02'] = str(sum(stats[b]['frs'] for b in BATCHES))
+    rep['TASKS_P02'] = str(sum(stats[b]['tasks'] for b in OVERVIEW_BATCHES))
+    rep['FRS_P02'] = str(sum(stats[b]['frs'] for b in OVERVIEW_BATCHES))
     # mốc
     L = ['| Mốc | Hết tuần | Nội dung | Bản chạy được trên máy chủ sản phẩm |', '|---|---|---|---|']
-    for b in BATCHES:
+    for b in OVERVIEW_BATCHES:
         for x in m.batches[b]['milestones']: L.append(f'| {x["id"]} | {x["week"]} | {x["name"]} | {x["demo"]} |')
     rep['MILESTONES'] = '\n'.join(L)
     # pha 3, 4
@@ -475,6 +493,7 @@ def gen_overview(m, stats, results, baseline, check):
     L.append('| Tích hợp (API-nn) | %d | ' % len(m.apis) + ' | '.join(str(sum(1 for v in m.apis.values() if v['phase'] == p)) for p in range(5)) + ' |')
     declared = defaultdict(set)
     for t in m.tasks.values():
+        if t['batch'] not in OVERVIEW_BATCHES: continue
         for r in t['designRefs']:
             if m.kind(r) == 'Thực thể': declared[PHASE[t['batch']]].add(r)
     seen = set(); per = []
@@ -489,7 +508,7 @@ def gen_overview(m, stats, results, baseline, check):
         L.append(f'| {i} | {name} | {"Đạt" if ok else "KHÔNG ĐẠT: " + detail} |')
     rep['CHECKS'] = '\n'.join(L)
     rep['CHECK_COUNT'] = f'{sum(1 for r in results if r[1])} trên {len(results)}'
-    rep['NOTES'] = '\n'.join(f'- {n}.' for n in m.notes) or 'Không có.'
+    rep['NOTES'] = '\n'.join(f'- {n}.' for n in notes) or 'Không có.'
     rep['BASELINE'] = baseline[:7]
     rep['VERSION'] = VERSION; rep['DATE'] = DATE
     missing = set(re.findall(r'\{\{([A-Z0-9_]+)\}\}', tpl)) - set(rep)
@@ -504,7 +523,7 @@ def main():
     results = m.verify()
     try:
         baseline = subprocess.run(['git', '-C', ROOT, 'rev-parse', 'origin/claude/project-thread-oeuomv'],
-                                  capture_output=True, text=True, check=True).stdout.strip()
+                                  capture_output=True, text=True, check=True).stdout.strip()[:7]
     except Exception:
         baseline = '3133ff8'
     stats = {}

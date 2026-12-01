@@ -1,0 +1,38 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-114
+batch: P3
+description: Thao tác lâu chạy nền có runId; lần mở tài liệu đầu tiên nhanh hơn (L2, L4 của Pha 2). NFR-09 (P95 2 giây, máy tham chiếu là máy Windows của chủ sản phẩm); `tools/dev/p2-windows-ketqua.md` mục L2, L4
+layer: backend
+milestone: M3.1. Nền an toàn, tồn đọng Pha 2 và báo cáo chi phí
+cmp: CMP-15
+frCodes:
+- FR-AIC-06
+- FR-GAT-04
+- FR-S4-07
+defCodes: []
+designRefs: []
+dependsOn: []
+steps:
+- order: 1
+  action: 'Đo lần mở SRS-00 đầu tiên (chỉ mục nguội, bộ nhớ đệm trống): thêm tiêu đề `Server-Timing` theo từng phần (đọc git, dựng chỉ mục, dựng Markdown), tìm phần chậm và sửa (dựng chỉ mục trước khi trình duyệt cần, đệm theo commit)'
+  files:
+  - packages/server/src/app.ts
+  - packages/server/src/routes/documents.ts
+  - packages/core/trace/cache.ts
+  - packages/web/e2e/perf.spec.ts
+  brCodes: []
+  verify: Số đo trước và sau ghi vào báo cáo của đợt; test hiệu năng của e2e đạt với thời gian chờ mặc định
+- order: 2
+  action: '`captureScreens` và `submitToGate` chạy như việc nền của `RunManager`: trả 202 kèm `runId`, đẩy tiến độ qua SSE, ghi kết quả; giao diện SCR-51 và màn hình nộp cổng theo dõi bằng `runId`; dòng lệnh chờ bằng thăm dò'
+  files:
+  - packages/core/agent/run.ts
+  - packages/stages/s4/src/routes.ts
+  - packages/server/src/routes/gates.ts
+  - packages/web/src/screens/s4/Screenshots.tsx
+  - packages/web/src/screens/GateChecks.tsx
+  brCodes: []
+  verify: 'Test: chụp 77 SCR trên máy đám mây không có yêu cầu nào kéo quá 60 giây; nộp cổng 4 hiện tiến độ'
+doneCriteria: '`captureScreens` và `submitToGate` trả ngay `runId` khi việc dự kiến lâu, tiến độ qua kênh sự kiện của lần chạy, kết quả đọc lại được sau khi xong; không yêu cầu nào giữ kết nối quá 60 giây; lần mở SRS-00 đầu tiên trên máy đám mây đo được và nhanh hơn số đo trước khi sửa. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: new
+returnCount: 0
