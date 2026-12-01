@@ -54,9 +54,11 @@ import Fastify, {
 import openapiGlue from 'fastify-openapi-glue';
 import type { Logger } from 'pino';
 
-import { AGENT_REGISTRY } from './agents.js';
+import { agentRegistry } from './agents.js';
 import { AppErrorResponse, errorBody, httpStatusOf } from './errors.js';
 import { registerMultipart } from './multipart.js';
+import { registerPrototype } from './prototype.js';
+import { registerScreenshotFiles } from './routes/s4-files.js';
 import { checkRequestOrigin, securityHeadersFor } from './security.js';
 import { SESSION_COOKIE, SessionStore } from './session.js';
 import { registerStatic } from './static.js';
@@ -246,7 +248,7 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
   const buffer = deps.buffer ?? new AuditBuffer(clock);
   const logger = deps.logger;
   const agents: AgentsDeps = {
-    registry: deps.agents?.registry ?? AGENT_REGISTRY,
+    registry: deps.agents?.registry ?? agentRegistry(deps.paths),
     manager: deps.agents?.manager ?? new RunManager({ clock }),
   };
   const full = { ...deps, clock, sessions, buffer, agents };
@@ -389,6 +391,19 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
     },
   });
 
+  // Prototype của giai đoạn 4 tại `/prototype/{projectId}/` (TSK-099).
+  await registerPrototype(app, {
+    paths: deps.paths,
+    sessions,
+    clock,
+    ...(deps.projectContext ? { projectContext: deps.projectContext } : {}),
+  });
+  // Tệp ảnh chụp của giai đoạn 4 dưới `/api` (TSK-102).
+  await registerScreenshotFiles(app, {
+    paths: deps.paths,
+    clock,
+    ...(deps.projectContext ? { projectContext: deps.projectContext } : {}),
+  });
   await registerStatic(app, deps.staticDir);
 
   // Lần chạy tác tử còn `running` từ lần chạy máy chủ trước là mồ côi: đóng với SYS-01 (TSK-052).

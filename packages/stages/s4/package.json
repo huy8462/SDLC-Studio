@@ -21,6 +21,7 @@
   ],
   "dependencies": {
     "@sdlc-studio/core": "0.0.0",
+    "fflate": "0.8.3",
     "postcss": "8.5.34"
   }
 }

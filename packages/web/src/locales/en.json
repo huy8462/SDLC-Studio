@@ -52,7 +52,16 @@
     "assignment": "FR and NFR to CMP assignment",
     "dataModel": "Data model",
     "apiSpec": "API spec and comparison",
-    "threats": "Threat model"
+    "threats": "Threat model",
+    "testPlan": "Test plan",
+    "testCases": "Test case table",
+    "coverage": "Coverage matrix",
+    "designTokens": "Design tokens",
+    "screenFlows": "Screen flows",
+    "screenList": "SCR list and design status",
+    "prototype": "Prototype and comments",
+    "screenshots": "Screenshot library",
+    "a11y": "Accessibility results"
   },
   "state": {
     "loading": "Loading data",
@@ -224,6 +233,26 @@
     "ERR-S3-04": {
       "message": "The option has not been fully assessed against the NFRs",
       "action": "Add the level met and the reason"
+    },
+    "ERR-S4-01": {
+      "message": "The UI design system has not been approved",
+      "action": "Ask the Design lead to approve the design system"
+    },
+    "ERR-S4-02": {
+      "message": "Comment content is required",
+      "action": "Enter the content"
+    },
+    "ERR-S4-03": {
+      "message": "A won't fix reason is required",
+      "action": "Enter a reason"
+    },
+    "ERR-S4-04": {
+      "message": "Cannot open the screen",
+      "action": "Check the prototype, then run again"
+    },
+    "ERR-S4-05": {
+      "message": "Some out-of-scope changes were discarded",
+      "action": "Edit the design system on the design system screen if needed"
     }
   },
   "lang": {
@@ -660,7 +689,10 @@
     "rewrite": "Rewrite agent",
     "options": "Architecture options agent",
     "compose-tsd": "TSD drafting agent",
-    "compose-ddd": "DDD drafting agent"
+    "compose-ddd": "DDD drafting agent",
+    "tokens": "Design tokens agent",
+    "revise": "Screen revision agent",
+    "test-design": "Test design agent"
   },
   "workspace": {
     "title": "Stage workspace",
@@ -1431,6 +1463,128 @@
       "noExamples": "The SRS has no numeric examples yet."
     }
   },
+  "s6": {
+    "roleNoticeTitle": "Some actions on this screen need a different permission",
+    "roleNoticeBody": "You are viewing with: {{held}}. The locked buttons need: {{needs}}.",
+    "noRole": "no permission",
+    "plan": {
+      "title": "Test plan",
+      "sub": "Scope, environments and entry and exit criteria for SIT and UAT. The plan is approved before test cases are generated.",
+      "edit": "Edit the plan",
+      "toTestCases": "Go to the test case table",
+      "emptyTitle": "No test plan yet",
+      "emptyBody": "The test plan opens as soon as the SRS is signed. The agent drafts it from the SRS.",
+      "toWorkspace": "Back to the stage workspace",
+      "scope": "Scope",
+      "environment": "Environment",
+      "criteria": "Entry and exit criteria",
+      "entry": "Entry criteria",
+      "approval": "Approval status",
+      "status": "Status",
+      "version": "Version",
+      "lastChange": "Last change",
+      "missingPart": "The plan has no such section yet."
+    },
+    "tc": {
+      "title": "Test case table",
+      "sub": "Each test case traces to a requirement code. The expected result comes from the SRS; editing it always leaves a history.",
+      "pendingCount": "{{n}} TCs awaiting approval",
+      "approval": {
+        "approved": "Approved",
+        "pending": "Awaiting approval"
+      },
+      "generate": "Generate test cases with the agent",
+      "approve": "Approve test cases",
+      "needs": "Edit: Author; approve: Test lead",
+      "emptyTitle": "No test cases yet",
+      "emptyBody": "The agent generates test cases from the FRs, BRs, screens and APIs of the SRS after the test plan is approved.",
+      "toPlan": "Open the test plan",
+      "approvedLine": "The test case set was approved by {{who}} at {{when}}, commit {{commit}}.",
+      "notApprovedLine": "The test case set is not approved yet; authors edit it directly in the document.",
+      "filterRequirement": "Requirement code",
+      "all": "All",
+      "list": "Test case list",
+      "caption": "Showing {{n}} of {{total}} TCs",
+      "filterEmpty": "No TC matches the filter.",
+      "colCode": "Code",
+      "colSources": "Requirement code",
+      "colKind": "Type",
+      "colRun": "Run mode",
+      "colPriority": "Priority",
+      "colApproval": "Approval",
+      "kind": {
+        "positive": "Positive",
+        "boundary": "Boundary",
+        "exception": "Exception",
+        "example": "Numeric examples",
+        "api": "API",
+        "ui": "User interface"
+      },
+      "run": {
+        "auto": "Automated",
+        "manual": "Manual"
+      },
+      "priority": {
+        "must": "Must have",
+        "should": "Should have",
+        "could": "Could have"
+      },
+      "detailTitle": "Test case {{code}}",
+      "edit": "Edit",
+      "editInDocument": "The test case set is not approved: edit it in the document",
+      "saved": "The new expected result was saved and added to the edit history.",
+      "precondition": "Precondition",
+      "data": "Data",
+      "document": "Document",
+      "steps": "Steps of {{code}}",
+      "step": "Step",
+      "action": "Actions",
+      "expected": "Expected result",
+      "history": "Expected result edit history",
+      "historyEmpty": "No expected result has been edited since the approval.",
+      "historyNotApproved": "The history starts once the test case set is approved.",
+      "reasonLine": "Reason: {{reason}}",
+      "newExpected": "New expected result",
+      "reason": "Reason for the edit",
+      "reasonHint": "10 to 2,000 characters, {{n}} entered. The reason is recorded in the history with the old and new values.",
+      "problem": {
+        "empty": "Enter the new expected result.",
+        "unchanged": "The new expected result must differ from the current one.",
+        "reason": "Enter a reason of 10 to 2,000 characters."
+      },
+      "save": "Save",
+      "cancel": "Cancel",
+      "toCoverage": "View the coverage matrix"
+    },
+    "cov": {
+      "title": "Coverage matrix",
+      "sub": "Codes without a test case are marked red and block gate 6.",
+      "missingCount": "{{n}} codes without a TC",
+      "allCovered": "Every code has a TC",
+      "export": "Export XLSX",
+      "exported": "Traceability matrix exported:",
+      "emptyTitle": "No test cases to compute coverage",
+      "emptyBody": "The matrix takes every FR, BR, SCR and API of the SRS and counts the test cases for each code.",
+      "toTestCases": "Open the test case table",
+      "statLabel": "{{kind}}s with TCs",
+      "kinds": "Code type",
+      "all": "All",
+      "table": "Coverage by code",
+      "caption": "Showing {{n}} of {{total}} codes",
+      "colCode": "Code",
+      "colKind": "Type",
+      "colCount": "TC count",
+      "colResult": "Latest run result",
+      "colDate": "Run date",
+      "belowMinimum": "(minimum {{n}})",
+      "result": {
+        "noTc": "No TC",
+        "passed": "Passed",
+        "failed": "Failed",
+        "notRun": "Not run"
+      }
+    }
+  },
   "s3b": {
     "common": {
       "at": "{{doc}}, line {{line}}",
@@ -1599,6 +1753,101 @@
       "toWorkspace": "Back to the stage workspace"
     }
   },
+  "s4a": {
+    "roleNoticeTitle": "Some actions on this screen need a different permission",
+    "roleNoticeBody": "You are viewing with: {{held}}. The locked buttons need: {{needs}}.",
+    "noRole": "no permission",
+    "status": {
+      "not_designed": "Not designed",
+      "missing_states": "Missing states",
+      "field_mismatch": "Differs from the field table",
+      "complete": "All states present"
+    },
+    "tokens": {
+      "title": "Design tokens",
+      "sub": "Every screen only uses values named in this set. Stage 5 reuses the same tokens.json file.",
+      "redraft": "Redraft with the agent",
+      "approve": "Approve design tokens",
+      "toFlows": "Go to screen flows",
+      "approved": "Approved",
+      "pending": "Awaiting approval",
+      "alreadyApproved": "The current design tokens are already approved",
+      "needs": "Edit: Author; approve: Design lead",
+      "runStarted": "The design tokens agent has started.",
+      "viewRun": "View agent progress",
+      "emptyTitle": "No design tokens yet",
+      "emptyBody": "Upload existing branding if any, then let the design agent draft the tokens. Screens are only designed after the tokens are approved.",
+      "colors": "Colour",
+      "typography": "Typography",
+      "spacing": "Spacing",
+      "components": "Reusable components",
+      "component": "Component",
+      "name": "Name",
+      "size": "Size",
+      "value": "Value",
+      "sample": "Sample",
+      "sampleText": "Gate 4 awaiting sign-off · FR-S4-01",
+      "noneInGroup": "No values in this group yet",
+      "approvalTitle": "Approval status",
+      "status": "Status",
+      "approver": "Approver",
+      "approvedAt": "Time",
+      "hash": "Content hash",
+      "approvalNote": "Editing the tokens after approval returns them to awaiting approval.",
+      "brandTitle": "Existing branding",
+      "brandFiles": "Branding file",
+      "chooseFile": "Choose file",
+      "noFile": "No file yet",
+      "brandHint": "Your organisation's colours, fonts and logo. Optional.",
+      "brandUnavailable": "This release has no operation to upload branding files to the server yet."
+    },
+    "flows": {
+      "title": "Screen flows",
+      "sub": "One flow per UC. Each node is an SCR and each edge is an action that changes screen. Gate 4 clicks through every flow from start to end.",
+      "toList": "View the SCR list",
+      "emptyTitle": "No screen flows yet",
+      "emptyBody": "The design agent builds one flow per UC after the tokens are approved.",
+      "toTokens": "Open the design tokens",
+      "filter": "Filter by UC, name or SCR",
+      "tableLabel": "Screen flow list",
+      "caption": "Showing {{shown}} of {{total}} flows",
+      "uc": "UC",
+      "name": "Name",
+      "nodes": "Nodes",
+      "edges": "Edges",
+      "diagramLabel": "Screen flow for {{uc}}",
+      "openDesign": "Open the design of {{scr}}",
+      "noMatch": "No flow matches the filter"
+    },
+    "list": {
+      "title": "SCR list and design status",
+      "sub": "Each SCR needs all states: default, loading, empty, error and one state per permission level. Fields in the design must match the SRS field table.",
+      "toPrototype": "Open the prototype",
+      "toScreenshots": "Screenshot library",
+      "toA11y": "Accessibility results",
+      "toFlows": "View screen flows",
+      "emptyTitle": "No screen designs yet",
+      "emptyBody": "The list takes every SCR from the signed SRS. Run the design agent to build a design for each SCR.",
+      "toWorkspace": "Back to the stage workspace",
+      "statComplete": "SCRs with all states",
+      "statFields": "SCRs that differ from the field table",
+      "statSevere": "Serious violations",
+      "statComments": "New comments",
+      "filterStatus": "Design status",
+      "allStatuses": "All",
+      "tableLabel": "SCR list",
+      "caption": "Showing {{shown}} of {{total}} SCRs",
+      "code": "Code",
+      "screen": "Screen",
+      "states": "States present",
+      "missingFields": "Missing fields",
+      "extraFields": "Extra fields",
+      "screenshots": "Screenshots",
+      "violations": "Accessibility violations",
+      "newComments": "New comments",
+      "missingStates": "Missing: {{states}}"
+    }
+  },
   "s3a": {
     "constraints": {
       "title": "Technical constraints",
@@ -1687,6 +1936,122 @@
       "emptyBody": "An ADR is created when you choose an architecture option.",
       "toOptions": "Open option comparison",
       "emptyTab": "None yet"
+    }
+  },
+  "s4b": {
+    "all": "All",
+    "locked": "You do not have permission to perform this action",
+    "toList": "View the SCR list",
+    "roleNoticeTitle": "Some actions on this screen need a different permission",
+    "roleNoticeBody": "You are viewing with: {{held}}. Locked buttons need: {{needs}}.",
+    "noRole": "no permissions",
+    "states": {
+      "default": "Default",
+      "loading": "Loading",
+      "empty": "Empty",
+      "error": "Error",
+      "role": "Role: {{role}}"
+    },
+    "proto": {
+      "title": "Prototype and comments",
+      "sub": "Click through the prototype as if using the real product. Comments attach to the screen you are viewing.",
+      "emptyTitle": "No prototype yet",
+      "emptyBody": "The prototype is built when the design agent finishes. You then click through it and leave comments right here.",
+      "needs": "Comment: Signer, Author; resolve: Author",
+      "screen": "Screen",
+      "state": "Status",
+      "viewport": "Sizes",
+      "openSpec": "Open the SCR spec",
+      "frameTitle": "Prototype of {{scr}}",
+      "moved": "You clicked through to another screen in the prototype. Comments still attach to {{scr}}; pick the screen in the \"Screen\" box to comment on the right one.",
+      "reload": "Reopen {{scr}}",
+      "commentFor": "Comments on {{scr}}",
+      "content": "Comment text",
+      "contentPlaceholder": "What should change on this screen?",
+      "contentHint": "5 to 2,000 characters. The SCR code is attached automatically.",
+      "send": "Send",
+      "comments": "Comments",
+      "statusTabs": "Comment status",
+      "noComments": "No comments in this status.",
+      "viewScr": "View {{scr}} in the prototype",
+      "status": {
+        "new": "New",
+        "fixed": "Fixed",
+        "to_cr": "Convert to CR",
+        "wont_fix": "Won't fix"
+      },
+      "resolution": "Resolution",
+      "choice": {
+        "fixed": "Request a fix",
+        "to_cr": "Convert to CR",
+        "wont_fix": "Won't fix"
+      },
+      "instruction": "Request a screen fix",
+      "instructionHint": "The agent only changes this screen and keeps the design tokens.",
+      "instructionLength": "5 to 2,000 characters",
+      "crCode": "CR code",
+      "crCodeHint": "Create the CR on the change request screen, then enter its code here.",
+      "crCodeInvalid": "A CR code looks like CR-0007",
+      "createCr": "Create CR",
+      "reason": "Reason for not fixing",
+      "reasonHint": "Required when choosing \"Won't fix\": 5 to 1,000 characters.",
+      "apply": "Apply",
+      "sendRevise": "Send fix request",
+      "confirmFixed": "Confirm fixed",
+      "reviseStarted": "The screen fix agent is running",
+      "reviseStartedBody": "See progress and results in run",
+      "reviseTitle": "Request a fix to {{scr}}"
+    },
+    "shots": {
+      "title": "Screenshot library",
+      "sub": "Screenshots of every screen in every state and size. Screenshots taken before the screen's latest change no longer count.",
+      "captureAll": "Recapture all",
+      "toA11y": "Accessibility results",
+      "needs": "Recapture: Author",
+      "emptyTitle": "No screenshots yet",
+      "emptyBody": "Screenshots are taken from the prototype in every configured state and size.",
+      "needed": "Screenshots required",
+      "current": "Current screenshots",
+      "stale": "No longer current",
+      "missing": "Missing",
+      "screen": "Screen",
+      "viewport": "Sizes",
+      "status": "Condition",
+      "isCurrent": "Current",
+      "isStale": "No longer current",
+      "noFile": "Image file missing",
+      "filterEmpty": "No screenshots match the filters.",
+      "recapture": "Recapture",
+      "recaptureOne": "Recapture {{scr}}",
+      "openPrototype": "Open the prototype",
+      "captured": "Took {{shots}} screenshots and recorded {{violations}} accessibility violations.",
+      "failedScr": "Screens that could not be opened: {{scr}}."
+    },
+    "a11y": {
+      "title": "Accessibility results",
+      "sub": "Violations at the tool's two highest levels count as \"serious\" and block gate 4.",
+      "recheck": "Check again",
+      "toShots": "Screenshot library",
+      "needs": "Recheck: Author",
+      "emptyTitle": "Accessibility not checked yet",
+      "emptyBody": "Automated checks run on every prototype screen against WCAG 2.2 level AA.",
+      "checked": "Screens checked",
+      "checkedHint": "states",
+      "severe": "Critical",
+      "moderate": "Moderate",
+      "minor": "Minor",
+      "grouping": "Group by",
+      "by": {
+        "scr": "By SCR",
+        "impact": "By level"
+      },
+      "table": "Accessibility violations table",
+      "caption": "Latest check, on commit {{commit}}",
+      "colState": "Status",
+      "colRule": "Rule",
+      "colImpact": "Level",
+      "colElement": "Element",
+      "openViolating": "Open the screen with violations"
     }
   }
 }

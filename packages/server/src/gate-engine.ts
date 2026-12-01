@@ -17,6 +17,8 @@ import { err, findUp, ok, systemClock, type Result } from '@sdlc-studio/core/ker
 import { s1Pack, type StagePack } from '@sdlc-studio/stage-s1';
 import { s2Pack } from '@sdlc-studio/stage-s2';
 import { s3Pack } from '@sdlc-studio/stage-s3';
+import { s4Pack } from '@sdlc-studio/stage-s4';
+import { s6Pack } from '@sdlc-studio/stage-s6';
 
 import { CODE_LOADERS } from './routes/projects.js';
 
@@ -25,6 +27,8 @@ export const STAGE_PACKS: readonly StagePack[] = [
   s1Pack({ clock: systemClock }),
   s2Pack(),
   s3Pack(),
+  s4Pack({ clock: systemClock }),
+  s6Pack(),
 ];
 
 /** Sổ CHK của bản cài đặt: 11 CHK-COR và CHK của các gói giai đoạn. */

@@ -47,6 +47,26 @@ import {
   putOptionRatings,
   replaceAdr,
 } from '@sdlc-studio/stage-s3';
+import {
+  addComment,
+  approveTokens,
+  capture,
+  getA11yViolations,
+  getComments,
+  getFlows,
+  getScreenDesigns,
+  getScreenshots,
+  getTokens,
+  importDesign,
+  resolveComment,
+  reviseScreen,
+} from '@sdlc-studio/stage-s4';
+import {
+  approveTcSet,
+  editExpectedValue,
+  getCoverageMatrix,
+  getTcApproval,
+} from '@sdlc-studio/stage-s6';
 
 import { projectAndActor } from '../actor.js';
 import type { Outcome, RouteTable } from '../app.js';
@@ -391,5 +411,177 @@ export const s3Routes: RouteTable = {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
     return reply(await getThreats(call.ctx, p.value.opened, p.value.actor));
+  },
+};
+
+/** Điểm cuối giai đoạn 6, phần thiết kế test (TSK-108; mục 6 của DDD-06). */
+export const s6Routes: RouteTable = {
+  getTestCaseApproval: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await getTcApproval(p.value.opened, p.value.actor));
+  },
+
+  approveTestCases: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await approveTcSet(call.ctx, p.value.opened, p.value.actor), 201);
+  },
+
+  editExpectedResult: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await editExpectedValue(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['tc'] ?? '',
+        text(call.body['expected']),
+        text(call.body['reason']),
+      ),
+      201,
+    );
+  },
+
+  getTestCoverage: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const phase = phaseOf(call.query['phase']);
+    if (!phase.ok) return phase;
+    return reply(await getCoverageMatrix(call.ctx, p.value.opened, p.value.actor, phase.value));
+  },
+};
+
+/** Tham số truy vấn dạng chuỗi; vắng hoặc rỗng thì `undefined`. */
+const queryText = (v: unknown): string | undefined =>
+  typeof v === 'string' && v !== '' ? v : undefined;
+
+/**
+ * Thân JSON tuần tự hóa sẵn: bộ tuần tự hóa theo lược đồ của Fastify bỏ thuộc tính ngoài lược đồ, còn
+ * dòng của giai đoạn 4 mang thêm phần tính được (trạng thái thiết kế, địa chỉ ảnh, tên UC).
+ */
+const replyJson = <T>(r: Result<T>, status = 200): Result<Outcome> =>
+  r.ok ? ok({ status, json: JSON.stringify(r.value) }) : r;
+
+/** Điểm cuối giai đoạn 4 (TSK-102; mục 6 của DDD-04). */
+export const s4Routes: RouteTable = {
+  getDesignTokens: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await getTokens(p.value.opened, p.value.actor));
+  },
+
+  approveDesignTokens: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await approveTokens(call.ctx, p.value.opened, p.value.actor), 201);
+  },
+
+  listScreenFlows: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return replyJson(await getFlows(p.value.opened, p.value.actor));
+  },
+
+  listScreenDesigns: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return replyJson(await getScreenDesigns(call.ctx, p.value.opened, p.value.actor));
+  },
+
+  reviseScreen: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    const started = await reviseScreen(
+      await agentDeps(call),
+      { code: opened.project.value.code, repo: opened.repo, project: opened.project.value },
+      actor,
+      { scr: call.params['scr'] ?? '', instruction: text(call.body['instruction']) },
+    );
+    return started.ok ? ok({ status: 201, body: started.value.run }) : started;
+  },
+
+  captureScreens: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await capture(call.ctx, p.value.opened, p.value.actor, call.body['screens']), 201);
+  },
+
+  listScreenshots: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    // `capture=false` (SCR-49): không chụp lại, chỉ ảnh đã có (BR-S4-22).
+    const capture = queryText(call.query['capture']) !== 'false';
+    return replyJson(
+      await getScreenshots(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        queryText(call.query['scr']),
+        {},
+        { capture },
+      ),
+    );
+  },
+
+  listA11yViolations: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await getA11yViolations(p.value.opened, p.value.actor));
+  },
+
+  listDesignComments: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const scr = queryText(call.query['scr']);
+    const status = queryText(call.query['status']);
+    return reply(
+      await getComments(p.value.opened, p.value.actor, {
+        ...(scr === undefined ? {} : { scr }),
+        ...(status === undefined ? {} : { status }),
+      }),
+    );
+  },
+
+  addDesignComment: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await addComment(call.ctx, p.value.opened, p.value.actor, {
+        scr: text(call.body['scr']),
+        content: text(call.body['content']),
+      }),
+      201,
+    );
+  },
+
+  resolveDesignComment: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const b = call.body;
+    return reply(
+      await resolveComment(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['commentId'] ?? '',
+        {
+          status: b['status'],
+          ...(b['crCode'] === undefined ? {} : { crCode: b['crCode'] }),
+          ...(b['wontFixReason'] === undefined ? {} : { wontFixReason: b['wontFixReason'] }),
+        },
+      ),
+    );
+  },
+
+  importDesign: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const file = uploadedFile(call.request);
+    if (file === undefined) return err('SYS-02', { fields: 'body.file' });
+    const done = await importDesign(call.ctx, p.value.opened, p.value.actor, file.data);
+    return done.ok ? ok({ status: 201, body: done.value.screens }) : done;
   },
 };

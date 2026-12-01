@@ -52,7 +52,16 @@
     "assignment": "Bảng gán FR, NFR vào CMP",
     "dataModel": "Mô hình dữ liệu",
     "apiSpec": "Đặc tả API và đối chiếu",
-    "threats": "Mô hình mối đe dọa"
+    "threats": "Mô hình mối đe dọa",
+    "testPlan": "Kế hoạch kiểm thử",
+    "testCases": "Bảng test case",
+    "coverage": "Ma trận độ phủ",
+    "designTokens": "Bộ quy chuẩn giao diện",
+    "screenFlows": "Luồng màn hình",
+    "screenList": "Danh sách SCR và trạng thái thiết kế",
+    "prototype": "Prototype và nhận xét",
+    "screenshots": "Thư viện ảnh chụp",
+    "a11y": "Kết quả khả năng truy cập"
   },
   "state": {
     "loading": "Đang tải dữ liệu",
@@ -224,6 +233,26 @@
     "ERR-S3-04": {
       "message": "Phương án chưa được đánh giá đủ theo NFR",
       "action": "Bổ sung mức đáp ứng và lý do"
+    },
+    "ERR-S4-01": {
+      "message": "Bộ quy chuẩn giao diện chưa được duyệt",
+      "action": "Trình Trưởng thiết kế duyệt bộ quy chuẩn"
+    },
+    "ERR-S4-02": {
+      "message": "Cần nhập nội dung nhận xét",
+      "action": "Nhập nội dung"
+    },
+    "ERR-S4-03": {
+      "message": "Cần nhập lý do không sửa",
+      "action": "Nhập lý do"
+    },
+    "ERR-S4-04": {
+      "message": "Không mở được màn hình",
+      "action": "Kiểm tra prototype rồi chạy lại"
+    },
+    "ERR-S4-05": {
+      "message": "Một số thay đổi ngoài phạm vi đã bị loại",
+      "action": "Sửa bộ quy chuẩn trên màn hình bộ quy chuẩn nếu cần"
     }
   },
   "lang": {
@@ -660,7 +689,10 @@
     "rewrite": "Tác tử viết lại",
     "options": "Tác tử phương án kiến trúc",
     "compose-tsd": "Tác tử soạn TSD",
-    "compose-ddd": "Tác tử soạn DDD"
+    "compose-ddd": "Tác tử soạn DDD",
+    "tokens": "Tác tử bộ quy chuẩn giao diện",
+    "revise": "Tác tử sửa màn hình",
+    "test-design": "Tác tử thiết kế test"
   },
   "workspace": {
     "title": "Không gian làm việc của giai đoạn",
@@ -1431,6 +1463,128 @@
       "noExamples": "SRS chưa có ví dụ số."
     }
   },
+  "s6": {
+    "roleNoticeTitle": "Một số thao tác trên màn hình này cần quyền khác",
+    "roleNoticeBody": "Bạn đang xem với quyền: {{held}}. Các nút bị khóa cần quyền: {{needs}}.",
+    "noRole": "chưa có quyền nào",
+    "plan": {
+      "title": "Kế hoạch kiểm thử",
+      "sub": "Phạm vi, môi trường và tiêu chí vào, ra của SIT và UAT. Kế hoạch được duyệt trước khi sinh test case.",
+      "edit": "Sửa kế hoạch",
+      "toTestCases": "Sang bảng test case",
+      "emptyTitle": "Chưa có kế hoạch kiểm thử",
+      "emptyBody": "Kế hoạch kiểm thử mở ngay sau khi SRS được ký. Tác tử soạn bản nháp từ SRS.",
+      "toWorkspace": "Về không gian giai đoạn",
+      "scope": "Phạm vi",
+      "environment": "Môi trường",
+      "criteria": "Tiêu chí vào và ra",
+      "entry": "Tiêu chí vào",
+      "approval": "Trạng thái duyệt",
+      "status": "Trạng thái",
+      "version": "Phiên bản",
+      "lastChange": "Lần sửa gần nhất",
+      "missingPart": "Kế hoạch chưa có mục này."
+    },
+    "tc": {
+      "title": "Bảng test case",
+      "sub": "Mỗi test case dẫn về mã yêu cầu. Kết quả mong đợi lấy từ SRS; sửa kết quả mong đợi luôn để lại lịch sử.",
+      "pendingCount": "{{n}} TC chờ duyệt",
+      "approval": {
+        "approved": "Đã duyệt",
+        "pending": "Chờ duyệt"
+      },
+      "generate": "Sinh test case bằng tác tử",
+      "approve": "Duyệt test case",
+      "needs": "Sửa: Người soạn; duyệt: Trưởng nhóm kiểm thử",
+      "emptyTitle": "Chưa có test case nào",
+      "emptyBody": "Tác tử sinh test case từ FR, BR, màn hình và API của SRS sau khi kế hoạch kiểm thử được duyệt.",
+      "toPlan": "Mở kế hoạch kiểm thử",
+      "approvedLine": "Bộ test case được {{who}} duyệt lúc {{when}}, commit {{commit}}.",
+      "notApprovedLine": "Bộ test case chưa được duyệt; người soạn sửa trực tiếp trong tài liệu.",
+      "filterRequirement": "Mã yêu cầu",
+      "all": "Tất cả",
+      "list": "Danh sách test case",
+      "caption": "Hiện {{n}} trên {{total}} TC",
+      "filterEmpty": "Không có TC nào khớp bộ lọc.",
+      "colCode": "Mã",
+      "colSources": "Mã yêu cầu",
+      "colKind": "Loại",
+      "colRun": "Cách chạy",
+      "colPriority": "Ưu tiên",
+      "colApproval": "Duyệt",
+      "kind": {
+        "positive": "Thuận",
+        "boundary": "Biên",
+        "exception": "Ngoại lệ",
+        "example": "Ví dụ số",
+        "api": "API",
+        "ui": "Giao diện"
+      },
+      "run": {
+        "auto": "Tự động",
+        "manual": "Thủ công"
+      },
+      "priority": {
+        "must": "Bắt buộc",
+        "should": "Nên có",
+        "could": "Có thể có"
+      },
+      "detailTitle": "Test case {{code}}",
+      "edit": "Sửa",
+      "editInDocument": "Bộ test case chưa duyệt: sửa trong tài liệu",
+      "saved": "Đã lưu kết quả mong đợi mới và ghi vào lịch sử sửa.",
+      "precondition": "Điều kiện trước",
+      "data": "Dữ liệu",
+      "document": "Tài liệu",
+      "steps": "Các bước của {{code}}",
+      "step": "Bước",
+      "action": "Thao tác",
+      "expected": "Kết quả mong đợi",
+      "history": "Lịch sử sửa kết quả mong đợi",
+      "historyEmpty": "Chưa có lần sửa kết quả mong đợi nào sau khi duyệt.",
+      "historyNotApproved": "Lịch sử bắt đầu ghi sau khi bộ test case được duyệt.",
+      "reasonLine": "Lý do: {{reason}}",
+      "newExpected": "Kết quả mong đợi mới",
+      "reason": "Lý do sửa",
+      "reasonHint": "10 đến 2.000 ký tự, đã nhập {{n}}. Lý do được ghi vào lịch sử cùng giá trị cũ và mới.",
+      "problem": {
+        "empty": "Nhập kết quả mong đợi mới.",
+        "unchanged": "Kết quả mong đợi mới phải khác giá trị hiện tại.",
+        "reason": "Nhập lý do từ 10 đến 2.000 ký tự."
+      },
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "toCoverage": "Xem ma trận độ phủ"
+    },
+    "cov": {
+      "title": "Ma trận độ phủ",
+      "sub": "Mã chưa có test case bị tô đỏ và chặn cổng 6.",
+      "missingCount": "{{n}} mã chưa có TC",
+      "allCovered": "Mọi mã đã có TC",
+      "export": "Xuất XLSX",
+      "exported": "Đã xuất ma trận truy vết:",
+      "emptyTitle": "Chưa có test case để tính độ phủ",
+      "emptyBody": "Ma trận lấy mọi FR, BR, SCR, API của SRS và đếm test case của từng mã.",
+      "toTestCases": "Mở bảng test case",
+      "statLabel": "{{kind}} có TC",
+      "kinds": "Loại mã",
+      "all": "Tất cả",
+      "table": "Độ phủ theo mã",
+      "caption": "Hiện {{n}} trên {{total}} mã",
+      "colCode": "Mã",
+      "colKind": "Loại",
+      "colCount": "Số TC",
+      "colResult": "Kết quả lần chạy gần nhất",
+      "colDate": "Ngày chạy",
+      "belowMinimum": "(tối thiểu {{n}})",
+      "result": {
+        "noTc": "Chưa có TC",
+        "passed": "Đạt",
+        "failed": "Không đạt",
+        "notRun": "Chưa chạy"
+      }
+    }
+  },
   "s3b": {
     "common": {
       "at": "{{doc}}, dòng {{line}}",
@@ -1599,6 +1753,101 @@
       "toWorkspace": "Về không gian giai đoạn"
     }
   },
+  "s4a": {
+    "roleNoticeTitle": "Một số thao tác trên màn hình này cần quyền khác",
+    "roleNoticeBody": "Bạn đang xem với quyền: {{held}}. Các nút bị khóa cần quyền: {{needs}}.",
+    "noRole": "chưa có quyền nào",
+    "status": {
+      "not_designed": "Chưa thiết kế",
+      "missing_states": "Thiếu trạng thái",
+      "field_mismatch": "Lệch bảng trường",
+      "complete": "Đủ trạng thái"
+    },
+    "tokens": {
+      "title": "Bộ quy chuẩn giao diện",
+      "sub": "Mọi màn hình chỉ dùng giá trị có tên trong bộ này. Giai đoạn 5 dùng lại đúng tệp tokens.json.",
+      "redraft": "Soạn lại bằng tác tử",
+      "approve": "Duyệt bộ quy chuẩn",
+      "toFlows": "Sang luồng màn hình",
+      "approved": "Đã duyệt",
+      "pending": "Chờ duyệt",
+      "alreadyApproved": "Bộ quy chuẩn hiện tại đã được duyệt",
+      "needs": "Sửa: Người soạn; duyệt: Trưởng thiết kế",
+      "runStarted": "Đã bắt đầu chạy tác tử soạn bộ quy chuẩn.",
+      "viewRun": "Xem tiến độ tác tử",
+      "emptyTitle": "Chưa có bộ quy chuẩn giao diện",
+      "emptyBody": "Tải nhận diện có sẵn nếu có, rồi để tác tử thiết kế soạn bộ quy chuẩn. Màn hình chỉ được thiết kế sau khi bộ quy chuẩn được duyệt.",
+      "colors": "Màu",
+      "typography": "Kiểu chữ",
+      "spacing": "Khoảng cách",
+      "components": "Thành phần dùng lại",
+      "component": "Thành phần",
+      "name": "Tên",
+      "size": "Cỡ",
+      "value": "Giá trị",
+      "sample": "Mẫu",
+      "sampleText": "Cổng 4 chờ ký · FR-S4-01",
+      "noneInGroup": "Chưa có giá trị nào trong nhóm này",
+      "approvalTitle": "Trạng thái duyệt",
+      "status": "Trạng thái",
+      "approver": "Người duyệt",
+      "approvedAt": "Thời điểm",
+      "hash": "Dấu nội dung",
+      "approvalNote": "Sửa bộ quy chuẩn sau khi duyệt sẽ đưa nó về trạng thái chờ duyệt.",
+      "brandTitle": "Nhận diện có sẵn",
+      "brandFiles": "Tệp nhận diện",
+      "chooseFile": "Chọn tệp",
+      "noFile": "Chưa có tệp",
+      "brandHint": "Màu, phông chữ, logo của tổ chức. Không bắt buộc.",
+      "brandUnavailable": "Bản này chưa có thao tác tải tệp nhận diện lên máy chủ."
+    },
+    "flows": {
+      "title": "Luồng màn hình",
+      "sub": "Một luồng cho mỗi UC. Mỗi nút là một SCR, mỗi cạnh là một thao tác chuyển màn hình. Cổng 4 bấm thử từng luồng từ đầu tới cuối.",
+      "toList": "Xem danh sách SCR",
+      "emptyTitle": "Chưa có luồng màn hình",
+      "emptyBody": "Tác tử thiết kế lập một luồng cho mỗi UC sau khi bộ quy chuẩn được duyệt.",
+      "toTokens": "Mở bộ quy chuẩn giao diện",
+      "filter": "Lọc theo UC, tên hoặc SCR",
+      "tableLabel": "Danh sách luồng màn hình",
+      "caption": "Hiện {{shown}} trên {{total}} luồng",
+      "uc": "UC",
+      "name": "Tên",
+      "nodes": "Số nút",
+      "edges": "Số cạnh",
+      "diagramLabel": "Luồng màn hình của {{uc}}",
+      "openDesign": "Mở thiết kế của {{scr}}",
+      "noMatch": "Không có luồng nào khớp bộ lọc"
+    },
+    "list": {
+      "title": "Danh sách SCR và trạng thái thiết kế",
+      "sub": "Mỗi SCR cần đủ trạng thái: mặc định, đang tải, rỗng, lỗi và một trạng thái cho mỗi mức phân quyền. Trường trên thiết kế phải khớp bảng trường của SRS.",
+      "toPrototype": "Mở prototype",
+      "toScreenshots": "Thư viện ảnh chụp",
+      "toA11y": "Kết quả khả năng truy cập",
+      "toFlows": "Xem luồng màn hình",
+      "emptyTitle": "Chưa có thiết kế màn hình nào",
+      "emptyBody": "Danh sách lấy mọi SCR của SRS đã ký. Chạy tác tử thiết kế để dựng thiết kế cho từng SCR.",
+      "toWorkspace": "Về không gian giai đoạn",
+      "statComplete": "SCR đủ trạng thái",
+      "statFields": "SCR lệch bảng trường",
+      "statSevere": "Vi phạm nghiêm trọng",
+      "statComments": "Nhận xét Mới",
+      "filterStatus": "Trạng thái thiết kế",
+      "allStatuses": "Tất cả",
+      "tableLabel": "Danh sách SCR",
+      "caption": "Hiện {{shown}} trên {{total}} SCR",
+      "code": "Mã",
+      "screen": "Màn hình",
+      "states": "Trạng thái đã có",
+      "missingFields": "Trường thiếu",
+      "extraFields": "Trường thừa",
+      "screenshots": "Ảnh chụp",
+      "violations": "Vi phạm khả năng truy cập",
+      "newComments": "Nhận xét Mới",
+      "missingStates": "Còn thiếu: {{states}}"
+    }
+  },
   "s3a": {
     "constraints": {
       "title": "Ràng buộc kỹ thuật",
@@ -1687,6 +1936,122 @@
       "emptyBody": "ADR được tạo khi bạn chọn một phương án kiến trúc.",
       "toOptions": "Mở so sánh phương án",
       "emptyTab": "Chưa có"
+    }
+  },
+  "s4b": {
+    "all": "Tất cả",
+    "locked": "Bạn không có quyền thực hiện thao tác này",
+    "toList": "Xem danh sách SCR",
+    "roleNoticeTitle": "Một số thao tác trên màn hình này cần quyền khác",
+    "roleNoticeBody": "Bạn đang xem với quyền: {{held}}. Các nút bị khóa cần quyền: {{needs}}.",
+    "noRole": "chưa có quyền nào",
+    "states": {
+      "default": "Mặc định",
+      "loading": "Đang tải",
+      "empty": "Rỗng",
+      "error": "Lỗi",
+      "role": "Quyền: {{role}}"
+    },
+    "proto": {
+      "title": "Prototype và nhận xét",
+      "sub": "Bấm qua prototype như dùng sản phẩm thật. Nhận xét gắn với màn hình đang xem.",
+      "emptyTitle": "Chưa có prototype",
+      "emptyBody": "Prototype được dựng khi tác tử thiết kế chạy xong. Sau đó bạn bấm thử và ghi nhận xét ngay tại đây.",
+      "needs": "Nhận xét: Người ký, Người soạn; xử lý: Người soạn",
+      "screen": "Màn hình",
+      "state": "Trạng thái",
+      "viewport": "Kích thước",
+      "openSpec": "Mở đặc tả SCR",
+      "frameTitle": "Prototype của {{scr}}",
+      "moved": "Bạn đã bấm sang màn hình khác trong prototype. Nhận xét vẫn gắn với {{scr}}; chọn màn hình ở ô «Màn hình» để nhận xét đúng màn hình.",
+      "reload": "Mở lại {{scr}}",
+      "commentFor": "Nhận xét cho {{scr}}",
+      "content": "Nội dung nhận xét",
+      "contentPlaceholder": "Bạn thấy gì cần chỉnh ở màn hình này?",
+      "contentHint": "5 đến 2.000 ký tự. Mã SCR được gắn tự động.",
+      "send": "Gửi",
+      "comments": "Nhận xét",
+      "statusTabs": "Trạng thái nhận xét",
+      "noComments": "Không có nhận xét nào ở trạng thái này.",
+      "viewScr": "Xem {{scr}} trong prototype",
+      "status": {
+        "new": "Mới",
+        "fixed": "Đã sửa",
+        "to_cr": "Chuyển thành CR",
+        "wont_fix": "Không sửa"
+      },
+      "resolution": "Cách xử lý",
+      "choice": {
+        "fixed": "Yêu cầu sửa",
+        "to_cr": "Chuyển thành CR",
+        "wont_fix": "Không sửa"
+      },
+      "instruction": "Yêu cầu sửa màn hình",
+      "instructionHint": "Tác tử chỉ sửa màn hình này và giữ bộ quy chuẩn.",
+      "instructionLength": "5 đến 2.000 ký tự",
+      "crCode": "Mã CR",
+      "crCodeHint": "Tạo CR trên màn hình yêu cầu thay đổi rồi nhập mã CR ở đây.",
+      "crCodeInvalid": "Mã CR có dạng CR-0007",
+      "createCr": "Tạo CR",
+      "reason": "Lý do không sửa",
+      "reasonHint": "Bắt buộc khi chọn «Không sửa»: 5 đến 1.000 ký tự.",
+      "apply": "Áp dụng",
+      "sendRevise": "Gửi yêu cầu sửa",
+      "confirmFixed": "Xác nhận đã sửa",
+      "reviseStarted": "Đã chạy tác tử sửa màn hình",
+      "reviseStartedBody": "Xem tiến độ và kết quả ở lần chạy",
+      "reviseTitle": "Yêu cầu sửa {{scr}}"
+    },
+    "shots": {
+      "title": "Thư viện ảnh chụp",
+      "sub": "Ảnh chụp từng màn hình ở từng trạng thái và kích thước. Ảnh chụp trước lần sửa gần nhất của màn hình không còn được tính.",
+      "captureAll": "Chụp lại tất cả",
+      "toA11y": "Kết quả khả năng truy cập",
+      "needs": "Chụp lại: Người soạn",
+      "emptyTitle": "Chưa có ảnh chụp nào",
+      "emptyBody": "Ảnh được chụp từ prototype ở từng trạng thái và từng kích thước đã cấu hình.",
+      "needed": "Ảnh cần có",
+      "current": "Ảnh hiện tại",
+      "stale": "Không còn hiện tại",
+      "missing": "Còn thiếu",
+      "screen": "Màn hình",
+      "viewport": "Kích thước",
+      "status": "Tình trạng",
+      "isCurrent": "Hiện tại",
+      "isStale": "Không còn hiện tại",
+      "noFile": "Thiếu tệp ảnh",
+      "filterEmpty": "Không có ảnh nào khớp bộ lọc.",
+      "recapture": "Chụp lại",
+      "recaptureOne": "Chụp lại {{scr}}",
+      "openPrototype": "Mở prototype",
+      "captured": "Đã chụp {{shots}} ảnh, ghi {{violations}} vi phạm khả năng truy cập.",
+      "failedScr": "Màn hình không mở được: {{scr}}."
+    },
+    "a11y": {
+      "title": "Kết quả khả năng truy cập",
+      "sub": "Vi phạm ở hai mức cao nhất của công cụ là «nghiêm trọng» và chặn cổng 4.",
+      "recheck": "Kiểm tra lại",
+      "toShots": "Thư viện ảnh chụp",
+      "needs": "Kiểm tra lại: Người soạn",
+      "emptyTitle": "Chưa kiểm tra khả năng truy cập",
+      "emptyBody": "Kiểm tra chạy tự động trên từng màn hình của prototype theo WCAG 2.2 mức AA.",
+      "checked": "Màn hình đã kiểm tra",
+      "checkedHint": "trạng thái",
+      "severe": "Nghiêm trọng",
+      "moderate": "Vừa",
+      "minor": "Nhẹ",
+      "grouping": "Cách nhóm",
+      "by": {
+        "scr": "Theo SCR",
+        "impact": "Theo mức"
+      },
+      "table": "Bảng vi phạm khả năng truy cập",
+      "caption": "Lần kiểm tra gần nhất, trên commit {{commit}}",
+      "colState": "Trạng thái",
+      "colRule": "Quy tắc",
+      "colImpact": "Mức",
+      "colElement": "Phần tử",
+      "openViolating": "Mở màn hình có vi phạm"
     }
   }
 }

@@ -121,6 +121,39 @@ export const S3_PATHS: Readonly<Record<(typeof S3_SCREENS)[number], string>> = {
   threats: 'threats',
 };
 
+/**
+ * Màn hình của gói giai đoạn 4 trên thanh điều hướng: SCR-47 đến SCR-49 (TSK-103), SCR-50 đến SCR-52
+ * (TSK-104) thêm vào đây. `S4_PATHS` là đoạn đường dẫn sau `/stage/4/` của cả sáu màn hình;
+ * Prototype mở một SCR bằng `prototype/<mã SCR>`.
+ */
+export const S4_SCREENS = [
+  'designTokens',
+  'screenFlows',
+  'screenList',
+  'prototype',
+  'screenshots',
+  'a11y',
+] as const;
+export const S4_PATHS = {
+  designTokens: 'tokens',
+  screenFlows: 'flows',
+  screenList: 'screens',
+  prototype: 'prototype',
+  screenshots: 'screenshots',
+  a11y: 'a11y',
+} as const;
+
+/**
+ * Màn hình phần thiết kế test của gói giai đoạn 6 (SCR-57 đến SCR-59, TSK-109) và đoạn đường dẫn sau
+ * `/stage/6/`. Phần SIT, UAT (SCR-60 đến SCR-64) thêm ở Pha 3.
+ */
+export const S6_SCREENS = ['testPlan', 'testCases', 'coverage'] as const;
+export const S6_PATHS: Readonly<Record<(typeof S6_SCREENS)[number], string>> = {
+  testPlan: 'test-plan',
+  testCases: 'test-cases',
+  coverage: 'coverage',
+};
+
 function ProjectNav({ project }: { readonly project: ShellProject }) {
   const { t } = useTranslation();
   const location = useLocation();
@@ -128,6 +161,8 @@ function ProjectNav({ project }: { readonly project: ShellProject }) {
   const stageOne = location.pathname.startsWith(`${base}/stage/1/`);
   const stageTwo = location.pathname.startsWith(`${base}/stage/2/`);
   const stageThree = location.pathname.startsWith(`${base}/stage/3/`);
+  const stageFour = location.pathname.startsWith(`${base}/stage/4/`);
+  const stageSix = location.pathname.startsWith(`${base}/stage/6/`);
   return (
     <nav className="nav" aria-label={t('nav.label')}>
       <h2>{t('nav.project')}</h2>
@@ -188,6 +223,36 @@ function ProjectNav({ project }: { readonly project: ShellProject }) {
           {S3_SCREENS.map((s) => (
             <li key={s}>
               <NavLink to={`${base}/stage/3/${S3_PATHS[s]}`} end>
+                <span>{t(`nav.${s}`)}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <details open={stageFour}>
+        <summary>
+          <span className="n">4</span>
+          <span className="lbl">{t('stage.4')}</span>
+        </summary>
+        <ul>
+          {S4_SCREENS.map((s) => (
+            <li key={s}>
+              <NavLink to={`${base}/stage/4/${S4_PATHS[s]}`}>
+                <span>{t(`nav.${s}`)}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <details open={stageSix}>
+        <summary>
+          <span className="n">6</span>
+          <span className="lbl">{t('stage.6')}</span>
+        </summary>
+        <ul>
+          {S6_SCREENS.map((s) => (
+            <li key={s}>
+              <NavLink to={`${base}/stage/6/${S6_PATHS[s]}`}>
                 <span>{t(`nav.${s}`)}</span>
               </NavLink>
             </li>

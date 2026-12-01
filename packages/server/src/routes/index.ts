@@ -11,7 +11,7 @@ import { documentWriteRoutes } from './documents-write.js';
 import { projectRoutes } from './projects.js';
 import { runRoutes } from './runs.js';
 import { sessionRoutes } from './session.js';
-import { s1Routes, s2Routes, s3Routes } from './stages.js';
+import { s1Routes, s2Routes, s3Routes, s4Routes, s6Routes } from './stages.js';
 import { traceRoutes } from './trace.js';
 
 export const ROUTES: RouteTable = {
@@ -30,4 +30,6 @@ export const ROUTES: RouteTable = {
   ...s1Routes,
   ...s2Routes,
   ...s3Routes,
+  ...s4Routes,
+  ...s6Routes,
 };
