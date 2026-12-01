@@ -180,6 +180,19 @@ describe('phần thuần của CHK-S5', () => {
     );
     const secret = checkViolations([r('secrets', 'fail', 1)], ['secrets'], true);
     expect(secret[0]?.message).not.toContain('AKIA');
+    // Quét bí mật chưa cấu hình: báo lý do chưa chạy, không báo có bí mật.
+    const notRun = checkViolations(
+      [
+        {
+          ...r('secrets', 'not_run'),
+          findings: [{ level: 'error', description: 'chưa có cấu hình' }],
+        },
+      ],
+      ['secrets'],
+      true,
+    );
+    expect(notRun[0]?.message).toContain('chưa có cấu hình');
+    expect(notRun[0]?.message).not.toContain('phát hiện thông tin bí mật');
   });
 });
 

@@ -343,7 +343,8 @@ export function checkViolations(
       const where = f.location === undefined ? '' : ` ${f.location}`;
       out.push(
         v(
-          hideDetail
+          // Chưa chạy (chưa cấu hình, quá thời gian): mô tả là lý do, không phải phát hiện bí mật.
+          hideDetail && r.outcome === 'fail'
             ? `${head}: ${f.level}${where}: phát hiện thông tin bí mật`
             : `${head}: ${f.level}${where}: ${f.description}`,
         ),
