@@ -10,7 +10,7 @@ translationOf: DDD-00
 sourceHashes:
   "1": 6675028b13dd0e66ed84dfd231312c91fede52240a2446bef9f61e62332606c6
   "2": d6da9512a9eadb1c45f5d2e9281085141a602226b2c031c9e13ae3a9a6bda2b4
-  "3": 479e4b58f2f77359f13dfe48163bc6a0e56e0b777c5bd27049325b98d6c95357
+  "3": 4094ffd439fa45108f7ee3850a0d542a4090c950fe008a7cc595193beae4219b
   "4": c6666be9c25319a931ffe6694b0e64c0f4a09e60f7a897fb1dc54db490241d5e
   "5": c3cad839a4a28fd8b324d8c628a2d8e1a9caca83482173109f8af78cb69020c6
   "6": 28645f832e705e4633d7247e4c33b3e884c36dfa38de6a10587e86db9c5eb8f9
@@ -642,7 +642,7 @@ Stored in: `.sdlc/audit/<year>-<month>.jsonl`; for the Claude connection: `<data
 |---|---|---|---|---|
 | `at` | datetime | M |  | Time |
 | `userId` | string | M |  | Acting user |
-| `action` | enum[sign, return, cr_approve, cr_reject, project_config, roles, connection] | M | List of NFR-15 | Operation |
+| `action` | enum[sign, return, cr_approve, cr_reject, project_config, roles, connection, task_review] | M | List of NFR-15; task_review per section 5.8 of DDD-05 | Operation |
 | `target` | string | M |  | Target: gate, CR, configuration field |
 | `result` | enum[ok, denied] | M |  | Result: completed or permission denied |
 | `baseCommit` | commit | O |  | Branch head commit before the operation |

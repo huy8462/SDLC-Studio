@@ -25,7 +25,7 @@ import type { OpenedProject, ProjectContext } from './context.js';
 import { projectCache, type TraceOptions } from './documents.js';
 import type { Actor } from './model.js';
 
-type Ctx = Pick<ProjectContext, 'paths' | 'clock' | 'buffer' | 'commitOptions'>;
+type Ctx = Pick<ProjectContext, 'paths' | 'clock' | 'buffer' | 'commitOptions' | 'events'>;
 
 async function crsAt(opened: OpenedProject): Promise<Result<Cr[]>> {
   const head = await headCommit(opened.repo);
@@ -151,7 +151,10 @@ export async function approveProjectCr(
   const allowed = decider(ctx, opened, actor, 'cr.approve', code);
   if (!allowed.ok) return allowed;
   const r = await approveCr(opened.repo, opened.project.value, actor, code, decisionOptions(ctx));
-  return r.ok ? crOf(opened, code) : r;
+  if (!r.ok) return r;
+  // Sự kiện `cr.approved` (mục 5.8 của DDD-05): lỗi của bộ nghe không làm hỏng việc duyệt.
+  await ctx.events?.emitCrApproved({ ctx, opened, actor, cr: r.value.cr, commit: r.value.commit });
+  return crOf(opened, code);
 }
 
 /** `rejectCr` (UC-6.2). */

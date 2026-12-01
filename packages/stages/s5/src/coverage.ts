@@ -78,6 +78,12 @@ const isRecord = (v: unknown): v is Record<string, unknown> =>
 
 const str = (v: unknown) => (typeof v === 'string' ? v : '');
 
+/** Danh sách trong tệp `_data`: `{<key>: [...]}` hoặc mảng trần. */
+export function listOf(data: unknown, key: string): unknown[] {
+  const v = isRecord(data) ? data[key] : data;
+  return Array.isArray(v) ? v : [];
+}
+
 /** `FR-A-01..03` thành ba mã; mã khác giữ nguyên. */
 export function expandCodes(text: string): string[] {
   const out: string[] = [];
@@ -111,10 +117,6 @@ export function designModel(
   for (const c of active)
     if (c.type === 'FR' && c.phase !== undefined) frPhase.set(c.code, c.phase);
 
-  const listOf = (data: unknown, key: string): unknown[] => {
-    const v = isRecord(data) ? data[key] : data;
-    return Array.isArray(v) ? v : [];
-  };
   const entityFields = new Map<string, string>();
   for (const e of listOf(entitiesData, 'entities')) {
     if (!isRecord(e) || typeof e['name'] !== 'string') continue;

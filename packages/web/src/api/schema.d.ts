@@ -3104,10 +3104,10 @@ export interface components {
             /** @description Người thao tác */
             userId: string;
             /**
-             * @description Thao tác Ràng buộc: Danh sách của NFR-15
+             * @description Thao tác Ràng buộc: Danh sách của NFR-15; task_review theo mục 5.8 của DDD-05
              * @enum {string}
              */
-            action: "sign" | "return" | "cr_approve" | "cr_reject" | "project_config" | "roles" | "connection";
+            action: "sign" | "return" | "cr_approve" | "cr_reject" | "project_config" | "roles" | "connection" | "task_review";
             /** @description Đối tượng: cổng, CR, trường cấu hình */
             target: string;
             /**
@@ -8351,6 +8351,7 @@ export interface operations {
                         coveragePercent: string;
                         progress: Record<string, never>[];
                         warnings: Record<string, never>[];
+                        revision?: Record<string, never>;
                     };
                 };
             };
@@ -8569,6 +8570,7 @@ export interface operations {
                 content: {
                     "application/json": {
                         tasks: components["schemas"]["Task"][];
+                        created: string[];
                     };
                 };
             };

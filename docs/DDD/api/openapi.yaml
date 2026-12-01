@@ -5476,6 +5476,8 @@ paths:
                     type: array
                     items:
                       type: object
+                  revision:
+                    type: object
                 additionalProperties: false
                 required:
                 - plan
@@ -5802,9 +5804,14 @@ paths:
                     type: array
                     items:
                       $ref: "#/components/schemas/Task"
+                  created:
+                    type: array
+                    items:
+                      type: string
                 additionalProperties: false
                 required:
                 - tasks
+                - created
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":
@@ -9979,7 +9986,8 @@ components:
           - project_config
           - roles
           - connection
-          description: "Thao tác Ràng buộc: Danh sách của NFR-15"
+          - task_review
+          description: "Thao tác Ràng buộc: Danh sách của NFR-15; task_review theo mục 5.8 của DDD-05"
         target:
           type: string
           description: "Đối tượng: cổng, CR, trường cấu hình"

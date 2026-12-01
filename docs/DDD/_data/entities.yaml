@@ -1196,9 +1196,9 @@ entities:
     required: true
     description: Người thao tác
   - name: action
-    type: enum[sign, return, cr_approve, cr_reject, project_config, roles, connection]
+    type: enum[sign, return, cr_approve, cr_reject, project_config, roles, connection, task_review]
     required: true
-    constraint: Danh sách của NFR-15
+    constraint: Danh sách của NFR-15; task_review theo mục 5.8 của DDD-05
     description: Thao tác
   - name: target
     type: string

@@ -630,7 +630,7 @@ Nơi lưu: `.sdlc/audit/<năm>-<tháng>.jsonl`; với kết nối Claude: `<thư
 |---|---|---|---|---|
 | `at` | datetime | M |  | Thời điểm |
 | `userId` | string | M |  | Người thao tác |
-| `action` | enum[sign, return, cr_approve, cr_reject, project_config, roles, connection] | M | Danh sách của NFR-15 | Thao tác |
+| `action` | enum[sign, return, cr_approve, cr_reject, project_config, roles, connection, task_review] | M | Danh sách của NFR-15; task_review theo mục 5.8 của DDD-05 | Thao tác |
 | `target` | string | M |  | Đối tượng: cổng, CR, trường cấu hình |
 | `result` | enum[ok, denied] | M |  | Kết quả: thực hiện xong hoặc bị từ chối quyền |
 | `baseCommit` | commit | O |  | Commit đầu nhánh trước thao tác |

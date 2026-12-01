@@ -13,7 +13,7 @@ sourceHashes:
   "3": 5c95d08f6ef19fad0590a090cfb262b03489078bd328d83f799d1abc744950db
   "4": b443a2ae4f831e8eace7764e7f39aea494ffa0467ddd32082dbaedf6b5340101
   "5": 6f433417752bbfdce1c006c67b5e5abcb15c76e1bcf5e726de00ff0302e4fd9b
-  "6": 9e4cae44acf4bff660478aa24ad688f06b71b4e7153f08edbc7b631f9e40e6c6
+  "6": 651525e93c184d6d36de6dc6697c8399209467a23a809e1557e011e0853565ca
   "7": 16c9496f07a09d1f5775e790ca5227caa82cecfeed8d0243f6427ceea8816f4a
   "8": 469adb56afbfb63e98495bf62554e76dfa50274a187a515ce9355bb0ed712c07
   "9": 0de615e788c3f34864d28f7f12e55d521d7cd5041e36219c80e8926bdf650f76
@@ -378,13 +378,13 @@ The re-review marker is set at two points in time:
 |---|---|---|---|---|---|---|---|---|
 | **Stage 5** | | | | | | | | |
 | `GET /projects/{projectId}/s5/plans` | `listWorkPlans` | Work plans by iteration | SCR-53 | FR-S5-01 | CMP-25 |  | `WorkPlan[]` |  |
-| `GET /projects/{projectId}/s5/plans/{planId}` | `getWorkPlan` | Detailed implementation plan of the iteration with the design coverage table and progress | SCR-53 | FR-S5-18, FR-S5-20, FR-S5-23 | CMP-25 |  | `{plan:WorkPlan!, coverage:list:object!, coveragePercent:decimal!, progress:list:object!, warnings:list:object!}` |  |
+| `GET /projects/{projectId}/s5/plans/{planId}` | `getWorkPlan` | Detailed implementation plan of the iteration with the design coverage table and progress | SCR-53 | FR-S5-18, FR-S5-20, FR-S5-23 | CMP-25 |  | `{plan:WorkPlan!, coverage:list:object!, coveragePercent:decimal!, progress:list:object!, warnings:list:object!, revision:object}` |  |
 | `PUT /projects/{projectId}/s5/plans/{planId}` | `saveWorkPlan` | Edit the overview and the deferred design items of the plan | SCR-53 | FR-S5-18, FR-S5-20, FR-S5-21 | CMP-25 | `{approach:text!, buildOrder:list:string!, milestones:list:string, risks:text, deferred:list:DeferredItem}` | `WorkPlan` | ERR-S5-08, ERR-S5-10 |
 | `POST /projects/{projectId}/s5/plans/{planId}/approve` | `approveWorkPlan` | Approve the work plan or the open revision | SCR-53 | FR-S5-17, FR-S5-20, FR-S5-21 | CMP-25 |  | `WorkPlan` | ERR-S5-07, ERR-S5-08, ERR-PRJ-05 |
 | `POST /projects/{projectId}/s5/plans/{planId}/revisions` | `openPlanRevision` | Open a revision of an approved plan | SCR-53 | FR-S5-21 | CMP-25 | `{reason:text!}` | `WorkPlan` | ERR-S5-10 |
 | `DELETE /projects/{projectId}/s5/plans/{planId}/revisions/current` | `cancelPlanRevision` | Cancel the unapproved revision | SCR-53 | FR-S5-21 | CMP-25 |  | `WorkPlan` | ERR-S5-10 |
 | `GET /projects/{projectId}/s5/tasks` | `listTasks` | TSK table | SCR-53 | FR-S5-01, FR-S5-15 | CMP-25 | `{planId:string, status:string}` | `Task[]` |  |
-| `PUT /projects/{projectId}/s5/tasks` | `saveTasks` | Edit, merge, split, reorder TSKs and implementation steps, before approval or in a revision | SCR-53 | FR-S5-02, FR-S5-19, FR-S5-21 | CMP-25 | `{planId:string!, tasks:list:Task!}` | `{tasks:list:Task!}` | ERR-S5-07, ERR-S5-10 |
+| `PUT /projects/{projectId}/s5/tasks` | `saveTasks` | Edit, merge, split, reorder TSKs and implementation steps, before approval or in a revision | SCR-53 | FR-S5-02, FR-S5-19, FR-S5-21 | CMP-25 | `{planId:string!, tasks:list:Task!}` | `{tasks:list:Task!, created:list:string!}` | ERR-S5-07, ERR-S5-10 |
 | `GET /projects/{projectId}/s5/tasks/{tsk}` | `getTask` | TSK detail, implementation steps, context pack, check results | SCR-54 | FR-S5-03, FR-S5-11, FR-S5-14, FR-S5-19 | CMP-25 |  | `{task:Task!, context:ContextPack!, checks:list:TaskCheckResult!}` |  |
 | `POST /projects/{projectId}/s5/tasks/{tsk}/assign` | `assignTask` | Assign the TSK to the code agent through API-08 | SCR-54 | FR-S5-04, FR-S5-05, FR-S5-07, FR-S5-16, FR-S5-19, FR-S5-22 | CMP-25 |  | `AgentRun` | ERR-S5-01, ERR-S5-02, ERR-S5-09, ERR-AIC-01, ERR-AIC-04 |
 | `POST /projects/{projectId}/s5/tasks/{tsk}/checks` | `runTaskChecks` | Run the TSK checks through API-09 | SCR-54 | FR-S5-08, FR-S5-09, FR-S5-10 | CMP-25 |  | `TaskCheckResult` | ERR-S5-05 |

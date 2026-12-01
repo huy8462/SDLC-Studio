@@ -44,8 +44,10 @@ import {
   type Clock,
   type Result,
 } from '@sdlc-studio/core/kernel';
+import { createCrEvents, type CrEvents } from '@sdlc-studio/core/change';
 import { userEmail, type ProjectContext } from '@sdlc-studio/core/project';
 import type { CreateExportOptions } from '@sdlc-studio/core/publish';
+import { registerS5Events } from '@sdlc-studio/stage-s5';
 import Fastify, {
   type FastifyError,
   type FastifyInstance,
@@ -249,6 +251,13 @@ function validationError(error: FastifyError): AppError {
   return appError('SYS-02', { fields: [...new Set(fields)].join(', ') });
 }
 
+/** Bộ phát sự kiện của CMP-10 với bộ nghe của các giai đoạn. */
+export function stageEvents(): CrEvents {
+  const events = createCrEvents();
+  registerS5Events(events);
+  return events;
+}
+
 /** Dựng máy chủ (chưa nghe cổng). */
 export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<FastifyInstance> {
   const clock = deps.clock ?? systemClock;
@@ -259,7 +268,10 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
     registry: deps.agents?.registry ?? agentRegistry(deps.paths),
     manager: deps.agents?.manager ?? new RunManager({ clock }),
   };
-  const full = { ...deps, clock, sessions, buffer, agents };
+  // Sự kiện `cr.approved` của CMP-10: giai đoạn 5 gắn dấu cần rà lại cho TSK (TSK-122).
+  const events = deps.projectContext?.events ?? stageEvents();
+  const projectContext: Partial<ProjectContext> = { ...deps.projectContext, events };
+  const full = { ...deps, projectContext, clock, sessions, buffer, agents };
 
   const app = Fastify({
     logger: false,
@@ -336,7 +348,7 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
             paths: deps.paths,
             clock,
             buffer,
-            ...deps.projectContext,
+            ...projectContext,
           };
           const call: Call = {
             request,
@@ -408,13 +420,13 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
     paths: deps.paths,
     sessions,
     clock,
-    ...(deps.projectContext ? { projectContext: deps.projectContext } : {}),
+    projectContext,
   });
   // Tệp ảnh chụp của giai đoạn 4 dưới `/api` (TSK-102).
   await registerScreenshotFiles(app, {
     paths: deps.paths,
     clock,
-    ...(deps.projectContext ? { projectContext: deps.projectContext } : {}),
+    projectContext,
   });
   await registerStatic(app, deps.staticDir);
 
@@ -422,7 +434,7 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
   app.addHook('onReady', async () => {
     await closeOrphans(full);
     if (deps.warmCache === true) {
-      void warmProjects({ paths: deps.paths, ...deps.projectContext });
+      void warmProjects({ paths: deps.paths, ...projectContext });
     }
   });
 
