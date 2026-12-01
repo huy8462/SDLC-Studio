@@ -5,14 +5,14 @@ type: TSD
 stage: 3
 title: TSD. Bảng gán yêu cầu vào thành phần
 language: vi
-version: "0.3"
+version: "0.4"
 ---
 # TSD. Bảng gán yêu cầu vào thành phần
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | TSD-GAN-YEU-CAU |
-| Phiên bản | 0.3 |
+| Phiên bản | 0.4 |
 | Trạng thái | Bản 0.1 đã ký ngày 29/11/2026. Bản 0.2 sinh lại theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026. Bản 0.3 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [TSD SDLC Studio](TSD-SDLC-Studio.vi.md) bản 0.2 |
@@ -26,6 +26,7 @@ version: "0.3"
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Sinh bảng gán lần đầu | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
 | 0.1 | 29/11/2026 | Mục 1, 3, 4 | Sinh lại sau khi SRS-05 bản 0.2 thêm FR-S5-18 đến FR-S5-23; các FR này được gán vào CMP-25, riêng FR-S5-20 và FR-S5-22 thêm CMP-03, FR-S5-22 thêm CMP-10 | Yêu cầu thay đổi số 3 | 0.2 |
 | 0.2 | 29/11/2026 | Mục 3 | Sinh lại: câu phát biểu của một số FR có thêm mã BR, API dẫn tới | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.3 |
+| 0.3 | 01/12/2026 | Mục 3 | Sinh lại bằng gói giai đoạn 3 từ `docs/TSD/_data/assignment-rules.yaml`: dòng FR-CHG-01 theo cột Pha mới của SRS-00 | Yêu cầu thay đổi số 14: kết quả TSK-111 | 0.4 |
 
 ## 1. Mục đích và cách sinh
 
@@ -104,7 +105,7 @@ Theo BR-S3-24, cổng 3 chỉ tính FR và NFR có pha nhỏ hơn hoặc bằng 
 | FR-PUB-08 | 1 | CMP-09 |  | Gói miền cung cấp: template của từng loại tài liệu, bảng thuật ngữ có cặp Việt, Anh, danh mục từ mơ hồ, ... |
 | FR-PUB-09 | 1 | CMP-16 | CMP-13 | Giao diện web hiển thị bằng tiếng Việt hoặc tiếng Anh theo lựa chọn của từng người dùng; lựa chọn được giữ ... |
 | FR-PUB-10 | 1 | CMP-09 | CMP-06 | Tác tử dịch nhận bảng thuật ngữ của gói miền làm đầu vào bắt buộc; mã định danh, số liệu và tên riêng giữ ... |
-| FR-CHG-01 | 1 (BRD, SRS); 4 (đủ 8 giai đoạn) | CMP-10 |  | Người soạn tạo CR với tiêu đề, mô tả và ít nhất một mã bị thay đổi. Hệ thống cấp mã CR-nn |
+| FR-CHG-01 | 1 | CMP-10 |  | Người soạn tạo CR với tiêu đề, mô tả và ít nhất một mã bị thay đổi. Hệ thống cấp mã CR-nn; pha 1 cho BRD, ... |
 | FR-CHG-02 | 1 | CMP-10 | CMP-03 | Hệ thống duyệt chuỗi truy vết theo hai chiều từ từng mã bị thay đổi và lập danh sách tác động gồm tài ... |
 | FR-CHG-03 | 1 | CMP-10 |  | Hệ thống hiển thị danh sách tác động theo giai đoạn. Người dùng thêm hoặc bớt dòng; mỗi dòng thêm, bớt bắt ... |
 | FR-CHG-04 | 1 | CMP-10 |  | Người ký của tài liệu chứa mã bị thay đổi duyệt hoặc từ chối CR; từ chối bắt buộc có lý do |
