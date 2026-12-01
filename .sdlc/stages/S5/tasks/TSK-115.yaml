@@ -37,5 +37,5 @@ steps:
   verify: Sinh với cấu hình mặc định ra đúng byte như trước; cấu hình khác đổi phần `info`
 doneCriteria: '`openapi.yaml` sinh lại có phản hồi 400, 404 dùng chung và các thuộc tính của điểm 9, 10 CR số 14; test hợp đồng vẫn đạt và không còn thao tác gửi JSON tuần tự sẵn để né lược đồ; `THREAT`, `TECH` là loại không mã trong sổ loại mã của lõi; thông tin riêng của SDLC Studio trong bộ sinh đọc từ cấu hình dự án; CHK-S3-03 còn 0 vi phạm. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

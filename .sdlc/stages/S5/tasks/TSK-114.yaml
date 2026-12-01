@@ -34,5 +34,5 @@ steps:
   verify: 'Test: chụp 77 SCR trên máy đám mây không có yêu cầu nào kéo quá 60 giây; nộp cổng 4 hiện tiến độ'
 doneCriteria: '`captureScreens` và `submitToGate` trả ngay `runId` khi việc dự kiến lâu, tiến độ qua kênh sự kiện của lần chạy, kết quả đọc lại được sau khi xong; không yêu cầu nào giữ kết nối quá 60 giây; lần mở SRS-00 đầu tiên trên máy đám mây đo được và nhanh hơn số đo trước khi sửa. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

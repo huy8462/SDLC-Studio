@@ -35,5 +35,5 @@ steps:
   verify: 'Test: gộp 2 TSK thì TSK bị gộp hiện Không áp dụng'
 doneCriteria: 'SCR-53 theo prototype: phần tổng quan, mốc, bảng TSK theo thứ tự tô-pô, sửa, gộp, tách khi Chưa duyệt, bảng phủ, tiến độ theo lớp và mốc, mở và duyệt bản sửa đổi; mở được kế hoạch P0 đến P3 của SDLC-Studio. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

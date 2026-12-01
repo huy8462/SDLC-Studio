@@ -49,5 +49,5 @@ steps:
   verify: Test với kế hoạch mẫu 6 TSK, 3 lớp, 2 mốc
 doneCriteria: '`planCoverage` trên kế hoạch P0 đến P3 cho cùng số mục, cùng tỷ lệ phủ như `tools/plan/gen.py`; duyệt kế hoạch thiếu TSK cho một FR trả ERR-S5-07, còn mục chưa phủ trả ERR-S5-08; gộp, tách TSK giữ quy tắc không cấp lại mã; `planProgress` đếm đúng theo lớp và mốc. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

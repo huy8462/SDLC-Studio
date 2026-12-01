@@ -52,5 +52,5 @@ steps:
   verify: 'Test: TC Bắt buộc `not_run` trên bản build nộp cổng bị CHK-S6-03 báo'
 doneCriteria: DEF theo sơ đồ trạng thái (ERR-DOC-01, ERR-S6-03, 04, 05); sang Chờ kiểm thử lại thì tự chạy đợt SIT trên `fixBuild`; UAT chặn khi còn DEF Nghiêm trọng, Cao (ERR-S6-02); biên bản 5 mục sinh không qua tác tử; CHK-S6-03 đến 07, 09, 11 chạy trên dữ liệu thật. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

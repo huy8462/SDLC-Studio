@@ -44,5 +44,5 @@ steps:
   verify: Test hợp đồng và test quyền đạt
 doneCriteria: 11 điểm cuối đúng `openapi.yaml`; quyền theo mục 5.7 DDD-06 (Hoãn cần vai trò ký Trưởng nhóm kiểm thử, ghi UAT cần vai trò Người dùng nghiệp vụ); test hợp đồng đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

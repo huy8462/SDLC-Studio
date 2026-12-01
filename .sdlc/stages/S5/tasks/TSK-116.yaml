@@ -44,5 +44,5 @@ steps:
   verify: Test giao diện đạt; axe 0 vi phạm
 doneCriteria: SCR-17 của SDLC-Studio hiện thời gian chạy, token vào, ra, chi phí theo giai đoạn và theo loại tác tử trong khoảng ngày chọn; lần chạy bằng thuê bao ghi "Thuê bao", mô hình chưa có đơn giá được đếm vào `unpricedRuns`; tổng khớp với tổng của các lần chạy. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

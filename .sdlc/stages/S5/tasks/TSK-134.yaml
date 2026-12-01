@@ -32,5 +32,5 @@ steps:
   verify: Đọc ghi khứ hồi; DEF thiếu `requirement` và không `outOfScope` bị lược đồ từ chối
 doneCriteria: Đọc, ghi `runs/`, `defects/DEF-nnn.yaml`, `uat/`, `evidence/` đúng lược đồ DDD-06; DEF là một tầng của chỉ mục truy vết (liên kết lên TC và yêu cầu). Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

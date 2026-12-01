@@ -38,5 +38,5 @@ steps:
   verify: Test hợp đồng và test quyền đạt
 doneCriteria: 8 điểm cuối đúng `openapi.yaml`, quyền theo mục 5.7 của DDD-05 (duyệt cần vai trò ký Trưởng nhóm kỹ thuật của cổng 5); test hợp đồng đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

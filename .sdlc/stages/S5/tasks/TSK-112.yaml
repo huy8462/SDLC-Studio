@@ -38,5 +38,5 @@ steps:
   verify: Test đạt trên Linux; trên Windows chạy trong buổi test cuối đợt
 doneCriteria: 'Phiên Claude Code chạy bằng khóa API thật hoặc khóa giả trong test: lệnh `env` (Linux) và `set` (Windows) do tác tử chạy không chứa khóa; `testConnection` với khóa API vẫn đạt; khóa không nằm trong tệp nào của repo hay thư mục làm việc sau khi phiên kết thúc. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

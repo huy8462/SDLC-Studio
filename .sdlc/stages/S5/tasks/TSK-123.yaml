@@ -33,5 +33,5 @@ steps:
   verify: 'Chạy trên SDLC-Studio: 111 TSK Đã nhận, P3 Đã duyệt, `planCoverage` cả 4 đợt 100,0 %'
 doneCriteria: Skill `work-plan` không chứa tên mô hình; tác tử ghi `plan.json`, CMP-25 kiểm lược đồ và mã rồi tạo kế hoạch Chưa duyệt; `sdlc plan import` đưa P0 đến P2 về trạng thái Đã nhận theo commit gộp của PR số 4, 5, 6 và P3 giữ trạng thái đã duyệt; SCR-53 mở được cả 4 đợt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

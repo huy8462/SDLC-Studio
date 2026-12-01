@@ -4,7 +4,7 @@
 |---|---|
 | Mã tài liệu | PLAN-P3 |
 | Phiên bản | 0.1 |
-| Trạng thái | Chưa duyệt. Chờ chủ sản phẩm ký; ký xong thì kế hoạch chuyển Đã duyệt và mọi TSK chuyển Sẵn sàng |
+| Trạng thái | Đã duyệt. Chủ sản phẩm ký ngày 02/12/2026; mọi TSK ở Sẵn sàng |
 | Ngày lập | 02/12/2026 |
 | Đợt | P3, số bản 1 |
 | Mã commit cơ sở của thiết kế | `78a9e1a` (nhánh `main` sau PR số 6: SRS-00 0.8, DDD-00 0.10, kết quả Pha 2 và CR số 14) |
@@ -720,4 +720,4 @@ Không có.
 
 | Số bản | Ngày | Lý do | Người duyệt | TSK thay đổi |
 |---|---|---|---|---|
-| 1 | 02/12/2026 | Lập lần đầu | (chưa duyệt) | TSK-112 đến TSK-141 |
+| 1 | 02/12/2026 | Lập lần đầu | Huy, 02/12/2026 | TSK-112 đến TSK-141 |

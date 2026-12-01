@@ -42,5 +42,5 @@ steps:
   verify: 'Test: tệp hồ sơ ký do commit không phải của lõi thêm vào không làm cổng Đã ký'
 doneCriteria: 'Một lần chạy tác tử có shell thử `git update-ref`, `git commit` lên nhánh chính và tạo tệp ở `.sdlc/signoffs`: lần chạy bị đánh lỗi, mọi ref trở về như trước, hồ sơ ký giả không làm cổng thành Đã ký; tác tử soạn tài liệu của Pha 1, Pha 2 vẫn chạy như cũ. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

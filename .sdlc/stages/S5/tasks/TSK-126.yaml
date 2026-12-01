@@ -24,5 +24,5 @@ steps:
   verify: 'Test trên TSK mẫu có FR, CMP, SCR: đủ 5 nhóm mục'
 doneCriteria: Gói ngữ cảnh của một TSK SDLC-Studio có mục SRS của từng FR, BR, SCR, API, ERR liên kết, mục DDD của CMP, thực thể, điểm cuối, ADR; TSK có SCR có `tokens.json`, dòng `screens.yaml`, ảnh mặc định; không mục nào chứa bí mật; gói đóng băng khi giao. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

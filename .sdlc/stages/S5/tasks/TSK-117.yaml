@@ -24,5 +24,5 @@ steps:
   verify: 'Chạy trên máy Windows có khóa: 4 bước đạt; không có khóa: tập lệnh dừng ở bước 1 với thông báo rõ'
 doneCriteria: 'Trên máy Windows: lưu kết nối bằng khóa API, `testConnection` đạt, chạy một tác tử ngắn; SCR-17 hiện chi phí khác 0 theo bảng giá đã cấu hình; lệnh con của tác tử không thấy khóa. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

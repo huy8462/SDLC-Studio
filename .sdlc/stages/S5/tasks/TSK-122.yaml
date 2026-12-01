@@ -31,5 +31,5 @@ steps:
   verify: 'Test: CR có FR-S5-03 trong tác động gắn dấu cho TSK có FR-S5-03; đổi bảng thực thể `Task` gắn dấu cho TSK khai báo `Task`'
 doneCriteria: Mở bản sửa đổi không lý do trả ERR-S5-10; sửa trong bản sửa đổi chỉ ghi tệp nháp; duyệt tăng `version`, cấp mã TSK mới, gỡ dấu; hủy giữ `version`; CR được duyệt có mã trùng `frCodes` của TSK chưa nhận thì TSK mang dấu cần rà lại; đổi một mục thiết kế không qua CR cũng gắn dấu. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

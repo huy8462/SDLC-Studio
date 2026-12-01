@@ -32,5 +32,5 @@ steps:
   verify: Cổng 5 và cổng 6 ở Đã ký trên bản sao; biên bản đủ số liệu
 doneCriteria: 'Trên SDLC-Studio: ít nhất một TSK của P3 giao qua sản phẩm, qua 8 kiểm tra và được nhận; một đợt SIT trên bản build của Studio (môi trường SIT là phiên `sdlc serve` thứ hai), UAT một UC, biên bản nghiệm thu; cổng 5 và cổng 6 nộp, review, ký trên sản phẩm; `tools/plan` đọc `_data` và `tools/tsd-ddd` cũ được bỏ; biên bản `tools/dev/p3-acceptance.md`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

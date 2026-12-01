@@ -38,5 +38,5 @@ steps:
   verify: 'Ví dụ: truncate1(188, 200) = 94,0; pass, fail, pass, pass, pass trên cùng build thì pass'
 doneCriteria: '`startTestRun` kiểm bản build, môi trường (ERR-S6-01), kết nối 30 giây (ERR-S6-07), chạy nền: TC API diễn giải `scripts/api`, TC giao diện chạy Playwright qua CMP-19, TC thủ công `not_run`; `tcOutcome`, cờ không ổn định, tỷ lệ đạt đúng ví dụ của SRS-06. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

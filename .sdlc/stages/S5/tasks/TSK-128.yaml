@@ -36,5 +36,5 @@ steps:
   verify: Trên SDLC-Studio cả hai ra 0 khác biệt; thêm một điểm cuối không có trong `openapi.yaml` thì ra 1
 doneCriteria: '`runTaskChecks` ghi một `TaskCheckResult` cho mỗi loại trên commit đầu nhánh TSK; trên SDLC-Studio: build, unit_test, lint, secrets đạt; api_contract so điểm cuối đăng ký với `openapi.yaml`; migration so lược đồ tệp YAML với `entities.yaml`; công cụ thiếu thì `not_run` và ERR-S5-05. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

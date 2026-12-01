@@ -44,5 +44,5 @@ steps:
   verify: Test giao diện; axe 0 vi phạm
 doneCriteria: 5 màn hình theo prototype; từ bước UAT Không đạt mở biểu mẫu DEF đã điền `uatStep`; SCR-59 thêm lại liên kết "Mở đợt chạy SIT" (CR số 14 điểm 32). Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

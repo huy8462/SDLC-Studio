@@ -36,5 +36,5 @@ steps:
   verify: Test giao diện đạt; axe 0 vi phạm
 doneCriteria: SCR-56 lưu cấu hình 8 loại kiểm tra của SDLC-Studio (build, unit_test, lint, api_contract, migration, sast, secrets, dependencies) vào `tools.yaml` trong một commit; `cwd` thoát repo, lệnh rỗng bị từ chối; nút chạy thử một loại hiện kết quả. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

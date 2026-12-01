@@ -36,5 +36,5 @@ steps:
   verify: Test giao diện; mở từ FR-S5-01 hiện đúng TSK
 doneCriteria: SCR-54 hiện trạng thái, bước, gói ngữ cảnh (thêm, bớt mục), tiến độ tác tử, thay đổi theo tệp, kết quả 8 kiểm tra, review, nút giao, nhận, trả lại, xác nhận đã rà, mở CR điền sẵn mã; SCR-55 mở được từ một FR và từ ma trận truy vết. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

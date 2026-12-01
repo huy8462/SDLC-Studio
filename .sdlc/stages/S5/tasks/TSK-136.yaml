@@ -23,5 +23,5 @@ steps:
   verify: 'Test với bộ nối giả: tệp nhập `fs` bị loại'
 doneCriteria: Tác tử `test-script` viết `scripts/ui/<TC>.spec.ts` và `scripts/api/<TC>.yaml` cho TC tự động của bộ đã duyệt, mỗi tệp ghi mã TC, commit theo TC; tệp giao diện nhập module khác `@playwright/test` bị loại. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

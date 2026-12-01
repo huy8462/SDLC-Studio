@@ -30,5 +30,5 @@ steps:
   verify: 'Test: commit không có mã TSK bị CHK-S5-01 báo; test có `.skip(` bị CHK-S5-10 gắn cờ'
 doneCriteria: 14 CHK-S5 đăng ký vào cổng 5 (máy chủ và dòng lệnh); bước thu thập chạy lại 8 loại kiểm tra trên commit đầu nhánh chính; tầng TSK trong CHK-COR-04. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0
