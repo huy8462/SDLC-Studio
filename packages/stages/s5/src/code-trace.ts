@@ -5,13 +5,13 @@
  * commit gộp của các TSK đã nhận (so với cha thứ nhất, trừ `docs/` và `.sdlc/`); các tệp test ở đầu
  * nhánh chính có mã FR hoặc mã BR mà FR liên kết xuống. FR chưa có TSK `accepted` được đánh dấu.
  */
-import { gitText, listFiles, readBlobs } from '@sdlc-studio/core/git';
+import { gitText, listFiles, readBlobs, type Repo } from '@sdlc-studio/core/git';
 import { ok, type Result } from '@sdlc-studio/core/kernel';
 import { authorize, type Actor, type OpenedProject } from '@sdlc-studio/core/project';
 
 import { batchFrCodes } from './agents.js';
 import { isTestFile } from './commit-rules.js';
-import type { TaskStatus } from './model.js';
+import type { Task, TaskStatus } from './model.js';
 import { planContext, tasksOf, type Ctx } from './plan-io.js';
 
 export interface CodeTraceRow {
@@ -23,7 +23,7 @@ export interface CodeTraceRow {
   readonly accepted: boolean;
 }
 
-const PROTECTED = /^(docs|\.sdlc)\//;
+export const PROTECTED_PATH = /^(docs|\.sdlc)\//;
 
 /** Mã có trong văn bản như một từ trọn. Hàm thuần. */
 export const mentions = (text: string, code: string): boolean =>
@@ -67,6 +67,50 @@ export function codeTraceRows(input: {
   });
 }
 
+/**
+ * Tệp đổi trong commit gộp của các TSK `accepted` (so với cha thứ nhất), bỏ `docs/` và `.sdlc/`. Không
+ * đọc được khác biệt của một commit thì danh sách rỗng.
+ */
+export async function mergeFilesOf(
+  repo: Repo,
+  tasks: readonly Pick<Task, 'status' | 'mergeCommit'>[],
+): Promise<Map<string, string[]>> {
+  const out = new Map<string, string[]>();
+  for (const t of tasks) {
+    if (t.status !== 'accepted' || t.mergeCommit === undefined || out.has(t.mergeCommit)) continue;
+    const diff = await gitText(repo.root, [
+      'diff',
+      '--name-only',
+      '-z',
+      `${t.mergeCommit}^1`,
+      t.mergeCommit,
+    ]);
+    out.set(
+      t.mergeCommit,
+      diff.ok ? diff.value.split('\0').filter((f) => f !== '' && !PROTECTED_PATH.test(f)) : [],
+    );
+  }
+  return out;
+}
+
+/** Tệp test (ngoài `docs/`, `.sdlc/`) ở `commit` và nội dung, theo đường dẫn. */
+export async function testTextsAt(
+  repo: Repo,
+  commit: string,
+): Promise<Result<Map<string, string>>> {
+  const listed = await listFiles(repo, commit, []);
+  if (!listed.ok) return listed;
+  const files = listed.value.filter((f) => isTestFile(f.path) && !PROTECTED_PATH.test(f.path));
+  const blobs = await readBlobs(
+    repo,
+    files.map((f) => f.blobHash),
+  );
+  if (!blobs.ok) return blobs;
+  return ok(
+    new Map(files.map((f, i) => [f.path, Buffer.from(blobs.value[i] ?? []).toString('utf8')])),
+  );
+}
+
 /** `getCodeTrace`. Cần quyền đọc. */
 export async function getCodeTrace(
   ctx: Ctx,
@@ -81,37 +125,15 @@ export async function getCodeTrace(
   const { head, data, model } = pc.value;
   const frs = batchFrCodes(model, phase).sort();
   const tasks = tasksOf(data);
-  const mergeFiles = new Map<string, string[]>();
-  for (const t of tasks) {
-    if (t.status !== 'accepted' || t.mergeCommit === undefined || mergeFiles.has(t.mergeCommit))
-      continue;
-    if (!t.frCodes?.some((f) => frs.includes(f))) continue;
-    const diff = await gitText(opened.repo.root, [
-      'diff',
-      '--name-only',
-      '-z',
-      `${t.mergeCommit}^1`,
-      t.mergeCommit,
-    ]);
-    mergeFiles.set(
-      t.mergeCommit,
-      diff.ok ? diff.value.split('\0').filter((f) => f !== '' && !PROTECTED.test(f)) : [],
-    );
-  }
-  const listed = await listFiles(opened.repo, head, []);
-  if (!listed.ok) return listed;
-  const testFiles = listed.value.filter((f) => isTestFile(f.path) && !PROTECTED.test(f.path));
-  const blobs = await readBlobs(
+  const mergeFiles = await mergeFilesOf(
     opened.repo,
-    testFiles.map((f) => f.blobHash),
+    tasks.filter((t) => t.frCodes?.some((f) => frs.includes(f))),
   );
-  if (!blobs.ok) return blobs;
-  const tests = new Map(
-    testFiles.map((f, i) => [f.path, Buffer.from(blobs.value[i] ?? []).toString('utf8')]),
-  );
+  const tests = await testTextsAt(opened.repo, head);
+  if (!tests.ok) return tests;
   const links = pc.value.links;
   const brOf = (fr: string) => [
     ...new Set(links.filter((l) => l.from === fr && l.to.startsWith('BR-')).map((l) => l.to)),
   ];
-  return ok({ rows: codeTraceRows({ frs, tasks, mergeFiles, brOf, tests }) });
+  return ok({ rows: codeTraceRows({ frs, tasks, mergeFiles, brOf, tests: tests.value }) });
 }

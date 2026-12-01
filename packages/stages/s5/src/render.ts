@@ -16,13 +16,13 @@ const LAYER_NAMES: Record<string, string> = {
   integration: 'Tích hợp',
   other: 'Khác',
 };
-const KIND_NAMES = {
+export const KIND_NAMES = {
   entity: 'Thực thể',
   endpoint: 'Điểm cuối',
   screen: 'Màn hình',
   integration: 'Tích hợp',
 } as const;
-const STATUS_NAMES: Record<string, string> = {
+export const STATUS_NAMES: Record<string, string> = {
   new: 'Mới',
   ready: 'Sẵn sàng',
   in_progress: 'Đang làm',

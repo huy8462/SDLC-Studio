@@ -38,7 +38,14 @@ function orphans(snap: GateSnapshot, ctx: CheckContext): Violation[] {
     ctx.layers ?? snap.index.codes.filter((c) => ids.has(c.docId)).map((c) => c.type),
   );
   const typeOf = new Map(snap.index.codes.map((c) => [c.code, c.type]));
-  return inDocs(snap, 'CHK-COR-04').filter((v) => layers.has(typeOf.get(v.code ?? '') ?? ''));
+  // Mã do bộ nạp của gói giai đoạn đọc từ hồ sơ `.sdlc/` (TSK của giai đoạn 5) không thuộc tài liệu nào:
+  // xét theo tầng của giai đoạn.
+  return traceViolations(snap).filter(
+    (v) =>
+      v.check === 'CHK-COR-04' &&
+      (ids.has(v.docId ?? '') || (v.docId ?? '').startsWith('.sdlc/')) &&
+      layers.has(typeOf.get(v.code ?? '') ?? ''),
+  );
 }
 
 export const COR_TRACE_CHECKS: readonly CheckDefinition[] = [

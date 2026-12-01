@@ -93,17 +93,31 @@ export const PROJECT_DATA_FILES: readonly string[] = ['.sdlc/project/generator.y
 export const collectedPath = (stage: number, kind: string) =>
   `.sdlc/stages/S${stage}/collected/${kind}.yaml`;
 
-/** `contentCommit(g)`: commit gần nhất chạm tệp nguồn hoặc `_data` của giai đoạn, bỏ qua `.sdlc`. */
+/**
+ * Phạm vi tệp của giai đoạn không có loại tài liệu (giai đoạn 5): cây mã nguồn ngoài `docs/` và
+ * `.sdlc/` (mục 1 của DDD-05, "tài liệu của cổng 5" theo nghĩa của BR-COR-04).
+ */
+export const SOURCE_TREE_PATHSPEC: readonly string[] = ['.', ':(exclude)docs', ':(exclude).sdlc'];
+
+/**
+ * `contentCommit(g)`: commit gần nhất chạm tệp nguồn hoặc `_data` của giai đoạn, bỏ qua `.sdlc`. Giai
+ * đoạn không có loại tài liệu: commit gần nhất chạm cây mã nguồn (`SOURCE_TREE_PATHSPEC`); chưa có thì
+ * commit gốc của lịch sử, để bước thu thập và ảnh chụp sau nó cùng một commit nội dung.
+ */
 export async function contentCommitOf(
   repo: Repo,
   commit: string,
   gate: number,
 ): Promise<Result<string>> {
   const dirs = stageDirs(gate);
-  if (dirs.length === 0) return ok(commit);
-  const out = await gitText(repo.root, ['log', '-1', '--format=%H', commit, '--', ...dirs]);
+  const spec = dirs.length === 0 ? SOURCE_TREE_PATHSPEC : dirs;
+  const out = await gitText(repo.root, ['log', '-1', '--format=%H', commit, '--', ...spec]);
   if (!out.ok) return out;
-  return ok(out.value.trim() === '' ? commit : out.value.trim());
+  if (out.value.trim() !== '') return ok(out.value.trim());
+  if (dirs.length > 0) return ok(commit);
+  const root = await gitText(repo.root, ['rev-list', '--max-parents=0', commit]);
+  if (!root.ok) return root;
+  return ok(root.value.trim().split('\n').at(-1) ?? commit);
 }
 
 /** Dựng ảnh chụp của cổng `gate` tại `commit`. */
