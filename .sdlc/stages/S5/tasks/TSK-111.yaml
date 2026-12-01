@@ -14,8 +14,21 @@ dependsOn:
 - TSK-110
 - TSK-093
 - TSK-107
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Chuyển nguồn sinh của SDLC-Studio sang `docs/TSD/_data`, `docs/DDD/_data` (từ `tools/tsd-ddd/spec`), sinh lại bằng gói giai đoạn 3 và so với `gen.py`; sửa vi phạm của cổng 3, 4 (ghi vào CR gộp của Pha 2)
+  files:
+  - tools/tsd-ddd/to-data.mjs
+  - tools/dev/p2-acceptance.md
+  brCodes: []
+  verify: '`sdlc gate 3`, `sdlc gate 4` 0 vi phạm Chặn'
+- order: 2
+  action: 'Test trên máy Windows của chủ sản phẩm: build, test, chụp ảnh và axe trên 77 SCR, nộp và ký cổng 3, 4 trên bản sao'
+  files:
+  - tools/dev/p2-acceptance.md
+  brCodes: []
+  verify: Mọi tiêu chí đạt hoặc có điểm ghi vào CR gộp của Pha 2
+doneCriteria: TSD, DDD, UI/UX của SDLC-Studio có 0 vi phạm Chặn ở cổng 3 và cổng 4; biên bản đóng Pha 2 ghi kết quả trên máy chủ sản phẩm. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

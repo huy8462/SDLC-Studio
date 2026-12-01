@@ -19,8 +19,37 @@ defCodes: []
 designRefs: []
 dependsOn:
 - TSK-098
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: '`requiredStates` (BR-S4-21), `fieldDiff` (BR-S4-03), quét giá trị ngoài bộ quy chuẩn (postcss), sinh `tokens.css`, đọc bảng trường và bảng ERR của SRS'
+  files:
+  - packages/stages/s4/src/rules.ts
+  - packages/stages/s4/src/rules.test.ts
+  - packages/stages/s4/src/css.ts
+  brCodes:
+  - BR-S4-03
+  - BR-S4-21
+  verify: Kết quả trên prototype SDLC-Studio giống `tools/uiux/verify.py`
+- order: 2
+  action: 11 CHK-S4, `StagePack` của giai đoạn 4 (tầng SCR thiết kế), hàm thu thập `flows` và `a11y`
+  files:
+  - packages/stages/s4/src/checks.ts
+  - packages/stages/s4/src/checks.test.ts
+  - packages/stages/s4/src/pack.ts
+  - packages/server/src/gate-engine.ts
+  brCodes:
+  - BR-S4-22
+  - BR-S4-24
+  verify: '`sdlc gate 4` chạy đủ CHK-COR và CHK-S4'
+- order: 3
+  action: Phục vụ tệp tĩnh `docs/UIUX/prototype` tại commit nội dung, chỉ đọc, CSP `default-src 'self'`, không cookie
+  files:
+  - packages/server/src/prototype.ts
+  - packages/server/src/prototype.test.ts
+  - packages/server/src/app.ts
+  brCodes: []
+  verify: Tệp ngoài `prototype/` và đường dẫn có `..` trả 404
+doneCriteria: '`requiredStates`, `fieldDiff`, kiểm giá trị ngoài bộ quy chuẩn, sinh `tokens.css` cho cùng kết quả với `tools/uiux`; 11 CHK-S4 đăng ký vào cổng 4; máy chủ phục vụ prototype tại `/prototype/<projectId>/` với CSP chặn mạng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
 status: new
 returnCount: 0

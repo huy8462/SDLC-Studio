@@ -79,7 +79,7 @@ Ngoài phạm vi: kế hoạch kiểm thử của giai đoạn 6 và kế hoạc
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | P0 | Pha 0. Nền móng | 26 | 33 | 95 | 56,5 | 6 | 1 đến 6 | 63 | 100,0 % | TSK có bước thực hiện, trình ký | [PLAN-P0](PLAN-P0.md) |
 | P1 | Pha 1. Yêu cầu | 81 | 56 | 75 | 121 | 12 | 7 đến 18 | 131 | 100,0 % | TSK có bước thực hiện, trình ký | [PLAN-P1](PLAN-P1.md) |
-| P2 | Pha 2. Thiết kế | 35 | 22 | 0 | 59,5 | 7 | 19 đến 25 | 62 | 100,0 % | TSK, phụ thuộc, bảng phủ; bước soạn khi mở đợt | [PLAN-P2](PLAN-P2.md) |
+| P2 | Pha 2. Thiết kế | 35 | 22 | 34 | 59,5 | 7 | 19 đến 25 | 62 | 100,0 % | TSK có bước thực hiện, trình ký | [PLAN-P2](PLAN-P2.md) |
 
 Tổng cộng 111 TSK cho 142 FR của Pha 0 đến Pha 2, dự kiến 25 tuần.
 
@@ -279,7 +279,7 @@ Pha của một FR lấy từ bảng gán yêu cầu của TSD. Pha của một 
 Ghi chú của lần chạy:
 
 - P1: 0 trên 56 TSK chưa có bước thực hiện; soạn khi mở đợt, kế hoạch của đợt ở trạng thái Chưa duyệt.
-- P2: 22 trên 22 TSK chưa có bước thực hiện; soạn khi mở đợt, kế hoạch của đợt ở trạng thái Chưa duyệt.
+- P2: 0 trên 22 TSK chưa có bước thực hiện; soạn khi mở đợt, kế hoạch của đợt ở trạng thái Chưa duyệt.
 
 Giới hạn của kiểm tra: mã BR ở từng bước được kiểm là có tồn tại trong bộ BRD, SRS, chưa kiểm rằng BR đó được một FR của TSK tham chiếu (cần chỉ mục của CMP-03, có từ M0.2).
 

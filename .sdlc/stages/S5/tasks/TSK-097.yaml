@@ -12,8 +12,17 @@ defCodes: []
 designRefs:
 - API-07
 dependsOn: []
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: '`browser.run(job)` theo hợp đồng API-07: chỉ mở địa chỉ trong danh sách cho phép, chặn mọi yêu cầu khác; 30 giây mỗi lần mở trang, 10 giây mỗi bước; axe-core nạp từ gói cài kèm'
+  files:
+  - packages/core/browser/run.ts
+  - packages/core/browser/run.test.ts
+  - packages/core/browser/index.ts
+  - packages/core/package.json
+  brCodes: []
+  verify: 'Test trên Chromium của cloud: chụp ảnh, axe tìm đúng vi phạm cài sẵn, bước click và wait'
+doneCriteria: '`browser.run` chạy ba loại việc `screenshot`, `a11y`, `script` trên trang cục bộ; đích ngoài danh sách cho phép bị chặn; quá thời gian trả lỗi cho đúng trang. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
 status: new
 returnCount: 0

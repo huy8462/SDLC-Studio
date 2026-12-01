@@ -18,8 +18,37 @@ defCodes: []
 designRefs: []
 dependsOn:
 - TSK-090
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Đọc bảng `ADR`, `CMP`, `TECH`, `THREAT`, bảng gán NFR từ văn bản TSD; `saveConstraints` (chuẩn hóa tên, ERR-S3-02)
+  files:
+  - packages/stages/s3/src/tsd.ts
+  - packages/stages/s3/src/tsd.test.ts
+  - packages/stages/s3/src/constraints.ts
+  brCodes:
+  - BR-S3-06
+  verify: Đọc đúng 26 ADR, CMP, công nghệ và mối đe dọa của TSD SDLC-Studio
+- order: 2
+  action: '`chooseArchOption` (ERR-S3-01, ERR-S3-04, sinh ADR qua `allocateCode`, một commit), `saveOptionRatings`, `supersedeAdr` (BR-S3-22)'
+  files:
+  - packages/stages/s3/src/options.ts
+  - packages/stages/s3/src/options.test.ts
+  brCodes:
+  - BR-S3-05
+  - BR-S3-22
+  - BR-S3-23
+  verify: 'Ví dụ của SRS-03 tiêu chí 5: một phương án thì ERR-S3-01'
+- order: 3
+  action: Bộ sinh bảng gán từ `assignment-rules.yaml` và bảng FR của SRS; `getAssignment(phase)` với `AssignmentStats`
+  files:
+  - packages/stages/s3/src/assignment.ts
+  - packages/stages/s3/src/assignment.test.ts
+  brCodes:
+  - BR-S3-01
+  - BR-S3-02
+  - BR-S3-24
+  verify: Bảng gán của SDLC-Studio giống tệp do `gen.py` sinh
+doneCriteria: Lưu ràng buộc chặn mâu thuẫn (ERR-S3-02); chọn phương án sinh ADR Đã chọn (ERR-S3-01, ERR-S3-04); bảng gán của SDLC-Studio sinh từ quy tắc gán cho cùng kết quả với `tools/tsd-ddd/gen.py`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

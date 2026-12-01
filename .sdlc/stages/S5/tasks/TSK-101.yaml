@@ -13,8 +13,28 @@ defCodes: []
 designRefs: []
 dependsOn:
 - TSK-099
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Skill `design-tokens`, `screen-design`, `screen-revise`, `review-s4`; `AgentDefinition` (ERR-S4-01 khi bộ quy chuẩn chưa duyệt)
+  files:
+  - packages/stages/s4/skills/design-tokens/SKILL.md
+  - packages/stages/s4/skills/screen-design/SKILL.md
+  - packages/stages/s4/skills/screen-revise/SKILL.md
+  - packages/stages/s4/skills/review-s4/SKILL.md
+  - packages/stages/s4/src/agents.ts
+  - packages/stages/s4/src/agents.test.ts
+  - packages/server/src/agents.ts
+  brCodes: []
+  verify: Test với bộ nối Claude giả
+- order: 2
+  action: '`reviseScreen` với phạm vi ghi một SCR (ERR-S4-05); `importDesign` từ tệp zip (fflate), kiểm quy ước tệp màn hình'
+  files:
+  - packages/stages/s4/src/revise.ts
+  - packages/stages/s4/src/import.ts
+  - packages/stages/s4/src/revise.test.ts
+  brCodes: []
+  verify: Tác tử sửa `tokens.json` hoặc SCR khác thì đơn vị bị loại
+doneCriteria: Bốn tác tử `tokens`, `compose`, `revise`, `review` của giai đoạn 4; `revise` sửa ngoài phạm vi một SCR bị loại với ERR-S4-05; `importDesign` nhận tệp nén đúng quy ước. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

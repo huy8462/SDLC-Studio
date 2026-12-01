@@ -21,8 +21,26 @@ designRefs:
 - SCR-46
 dependsOn:
 - TSK-094
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: SCR-42 Sơ đồ kiến trúc và CMP, SCR-43 Bảng gán (mở CR từ một FR)
+  files:
+  - packages/web/src/screens/s3/Architecture.tsx
+  - packages/web/src/screens/s3/Assignment.tsx
+  - packages/web/src/screens/s3/s3b.test.tsx
+  brCodes: []
+  verify: Test giao diện đạt
+- order: 2
+  action: SCR-44 Mô hình dữ liệu, SCR-45 Đặc tả API và đối chiếu (mở CR từ một khác biệt), SCR-46 Mô hình mối đe dọa
+  files:
+  - packages/web/src/screens/s3/DataModel.tsx
+  - packages/web/src/screens/s3/ApiSpec.tsx
+  - packages/web/src/screens/s3/Threats.tsx
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  brCodes: []
+  verify: Test giao diện đạt
+doneCriteria: Năm màn hình giai đoạn 3 khớp prototype; từ SCR-43 và SCR-45 mở được biểu mẫu CR trên SRS đã điền mã. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

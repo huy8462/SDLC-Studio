@@ -17,8 +17,20 @@ designRefs:
 - SCR-49
 dependsOn:
 - TSK-102
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: SCR-47 Bộ quy chuẩn (duyệt), SCR-48 Luồng màn hình (sơ đồ Mermaid), SCR-49 Danh sách SCR với trạng thái thiết kế và khác biệt trường
+  files:
+  - packages/web/src/screens/s4/DesignTokens.tsx
+  - packages/web/src/screens/s4/ScreenFlows.tsx
+  - packages/web/src/screens/s4/ScreenList.tsx
+  - packages/web/src/screens/s4/s4a.test.tsx
+  - packages/web/src/routes.tsx
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  brCodes: []
+  verify: Test giao diện đạt
+doneCriteria: SCR-47, SCR-48, SCR-49 khớp prototype, đủ bốn trạng thái dữ liệu. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

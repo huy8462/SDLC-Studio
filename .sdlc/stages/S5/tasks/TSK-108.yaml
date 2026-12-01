@@ -16,8 +16,17 @@ designRefs:
 - getTestCoverage
 dependsOn:
 - TSK-106
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Thao tác `getTestCaseApproval`, `approveTestCases` (ERR-PRJ-05), `editExpectedResult`, `getTestCoverage`; bảng đường với tiền tố `/projects/{projectId}/s6/`
+  files:
+  - packages/stages/s6/src/routes.ts
+  - packages/server/src/routes/stages.ts
+  - packages/server/src/routes/s6.test.ts
+  brCodes:
+  - BR-S6-05
+  verify: Test hợp đồng đạt
+doneCriteria: 4 điểm cuối đạt test hợp đồng; sửa kết quả mong đợi sau duyệt đòi lý do 10 đến 2.000 ký tự. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0

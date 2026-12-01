@@ -28,8 +28,16 @@ designRefs:
 - listThreats
 dependsOn:
 - TSK-092
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Thao tác của gói (kiểm quyền, đọc tại đầu nhánh, một commit) và bảng đường của máy chủ với tiền tố `/projects/{projectId}/s3/`
+  files:
+  - packages/stages/s3/src/routes.ts
+  - packages/server/src/routes/stages.ts
+  - packages/server/src/routes/s3.test.ts
+  brCodes: []
+  verify: Test hợp đồng đạt
+doneCriteria: 10 điểm cuối giai đoạn 3 đạt test hợp đồng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
 status: new
 returnCount: 0
