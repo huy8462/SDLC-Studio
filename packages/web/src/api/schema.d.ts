@@ -8557,7 +8557,7 @@ export interface operations {
             content: {
                 "application/json": {
                     planId: string;
-                    tasks: components["schemas"]["Task"][];
+                    tasks: Record<string, never>[];
                 };
             };
         };

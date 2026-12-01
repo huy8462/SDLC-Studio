@@ -61,7 +61,20 @@ import {
   resolveComment,
   reviseScreen,
 } from '@sdlc-studio/stage-s4';
-import { getToolConfig, putToolConfig, testToolConfig } from '@sdlc-studio/stage-s5';
+import {
+  approveWorkPlan,
+  cancelPlanRevision,
+  checkDesignDrift,
+  getToolConfig,
+  getWorkPlan,
+  listTasks,
+  listWorkPlans,
+  openPlanRevision,
+  putToolConfig,
+  saveTasks,
+  saveWorkPlan,
+  testToolConfig,
+} from '@sdlc-studio/stage-s5';
 import {
   approveTcSet,
   editExpectedValue,
@@ -455,6 +468,10 @@ export const s6Routes: RouteTable = {
   },
 };
 
+/** Tham số truy vấn dạng chuỗi; vắng hoặc rỗng thì `undefined`. */
+const queryText = (v: unknown): string | undefined =>
+  typeof v === 'string' && v !== '' ? v : undefined;
+
 /** Điểm cuối giai đoạn 5 (mục 6 của DDD-05). */
 export const s5Routes: RouteTable = {
   getToolConfig: async (call) => {
@@ -481,11 +498,110 @@ export const s5Routes: RouteTable = {
         reply(await testToolConfig(opened, actor, call.body['tool'], signal ? { signal } : {})),
     );
   },
-};
 
-/** Tham số truy vấn dạng chuỗi; vắng hoặc rỗng thì `undefined`. */
-const queryText = (v: unknown): string | undefined =>
-  typeof v === 'string' && v !== '' ? v : undefined;
+  // Kế hoạch triển khai (TSK-124; mục 5.1, 5.8 của DDD-05).
+  listWorkPlans: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await listWorkPlans(p.value.opened, p.value.actor));
+  },
+
+  getWorkPlan: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    const batch = call.params['planId'] ?? '';
+    // Mở SCR-53 thì đối chiếu thiết kế với commit cơ sở trước (mục 5.8 điểm 2).
+    const drift = await checkDesignDrift(call.ctx, opened, actor, batch);
+    if (!drift.ok) return drift;
+    return reply(await getWorkPlan(call.ctx, opened, actor, batch));
+  },
+
+  saveWorkPlan: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await saveWorkPlan(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['planId'] ?? '',
+        call.body,
+      ),
+    );
+  },
+
+  approveWorkPlan: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await approveWorkPlan(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['planId'] ?? '',
+        call.ctx.clock,
+      ),
+      201,
+    );
+  },
+
+  openPlanRevision: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await openPlanRevision(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['planId'] ?? '',
+        call.body['reason'],
+        call.ctx.clock,
+      ),
+      201,
+    );
+  },
+
+  cancelPlanRevision: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await cancelPlanRevision(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['planId'] ?? '',
+      ),
+    );
+  },
+
+  listTasks: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const batch = queryText(call.query['planId']);
+    const status = queryText(call.query['status']);
+    return reply(
+      await listTasks(p.value.opened, p.value.actor, {
+        ...(batch ? { batch } : {}),
+        ...(status ? { status } : {}),
+      }),
+    );
+  },
+
+  saveTasks: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await saveTasks(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        typeof call.body['planId'] === 'string' ? call.body['planId'] : '',
+        call.body['tasks'],
+      ),
+    );
+  },
+};
 
 /** Điểm cuối giai đoạn 4 (TSK-102; mục 6 của DDD-04). */
 export const s4Routes: RouteTable = {

@@ -1,11 +1,20 @@
-/** Điểm cuối giai đoạn 5: cấu hình công cụ kiểm tra (TSK-120; SCR-56). */
+/** Điểm cuối giai đoạn 5: cấu hình công cụ kiểm tra (TSK-120; SCR-56), kế hoạch triển khai (TSK-124; SCR-53). */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { gitText } from '@sdlc-studio/core/git';
+import { stringifyYaml } from '@sdlc-studio/core/kernel';
 import type { TempRepo } from '@sdlc-studio/core/testing';
 import { TOOLS_FILE } from '@sdlc-studio/core/tools';
-import { defaultNodeTools } from '@sdlc-studio/stage-s5';
+import {
+  defaultNodeTools,
+  formatPlan,
+  formatTask,
+  planPath,
+  taskPath,
+  type Task,
+  type WorkPlan,
+} from '@sdlc-studio/stage-s5';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import {
@@ -24,7 +33,7 @@ afterEach(async () => {
 });
 
 const P = '/api/v1/projects/SDLC-STUDIO/s5';
-type Method = 'GET' | 'POST' | 'PUT';
+type Method = 'GET' | 'POST' | 'PUT' | 'DELETE';
 
 async function call(op: string, method: Method, url: string, payload?: object, status = 200) {
   const r = await server.call({ method, url, ...(payload ? { payload } : {}) });
@@ -151,4 +160,162 @@ describe('cấu hình công cụ kiểm tra (TSK-120)', () => {
     });
     expect(escape).toMatchObject({ status: 400, code: 'SYS-02' });
   });
+});
+
+// ---------------------------------------------------------------------------------------------
+// Kế hoạch triển khai (TSK-124)
+
+const head = (id: string, type: string, stage: number) => `---
+sdlc: 1
+id: ${id}
+type: ${type}
+stage: ${stage}
+title: ${id}
+language: vi
+version: "0.1"
+---
+# ${id}
+`;
+const SRS = `${head('SRS-MAU', 'SRS', 2)}
+## 1. Chức năng
+
+<!-- sdlc:table declares=FR -->
+| Mã | Yêu cầu | Ưu tiên | Pha |
+|---|---|---|---|
+| FR-A-01 | Hệ thống lưu mục | Bắt buộc | 1 |
+| FR-A-02 | Hệ thống hiện danh sách mục | Bắt buộc | 1 |
+`;
+const TSD = `${head('TSD-MAU', 'TSD', 3)}
+## 1. Thành phần
+
+<!-- sdlc:table declares=CMP -->
+| Mã | Tên | FR |
+|---|---|---|
+| CMP-01 | Lõi | FR-A-01, FR-A-02 |
+`;
+const APPROACH = 'Làm từ dữ liệu ra giao diện: thực thể, điểm cuối rồi màn hình, mỗi bước có test.';
+const PLAN: WorkPlan = {
+  batch: 'P1',
+  frCodes: ['FR-A-01', 'FR-A-02'],
+  version: 1,
+  status: 'draft',
+  approach: APPROACH,
+  buildOrder: ['backend', 'frontend'],
+  milestones: ['M1. Dữ liệu', 'M2. Giao diện'],
+  baselineCommit: 'a'.repeat(40),
+};
+const step = {
+  order: 1,
+  action: 'Viết mã nguồn của bước',
+  files: ['src/a.ts'],
+  verify: 'Test đạt',
+};
+const TSK1: Task = {
+  code: 'TSK-001',
+  batch: 'P1',
+  description: 'Lưu mục',
+  layer: 'backend',
+  milestone: 'M1. Dữ liệu',
+  cmp: 'CMP-01',
+  frCodes: ['FR-A-01'],
+  designRefs: ['Item', 'getItem'],
+  steps: [step],
+  doneCriteria: 'Test đạt',
+  needsReview: false,
+  status: 'new',
+  returnCount: 0,
+};
+const NEW_TASK = {
+  batch: 'P1',
+  description: 'Danh sách mục',
+  layer: 'frontend',
+  milestone: 'M2. Giao diện',
+  cmp: 'CMP-01',
+  frCodes: ['FR-A-02'],
+  dependsOn: ['TSK-001'],
+  steps: [step],
+  doneCriteria: 'Test đạt',
+  needsReview: false,
+  returnCount: 0,
+};
+
+describe('kế hoạch triển khai (TSK-124)', () => {
+  it('xem, sửa, tách TSK, duyệt; sau duyệt chỉ sửa qua bản sửa đổi; lọc bảng TSK', async () => {
+    expect(Object.keys(ROUTES)).toEqual(
+      expect.arrayContaining([
+        'listWorkPlans',
+        'getWorkPlan',
+        'saveWorkPlan',
+        'approveWorkPlan',
+        'openPlanRevision',
+        'cancelPlanRevision',
+        'listTasks',
+        'saveTasks',
+      ]),
+    );
+    const t = await start({
+      'README.md': '# Mẫu\n',
+      'docs/SRS/srs-mau.vi.md': SRS,
+      'docs/TSD/tsd-mau.vi.md': TSD,
+      'docs/DDD/_data/entities.yaml': stringifyYaml({ entities: [{ name: 'Item', fields: [] }] }),
+      'docs/DDD/_data/endpoints.yaml': stringifyYaml({
+        endpoints: [{ operation: 'getItem', fr: 'FR-A-01', output: 'Item' }],
+      }),
+      [planPath('P1')]: formatPlan(PLAN),
+      [taskPath('TSK-001')]: formatTask(TSK1),
+    });
+    const plans = (await call('listWorkPlans', 'GET', `${P}/plans`)) as unknown as WorkPlan[];
+    expect(plans.map((p) => [p.batch, p.status])).toEqual([['P1', 'draft']]);
+    const view = await call('getWorkPlan', 'GET', `${P}/plans/P1`);
+    expect(view['coveragePercent']).toBe('100');
+    expect(await fails('GET', `${P}/plans/P9`)).toMatchObject({ code: 'SYS-03' });
+
+    const plan = await call('saveWorkPlan', 'PUT', `${P}/plans/P1`, {
+      approach: APPROACH,
+      buildOrder: ['backend', 'frontend'],
+      milestones: PLAN.milestones,
+      risks: 'Thiếu dữ liệu mẫu',
+    });
+    expect(plan['risks']).toBe('Thiếu dữ liệu mẫu');
+
+    // Chưa có TSK cho FR-A-02: duyệt bị từ chối.
+    expect(await fails('POST', `${P}/plans/P1/approve`)).toMatchObject({ code: 'ERR-S5-07' });
+    const saved = await call('saveTasks', 'PUT', `${P}/tasks`, {
+      planId: 'P1',
+      tasks: [TSK1, NEW_TASK],
+    });
+    expect(saved['created']).toEqual(['TSK-002']);
+    expect(readFileSync(join(t.repo.root, '.sdlc/counters.yaml'), 'utf8')).toContain('TSK: 2');
+
+    const approved = await call('approveWorkPlan', 'POST', `${P}/plans/P1/approve`, undefined, 201);
+    expect(approved['status']).toBe('approved');
+    const ready = (await call(
+      'listTasks',
+      'GET',
+      `${P}/tasks?planId=P1&status=ready`,
+    )) as unknown as Task[];
+    expect(ready.map((x) => x.code)).toEqual(['TSK-001', 'TSK-002']);
+    const none = (await call('listTasks', 'GET', `${P}/tasks?status=new`)) as unknown as Task[];
+    expect(none).toEqual([]);
+    expect(await fails('PUT', `${P}/tasks`, { planId: 'P1', tasks: [TSK1] })).toMatchObject({
+      code: 'ERR-S5-10',
+    });
+
+    // Bản sửa đổi: lý do quá ngắn bị từ chối; mở, xem, hủy.
+    expect(await fails('POST', `${P}/plans/P1/revisions`, { reason: 'ngắn' })).toMatchObject({
+      code: 'ERR-S5-10',
+    });
+    const opened = await call(
+      'openPlanRevision',
+      'POST',
+      `${P}/plans/P1/revisions`,
+      { reason: 'Đổi thứ tự xây theo lớp' },
+      201,
+    );
+    expect(opened['status']).toBe('revising');
+    const revising = await call('getWorkPlan', 'GET', `${P}/plans/P1`);
+    expect(revising['revision']).toMatchObject({ number: 2, reason: 'Đổi thứ tự xây theo lớp' });
+    const cancelled = await call('cancelPlanRevision', 'DELETE', `${P}/plans/P1/revisions/current`);
+    expect([cancelled['status'], cancelled['version']]).toEqual(['approved', 1]);
+  }, 60_000);
 });

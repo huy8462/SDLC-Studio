@@ -5781,7 +5781,7 @@ paths:
                 tasks:
                   type: array
                   items:
-                    $ref: "#/components/schemas/Task"
+                    type: object
               additionalProperties: false
               required:
               - planId

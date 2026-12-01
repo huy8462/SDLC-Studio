@@ -1444,7 +1444,7 @@ endpoints:
   scr: SCR-53
   fr: FR-S5-02, FR-S5-19, FR-S5-21
   cmp: CMP-25
-  input: "{planId:string!, tasks:list:Task!}"
+  input: "{planId:string!, tasks:list:object!}"
   output: "{tasks:list:Task!, created:list:string!}"
   errors: ERR-S5-07, ERR-S5-10
 - doc: DDD-05
