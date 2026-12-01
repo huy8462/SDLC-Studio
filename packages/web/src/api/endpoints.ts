@@ -9,9 +9,16 @@ import {
   type UseMutationResult,
   type UseQueryResult,
 } from '@tanstack/react-query';
-import { createContext, useContext } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 
-import type { ApiClient, ApiError, Body, Ok, Schemas } from './client.js';
+import {
+  API_BASE,
+  type ApiClient,
+  type ApiError,
+  type Body,
+  type Ok,
+  type Schemas,
+} from './client.js';
 
 export type Session = Ok<'getSession'>;
 export type User = Schemas['User'];
@@ -34,6 +41,50 @@ export type Violation = Schemas['Violation'];
 export type TraceReport = Schemas['TraceReport'];
 export type DocLanguage = 'vi' | 'en';
 export type SaveSectionResult = Ok<'saveSection'>;
+
+/** Một phiên bản của tài liệu (`DocumentVersion` ở `packages/core/docstore/versions.ts`). */
+export interface DocumentVersion {
+  readonly version: string;
+  readonly commit: string;
+  readonly at: string;
+  readonly authorName: string;
+  readonly change?: {
+    readonly oldVersion: string;
+    readonly date: string;
+    readonly location: string;
+    readonly description: string;
+    readonly reason: string;
+    readonly newVersion: string;
+  };
+}
+
+/** Khác biệt của một mục giữa hai phiên bản (`SectionDiff` của lõi). */
+export interface SectionDiff {
+  readonly id: string;
+  readonly title: string;
+  readonly level: number;
+  readonly status: 'added' | 'removed' | 'changed' | 'same';
+  readonly lines?: readonly { readonly kind: '+' | '-' | ' '; readonly text: string }[];
+}
+
+/** Giá trị `from`/`to` của `compareVersions` chỉ bản đang soạn (trường 3 của SCR-08). */
+export const DRAFT_VERSION = 'draft';
+
+export type CodeEntry = Schemas['CodeEntry'];
+export type CodeNeighbors = Schemas['CodeNeighbors'];
+
+/** Một dòng của ma trận truy vết (`MatrixRow` ở `packages/core/trace/matrix.ts`). */
+export interface MatrixRow {
+  readonly code: string;
+  readonly docId: string;
+  readonly sectionId: string;
+  readonly cells: readonly (readonly string[])[];
+}
+
+export interface TraceMatrix {
+  readonly rows: readonly MatrixRow[];
+  readonly coverage: readonly CoverageRow[];
+}
 
 export type ClaudeConnection = Schemas['ClaudeConnection'];
 export type ConnectionTestResult = Schemas['ConnectionTestResult'];
@@ -66,6 +117,13 @@ export const keys = {
   document: (id: string, docId: string, lang: string) =>
     ['project', id, 'document', docId, lang] as const,
   trace: (id: string) => ['project', id, 'trace'] as const,
+  matrix: (id: string, layers: string, phase: string, onlyGaps: boolean) =>
+    ['project', id, 'matrix', layers, phase, onlyGaps] as const,
+  neighbors: (id: string, code: string) => ['project', id, 'code', code] as const,
+  searchCodes: (id: string, q: string) => ['project', id, 'searchCodes', q] as const,
+  versions: (id: string, docId: string) => ['project', id, 'versions', docId] as const,
+  diff: (id: string, docId: string, from: string, to: string) =>
+    ['project', id, 'diff', docId, from, to] as const,
   connection: ['connection'] as const,
 };
 
@@ -254,6 +312,97 @@ export function useTraceReport(id: string, enabled = true): UseQueryResult<Trace
   });
 }
 
+/** Ma trận truy vết tại đầu nhánh (`getTraceMatrix`); `phase` rỗng là mọi pha. */
+export function useTraceMatrix(
+  id: string,
+  layers: string,
+  phase: string,
+  onlyGaps: boolean,
+): UseQueryResult<TraceMatrix, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.matrix(id, layers, phase, onlyGaps),
+    queryFn: async ({ signal }) => {
+      const r = await api.call('getTraceMatrix', `/projects/${enc(id)}/trace/matrix`, {
+        signal,
+        query: {
+          layers,
+          phase: phase === '' ? undefined : Number(phase),
+          onlyGaps: onlyGaps || undefined,
+        },
+      });
+      return r as unknown as TraceMatrix;
+    },
+  });
+}
+
+/** Một mã và các mã nối với nó (`getCodeNeighbors`); không chạy khi chưa có mã. */
+export function useCodeNeighbors(
+  id: string,
+  code: string,
+): UseQueryResult<CodeNeighbors, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.neighbors(id, code),
+    enabled: code !== '',
+    queryFn: ({ signal }) =>
+      api.call('getCodeNeighbors', `/projects/${enc(id)}/trace/codes/${enc(code)}`, { signal }),
+  });
+}
+
+/** Tìm mã theo tiền tố hoặc cụm từ (`searchCodes`); không chạy khi ô tìm trống. */
+export function useSearchCodes(id: string, q: string): UseQueryResult<CodeEntry[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.searchCodes(id, q),
+    enabled: q.trim() !== '',
+    queryFn: ({ signal }) =>
+      api.call('searchCodes', `/projects/${enc(id)}/trace/codes`, { signal, query: { q } }),
+  });
+}
+
+/** Các phiên bản của tài liệu, cũ nhất trước (`listVersions`). */
+export function useVersions(
+  id: string,
+  docId: string,
+): UseQueryResult<DocumentVersion[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.versions(id, docId),
+    enabled: docId !== '',
+    queryFn: async ({ signal }) => {
+      const r = await api.call(
+        'listVersions',
+        `/projects/${enc(id)}/documents/${enc(docId)}/versions`,
+        { signal },
+      );
+      return r.versions as unknown as DocumentVersion[];
+    },
+  });
+}
+
+/** Khác biệt theo mục giữa hai phiên bản (`compareVersions`); chỉ chạy khi hai phiên bản khác nhau. */
+export function useCompareVersions(
+  id: string,
+  docId: string,
+  from: string | undefined,
+  to: string | undefined,
+): UseQueryResult<SectionDiff[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.diff(id, docId, from ?? '', to ?? ''),
+    enabled: from !== undefined && to !== undefined && from !== to,
+    queryFn: async ({ signal }) => {
+      const r = await api.call(
+        'compareVersions',
+        `/projects/${enc(id)}/documents/${enc(docId)}/diff`,
+        { signal, query: { from: from ?? '', to: to ?? '' } },
+      );
+      return r.sections as unknown as SectionDiff[];
+    },
+  });
+}
+
 /** Sau một lần ghi tài liệu: tải lại tài liệu, danh sách tài liệu, truy vết và tổng quan. */
 function invalidateDocs(qc: ReturnType<typeof useQueryClient>, id: string): Promise<void> {
   return qc.invalidateQueries({ queryKey: ['project', id] });
@@ -265,6 +414,8 @@ export interface SaveSectionVars {
   readonly content: string;
   readonly baseHash: string;
   readonly language: DocLanguage;
+  /** Xác nhận lưu vào tài liệu đã ký khi không có CR được duyệt (ERR-DOC-03 kèm `confirmable`). */
+  readonly confirmUnsigned?: boolean;
 }
 
 /** Lưu một mục (`saveSection`). */
@@ -274,11 +425,14 @@ export function useSaveSection(
   const api = useApi();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ docId, sectionId, content, baseHash, language }) =>
+    mutationFn: ({ docId, sectionId, content, baseHash, language, confirmUnsigned }) =>
       api.call(
         'saveSection',
         `/projects/${enc(id)}/documents/${enc(docId)}/sections/${enc(sectionId)}`,
-        { method: 'PUT', body: { content, baseHash, language } },
+        {
+          method: 'PUT',
+          body: { content, baseHash, language, ...(confirmUnsigned ? { confirmUnsigned } : {}) },
+        },
       ),
     onSuccess: () => invalidateDocs(qc, id),
   });
@@ -366,5 +520,603 @@ export function useTestConnection(): UseMutationResult<ConnectionTestResult, Api
         timeoutMs: CONNECTION_TIMEOUT_MS,
       }),
     onSuccess: () => qc.invalidateQueries({ queryKey: keys.connection }),
+  });
+}
+
+export type GateState = Schemas['GateState'];
+export type StageWorkspace = Schemas['StageWorkspace'];
+export type Submission = Schemas['Submission'];
+export type CheckResult = Schemas['CheckResult'];
+export type Review = Schemas['Review'];
+export type Flag = Schemas['Flag'];
+export type FlagResolution = NonNullable<Flag['resolution']>;
+export type Signoff = Schemas['Signoff'];
+export type SignoffView = Schemas['SignoffView'];
+export type ReturnRecord = Schemas['ReturnRecord'];
+
+/** Một dòng của báo cáo cổng (`GateReportRow` ở `packages/core/report/gates.ts`). */
+export interface GateReportRow {
+  readonly gate?: number;
+  readonly submissions: number;
+  readonly failed: number;
+  readonly returned: number;
+  readonly signed: number;
+  readonly documents: number;
+  readonly firstPass: number;
+  readonly rate: string | null;
+  readonly avgWaitMinutes?: number;
+}
+
+const gateKeys = {
+  workspace: (id: string, stage: number) => ['project', id, 'stage', stage] as const,
+  gates: (id: string) => ['project', id, 'gates'] as const,
+  submissions: (id: string, gate: number) => ['project', id, 'gate', gate, 'submissions'] as const,
+  submission: (id: string, gate: number, seq: number) =>
+    ['project', id, 'gate', gate, 'submission', seq] as const,
+  review: (id: string, gate: number, seq: number) =>
+    ['project', id, 'gate', gate, 'review', seq] as const,
+  signoffs: (id: string, gate: number) => ['project', id, 'gate', gate, 'signoffs'] as const,
+  report: (id: string) => ['project', id, 'gateReport'] as const,
+};
+Object.assign(keys, gateKeys);
+
+const gatePath = (id: string, gate: number) => `/projects/${enc(id)}/gates/${gate}`;
+
+/** Không gian làm việc của giai đoạn (`getStageWorkspace`). */
+export function useStageWorkspace(
+  id: string,
+  stage: number,
+): UseQueryResult<StageWorkspace, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: gateKeys.workspace(id, stage),
+    queryFn: ({ signal }) =>
+      api.call('getStageWorkspace', `/projects/${enc(id)}/stages/${stage}`, { signal }),
+  });
+}
+
+/** Các lần nộp của một cổng, mới nhất trước (`listSubmissions`). */
+export function useSubmissions(id: string, gate: number): UseQueryResult<Submission[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: gateKeys.submissions(id, gate),
+    queryFn: ({ signal }) =>
+      api.call('listSubmissions', `${gatePath(id, gate)}/submissions`, { signal }),
+  });
+}
+
+/** Một lần nộp kèm kết quả từng CHK (`getSubmission`). */
+export function useSubmission(
+  id: string,
+  gate: number,
+  seq: number,
+  enabled = true,
+): UseQueryResult<Submission, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: gateKeys.submission(id, gate, seq),
+    enabled: enabled && seq > 0,
+    queryFn: ({ signal }) =>
+      api.call('getSubmission', `${gatePath(id, gate)}/submissions/${seq}`, { signal }),
+  });
+}
+
+/** Điểm gắn cờ của lần nộp; chưa có review thì `null` (`getReview`). */
+/**
+ * Khoảng hỏi lại kết quả review khi lần nộp chưa có review (tác tử review còn chạy): SCR-11 tự bật nút
+ * Duyệt khi review xong mà người ký không phải tải lại trang.
+ */
+export const REVIEW_POLL_MS = 2_000;
+
+export function useReview(
+  id: string,
+  gate: number,
+  seq: number,
+  enabled = true,
+): UseQueryResult<Review | null, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: gateKeys.review(id, gate, seq),
+    enabled: enabled && seq > 0,
+    refetchInterval: (q) => (q.state.data === null ? REVIEW_POLL_MS : false),
+    queryFn: async ({ signal }) => {
+      try {
+        return await api.call('getReview', `${gatePath(id, gate)}/submissions/${seq}/review`, {
+          signal,
+        });
+      } catch (e) {
+        if (e instanceof Error && (e as ApiError).status === 404) return null;
+        throw e;
+      }
+    },
+  });
+}
+
+/** Lịch sử hồ sơ ký kèm hiệu lực (`listSignoffs`). */
+export function useSignoffs(id: string, gate: number): UseQueryResult<SignoffView[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: gateKeys.signoffs(id, gate),
+    queryFn: ({ signal }) => api.call('listSignoffs', `${gatePath(id, gate)}/signoffs`, { signal }),
+  });
+}
+
+/** Báo cáo cổng (`getGateReport`). */
+export function useGateReport(id: string): UseQueryResult<GateReportRow[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: gateKeys.report(id),
+    queryFn: async ({ signal }) => {
+      const r = await api.call('getGateReport', `/projects/${enc(id)}/reports/gates`, { signal });
+      return r.rows as unknown as GateReportRow[];
+    },
+  });
+}
+
+/** Nộp vào cổng (`submitToGate`). */
+export function useSubmitToGate(
+  id: string,
+  gate: number,
+): UseMutationResult<Submission, ApiError, { documents: string[] }> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) =>
+      api.call('submitToGate', `${gatePath(id, gate)}/submissions`, { method: 'POST', body }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+/** Chọn cách xử lý một điểm gắn cờ (`resolveFlag`). */
+export function useResolveFlag(
+  id: string,
+  gate: number,
+  seq: number,
+): UseMutationResult<Flag, ApiError, { flagId: number; resolution: FlagResolution }> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ flagId, resolution }) =>
+      api.call('resolveFlag', `${gatePath(id, gate)}/submissions/${seq}/flags/${flagId}`, {
+        method: 'PUT',
+        body: { resolution },
+      }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: gateKeys.review(id, gate, seq) }),
+  });
+}
+
+/** Duyệt: ghi hồ sơ ký cho một vai trò ký (`approveSubmission`). */
+export function useApprove(
+  id: string,
+  gate: number,
+  seq: number,
+): UseMutationResult<Signoff, ApiError, { signRole: string; note?: string }> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) =>
+      api.call('approveSubmission', `${gatePath(id, gate)}/submissions/${seq}/approve`, {
+        method: 'POST',
+        body,
+      }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+/** Trả lại kèm lý do (`returnSubmission`). */
+export function useReturn(
+  id: string,
+  gate: number,
+  seq: number,
+): UseMutationResult<ReturnRecord, ApiError, { signRole: string; reason: string }> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) =>
+      api.call('returnSubmission', `${gatePath(id, gate)}/submissions/${seq}/return`, {
+        method: 'POST',
+        body,
+      }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+/** Trạng thái 8 cổng tại đầu nhánh (`listGates`). */
+export function useGates(id: string): UseQueryResult<GateState[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: gateKeys.gates(id),
+    queryFn: ({ signal }) => api.call('listGates', `/projects/${enc(id)}/gates`, { signal }),
+  });
+}
+
+export type AgentRun = Schemas['AgentRun'];
+export type RunUnit = Schemas['RunUnit'];
+export type RunEvent = Schemas['RunEvent'];
+export type AgentModelConfig = Schemas['AgentModelConfig'];
+export type RunOutcome = AgentRun['outcome'];
+
+const runKeys = {
+  runs: (id: string) => ['project', id, 'runs'] as const,
+  run: (id: string, runId: string) => ['project', id, 'runs', runId] as const,
+};
+
+const runsPath = (id: string) => `/projects/${enc(id)}/runs`;
+
+/** Các lần chạy tác tử, mới nhất trước (`listRuns`). */
+export function useRuns(id: string): UseQueryResult<AgentRun[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: runKeys.runs(id),
+    queryFn: ({ signal }) => api.call('listRuns', runsPath(id), { signal }),
+  });
+}
+
+/** Một lần chạy và các đơn vị đã xử lý (`getRun`). */
+export function useRun(id: string, runId: string | undefined): UseQueryResult<AgentRun, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: runKeys.run(id, runId ?? ''),
+    enabled: runId !== undefined && runId !== '',
+    queryFn: ({ signal }) => api.call('getRun', `${runsPath(id)}/${enc(runId ?? '')}`, { signal }),
+  });
+}
+
+/** Chạy một tác tử của giai đoạn (`startRun`). */
+export function useStartRun(
+  id: string,
+): UseMutationResult<
+  AgentRun,
+  ApiError,
+  { stage: number; agentType: string; target?: string; instruction?: string }
+> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) => api.call('startRun', runsPath(id), { method: 'POST', body }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+/** Nút Dừng: máy chủ đợi lần chạy dừng hẳn rồi trả bản ghi cuối (`stopRun`). */
+export function useStopRun(id: string): UseMutationResult<AgentRun, ApiError, string> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (runId) =>
+      api.call('stopRun', `${runsPath(id)}/${enc(runId)}/stop`, {
+        method: 'POST',
+        timeoutMs: CONNECTION_TIMEOUT_MS,
+      }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+/** Lưu mô hình theo giai đoạn và loại tác tử (`saveAgentModels`). */
+export function useSaveAgentModels(
+  id: string,
+): UseMutationResult<Project, ApiError, AgentModelConfig[]> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (agentModels) =>
+      api.call('saveAgentModels', `/projects/${enc(id)}/agent-models`, {
+        method: 'PUT',
+        body: { agentModels },
+      }),
+    onSuccess: (p) => {
+      qc.setQueryData(keys.project(id), p);
+      return invalidateDocs(qc, id);
+    },
+  });
+}
+
+/** Các loại sự kiện tiến độ (`RunEvent.kind`); luồng SSE gửi mỗi loại thành một `event:` riêng. */
+export const RUN_EVENT_KINDS: readonly RunEvent['kind'][] = [
+  'step',
+  'file_written',
+  'unit_committed',
+  'unit_rejected',
+  'usage',
+  'stalled',
+  'ended',
+];
+
+/** Đường dẫn luồng sự kiện của một lần chạy (`streamRunEvents`). */
+export const runEventsUrl = (id: string, runId: string): string =>
+  `${API_BASE}${runsPath(id)}/${enc(runId)}/events`;
+
+/**
+ * Theo dõi sự kiện của lần chạy đang chạy qua EventSource. Trình duyệt tự nối lại kèm
+ * `Last-Event-ID`, máy chủ phát lại phần còn thiếu nên không mất sự kiện. Khi có đơn vị mới hoặc
+ * lần chạy kết thúc, bộ đệm của lần chạy và danh sách được làm mới.
+ */
+export function useRunEvents(id: string, runId: string | undefined, live: boolean): RunEvent[] {
+  const qc = useQueryClient();
+  const [events, setEvents] = useState<RunEvent[]>([]);
+  useEffect(() => {
+    setEvents([]);
+    const Source = (globalThis as { EventSource?: typeof EventSource }).EventSource;
+    if (!live || runId === undefined || Source === undefined) return undefined;
+    const source = new Source(runEventsUrl(id, runId), { withCredentials: true });
+    const onEvent = (m: MessageEvent<string>) => {
+      let e: RunEvent;
+      try {
+        e = JSON.parse(m.data) as RunEvent;
+      } catch {
+        return;
+      }
+      setEvents((all) => (all.some((x) => x.seq === e.seq) ? all : [...all, e]));
+      if (e.kind === 'ended') source.close();
+      if (e.kind === 'unit_committed' || e.kind === 'unit_rejected' || e.kind === 'ended') {
+        void qc.invalidateQueries({ queryKey: runKeys.runs(id) });
+      }
+    };
+    for (const k of RUN_EVENT_KINDS) source.addEventListener(k, onEvent as EventListener);
+    return () => source.close();
+  }, [id, runId, live, qc]);
+  return events;
+}
+
+/** Chạy (lại) tác tử review cho lần nộp (`runReview`). */
+export function useRunReview(
+  id: string,
+  gate: number,
+  seq: number,
+): UseMutationResult<AgentRun, ApiError, void> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      api.call('runReview', `${gatePath(id, gate)}/submissions/${seq}/review`, { method: 'POST' }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+export type ExportFile = Schemas['ExportFile'];
+export type ExportBody = Body<'createExport'>;
+
+const exportsPath = (id: string) => `/projects/${enc(id)}/exports`;
+export const exportKeys = { list: (id: string) => ['project', id, 'exports'] as const };
+
+/** Các bản xuất của dự án, mới nhất trước (`listExports`). */
+export function useExports(id: string): UseQueryResult<ExportFile[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: exportKeys.list(id),
+    queryFn: ({ signal }) => api.call('listExports', exportsPath(id), { signal }),
+  });
+}
+
+/** Tạo một bản xuất (`createExport`); vẽ sơ đồ có thể mất vài chục giây. */
+export function useCreateExport(id: string): UseMutationResult<ExportFile, ApiError, ExportBody> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) =>
+      api.call('createExport', exportsPath(id), {
+        method: 'POST',
+        body,
+        timeoutMs: CONNECTION_TIMEOUT_MS,
+      }),
+    onSettled: () => qc.invalidateQueries({ queryKey: exportKeys.list(id) }),
+  });
+}
+
+/** Đường dẫn tải tệp của một bản xuất (`downloadExport`); trình duyệt gửi cookie phiên. */
+export const exportFileUrl = (id: string, exportId: string): string =>
+  `${API_BASE}${exportsPath(id)}/${enc(exportId)}/file`;
+
+export type DomainPackInfo = Schemas['DomainPackInfo'];
+export type GlossaryTerm = Schemas['GlossaryTerm'];
+
+/** Một mục cấp 2 của bản gốc trong bản dịch (`SectionTranslation` của lõi). */
+export interface SectionTranslation {
+  readonly sectionId: string;
+  readonly title: string;
+  readonly status: 'in_sync' | 'stale' | 'missing';
+}
+
+/** Gói miền của bản cài đặt (`listDomainPacks`). */
+export function useDomainPacks(): UseQueryResult<DomainPackInfo[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: ['domainPacks'],
+    queryFn: ({ signal }) => api.call('listDomainPacks', '/domain-packs', { signal }),
+  });
+}
+
+/** Bảng thuật ngữ của gói miền (`getGlossary`). */
+export function useGlossary(pack: string | undefined): UseQueryResult<GlossaryTerm[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: ['domainPacks', pack ?? '', 'glossary'],
+    enabled: pack !== undefined && pack !== '',
+    queryFn: ({ signal }) =>
+      api.call('getGlossary', `/domain-packs/${enc(pack ?? '')}/glossary`, { signal }),
+  });
+}
+
+/** Lưu ngôn ngữ giao diện của người dùng cục bộ (`setUiLanguage`). */
+export function useSetUiLanguage(): UseMutationResult<unknown, ApiError, DocLanguage> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (uiLanguage) =>
+      api.call('setUiLanguage', '/settings/ui-language', {
+        method: 'PUT',
+        body: { uiLanguage },
+      }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.session }),
+  });
+}
+
+const translationPath = (id: string, docId: string) =>
+  `/projects/${enc(id)}/documents/${enc(docId)}/translation`;
+
+/** Trạng thái dịch từng mục cấp 2 (`getTranslationStatus`). */
+export function useTranslationStatus(
+  id: string,
+  docId: string,
+  language: DocLanguage | undefined,
+): UseQueryResult<SectionTranslation[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: ['project', id, 'translation', docId, language ?? ''],
+    enabled: language !== undefined,
+    queryFn: async ({ signal }) => {
+      const r = await api.call('getTranslationStatus', translationPath(id, docId), {
+        signal,
+        query: { language },
+      });
+      return r.sections as unknown as SectionTranslation[];
+    },
+  });
+}
+
+/** Chạy tác tử dịch cho các mục chưa đồng bộ (`translateDocument`). */
+export function useTranslateDocument(
+  id: string,
+  docId: string,
+): UseMutationResult<AgentRun, ApiError, { language: DocLanguage; sections?: string[] }> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) =>
+      api.call('translateDocument', translationPath(id, docId), { method: 'POST', body }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+export type Cr = Schemas['Cr'];
+export type CrStatus = Cr['status'];
+export type ImpactLine = Schemas['ImpactLine'];
+
+const crsPath = (id: string) => `/projects/${enc(id)}/crs`;
+const crPath = (id: string, code: string) => `${crsPath(id)}/${enc(code)}`;
+export const crKeys = {
+  list: (id: string) => ['project', id, 'crs'] as const,
+  one: (id: string, code: string) => ['project', id, 'crs', code] as const,
+};
+
+/** Mọi CR của dự án, mới nhất trước (`listCrs`); màn hình tự lọc theo trạng thái để đếm từng thẻ. */
+export function useCrs(id: string): UseQueryResult<Cr[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: crKeys.list(id),
+    queryFn: ({ signal }) => api.call('listCrs', crsPath(id), { signal }),
+  });
+}
+
+/** Chi tiết CR (`getCr`). */
+export function useCr(id: string, code: string | undefined): UseQueryResult<Cr, ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: crKeys.one(id, code ?? ''),
+    enabled: code !== undefined && code !== '',
+    queryFn: ({ signal }) => api.call('getCr', crPath(id, code ?? ''), { signal }),
+  });
+}
+
+/**
+ * Danh sách tác động tính từ các mã bị thay đổi, chưa lưu (`previewImpact`). Lệnh POST này không
+ * ghi gì nên được dùng như một truy vấn: đổi tập mã thì tính lại.
+ */
+export function usePreviewImpact(
+  id: string,
+  changedCodes: readonly string[],
+): UseQueryResult<ImpactLine[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: ['project', id, 'impactPreview', changedCodes.join(',')],
+    enabled: changedCodes.length > 0,
+    retry: false,
+    queryFn: async ({ signal }) => {
+      const r = await api.call('previewImpact', `${crsPath(id)}/impact-preview`, {
+        method: 'POST',
+        body: { changedCodes: [...changedCodes] },
+        signal,
+      });
+      return r.impact;
+    },
+  });
+}
+
+export type CreateCrBody = Body<'createCr'>;
+
+/** Tạo CR (`createCr`). */
+export function useCreateCr(id: string): UseMutationResult<Cr, ApiError, CreateCrBody> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body) => api.call('createCr', crsPath(id), { method: 'POST', body }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+/** Thêm hoặc bớt dòng tác động khi CR còn Mới (`editImpact`). */
+export function useEditImpact(
+  id: string,
+  code: string,
+): UseMutationResult<Cr, ApiError, readonly ImpactLine[]> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (impact) =>
+      api.call('editImpact', `${crPath(id, code)}/impact`, {
+        method: 'PUT',
+        body: { impact: [...impact] },
+      }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+/** Duyệt CR: các cổng trong danh sách tác động chuyển sang Mở lại (`approveCr`). */
+export function useApproveCr(id: string, code: string): UseMutationResult<Cr, ApiError, void> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.call('approveCr', `${crPath(id, code)}/approve`, { method: 'POST' }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+/** Từ chối CR kèm lý do (`rejectCr`). */
+export function useRejectCr(id: string, code: string): UseMutationResult<Cr, ApiError, string> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (reason) =>
+      api.call('rejectCr', `${crPath(id, code)}/reject`, { method: 'POST', body: { reason } }),
+    onSuccess: () => invalidateDocs(qc, id),
+  });
+}
+
+export type EvalRun = Schemas['EvalRun'];
+export type EvalStageResult = Schemas['EvalStageResult'];
+
+const evalKeys = { list: ['evals'] as const };
+
+/** Các lần chạy của bộ đề đi kèm bản cài đặt, mới nhất trước (`listEvalRuns`). */
+export function useEvalRuns(): UseQueryResult<EvalRun[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: evalKeys.list,
+    queryFn: ({ signal }) => api.call('listEvalRuns', '/evals', { signal }),
+  });
+}
+
+/** Chạy bộ đề đi kèm bản cài đặt (`startEvalRun`; cùng lõi với API-05). */
+export function useStartEvalRun(): UseMutationResult<EvalRun, ApiError, void> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      api.call('startEvalRun', '/evals', {
+        method: 'POST',
+        body: { suitePath: '' },
+        timeoutMs: CONNECTION_TIMEOUT_MS,
+      }),
+    onSettled: () => qc.invalidateQueries({ queryKey: evalKeys.list }),
   });
 }

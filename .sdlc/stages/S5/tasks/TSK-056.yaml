@@ -13,8 +13,19 @@ designRefs:
 - SCR-22
 dependsOn:
 - TSK-055
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: 'SCR-22 Tiến độ tác tử: danh sách lần chạy, sự kiện trực tiếp qua EventSource, đơn vị đã commit hoặc bị loại, nút dừng; ô chọn mô hình theo loại tác tử trên SCR-05 và SCR-20'
+  files:
+  - packages/web/src/screens/AgentRuns.tsx
+  - packages/web/src/screens/AgentRuns.test.tsx
+  - packages/web/src/screens/ProjectSettings.tsx
+  - packages/web/src/main.tsx
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  brCodes: []
+  verify: Test giao diện đạt với luồng giả
+doneCriteria: SCR-22 hiện tiến độ trực tiếp và dừng được; SCR-05, SCR-20 chọn mô hình theo tác tử. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

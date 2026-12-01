@@ -2,5 +2,7 @@
 export * from './exec.js';
 export * from './repo.js';
 export * from './read.js';
+export * from './refs.js';
 export * from './lock.js';
 export * from './commit.js';
+export * from './worktree.js';

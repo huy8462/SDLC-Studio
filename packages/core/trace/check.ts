@@ -6,7 +6,9 @@
  * hai lần chạy trên cùng commit cho kết quả giống từng byte (NFR-11).
  */
 import { codeKind, kindPrefixOf, matchesKind, type Snapshot } from '../docstore/index.js';
-import { git } from '../git/index.js';
+import { git, headCommit } from '../git/index.js';
+
+const FULL_HASH = /^[0-9a-f]{40}([0-9a-f]{24})?$/;
 import { err, ok, type Result } from '../kernel/index.js';
 import { coverage, LAYER_PAIRS } from './coverage.js';
 import { buildIndex, type BuildOptions } from './index-build.js';
@@ -61,15 +63,26 @@ export function findViolations(index: Index): Violation[] {
     });
   }
 
-  // CHK-COR-03: mã đích của một tham chiếu không có khai báo trong dự án.
+  // CHK-COR-03: mã đích của một tham chiếu không có khai báo trong dự án. Tham chiếu ở bản ngôn ngữ
+  // L tới mã khai báo trong một tài liệu chưa có bản L (ví dụ bản en của SRS nhắc ADR của TSD mới có
+  // bản vi) được coi là có khai báo; thiếu bản dịch do CHK-COR-06 báo.
   const declared = new Map<string, Set<string>>();
+  const docsOf = new Map<string, Set<string>>();
+  const langsOf = new Map<string, Set<string>>();
+  const add = (m: Map<string, Set<string>>, k: string, v: string): void => {
+    let set = m.get(k);
+    if (!set) m.set(k, (set = new Set()));
+    set.add(v);
+  };
   for (const c of index.codes) {
-    let set = declared.get(c.language);
-    if (!set) declared.set(c.language, (set = new Set()));
-    set.add(c.code);
+    add(declared, c.language, c.code);
+    add(docsOf, c.code, c.docId);
+    add(langsOf, c.docId, c.language);
   }
+  const untranslated = (code: string, language: string): boolean =>
+    [...(docsOf.get(code) ?? [])].some((d) => !langsOf.get(d)?.has(language));
   for (const r of index.refs) {
-    if (declared.get(r.language)?.has(r.to)) continue;
+    if (declared.get(r.language)?.has(r.to) || untranslated(r.to, r.language)) continue;
     out.push({
       kind: 'dangling',
       check: 'CHK-COR-03',
@@ -133,14 +146,18 @@ export function reportOf(index: Index): TraceReport {
  * không đổi nên mở lại tổng quan hay tài liệu ở cùng commit không phải dựng lại chỉ mục (NFR-09).
  * Nơi giữ bộ nhớ phải luôn gọi với cùng `loaders` và `sourceLanguage`.
  */
-export interface ReportMemo {
-  get(key: string): TraceReport | undefined;
-  set(key: string, report: TraceReport): void;
+export interface Memo<T> {
+  get(key: string): T | undefined;
+  set(key: string, value: T): void;
 }
 
-/** Bộ nhớ giữ tối đa `limit` kết quả gần nhất. */
-export function createReportMemo(limit = 4): ReportMemo {
-  const map = new Map<string, TraceReport>();
+export type ReportMemo = Memo<TraceReport>;
+/** Bộ nhớ chỉ mục theo commit, cho ma trận, mã lân cận, tìm mã (TSK-039). */
+export type IndexMemo = Memo<Index>;
+
+/** Bộ nhớ giữ tối đa `limit` giá trị dùng gần nhất. */
+export function createMemo<T>(limit: number): Memo<T> {
+  const map = new Map<string, T>();
   return {
     get(key) {
       const hit = map.get(key);
@@ -150,16 +167,61 @@ export function createReportMemo(limit = 4): ReportMemo {
       }
       return hit;
     },
-    set(key, report) {
+    set(key, value) {
       map.delete(key);
-      map.set(key, report);
+      map.set(key, value);
       while (map.size > limit) map.delete(map.keys().next().value as string);
     },
   };
 }
 
+/** Bộ nhớ giữ tối đa `limit` kết quả gần nhất. */
+export function createReportMemo(limit = 4): ReportMemo {
+  return createMemo<TraceReport>(limit);
+}
+
 export interface CheckOptions extends BuildOptions {
   readonly reports?: ReportMemo;
+  readonly indexes?: IndexMemo;
+}
+
+/**
+ * Mã commit đầy đủ của `snap.commit`. HEAD đọc từ tệp ref, mã đầy đủ dùng nguyên, không cần hỏi
+ * git (NFR-09). Commit không có thì SYS-03.
+ */
+export async function resolveCommit(snap: Snapshot): Promise<Result<string>> {
+  if (FULL_HASH.test(snap.commit)) return ok(snap.commit);
+  if (snap.commit === 'HEAD') {
+    const head = await headCommit(snap.repo);
+    if (head.ok) return head;
+  }
+  const resolved = await git(snap.repo.root, [
+    'rev-parse',
+    '--verify',
+    '--quiet',
+    `${snap.commit}^{commit}`,
+  ]);
+  if (!resolved.ok) return err('SYS-03', { commit: snap.commit }, resolved.error.cause);
+  return ok(resolved.value.toString('utf8').trim());
+}
+
+/**
+ * Chỉ mục của một commit, nhớ theo commit trong `options.indexes`. Nơi giữ bộ nhớ phải luôn gọi
+ * với cùng `loaders` và `sourceLanguage`.
+ */
+export async function traceIndexAt(
+  snap: Snapshot,
+  options: CheckOptions = {},
+): Promise<Result<Index>> {
+  const commit = await resolveCommit(snap);
+  if (!commit.ok) return commit;
+  const key = `${snap.repo.root}\0${commit.value}`;
+  const memo = options.indexes?.get(key);
+  if (memo !== undefined) return ok(memo);
+  const index = await buildIndex({ repo: snap.repo, commit: commit.value }, options);
+  if (!index.ok) return index;
+  options.indexes?.set(key, index.value);
+  return index;
 }
 
 /**
@@ -170,18 +232,12 @@ export async function checkTrace(
   snap: Snapshot,
   options: CheckOptions = {},
 ): Promise<Result<TraceReport>> {
-  const resolved = await git(snap.repo.root, [
-    'rev-parse',
-    '--verify',
-    '--quiet',
-    `${snap.commit}^{commit}`,
-  ]);
-  if (!resolved.ok) return err('SYS-03', { commit: snap.commit }, resolved.error.cause);
-  const commit = resolved.value.toString('utf8').trim();
-  const key = `${snap.repo.root}\0${commit}`;
+  const commit = await resolveCommit(snap);
+  if (!commit.ok) return commit;
+  const key = `${snap.repo.root}\0${commit.value}`;
   const memo = options.reports?.get(key);
   if (memo !== undefined) return ok(memo);
-  const index = await buildIndex({ repo: snap.repo, commit }, options);
+  const index = await traceIndexAt({ repo: snap.repo, commit: commit.value }, options);
   if (!index.ok) return index;
   const report = reportOf(index.value);
   options.reports?.set(key, report);

@@ -12,6 +12,12 @@
       "path": "../core"
     },
     {
+      "path": "../stages/s1"
+    },
+    {
+      "path": "../stages/s2"
+    },
+    {
       "path": "../stages/s5"
     }
   ]

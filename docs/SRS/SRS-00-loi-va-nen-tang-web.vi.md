@@ -5,14 +5,14 @@ type: SRS
 stage: 2
 title: SRS-00. Lõi dùng chung và nền tảng web
 language: vi
-version: "0.6"
+version: "0.7"
 ---
 # SRS-00. Lõi dùng chung và nền tảng web
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-00 |
-| Phiên bản | 0.6 |
+| Phiên bản | 0.7 |
 | Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo hai yêu cầu thay đổi chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.6 theo yêu cầu thay đổi số 11 (kết quả làm TSK-019 đến TSK-021), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.vi.md) bản 0.5 |
@@ -30,6 +30,7 @@ version: "0.6"
 | 0.3 | 29/11/2026 | Mục 7.2, mục 9, mục 13 | Thêm bảng trường của SCR-01, SCR-05, SCR-07, SCR-08, SCR-09, SCR-19 (24 trường); thêm ERR-PRJ-06 là mã lỗi chung khi màn hình không tải được dữ liệu; đóng Open item 48 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.4 |
 | 0.4 | 29/11/2026 | FR-PRJ-02, FR-PUB-07, FR-GAT-13, FR-AIC-01, FR-AIC-05; bảng BR mục 5 | FR dẫn tới BR-COR-08, BR-COR-26, BR-COR-27, API-01, API-02; tách bảng BR: BR-COR-01, BR-COR-04 (làm rõ quy tắc của BRD-00) thành bảng tra | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.5 |
 | 0.5 | 29/11/2026 | Mục 7.2 (bảng trường SCR-01) | Thêm trường 2 "Thư điện tử" không bắt buộc; ngôn ngữ giao diện thành trường 3 | Yêu cầu thay đổi số 11: kết quả làm TSK-020 | 0.6 |
+| 0.6 | 30/11/2026 | FR-CHG-01; bảng BR mục 5; sau bảng BR | Cột Pha của FR-CHG-01 thành một số; thêm nhãn Phạm vi, KHI, THÌ cho BR-COR-23 đến 27; thêm khối ví dụ số cho BR-COR-21, 23, 24 | Yêu cầu thay đổi số 13: kết quả TSK-089, chạy cổng 1, 2 trên tài liệu của chính SDLC Studio | 0.7 |
 
 Toàn bộ nội dung ở trạng thái (đề xuất), trừ các điểm thuộc quyết định của chủ sản phẩm ở mục 13.1 của BRD tổng quan. Phạm vi theo pha, hệ mã, NFR và Open item theo SRS tổng quan, không nhắc lại ở đây.
 
@@ -325,7 +326,7 @@ Mọi chuyển trạng thái ngoài bảng bị từ chối với ERR-DOC-01.
 <!-- sdlc:table declares=FR -->
 | Mã | Yêu cầu | BRQ nguồn | Ưu tiên | Pha |
 |---|---|---|---|---|
-| FR-CHG-01 | Người soạn tạo CR với tiêu đề, mô tả và ít nhất một mã bị thay đổi. Hệ thống cấp mã CR-nn | BRQ-COR-49 | Bắt buộc | 1 (BRD, SRS); 4 (đủ 8 giai đoạn) |
+| FR-CHG-01 | Người soạn tạo CR với tiêu đề, mô tả và ít nhất một mã bị thay đổi. Hệ thống cấp mã CR-nn; pha 1 cho BRD, SRS, pha 4 đủ 8 giai đoạn | BRQ-COR-49 | Bắt buộc | 1 |
 | FR-CHG-02 | Hệ thống duyệt chuỗi truy vết theo hai chiều từ từng mã bị thay đổi và lập danh sách tác động gồm tài liệu, mục, mã, cổng | BRQ-COR-50 | Bắt buộc | 1 |
 | FR-CHG-03 | Hệ thống hiển thị danh sách tác động theo giai đoạn. Người dùng thêm hoặc bớt dòng; mỗi dòng thêm, bớt bắt buộc có lý do và được đánh dấu là sửa tay | BRQ-COR-50 | Bắt buộc | 1 |
 | FR-CHG-04 | Người ký của tài liệu chứa mã bị thay đổi duyệt hoặc từ chối CR; từ chối bắt buộc có lý do | BRQ-COR-49 | Bắt buộc | 1 |
@@ -389,11 +390,40 @@ Quy tắc bổ sung của SRS-00:
 |---|---|---|---|
 | BR-COR-21 | Tỷ lệ phủ giữa hai tầng | Phạm vi: mọi cặp tầng ở sơ đồ 6.2 của BRD tổng quan. Tỷ lệ phủ = A ÷ B × 100, với B là số mã còn hiệu lực ở tầng trên thuộc phạm vi đang xét, A là số mã trong B có ít nhất một liên kết tới tầng dưới. Kết quả cắt bỏ tới 1 chữ số thập phân, không làm tròn lên. KHI B = 0 THÌ hiển thị "Không áp dụng" | Mã ghi "Không áp dụng" không tính vào B. Ví dụ: 41 BRQ, 39 BRQ có FR: 39 ÷ 41 × 100 = 95,12, hiển thị 95,1 %. Ví dụ biên: 1.999 trên 2.000 = 99,95, hiển thị 99,9 %, không hiển thị 100 % |
 | BR-COR-22 | Quy chi phí của kết nối API | Phạm vi: lần chạy dùng kết nối API. Chi phí = token vào ÷ 1.000.000 × đơn giá vào + token ra ÷ 1.000.000 × đơn giá ra, với đơn giá của mô hình tại thời điểm chạy trong bảng giá do người dùng cấu hình. KHI mô hình chưa có đơn giá THÌ chi phí để trống và lần chạy được đánh dấu "chưa có đơn giá" | Ví dụ với đơn giá giả định do người dùng nhập là 3,00 và 15,00 cho 1.000.000 token: 120.000 token vào và 30.000 token ra cho 0,12 × 3,00 + 0,03 × 15,00 = 0,36 + 0,45 = 0,81 đơn vị tiền |
-| BR-COR-23 | Tỷ lệ qua cổng lần đầu | Phạm vi: một cổng hoặc cả dự án. Tỷ lệ = C ÷ D × 100, với D là số tài liệu đã có ít nhất một lần nộp, C là số tài liệu trong D mà lần nộp đầu tiên không có CHK Chặn không đạt và không bị người ký trả lại. Cắt bỏ tới 1 chữ số thập phân | Ví dụ: 8 tài liệu đã nộp, 6 tài liệu qua ngay lần đầu: 6 ÷ 8 × 100 = 75,0 % |
-| BR-COR-24 | Tỷ lệ tác động của CR được liệt kê đúng | Phạm vi: bộ đề đánh giá. Tỷ lệ = E ÷ F × 100, với F là số dòng tác động trong đáp án, E là số dòng trong F có trong danh sách do hệ thống lập trước khi người dùng sửa tay. Số dòng hệ thống liệt kê mà đáp án không có được báo riêng là "số dòng thừa". Cắt bỏ tới 1 chữ số thập phân | Ví dụ: đáp án 12 dòng, hệ thống liệt kê 13 dòng trong đó 11 dòng trùng đáp án: 11 ÷ 12 × 100 = 91,66, hiển thị 91,6 %; số dòng thừa là 2 |
-| BR-COR-25 | Mở giai đoạn 6 và giai đoạn 8 | KHI cổng 2 ở Đã ký THÌ phần thiết kế test của giai đoạn 6 mở. KHI cổng 5 ở Đã ký THÌ phần SIT và UAT của giai đoạn 6 mở. KHI cổng 6 ở Đã ký THÌ giai đoạn 7 và giai đoạn 8 cùng mở. KHI cổng 8 chưa ở Đã ký THÌ không nộp được vào cổng 7. NGOẠI LỆ: cổng không bắt buộc theo mức rủi ro được coi là Đã ký | Chủ sản phẩm đã chốt ngày 28/11/2026 |
-| BR-COR-26 | Đủ chữ ký | KHI mọi vai trò ký mà cấu hình dự án yêu cầu cho cổng đã có hồ sơ ký trên cùng một lần nộp THÌ cổng đủ chữ ký. Một người giữ nhiều vai trò ký phải ký riêng cho từng vai trò | Mỗi hồ sơ ký ghi đúng một vai trò ký |
-| BR-COR-27 | Một tác tử soạn trên một giai đoạn | KHI đã có một tác tử soạn đang chạy trên một giai đoạn của một dự án THÌ yêu cầu chạy tác tử soạn thứ hai trên giai đoạn đó bị từ chối với ERR-AIC-06 | Tránh hai phiên ghi đè tệp của nhau |
+| BR-COR-23 | Tỷ lệ qua cổng lần đầu | Phạm vi: một cổng hoặc cả dự án. KHI tính tỷ lệ qua cổng lần đầu THÌ tỷ lệ = C ÷ D × 100, với D là số tài liệu đã có ít nhất một lần nộp, C là số tài liệu trong D mà lần nộp đầu tiên không có CHK Chặn không đạt và không bị người ký trả lại. Cắt bỏ tới 1 chữ số thập phân | Ví dụ: 8 tài liệu đã nộp, 6 tài liệu qua ngay lần đầu: 6 ÷ 8 × 100 = 75,0 % |
+| BR-COR-24 | Tỷ lệ tác động của CR được liệt kê đúng | Phạm vi: bộ đề đánh giá. KHI chấm một đề có CR THÌ tỷ lệ = E ÷ F × 100, với F là số dòng tác động trong đáp án, E là số dòng trong F có trong danh sách do hệ thống lập trước khi người dùng sửa tay. Số dòng hệ thống liệt kê mà đáp án không có được báo riêng là "số dòng thừa". Cắt bỏ tới 1 chữ số thập phân | Ví dụ: đáp án 12 dòng, hệ thống liệt kê 13 dòng trong đó 11 dòng trùng đáp án: 11 ÷ 12 × 100 = 91,66, hiển thị 91,6 %; số dòng thừa là 2 |
+| BR-COR-25 | Mở giai đoạn 6 và giai đoạn 8 | Phạm vi: giai đoạn 6, 7, 8 của mọi dự án. KHI cổng 2 ở Đã ký THÌ phần thiết kế test của giai đoạn 6 mở. KHI cổng 5 ở Đã ký THÌ phần SIT và UAT của giai đoạn 6 mở. KHI cổng 6 ở Đã ký THÌ giai đoạn 7 và giai đoạn 8 cùng mở. KHI cổng 8 chưa ở Đã ký THÌ không nộp được vào cổng 7. NGOẠI LỆ: cổng không bắt buộc theo mức rủi ro được coi là Đã ký | Chủ sản phẩm đã chốt ngày 28/11/2026 |
+| BR-COR-26 | Đủ chữ ký | Phạm vi: mọi cổng của dự án. KHI mọi vai trò ký mà cấu hình dự án yêu cầu cho cổng đã có hồ sơ ký trên cùng một lần nộp THÌ cổng đủ chữ ký. Một người giữ nhiều vai trò ký phải ký riêng cho từng vai trò | Mỗi hồ sơ ký ghi đúng một vai trò ký |
+| BR-COR-27 | Một tác tử soạn trên một giai đoạn | Phạm vi: tác tử soạn tài liệu của mọi giai đoạn. KHI đã có một tác tử soạn đang chạy trên một giai đoạn của một dự án THÌ yêu cầu chạy tác tử soạn thứ hai trên giai đoạn đó bị từ chối với ERR-AIC-06 | Tránh hai phiên ghi đè tệp của nhau |
+
+Ví dụ số máy kiểm tính lại được cho BR-COR-21, BR-COR-23, BR-COR-24 (BR-S2-21):
+
+```sdlc-example
+br: BR-COR-21
+expression: A ÷ B × 100
+variables: {A: 39, B: 41}
+rounding: truncate
+decimals: 1
+result: "95,1"
+```
+
+```sdlc-example
+br: BR-COR-23
+expression: C ÷ D × 100
+variables: {C: 6, D: 8}
+rounding: truncate
+decimals: 1
+result: "75,0"
+```
+
+```sdlc-example
+br: BR-COR-24
+expression: E ÷ F × 100
+variables: {E: 11, F: 12}
+rounding: truncate
+decimals: 1
+result: "91,6"
+```
 
 ## 6. Dữ liệu
 

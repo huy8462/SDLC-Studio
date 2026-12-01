@@ -5,14 +5,14 @@ type: SRS
 stage: 2
 title: "SRS-06. Giai đoạn 6: test case, SIT và UAT"
 language: vi
-version: "0.4"
+version: "0.5"
 ---
 # SRS-06. Giai đoạn 6: test case, SIT và UAT
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-06 |
-| Phiên bản | 0.4 |
+| Phiên bản | 0.5 |
 | Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.vi.md) bản 0.2; [SRS-00](SRS-00-loi-va-nen-tang-web.vi.md) bản 0.2 |
@@ -28,6 +28,7 @@ version: "0.4"
 | 0.1 | 28/11/2026 | Mục 1.2 | Bỏ ghi chú chờ xác nhận về việc phần thiết kế test mở sau cổng 2 | Chủ sản phẩm chốt ngày 28/11/2026 | 0.2 |
 | 0.2 | 29/11/2026 | Mục 7.2, mục 13 | Thêm bảng trường của SCR-60 (2 trường); đóng Open item 48 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.3 |
 | 0.3 | 29/11/2026 | FR-S6-06, FR-S6-08, FR-S6-10 đến 12 | FR dẫn tới BR-S6-01, BR-S6-02, BR-S6-06, BR-S6-07, BR-S6-24, BR-S6-25 | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.4 |
+| 0.4 | 30/11/2026 | BR-S6-21 đến 25; sau bảng BR | Thêm nhãn Phạm vi, KHI, THÌ; thêm khối ví dụ số cho BR-S6-21 | Yêu cầu thay đổi số 13: kết quả TSK-089, chạy cổng 1, 2 trên tài liệu của chính SDLC Studio | 0.5 |
 
 Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Các chức năng dùng chung theo SRS-00. Mã FR-S6-01 đến FR-S6-17 ứng lần lượt với BRQ-S6-11 đến BRQ-S6-27.
 
@@ -191,11 +192,22 @@ BR-S6-01 đến BR-S6-07 giữ nguyên mã và nội dung ở mục 6 của BRD-
 <!-- sdlc:table declares=BR -->
 | Mã | Quy tắc | Điều kiện, cách xử lý | Kết quả, ghi chú |
 |---|---|---|---|
-| BR-S6-21 | Số TC tối thiểu của một BR | Phạm vi: mọi BR của đợt. Số TC tối thiểu = 1 + 2 × G + N, với G là số ngưỡng trong điều kiện KHI của BR, N là số NGOẠI LỆ. Với mỗi ngưỡng có hai TC biên: một TC tại đúng giá trị ngưỡng và một TC tại giá trị kề ngưỡng ở phía làm đổi kết quả | Ví dụ với BR-S1-21 (một ngưỡng N = 90, không có ngoại lệ): 1 + 2 × 1 + 0 = 3 TC, gồm một TC thuận, một TC tuổi 90 ngày (không gắn cờ), một TC tuổi 91 ngày (gắn cờ) |
-| BR-S6-22 | Lỗi lọt từ SIT sang UAT | KHI một DEF được tạo từ bước UAT và mã yêu cầu của DEF có ít nhất một TC đã chạy Đạt trong SIT trên cùng bản build THÌ DEF được tính là lỗi lọt | Số lỗi lọt là số DEF thỏa điều kiện; đưa vào CHK-S6-11 |
-| BR-S6-23 | TC không ổn định | KHI một TC có hai lần chạy trên cùng một bản build cho hai kết quả khác nhau THÌ TC được đánh dấu "không ổn định" và không được tính là Đạt. KHI TC đó có 3 lần chạy liên tiếp Đạt trên cùng bản build THÌ bỏ đánh dấu | Áp dụng cho TC tự động |
-| BR-S6-24 | Tỷ lệ đạt | Tỷ lệ đạt = số TC có kết quả Đạt ÷ số TC đã chạy × 100 trên bản build đang xét, cắt bỏ tới 1 chữ số thập phân | Ví dụ: 188 TC Đạt trên 200 TC đã chạy: 94,0 % |
-| BR-S6-25 | Mức nghiêm trọng mặc định của DEF | Nghiêm trọng: một FR ưu tiên Bắt buộc không dùng được và không có cách làm khác, hoặc dữ liệu bị mất hay bị sai. Cao: một FR ưu tiên Bắt buộc cho kết quả sai so với BR nhưng có cách làm khác. Trung bình: một FR ưu tiên Nên có hoặc Tùy chọn cho kết quả sai. Thấp: lỗi trình bày hoặc câu chữ, không đổi kết quả nghiệp vụ | Gói miền được định nghĩa lại (Open item 39) |
+| BR-S6-21 | Số TC tối thiểu của một BR | Phạm vi: mọi BR của đợt. KHI kiểm độ phủ TC của một BR THÌ số TC tối thiểu = 1 + 2 × G + N, với G là số ngưỡng trong điều kiện KHI của BR, N là số NGOẠI LỆ. Với mỗi ngưỡng có hai TC biên: một TC tại đúng giá trị ngưỡng và một TC tại giá trị kề ngưỡng ở phía làm đổi kết quả | Ví dụ với BR-S1-21 (một ngưỡng N = 90, không có ngoại lệ): 1 + 2 × 1 + 0 = 3 TC, gồm một TC thuận, một TC tuổi 90 ngày (không gắn cờ), một TC tuổi 91 ngày (gắn cờ) |
+| BR-S6-22 | Lỗi lọt từ SIT sang UAT | Phạm vi: DEF của giai đoạn 6. KHI một DEF được tạo từ bước UAT và mã yêu cầu của DEF có ít nhất một TC đã chạy Đạt trong SIT trên cùng bản build THÌ DEF được tính là lỗi lọt | Số lỗi lọt là số DEF thỏa điều kiện; đưa vào CHK-S6-11 |
+| BR-S6-23 | TC không ổn định | Phạm vi: TC tự động của giai đoạn 6. KHI một TC có hai lần chạy trên cùng một bản build cho hai kết quả khác nhau THÌ TC được đánh dấu "không ổn định" và không được tính là Đạt. KHI TC đó có 3 lần chạy liên tiếp Đạt trên cùng bản build THÌ bỏ đánh dấu | Áp dụng cho TC tự động |
+| BR-S6-24 | Tỷ lệ đạt | Phạm vi: một bản build trong SIT hoặc UAT. KHI tính tỷ lệ đạt THÌ tỷ lệ đạt = số TC có kết quả Đạt ÷ số TC đã chạy × 100 trên bản build đang xét, cắt bỏ tới 1 chữ số thập phân | Ví dụ: 188 TC Đạt trên 200 TC đã chạy: 94,0 % |
+| BR-S6-25 | Mức nghiêm trọng mặc định của DEF | Phạm vi: DEF mới tạo của giai đoạn 6. KHI tạo DEF THÌ mức nghiêm trọng mặc định theo các mức sau. Nghiêm trọng: một FR ưu tiên Bắt buộc không dùng được và không có cách làm khác, hoặc dữ liệu bị mất hay bị sai. Cao: một FR ưu tiên Bắt buộc cho kết quả sai so với BR nhưng có cách làm khác. Trung bình: một FR ưu tiên Nên có hoặc Tùy chọn cho kết quả sai. Thấp: lỗi trình bày hoặc câu chữ, không đổi kết quả nghiệp vụ | Gói miền được định nghĩa lại (Open item 39) |
+
+Ví dụ số máy kiểm tính lại được cho BR-S6-21 (BR-S2-21):
+
+```sdlc-example
+br: BR-S6-21
+expression: 1 + 2 × G + N
+variables: {G: 1, N: 0}
+rounding: none
+decimals: 0
+result: "3"
+```
 
 ## 6. Dữ liệu
 

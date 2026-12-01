@@ -6,7 +6,7 @@
 import { lastCommitTouching, listFiles, readBlobs, type Repo } from '../git/index.js';
 import { err, ok, type Result } from '../kernel/index.js';
 import { DOCS_ROOT, isSourceFile, type DocLanguage } from './doc-types.js';
-import type { Document, FrontMatter, ParsedDocument, Section } from './model.js';
+import type { Document, DocumentStatus, FrontMatter, ParsedDocument, Section } from './model.js';
 import { parseDocument } from './parse.js';
 
 /** Một ảnh chụp của repo: mọi thao tác đọc gắn với đúng một commit. */
@@ -40,6 +40,11 @@ export interface LoadOptions {
   readonly cache?: ParseCache;
   /** Nếu có, hàm cộng số tệp đã phân tích và số tệp lấy từ bộ đệm vào đây. */
   readonly stats?: LoadStats;
+  /**
+   * Trạng thái tính của tài liệu (mục 4.2 của DDD-00) do bộ máy cổng CMP-04 cung cấp; thiếu thì mọi
+   * tài liệu là Nháp.
+   */
+  readonly statusOf?: (meta: FrontMatter) => DocumentStatus;
 }
 
 /**
@@ -112,7 +117,11 @@ async function contentCommitOf(snap: Snapshot, path: string): Promise<Result<str
   return ok(last.value?.commit);
 }
 
-async function toDocument(snap: Snapshot, file: DocumentFile): Promise<Result<Document>> {
+async function toDocument(
+  snap: Snapshot,
+  file: DocumentFile,
+  statusOf?: LoadOptions['statusOf'],
+): Promise<Result<Document>> {
   const last = await contentCommitOf(snap, file.path);
   if (!last.ok) return last;
   const m = file.meta;
@@ -126,9 +135,7 @@ async function toDocument(snap: Snapshot, file: DocumentFile): Promise<Result<Do
     version: m.version,
     title: m.title,
     ...(m.parent ? { parent: m.parent } : {}),
-    // Trạng thái tính theo mục 4.2 của DDD-00 từ hồ sơ cổng trong `.sdlc`; bộ máy cổng (CMP-04)
-    // chưa có ở mốc M0.2 nên mọi tài liệu là Nháp.
-    status: 'draft',
+    status: statusOf ? statusOf(m) : 'draft',
     contentCommit: last.value ?? snap.commit,
   });
 }
@@ -154,7 +161,9 @@ export async function listDocuments(
   // Gọi git song song theo nhóm nhỏ: mỗi tài liệu một lệnh `git log -1` khi chưa có trong bộ nhớ.
   const docs: Document[] = [];
   for (let i = 0; i < wanted.length; i += 8) {
-    const batch = await Promise.all(wanted.slice(i, i + 8).map((f) => toDocument(snap, f)));
+    const batch = await Promise.all(
+      wanted.slice(i, i + 8).map((f) => toDocument(snap, f, options.statusOf)),
+    );
     for (const doc of batch) {
       if (!doc.ok) return doc;
       docs.push(doc.value);
@@ -183,7 +192,7 @@ export async function loadDocument(
   if (!files.ok) return files;
   const file = files.value.find((f) => f.meta.id === docId && f.meta.language === language);
   if (!file) return err('SYS-03', { docId, language });
-  const document = await toDocument(snap, file);
+  const document = await toDocument(snap, file, options.statusOf);
   if (!document.ok) return document;
   return ok({ document: document.value, sections: file.parsed.sections, file });
 }

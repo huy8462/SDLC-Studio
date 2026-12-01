@@ -1,6 +1,7 @@
 # Đáp án của dự án mẫu "thư viện sách": lỗi cài sẵn theo giai đoạn.
-# Giai đoạn 0 là lõi: lỗi truy vết mà `checkTrace` phải phát hiện. Một lỗi được tính là phát hiện
-# khi có vi phạm trùng `check` (loại vi phạm hoặc mã CHK), `docId`, và dòng lệch không quá 2.
+# Giai đoạn 0 là lõi: lỗi truy vết mà `checkTrace` phải phát hiện; giai đoạn 1 đến 8: lỗi mà CHK
+# của cổng (`runGate`) phải phát hiện. Một lỗi được tính là phát hiện khi có vi phạm trùng `check`
+# (loại vi phạm hoặc mã CHK), `docId`, và dòng lệch không quá 2.
 schemaVersion: 1
 project: library
 description: Ứng dụng mượn trả sách của một trường học (dữ liệu mẫu)
@@ -23,3 +24,38 @@ seeded:
     line: 41
     code: BRQ-LIB-09
     note: UC-1.1 tham chiếu BRQ-LIB-09, mã không có trong BRD
+  # Giai đoạn 1, 2: lỗi mà CHK của cổng phải phát hiện (runGate; TSK-073).
+  - stage: 1
+    check: CHK-COR-10
+    docId: BRD-LIB
+    line: 17
+    note: Từ không dùng "vấn đề tồn đọng" (bảng thuật ngữ dùng "điểm mở")
+  - stage: 2
+    check: CHK-COR-02
+    docId: SRS-LIB
+    line: 24
+    code: FR-LIB-02
+    note: Cổng 2 báo FR-LIB-02 khai báo hai lần
+  - stage: 2
+    check: CHK-COR-09
+    docId: SRS-LIB
+    line: 23
+    code: FR-LIB-04
+    note: Từ mơ hồ "nhanh" trong FR-LIB-04
+# CR mẫu và đáp án danh sách tác động (BR-COR-24). Đáp án lập bằng tay từ chuỗi truy vết:
+# BO-01 → BRQ-LIB-01, BRQ-LIB-02 → FR-LIB-01, FR-LIB-02, FR-LIB-03 → BR-LIB-01, UC-1.1.
+crs:
+  - id: bo-01
+    stage: 1
+    changedCodes: [BO-01]
+    note: Đổi mục tiêu giảm thời gian ghi mượn trả
+    gates: [1, 2]
+    impact:
+      - { docId: BRD-LIB, sectionId: '2', code: BO-01 }
+      - { docId: BRD-LIB, sectionId: '3', code: BRQ-LIB-01 }
+      - { docId: BRD-LIB, sectionId: '3', code: BRQ-LIB-02 }
+      - { docId: SRS-LIB, sectionId: '1', code: FR-LIB-01 }
+      - { docId: SRS-LIB, sectionId: '1', code: FR-LIB-02 }
+      - { docId: SRS-LIB, sectionId: '1', code: FR-LIB-03 }
+      - { docId: SRS-LIB, sectionId: '2', code: BR-LIB-01 }
+      - { docId: SRS-LIB, code: UC-1.1 }

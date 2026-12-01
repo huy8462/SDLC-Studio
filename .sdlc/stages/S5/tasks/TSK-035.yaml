@@ -11,8 +11,23 @@ defCodes: []
 designRefs: []
 dependsOn:
 - TSK-034
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Tìm commit của từng phiên bản bằng lịch sử tệp và `version` ở phần đầu YAML; commit của phiên bản v là commit cuối cùng mang v
+  files:
+  - packages/core/docstore/versions.ts
+  - packages/core/docstore/versions.test.ts
+  brCodes: []
+  verify: 'Repo tạm có 3 phiên bản: danh sách phiên bản đúng thứ tự, có dòng bảng ghi nhận thay đổi'
+- order: 2
+  action: '`diffVersions(docId, from, to)`: ghép mục theo `sectionId`, khác biệt theo dòng bằng thư viện `diff`; phiên bản không có thì SYS-03'
+  files:
+  - packages/core/docstore/diff.ts
+  - packages/core/docstore/diff.test.ts
+  - package.json
+  brCodes: []
+  verify: Mục thêm, bớt, đổi, giữ nguyên được gắn đúng trạng thái; khác biệt dòng có dấu + và -
+doneCriteria: So hai phiên bản của một tài liệu theo mục trả đúng added, removed, changed, same; test với lịch sử thật của repo tạm. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

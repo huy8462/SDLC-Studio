@@ -34,6 +34,8 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run lint
+      - name: Cài Chromium cho test vẽ sơ đồ (CMP-19, `sdlc diagram`)
+        run: npx playwright install --with-deps chromium
       - run: npm test
       - name: Kiểm giấy phép thư viện (ADR-022) và danh mục THIRD-PARTY.md
         run: npm run licenses -- --check
@@ -41,6 +43,8 @@ jobs:
         run: npx --no-install sdlc --version
       - name: sdlc check trên dự án mẫu, tình huống đạt và không đạt (NFR-04)
         run: node tools/dev/check-sample.mjs
+      - name: sdlc gate 2 trên repo SDLC-Studio (FR-GAT-15)
+        run: npx --no-install sdlc gate 2 .
 
   e2e:
     name: Kiểm thử giao diện (${{ matrix.os }})

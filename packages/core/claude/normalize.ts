@@ -29,6 +29,9 @@ export const WRITE_TOOLS: ReadonlySet<string> = new Set([
 /** Dòng `system` bị bỏ qua. */
 export const IGNORED_SYSTEM: ReadonlySet<string> = new Set(['thinking_tokens', 'commands_changed']);
 
+/** Dòng ranh giới đơn vị mà skill yêu cầu tác tử in ra: `<<unit-done: tên đơn vị>>`. */
+export const UNIT_DONE = /<<unit-done:\s*([^>\n]+?)\s*>>/g;
+
 /** Lời gọi công cụ bị Claude Code từ chối. */
 export interface Denial {
   readonly tool: string;
@@ -207,7 +210,12 @@ export class StreamNormalizer {
         }
         out.push(this.#event('step', { message: tool }));
       } else {
-        out.push(this.#event('step'));
+        const text = block['type'] === 'text' ? (str(block['text']) ?? '') : '';
+        const units = [...text.matchAll(UNIT_DONE)].map((m) => (m[1] ?? '').trim());
+        if (units.length === 0) out.push(this.#event('step'));
+        for (const unit of units.filter((u) => u !== '')) {
+          out.push(this.#event('step', { message: `unit-done: ${unit}`, unitDone: unit }));
+        }
       }
     }
     if (out.length === 0) out.push(this.#event('step'));
@@ -269,7 +277,11 @@ export class StreamNormalizer {
       this.#deny({ tool: str(d['tool_name']) ?? 'unknown', ...(path ? { path } : {}) });
     }
     const usage = isObject(line['usage']) ? line['usage'] : {};
-    const inputTokens = num(usage['input_tokens']);
+    // Token vào gồm cả phần đọc và ghi bộ đệm câu lệnh; chỉ `input_tokens` thì chỉ còn vài token.
+    const inputParts = ['input_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens']
+      .map((k) => num(usage[k]))
+      .filter((n): n is number => n !== undefined);
+    const inputTokens = inputParts.length > 0 ? inputParts.reduce((a, b) => a + b, 0) : undefined;
     const outputTokens = num(usage['output_tokens']);
     this.#signals.usage = {
       source: this.#mode === 'api_key' ? 'api_tokens' : 'subscription_reported',

@@ -1,0 +1,102 @@
+/**
+ * Định nghĩa tác tử (`AgentDefinition`, mục 5.6 của DDD-00; TSK-054 bước 1): skill, tệp đầu vào,
+ * thư mục được ghi, công cụ được phép, điều kiện riêng. Gói giai đoạn đăng ký định nghĩa của mình;
+ * tác tử review của cổng là định nghĩa dùng chung (TSK-057).
+ */
+import type { CommitOptions, Repo } from '../git/index.js';
+import type { Result } from '../kernel/index.js';
+import type { Project } from '../project/model.js';
+import type { AgentRun } from './model.js';
+
+/** Bối cảnh khi lập đầu vào của một lần chạy. */
+export interface DefinitionContext {
+  readonly repo: Repo;
+  readonly project: Project;
+  readonly stage: number;
+  /** Commit của cây làm việc phụ (đầu nhánh chính lúc bắt đầu). */
+  readonly commit: string;
+  readonly target?: string;
+  readonly instruction?: string;
+  /** Người chạy, làm tác giả của commit mà `finish` tạo (ví dụ `gate.review`). */
+  readonly author?: { readonly name: string; readonly email: string };
+  readonly commitOptions?: CommitOptions;
+}
+
+export interface AgentDefinition {
+  readonly agentType: string;
+  /** Giai đoạn chạy được; `any` cho tác tử dùng chung (review, dịch). */
+  readonly stages: readonly number[] | 'any';
+  /** Tác tử soạn: cần giai đoạn đang mở và giữ khóa giai đoạn (BR-COR-27). */
+  readonly compose: boolean;
+  /** Nội dung skill, ghi vào tệp và nạp bằng `--append-system-prompt-file`. */
+  readonly skill: string;
+  /** Thư mục (tương đối, dấu `/`) mà đơn vị được ghi vào; tệp `review.json` ở gốc thì ghi `.`. */
+  readonly writeDirs: readonly string[];
+  /** Tệp cụ thể được ghi (ngoài `writeDirs`), ví dụ `review.json`. */
+  readonly writeFiles?: readonly string[];
+  /** Tệp được ghi nhưng không chép sang nhánh chính (tệp kết quả như `review.json`). */
+  readonly keepOut?: readonly string[];
+  readonly allowedTools: readonly string[];
+  /** Tệp đầu vào (tương đối với gốc repo) mà phiên được đọc. */
+  inputs(ctx: DefinitionContext): Promise<Result<string[]>>;
+  /** Điều kiện riêng của gói giai đoạn (bước 3 của `startRun`), ví dụ ERR-S2-01. */
+  precondition?(ctx: DefinitionContext): Promise<Result<void>>;
+  /**
+   * Sau khi phiên hoàn tất và đơn vị cuối đã xử lý, trước khi gỡ cây phụ: đọc tệp kết quả trong
+   * cây phụ `dir` (ví dụ `review.json`). Lỗi thì lần chạy kết thúc `error` với mã của lỗi.
+   */
+  finish?(dir: string, run: AgentRun, ctx: DefinitionContext): Promise<Result<void>>;
+  /**
+   * Trước khi kiểm và commit đơn vị `unit`: sửa tệp trong cây phụ `dir` để đi cùng commit của đơn
+   * vị (tác tử dịch ghi `sourceHashes`). Lỗi thì đơn vị bị loại với mã của lỗi.
+   */
+  beforeUnit?(dir: string, unit: string, ctx: DefinitionContext): Promise<Result<void>>;
+  /**
+   * Gọi `beforeUnit` cả khi đơn vị chưa đổi tệp nào (tác tử dịch ghi `sourceHashes` cho mục nó xác
+   * nhận đã đúng mà không sửa). Sau `beforeUnit` vẫn không có tệp đổi thì đơn vị bị bỏ qua như cũ.
+   */
+  readonly beforeEmptyUnit?: boolean;
+}
+
+export type AgentRegistry = readonly AgentDefinition[];
+
+/** Định nghĩa của cặp (giai đoạn, loại tác tử); không có thì `undefined`. */
+export function definitionFor(
+  registry: AgentRegistry,
+  stage: number,
+  agentType: string,
+): AgentDefinition | undefined {
+  return registry.find(
+    (d) => d.agentType === agentType && (d.stages === 'any' || d.stages.includes(stage)),
+  );
+}
+
+/** Loại tác tử chạy được ở giai đoạn `stage` (cho `StageWorkspace.agentTypes`). */
+export function agentTypesOf(registry: AgentRegistry, stage: number): string[] {
+  return [
+    ...new Set(
+      registry
+        .filter((d) => d.stages === 'any' || d.stages.includes(stage))
+        .map((d) => d.agentType),
+    ),
+  ];
+}
+
+/** Chỉ dẫn gửi qua đầu vào chuẩn của phiên. */
+export function sessionPrompt(
+  def: AgentDefinition,
+  inputs: readonly string[],
+  ctx: Pick<DefinitionContext, 'target' | 'instruction'>,
+): string {
+  const lines = [
+    `Tác tử: ${def.agentType}.`,
+    ...(ctx.target ? [`Đối tượng: ${ctx.target}.`] : []),
+    'Tệp đầu vào:',
+    ...inputs.map((f) => `- ${f}`),
+    'Chỉ được ghi vào:',
+    ...[...def.writeDirs, ...(def.writeFiles ?? [])].map((d) => `- ${d}`),
+    'Sau khi xong mỗi đơn vị (một mục, một CMP, một tài liệu), in đúng một dòng `<<unit-done: <tên đơn vị>>>`.',
+    ...(ctx.instruction ? ['Chỉ dẫn của người dùng:', ctx.instruction] : []),
+  ];
+  return `${lines.join('\n')}\n`;
+}

@@ -10,6 +10,7 @@ import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useLocation } from 'react-router';
 
+import { useSetUiLanguage } from '../api/endpoints.js';
 import type { DataStateName } from './DataState.js';
 import { changeLanguage, type Language } from '../i18n.js';
 
@@ -41,8 +42,13 @@ export function BrandMark() {
   );
 }
 
-export function LanguageToggle() {
+/**
+ * Đổi ngôn ngữ giao diện ngay trên trình duyệt; khi đã có người dùng cục bộ (`persist`) thì lưu cả
+ * vào cấu hình (`setUiLanguage`, FR-PUB-09). Lưu lỗi không chặn việc đổi ngôn ngữ.
+ */
+export function LanguageToggle({ persist = false }: { readonly persist?: boolean }) {
   const { t, i18n } = useTranslation();
+  const save = useSetUiLanguage();
   const next: Language = i18n.language === 'en' ? 'vi' : 'en';
   return (
     <Button
@@ -50,16 +56,52 @@ export function LanguageToggle() {
       variant="default"
       title={t('app.langToggleTitle')}
       aria-label={t('app.langToggleTitle')}
-      onClick={() => void changeLanguage(i18n, next)}
+      onClick={() => {
+        void changeLanguage(i18n, next);
+        if (persist) save.mutate(next, { onError: () => undefined });
+      }}
     >
       {t('app.langToggle')}
     </Button>
   );
 }
 
+/** Màn hình của gói giai đoạn 1 (SCR-25 đến SCR-29) và đoạn đường dẫn sau `/stage/1/`. */
+export const S1_SCREENS = ['idea', 'clarify', 'market', 'objectives', 'openItems'] as const;
+export const S1_PATHS: Readonly<Record<(typeof S1_SCREENS)[number], string>> = {
+  idea: 'idea',
+  clarify: 'clarify',
+  market: 'market',
+  objectives: 'objectives',
+  openItems: 'open-items',
+};
+
+/** Màn hình của gói giai đoạn 2 (SCR-31 đến SCR-37) và đoạn đường dẫn sau `/stage/2/`. */
+export const S2_SCREENS = [
+  'brdReview',
+  'functions',
+  'spec',
+  'screens',
+  'api',
+  'diagrams',
+  'quality',
+] as const;
+export const S2_PATHS: Readonly<Record<(typeof S2_SCREENS)[number], string>> = {
+  brdReview: 'brd-review',
+  functions: 'functions',
+  spec: 'spec',
+  screens: 'screens',
+  api: 'api',
+  diagrams: 'diagrams',
+  quality: 'quality',
+};
+
 function ProjectNav({ project }: { readonly project: ShellProject }) {
   const { t } = useTranslation();
+  const location = useLocation();
   const base = `/p/${encodeURIComponent(project.code)}`;
+  const stageOne = location.pathname.startsWith(`${base}/stage/1/`);
+  const stageTwo = location.pathname.startsWith(`${base}/stage/2/`);
   return (
     <nav className="nav" aria-label={t('nav.label')}>
       <h2>{t('nav.project')}</h2>
@@ -67,6 +109,78 @@ function ProjectNav({ project }: { readonly project: ShellProject }) {
         <li>
           <NavLink to={base} end>
             <span>{t('nav.overview')}</span>
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to={`${base}/cr`}>
+            <span>{t('nav.crs')}</span>
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to={`${base}/export`}>
+            <span>{t('nav.export')}</span>
+          </NavLink>
+        </li>
+      </ul>
+      <h2>{t('nav.stages')}</h2>
+      <details open={stageOne}>
+        <summary>
+          <span className="n">1</span>
+          <span className="lbl">{t('stage.1')}</span>
+        </summary>
+        <ul>
+          {S1_SCREENS.map((s) => (
+            <li key={s}>
+              <NavLink to={`${base}/stage/1/${S1_PATHS[s]}`} end>
+                <span>{t(`nav.${s}`)}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <details open={stageTwo}>
+        <summary>
+          <span className="n">2</span>
+          <span className="lbl">{t('stage.2')}</span>
+        </summary>
+        <ul>
+          {S2_SCREENS.map((s) => (
+            <li key={s}>
+              <NavLink to={`${base}/stage/2/${S2_PATHS[s]}`} end>
+                <span>{t(`nav.${s}`)}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <h2>{t('nav.trace')}</h2>
+      <ul>
+        <li>
+          <NavLink to={`${base}/trace/matrix`} end>
+            <span>{t('nav.matrix')}</span>
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to={`${base}/trace/codes`}>
+            <span>{t('nav.lookup')}</span>
+          </NavLink>
+        </li>
+      </ul>
+      <h2>{t('nav.reports')}</h2>
+      <ul>
+        <li>
+          <NavLink to={`${base}/runs`}>
+            <span>{t('nav.runs')}</span>
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to={`${base}/reports/gates`} end>
+            <span>{t('nav.gateReport')}</span>
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/evals" end>
+            <span>{t('nav.evals')}</span>
           </NavLink>
         </li>
       </ul>
@@ -85,6 +199,11 @@ function ProjectNav({ project }: { readonly project: ShellProject }) {
         <li>
           <NavLink to={`${base}/settings/claude`} end>
             <span>{t('nav.claude')}</span>
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to={`${base}/settings/pack`} end>
+            <span>{t('nav.packs')}</span>
           </NavLink>
         </li>
       </ul>
@@ -144,7 +263,7 @@ export function AppShell({ user, project, children }: AppShellProps) {
             </span>
           </span>
         ) : null}
-        <LanguageToggle />
+        <LanguageToggle persist={user !== undefined} />
       </header>
       <div className={project ? 'app' : 'app bare'} data-nav-open={navOpen ? 'true' : 'false'}>
         {project ? (

@@ -19,7 +19,7 @@ afterEach(async () => {
 });
 
 describe('bộ nạp bộ đề (mục 5.12 của DDD-00)', () => {
-  it('nạp bộ đề của repo: dự án mẫu library có 3 lỗi truy vết cài sẵn', async () => {
+  it('nạp bộ đề của repo: dự án mẫu library có 3 lỗi truy vết, 3 lỗi của cổng, 1 CR mẫu', async () => {
     const r = await loadSuite(dir);
     expect(r.ok).toBe(true);
     if (!r.ok) return;
@@ -29,6 +29,12 @@ describe('bộ nạp bộ đề (mục 5.12 của DDD-00)', () => {
       [0, 'duplicate', 'FR-LIB-02'],
       [0, 'orphan', 'FR-LIB-05'],
       [0, 'dangling', 'BRQ-LIB-09'],
+      [1, 'CHK-COR-10', undefined],
+      [2, 'CHK-COR-02', 'FR-LIB-02'],
+      [2, 'CHK-COR-09', 'FR-LIB-04'],
+    ]);
+    expect(lib?.expected.crs?.map((c) => [c.id, c.changedCodes, c.impact.length])).toEqual([
+      ['bo-01', ['BO-01'], 8],
     ]);
   });
 

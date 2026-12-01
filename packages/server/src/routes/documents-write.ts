@@ -33,6 +33,7 @@ export const documentWriteRoutes: RouteTable = {
           content: String(call.body['content']),
           baseHash: String(call.body['baseHash']),
           language: call.body['language'] as DocLanguage,
+          ...(call.body['confirmUnsigned'] === true ? { confirmUnsigned: true } : {}),
         },
         { loaders: CODE_LOADERS },
       ),

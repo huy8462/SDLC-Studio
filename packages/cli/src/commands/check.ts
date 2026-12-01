@@ -5,6 +5,7 @@
  * mô hình AI, không cần mạng (NFR-04, NFR-19). Mã thoát theo integrations.yaml: 0 không có vi
  * phạm, 1 có ít nhất một vi phạm, 2 không chạy được.
  */
+import { loadCrCodes } from '@sdlc-studio/core/change';
 import { openRepo } from '@sdlc-studio/core/git';
 import { formatError } from '@sdlc-studio/core/i18n';
 import type { AppError } from '@sdlc-studio/core/kernel';
@@ -19,7 +20,7 @@ export const EXIT_VIOLATIONS = 1;
 export const EXIT_FAILED = 2;
 
 /** Bộ chuyển nạp mã khai báo bằng tệp YAML trong `.sdlc`; hiện có mã TSK của giai đoạn 5 (CR-007). */
-export const CODE_LOADERS: readonly CodeLoader[] = [loadTaskCodes];
+export const CODE_LOADERS: readonly CodeLoader[] = [loadTaskCodes, loadCrCodes];
 
 export const CHECK_FORMATS = ['table', 'json'] as const;
 export type CheckFormat = (typeof CHECK_FORMATS)[number];

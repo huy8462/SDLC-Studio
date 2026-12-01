@@ -35,6 +35,32 @@ test.describe('tài liệu trên web', () => {
     expect(csp).toEqual([]);
   });
 
+  test('UC-2.3: so sánh hai phiên bản của SRS-00 theo mục (SCR-08)', async ({ page, studio }) => {
+    await page.goto(`${studio.origin}/p/SELF/doc/SRS-00`);
+    await page.getByRole('link', { name: 'So sánh phiên bản' }).click();
+    const main = page.locator('main[data-scr="SCR-08"]');
+    await expect(main).toHaveAttribute('data-state', 'default');
+    const to = page.getByLabel('Phiên bản mới');
+    await expect(to).toHaveValue('draft');
+    // Phiên bản mới là phiên bản cuối của bảng; phiên bản cũ tự về phiên bản liền trước.
+    const last = await to.locator('option').nth(1).getAttribute('value');
+    await to.selectOption(last ?? '');
+    await expect(page.locator('section.card[data-status]').first()).toBeVisible();
+    await expect(page.locator('[data-testid="stat-sections"] .v')).not.toHaveText('0');
+    for (const size of [
+      { width: 1280, height: 900 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(size);
+      const shot = process.env.E2E_SHOTS;
+      if (shot)
+        await page.screenshot({ path: `${shot}/SCR-08-${size.width}.png`, fullPage: false });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        size.width,
+      );
+    }
+  });
+
   test('bảng 6 cột ở 390 × 844 hiển thị đủ cột bằng cuộn ngang', async ({ page, studio }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${studio.origin}/p/SELF/doc/SRS-00`);

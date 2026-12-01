@@ -25,12 +25,32 @@ export interface SeededError {
   readonly note?: string;
 }
 
-/** `expected.yaml` của một dự án mẫu. CR mẫu và đáp án tác động thuộc Pha 1. */
+/** Một dòng tác động trong đáp án của CR mẫu; `sectionId` bỏ trống thì không so mục. */
+export interface ExpectedImpactLine {
+  readonly docId: string;
+  readonly code: string;
+  readonly sectionId?: string;
+}
+
+/** CR mẫu (BR-COR-24): các mã bị thay đổi và đáp án danh sách tác động. */
+export interface CrSample {
+  readonly id: string;
+  /** Giai đoạn để báo kết quả (giai đoạn khai báo các mã bị thay đổi), 1..8. */
+  readonly stage: number;
+  readonly changedCodes: readonly string[];
+  readonly impact: readonly ExpectedImpactLine[];
+  /** Các cổng chịu tác động trong đáp án (các cổng được mở lại nếu đã ký). */
+  readonly gates?: readonly number[];
+  readonly note?: string;
+}
+
+/** `expected.yaml` của một dự án mẫu. */
 export interface EvalExpected {
   readonly schemaVersion: 1;
   readonly project: string;
   readonly description?: string;
   readonly seeded: readonly SeededError[];
+  readonly crs?: readonly CrSample[];
 }
 
 /** Kết quả bộ đề của một giai đoạn (`EvalStageResult`). */
@@ -101,6 +121,41 @@ export const EXPECTED_SCHEMA = {
           docId: { type: 'string', minLength: 1 },
           line: { type: 'integer', minimum: 1 },
           code: { type: 'string', minLength: 1 },
+          note: { type: 'string', maxLength: 500 },
+        },
+      },
+    },
+    crs: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['id', 'stage', 'changedCodes', 'impact'],
+        properties: {
+          id: { type: 'string', pattern: NAME },
+          stage: { type: 'integer', minimum: 1, maximum: 8 },
+          changedCodes: {
+            type: 'array',
+            minItems: 1,
+            items: { type: 'string', minLength: 1 },
+          },
+          impact: {
+            type: 'array',
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              required: ['docId', 'code'],
+              properties: {
+                docId: { type: 'string', minLength: 1 },
+                code: { type: 'string', minLength: 1 },
+                sectionId: { type: 'string', minLength: 1 },
+              },
+            },
+          },
+          gates: {
+            type: 'array',
+            items: { type: 'integer', minimum: 1, maximum: 8 },
+          },
           note: { type: 'string', maxLength: 500 },
         },
       },

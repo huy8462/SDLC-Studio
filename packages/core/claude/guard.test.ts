@@ -208,6 +208,8 @@ describe('lệnh và biến môi trường của tiến trình con (mục 5.7 c�
       '--verbose',
       '--model',
       'claude-haiku-5-5',
+      '--tools',
+      'Read,Write',
       '--allowedTools',
       'Read,Write',
       '--add-dir',
@@ -287,6 +289,7 @@ describe('kiểm thử tĩnh: chỉ một nơi tạo tiến trình claude', () =
     'core/git/exec.ts': 'chạy git',
     'core/install/doctor.ts': 'chỉ chạy claude --version',
     'cli/src/commands/serve.ts': 'mở trình duyệt',
+    'core/browser/render.ts': 'chạy trình cài Chromium của playwright-core (sdlc setup browsers)',
   };
   const packagesDir = fileURLToPath(new URL('../../', import.meta.url));
 

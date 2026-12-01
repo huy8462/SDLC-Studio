@@ -34,21 +34,29 @@ afterEach(async () => {
 });
 
 describe('sdlc eval (API-05)', () => {
-  it('bộ đề của repo: mã thoát 0, tỷ lệ 100,0 %, có tệp kết quả mới', async () => {
+  it('bộ đề của repo: mã thoát 0, tỷ lệ 100,0 %, CR mẫu 8/8; lần sau so với lần trước', async () => {
     const run = await sdlc('eval', dir);
     expect(run.err).toBe('');
     expect(run.code).toBe(0);
     expect(run.out).toMatch(/^0 \(lõi\)\s+3\s+3\s+100,0 %/m);
+    expect(run.out).toMatch(/^1\s+1\s+1\s+100,0 %\s+8\/8 100,0 %\s+0/m);
+    expect(run.out).toMatch(/^2\s+2\s+2\s+100,0 %/m);
     const results = await readdir(join(dir, 'results'));
     expect(results).toHaveLength(1);
     expect(run.out).toContain(results[0]);
+    expect(run.out).not.toContain('So với lần chạy');
+    const again = await sdlc('eval', dir);
+    expect(again.out).toContain(`So với lần chạy ${results[0]?.replace('.yaml', '')}`);
   });
 
   it('--format json chỉ in kết quả theo giai đoạn', async () => {
     const run = await sdlc('eval', dir, '--format', 'json');
-    expect(JSON.parse(run.out)).toEqual({
-      stages: [{ stage: 0, seededTotal: 3, seededFound: 3, detectionPercent: '100.0' }],
-    });
+    const out = JSON.parse(run.out) as { stages: { stage: number; detectionPercent: string }[] };
+    expect(out.stages.map((s) => [s.stage, s.detectionPercent])).toEqual([
+      [0, '100.0'],
+      [1, '100.0'],
+      [2, '100.0'],
+    ]);
   });
 
   it('không chạy được: mã thoát 2', async () => {

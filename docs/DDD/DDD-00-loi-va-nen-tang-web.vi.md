@@ -5,15 +5,15 @@ type: DDD
 stage: 3
 title: DDD-00. Lõi và nền tảng web
 language: vi
-version: "0.8"
+version: "0.9"
 ---
 # DDD-00. Lõi và nền tảng web
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-00 |
-| Phiên bản | 0.8 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 7 (kết quả chạy thử ở mốc M0.2), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 9 (kết quả làm TSK-013, TSK-014), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.6 theo yêu cầu thay đổi số 10 (kết quả làm TSK-015 đến TSK-018), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.7 theo yêu cầu thay đổi số 11 (kết quả làm TSK-019 đến TSK-021), chủ sản phẩm duyệt ngày 29/11/2026 |
+| Phiên bản | 0.9 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 6 (kết quả phép thử rủi ro Pha 0), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 7 (kết quả chạy thử ở mốc M0.2), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.5 theo yêu cầu thay đổi số 9 (kết quả làm TSK-013, TSK-014), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.6 theo yêu cầu thay đổi số 10 (kết quả làm TSK-015 đến TSK-018), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.7 theo yêu cầu thay đổi số 11 (kết quả làm TSK-019 đến TSK-021), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.8 theo yêu cầu thay đổi số 12 (kết quả Pha 0), chủ sản phẩm duyệt ngày 30/11/2026; bản 0.9 theo yêu cầu thay đổi số 13 (kết quả Pha 1), chủ sản phẩm duyệt ngày 01/12/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.vi.md) bản 0.7 |
 | SRS nguồn | [SRS-00](../SRS/SRS-00-loi-va-nen-tang-web.vi.md), đã ký 28/11/2026 |
@@ -32,6 +32,7 @@ version: "0.8"
 | 0.5 | 29/11/2026 | Mục 3.2 (`User`); mục 5.5; mục 5.15; mục 6 (`completeSetup`, `exchangeToken`, mã lỗi của `updateProject`, `saveGateConfig`, `addUser`, `assignRoles`); sơ đồ UC-1.1 ở mục 7.1 | `User` thêm `email` không bắt buộc, `completeSetup` bỏ bắt buộc `email`; `exchangeToken` không cần phiên; tạo dự án không ghi dòng lưu vết, mã sai mẫu trả SYS-02, HEAD tách rời trả ERR-PRJ-04; ghi rõ bố cục `users.yaml`, lỗi lược đồ của `project.yaml`, `users.yaml`, chỉ ghi dòng `denied` cho thao tác thuộc NFR-15; thêm ERR-DOC-02 (409) cho 4 điểm cuối sửa cấu hình; `openapi.yaml` xếp mỗi mã lỗi vào đúng phản hồi HTTP | Yêu cầu thay đổi số 10: kết quả làm TSK-015 đến TSK-018 | 0.6 |
 | 0.6 | 29/11/2026 | Mục 3.2 (thêm `DoctorCheck`); mục 5.16; mục 6 (`runDoctor`) | Thêm thực thể `DoctorCheck` làm đầu ra của `runDoctor`; giao diện web nạp biến CSS và lớp toàn cục của Mantine bằng tệp CSS sinh sẵn từ `docs/UIUX/tokens.json`, `MantineProvider` chạy với `withCssVariables` và `withGlobalClasses` bằng false, không dùng thuộc tính kiểu theo khung nhìn | Yêu cầu thay đổi số 11: kết quả làm TSK-019 đến TSK-021; tiêu đề CSP `default-src 'self'` chặn thẻ `<style>` mà Mantine chèn | 0.7 |
 | 0.7 | 29/11/2026 | Mục 3.2 (`DocumentView`, `EvalRun`, `Section`); mục 5.1; mục 5.7; mục 5.9; mục 5.12; mục 5.16; mục 5.17; mục 6 (`saveConnection`, `testConnection`); sơ đồ UC-7.1 ở mục 7.7 | `DocumentView` thêm `source`, giao diện dựng Markdown; bộ nối Claude: thêm biến môi trường được truyền, kiểm tra kết nối trước khi ghi kho bí mật, mã lỗi và kết quả của hai điểm cuối kết nối, hướng dẫn đăng nhập thuê bao thay nút; `EvalRun` thêm `appVersion`, lược đồ bộ đề; template gói miền có hậu tố ngôn ngữ; sơ đồ vẽ trong khung riêng; `sdlc eval` bỏ trống bộ đề dùng bộ đề đi kèm | Yêu cầu thay đổi số 12: kết quả làm TSK-022 đến TSK-033 (Pha 0) | 0.8 |
+| 0.8 | 01/12/2026 | Mục 4.2 (bước 2); mục 4.3 (bước 2); mục 4.4; mục 4.7; cuối các mục 5.1, 5.2, 5.4, 5.6, 5.8, 5.9, 5.10, 5.12, 5.16; mục 8 | Câu chữ trạng thái theo sơ đồ (Chờ ký đòi lần nộp chưa đủ chữ ký; cổng không có vai trò ký không "đủ chữ ký"); cổng Mở lại coi như đã ký khi mở giai đoạn sau; phiên bản tài liệu và `draft`; bộ nhớ đệm của CMP-02; tăng phiên bản khi nộp, hiệu lực hồ sơ ký; trường mới của `AgentDefinition`, SSE, review; xuất bản; so bản dịch; CR và bộ đề; đường dẫn màn hình Pha 1; `CheckContext` và CHK-COR | Yêu cầu thay đổi số 13: kết quả làm TSK-034 đến TSK-089 (Pha 1), chủ sản phẩm duyệt ngày 01/12/2026 | 0.9 |
 
 ## 1. Phạm vi
 
@@ -803,7 +804,7 @@ Tên trạng thái trong sơ đồ viết không dấu vì giới hạn của c�
 `documentStatus(doc)` với `g` là cổng của tài liệu, xét theo thứ tự, lấy kết quả đầu tiên đúng:
 
 1. `doc` thuộc `Project.retiredDocs` (tài liệu bị thay thế hoặc dự án đóng): `Hết hiệu lực`.
-2. Có CR trong `openCrs(g)` mà danh sách tác động chứa `doc`, và `doc` chưa nằm trong một lần nộp đã đủ chữ ký sau thời điểm duyệt CR đó: nếu `sub(g)` chứa `doc`, đạt, có review, chưa bị trả lại và `sub(g).commit = contentCommit(g)` thì `Chờ ký`; ngược lại `Cần cập nhật`.
+2. Có CR trong `openCrs(g)` mà danh sách tác động chứa `doc`, và `doc` chưa nằm trong một lần nộp đã đủ chữ ký sau thời điểm duyệt CR đó: nếu `sub(g)` chứa `doc`, đạt, có review, chưa bị trả lại, chưa đủ chữ ký và `sub(g).commit = contentCommit(g)` thì `Chờ ký`; ngược lại `Cần cập nhật`.
 3. `sub(g)` là `null` hoặc không chứa `doc`: `Nháp`.
 4. `sub(g).commit ≠ contentCommit(g)` (tệp nguồn đổi sau lần nộp): `Nháp`.
 5. `sub(g).result = fail` hoặc `returned(g, sub(g))`: `Nháp`.
@@ -836,7 +837,7 @@ stateDiagram-v2
 1. `stageOpen(g)` sai (mục 4.7): `not_open` (Chưa mở).
 2. `s = sub(g)`. Nếu `s` khác `null`, `s.commit = contentCommit(g)`, `s.result = pass`, chưa bị trả lại:
    - `fullySigned(g, s)` và `openCrs(g)` rỗng: `signed` (Đã ký).
-   - có tệp review của `s`: `awaiting_sign` (Chờ ký).
+   - có tệp review của `s` và `fullySigned(g, s)` sai: `awaiting_sign` (Chờ ký). Lần nộp cũ đã đủ chữ ký của cổng vừa bị CR mở lại không làm cổng ra Chờ ký; cổng đi tiếp xuống bước 3 (Mở lại), đúng sơ đồ trạng thái.
 3. `openCrs(g)` không rỗng: `reopened` (Mở lại).
 4. `s` khác `null`, `s.commit = contentCommit(g)` và `s.result = fail`: `check_failed` (Máy kiểm không đạt).
 5. Còn lại: `drafting` (Đang soạn).
@@ -863,7 +864,7 @@ stateDiagram-v2
 
 Hồ sơ không bao giờ bị sửa hay xóa; hiệu lực là giá trị tính nên "đánh dấu hết hiệu lực" của tiêu chí chấp nhận 4 xảy ra ngay khi có commit làm đổi `contentCommit(g)`.
 
-`fullySigned(g, s)`: với mỗi vai trò ký `r` trong `GateConfig.signRoles` của cổng `g`, tồn tại hồ sơ trong `signoffs(g, s)` có `signRole = r` và `commit = s.commit` (BR-COR-26). Một người giữ hai vai trò ký tạo hai hồ sơ.
+`fullySigned(g, s)`: với mỗi vai trò ký `r` trong `GateConfig.signRoles` của cổng `g`, tồn tại hồ sơ trong `signoffs(g, s)` có `signRole = r` và `commit = s.commit` (BR-COR-26). Một người giữ hai vai trò ký tạo hai hồ sơ. Cổng không có vai trò ký nào (`signRoles` rỗng) thì `fullySigned` sai, để không có "đủ chữ ký" rỗng.
 
 `contentCommit` bỏ qua commit chỉ chạm `.sdlc/`. Commit tăng phiên bản lúc nộp (mục 3.7 của DDD tổng quan) chạm tệp nguồn, nên nó được tạo trước khi lấy `Submission.commit`; lần nộp và hồ sơ ký đều ghi commit sau khi tăng phiên bản.
 
@@ -927,7 +928,7 @@ Khác các đối tượng trên, `AgentRun.outcome` được lưu vì nó ghi l
 
 Điều kiện thêm khi nộp: nộp vào cổng 7 đòi `signedOrOptional(8)`, không thì ERR-S7-10 (BR-COR-25). Nộp vào cổng `g` bị từ chối với ERR-GAT-06 khi có cổng `x < g` thuộc chuỗi phía trước của `g` đang ở `reopened` (FR-CHG-06). Chuỗi phía trước của `g` là bao đóng của quan hệ "đứng ngay trước" trong bảng trên.
 
-Một cổng đã Đã ký không quay về Chưa mở khi cổng phía trước Mở lại; nó giữ trạng thái của mình và chỉ bị chặn nộp.
+Một cổng đã Đã ký không quay về Chưa mở khi cổng phía trước Mở lại; nó giữ trạng thái của mình và chỉ bị chặn nộp. Vì vậy khi xét mở giai đoạn sau, `signedOrOptional(x)` coi cổng `x` ở `reopened` như đã ký; nếu không, ERR-GAT-01 luôn đến trước và ERR-GAT-06 không bao giờ xảy ra.
 
 ## 5. Thiết kế từng thành phần
 
@@ -961,6 +962,9 @@ Giao diện công khai:
 
 Dựng HTML: `getDocumentView` trả nguyên văn tệp nguồn (`DocumentView.source`) cùng danh sách mục; giao diện dựng Markdown bằng `react-markdown` với `remark-gfm`, cùng bộ đọc với lõi, và không hiện HTML thô trong Markdown (chú thích chỉ thị bị bỏ khi hiển thị). Khối `mermaid` được trả nguyên văn để giao diện vẽ (mục 5.16; yêu cầu thay đổi số 12).
 
+Bổ sung theo yêu cầu thay đổi số 13 (Pha 1): phiên bản tài liệu. `bumpVersion` nhận `{docIds, kind, entry}`; liệt kê và so sánh phiên bản gộp vào `versions.ts` (`listVersions`, `diffVersions`, `diffSources`). Trường phiên bản nhận thêm giá trị `draft` cho bản đang soạn. Commit của phiên bản v là commit `gate.bump` đặt v; tệp chưa qua cổng thì commit cuối mang v.
+
+
 ### 5.2. CMP-02 Cổng git
 
 Thực hiện hợp đồng API-02 trong [integrations.yaml](api/integrations.yaml). Mỗi thao tác gọi `git` bằng `child_process.execFile` với danh sách tham số, không qua shell, với biến môi trường `GIT_TERMINAL_PROMPT=0`, `LC_ALL=C` và `-c core.quotepath=false -c core.autocrlf=false -c core.longpaths=true`. `checkRepo` khi tạo dự án và `worktree.add` ghi thêm `core.longpaths=true` vào cấu hình cục bộ của repo để lệnh git do tác tử code tự gọi cũng chạy được với đường dẫn dài (ADR-005, ADR-018). Thời gian chờ mỗi lệnh 30 giây.
@@ -980,6 +984,9 @@ Thực hiện hợp đồng API-02 trong [integrations.yaml](api/integrations.ya
 | `mergeTask` | `merge --no-ff --no-edit <nhánh>` trên nhánh chính; xung đột thì `merge --abort` và trả ERR-S5-04 |
 
 Ánh xạ lỗi: thư mục không tồn tại hoặc `rev-parse` thất bại là ERR-PRJ-02; lỗi quyền ghi hoặc đĩa đầy là ERR-PRJ-04; cây làm việc chính có thay đổi chưa commit ở tệp sắp ghi là ERR-DOC-02. Phiên bản git tối thiểu 2.40; thấp hơn thì SYS-07 lúc khởi động.
+
+Bổ sung theo yêu cầu thay đổi số 13 (Pha 1): bộ nhớ đệm cho NFR-09. HEAD đọc thẳng từ tệp ref (`packages/core/git/refs.ts`), không gọi lệnh git; danh sách tệp của một commit giữ trong bộ nhớ LRU; nội dung blob nhớ theo mã băm, chỉ nhớ blob tới 64 MB; `openRepoCached` dùng lại đối tượng kho theo đường dẫn. Khi bộ nhớ ấm, một lần mở trang không chạy lệnh git nào.
+
 
 ### 5.3. CMP-03 Chỉ mục và kiểm tra truy vết
 
@@ -1063,6 +1070,9 @@ Tỷ lệ qua cổng lần đầu `firstPassRate(scope)` theo BR-COR-23: `D` là
 
 Lệnh `sdlc gate <n>` gọi bước 4 trên commit đầu nhánh, in kết quả CHK loại Chặn và Thống kê, không ghi gì vào repo và không chạy review (FR-GAT-15).
 
+Bổ sung theo yêu cầu thay đổi số 13 (Pha 1): quy tắc tăng phiên bản khi nộp (bước 2). Phiên bản tăng khi phiên bản hiện tại bằng phiên bản của lần nộp đủ chữ ký gần nhất chứa tài liệu, hoặc của một lần nộp bị trả lại; nộp lần đầu và nộp lại sau CHK không đạt giữ nguyên phiên bản. `listSignoffs` trả mỗi hồ sơ kèm `validity` (valid, invalid, superseded). Điều kiện và mã lỗi của duyệt, trả lại theo `packages/core/gate/sign.ts`; lần nộp không đạt CHK Chặn không duyệt được (ERR-GAT-02).
+
+
 ### 5.5. CMP-05 Dự án và phân quyền
 
 `createProject`: mã sai mẫu `^[A-Z0-9-]{3,20}$`, tên hay mô tả sai độ dài, gói miền không có thì trả SYS-02 kèm tên trường; mã đã có trong sổ đăng ký thì ERR-PRJ-01; `checkRepo` (ERR-PRJ-02, ERR-PRJ-04; repo có HEAD không trỏ vào nhánh nào cũng trả ERR-PRJ-04 kèm lý do `detached HEAD`, vì `mainBranch` là nhánh đang chọn lúc tạo); repo đã có `.sdlc/project/project.yaml` với mã khác, hoặc đường dẫn đã có trong sổ đăng ký (ERR-PRJ-03); tạo cây thư mục ở mục 2.2 của DDD tổng quan với tệp `.gitkeep`, `project.yaml`, `users.yaml` (người tạo giữ mọi quyền và mọi vai trò ký), `counters.yaml` rỗng; một commit `project.create` (tác giả là người tạo, có dòng `Sdlc-Action: project.create`; không có dòng lưu vết vì tạo dự án không thuộc 7 thao tác của NFR-15); thêm `ProjectRef` vào `config.yaml`. Repo đã có `.sdlc` với cùng mã thì chỉ đăng ký lại, không ghi (dùng khi chuyển máy).
@@ -1118,6 +1128,9 @@ Xử lý luồng sự kiện trong lúc chạy:
 Kết thúc: tính lượng sử dụng và chi phí; ghi bản ghi `AgentRun` lần cuối, commit `agent.end`; `worktree.remove`; nhả khóa. `stopRun` gửi tín hiệu kết thúc cho tiến trình Claude Code, chờ 5 giây rồi buộc dừng. Trên Windows, `claude` cài bằng npm là lớp vỏ `claude.cmd` bọc tiến trình `claude.exe`, và tín hiệu gửi cho tiến trình con trực tiếp không tới `claude.exe` (phép thử TSK-003: phiên chạy tiếp 36,8 giây sau tín hiệu); vì vậy trên Windows `stopRun` dừng cả cây tiến trình bằng `taskkill /PID <pid> /T /F` (phép thử: thoát sau 1,5 giây); thay đổi chưa thành đơn vị bị bỏ cùng cây làm việc phụ, nên repo không còn tệp dở (tiêu chí chấp nhận 8). Các đơn vị đã commit được giữ.
 
 Chi phí theo BR-COR-22, tính bằng số nguyên trên đơn vị 10⁻⁶ của đơn vị tiền: `cost = (inputTokens × priceIn + outputTokens × priceOut) ÷ 1.000.000`, với đơn giá đọc từ `ClaudeConnection.prices` tại lúc kết thúc; làm tròn nửa lên tới 4 chữ số thập phân. Ví dụ theo SRS: `(120.000 × 3,00 + 30.000 × 15,00) ÷ 1.000.000 = 0,81`. Kết nối thuê bao: `cost` trống, `costNote = subscription`. Mô hình chưa có đơn giá: `cost` trống, `costNote = no_price`.
+
+Bổ sung theo yêu cầu thay đổi số 13 (Pha 1): `AgentDefinition` thêm `writeFiles` (tệp đơn vị được ghi), `keepOut` (tệp không được chạm), `finish` (bước kết thúc sau mọi đơn vị) và `beforeUnit` (kiểm trước khi ghi một đơn vị). Sự kiện tiến độ thêm `unitDone`. Khi máy chủ khởi động, bản ghi lần chạy còn `running` không có tiến trình được đóng với kết quả lỗi. SSE gửi gói giữ kết nối mỗi 15 giây và phát lại theo Last-Event-ID. Tác tử review ở `core/gate/review.ts`: `review.json` là mảng Flag; các trường `id`, `resolution`, `resolvedBy` do SDLC Studio gán nên bị bỏ qua nếu tác tử chép vào; nộp đạt thì tự chạy review.
+
 
 ### 5.7. CMP-07 Bộ nối Claude
 
@@ -1184,6 +1197,9 @@ Sơ đồ Mermaid được vẽ thành SVG và PNG qua CMP-19 (mở một trang 
 
 Trang đầu và chân trang của mọi bản xuất ghi: mã tài liệu, số phiên bản, trạng thái tính, ngôn ngữ, mã commit 12 ký tự, thời điểm xuất (FR-PUB-03). Tài liệu không ở Đã ký: mọi trang mang nhãn "Bản nháp" (tiếng Anh: "Draft") ở đầu trang, và tên tệp có hậu tố `-draft` (FR-PUB-04). Gói miền thiếu template cho loại tài liệu và định dạng: ERR-PUB-01. Tệp được ghi ra tệp tạm rồi đổi tên, nên không có tệp dở khi lỗi. Không có điểm cuối nào nhận tệp DOCX hoặc XLSX để nhập vào nguồn (FR-PUB-05).
 
+Bổ sung theo yêu cầu thay đổi số 13 (Pha 1): lệnh `sdlc diagram` vẽ sơ đồ từ dòng lệnh. Khung HTML dùng cú pháp con của Handlebars. Định dạng DOCX khai báo bằng `template.docx.json`. Bộ ghi XLSX tự dựng trên `fflate` thay `exceljs`, vì phụ thuộc của `exceljs` có giấy phép ngoài ADR-022. Bản xuất lưu ở thư mục `<thời điểm>-<6 hex>/`, tên tệp `<mã>-<phiên bản>.<ngôn ngữ>[-draft].<đuôi>`.
+
+
 ### 5.9. CMP-09 Song ngữ và gói miền
 
 `translationStatus(docId, language)`: với mỗi mục cấp 2 của bản gốc, so mã băm hiện tại với `sourceHashes[sectionId]` của bản dịch; trả `in_sync`, `stale` hoặc `missing`. `translateDocument` gọi `startRun` với tác tử `translate` cho các mục `stale` và `missing`; đơn vị commit là mục. Sau khi commit một mục dịch, bộ điều phối cập nhật `sourceHashes` của mục đó trong cùng commit. Tác tử dịch nhận bảng thuật ngữ làm tệp đầu vào bắt buộc và skill yêu cầu giữ nguyên mã, chỉ thị, khối sơ đồ.
@@ -1202,6 +1218,9 @@ packs/<tên>/
 
 Gói miền chỉ có dữ liệu; lõi không nạp mã từ gói miền. `pack.yaml` được kiểm theo lược đồ lúc khởi động; gói sai lược đồ không hiện trong danh sách.
 
+Bổ sung theo yêu cầu thay đổi số 13 (Pha 1): hai bản ngôn ngữ được so theo mục cấp 2, mỗi mục ở một trong hai trạng thái lệch `missing` (chưa có) hoặc `stale` (bản gốc đổi sau bản dịch). Gói miền được kiểm lược đồ khi nạp, sai trả ERR-TRC-01. Đối tượng của lần chạy dịch viết `<mã>@<ngôn ngữ>[#mục]`.
+
+
 ### 5.10. CMP-10 Quản lý thay đổi
 
 `previewImpact(changedCodes)`: mỗi mã phải tồn tại và còn hiệu lực (ERR-CHG-01). Lấy `closure(changedCodes)` của CMP-03. Mỗi mã trong bao đóng cho một `ImpactLine` gồm giai đoạn và cổng của tài liệu khai báo mã, tài liệu, mục, mã, `source = system`. Mã khai báo trong `.sdlc` (TSK, DEF, REL) cho dòng với `docId` là loại hồ sơ. Kết quả sắp theo giai đoạn, tài liệu, mã; trùng (tài liệu, mục, mã) thì gộp.
@@ -1211,6 +1230,9 @@ Gói miền chỉ có dữ liệu; lõi không nạp mã từ gói miền. `pack
 `approveCr`: người duyệt phải giữ vai trò ký của cổng chứa tài liệu khai báo ít nhất một mã bị thay đổi (ERR-GAT-05). `reopenedGates` là tập cổng của các dòng tác động còn hiệu lực mà cổng đang ở Đã ký. Ghi `decision`, commit `cr.approve`. Việc tài liệu chuyển Cần cập nhật và cổng chuyển Mở lại là hệ quả của mục 4, không có bước ghi riêng (FR-CHG-05). `rejectCr` đòi lý do 10 đến 2.000 ký tự (ERR-CHG-03).
 
 FR-CHG-07: khi lần nộp ký lại một tài liệu thuộc danh sách tác động, `Submission.crCodes` ghi mã CR, và dòng bảng ghi nhận thay đổi do `bumpVersion` thêm có mã CR ở cột lý do.
+
+Bổ sung theo yêu cầu thay đổi số 13 (Pha 1): trạng thái CR là giá trị tính; mã trong CR là tham chiếu, không là khai báo. Bước 4 của `crStatus` so theo lịch sử git kể từ commit `cr.approve`. `submitToGate` tự ghi các CR đang mở lại cổng vào lần nộp.
+
 
 ### 5.11. CMP-11 Báo cáo
 
@@ -1229,6 +1251,9 @@ Một bộ đề là một thư mục:
 ```
 
 `runEval(suitePath, stages)`: với mỗi dự án mẫu, chép `repo/` vào thư mục tạm; với mỗi giai đoạn chạy `runGate`; lỗi cài sẵn được tính là phát hiện khi có vi phạm trùng `check` và `docId` và dòng lệch không quá 2. Với mỗi CR mẫu: chạy `previewImpact` và tính theo BR-COR-24: `E` là số dòng đáp án có trong danh sách hệ thống, `F` là số dòng đáp án, tỷ lệ `truncate1(E, F)`, số dòng thừa là số dòng hệ thống không có trong đáp án. Ví dụ `truncate1(11, 12) = 91,6` và 2 dòng thừa. Phần cần tác tử (đánh giá chất lượng skill) chỉ chạy khi có kết nối Claude; không có thì giai đoạn đó ghi "bỏ qua phần tác tử" và lệnh vẫn kết thúc với mã thoát 0. `EvalRun` ghi phiên bản bản cài đặt (`appVersion`) và mã băm của thư mục skill (FR-EVL-03). `suite.yaml` có `schemaVersion`, `name`, `version`, `projects`; `expected.yaml` có `schemaVersion`, `project`, `description` và danh sách `seeded` (giai đoạn, loại vi phạm hoặc mã CHK, tài liệu, dòng, mã, ghi chú). Ở Pha 0 giai đoạn 0 (lõi) chấm lỗi truy vết; lỗi cài sẵn của giai đoạn 1 đến 8 chỉ được đếm và ghi chú (yêu cầu thay đổi số 12).
+
+Bổ sung theo yêu cầu thay đổi số 13 (Pha 1): `expected.yaml` của bộ đề có danh sách `crs` để chấm tác động CR. `startEvalRun` chạy đồng bộ và không đòi kết nối Claude khi bộ đề không có phần chấm bằng tác tử. Bộ đề đi kèm ở `evals/library/`.
+
 
 ### 5.13. CMP-13 Kho bí mật và cấu hình bản cài đặt
 
@@ -1253,6 +1278,9 @@ Soạn mục ở SCR-07 dùng ô văn bản Markdown với xem trước; không 
 Tiêu đề `Content-Security-Policy: default-src 'self'` (mục 7 của DDD tổng quan) chặn thẻ `<style>` mà `MantineProvider` chèn vào trang theo mặc định. Vì vậy biến CSS của chủ đề và lớp toàn cục của Mantine được sinh sẵn thành tệp CSS từ `docs/UIUX/tokens.json` bằng `tools/dev/tokens-to-theme.mjs` và nạp như tệp tĩnh; `MantineProvider` chạy với `withCssVariables` và `withGlobalClasses` bằng false; giao diện không dùng thuộc tính kiểu theo khung nhìn (responsive style props) của Mantine, vì thuộc tính đó cũng sinh thẻ `<style>`. CSP giữ nguyên (yêu cầu thay đổi số 11).
 
 Sơ đồ `mermaid` được vẽ trong một khung ẩn cùng nguồn `/mermaid-frame.html`, vì `mermaid` chèn thẻ `<style>` và thuộc tính `style` khi đo chữ. Riêng trang khung này nhận tiêu đề `Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'self'` và `X-Frame-Options: SAMEORIGIN`; trang chính giữ CSP của mục 7 DDD tổng quan. Khung tách thẻ `<style>` và thuộc tính `style` khỏi SVG trước khi gửi (CSS gửi riêng, thuộc tính `style` đổi thành `data-sdlc-style`), vì trình duyệt mới áp CSP của trang chính cho cả tài liệu dựng bằng `DOMParser`. SVG trả về trang chính được làm sạch (bỏ `script`, `foreignObject`, thuộc tính `on*`, liên kết ngoài), CSS của sơ đồ nạp qua CSSOM và kiểu nội dòng gán lại qua `style.cssText`. Danh sách tài liệu theo giai đoạn ở `/p/:projectId/stage/:n` là phần tài liệu của SCR-06; ô giai đoạn trên SCR-04 dẫn tới đó. `Modal` của Mantine chạy với `lockScroll` bằng false vì phần khóa cuộn cũng chèn thẻ `<style>` (yêu cầu thay đổi số 12).
+
+Bổ sung theo yêu cầu thay đổi số 13 (Pha 1): đường dẫn của các màn hình làm ở Pha 1: SCR-08 đến SCR-16, SCR-18, SCR-21 đến SCR-23 dưới `/p/:projectId/`; SCR-25 đến SCR-29 ở `/p/:projectId/stage/1/{idea,clarify,market,objectives,open-items}`; SCR-31 đến SCR-37 ở `/p/:projectId/stage/2/{brd-review,functions,spec,screens,api,diagrams,quality}`. Thanh điều hướng thêm hai nhóm "Tác tử và báo cáo" và "Giai đoạn".
+
 
 ### 5.17. CMP-17 Giao diện dòng lệnh
 
@@ -1923,6 +1951,9 @@ Mỗi dòng là một `CheckDefinition` trong `packages/core/gate/checks/`. Dữ
 | CHK-COR-09 | Chặn ở cổng 2, Gắn cờ ở cổng khác | Tách từ trong vùng khai báo của FR, BR, NFR; so với `vague-words.yaml` theo ngôn ngữ, không phân biệt hoa thường, theo ranh giới từ | CMP-09 |
 | CHK-COR-10 | Gắn cờ | So nội dung với cột "từ không dùng" của `glossary.yaml` | CMP-09 |
 | CHK-COR-11 | Thống kê | Đếm mục của `open-items.yaml` chưa có quyết định | CMP-04 |
+
+Bổ sung theo yêu cầu thay đổi số 13 (Pha 1): `CheckContext` thêm `languages` (mặc định vi, en; CHK-COR-06 dùng) và `layers` (loại mã của giai đoạn; CHK-COR-04 dùng). CHK-COR-05 lấy các mục cấp 2 của template làm mục bắt buộc. CHK-COR-07 nhận chuỗi chờ xác nhận tiếng Anh. `glossary.yaml` thêm `avoidEn` cho từ cần tránh ở bản tiếng Anh. Mã khai báo ở tài liệu chưa dịch được tra ở bản ngôn ngữ gốc khi CHK-COR-03 xét bản tiếng Anh.
+
 
 ## 9. Đối chiếu với tiêu chí chấp nhận của SRS-00
 

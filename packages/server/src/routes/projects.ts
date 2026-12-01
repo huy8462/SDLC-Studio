@@ -4,6 +4,7 @@
  * `listUsers`, `addUser`, `assignRoles`, `listAudit`. Mỗi điểm cuối gọi đúng một hàm của lõi.
  */
 import { listAudit, type AuditQuery } from '@sdlc-studio/core/audit';
+import { loadCrCodes } from '@sdlc-studio/core/change';
 import { ok, type Result } from '@sdlc-studio/core/kernel';
 import {
   addUser,
@@ -27,7 +28,7 @@ import { localUser, projectAndActor } from '../actor.js';
 import type { Outcome, RouteTable } from '../app.js';
 
 /** Bộ nạp mã của gói giai đoạn, như của `sdlc check`, để web và dòng lệnh cho cùng tỷ lệ phủ. */
-export const CODE_LOADERS = [loadTaskCodes];
+export const CODE_LOADERS = [loadTaskCodes, loadCrCodes];
 
 const body200 = <T>(r: Result<T>): Result<Outcome> => (r.ok ? ok({ body: r.value }) : r);
 const body201 = <T>(r: Result<T>): Result<Outcome> =>

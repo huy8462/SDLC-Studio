@@ -12,6 +12,27 @@ ERR-DOC-01: Could not change the document status
 ERR-DOC-02: The document has changed since you opened it
 ERR-DOC-03: The document is signed; an approved change request is required
 ERR-DOC-04: A reason for not applicable is required
+ERR-GAT-01: The stage is not open
+ERR-GAT-02: Some checks have not passed
+ERR-GAT-03: A reason for returning is required
+ERR-GAT-04: Some flags have no resolution
+ERR-GAT-05: You do not hold a signing role for this gate
+ERR-GAT-06: An earlier gate is reopened
+ERR-GAT-07: The document changed after submission
+ERR-PUB-01: There is no template for this format yet
+ERR-PUB-02: Publishing failed
+ERR-CHG-01: Select at least one valid code
+ERR-CHG-02: A reason is required
+ERR-CHG-03: A reason for rejecting is required
+ERR-S1-01: All four fields of the idea brief are required
+ERR-S1-02: Some clarifying questions are unanswered
+ERR-S1-03: The BRD is signed; a change request is required
+ERR-S1-04: The file is not valid
+ERR-S1-05: The market report review is not complete
+ERR-S2-01: The function list must be approved first
+ERR-S2-02: The numeric example lacks information to recompute
+ERR-S2-03: Some changes outside the allowed scope were discarded
+ERR-S2-04: The diagram could not be drawn
 ERR-TRC-01: Could not read the source file
 ERR-AIC-01: Claude connection not configured
 ERR-AIC-02: Could not authenticate with Claude

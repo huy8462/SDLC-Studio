@@ -5,7 +5,8 @@
  * chỉ thấy `••••` và 4 ký tự cuối), danh sách mô hình, đơn giá theo mô hình và đơn vị tiền. Máy chủ
  * kiểm tra kết nối trước khi lưu; nút "Kiểm tra" kiểm lại kết nối đã lưu. Với thuê bao, màn hình
  * chỉ hướng dẫn người dùng tự đăng nhập trong Claude Code: SDLC Studio không nhận và không lưu
- * thông tin đăng nhập. Phần chọn mô hình cho từng tác tử (trường 5, FR-AIC-04) thuộc Pha 1.
+ * thông tin đăng nhập. Trường 5 chọn mô hình cho từng tác tử (FR-AIC-04; TSK-056) nằm ở thẻ
+ * `AgentModelTable`, lưu vào dự án đang mở.
  */
 import {
   Button,
@@ -31,6 +32,7 @@ import {
   type ConnectionTestResult,
   type SaveConnectionBody,
 } from '../api/endpoints.js';
+import { AgentModelTable } from '../components/AgentModelTable.js';
 import { AppShell, PageHeader, Screen } from '../components/AppShell.js';
 import { DataState, dataStateOf, ErrorAlert } from '../components/DataState.js';
 import { Badge } from '../components/StatusBadge.js';
@@ -398,6 +400,7 @@ export function ClaudeConnection() {
           }
         />
         <DataState query={connection}>{(c) => <ConnectionFormView saved={c} />}</DataState>
+        {connection.data && projectId !== '' ? <AgentModelTable projectId={projectId} /> : null}
       </Screen>
     </AppShell>
   );

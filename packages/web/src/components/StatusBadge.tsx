@@ -6,8 +6,17 @@ import type { GateStatus } from '../api/endpoints.js';
 
 export type Tone = 'blue' | 'green' | 'red' | 'yellow' | 'violet' | 'gray';
 
-export function Badge({ tone, children }: { readonly tone: Tone; readonly children: ReactNode }) {
-  return <span className={`badge t-${tone}`}>{children}</span>;
+export function Badge({
+  tone,
+  plain = false,
+  children,
+}: {
+  readonly tone: Tone;
+  /** Không có chấm tròn phía trước (chú giải màu). */
+  readonly plain?: boolean;
+  readonly children: ReactNode;
+}) {
+  return <span className={`badge${plain ? ' plain' : ''} t-${tone}`}>{children}</span>;
 }
 
 /** Màu của trạng thái cổng (mục 4.3 của DDD-00), như ô giai đoạn của prototype SCR-02, SCR-04. */

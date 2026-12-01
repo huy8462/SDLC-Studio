@@ -5,14 +5,14 @@ type: SRS
 stage: 2
 title: "SRS-05. Giai đoạn 5: lập trình"
 language: vi
-version: "0.4"
+version: "0.5"
 ---
 # SRS-05. Giai đoạn 5: lập trình
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-05 |
-| Phiên bản | 0.4 |
+| Phiên bản | 0.5 |
 | Trạng thái | Bản 0.1 đã ký ngày 28/11/2026. Bản 0.2 bổ sung kế hoạch triển khai chi tiết theo yêu cầu thay đổi số 3, chủ sản phẩm đã ký phần thay đổi ngày 29/11/2026; bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.vi.md) bản 0.4; [SRS-00](SRS-00-loi-va-nen-tang-web.vi.md) bản 0.1 |
@@ -28,6 +28,7 @@ version: "0.4"
 | 0.1 | 29/11/2026 | Mục 1 đến 13 | Yêu cầu thay đổi số 3: kế hoạch công việc của đợt thành kế hoạch triển khai chi tiết. Thêm FR-S5-18 đến FR-S5-23, UC-15.5, BR-S5-25 đến BR-S5-27, ERR-S5-08 đến ERR-S5-10, đặc tả CHK-S5-13 và CHK-S5-14, tiêu chí chấp nhận 8 đến 10, Open item 58. Sửa: tên và FR của UC-15.1; điều kiện trước, luồng 4, 5 và luồng ngoại lệ của UC-15.2; SCR-53, SCR-54 và bảng trường; đầu vào của API-08; dữ liệu mục 6; thống kê của CHK-S5-12. FR-S5-01 đến FR-S5-17 giữ nguyên nội dung | BRD-05 bản 1.1 | 0.2 |
 | 0.2 | 29/11/2026 | Mục 7.2 (SCR-53), mục 13 | Thêm trường "FR của đợt" vào bảng trường của SCR-53; đóng Open item 48 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.3 |
 | 0.3 | 29/11/2026 | FR-S5-01, FR-S5-06 đến 10, FR-S5-15, FR-S5-17, FR-S5-19, FR-S5-20 | FR dẫn tới BR-S5-01 đến 06, BR-S5-09, BR-S5-21 đến 24, BR-S5-27, API-09 | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.4 |
+| 0.4 | 30/11/2026 | BR-S5-21 đến 27 | Thêm nhãn Phạm vi; nội dung quy tắc giữ nguyên | Yêu cầu thay đổi số 13: kết quả TSK-089, chạy cổng 1, 2 trên tài liệu của chính SDLC Studio | 0.5 |
 
 Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Các chức năng dùng chung theo SRS-00. Mã FR-S5-01 đến FR-S5-14 ứng lần lượt với BRQ-S5-11 đến BRQ-S5-24. FR-S5-18 đến FR-S5-23 thuộc bản 0.2, ứng với BRQ-S5-25 đến BRQ-S5-29, chủ sản phẩm đã ký ngày 29/11/2026.
 
@@ -168,13 +169,13 @@ BR-S5-01 đến BR-S5-09 giữ nguyên mã và nội dung ở mục 6 của BRD-
 <!-- sdlc:table declares=BR -->
 | Mã | Quy tắc | Điều kiện, cách xử lý | Kết quả, ghi chú |
 |---|---|---|---|
-| BR-S5-21 | Commit được miễn ghi mã | Làm rõ NGOẠI LỆ của BR-S5-01: commit chỉ đổi tệp trong `docs` và `.sdlc` được miễn. KHI một commit đổi cả tệp trong hai thư mục đó và tệp ngoài hai thư mục đó THÌ không được miễn | Áp dụng cho CHK-S5-01 |
-| BR-S5-22 | Thứ tự phụ thuộc | KHI một TSK có TSK phụ thuộc chưa ở Đã nhận THÌ không giao được TSK đó (ERR-S5-02). KHI khai báo phụ thuộc tạo thành vòng THÌ kế hoạch không duyệt được | |
-| BR-S5-23 | Điều kiện nhận TSK | KHI một kiểm tra loại Chặn của TSK không đạt hoặc không chạy được THÌ lập trình viên không nhận được TSK (ERR-S5-06). Kiểm tra loại Chặn của TSK: build, unit test, quy chuẩn mã, hợp đồng API, migration, quét bảo mật, quét bí mật, quy ước commit, và test ghi mã DEF đối với TSK sửa lỗi | Điểm gắn cờ của review không chặn việc nhận |
-| BR-S5-24 | Ngưỡng phát hiện bảo mật | KHI công cụ quét xếp một phát hiện vào mức được cấu hình là "cao" hoặc mức cao hơn trong thang của công cụ THÌ CHK-S5-07 không đạt | Mức "cao" của từng công cụ khai báo trên SCR-56 (Open item 37) |
-| BR-S5-25 | Lớp của TSK | Mỗi TSK thuộc đúng một lớp: cơ sở dữ liệu (thực thể, migration), backend (quy tắc nghiệp vụ), API (điểm cuối), frontend (màn hình), tích hợp (API-nn với hệ thống ngoài), khác (cấu hình, công cụ, khung mã). KHI một TSK không khai báo lớp THÌ kế hoạch không duyệt được (ERR-S5-08) | Thứ tự xây mặc định: cơ sở dữ liệu, backend, API, frontend, tích hợp. Thứ tự giao việc thực tế theo TSK phụ thuộc (BR-S5-22) |
-| BR-S5-26 | Cách tính phủ thiết kế | Tập mục thiết kế của đợt gồm mọi thực thể dữ liệu, điểm cuối API, SCR và API-nn mà các FR của đợt liên kết tới trong SRS và DDD. Một mục được phủ KHI có ít nhất một TSK không ở Không áp dụng của kế hoạch khai báo mục đó, HOẶC một TSK ở Đã nhận của đợt trước đã khai báo mục đó, HOẶC mục được ghi "để lại" kèm lý do từ 10 ký tự. Tỷ lệ phủ = số mục được phủ ÷ tổng số mục × 100, làm tròn 1 chữ số thập phân. KHI tỷ lệ phủ nhỏ hơn 100,0 % THÌ kế hoạch không duyệt được | Ví dụ: đợt có 4 thực thể, 9 điểm cuối, 3 SCR, 1 API-nn, tổng 17 mục; 15 mục có TSK, 1 mục để lại, 1 mục chưa phủ. Tỷ lệ phủ = 16 ÷ 17 × 100 = 94,1 %: không duyệt được. Ở cổng 5, CHK-S5-13 tính lại với TSK ở Đã nhận |
-| BR-S5-27 | Cảnh báo cỡ TSK | KHI một TSK có hơn 10 bước thực hiện hoặc hơn 15 tệp dự kiến THÌ SCR-53 hiển thị cảnh báo "nên tách" ở dòng TSK đó; cảnh báo không chặn việc duyệt (chờ xác nhận, Open item 58) | Ví dụ: TSK có 11 bước và 6 tệp: có cảnh báo. TSK có 10 bước và 15 tệp: không có cảnh báo |
+| BR-S5-21 | Commit được miễn ghi mã | Phạm vi: CHK-S5 về quy ước commit; làm rõ NGOẠI LỆ của BR-S5-01: commit chỉ đổi tệp trong `docs` và `.sdlc` được miễn. KHI một commit đổi cả tệp trong hai thư mục đó và tệp ngoài hai thư mục đó THÌ không được miễn | Áp dụng cho CHK-S5-01 |
+| BR-S5-22 | Thứ tự phụ thuộc | Phạm vi: kế hoạch TSK của giai đoạn 5. KHI một TSK có TSK phụ thuộc chưa ở Đã nhận THÌ không giao được TSK đó (ERR-S5-02). KHI khai báo phụ thuộc tạo thành vòng THÌ kế hoạch không duyệt được | |
+| BR-S5-23 | Điều kiện nhận TSK | Phạm vi: mọi TSK của đợt. KHI một kiểm tra loại Chặn của TSK không đạt hoặc không chạy được THÌ lập trình viên không nhận được TSK (ERR-S5-06). Kiểm tra loại Chặn của TSK: build, unit test, quy chuẩn mã, hợp đồng API, migration, quét bảo mật, quét bí mật, quy ước commit, và test ghi mã DEF đối với TSK sửa lỗi | Điểm gắn cờ của review không chặn việc nhận |
+| BR-S5-24 | Ngưỡng phát hiện bảo mật | Phạm vi: CHK-S5-07. KHI công cụ quét xếp một phát hiện vào mức được cấu hình là "cao" hoặc mức cao hơn trong thang của công cụ THÌ CHK-S5-07 không đạt | Mức "cao" của từng công cụ khai báo trên SCR-56 (Open item 37) |
+| BR-S5-25 | Lớp của TSK | Phạm vi: mọi TSK của kế hoạch. Mỗi TSK thuộc đúng một lớp: cơ sở dữ liệu (thực thể, migration), backend (quy tắc nghiệp vụ), API (điểm cuối), frontend (màn hình), tích hợp (API-nn với hệ thống ngoài), khác (cấu hình, công cụ, khung mã). KHI một TSK không khai báo lớp THÌ kế hoạch không duyệt được (ERR-S5-08) | Thứ tự xây mặc định: cơ sở dữ liệu, backend, API, frontend, tích hợp. Thứ tự giao việc thực tế theo TSK phụ thuộc (BR-S5-22) |
+| BR-S5-26 | Cách tính phủ thiết kế | Phạm vi: kế hoạch TSK của một đợt. Tập mục thiết kế của đợt gồm mọi thực thể dữ liệu, điểm cuối API, SCR và API-nn mà các FR của đợt liên kết tới trong SRS và DDD. Một mục được phủ KHI có ít nhất một TSK không ở Không áp dụng của kế hoạch khai báo mục đó, HOẶC một TSK ở Đã nhận của đợt trước đã khai báo mục đó, HOẶC mục được ghi "để lại" kèm lý do từ 10 ký tự. Tỷ lệ phủ = số mục được phủ ÷ tổng số mục × 100, làm tròn 1 chữ số thập phân. KHI tỷ lệ phủ nhỏ hơn 100,0 % THÌ kế hoạch không duyệt được | Ví dụ: đợt có 4 thực thể, 9 điểm cuối, 3 SCR, 1 API-nn, tổng 17 mục; 15 mục có TSK, 1 mục để lại, 1 mục chưa phủ. Tỷ lệ phủ = 16 ÷ 17 × 100 = 94,1 %: không duyệt được. Ở cổng 5, CHK-S5-13 tính lại với TSK ở Đã nhận |
+| BR-S5-27 | Cảnh báo cỡ TSK | Phạm vi: kế hoạch TSK trên SCR-53. KHI một TSK có hơn 10 bước thực hiện hoặc hơn 15 tệp dự kiến THÌ SCR-53 hiển thị cảnh báo "nên tách" ở dòng TSK đó; cảnh báo không chặn việc duyệt (chờ xác nhận, Open item 58) | Ví dụ: TSK có 11 bước và 6 tệp: có cảnh báo. TSK có 10 bước và 15 tệp: không có cảnh báo |
 
 ## 6. Dữ liệu
 

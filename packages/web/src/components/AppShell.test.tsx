@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { RESOURCES } from '../i18n.js';
@@ -29,7 +29,10 @@ const shellStrings = (lang: 'vi' | 'en') => {
 
 describe('khung trang', () => {
   it('đổi ngôn ngữ đổi toàn bộ chuỗi của khung trang', async () => {
-    renderScreen(<Shell />, { path: '/p/SDLC-STUDIO' });
+    const r = renderScreen(<Shell />, {
+      path: '/p/SDLC-STUDIO',
+      handlers: { 'PUT /settings/ui-language': { status: 204 } },
+    });
     const vi = shellStrings('vi');
     const en = shellStrings('en');
     const text = () => document.body.textContent ?? '';
@@ -44,6 +47,10 @@ describe('khung trang', () => {
     for (const s of vi.slice(1)) expect(text()).not.toContain(s);
     expect(document.documentElement.lang).toBe('en');
     expect(localStorage.getItem('sdlc.uiLanguage')).toBe('en');
+    // Có người dùng cục bộ thì lựa chọn được lưu vào cấu hình (FR-PUB-09).
+    await waitFor(() =>
+      expect(r.server.calls.find((c) => c.method === 'PUT')?.body).toEqual({ uiLanguage: 'en' }),
+    );
     localStorage.clear();
   });
 
@@ -54,14 +61,34 @@ describe('khung trang', () => {
     expect(main?.getAttribute('data-state')).toBe('default');
   });
 
-  it('thanh điều hướng của dự án trỏ tới SCR-04, SCR-05, SCR-19, SCR-20', () => {
+  it('thanh điều hướng của dự án trỏ tới SCR-04, SCR-09, SCR-25 đến SCR-29, SCR-31 đến SCR-37, SCR-13, SCR-14, SCR-22, SCR-18, SCR-05, SCR-19, SCR-20, SCR-21', () => {
     renderScreen(<Shell />, { path: '/p/SDLC-STUDIO' });
     const hrefs = [...document.querySelectorAll('nav a')].map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual([
       '/p/SDLC-STUDIO',
+      '/p/SDLC-STUDIO/cr',
+      '/p/SDLC-STUDIO/export',
+      '/p/SDLC-STUDIO/stage/1/idea',
+      '/p/SDLC-STUDIO/stage/1/clarify',
+      '/p/SDLC-STUDIO/stage/1/market',
+      '/p/SDLC-STUDIO/stage/1/objectives',
+      '/p/SDLC-STUDIO/stage/1/open-items',
+      '/p/SDLC-STUDIO/stage/2/brd-review',
+      '/p/SDLC-STUDIO/stage/2/functions',
+      '/p/SDLC-STUDIO/stage/2/spec',
+      '/p/SDLC-STUDIO/stage/2/screens',
+      '/p/SDLC-STUDIO/stage/2/api',
+      '/p/SDLC-STUDIO/stage/2/diagrams',
+      '/p/SDLC-STUDIO/stage/2/quality',
+      '/p/SDLC-STUDIO/trace/matrix',
+      '/p/SDLC-STUDIO/trace/codes',
+      '/p/SDLC-STUDIO/runs',
+      '/p/SDLC-STUDIO/reports/gates',
+      '/evals',
       '/p/SDLC-STUDIO/settings',
       '/p/SDLC-STUDIO/settings/users',
       '/p/SDLC-STUDIO/settings/claude',
+      '/p/SDLC-STUDIO/settings/pack',
     ]);
   });
 });

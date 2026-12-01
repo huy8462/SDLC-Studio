@@ -5,7 +5,10 @@ Skill của các tác tử giai đoạn 2 (phân tích nghiệp vụ, SRS), theo
 
 | Thư mục | Tác tử | Việc |
 |---|---|---|
+| `brd-review/` | `brd-review` | Đánh giá bộ BRD đã ký: thiếu thông tin, mâu thuẫn, câu hỏi (FR-S2-01) |
+| `scope/` | `scope` | Phạm vi theo pha và danh sách chức năng để duyệt (FR-S2-03) |
 | `compose/` | `compose` | Soạn từng mục SRS theo template của gói miền |
+| `rewrite/` | `rewrite` | Viết lại một mục trong phạm vi của BR-S2-22 (FR-S2-12) |
 | `review/` | `review` | Rà soát SRS khi nộp cổng 2, gắn cờ CHK-S2-09, CHK-S2-10 |
 
 ## Nguồn

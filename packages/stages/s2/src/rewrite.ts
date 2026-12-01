@@ -1,0 +1,130 @@
+/**
+ * Phạm vi được sửa khi viết lại một mục (mục 5.4 của DDD-02; FR-S2-12, BR-S2-22; TSK-084).
+ *
+ * Tập mục được phép sửa = mục được chọn, cộng mọi mục (trong mọi tệp SRS) có ít nhất một tham chiếu
+ * tới một mã khai báo trong mục được chọn. Sau phiên, so từng mục cấp 2 của từng tệp đã đổi: mục
+ * ngoài tập có nội dung khác trước thì cả đơn vị bị loại (ERR-S2-03). Mục cấp 2 chứa một mục con được
+ * phép thì phần ngoài mục con đó phải giữ nguyên. Mã đã khai báo trong mục được chọn không được mất.
+ */
+import type { DocumentFile, Section } from '@sdlc-studio/core/docstore';
+import { err, ok, type Result } from '@sdlc-studio/core/kernel';
+
+/** Mục được chọn: `<mã tài liệu>#<mục>`, giá trị `target` của lần chạy. */
+export function rewriteTarget(docId: string, sectionId: string): string {
+  return `${docId}#${sectionId}`;
+}
+
+export function parseRewriteTarget(
+  target: string | undefined,
+): { docId: string; sectionId: string } | undefined {
+  const i = (target ?? '').indexOf('#');
+  if (target === undefined || i <= 0 || i === target.length - 1) return undefined;
+  return { docId: target.slice(0, i), sectionId: target.slice(i + 1) };
+}
+
+/** Mục `s` nằm trong (hoặc là) mục `root`, theo khoảng dòng (khóa mục đánh số không lồng nhau). */
+const inside = (s: Section, root: Section) =>
+  root.lineStart <= s.lineStart && s.lineEnd <= root.lineEnd;
+
+/** Tập mục được phép sửa theo đường dẫn tệp, và mã khai báo trong mục được chọn. */
+export interface RewriteScope {
+  readonly path: string;
+  readonly sectionId: string;
+  readonly allowed: ReadonlyMap<string, ReadonlySet<string>>;
+  readonly codes: readonly string[];
+}
+
+/**
+ * Tập mục được phép của BR-S2-22 trên các tệp SRS `files` (bản gốc và bản dịch). Không có tài liệu
+ * hay mục được chọn thì SYS-03.
+ */
+export function rewriteScope(
+  files: readonly DocumentFile[],
+  docId: string,
+  sectionId: string,
+): Result<RewriteScope> {
+  const doc = files.find((f) => f.meta.id === docId);
+  const root = doc?.parsed.sections.find((s) => s.id === sectionId);
+  if (!doc || !root) return err('SYS-03', { docId, sectionId });
+  const codes = [
+    ...new Set(
+      doc.parsed.declarations
+        .filter((d) => root.lineStart <= d.line && d.line <= root.lineEnd)
+        .map((d) => d.code),
+    ),
+  ];
+  const set = new Set(codes);
+  const allowed = new Map<string, Set<string>>([[doc.path, new Set([sectionId])]]);
+  for (const f of files) {
+    for (const r of f.parsed.references) {
+      if (!set.has(r.code)) continue;
+      const s = allowed.get(f.path) ?? new Set<string>();
+      s.add(r.sectionId);
+      allowed.set(f.path, s);
+    }
+  }
+  return ok({ path: doc.path, sectionId, allowed, codes });
+}
+
+/** Mục cấp 2 `s` nằm trong một mục được phép. */
+const isAllowed = (s: Section, all: readonly Section[], allowed: ReadonlySet<string>) =>
+  all.some((a) => allowed.has(a.id) && inside(s, a));
+
+/** Văn bản của mục `s`, bỏ các dòng thuộc mục con được phép. */
+function ownText(
+  lines: readonly string[],
+  s: Section,
+  all: readonly Section[],
+  allowed: ReadonlySet<string>,
+) {
+  const skip = all.filter((c) => c.id !== s.id && allowed.has(c.id) && inside(c, s));
+  const out: string[] = [];
+  for (let l = s.lineStart; l <= s.lineEnd; l += 1) {
+    if (skip.some((c) => c.lineStart <= l && l <= c.lineEnd)) continue;
+    out.push(lines[l - 1] ?? '');
+  }
+  return out.join('\n');
+}
+
+/** Phần trước mục cấp 2 đầu tiên (phần đầu YAML, tiêu đề tài liệu). */
+function preamble(lines: readonly string[], sections: readonly Section[]): string {
+  const first = sections
+    .filter((s) => s.level === 2)
+    .reduce((m, s) => Math.min(m, s.lineStart), lines.length + 1);
+  return lines.slice(0, first - 1).join('\n');
+}
+
+export interface ParsedText {
+  readonly text: string;
+  readonly sections: readonly Section[];
+}
+
+/**
+ * Mục cấp 2 (theo khóa) của một tệp đã đổi nằm ngoài tập được phép mà nội dung khác trước. Phần
+ * trước mục cấp 2 đầu tiên đổi thì ghi `(đầu tài liệu)`.
+ */
+export function sectionsOutOfScope(
+  base: ParsedText,
+  next: ParsedText,
+  allowed: ReadonlySet<string>,
+): string[] {
+  const bl = base.text.split('\n');
+  const nl = next.text.split('\n');
+  const out: string[] = [];
+  if (preamble(bl, base.sections) !== preamble(nl, next.sections)) out.push('(đầu tài liệu)');
+  const top = (ss: readonly Section[]) => ss.filter((s) => s.level === 2);
+  const ids = [...new Set([...top(base.sections), ...top(next.sections)].map((s) => s.id))];
+  for (const id of ids) {
+    const b = base.sections.find((s) => s.id === id);
+    const n = next.sections.find((s) => s.id === id);
+    if ((b && isAllowed(b, base.sections, allowed)) || (n && isAllowed(n, next.sections, allowed)))
+      continue;
+    if (!b || !n) {
+      out.push(id);
+      continue;
+    }
+    if (ownText(bl, b, base.sections, allowed) !== ownText(nl, n, next.sections, allowed))
+      out.push(id);
+  }
+  return out;
+}

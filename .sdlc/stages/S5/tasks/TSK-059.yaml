@@ -15,8 +15,18 @@ designRefs:
 - ExportFile
 dependsOn:
 - TSK-043
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Mô hình trung gian `PubDoc` từ cây Markdown; bộ sinh HTML một tệp, CSS nhúng, sơ đồ SVG; trang đầu và chân trang theo FR-PUB-03; nhãn Bản nháp; ghi tệp tạm rồi đổi tên
+  files:
+  - packages/core/publish/model.ts
+  - packages/core/publish/html.ts
+  - packages/core/publish/html.test.ts
+  - packages/core/publish/index.ts
+  - packages/core/package.json
+  brCodes: []
+  verify: Tài liệu Đã ký không có nhãn; chưa ký có nhãn ở mọi trang
+doneCriteria: HTML của SRS-00 có trang đầu đủ 6 thông tin, nhãn Bản nháp khi chưa ký, tên tệp `-draft`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

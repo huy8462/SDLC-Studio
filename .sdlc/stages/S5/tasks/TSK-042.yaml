@@ -11,8 +11,24 @@ defCodes: []
 designRefs: []
 dependsOn:
 - TSK-041
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: '`CheckDefinition`, `CheckContext`, sổ đăng ký CHK (lõi, gói giai đoạn, gói miền) và `runGate(snap, gate)`; dựng `Snapshot` của cổng gồm chỉ mục, tệp `_data`, hồ sơ `.sdlc`'
+  files:
+  - packages/core/gate/checks/registry.ts
+  - packages/core/gate/run.ts
+  - packages/core/gate/snapshot.ts
+  - packages/core/gate/run.test.ts
+  brCodes: []
+  verify: CHK ném ngoại lệ thành vi phạm "CHK không chạy được"; vi phạm sắp theo check, docId, line, code
+- order: 2
+  action: 'Bước thu thập dữ liệu ngoài: CHK có `needs` đọc tệp kết quả gắn commit nội dung trong `.sdlc/stages`; thiếu thì vi phạm "chưa có kết quả đo cho commit này"'
+  files:
+  - packages/core/gate/collect.ts
+  - packages/core/gate/collect.test.ts
+  brCodes: []
+  verify: Kết quả đo của commit cũ không được dùng cho commit nội dung mới
+doneCriteria: Sổ đăng ký CHK chạy theo thứ tự mã, bắt ngoại lệ thành vi phạm Chặn, đầu ra giống từng byte hai lần chạy. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

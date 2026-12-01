@@ -20,8 +20,25 @@ designRefs:
 - GateState
 - StageWorkspace
 dependsOn: []
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Kiểu và lược đồ `Submission`, `SubmittedDoc`, `CheckResult`, `Review`, `Flag`, `Signoff`, `ReturnRecord`, `GateState`, `StageWorkspace`; đường dẫn tệp trong `.sdlc/gates`, `.sdlc/signoffs`
+  files:
+  - packages/core/gate/model.ts
+  - packages/core/gate/schema.ts
+  - packages/core/gate/schema.test.ts
+  brCodes: []
+  verify: Mọi thuộc tính trùng `components.schemas` của openapi.yaml
+- order: 2
+  action: Hàm đọc hồ sơ cổng tại một commit (lần nộp, review, cách xử lý, trả lại, hồ sơ ký) và hàm ghi chỉ thêm tệp mới, không sửa, không xóa
+  files:
+  - packages/core/gate/store.ts
+  - packages/core/gate/store.test.ts
+  - packages/core/gate/index.ts
+  - packages/core/package.json
+  brCodes: []
+  verify: Ghi đè một hồ sơ đã có trả lỗi lập trình; đọc lại đúng từng byte
+doneCriteria: Kiểu, lược đồ và hàm đọc ghi của hồ sơ cổng khớp `openapi.yaml`; test so lược đồ đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

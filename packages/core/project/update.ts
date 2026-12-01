@@ -6,6 +6,7 @@
  * vết (yêu cầu thay đổi số 9). Mã dự án, đường dẫn repo và gói miền không sửa được (FR-PRJ-09).
  */
 import { audit } from '../audit/index.js';
+import { gateStates, readGateInputs, type GateState } from '../gate/index.js';
 import { headCommit, openRepo } from '../git/index.js';
 import { readInstallConfig } from '../install/index.js';
 import { err, ok, type Result } from '../kernel/index.js';
@@ -15,6 +16,7 @@ import {
   GATE_COUNT,
   RISK_LEVELS,
   type Actor,
+  type AgentModelConfig,
   type GateConfig,
   type Project,
   type ProjectParams,
@@ -24,8 +26,20 @@ import {
 import { readProject, readUsers, saveProjectFiles } from './store.js';
 import { validateProject } from './schema.js';
 
-/** Trạng thái cổng ở Pha 0: chưa có bộ máy cổng (CMP-04, Pha 1), mọi cổng ở Chưa mở. */
-export const PHASE0_GATE_STATUS = 'not_open';
+/**
+ * Giai đoạn đang làm: giai đoạn có số nhỏ nhất mà cổng đã mở và chưa Đã ký; mọi cổng đã ký thì
+ * giai đoạn 8.
+ */
+export function activeStageOf(states: readonly GateState[]): {
+  activeStage: number;
+  gateStatus: GateState['status'];
+} {
+  const s =
+    states.find((x) => x.status !== 'signed' && x.status !== 'not_open') ??
+    states.find((x) => x.status !== 'signed') ??
+    states.at(-1);
+  return { activeStage: s?.gate ?? 1, gateStatus: s?.status ?? 'not_open' };
+}
 
 /**
  * Danh sách dự án mà người dùng có quyền (FR-PRJ-04): dự án trong sổ đăng ký mà người dùng có ít
@@ -46,12 +60,13 @@ export async function listProjects(
     if (!project.ok || !users.ok) continue;
     const role = users.value.value.roles.find((r) => r.userId === userId);
     if (role === undefined || role.permissions.length === 0) continue;
+    const inputs = await readGateInputs(repo.value, 'HEAD', project.value.value);
+    if (!inputs.ok) continue;
+    const states = gateStates(inputs.value);
     out.push({
       code: project.value.value.code,
       name: project.value.value.name,
-      // Giai đoạn có số nhỏ nhất mà cổng chưa Đã ký; ở Pha 0 mọi cổng Chưa mở.
-      activeStage: 1,
-      gateStatus: PHASE0_GATE_STATUS,
+      ...activeStageOf(states),
     });
   }
   return ok(out);
@@ -210,5 +225,49 @@ export async function saveGateConfig(
     ['gates'],
     'project.gateConfig',
     `Sửa vai trò ký của các cổng, dự án ${current.code}`,
+  );
+}
+
+/**
+ * Chọn mô hình cho từng loại tác tử (`saveAgentModels`; FR-AIC-04). Mỗi mô hình phải thuộc
+ * `ClaudeConnection.models` (`models`), nếu không: ERR-AIC-04. Một cặp (giai đoạn, loại tác tử)
+ * chỉ có một dòng (SYS-02).
+ */
+export async function saveAgentModels(
+  ctx: ProjectContext,
+  opened: OpenedProject,
+  actor: Actor,
+  agentModels: readonly AgentModelConfig[],
+  models: readonly string[],
+): Promise<Result<Project>> {
+  const allowed = authorizeAndLog(
+    { repo: opened.repo, ...(ctx.buffer ? { buffer: ctx.buffer } : {}), clock: ctx.clock },
+    actor,
+    'project.update',
+    'agentModels',
+  );
+  if (!allowed.ok) return allowed;
+  const cleaned = [...agentModels]
+    .map((m) => ({ stage: m.stage, agentType: m.agentType.trim(), model: m.model.trim() }))
+    .sort((a, b) => a.stage - b.stage || (a.agentType < b.agentType ? -1 : 1));
+  const keys = cleaned.map((m) => `${m.stage}:${m.agentType}`);
+  if (new Set(keys).size !== keys.length) return err('SYS-02', { field: 'agentModels' });
+  const outside = cleaned.find((m) => !models.includes(m.model));
+  if (outside !== undefined) return err('ERR-AIC-04', { model: outside.model });
+  const current = opened.project.value;
+  const next: Project = { ...current, agentModels: cleaned };
+  const valid = validateProject(next);
+  if (!valid.ok) {
+    return err('SYS-02', { field: String(valid.error.params['path'] ?? 'agentModels') });
+  }
+  if (same(current.agentModels ?? [], cleaned)) return ok(current);
+  return saveProject(
+    ctx,
+    opened,
+    actor,
+    next,
+    ['agentModels'],
+    'project.update',
+    `Chọn mô hình cho tác tử, dự án ${current.code}`,
   );
 }

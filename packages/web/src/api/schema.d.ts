@@ -2938,6 +2938,14 @@ export interface components {
             /** @description Ghi chú của người ký Ràng buộc: Tối đa 2.000 ký tự */
             note?: string;
         };
+        /** Hồ sơ ký kèm hiệu lực */
+        SignoffView: components["schemas"]["Signoff"] & {
+            /**
+             * @description Hiệu lực tính trên đầu nhánh (mục 4.4 của DDD-00; FR-GAT-14, FR-GAT-16)
+             * @enum {string}
+             */
+            validity: "valid" | "invalid" | "superseded";
+        };
         /** Bản ghi trả lại */
         ReturnRecord: {
             /** @description Cổng */
@@ -3195,6 +3203,27 @@ export interface components {
             vagueWordCount: number;
             /** @description Mã CHK bổ sung */
             extraChecks: string[];
+            /** @description Tên hiển thị theo ngôn ngữ (CR-013, SCR-21) */
+            title?: {
+                vi?: string;
+                en?: string;
+            };
+            /** @description Ngôn ngữ của template (CR-013, SCR-21) */
+            languages?: ("vi" | "en")[];
+            /** @description Thư mục gói, tương đối với bản cài đặt, ví dụ packs/default (CR-013, SCR-21) */
+            source?: string;
+            /** @description Template tài liệu của gói (CR-013, SCR-21) */
+            templates?: {
+                id: string;
+                type: string;
+                language: string;
+            }[];
+            /** @description Danh mục từ mơ hồ kèm gợi ý viết lại (CR-013, SCR-21) */
+            vagueWords?: {
+                language: string;
+                word: string;
+                hint?: string;
+            }[];
         };
         /** Thuật ngữ */
         GlossaryTerm: {
@@ -3243,6 +3272,8 @@ export interface components {
             impactPercent?: string;
             /** @description Số dòng thừa */
             extraLines?: number;
+            /** @description Ghi chú, ví dụ giai đoạn chưa chấm được theo cổng hoặc cổng tác động khác đáp án */
+            note?: string;
         };
         /** Kích thước màn hình */
         Viewport: {
@@ -3487,7 +3518,9 @@ export interface components {
             /** @description Biểu thức Ràng buộc: Chỉ gồm số, tên biến, + - * / và ngoặc */
             expression: string;
             /** @description Giá trị biến Ràng buộc: Mỗi biến một số thập phân */
-            variables: Record<string, never>;
+            variables: {
+                [key: string]: number | string;
+            };
             /**
              * @description Quy tắc làm tròn
              * @enum {string}
@@ -3497,6 +3530,24 @@ export interface components {
             decimals: number;
             /** @description Kết quả khai báo */
             result: string;
+        };
+        /** Kết quả tính lại ví dụ số */
+        ExampleResult: {
+            /** @description Mã BR của ví dụ */
+            br: string;
+            /** @description Tài liệu chứa khối sdlc-example; vắng khi ví dụ ở examples.yaml */
+            docId?: string;
+            /** @description Dòng của khối */
+            line?: number;
+            example?: components["schemas"]["NumericExample"];
+            /** @description Kết quả tính lại sau khi làm tròn; vắng khi không tính được */
+            computed?: string;
+            /** @description Kết quả tính lại bằng kết quả khai báo (chênh lệch 0) */
+            matches: boolean;
+            /** @description Lý do không tính được (biến thiếu, chia cho 0), hoặc ERR-S2-02 khi ví dụ thiếu phần */
+            problem?: string;
+            /** @description Phần còn thiếu của ví dụ (ERR-S2-02) */
+            missing?: string[];
         };
         /** Vị trí từ mơ hồ */
         VagueWordHit: {
@@ -5195,6 +5246,8 @@ export interface operations {
                     baseHash: string;
                     /** @enum {string} */
                     language: "vi" | "en";
+                    /** @description Xác nhận sửa tài liệu Đã ký khi không có CR (ERR-DOC-03 với details.confirmable) */
+                    confirmUnsigned?: boolean;
                 };
             };
         };
@@ -5844,7 +5897,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Signoff"][];
+                    "application/json": components["schemas"]["SignoffView"][];
                 };
             };
             403: components["responses"]["Forbidden"];
@@ -6526,7 +6579,9 @@ export interface operations {
     };
     getEvalRun: {
         parameters: {
-            query?: never;
+            query?: {
+                suitePath?: string;
+            };
             header?: never;
             path: {
                 evalRunId: string;
@@ -6734,6 +6789,21 @@ export interface operations {
                         sources: components["schemas"]["Source"][];
                         dataPoints: components["schemas"]["DataPoint"][];
                         claims: components["schemas"]["Claim"][];
+                        /** @description Báo cáo thị trường hiện có (bản gốc) và lần rà soát gần nhất; không có khi chưa có báo cáo */
+                        report?: {
+                            docId: string;
+                            /** @enum {string} */
+                            language: "vi" | "en";
+                            review?: {
+                                reviewer: string;
+                                /** Format: date-time */
+                                at: string;
+                                /** @description false khi báo cáo đổi sau lần rà soát (ERR-S1-05) */
+                                current: boolean;
+                            };
+                        };
+                        /** @description Kết quả kiểm tra đường dẫn của lần thu thập gần nhất */
+                        linkChecks: components["schemas"]["LinkCheck"][];
                     };
                 };
             };
@@ -6788,7 +6858,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["LinkCheck"];
+                    "application/json": components["schemas"]["LinkCheck"][];
                 };
             };
             403: components["responses"]["Forbidden"];
@@ -6928,7 +6998,15 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": {
-                    answer: string;
+                    answer?: string;
+                    /** @description Khuyến nghị cho điểm mở, dùng khi status = open_item */
+                    recommendation?: string;
+                    /**
+                     * @description answered (mặc định, cần answer), open_item (thêm điểm mở của SRS), cr (đã tạo CR trên BRD từ dòng, cần crCode)
+                     * @enum {string}
+                     */
+                    status?: "answered" | "open_item" | "cr";
+                    crCode?: string;
                 };
             };
         };
@@ -6993,6 +7071,15 @@ export interface operations {
                     "application/json": {
                         functions: components["schemas"]["FunctionItem"][];
                         approval?: components["schemas"]["FunctionListApproval"];
+                        /** @description Bảng phạm vi theo pha của SRS (cột đầu Pha) và các pha của bảng */
+                        scope?: {
+                            header: string[];
+                            rows: string[][];
+                            phases: {
+                                no: number;
+                                label: string;
+                            }[];
+                        };
                     };
                 };
             };
@@ -7151,7 +7238,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["NumericExample"][];
+                    "application/json": components["schemas"]["ExampleResult"][];
                 };
             };
             403: components["responses"]["Forbidden"];
@@ -7179,7 +7266,8 @@ export interface operations {
             content: {
                 "application/json": {
                     source: string;
-                    type: string;
+                    /** @enum {string} */
+                    type: "flowchart" | "sequence" | "state" | "usecase";
                 };
             };
         };

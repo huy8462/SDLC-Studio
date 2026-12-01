@@ -14,7 +14,7 @@ Dự án mẫu của bộ đề đánh giá. Mọi tên người, tổ chức v�
 ## 1. Bối cảnh
 
 Một trường học muốn thay sổ mượn sách giấy bằng một ứng dụng nhỏ: thủ thư ghi nhận sách, học sinh
-mượn và trả sách, nhà trường xem báo cáo sách quá hạn.
+mượn và trả sách, nhà trường xem báo cáo sách quá hạn và các vấn đề tồn đọng.
 
 ## 2. Mục tiêu kinh doanh
 

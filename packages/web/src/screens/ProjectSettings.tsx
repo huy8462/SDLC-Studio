@@ -4,7 +4,8 @@
  * Sửa tên, mô tả, mức rủi ro, tham số (`updateProject`) và vai trò ký của từng cổng
  * (`saveGateConfig`); mỗi lần lưu là một commit kèm một dòng lưu vết, hiện ở bảng lưu vết cuối màn
  * hình (`listAudit`). Mã dự án, gói miền, nhánh chính chỉ đọc. Phần kích thước chụp ảnh thuộc
- * SRS-04 (Pha 1), màn hình này gửi lại nguyên giá trị đang lưu.
+ * SRS-04 (Pha 1), màn hình này gửi lại nguyên giá trị đang lưu. Thẻ mô hình theo tác tử
+ * (`saveAgentModels`, FR-AIC-04; TSK-056) dùng chung với SCR-20.
  */
 import { Button, NumberInput, Select, Table, Textarea, TextInput } from '@mantine/core';
 import { useState, type FormEvent } from 'react';
@@ -21,6 +22,7 @@ import {
   type GateConfig,
   type Project,
 } from '../api/endpoints.js';
+import { AgentModelTable } from '../components/AgentModelTable.js';
 import { AppShell, PageHeader, Screen } from '../components/AppShell.js';
 import { DataState, dataStateOf, ErrorAlert } from '../components/DataState.js';
 import { Badge } from '../components/StatusBadge.js';
@@ -355,6 +357,7 @@ export function ProjectSettings() {
         <DataState query={project}>
           {(p) => <SettingsForm key={projectId} project={p} projectId={projectId} />}
         </DataState>
+        {project.data ? <AgentModelTable projectId={projectId} /> : null}
         <section className="card">
           <div className="card-h">
             <h2>{t('settings.audit')}</h2>

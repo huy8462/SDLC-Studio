@@ -5,15 +5,15 @@ type: DDD
 stage: 3
 title: "DDD-01. Gói giai đoạn 1: nghiên cứu thị trường và BRD"
 language: vi
-version: "0.1"
+version: "0.2"
 ---
 # DDD-01. Gói giai đoạn 1: nghiên cứu thị trường và BRD
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | DDD-01 |
-| Phiên bản | 0.1 |
-| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026 |
+| Phiên bản | 0.2 |
+| Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 29/11/2026; bản 0.2 theo yêu cầu thay đổi số 13 (kết quả Pha 1), chủ sản phẩm duyệt ngày 01/12/2026 |
 | Ngày lập | 29/11/2026 |
 | Tài liệu cha | [DDD tổng quan](DDD-SDLC-Studio-tong-quan.vi.md) bản 0.1 |
 | SRS nguồn | [SRS-01](../SRS/SRS-01-nghien-cuu-thi-truong-va-brd.vi.md), đã ký 28/11/2026 |
@@ -25,6 +25,7 @@ version: "0.1"
 | Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
 |---|---|---|---|---|---|
 | (chưa có) | 29/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên | Chủ sản phẩm ký bộ SRS và yêu cầu lập TSD, DDD | 0.1 |
+| 0.1 | 01/12/2026 | Cuối mục 3, mục 5, mục 8 | `IdeaBrief.attachments` nhận xlsx; thực thể `MarketReview`; nơi lưu kết quả kiểm tra đường dẫn; `StagePack` trong gói giai đoạn; tầng cổng 1 là BRQ; CHK-S1-04 qua cột Cha; tên skill; số điểm mở mới; quyền quyết định điểm mở | Yêu cầu thay đổi số 13: kết quả làm TSK-034 đến TSK-089 (Pha 1), chủ sản phẩm duyệt ngày 01/12/2026 | 0.2 |
 
 ## 1. Phạm vi
 
@@ -173,6 +174,9 @@ Nơi lưu: `docs/BRD/_data/open-items.yaml`. Thành phần quản lý: CMP-21. L
 
 Tham chiếu `[[SL-n]]` tới số liệu không tồn tại là lỗi cấu trúc khi tác tử commit đơn vị và là vi phạm của CHK-S1-01.
 
+Bổ sung theo yêu cầu thay đổi số 13 (Pha 1): `IdeaBrief.attachments` nhận cả tệp xlsx. Thêm thực thể `MarketReview` (kết quả đánh giá báo cáo thị trường). Kết quả kiểm tra đường dẫn nguồn lưu ở `.sdlc/stages/S1/collected/link-check.yaml`.
+
+
 ## 4. Trạng thái
 
 <!-- sdlc:diagram type=state ref=Câu hỏi làm rõ -->
@@ -226,6 +230,9 @@ Tuổi số liệu theo BR-S1-21: `age = số ngày lịch giữa retrievedOn v�
 |---|---|
 | Lưu phiếu ý tưởng, trả lời câu hỏi, đánh dấu nguồn, hoàn tất rà soát, tách BRD | Người soạn |
 | Quyết định điểm mở | Người ký giữ vai trò ký của cổng 1 |
+
+Bổ sung theo yêu cầu thay đổi số 13 (Pha 1): `StagePack` định nghĩa trong gói giai đoạn. Tầng của cổng 1 cho CHK-COR-04 là BRQ. CHK-S1-04 nhận BRQ nối với BO qua cột Cha. Skill của tác tử đặt tên `compose`, `review`. Số điểm mở mới lấy số lớn nhất hiện có cộng 1. Quyết định điểm mở dùng quyền `document.edit`.
+
 
 ## 6. Điểm cuối
 
@@ -370,6 +377,9 @@ sequenceDiagram
 | CHK-S1-08 | Gắn cờ | Mỗi `DataPoint` được tham chiếu có `age` không lớn hơn `maxDataAgeDays` |
 | CHK-S1-09 | Gắn cờ | Tác tử review nhận từng nhận định `derived` kèm đoạn trích của các số liệu căn cứ, và nêu điểm gắn cờ khi nhận định không suy ra được từ đoạn trích |
 | CHK-S1-10 | Thống kê | Số nguồn dùng và không dùng; số số liệu; số nhận định theo loại; số đoạn chưa phân loại; số điểm mở còn mở |
+
+Bổ sung theo yêu cầu thay đổi số 13 (Pha 1): kiểm tra đường dẫn nguồn (CHK-S1) đọc `.sdlc/stages/S1/collected/link-check.yaml` là dữ liệu thu thập loại `link-check` của bộ máy cổng, do `sdlc collect 1` hoặc `checkSourceLinks` ghi bằng commit `gate.collect`; `checkSourceLinks` trả một dòng `LinkCheck` cho mỗi nguồn.
+
 
 ## 9. Tích hợp API-06
 

@@ -13,8 +13,18 @@ designRefs:
 - SCR-23
 dependsOn:
 - TSK-073
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: 'SCR-23 Bộ đề đánh giá: chạy bộ đề, bảng theo giai đoạn, so với lần trước'
+  files:
+  - packages/web/src/screens/Evals.tsx
+  - packages/web/src/screens/Evals.test.tsx
+  - packages/web/src/main.tsx
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  brCodes: []
+  verify: Test giao diện đạt
+doneCriteria: SCR-23 khớp prototype, đủ bốn trạng thái. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

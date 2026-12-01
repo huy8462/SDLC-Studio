@@ -1,0 +1,19 @@
+# Điểm mở của bộ BRD (CHK-COR-07; lược đồ OpenItem của DDD-01). Sinh từ bảng điểm mở của tài liệu tổng quan
+# theo yêu cầu thay đổi số 13 (TSK-089); bảng trong tài liệu vẫn là nơi đọc, tệp này là nơi máy kiểm.
+
+items:
+  - no: 15
+    content: "Mốc thời gian và ngân sách (từ điểm 6) (mức: Trước khi lập kế hoạch pha 1)"
+    options:
+      - "Chủ sản phẩm cung cấp số giờ mỗi tuần và hạn mong muốn cho pha 0, pha 1"
+      - "Phương án khác do chủ sản phẩm chọn"
+    blocking: before_milestone
+  - no: 16
+    content: "Giấy phép mã nguồn mở cụ thể (từ điểm 5) (mức: Trước khi công bố mã nguồn)"
+    options:
+      - "MIT"
+      - "Apache-2.0"
+      - "giấy phép copyleft như AGPL-3.0"
+    blocking: none
+    decision: "Apache-2.0"
+    decidedOn: "2026-11-29"

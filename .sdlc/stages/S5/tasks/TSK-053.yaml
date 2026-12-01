@@ -10,8 +10,16 @@ frCodes:
 defCodes: []
 designRefs: []
 dependsOn: []
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: '`worktree.add` (nhánh `sdlc/run/<runId>`, ghi `core.longpaths`), `changedFiles` trong cây phụ, `worktree.remove` kèm xóa nhánh'
+  files:
+  - packages/core/git/worktree.ts
+  - packages/core/git/worktree.test.ts
+  - packages/core/git/index.ts
+  brCodes: []
+  verify: Test trên repo tạm có dấu cách; gỡ xong không còn nhánh, không còn thư mục
+doneCriteria: Thêm, liệt kê thay đổi, gỡ cây làm việc phụ chạy được trên Windows với đường dẫn có dấu cách và tiếng Việt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

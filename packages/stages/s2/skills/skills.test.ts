@@ -10,6 +10,8 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
+import { S2_SKILLS } from '../src/agents.js';
+
 const SKILLS_DIR = fileURLToPath(new URL('.', import.meta.url));
 const PACK_DIR = fileURLToPath(new URL('../../../../packs/default/', import.meta.url));
 
@@ -64,19 +66,15 @@ export async function scanDir(dir: string): Promise<Finding[]> {
 }
 
 describe('nội dung skill giai đoạn 2 (TSK-030)', () => {
-  it('có skill compose, review và README', async () => {
+  it('có đủ 5 skill của S2_SKILLS và README', async () => {
     const files = (await listFiles(SKILLS_DIR)).map((f) => relative(SKILLS_DIR, f));
     expect(files).toEqual(
-      expect.arrayContaining([
-        join('compose', 'SKILL.md'),
-        join('review', 'SKILL.md'),
-        'README.md',
-      ]),
+      expect.arrayContaining([...S2_SKILLS.map((k) => join(k, 'SKILL.md')), 'README.md']),
     );
   });
 
   it('mỗi SKILL.md có phần đầu name, description', async () => {
-    for (const kind of ['compose', 'review']) {
+    for (const kind of S2_SKILLS) {
       const text = await readFile(join(SKILLS_DIR, kind, 'SKILL.md'), 'utf8');
       expect(text).toMatch(new RegExp(`^---\\nname: s2-${kind}\\ndescription: .+\\n---\\n`));
     }

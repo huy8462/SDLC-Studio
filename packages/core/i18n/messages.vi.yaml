@@ -3,7 +3,7 @@
 # đuôi bắt đầu bằng ", kèm"; dữ liệu đi kèm nằm ở `details` của thân lỗi. Test so với SRS-00.
 # Mã SYS: thông báo do người soạn đề xuất cho 8 mã kỹ thuật ở mục 4.2 của DDD tổng quan.
 # Ô {tên} được điền bằng tham số cùng tên của lỗi.
-# Pha 0 có các nhóm PRJ, DOC, TRC, AIC; nhóm của pha sau thêm vào khi làm pha đó.
+# Pha 0 có các nhóm PRJ, DOC, TRC, AIC; Pha 1 thêm GAT, PUB, CHG; nhóm của pha sau thêm vào khi làm pha đó.
 
 ERR-PRJ-01: Mã dự án đã được dùng
 ERR-PRJ-02: Thư mục không phải là một repo git
@@ -15,6 +15,27 @@ ERR-DOC-01: Không chuyển được trạng thái tài liệu
 ERR-DOC-02: Tài liệu đã thay đổi từ lúc bạn mở
 ERR-DOC-03: Tài liệu đã ký; cần có yêu cầu thay đổi được duyệt
 ERR-DOC-04: Cần nhập lý do không áp dụng
+ERR-GAT-01: Giai đoạn chưa mở
+ERR-GAT-02: Còn kiểm tra chưa đạt
+ERR-GAT-03: Cần nhập lý do trả lại
+ERR-GAT-04: Còn điểm gắn cờ chưa có cách xử lý
+ERR-GAT-05: Bạn không giữ vai trò ký của cổng này
+ERR-GAT-06: Có cổng phía trước đang mở lại
+ERR-GAT-07: Tài liệu đã thay đổi sau khi nộp
+ERR-PUB-01: Chưa có template cho định dạng này
+ERR-PUB-02: Xuất bản không thành công
+ERR-CHG-01: Cần chọn ít nhất một mã hợp lệ
+ERR-CHG-02: Cần nhập lý do
+ERR-CHG-03: Cần nhập lý do từ chối
+ERR-S1-01: Cần nhập đủ 4 trường của phiếu ý tưởng
+ERR-S1-02: Còn câu hỏi chưa trả lời
+ERR-S1-03: BRD đã ký; cần có yêu cầu thay đổi
+ERR-S1-04: Tệp không hợp lệ
+ERR-S1-05: Chưa hoàn tất rà soát báo cáo thị trường
+ERR-S2-01: Cần duyệt danh sách chức năng trước
+ERR-S2-02: Ví dụ số chưa đủ thông tin để tính lại
+ERR-S2-03: Một số thay đổi ngoài phạm vi đã bị loại
+ERR-S2-04: Không vẽ được sơ đồ
 ERR-TRC-01: Không đọc được tệp nguồn
 ERR-AIC-01: Chưa cấu hình kết nối Claude
 ERR-AIC-02: Không xác thực được với Claude

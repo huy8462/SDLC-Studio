@@ -17,8 +17,17 @@ designRefs:
 - DataPoint
 - Claim
 dependsOn: []
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Kiểu, lược đồ, đọc ghi `IdeaBrief`, `ClarifyQuestion`, `Source`, `LinkCheck`, `DataPoint`, `Claim` theo DDD-01
+  files:
+  - packages/stages/s1/src/model.ts
+  - packages/stages/s1/src/store.ts
+  - packages/stages/s1/src/store.test.ts
+  - packages/stages/s1/src/index.ts
+  brCodes: []
+  verify: Test so lược đồ đạt
+doneCriteria: Hồ sơ giai đoạn 1 đọc ghi được trong `.sdlc/stages/S1` và `docs/BRD/_data`; lược đồ khớp openapi.yaml. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

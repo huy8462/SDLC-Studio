@@ -18,7 +18,10 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+import type { ServerResponse } from 'node:http';
+
 import fastifyCookie from '@fastify/cookie';
+import { closeOrphanRuns, RunManager, type AgentRegistry } from '@sdlc-studio/core/agent';
 import { AuditBuffer } from '@sdlc-studio/core/audit';
 import type { ConnectionDeps } from '@sdlc-studio/core/claude';
 import { openRepo } from '@sdlc-studio/core/git';
@@ -40,6 +43,7 @@ import {
   type Result,
 } from '@sdlc-studio/core/kernel';
 import { userEmail, type ProjectContext } from '@sdlc-studio/core/project';
+import type { CreateExportOptions } from '@sdlc-studio/core/publish';
 import Fastify, {
   type FastifyError,
   type FastifyInstance,
@@ -50,7 +54,9 @@ import Fastify, {
 import openapiGlue from 'fastify-openapi-glue';
 import type { Logger } from 'pino';
 
+import { AGENT_REGISTRY } from './agents.js';
 import { AppErrorResponse, errorBody, httpStatusOf } from './errors.js';
+import { registerMultipart } from './multipart.js';
 import { checkRequestOrigin, securityHeadersFor } from './security.js';
 import { SESSION_COOKIE, SessionStore } from './session.js';
 import { registerStatic } from './static.js';
@@ -88,6 +94,15 @@ export interface ServerDeps {
   readonly auditFlushTimer?: boolean;
   /** Phần phụ thuộc của bộ nối Claude mà kiểm thử ghi đè (tiến trình giả, biến môi trường). */
   readonly claude?: ClaudeOverrides;
+  /** Bộ điều phối tác tử (CMP-06): sổ định nghĩa tác tử, các lần chạy đang chạy. */
+  readonly agents?: Partial<AgentsDeps>;
+  /** Vẽ sơ đồ khi xuất bản (CMP-19); kiểm thử thay bằng bản giả. */
+  readonly renderDiagrams?: CreateExportOptions['render'];
+}
+
+export interface AgentsDeps {
+  readonly registry: AgentRegistry;
+  readonly manager: RunManager;
 }
 
 /** Phần của `ConnectionDeps` mà kiểm thử ghi đè. */
@@ -102,17 +117,35 @@ export interface Outcome {
   /** Mã phiên mới, đặt vào cookie `sdlc_session`. */
   readonly session?: string;
   /**
+   * Luồng sự kiện (SSE, `text/event-stream`): máy chủ ghi tiêu đề rồi giao luồng cho hàm này; hàm
+   * tự đóng luồng hoặc để trình duyệt đóng.
+   */
+  readonly sse?: (raw: ServerResponse, request: FastifyRequest) => void;
+  /**
    * Thân JSON đã tuần tự hóa sẵn, gửi nguyên văn (không qua bộ tuần tự hóa theo lược đồ), để phản
    * hồi giống từng byte với đầu ra `--format json` của dòng lệnh (mục 5.17 của DDD-00).
    */
   readonly json?: string;
+  /** Tệp để tải (`downloadExport`): gửi nguyên byte kèm `Content-Disposition: attachment`. */
+  readonly file?: {
+    readonly data: Uint8Array;
+    readonly contentType: string;
+    readonly fileName: string;
+  };
+}
+
+/** Tiêu đề `Content-Disposition` cho tên tệp có ký tự ngoài ASCII (RFC 6266, RFC 5987). */
+export function attachmentHeader(fileName: string): string {
+  const ascii = fileName.replace(/[^\x20-\x7e]/g, '_').replace(/["\\]/g, '_');
+  return `attachment; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(fileName)}`;
 }
 
 /** Dữ liệu của một lời gọi điểm cuối. */
 export interface Call {
   readonly request: FastifyRequest;
   readonly deps: Required<Pick<ServerDeps, 'paths' | 'version' | 'doctorDeps'>> &
-    Pick<ServerDeps, 'claude'> & {
+    Pick<ServerDeps, 'claude' | 'renderDiagrams'> & {
+      readonly agents: AgentsDeps;
       readonly clock: Clock;
       readonly sessions: SessionStore;
       readonly buffer: AuditBuffer;
@@ -212,7 +245,11 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
   const sessions = deps.sessions ?? new SessionStore(clock);
   const buffer = deps.buffer ?? new AuditBuffer(clock);
   const logger = deps.logger;
-  const full = { ...deps, clock, sessions, buffer };
+  const agents: AgentsDeps = {
+    registry: deps.agents?.registry ?? AGENT_REGISTRY,
+    manager: deps.agents?.manager ?? new RunManager({ clock }),
+  };
+  const full = { ...deps, clock, sessions, buffer, agents };
 
   const app = Fastify({
     logger: false,
@@ -227,8 +264,9 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
       },
     },
   });
-  // Thân yêu cầu chỉ nhận application/json (multipart thêm khi có điểm cuối tải tệp lên).
+  // Thân yêu cầu nhận application/json và multipart/form-data (điểm cuối tải tệp lên).
   app.removeContentTypeParser('text/plain');
+  registerMultipart(app);
   await app.register(fastifyCookie);
 
   app.addHook('onRequest', async (request, reply) => {
@@ -321,7 +359,25 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
               path: '/',
             });
           }
+          if (out.sse !== undefined) {
+            reply.hijack();
+            reply.raw.writeHead(200, {
+              ...securityHeadersFor(request.url.split('?')[0] ?? '/'),
+              'Content-Type': 'text/event-stream; charset=utf-8',
+              'Cache-Control': 'no-cache',
+              Connection: 'keep-alive',
+              'X-Accel-Buffering': 'no',
+            });
+            out.sse(reply.raw, request);
+            return reply;
+          }
           reply.code(out.status ?? 200);
+          if (out.file !== undefined) {
+            return reply
+              .type(out.file.contentType)
+              .header('Content-Disposition', attachmentHeader(out.file.fileName))
+              .send(Buffer.from(out.file.data));
+          }
           if (out.json !== undefined) {
             return reply.type('application/json; charset=utf-8').send(out.json);
           }
@@ -335,6 +391,11 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
 
   await registerStatic(app, deps.staticDir);
 
+  // Lần chạy tác tử còn `running` từ lần chạy máy chủ trước là mồ côi: đóng với SYS-01 (TSK-052).
+  app.addHook('onReady', async () => {
+    await closeOrphans(full);
+  });
+
   if (deps.auditFlushTimer !== false) {
     const timer = setInterval(() => {
       void flushAudit(app, full);
@@ -346,6 +407,31 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
     });
   }
   return app;
+}
+
+/** Đóng bản ghi lần chạy mồ côi của mọi dự án đã đăng ký; lỗi của một dự án không chặn dự án khác. */
+export async function closeOrphans(
+  deps: Pick<Call['deps'], 'paths' | 'clock' | 'agents'>,
+): Promise<string[]> {
+  const config = await readInstallConfig(deps.paths);
+  if (!config.ok) return [];
+  const user = config.value.localUser;
+  const author = user
+    ? { name: user.displayName, email: userEmail(user) }
+    : { name: 'SDLC Studio', email: 'sdlc-studio@localhost' };
+  const closed: string[] = [];
+  for (const p of config.value.projects) {
+    const repo = await openRepo(p.repoPath);
+    if (!repo.ok) continue;
+    const done = await closeOrphanRuns(
+      repo.value,
+      deps.agents.manager.activeIds(),
+      author,
+      deps.clock,
+    );
+    if (done.ok) closed.push(...done.value);
+  }
+  return closed;
 }
 
 /**

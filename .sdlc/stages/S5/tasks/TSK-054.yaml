@@ -17,8 +17,35 @@ dependsOn:
 - TSK-052
 - TSK-053
 - TSK-043
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: '`startRun` bước 1 đến 7 của mục 5.6: quyền, ERR-AIC-01, ERR-AIC-04, ERR-GAT-01, khóa tác tử soạn ERR-AIC-06, cây phụ, bản ghi `agent.start`, lập đầu vào phiên từ `AgentDefinition`'
+  files:
+  - packages/core/agent/start.ts
+  - packages/core/agent/definition.ts
+  - packages/core/agent/start.test.ts
+  brCodes:
+  - BR-COR-27
+  verify: Tác tử soạn thứ hai trên cùng giai đoạn trả ERR-AIC-06
+- order: 2
+  action: 'Xử lý luồng sự kiện: đánh `seq`, bộ đệm phát lại, dòng `<<unit-done: ...>>`, `stalled` sau 10 phút; `commitUnit` kiểm phạm vi ghi, cấu trúc, mã, chép sang cây chính và commit `agent.unit`'
+  files:
+  - packages/core/agent/run.ts
+  - packages/core/agent/unit.ts
+  - packages/core/agent/unit.test.ts
+  brCodes: []
+  verify: Đơn vị ghi vào `.sdlc/` bị loại với lý do; đơn vị đạt có commit với `Sdlc-Run`
+- order: 3
+  action: 'Kết thúc và dừng: tính lượng sử dụng, chi phí, bản ghi `agent.end`, gỡ cây phụ, nhả khóa; `stopRun` dừng cả cây tiến trình trên Windows'
+  files:
+  - packages/core/agent/run.ts
+  - packages/core/agent/cost.ts
+  - packages/core/agent/cost.test.ts
+  - packages/core/agent/run.test.ts
+  brCodes:
+  - BR-COR-22
+  verify: (120.000 × 3,00 + 30.000 × 15,00) ÷ 1.000.000 = 0,81; dừng giữa chừng repo không còn tệp dở
+doneCriteria: 'Một tác tử giả chạy trên cây phụ: đơn vị đạt được commit, đơn vị ghi ngoài phạm vi bị loại, dừng giữa chừng không để tệp dở. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

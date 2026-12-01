@@ -31,7 +31,14 @@ function render(handlers: Handlers) {
   return renderScreen(<ClaudeConnection />, {
     path: PATH,
     route: ROUTE,
-    handlers: { 'GET /session': SESSION, ...handlers },
+    handlers: {
+      'GET /session': SESSION,
+      'GET /projects/SDLC-STUDIO': {
+        status: 200,
+        body: { code: 'SDLC-STUDIO', name: 'SDLC Studio', agentModels: [] },
+      },
+      ...handlers,
+    },
   });
 }
 
@@ -176,6 +183,14 @@ describe('SCR-20 Kết nối Claude trên màn hình', () => {
     expect(screen.getByText(/không nhận và không lưu thông tin đăng nhập/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }));
     await screen.findByTestId('test-ok');
+    // Trường 5: bảng mô hình theo tác tử của dự án đang mở (FR-AIC-04).
+    await screen.findByText('Lưu mô hình');
+    expect(
+      screen
+        .getByTestId('agent-models')
+        .querySelector('input[placeholder]')
+        ?.getAttribute('placeholder'),
+    ).toBe('Mặc định: claude-haiku-5-5');
   });
 
   it('lưu không đạt: hiện mã lỗi của máy chủ', async () => {

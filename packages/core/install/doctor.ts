@@ -178,7 +178,8 @@ async function checkChromium(find: () => Promise<string | undefined>): Promise<D
         name: 'chromium',
         mandatory: false,
         ok: false,
-        detail: 'Chưa cài Chromium của Playwright; cần từ giai đoạn 4',
+        detail:
+          'Chưa cài Chromium của Playwright; chạy sdlc setup browsers (cần để vẽ sơ đồ khi xuất bản)',
       };
 }
 

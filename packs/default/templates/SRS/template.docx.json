@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "page": { "marginCm": { "top": 2, "bottom": 2, "left": 2.5, "right": 2 } },
+  "font": { "family": "Arial", "sizePt": 11 },
+  "headings": {
+    "1": { "sizePt": 16, "color": "13699B" },
+    "2": { "sizePt": 14, "color": "13699B" },
+    "3": { "sizePt": 12, "color": "1D232B" },
+    "4": { "sizePt": 11, "color": "1D232B" }
+  },
+  "table": { "headerFill": "EEF1F4", "borderColor": "B4BCC6", "sizePt": 10 },
+  "code": { "family": "Consolas", "sizePt": 9.5, "fill": "F6F8FA" },
+  "draft": { "color": "8A5A00" }
+}

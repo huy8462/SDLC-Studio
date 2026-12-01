@@ -5,3 +5,5 @@ export * from './cache.js';
 export * from './coverage.js';
 export * from './check.js';
 export * from './summary.js';
+export * from './matrix.js';
+export * from './neighbors.js';

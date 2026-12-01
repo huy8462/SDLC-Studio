@@ -15,8 +15,20 @@ designRefs: []
 dependsOn:
 - TSK-054
 - TSK-083
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Cập nhật skill `compose`, `review` đã có; thêm `brd-review`, `rewrite`; `AgentDefinition` với phạm vi hẹp của viết lại một mục (ERR-S2-03)
+  files:
+  - packages/stages/s2/skills/compose/SKILL.md
+  - packages/stages/s2/skills/review/SKILL.md
+  - packages/stages/s2/skills/brd-review/SKILL.md
+  - packages/stages/s2/skills/rewrite/SKILL.md
+  - packages/stages/s2/src/agents.ts
+  - packages/stages/s2/skills/skills.test.ts
+  brCodes:
+  - BR-S2-22
+  verify: Tác tử viết lại sửa mục khác thì đơn vị bị loại
+doneCriteria: Skill đánh giá BRD, soạn SRS theo mục, viết lại một mục không chứa tên mô hình; viết lại một mục chỉ sửa đúng mục đó. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

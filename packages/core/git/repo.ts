@@ -5,12 +5,13 @@
  * Đường dẫn gốc của repo luôn được chuẩn hóa về dạng dài bằng `fs.realpathSync.native`, để tên
  * ngắn 8.3 của Windows (`ADMINI~1`) không lọt vào các lệnh sau (yêu cầu thay đổi số 6).
  */
-import { realpathSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { rm, writeFile } from 'node:fs/promises';
 import { isAbsolute, join, resolve } from 'node:path';
 
 import { err, ok, type Result } from '../kernel/index.js';
 import { git, gitRaw, gitText } from './exec.js';
+import { readHeadFromFiles } from './refs.js';
 
 /** Một repo đã kiểm: `root` là thư mục gốc của cây làm việc, `gitDir` là thư mục `.git` của nó. */
 export interface Repo {
@@ -61,6 +62,25 @@ export async function openRepo(path: string): Promise<Result<Repo>> {
   return ok({ root, gitDir: gitDirPath });
 }
 
+/** Repo đã mở theo đường dẫn đã chuẩn hóa; còn dùng được khi thư mục `.git` còn đó. */
+const OPENED = new Map<string, Repo>();
+
+/**
+ * Như `openRepo`, nhưng nhớ kết quả theo đường dẫn trong tiến trình (máy chủ mở dự án ở mỗi yêu cầu;
+ * NFR-09). Thư mục `.git` không còn thì mở lại.
+ */
+export async function openRepoCached(path: string): Promise<Result<Repo>> {
+  const dir = normalizePath(path);
+  const hit = dir === undefined ? undefined : OPENED.get(dir);
+  if (hit !== undefined && existsSync(hit.gitDir)) return ok(hit);
+  const opened = await openRepo(path);
+  if (opened.ok && dir !== undefined) {
+    if (OPENED.size >= 256) OPENED.clear();
+    OPENED.set(dir, opened.value);
+  }
+  return opened;
+}
+
 export async function isRepo(path: string): Promise<boolean> {
   return (await openRepo(path)).ok;
 }
@@ -89,8 +109,13 @@ export async function canWrite(repo: Repo, probe: WriteProbe = realProbe): Promi
   }
 }
 
-/** Mã commit đầu nhánh hiện tại. Repo chưa có commit nào thì SYS-03. */
+/**
+ * Mã commit đầu nhánh hiện tại. Repo chưa có commit nào thì SYS-03. Đọc thẳng tệp ref trong `.git`
+ * khi được (không mở tiến trình git; NFR-09), không thì hỏi git.
+ */
 export async function headCommit(repo: Repo): Promise<Result<string>> {
+  const fast = readHeadFromFiles(repo);
+  if (fast !== undefined) return ok(fast);
   return gitText(repo.root, ['rev-parse', '--verify', '--quiet', 'HEAD^{commit}'], {
     failCode: 'SYS-03',
   });

@@ -23,8 +23,26 @@ dependsOn:
 - TSK-076
 - TSK-042
 - TSK-075
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Quy tắc nguồn và số liệu (tuổi số liệu, nguồn không phải đường dẫn, hiệu lực kết quả kiểm tra đường dẫn), BO, BRQ, điểm mở, tách BRD
+  files:
+  - packages/stages/s1/src/rules.ts
+  - packages/stages/s1/src/rules.test.ts
+  brCodes:
+  - BR-S1-21
+  - BR-S1-22
+  - BR-S1-23
+  verify: Mỗi ví dụ số của SRS-01 là một test
+- order: 2
+  action: 10 CHK-S1 đăng ký vào sổ CHK của cổng 1; `StagePack` của giai đoạn 1 (loại tài liệu BRD, tầng BO, BRQ)
+  files:
+  - packages/stages/s1/src/checks.ts
+  - packages/stages/s1/src/checks.test.ts
+  - packages/stages/s1/src/pack.ts
+  brCodes: []
+  verify: '`sdlc gate 1` trên repo SDLC-Studio chạy đủ CHK-COR và CHK-S1'
+doneCriteria: 10 CHK-S1 chạy trên BRD của SDLC-Studio; quy tắc nguồn và tuổi số liệu đúng ví dụ của SRS-01. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

@@ -17,8 +17,16 @@ designRefs:
 - listOpenItems
 dependsOn:
 - TSK-035
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Thêm `listVersions`, `compareVersions`, `listOpenItems` vào nhóm tài liệu; mỗi điểm cuối gọi đúng một hàm của lõi qua `project/documents.ts`
+  files:
+  - packages/server/src/routes/documents.ts
+  - packages/core/project/documents.ts
+  - packages/server/src/routes/documents.test.ts
+  brCodes: []
+  verify: Test hợp đồng đạt; lọc điểm mở theo trạng thái
+doneCriteria: Ba điểm cuối trả đúng lược đồ của `openapi.yaml`; test hợp đồng đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

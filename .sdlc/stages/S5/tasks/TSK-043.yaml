@@ -16,8 +16,28 @@ designRefs: []
 dependsOn:
 - TSK-041
 - TSK-034
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: '`contentCommit(g)` bỏ qua commit chỉ chạm `.sdlc`; `fullySigned`, `signoffValidity` theo mục 4.4'
+  files:
+  - packages/core/gate/state.ts
+  - packages/core/gate/state.test.ts
+  brCodes:
+  - BR-COR-04
+  - BR-COR-26
+  verify: Commit chỉ thêm hồ sơ ký không làm chữ ký hết hiệu lực; sửa tệp nguồn thì hết hiệu lực
+- order: 2
+  action: '`documentStatus`, `gateStatus`, `stageOpen` theo thứ tự xét của mục 4.2, 4.3, 4.7; `listDocuments` và tổng quan dùng trạng thái tính thay cho Nháp cố định'
+  files:
+  - packages/core/gate/state.ts
+  - packages/core/gate/stage-open.ts
+  - packages/core/docstore/store.ts
+  - packages/core/gate/stage-open.test.ts
+  brCodes:
+  - BR-COR-01
+  - BR-COR-25
+  verify: Bảng test phủ 8 nhánh của trạng thái tài liệu, 5 nhánh của trạng thái cổng, 9 dòng điều kiện mở giai đoạn
+doneCriteria: Ba hàm trạng thái là hàm thuần, đi đúng mọi nhánh của mục 4.2 đến 4.4 và 4.7 của DDD-00. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

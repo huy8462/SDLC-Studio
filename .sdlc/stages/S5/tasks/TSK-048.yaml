@@ -39,8 +39,16 @@ designRefs:
 dependsOn:
 - TSK-046
 - TSK-047
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Thêm `getStageWorkspace`, `listGates`, `submitToGate`, `listSubmissions`, `getSubmission`, `approveSubmission`, `returnSubmission`, `resolveFlag`, `listSignoffs`, `getGateReport`
+  files:
+  - packages/server/src/routes/gates.ts
+  - packages/server/src/routes/gates.test.ts
+  - packages/server/src/routes/index.ts
+  brCodes: []
+  verify: Test hợp đồng đạt cho cả 10 điểm cuối
+doneCriteria: 10 điểm cuối nhóm cổng đạt test hợp đồng; mã lỗi đúng bảng của openapi.yaml. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

@@ -16,6 +16,11 @@
     }
   },
   "files": [
-    "dist"
-  ]
+    "dist",
+    "skills"
+  ],
+  "dependencies": {
+    "@sdlc-studio/core": "0.0.0",
+    "decimal.js": "^10.6.0"
+  }
 }

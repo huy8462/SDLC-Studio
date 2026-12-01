@@ -1072,6 +1072,9 @@ paths:
                   enum:
                   - vi
                   - en
+                confirmUnsigned:
+                  type: boolean
+                  description: Xác nhận sửa tài liệu Đã ký khi không có CR (ERR-DOC-03 với details.confirmable)
               additionalProperties: false
               required:
               - content
@@ -2030,7 +2033,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Signoff'
+                  $ref: '#/components/schemas/SignoffView'
         '403':
           $ref: '#/components/responses/Forbidden'
   /api/v1/projects/{projectId}/exports:
@@ -3011,6 +3014,11 @@ paths:
         required: true
         schema:
           type: string
+      - name: suitePath
+        in: query
+        required: false
+        schema:
+          type: string
       responses:
         '200':
           description: Thành công
@@ -3270,11 +3278,48 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/Claim'
+                  report:
+                    description: Báo cáo thị trường hiện có (bản gốc) và lần rà soát gần nhất; không có khi chưa có báo cáo
+                    type: object
+                    properties:
+                      docId:
+                        type: string
+                      language:
+                        type: string
+                        enum:
+                        - vi
+                        - en
+                      review:
+                        type: object
+                        properties:
+                          reviewer:
+                            type: string
+                          at:
+                            type: string
+                            format: date-time
+                          current:
+                            description: false khi báo cáo đổi sau lần rà soát (ERR-S1-05)
+                            type: boolean
+                        additionalProperties: false
+                        required:
+                        - reviewer
+                        - at
+                        - current
+                    additionalProperties: false
+                    required:
+                    - docId
+                    - language
+                  linkChecks:
+                    description: Kết quả kiểm tra đường dẫn của lần thu thập gần nhất
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/LinkCheck'
                 additionalProperties: false
                 required:
                 - sources
                 - dataPoints
                 - claims
+                - linkChecks
         '403':
           $ref: '#/components/responses/Forbidden'
   /api/v1/projects/{projectId}/s1/sources/{sourceId}:
@@ -3348,7 +3393,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/LinkCheck'
+                type: array
+                items:
+                  $ref: '#/components/schemas/LinkCheck'
         '403':
           $ref: '#/components/responses/Forbidden'
   /api/v1/projects/{projectId}/s1/review-done:
@@ -3541,9 +3588,23 @@ paths:
               properties:
                 answer:
                   type: string
+                  maxLength: 5000
+                recommendation:
+                  type: string
+                  maxLength: 500
+                  description: Khuyến nghị cho điểm mở, dùng khi status = open_item
+                status:
+                  type: string
+                  description: answered (mặc định, cần answer), open_item (thêm điểm mở của SRS),
+                    cr (đã tạo CR trên BRD từ dòng, cần crCode)
+                  enum:
+                  - answered
+                  - open_item
+                  - cr
+                crCode:
+                  type: string
+                  pattern: ^CR-[0-9]+$
               additionalProperties: false
-              required:
-              - answer
       responses:
         '200':
           description: Thành công
@@ -3632,6 +3693,38 @@ paths:
                       $ref: '#/components/schemas/FunctionItem'
                   approval:
                     $ref: '#/components/schemas/FunctionListApproval'
+                  scope:
+                    type: object
+                    description: Bảng phạm vi theo pha của SRS (cột đầu Pha) và các pha của bảng
+                    properties:
+                      header:
+                        type: array
+                        items:
+                          type: string
+                      rows:
+                        type: array
+                        items:
+                          type: array
+                          items:
+                            type: string
+                      phases:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            'no':
+                              type: integer
+                            label:
+                              type: string
+                          additionalProperties: false
+                          required:
+                          - 'no'
+                          - label
+                    additionalProperties: false
+                    required:
+                    - header
+                    - rows
+                    - phases
                 additionalProperties: false
                 required:
                 - functions
@@ -3843,7 +3936,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/NumericExample'
+                  $ref: '#/components/schemas/ExampleResult'
         '422':
           description: 'Vi phạm quy tắc nghiệp vụ: ERR-S2-02'
           content:
@@ -3881,8 +3974,14 @@ paths:
               properties:
                 source:
                   type: string
+                  maxLength: 20000
                 type:
                   type: string
+                  enum:
+                  - flowchart
+                  - sequence
+                  - state
+                  - usecase
               additionalProperties: false
               required:
               - source
@@ -8790,6 +8889,24 @@ components:
       - checks
       - flags
       - authorIsSigner
+    SignoffView:
+      title: Hồ sơ ký kèm hiệu lực
+      x-ddd: DDD-00
+      x-cmp: CMP-04
+      x-store: Giá trị tính
+      allOf:
+      - $ref: '#/components/schemas/Signoff'
+      - type: object
+        properties:
+          validity:
+            type: string
+            enum:
+            - valid
+            - invalid
+            - superseded
+            description: 'Hiệu lực tính trên đầu nhánh (mục 4.4 của DDD-00; FR-GAT-14, FR-GAT-16)'
+        required:
+        - validity
     ReturnRecord:
       type: object
       title: Bản ghi trả lại
@@ -9274,6 +9391,56 @@ components:
           items:
             type: string
           description: Mã CHK bổ sung
+        title:
+          type: object
+          properties:
+            vi:
+              type: string
+            en:
+              type: string
+          description: 'Tên hiển thị theo ngôn ngữ (CR-013, SCR-21)'
+        languages:
+          type: array
+          items:
+            type: string
+            enum:
+            - vi
+            - en
+          description: 'Ngôn ngữ của template (CR-013, SCR-21)'
+        source:
+          type: string
+          description: 'Thư mục gói, tương đối với bản cài đặt, ví dụ packs/default (CR-013, SCR-21)'
+        templates:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              type:
+                type: string
+              language:
+                type: string
+            required:
+            - id
+            - type
+            - language
+          description: 'Template tài liệu của gói (CR-013, SCR-21)'
+        vagueWords:
+          type: array
+          items:
+            type: object
+            properties:
+              language:
+                type: string
+              word:
+                type: string
+              hint:
+                type: string
+            required:
+            - language
+            - word
+          description: 'Danh mục từ mơ hồ kèm gợi ý viết lại (CR-013, SCR-21)'
       required:
       - name
       - version
@@ -9374,6 +9541,9 @@ components:
         extraLines:
           type: integer
           description: Số dòng thừa
+        note:
+          type: string
+          description: Ghi chú, ví dụ giai đoạn chưa chấm được theo cổng hoặc cổng tác động khác đáp án
       required:
       - stage
       - seededTotal
@@ -9648,7 +9818,7 @@ components:
       title: Kết quả kiểm tra đường dẫn
       x-ddd: DDD-01
       x-cmp: CMP-21
-      x-store: '`.sdlc/stages/S1/link-checks/<mã commit ngắn>.yaml`'
+      x-store: '`.sdlc/stages/S1/collected/link-check.yaml` (kết quả thu thập của cổng 1)'
       properties:
         sourceNo:
           type: integer
@@ -9887,6 +10057,10 @@ components:
           description: 'Biểu thức Ràng buộc: Chỉ gồm số, tên biến, + - * / và ngoặc'
         variables:
           type: object
+          additionalProperties:
+            type:
+            - number
+            - string
           description: 'Giá trị biến Ràng buộc: Mỗi biến một số thập phân'
         rounding:
           type: string
@@ -9909,6 +10083,41 @@ components:
       - rounding
       - decimals
       - result
+    ExampleResult:
+      type: object
+      title: Kết quả tính lại ví dụ số
+      x-ddd: DDD-02
+      x-cmp: CMP-22
+      x-store: Giá trị tính
+      properties:
+        br:
+          type: string
+          description: Mã BR của ví dụ
+        docId:
+          type: string
+          description: Tài liệu chứa khối sdlc-example; vắng khi ví dụ ở examples.yaml
+        line:
+          type: integer
+          description: Dòng của khối
+        example:
+          $ref: '#/components/schemas/NumericExample'
+        computed:
+          type: string
+          description: Kết quả tính lại sau khi làm tròn; vắng khi không tính được
+        matches:
+          type: boolean
+          description: Kết quả tính lại bằng kết quả khai báo (chênh lệch 0)
+        problem:
+          type: string
+          description: Lý do không tính được (biến thiếu, chia cho 0), hoặc ERR-S2-02 khi ví dụ thiếu phần
+        missing:
+          type: array
+          items:
+            type: string
+          description: Phần còn thiếu của ví dụ (ERR-S2-02)
+      required:
+      - br
+      - matches
     VagueWordHit:
       type: object
       title: Vị trí từ mơ hồ

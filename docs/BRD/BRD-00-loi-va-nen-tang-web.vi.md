@@ -5,14 +5,15 @@ type: BRD
 stage: 1
 title: BRD-00. Lõi dùng chung và nền tảng web
 language: vi
-version: "1.1"
+version: "1.2"
+parent: BRD-SDLC-STUDIO
 ---
 # BRD-00. Lõi dùng chung và nền tảng web
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | BRD-00 |
-| Phiên bản | 1.1 |
+| Phiên bản | 1.2 |
 | Trạng thái | Đã duyệt. Chủ sản phẩm chốt ngày 29/11/2026. Bản 1.1 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [BRD tổng quan](BRD-SDLC-Studio-tong-quan.vi.md) bản 1.0 |
@@ -28,6 +29,7 @@ version: "1.1"
 | 0.1 | 28/11/2026 | Phần đầu tài liệu, mục 10 | Chuyển hai giả định (dự án mẫu là chính SDLC Studio; nền tảng web tự cài trên máy của chủ sản phẩm) thành quyết định đã chốt | Chủ sản phẩm chốt quyết định 14 và 17 của BRD tổng quan | 0.2 |
 | 0.2 | 29/11/2026 | Phần đầu tài liệu | Ghi nhận chủ sản phẩm duyệt tài liệu. Nội dung không đổi so với bản 0.2 | Chủ sản phẩm chốt bộ BRD | 1.0 |
 | 1.0 | 29/11/2026 | Mục 3.2 | Đặt mã ví dụ trong dấu huyền để không bị đọc là tham chiếu | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 1.1 |
+| 1.1 | 30/11/2026 | Phần đầu tài liệu; BRQ-COR-49 | Thêm tài liệu cha BRD-SDLC-STUDIO; cột Pha của BRQ-COR-49 thành một số (1), ghi chú pha chuyển vào phát biểu | Yêu cầu thay đổi số 13: kết quả TSK-089, chạy cổng 1, 2 trên tài liệu của chính SDLC Studio | 1.2 |
 
 ## Cách đọc tài liệu
 
@@ -215,7 +217,7 @@ Mỗi CHK thuộc một trong ba loại: Chặn (máy kiểm, tất định), G�
 <!-- sdlc:table declares=BRQ -->
 | Mã | Yêu cầu | Cha | Ưu tiên | Pha |
 |---|---|---|---|---|
-| BRQ-COR-49 | Người dùng tạo CR trên web theo quy trình 4.2 | BRQ-COR-09 | Bắt buộc | 1 (cho BRD, SRS), 4 (đủ 8 giai đoạn) |
+| BRQ-COR-49 | Người dùng tạo CR trên web theo quy trình 4.2; pha 1 cho BRD, SRS, pha 4 đủ 8 giai đoạn | BRQ-COR-09 | Bắt buộc | 1 |
 | BRQ-COR-50 | Danh sách tác động của CR hiển thị theo giai đoạn, gồm tài liệu, mục, mã và cổng bị ảnh hưởng. Người dùng thêm hoặc bớt dòng và phải ghi lý do | BRQ-COR-09 | Bắt buộc | 1 |
 | BRQ-COR-51 | Hệ thống hiển thị danh sách CR theo trạng thái: Mới, Đã duyệt, Đang thực hiện, Đã đóng, Từ chối | BRQ-COR-09 | Bắt buộc | 1 |
 

@@ -6,7 +6,7 @@
  */
 
 /** Giá trị điền vào thông báo: số cổng, mã CR, tên tệp. */
-export type ErrorParams = Readonly<Record<string, string | number>>;
+export type ErrorParams = Readonly<Record<string, string | number | boolean>>;
 
 export interface AppError {
   /** Mã lỗi của SRS ("ERR-GAT-04") hoặc mã kỹ thuật ("SYS-03"). */

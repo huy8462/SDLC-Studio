@@ -1,19 +1,45 @@
 /**
  * Bảng đường dẫn của giao diện web theo mục 5.16 của DDD-00. Mốc M0.3 có SCR-01 đến SCR-05 và
- * SCR-19; mốc M0.4 thêm SCR-07, SCR-20 và danh sách tài liệu của giai đoạn (phần đầu của SCR-06); đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
+ * SCR-19; mốc M0.4 thêm SCR-07, SCR-20 và danh sách tài liệu của giai đoạn (phần đầu của SCR-06); mốc M1.1
+ * thêm SCR-08, SCR-13, SCR-14; mốc M1.2 thay danh sách tài liệu bằng SCR-06 đầy đủ và thêm SCR-10, SCR-11, SCR-12, SCR-18; mốc M1.3 thêm SCR-22; mốc M1.4 thêm SCR-09, SCR-21; mốc M1.5 thêm SCR-15, SCR-16, SCR-23; mốc M1.6 thêm màn hình của gói giai đoạn 1 (SCR-25 đến SCR-29) dưới `/p/:projectId/stage/1/`; mốc M1.7 thêm màn hình của gói giai đoạn 2 (SCR-31 đến SCR-37) dưới `/p/:projectId/stage/2/`; đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
  */
 import { Navigate, type RouteObject } from 'react-router';
 
+import { AgentRuns } from './screens/AgentRuns.js';
+import { Clarify } from './screens/s1/Clarify.js';
+import { IdeaBrief } from './screens/s1/IdeaBrief.js';
+import { Market } from './screens/s1/Market.js';
+import { Objectives } from './screens/s1/Objectives.js';
+import { OpenItems } from './screens/s1/OpenItems.js';
+import { Apis } from './screens/s2/Apis.js';
+import { BrdReview } from './screens/s2/BrdReview.js';
+import { Diagrams } from './screens/s2/Diagrams.js';
+import { Functions } from './screens/s2/Functions.js';
+import { Quality } from './screens/s2/Quality.js';
+import { Screens } from './screens/s2/Screens.js';
+import { SpecTables } from './screens/s2/SpecTables.js';
 import { ClaudeConnection } from './screens/ClaudeConnection.js';
-import { DocumentList } from './screens/DocumentList.js';
+import { CodeLookup } from './screens/CodeLookup.js';
+import { CrDetail } from './screens/CrDetail.js';
+import { CrList } from './screens/CrList.js';
 import { DocumentView } from './screens/DocumentView.js';
+import { DomainPacks } from './screens/DomainPacks.js';
+import { Evals } from './screens/Evals.js';
+import { Export } from './screens/Export.js';
+import { GateChecks } from './screens/GateChecks.js';
+import { GateReport } from './screens/GateReport.js';
+import { GateSign } from './screens/GateSign.js';
 import { NotFound } from './screens/NotFound.js';
 import { ProjectCreate } from './screens/ProjectCreate.js';
 import { ProjectList } from './screens/ProjectList.js';
 import { ProjectOverview } from './screens/ProjectOverview.js';
 import { ProjectSettings } from './screens/ProjectSettings.js';
 import { Setup } from './screens/Setup.js';
+import { SignoffHistory } from './screens/SignoffHistory.js';
+import { StageWorkspace } from './screens/StageWorkspace.js';
+import { TraceMatrix } from './screens/TraceMatrix.js';
 import { UsersRoles } from './screens/UsersRoles.js';
+import { VersionDiff } from './screens/VersionDiff.js';
 
 /** Đường dẫn và màn hình tương ứng (cột SCR của bảng mục 5.16). */
 export const ROUTE_TABLE = [
@@ -24,8 +50,34 @@ export const ROUTE_TABLE = [
   { path: '/p/:projectId/settings', scr: 'SCR-05', element: <ProjectSettings /> },
   { path: '/p/:projectId/settings/users', scr: 'SCR-19', element: <UsersRoles /> },
   { path: '/p/:projectId/settings/claude', scr: 'SCR-20', element: <ClaudeConnection /> },
-  { path: '/p/:projectId/stage/:n', scr: 'SCR-06', element: <DocumentList /> },
+  { path: '/p/:projectId/settings/pack', scr: 'SCR-21', element: <DomainPacks /> },
+  { path: '/p/:projectId/stage/:n', scr: 'SCR-06', element: <StageWorkspace /> },
+  { path: '/p/:projectId/stage/1/idea', scr: 'SCR-25', element: <IdeaBrief /> },
+  { path: '/p/:projectId/stage/1/clarify', scr: 'SCR-26', element: <Clarify /> },
+  { path: '/p/:projectId/stage/1/market', scr: 'SCR-27', element: <Market /> },
+  { path: '/p/:projectId/stage/1/objectives', scr: 'SCR-28', element: <Objectives /> },
+  { path: '/p/:projectId/stage/1/open-items', scr: 'SCR-29', element: <OpenItems /> },
+  { path: '/p/:projectId/stage/2/brd-review', scr: 'SCR-31', element: <BrdReview /> },
+  { path: '/p/:projectId/stage/2/functions', scr: 'SCR-32', element: <Functions /> },
+  { path: '/p/:projectId/stage/2/spec', scr: 'SCR-33', element: <SpecTables /> },
+  { path: '/p/:projectId/stage/2/screens', scr: 'SCR-34', element: <Screens /> },
+  { path: '/p/:projectId/stage/2/api', scr: 'SCR-35', element: <Apis /> },
+  { path: '/p/:projectId/stage/2/diagrams', scr: 'SCR-36', element: <Diagrams /> },
+  { path: '/p/:projectId/stage/2/quality', scr: 'SCR-37', element: <Quality /> },
   { path: '/p/:projectId/doc/:docId', scr: 'SCR-07', element: <DocumentView /> },
+  { path: '/p/:projectId/doc/:docId/diff', scr: 'SCR-08', element: <VersionDiff /> },
+  { path: '/p/:projectId/export', scr: 'SCR-09', element: <Export /> },
+  { path: '/p/:projectId/gate/:n/checks/:seq?', scr: 'SCR-10', element: <GateChecks /> },
+  { path: '/p/:projectId/gate/:n/sign/:seq?', scr: 'SCR-11', element: <GateSign /> },
+  { path: '/p/:projectId/gate/:n/signoffs', scr: 'SCR-12', element: <SignoffHistory /> },
+  { path: '/p/:projectId/trace/matrix', scr: 'SCR-13', element: <TraceMatrix /> },
+  { path: '/p/:projectId/trace/codes/:code?', scr: 'SCR-14', element: <CodeLookup /> },
+  { path: '/p/:projectId/cr', scr: 'SCR-15', element: <CrList /> },
+  { path: '/p/:projectId/cr/new', scr: 'SCR-16', element: <CrDetail /> },
+  { path: '/p/:projectId/cr/:crCode', scr: 'SCR-16', element: <CrDetail /> },
+  { path: '/p/:projectId/reports/gates', scr: 'SCR-18', element: <GateReport /> },
+  { path: '/p/:projectId/runs/:runId?', scr: 'SCR-22', element: <AgentRuns /> },
+  { path: '/evals', scr: 'SCR-23', element: <Evals /> },
 ] as const;
 
 export const routes: RouteObject[] = [

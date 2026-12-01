@@ -5,14 +5,14 @@ type: SRS
 stage: 2
 title: "SRS-04. Giai đoạn 4: thiết kế UI/UX và prototype"
 language: vi
-version: "0.4"
+version: "0.5"
 ---
 # SRS-04. Giai đoạn 4: thiết kế UI/UX và prototype
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-04 |
-| Phiên bản | 0.4 |
+| Phiên bản | 0.5 |
 | Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.2 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.3 ghi nhận chủ sản phẩm chốt ngày 29/11/2026 Open item 33, 34, 35; bản 0.4 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.vi.md) bản 0.1; [SRS-00](SRS-00-loi-va-nen-tang-web.vi.md) bản 0.1 |
@@ -28,6 +28,7 @@ version: "0.4"
 | 0.1 | 29/11/2026 | FR-S4-07, BR-S4-22, mục 6, mục 7.2, CHK-S4-08, CHK-S4-10, tiêu chí chấp nhận 5, mục 13 | Ảnh chụp là bằng chứng sinh lại được: repo chỉ lưu chỉ mục ảnh và ảnh của trạng thái mặc định, ảnh của trạng thái khác chụp lại khi cần; CHK-S4-10 so khớp thông báo lỗi sau khi bỏ phần đuôi ", kèm …"; thêm bảng trường của SCR-47 (1 trường); đóng Open item 48 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.2 |
 | 0.2 | 29/11/2026 | Mục 1.2, FR-S4-07, FR-S4-08, FR-S4-11, BR-S4-24, mục 13 | Bỏ ghi chú chờ xác nhận: WCAG 2.2 mức AA và hai mức cao nhất là "nghiêm trọng"; kích thước mặc định 1440 × 900 và 390 × 844; không tích hợp công cụ thiết kế bên ngoài ở Pha 2 | Chủ sản phẩm chốt Open item 33, 34, 35 ngày 29/11/2026 | 0.3 |
 | 0.3 | 29/11/2026 | FR-S4-01, FR-S4-04, FR-S4-06, FR-S4-08, FR-S4-09 | FR dẫn tới BR-S4-01 đến 06, BR-S4-23, BR-S4-24 | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.4 |
+| 0.4 | 30/11/2026 | BR-S4-21 đến 24 | Thêm nhãn Phạm vi, KHI, THÌ; nội dung quy tắc giữ nguyên | Yêu cầu thay đổi số 13: kết quả TSK-089, chạy cổng 1, 2 trên tài liệu của chính SDLC Studio | 0.5 |
 
 Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Các chức năng dùng chung theo SRS-00. Mã FR-S4-01 đến FR-S4-11 ứng lần lượt với BRQ-S4-11 đến BRQ-S4-21.
 
@@ -154,10 +155,10 @@ BR-S4-01 đến BR-S4-06 giữ nguyên mã và nội dung ở mục 6 của BRD-
 <!-- sdlc:table declares=BR -->
 | Mã | Quy tắc | Điều kiện, cách xử lý | Kết quả, ghi chú |
 |---|---|---|---|
-| BR-S4-21 | Trạng thái bắt buộc của một SCR | Phạm vi: mọi SCR có pha nhỏ hơn hoặc bằng pha hiện tại. Tập trạng thái bắt buộc = 4 trạng thái chung (mặc định, đang tải, rỗng, lỗi) + một trạng thái cho mỗi mức phân quyền của SCR trong SRS. NGOẠI LỆ: SCR được đánh dấu "không tải dữ liệu" kèm lý do thì không cần "đang tải" và "rỗng" | Ví dụ: SCR có 2 mức phân quyền cần 4 + 2 = 6 trạng thái |
-| BR-S4-22 | Số ảnh chụp cần có | Số ảnh cần có trong repo của một SCR = số kích thước đã cấu hình, là ảnh của trạng thái mặc định ở từng kích thước, kèm dòng tương ứng trong chỉ mục ảnh. KHI một ảnh có mã commit khác mã commit gần nhất chạm tới tệp của màn hình đó THÌ ảnh không được tính. Ảnh của các trạng thái khác (số trạng thái bắt buộc × số kích thước, trừ trạng thái mặc định) là bằng chứng sinh lại được: hệ thống chụp lại từ prototype tại mã commit của lần nộp khi tác tử review cần xem (CHK-S4-09) và khi người dùng mở SCR-51, không lưu vào repo | Ví dụ: SCR có 6 trạng thái, dự án cấu hình 2 kích thước: repo cần 2 ảnh; đủ bộ 12 ảnh được chụp lại khi cần. Thiếu 1 trong 2 ảnh của repo làm CHK-S4-08 không đạt |
-| BR-S4-23 | Lý do không sửa | KHI một nhận xét chuyển sang Không sửa THÌ bắt buộc có lý do từ 5 đến 1.000 ký tự | Lý do xuất hiện trong biên bản nhận xét |
-| BR-S4-24 | Mức nghiêm trọng của vi phạm khả năng truy cập | KHI công cụ kiểm tra xếp một vi phạm vào một trong hai mức cao nhất trong thang của nó THÌ vi phạm là "mức nghiêm trọng" và làm CHK-S4-06 không đạt | Chủ sản phẩm chốt ngày 29/11/2026 |
+| BR-S4-21 | Trạng thái bắt buộc của một SCR | Phạm vi: mọi SCR có pha nhỏ hơn hoặc bằng pha hiện tại. KHI kiểm prototype của một SCR THÌ tập trạng thái bắt buộc = 4 trạng thái chung (mặc định, đang tải, rỗng, lỗi) + một trạng thái cho mỗi mức phân quyền của SCR trong SRS. NGOẠI LỆ: SCR được đánh dấu "không tải dữ liệu" kèm lý do thì không cần "đang tải" và "rỗng" | Ví dụ: SCR có 2 mức phân quyền cần 4 + 2 = 6 trạng thái |
+| BR-S4-22 | Số ảnh chụp cần có | Phạm vi: mọi SCR có trong prototype. Số ảnh cần có trong repo của một SCR = số kích thước đã cấu hình, là ảnh của trạng thái mặc định ở từng kích thước, kèm dòng tương ứng trong chỉ mục ảnh. KHI một ảnh có mã commit khác mã commit gần nhất chạm tới tệp của màn hình đó THÌ ảnh không được tính. Ảnh của các trạng thái khác (số trạng thái bắt buộc × số kích thước, trừ trạng thái mặc định) là bằng chứng sinh lại được: hệ thống chụp lại từ prototype tại mã commit của lần nộp khi tác tử review cần xem (CHK-S4-09) và khi người dùng mở SCR-51, không lưu vào repo | Ví dụ: SCR có 6 trạng thái, dự án cấu hình 2 kích thước: repo cần 2 ảnh; đủ bộ 12 ảnh được chụp lại khi cần. Thiếu 1 trong 2 ảnh của repo làm CHK-S4-08 không đạt |
+| BR-S4-23 | Lý do không sửa | Phạm vi: nhận xét trên prototype. KHI một nhận xét chuyển sang Không sửa THÌ bắt buộc có lý do từ 5 đến 1.000 ký tự | Lý do xuất hiện trong biên bản nhận xét |
+| BR-S4-24 | Mức nghiêm trọng của vi phạm khả năng truy cập | Phạm vi: CHK-S4-06. KHI công cụ kiểm tra xếp một vi phạm vào một trong hai mức cao nhất trong thang của nó THÌ vi phạm là "mức nghiêm trọng" và làm CHK-S4-06 không đạt | Chủ sản phẩm chốt ngày 29/11/2026 |
 
 ## 6. Dữ liệu
 

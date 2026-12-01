@@ -1,11 +1,17 @@
 /** Bảng mọi điểm cuối đã làm: `operationId` tới hàm xử lý. */
 import type { RouteTable } from '../app.js';
 import { connectionRoutes } from './connection.js';
+import { crRoutes } from './crs.js';
 import { evalRoutes } from './eval.js';
+import { exportRoutes } from './exports.js';
+import { gateRoutes } from './gates.js';
+import { localeRoutes } from './locale.js';
 import { documentReadRoutes } from './documents.js';
 import { documentWriteRoutes } from './documents-write.js';
 import { projectRoutes } from './projects.js';
+import { runRoutes } from './runs.js';
 import { sessionRoutes } from './session.js';
+import { s1Routes, s2Routes } from './stages.js';
 import { traceRoutes } from './trace.js';
 
 export const ROUTES: RouteTable = {
@@ -14,6 +20,13 @@ export const ROUTES: RouteTable = {
   ...documentReadRoutes,
   ...documentWriteRoutes,
   ...traceRoutes,
+  ...gateRoutes,
+  ...runRoutes,
   ...connectionRoutes,
   ...evalRoutes,
+  ...exportRoutes,
+  ...localeRoutes,
+  ...crRoutes,
+  ...s1Routes,
+  ...s2Routes,
 };

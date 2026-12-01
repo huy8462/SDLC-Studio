@@ -82,7 +82,7 @@ describe('điểm cuối nhóm dự án, người dùng, lưu vết, tổng quan
     expect(project).toMatchObject({ code: 'SDLC-STUDIO', mainBranch: 'main', currentPhase: 0 });
 
     expect(await call('listProjects', 'GET', '/api/v1/projects', 200)).toEqual([
-      { code: 'SDLC-STUDIO', name: 'SDLC Studio', activeStage: 1, gateStatus: 'not_open' },
+      { code: 'SDLC-STUDIO', name: 'SDLC Studio', activeStage: 1, gateStatus: 'drafting' },
     ]);
     const base = '/api/v1/projects/SDLC-STUDIO';
     await call('getProject', 'GET', base, 200);

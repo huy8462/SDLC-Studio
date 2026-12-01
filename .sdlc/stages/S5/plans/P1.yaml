@@ -84,7 +84,7 @@ frCodes:
 - FR-TRC-08
 defCodes: []
 version: 1
-status: draft
+status: approved
 approach: 'Dựng bộ máy cổng trước vì mọi giai đoạn đều nộp vào cổng: trạng thái tài liệu và phiên bản, ma trận truy vết, khung CHK, nộp, ký. Tiếp theo là bộ điều phối tác tử trên cây làm việc phụ, vì tác tử review của cổng và tác tử soạn của giai đoạn 1, 2 đều chạy qua nó. Sau đó là xuất bản, song ngữ, gói miền và yêu cầu thay đổi. Hai gói giai đoạn 1 và 2 làm sau cùng, dùng lại toàn bộ khung của lõi. Từ mốc M1.2, mỗi tài liệu của chính dự án SDLC-Studio được nộp vào cổng trên sản phẩm; từ M1.5, thay đổi tài liệu đã ký đi qua CR trên sản phẩm thay cho phiếu CR viết tay ở `docs/CR`. Bước thực hiện của từng TSK được soạn khi mở đợt, dựa trên mã nguồn thực tế của Pha 0, và chủ sản phẩm duyệt kế hoạch của đợt trước khi giao TSK đầu tiên.'
 buildOrder:
 - database
@@ -105,3 +105,5 @@ risks: '(1) Tác tử ghi ngoài phạm vi hoặc sai cấu trúc (rủi ro 6 c�
 baselineCommit: 3133ff8
 deferred: []
 revisions: []
+approvedBy: Huy
+approvedAt: '2026-11-30T00:24:11Z'

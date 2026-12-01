@@ -14,8 +14,17 @@ designRefs: []
 dependsOn:
 - TSK-068
 - TSK-038
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: '`previewImpact(changedCodes)` từ `closure` của CMP-03 (ERR-CHG-01); `createCr`, `editImpact` với dòng sửa tay kèm lý do (ERR-CHG-02), giữ `systemImpact`'
+  files:
+  - packages/core/change/impact.ts
+  - packages/core/change/create.ts
+  - packages/core/change/impact.test.ts
+  brCodes:
+  - BR-COR-24
+  verify: Mã không tồn tại trả ERR-CHG-01; dòng sửa tay thiếu lý do trả ERR-CHG-02
+doneCriteria: Danh sách tác động của một BO trên repo SDLC-Studio đi xuống tới mọi mã phụ thuộc, sắp và gộp đúng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

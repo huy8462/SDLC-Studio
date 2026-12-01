@@ -112,16 +112,20 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       const timeout = new AbortController();
       const timer = setTimeout(() => timeout.abort(), init.timeoutMs ?? timeoutMs);
       const signal = init.signal ? AbortSignal.any([init.signal, timeout.signal]) : timeout.signal;
+      // Tệp tải lên đi dạng multipart: trình duyệt tự đặt Content-Type kèm ranh giới.
+      const form = typeof FormData !== 'undefined' && init.body instanceof FormData;
       let response: Response;
       try {
         response = await doFetch(`${API_BASE}${path}${qs}`, {
           method: init.method ?? 'GET',
           headers: {
             Accept: 'application/json',
-            ...(init.body === undefined ? {} : { 'Content-Type': 'application/json' }),
+            ...(init.body === undefined || form ? {} : { 'Content-Type': 'application/json' }),
           },
           credentials: 'same-origin',
-          ...(init.body === undefined ? {} : { body: JSON.stringify(init.body) }),
+          ...(init.body === undefined
+            ? {}
+            : { body: form ? (init.body as FormData) : JSON.stringify(init.body) }),
           signal,
         });
       } catch (e) {

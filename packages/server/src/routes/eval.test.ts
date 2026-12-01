@@ -49,9 +49,12 @@ describe('listEvalRuns (TSK-029)', () => {
     const body = r.json<{ at: string; stages: unknown[] }[]>();
     expect(matchesContract('listEvalRuns', 200, body).errors).toBe('');
     expect(body.map((x) => x.at)).toEqual(['2026-11-29T11:00:00Z', '2026-11-29T10:00:00Z']);
-    expect(body[0]?.stages).toEqual([
-      { stage: 0, seededTotal: 3, seededFound: 3, detectionPercent: '100.0' },
-    ]);
+    expect(body[0]?.stages[0]).toEqual({
+      stage: 0,
+      seededTotal: 3,
+      seededFound: 3,
+      detectionPercent: '100.0',
+    });
   });
 
   it('chưa chạy lần nào: danh sách rỗng; không phải bộ đề: 404 SYS-03', async () => {
@@ -73,5 +76,69 @@ describe('listEvalRuns (TSK-029)', () => {
     await ready();
     const r = await server.call({ method: 'GET', url: '/api/v1/evals' });
     expect(r.statusCode).toBe(200);
+  });
+});
+
+describe('startEvalRun, getEvalRun (TSK-073)', () => {
+  const STAGES = [
+    { stage: 0, seededTotal: 3, seededFound: 3, detectionPercent: '100.0' },
+    {
+      stage: 1,
+      seededTotal: 1,
+      seededFound: 1,
+      detectionPercent: '100.0',
+      impactExpected: 8,
+      impactMatched: 8,
+      impactPercent: '100.0',
+      extraLines: 0,
+    },
+    { stage: 2, seededTotal: 2, seededFound: 2, detectionPercent: '100.0' },
+  ];
+
+  it('chạy bộ đề với sổ CHK của bản cài đặt, ghi kết quả; đọc lại một lần chạy', async () => {
+    await ready();
+    const r = await server.call({
+      method: 'POST',
+      url: '/api/v1/evals',
+      payload: { suitePath: dir },
+    });
+    expect(r.statusCode, r.body).toBe(201);
+    const run = r.json<{ runId: string; stages: unknown[]; appVersion: string }>();
+    expect(matchesContract('startEvalRun', 201, run).errors).toBe('');
+    expect(run.stages).toEqual(STAGES);
+    const one = await server.call({
+      method: 'GET',
+      url: `/api/v1/evals/${run.runId}?suitePath=${encodeURIComponent(dir)}`,
+    });
+    expect(one.statusCode).toBe(200);
+    expect(matchesContract('getEvalRun', 200, one.json()).errors).toBe('');
+    expect(one.json()).toEqual(run);
+    const only = await server.call({
+      method: 'POST',
+      url: '/api/v1/evals',
+      payload: { suitePath: dir, stages: [2] },
+    });
+    expect(only.json<{ stages: { stage: number }[] }>().stages.map((s) => s.stage)).toEqual([0, 2]);
+  });
+
+  it('không có bộ đề, không có lần chạy: 404 SYS-03; giai đoạn sai: 400 SYS-02', async () => {
+    await ready();
+    const missing = await server.call({
+      method: 'POST',
+      url: '/api/v1/evals',
+      payload: { suitePath: join(dir, 'x') },
+    });
+    expect([missing.statusCode, missing.json<{ code: string }>().code]).toEqual([404, 'SYS-03']);
+    const bad = await server.call({
+      method: 'POST',
+      url: '/api/v1/evals',
+      payload: { suitePath: dir, stages: [9] },
+    });
+    expect([bad.statusCode, bad.json<{ code: string }>().code]).toEqual([400, 'SYS-02']);
+    const none = await server.call({
+      method: 'GET',
+      url: `/api/v1/evals/khong-co?suitePath=${encodeURIComponent(dir)}`,
+    });
+    expect(none.statusCode).toBe(404);
   });
 });

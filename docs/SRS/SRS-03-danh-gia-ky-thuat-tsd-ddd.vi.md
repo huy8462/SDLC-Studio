@@ -5,14 +5,14 @@ type: SRS
 stage: 2
 title: "SRS-03. Giai đoạn 3: đánh giá kỹ thuật, TSD và DDD"
 language: vi
-version: "0.2"
+version: "0.3"
 ---
 # SRS-03. Giai đoạn 3: đánh giá kỹ thuật, TSD và DDD
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-03 |
-| Phiên bản | 0.2 |
+| Phiên bản | 0.3 |
 | Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026. Bản 0.2 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.vi.md) bản 0.1; [SRS-00](SRS-00-loi-va-nen-tang-web.vi.md) bản 0.1 |
@@ -26,6 +26,7 @@ version: "0.2"
 |---|---|---|---|---|---|
 | (chưa có) | 28/11/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ BRD-03 | Chủ sản phẩm yêu cầu viết bộ SRS | 0.1 |
 | 0.1 | 29/11/2026 | FR-S3-01, FR-S3-03, FR-S3-05, FR-S3-06, FR-S3-09 | FR dẫn tới BR-S3-01 đến 06, BR-S3-22, BR-S3-24 | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.2 |
+| 0.2 | 30/11/2026 | BR-S3-22 đến 24 | Thêm nhãn Phạm vi, KHI, THÌ; nội dung quy tắc giữ nguyên | Yêu cầu thay đổi số 13: kết quả TSK-089, chạy cổng 1, 2 trên tài liệu của chính SDLC Studio | 0.3 |
 
 Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Các chức năng dùng chung theo SRS-00. Mã FR-S3-01 đến FR-S3-13 ứng lần lượt với BRQ-S3-11 đến BRQ-S3-23.
 
@@ -153,9 +154,9 @@ BR-S3-01 đến BR-S3-06 giữ nguyên mã và nội dung ở mục 6 của BRD-
 | Mã | Quy tắc | Điều kiện, cách xử lý | Kết quả, ghi chú |
 |---|---|---|---|
 | BR-S3-21 | Cách đối chiếu API | Phạm vi: mọi API và EVT của SRS thuộc pha hiện tại. Với mỗi API của SRS, hệ thống tìm các điểm cuối trong DDD ghi mã API đó, rồi so 4 thuộc tính: tên trường, kiểu, tính bắt buộc, mã lỗi. KHI một trường của SRS không có trong DDD, hoặc khác kiểu, hoặc khác tính bắt buộc, hoặc một mã lỗi của SRS không có trong DDD, hoặc DDD có trường hay mã lỗi mà SRS không có THÌ ghi một khác biệt. NGOẠI LỆ: trường của DDD được đánh dấu "kỹ thuật" và có ghi mã ADR | Số khác biệt lớn hơn 0 làm CHK-S3-04 không đạt (BR-S3-03) |
-| BR-S3-22 | Vòng đời ADR | KHI một ADR mới thay một ADR ở trạng thái Đã chọn THÌ ADR cũ chuyển sang Bị thay thế và ghi mã ADR thay nó. ADR không bị xóa | Chuyển trạng thái hợp lệ: Đề xuất sang Đã chọn; Đã chọn sang Bị thay thế |
-| BR-S3-23 | Mức đáp ứng NFR của một phương án | Mỗi ô của bảng so sánh nhận một trong 3 giá trị: Đáp ứng, Đáp ứng một phần, Không đáp ứng, kèm lý do từ 1 đến 500 ký tự | Ô trống làm phương án không chọn được |
-| BR-S3-24 | Phạm vi theo pha | KHI kiểm tra phủ yêu cầu (BR-S3-01) THÌ chỉ tính FR, NFR có pha nhỏ hơn hoặc bằng pha hiện tại của dự án | FR của pha sau chưa gán không làm cổng bị chặn |
+| BR-S3-22 | Vòng đời ADR | Phạm vi: mọi ADR của dự án. KHI một ADR mới thay một ADR ở trạng thái Đã chọn THÌ ADR cũ chuyển sang Bị thay thế và ghi mã ADR thay nó. ADR không bị xóa | Chuyển trạng thái hợp lệ: Đề xuất sang Đã chọn; Đã chọn sang Bị thay thế |
+| BR-S3-23 | Mức đáp ứng NFR của một phương án | Phạm vi: bảng so sánh phương án của giai đoạn 3. KHI ghi một ô của bảng so sánh THÌ ô nhận một trong 3 giá trị: Đáp ứng, Đáp ứng một phần, Không đáp ứng, kèm lý do từ 1 đến 500 ký tự | Ô trống làm phương án không chọn được |
+| BR-S3-24 | Phạm vi theo pha | Phạm vi: CHK của giai đoạn 3. KHI kiểm tra phủ yêu cầu (BR-S3-01) THÌ chỉ tính FR, NFR có pha nhỏ hơn hoặc bằng pha hiện tại của dự án | FR của pha sau chưa gán không làm cổng bị chặn |
 
 ## 6. Dữ liệu
 

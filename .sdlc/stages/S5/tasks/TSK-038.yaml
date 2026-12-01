@@ -12,8 +12,24 @@ defCodes: []
 designRefs:
 - CodeNeighbors
 dependsOn: []
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: '`traceMatrix(index, layers, {phase, onlyGaps})`: mỗi dòng từ một mã của tầng đầu, cột là tập mã đạt tới được qua liên kết xuống'
+  files:
+  - packages/core/trace/matrix.ts
+  - packages/core/trace/matrix.test.ts
+  brCodes:
+  - BR-COR-21
+  verify: Bộ lọc pha và chỗ thiếu đúng trên bộ dữ liệu mẫu; tỷ lệ phủ đi kèm theo BR-COR-21
+- order: 2
+  action: '`neighbors(code)` trả `CodeNeighbors`; `closure(codes)` duyệt hai chiều cho CMP-10; `searchCodes(q)` theo tiền tố mã hoặc từ trong vùng khai báo'
+  files:
+  - packages/core/trace/neighbors.ts
+  - packages/core/trace/neighbors.test.ts
+  - packages/core/trace/index.ts
+  brCodes: []
+  verify: Mã FR-PRJ-01 của repo cho đúng BRQ phía trên và BR, SCR phía dưới; closure không lan sang nhánh khác
+doneCriteria: Ma trận BO tới FR của dự án SDLC-Studio dựng đúng; mã lân cận và tìm mã trả kết quả tất định. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

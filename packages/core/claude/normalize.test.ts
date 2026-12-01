@@ -36,7 +36,8 @@ describe('chuẩn hóa luồng Claude Code (mục 5.7 của DDD-00, dữ liệu 
     const last = events.at(-2);
     expect(last?.usage).toMatchObject({
       source: 'subscription_reported',
-      inputTokens: 2,
+      // 2 + 12.500 ghi bộ đệm + 16.825 đọc bộ đệm
+      inputTokens: 29_327,
       outputTokens: 4,
     });
     expect(last?.usage?.reported).toHaveProperty('total_cost_usd');
@@ -98,6 +99,18 @@ describe('chuẩn hóa luồng Claude Code (mục 5.7 của DDD-00, dữ liệu 
     expect(v.retryable).toBe(false);
   });
 
+  it('lệnh shell bị từ chối trong phiên đã hoàn tất không làm hỏng lần chạy; bị chặn ghi thì vẫn lỗi', () => {
+    const { signals } = normalizeStream(fixture('session-minimal'), 'subscription', clock);
+    const withShell = { ...signals, denials: [{ tool: 'PowerShell' }, { tool: 'Bash' }] };
+    expect(classify(withShell, { exitCode: 0, timedOut: false }).error).toBeUndefined();
+    const withWrite = { ...signals, denials: [{ tool: 'Bash' }, { tool: 'Write', path: 'x.md' }] };
+    expect(classify(withWrite, { exitCode: 0, timedOut: false }).error?.params).toMatchObject({
+      tool: 'Write',
+    });
+    const failed = { ...withShell, result: { isError: true } };
+    expect(classify(failed, { exitCode: 1, timedOut: false }).error?.code).toBe('ERR-PRJ-04');
+  });
+
   it('chưa đăng nhập: ERR-AIC-02, không gọi lại', () => {
     const { signals } = normalizeStream(fixture('session-auth-failed'), 'subscription', clock);
     expect(signals.errors).toEqual(['authentication_failed']);
@@ -127,7 +140,11 @@ describe('chuẩn hóa luồng Claude Code (mục 5.7 của DDD-00, dữ liệu 
 
   it('khóa API: usage là api_tokens, không có reported', () => {
     const { signals } = normalizeStream(fixture('session-minimal'), 'api_key', clock);
-    expect(signals.usage).toEqual({ source: 'api_tokens', inputTokens: 2, outputTokens: 4 });
+    expect(signals.usage).toEqual({
+      source: 'api_tokens',
+      inputTokens: 29_327,
+      outputTokens: 4,
+    });
   });
 
   it('dòng hỏng và dòng lạ bị bỏ qua', () => {

@@ -577,6 +577,43 @@ table.tbl {
 .toolbar .field {
   flex: 0 1 12rem;
 }
+.diff-add {
+  background: var(--color-green-0);
+  color: var(--color-green-9);
+}
+.diff-del {
+  background: var(--color-red-0);
+  color: var(--color-red-9);
+  text-decoration: line-through;
+}
+.diff-lines p {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.kv {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+  gap: var(--spacing-xs) var(--spacing-md);
+  margin: 0;
+}
+.kv dt {
+  color: var(--color-dimmed);
+}
+.kv dd {
+  margin: 0;
+}
+.codes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xxs) var(--spacing-xs);
+}
+.card-b .pad {
+  margin: 0;
+  padding: var(--spacing-md);
+}
 .toolbar .grow {
   flex: 1 1 auto;
 }
@@ -768,6 +805,13 @@ table.tbl {
 }
 
 @media (max-width: 48rem) {
+  .kv {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 var(--spacing-md);
+  }
+  .kv dd {
+    margin-bottom: var(--spacing-xs);
+  }
   .app {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -842,6 +886,14 @@ table.tbl {
 .tabs a[aria-current='true'] {
   border-bottom-color: var(--color-primary-6);
   color: var(--color-primary-7);
+}
+.tabs .cnt {
+  margin-left: var(--spacing-xxs);
+  padding: 0 var(--spacing-xxs);
+  border-radius: var(--radius-pill);
+  background: var(--color-gray-1);
+  color: var(--color-gray-8);
+  font-size: var(--font-size-xs);
 }
 .row.wrap {
   flex-wrap: wrap;
@@ -972,4 +1024,96 @@ pre.src {
   height: 900px;
   border: 0;
   visibility: hidden;
+}
+/* Dòng thời gian sự kiện của tác tử (SCR-22). */
+.tl {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tl li {
+  position: relative;
+  padding: 0 0 var(--spacing-md) var(--spacing-lg);
+  border-left: 2px solid var(--color-gray-3);
+  margin-left: var(--spacing-xs);
+}
+.tl li:last-child {
+  border-left-color: transparent;
+  padding-bottom: 0;
+}
+.tl li::before {
+  content: '';
+  position: absolute;
+  left: -0.45rem;
+  top: 0.25rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-gray-5);
+  border: 2px solid var(--color-surface);
+}
+.tl li.t-green::before {
+  background: var(--color-green-5);
+}
+.tl li.t-red::before {
+  background: var(--color-red-5);
+}
+.tl li.t-blue::before {
+  background: var(--color-primary-5);
+}
+.tl li.t-yellow::before {
+  background: var(--color-yellow-5);
+}
+.tl li.t-violet::before {
+  background: var(--color-violet-5);
+}
+.tl li.t-green,
+.tl li.t-red,
+.tl li.t-blue,
+.tl li.t-yellow,
+.tl li.t-violet {
+  background: transparent;
+  color: inherit;
+}
+.tl .when {
+  color: var(--color-dimmed);
+  font-size: var(--font-size-xs);
+}
+/* SCR-15, SCR-16: dòng tác động đã bỏ, văn bản nhiều dòng, hàng thêm dòng canh đáy. */
+.strike {
+  text-decoration: line-through;
+  color: var(--color-gray-7);
+}
+.pre {
+  white-space: pre-wrap;
+}
+.row.bottom {
+  align-items: flex-end;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Ba loại nội dung của báo cáo thị trường (SCR-27, FR-S1-05). */
+.hl-fact {
+  background: var(--color-green-0);
+}
+.hl-est {
+  background: var(--color-yellow-0);
+}
+.hl-asm {
+  background: var(--color-violet-0);
+}
+.hl-none {
+  border-bottom: 2px dashed var(--color-red-5);
 }

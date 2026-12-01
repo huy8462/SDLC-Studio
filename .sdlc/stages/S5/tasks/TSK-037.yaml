@@ -12,8 +12,19 @@ designRefs:
 - SCR-08
 dependsOn:
 - TSK-036
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: 'Màn hình SCR-08 ở `/p/:projectId/doc/:docId/diff`: chọn hai phiên bản, danh sách mục kèm nhãn trạng thái, khác biệt theo dòng; nút từ SCR-07'
+  files:
+  - packages/web/src/screens/VersionDiff.tsx
+  - packages/web/src/screens/VersionDiff.test.tsx
+  - packages/web/src/main.tsx
+  - packages/web/src/api/endpoints.ts
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  brCodes: []
+  verify: Test giao diện đạt; so ảnh chụp với prototype SCR-08
+doneCriteria: SCR-08 khớp prototype ở hai cỡ màn hình, đủ bốn trạng thái dữ liệu, 0 vi phạm axe mức nghiêm trọng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

@@ -14,10 +14,25 @@
       "types": "./dist/kernel/index.d.ts",
       "default": "./dist/kernel/index.js"
     },
+    "./agent": {
+      "sdlc-source": "./agent/index.ts",
+      "types": "./dist/agent/index.d.ts",
+      "default": "./dist/agent/index.js"
+    },
     "./audit": {
       "sdlc-source": "./audit/index.ts",
       "types": "./dist/audit/index.d.ts",
       "default": "./dist/audit/index.js"
+    },
+    "./browser": {
+      "sdlc-source": "./browser/index.ts",
+      "types": "./dist/browser/index.d.ts",
+      "default": "./dist/browser/index.js"
+    },
+    "./change": {
+      "sdlc-source": "./change/index.ts",
+      "types": "./dist/change/index.d.ts",
+      "default": "./dist/change/index.js"
     },
     "./claude": {
       "sdlc-source": "./claude/index.ts",
@@ -34,10 +49,25 @@
       "types": "./dist/eval/index.d.ts",
       "default": "./dist/eval/index.js"
     },
+    "./gate": {
+      "sdlc-source": "./gate/index.ts",
+      "types": "./dist/gate/index.d.ts",
+      "default": "./dist/gate/index.js"
+    },
     "./git": {
       "sdlc-source": "./git/index.ts",
       "types": "./dist/git/index.d.ts",
       "default": "./dist/git/index.js"
+    },
+    "./http": {
+      "sdlc-source": "./http/index.ts",
+      "types": "./dist/http/index.d.ts",
+      "default": "./dist/http/index.js"
+    },
+    "./i18n": {
+      "sdlc-source": "./i18n/index.ts",
+      "types": "./dist/i18n/index.d.ts",
+      "default": "./dist/i18n/index.js"
     },
     "./install": {
       "sdlc-source": "./install/index.ts",
@@ -49,25 +79,25 @@
       "types": "./dist/project/index.d.ts",
       "default": "./dist/project/index.js"
     },
+    "./publish": {
+      "sdlc-source": "./publish/index.ts",
+      "types": "./dist/publish/index.d.ts",
+      "default": "./dist/publish/index.js"
+    },
     "./report": {
       "sdlc-source": "./report/index.ts",
       "types": "./dist/report/index.d.ts",
       "default": "./dist/report/index.js"
     },
-    "./i18n": {
-      "sdlc-source": "./i18n/messages.ts",
-      "types": "./dist/i18n/messages.d.ts",
-      "default": "./dist/i18n/messages.js"
+    "./testing": {
+      "sdlc-source": "./testing/index.ts",
+      "types": "./dist/testing/index.d.ts",
+      "default": "./dist/testing/index.js"
     },
     "./trace": {
       "sdlc-source": "./trace/index.ts",
       "types": "./dist/trace/index.d.ts",
       "default": "./dist/trace/index.js"
-    },
-    "./testing": {
-      "sdlc-source": "./testing/index.ts",
-      "types": "./dist/testing/index.d.ts",
-      "default": "./dist/testing/index.js"
     }
   },
   "files": [
@@ -77,8 +107,13 @@
     "@napi-rs/keyring": "2.1.2",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
+    "diff": "8.0.4",
+    "docx": "9.15.4",
     "execa": "10.2.1",
+    "fflate": "0.8.3",
+    "mermaid": "11.17.2",
     "pino": "10.4.0",
+    "playwright-core": "1.63.0",
     "remark-gfm": "4.0.1",
     "remark-parse": "11.0.0",
     "unified": "11.0.5",

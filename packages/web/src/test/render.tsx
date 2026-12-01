@@ -31,7 +31,10 @@ export function installDomShims(): void {
   Element.prototype.scrollIntoView ??= () => undefined;
 }
 
-export type Reply = { status: number; body?: unknown } | (() => Promise<Response>);
+export type Reply =
+  | { status: number; body?: unknown }
+  | (() => Promise<Response>)
+  | (() => { status: number; body?: unknown });
 export type Handlers = Record<string, Reply | ((body: unknown) => Reply)>;
 
 export interface Call {
@@ -57,8 +60,11 @@ export function fakeServer(handlers: Handlers) {
     }
     const reply =
       typeof h === 'function' && h.length === 1 ? (h as (b: unknown) => Reply)(body) : h;
-    if (typeof reply === 'function') return (reply as () => Promise<Response>)();
-    const r = reply as { status: number; body?: unknown };
+    // Hàm không tham số trả `Response` hoặc một `Reply` dạng đối tượng (trả lời đổi theo lần gọi).
+    const out: unknown =
+      typeof reply === 'function' ? await (reply as () => Promise<unknown> | unknown)() : reply;
+    if (out instanceof Response) return out;
+    const r = out as { status: number; body?: unknown };
     return new Response(r.body === undefined ? null : JSON.stringify(r.body), {
       status: r.status,
       headers: { 'Content-Type': 'application/json' },

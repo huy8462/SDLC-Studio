@@ -24,8 +24,16 @@ designRefs:
 - rejectCr
 dependsOn:
 - TSK-070
-steps: []
-doneCriteria: Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. Điều kiện riêng được soạn cùng bước thực hiện khi mở đợt.
+steps:
+- order: 1
+  action: Thêm `listCrs`, `previewImpact`, `createCr`, `getCr`, `editImpact`, `approveCr`, `rejectCr`
+  files:
+  - packages/server/src/routes/crs.ts
+  - packages/server/src/routes/crs.test.ts
+  - packages/server/src/routes/index.ts
+  brCodes: []
+  verify: Test hợp đồng đạt
+doneCriteria: Bảy điểm cuối nhóm thay đổi đạt test hợp đồng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

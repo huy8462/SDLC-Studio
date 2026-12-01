@@ -5,14 +5,14 @@ type: SRS
 stage: 2
 title: "SRS-08. Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng"
 language: vi
-version: "0.4"
+version: "0.5"
 ---
 # SRS-08. Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Mã tài liệu | SRS-08 |
-| Phiên bản | 0.4 |
+| Phiên bản | 0.5 |
 | Trạng thái | Đã ký: chủ sản phẩm ký chốt ngày 28/11/2026; bản 0.3 theo yêu cầu thay đổi số 4 (năm đề xuất của giai đoạn 4), chủ sản phẩm duyệt ngày 29/11/2026; bản 0.4 theo yêu cầu thay đổi số 8 (sửa nội dung cho vi phạm truy vết), chủ sản phẩm duyệt ngày 29/11/2026 |
 | Ngày lập | 28/11/2026 |
 | Tài liệu cha | [SRS tổng quan](SRS-SDLC-Studio-tong-quan.vi.md) bản 0.2; [SRS-00](SRS-00-loi-va-nen-tang-web.vi.md) bản 0.2 |
@@ -28,6 +28,7 @@ version: "0.4"
 | 0.1 | 28/11/2026 | Mục 1.2 | Bỏ ghi chú chờ xác nhận về việc giai đoạn 8 chạy song song giai đoạn 7 và cổng 8 ký trước cổng 7 | Chủ sản phẩm chốt ngày 28/11/2026 | 0.2 |
 | 0.2 | 29/11/2026 | Mục 7.2, mục 13 | Thêm bảng trường của SCR-74, SCR-77, SCR-79, SCR-80 (7 trường); đóng Open item 48 | Yêu cầu thay đổi số 4: năm đề xuất của giai đoạn 4 mà chủ sản phẩm duyệt khi ký giai đoạn 4 ngày 29/11/2026 | 0.3 |
 | 0.3 | 29/11/2026 | FR-S8-03 đến 06, FR-S8-08, FR-S8-10, FR-S8-12, FR-S8-16; BR-S8-21 đến 26 | FR dẫn tới BR-S8-01 đến 03, BR-S8-05, BR-S8-06, BR-S8-24 đến 26; mã ví dụ đặt trong dấu huyền | Yêu cầu thay đổi số 8: sửa nội dung cho 142 vi phạm truy vết, chủ sản phẩm duyệt ngày 29/11/2026 | 0.4 |
+| 0.4 | 30/11/2026 | BR-S8-21 đến 26, bảng trường SCR-76 | Thêm nhãn Phạm vi, KHI, THÌ; điền cột Kiểm tra của trường "Người chạy" | Yêu cầu thay đổi số 13: kết quả TSK-089, chạy cổng 1, 2 trên tài liệu của chính SDLC Studio | 0.5 |
 
 Chủ sản phẩm đã ký chốt tài liệu này ngày 28/11/2026; nội dung còn ghi "(chờ xác nhận, Open item n)" dùng giá trị đề xuất cho tới khi chốt riêng. Các chức năng dùng chung theo SRS-00. Mã FR-S8-01 đến FR-S8-12 ứng lần lượt với BRQ-S8-11 đến BRQ-S8-22.
 
@@ -163,12 +164,12 @@ BR-S8-01 đến BR-S8-06 giữ nguyên mã và nội dung ở mục 6 của BRD-
 <!-- sdlc:table declares=BR -->
 | Mã | Quy tắc | Điều kiện, cách xử lý | Kết quả, ghi chú |
 |---|---|---|---|
-| BR-S8-21 | Hiệu lực của kết quả chạy thử | Một mục OPS loại thao tác có kết quả chạy thử đạt còn hiệu lực KHI kết quả chạy thử mới nhất của mục là Đạt và mã băm nội dung lưu cùng kết quả đó trùng mã băm nội dung hiện tại của mục. Mục OPS loại tham khảo không cần chạy thử | Ví dụ: `OPS-05` chạy thử Đạt ngày 01/12/2026. Ngày 03/12/2026 sửa bước 4 của `OPS-05`: kết quả hết hiệu lực, CHK-S8-05 không đạt cho tới khi chạy thử lại. `OPS-06` không sửa: kết quả Đạt của bản phát hành trước vẫn dùng được |
-| BR-S8-22 | Mục cần cập nhật theo bản phát hành | Danh sách đã đổi của một REL gồm: các FR trong REL; các SCR nối với các FR đó hoặc có đặc tả đổi từ REL trước; các CMP nối với các FR đó. Một mục UG cần cập nhật KHI nó dẫn tới ít nhất một SCR hoặc FR trong danh sách. Một mục OPS cần cập nhật KHI nó dẫn tới ít nhất một CMP trong danh sách, hoặc cảnh báo của nó đã đổi. Ở REL đầu tiên, mọi SCR được coi là đã đổi | Ví dụ: `REL-1.1`.0 có `FR-ORD-03`, nối với SCR-12. `UG-03` và `UG-07` dẫn tới SCR-12, `UG-05` dẫn tới SCR-14: danh sách cần cập nhật gồm 2 mục `UG-03`, `UG-07` và ảnh của SCR-12 được chụp lại |
-| BR-S8-23 | Môi trường chụp ảnh | KHI môi trường được chọn có đánh dấu production, hoặc không có đánh dấu "dùng dữ liệu mẫu" THÌ hệ thống không chụp (ERR-S8-03). Không có ngoại lệ | Thực hiện BR-S8-04 và NFR-02 |
-| BR-S8-24 | Mục dành cho người dùng cuối | Một SCR dành cho người dùng cuối KHI không có đánh dấu "màn hình nội bộ" trong SRS. Một ERR hiển thị cho người dùng cuối KHI có đánh dấu "hiển thị cho người dùng cuối" trong SRS. Chỉ các SCR và ERR của bản SRS ở Đã ký được tính | Dữ liệu kiểm của CHK-S8-01 và CHK-S8-02 |
-| BR-S8-25 | Độ phủ của release notes | Release notes của một REL đủ KHI mỗi mã FR và mỗi mã DEF trong danh sách của REL xuất hiện ít nhất một lần trong release notes | Ví dụ: REL có 5 FR và 3 DEF; release notes nêu 5 FR và 2 DEF: CHK-S8-06 không đạt với 1 vi phạm ghi mã DEF còn thiếu |
-| BR-S8-26 | Số ảnh theo ngôn ngữ | KHI sản phẩm có n ngôn ngữ giao diện (n bằng 1 hoặc 2) THÌ mỗi bước có ảnh của một mục UG cần đúng n ảnh, mỗi ngôn ngữ một ảnh, cùng mã bản build | Ví dụ: sản phẩm 2 ngôn ngữ, mục `UG-03` có 4 bước có ảnh: cần 8 ảnh; có 7 ảnh thì CHK-S8-04 ghi 1 vi phạm cho SCR của bước thiếu |
+| BR-S8-21 | Hiệu lực của kết quả chạy thử | Phạm vi: mục OPS loại thao tác. KHI kết quả chạy thử mới nhất của mục là Đạt và mã băm nội dung lưu cùng kết quả đó trùng mã băm nội dung hiện tại của mục THÌ mục có kết quả chạy thử đạt còn hiệu lực. Mục OPS loại tham khảo không cần chạy thử | Ví dụ: `OPS-05` chạy thử Đạt ngày 01/12/2026. Ngày 03/12/2026 sửa bước 4 của `OPS-05`: kết quả hết hiệu lực, CHK-S8-05 không đạt cho tới khi chạy thử lại. `OPS-06` không sửa: kết quả Đạt của bản phát hành trước vẫn dùng được |
+| BR-S8-22 | Mục cần cập nhật theo bản phát hành | Phạm vi: mục UG và OPS khi có REL mới. Danh sách đã đổi của một REL gồm: các FR trong REL; các SCR nối với các FR đó hoặc có đặc tả đổi từ REL trước; các CMP nối với các FR đó. KHI một mục UG dẫn tới ít nhất một SCR hoặc FR trong danh sách THÌ mục cần cập nhật. KHI một mục OPS dẫn tới ít nhất một CMP trong danh sách, hoặc cảnh báo của nó đã đổi, THÌ mục cần cập nhật. Ở REL đầu tiên, mọi SCR được coi là đã đổi | Ví dụ: `REL-1.1`.0 có `FR-ORD-03`, nối với SCR-12. `UG-03` và `UG-07` dẫn tới SCR-12, `UG-05` dẫn tới SCR-14: danh sách cần cập nhật gồm 2 mục `UG-03`, `UG-07` và ảnh của SCR-12 được chụp lại |
+| BR-S8-23 | Môi trường chụp ảnh | Phạm vi: chụp ảnh cho tài liệu hướng dẫn. KHI môi trường được chọn có đánh dấu production, hoặc không có đánh dấu "dùng dữ liệu mẫu" THÌ hệ thống không chụp (ERR-S8-03). Không có ngoại lệ | Thực hiện BR-S8-04 và NFR-02 |
+| BR-S8-24 | Mục dành cho người dùng cuối | Phạm vi: SCR và ERR của bản SRS ở Đã ký. KHI một SCR không có đánh dấu "màn hình nội bộ" trong SRS THÌ SCR dành cho người dùng cuối. KHI một ERR có đánh dấu "hiển thị cho người dùng cuối" trong SRS THÌ ERR hiển thị cho người dùng cuối. Chỉ các SCR và ERR của bản SRS ở Đã ký được tính | Dữ liệu kiểm của CHK-S8-01 và CHK-S8-02 |
+| BR-S8-25 | Độ phủ của release notes | Phạm vi: release notes của một REL. KHI mỗi mã FR và mỗi mã DEF trong danh sách của REL xuất hiện ít nhất một lần trong release notes THÌ release notes đủ | Ví dụ: REL có 5 FR và 3 DEF; release notes nêu 5 FR và 2 DEF: CHK-S8-06 không đạt với 1 vi phạm ghi mã DEF còn thiếu |
+| BR-S8-26 | Số ảnh theo ngôn ngữ | Phạm vi: các bước có ảnh của mục UG. KHI sản phẩm có n ngôn ngữ giao diện (n bằng 1 hoặc 2) THÌ mỗi bước có ảnh của một mục UG cần đúng n ảnh, mỗi ngôn ngữ một ảnh, cùng mã bản build | Ví dụ: sản phẩm 2 ngôn ngữ, mục `UG-03` có 4 bước có ảnh: cần 8 ảnh; có 7 ảnh thì CHK-S8-04 ghi 1 vi phạm cho SCR của bước thiếu |
 
 ## 6. Dữ liệu
 
@@ -246,7 +247,7 @@ SCR-76 Kết quả chạy thử:
 | STT | Trường | Loại | Bắt buộc | Mặc định | Kiểm tra và ghi chú |
 |---|---|---|---|---|---|
 | 1 | Mục OPS | Danh sách chọn | M | Mục đang mở | Chỉ mục loại thao tác |
-| 2 | Người chạy | Chọn một người dùng | M | Người đang đăng nhập | |
+| 2 | Người chạy | Chọn một người dùng | M | Người đang đăng nhập | Phải là người dùng đang hoạt động của dự án |
 | 3 | Ngày chạy | Ngày | M | Ngày hiện tại | Định dạng dd/mm/yyyy; không sau ngày hiện tại |
 | 4 | Môi trường | Danh sách chọn | M | (trống) | Không cho chọn môi trường production: ERR-S8-02 |
 | 5 | Bản build | Văn bản | M | Bản build của REL | Mã commit hoặc số bản build tồn tại |
