@@ -328,6 +328,7 @@ describe('điểm cuối TSK (TSK-131)', () => {
     expect(Object.keys(ROUTES)).toEqual(
       expect.arrayContaining([
         'getTask',
+        'editContextPack',
         'assignTask',
         'runTaskChecks',
         'acceptTask',
@@ -377,7 +378,15 @@ describe('điểm cuối TSK (TSK-131)', () => {
     expect((view['context'] as { task: string }).task).toBe('TSK-001');
     expect((view['checks'] as { checkType: string }[]).map((c) => c.checkType)).toEqual(['build']);
     expect(view['review']).toMatchObject({ runId: 'r1', flags: [{ check: 'CHK-S5-11' }] });
+    expect(view['changes']).toEqual([]);
     expect(await fails('GET', `${P}/tasks/TSK-404`)).toMatchObject({ status: 404, code: 'SYS-03' });
+    const pack = await call('editContextPack', 'PUT', `${P}/tasks/TSK-001/context`, {
+      add: [{ docId: 'TSD-MAU', sectionId: '*' }],
+    });
+    expect((pack['items'] as { docId: string; source: string }[]).at(-1)).toMatchObject({
+      docId: 'TSD-MAU',
+      source: 'user_add',
+    });
 
     // TSK Sẵn sàng: chưa chạy kiểm tra, nhận, trả lại được.
     expect(await fails('POST', `${P}/tasks/TSK-001/checks`)).toMatchObject({ code: 'SYS-02' });

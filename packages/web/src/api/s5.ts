@@ -325,3 +325,31 @@ export function useConfirmTaskReview(
     onSuccess: refresh,
   });
 }
+
+export type ContextPack = Schemas['ContextPack'];
+export type ContextItem = Schemas['ContextItem'];
+export interface ContextRef {
+  readonly docId: string;
+  readonly sectionId: string;
+}
+
+/** Thêm, bớt mục của gói ngữ cảnh (`editContextPack`). */
+export function useEditContext(
+  id: string,
+  tsk: string,
+): UseMutationResult<
+  ContextPack,
+  ApiError,
+  { readonly add?: readonly ContextRef[]; readonly remove?: readonly ContextRef[] }
+> {
+  const api = useApi();
+  const refresh = useRefresh(id);
+  return useMutation({
+    mutationFn: (edit) =>
+      api.call('editContextPack', `${s5Path(id)}/tasks/${enc(tsk)}/context`, {
+        method: 'PUT',
+        body: edit as unknown as Body<'editContextPack'>,
+      }),
+    onSuccess: refresh,
+  });
+}

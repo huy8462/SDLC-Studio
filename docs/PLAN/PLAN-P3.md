@@ -16,7 +16,7 @@
 
 38 FR có cột Pha bằng 3 trong bảng gán yêu cầu của TSD: FR-AIC-08, FR-AIC-09, FR-S5-01 đến 23, FR-S6-07 đến 17, FR-S6-20, FR-S6-21.
 
-Đợt có 30 TSK, tổng 77 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 7 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 65 mục; tỷ lệ phủ 100,0 %.
+Đợt có 30 TSK, tổng 77 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 7 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 66 mục; tỷ lệ phủ 100,0 %.
 
 ## 2. Cách tiếp cận
 
@@ -442,7 +442,7 @@ Thứ tự là một sắp xếp tô-pô của đồ thị phụ thuộc. Cột 
 |---|---|
 | Lớp, mốc, thành phần | API; M3.3. Giao TSK cho tác tử code, kiểm tra và nhận; CMP-25 Gói giai đoạn 5 |
 | FR | FR-S5-03 đến 12, FR-S5-14 đến 16, FR-S5-19, FR-S5-22 |
-| Mục thiết kế phải hiện thực | Điểm cuối: `getTask`, `assignTask`, `runTaskChecks`, `acceptTask`, `returnTask`, `confirmTaskReview`, `getCodeTrace` |
+| Mục thiết kế phải hiện thực | Điểm cuối: `getTask`, `editContextPack`, `assignTask`, `runTaskChecks`, `acceptTask`, `returnTask`, `confirmTaskReview`, `getCodeTrace` |
 | Phụ thuộc | TSK-129 |
 | Điều kiện hoàn thành | 7 điểm cuối đúng `openapi.yaml`; giao và chạy kiểm tra là việc nền trả `runId`; quyền nhận, trả lại theo vai trò ký Lập trình viên hoặc Trưởng nhóm kỹ thuật của cổng 5. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. |
 | Nhánh | `tsk/TSK-131` |
@@ -634,12 +634,12 @@ Thứ tự là một sắp xếp tô-pô của đồ thị phụ thuộc. Cột 
 
 ## 6. Bảng phủ thiết kế
 
-Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 65 mục, được phủ 65 mục, tỷ lệ phủ 100,0 %.
+Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 66 mục, được phủ 66 mục, tỷ lệ phủ 100,0 %.
 
 | Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại | Có TSK ở đợt sau |
 |---|---|---|---|---|---|
 | Thực thể | 22 | 18 | 4 | 0 | 0 |
-| Điểm cuối | 30 | 30 | 0 | 0 | 0 |
+| Điểm cuối | 31 | 31 | 0 | 0 | 0 |
 | Màn hình | 10 | 10 | 0 | 0 | 0 |
 | Tích hợp | 3 | 3 | 0 | 0 | 0 |
 
@@ -677,6 +677,7 @@ Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 65 mụ
 | Điểm cuối | `listTasks` | TSK-124 |  |
 | Điểm cuối | `saveTasks` | TSK-124 |  |
 | Điểm cuối | `getTask` | TSK-131 |  |
+| Điểm cuối | `editContextPack` | TSK-131 |  |
 | Điểm cuối | `assignTask` | TSK-131 |  |
 | Điểm cuối | `runTaskChecks` | TSK-131 |  |
 | Điểm cuối | `acceptTask` | TSK-131 |  |

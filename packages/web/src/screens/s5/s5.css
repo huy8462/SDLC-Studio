@@ -52,3 +52,16 @@ fieldset[data-step] {
   border-radius: var(--radius-sm);
   padding: var(--spacing-sm);
 }
+
+/* SCR-54, SCR-55 (TSK-132) */
+.s5-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.s5-files {
+  display: grid;
+  gap: 2px;
+}

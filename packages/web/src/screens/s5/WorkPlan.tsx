@@ -599,6 +599,7 @@ function TaskTable({
       {picked ? (
         <TaskEditor
           key={picked.key}
+          projectId={projectId}
           task={picked}
           milestones={milestones}
           canEdit={editable}

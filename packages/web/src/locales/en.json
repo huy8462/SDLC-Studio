@@ -629,7 +629,9 @@
     "backToOverview": "Back to the project overview",
     "exportXlsx": "Export XLSX",
     "exportHtml": "Export HTML",
-    "exported": "Exported the traceability matrix:"
+    "exported": "Exported the traceability matrix:",
+    "toCode": "Source",
+    "toCodeOf": "Source of {{code}}"
   },
   "lookup": {
     "title": "Look up by code",
@@ -2299,7 +2301,87 @@
       "revisionReasonError": "{{min}} to {{max}} characters",
       "openRevision": "Open revision",
       "cancelRevision": "Cancel revision",
-      "toTrace": "View FR to source code trace"
+      "toTrace": "View FR to source code trace",
+      "openTask": "Open TSK detail"
+    },
+    "task": {
+      "assign": "Assign",
+      "stop": "Stop",
+      "runChecks": "Run checks",
+      "createCr": "Create CR",
+      "toPlan": "Back to the plan and TSK table",
+      "toTrace": "FR to source code traceability",
+      "needsReview": "Re-review needed before the next assignment",
+      "confirmReview": "Confirm re-reviewed",
+      "lastReturn": "Returned {{n}} time(s); latest reason",
+      "steps": "Implementation steps",
+      "colOrder": "No.",
+      "colAction": "Action to take",
+      "colFiles": "Expected files",
+      "colBr": "BRs for tests",
+      "colVerify": "How to verify",
+      "designRefs": "Design items to implement",
+      "context": "Context pack",
+      "colDoc": "Documents",
+      "colSection": "Item",
+      "colSource": "Source",
+      "sectionHint": "Section id, or * for the whole file",
+      "addItem": "Add item",
+      "remove": "Removed",
+      "removeItem": "Remove {{item}}",
+      "sources": {
+        "system": "Built by the system",
+        "user_add": "Add manually",
+        "user_remove": "Removed by hand"
+      },
+      "changes": "Code changes by file",
+      "noChanges": "No code changes yet.",
+      "colFile": "File",
+      "colAdded": "Add",
+      "colRemoved": "Removed",
+      "colNote": "Notes",
+      "outOfPlan": "Outside the expected list",
+      "checks": "Check results",
+      "colCheck": "Check",
+      "colKind": "Type",
+      "colResult": "Result",
+      "colDetail": "Details",
+      "block": "Blocking",
+      "flag": "Flag",
+      "notChecked": "Not run",
+      "moreFindings": "(and {{n}} more findings)",
+      "review": "Agent review",
+      "flagCount": "{{n}} item(s)",
+      "decide": "Accept or return",
+      "failingTitle": "{{n}} blocking check(s) not passed",
+      "failingBody": "This TSK cannot be accepted yet. Return it so the agent fixes it, or run the checks again after fixing the branch.",
+      "reason": "Reason for return",
+      "reasonHint": "Required when returning: {{min}} to {{max}} characters. The reason is passed to the code agent on its next run.",
+      "reasonError": "The reason needs {{min}} to {{max}} characters.",
+      "accept": "Accept",
+      "return": "Return",
+      "progress": "Agent progress",
+      "noRuns": "No runs for this TSK yet.",
+      "agents": {
+        "code": "Coding agent",
+        "task-review": "Review agent"
+      },
+      "runOutcome": {
+        "running": "Running",
+        "completed": "Done",
+        "stopped": "Stopped",
+        "error": "Error"
+      }
+    },
+    "trace": {
+      "title": "FR to source code traceability",
+      "sub": "Each FR of the phase: its TSKs, changed source files, and unit tests that cite the FR or one of its BRs.",
+      "phase": "Phase",
+      "phaseN": "Phase {{n}}",
+      "files": "Source files",
+      "tests": "Unit test",
+      "notAccepted": "No accepted TSK",
+      "empty": "This phase has no FR."
     }
   }
 }

@@ -69,6 +69,7 @@ import {
   checkDesignDrift,
   CODE_AGENT,
   confirmTaskReview,
+  editContextPack,
   getCodeTrace,
   getTask,
   getToolConfig,
@@ -620,6 +621,20 @@ export const s5Routes: RouteTable = {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
     return reply(await getTask(p.value.opened, p.value.actor, call.params['tsk'] ?? ''));
+  },
+
+  editContextPack: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await editContextPack(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['tsk'] ?? '',
+        call.body,
+      ),
+    );
   },
 
   assignTask: async (call) => {

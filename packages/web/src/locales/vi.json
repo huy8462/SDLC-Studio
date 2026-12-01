@@ -629,7 +629,9 @@
     "backToOverview": "Về tổng quan dự án",
     "exportXlsx": "Xuất XLSX",
     "exportHtml": "Xuất HTML",
-    "exported": "Đã xuất ma trận truy vết:"
+    "exported": "Đã xuất ma trận truy vết:",
+    "toCode": "Mã nguồn",
+    "toCodeOf": "Mã nguồn của {{code}}"
   },
   "lookup": {
     "title": "Tra cứu theo mã",
@@ -2299,7 +2301,87 @@
       "revisionReasonError": "Từ {{min}} đến {{max}} ký tự",
       "openRevision": "Mở bản sửa đổi",
       "cancelRevision": "Hủy bản sửa đổi",
-      "toTrace": "Xem truy vết FR tới mã nguồn"
+      "toTrace": "Xem truy vết FR tới mã nguồn",
+      "openTask": "Mở chi tiết TSK"
+    },
+    "task": {
+      "assign": "Giao việc",
+      "stop": "Dừng",
+      "runChecks": "Chạy kiểm tra",
+      "createCr": "Tạo CR",
+      "toPlan": "Về kế hoạch và bảng TSK",
+      "toTrace": "Truy vết FR tới mã nguồn",
+      "needsReview": "Cần rà lại trước lần giao kế",
+      "confirmReview": "Xác nhận đã rà",
+      "lastReturn": "Đã trả lại {{n}} lần; lý do gần nhất",
+      "steps": "Bước thực hiện",
+      "colOrder": "STT",
+      "colAction": "Việc làm",
+      "colFiles": "Tệp dự kiến",
+      "colBr": "BR của test",
+      "colVerify": "Cách kiểm tra xong",
+      "designRefs": "Mục thiết kế phải hiện thực",
+      "context": "Gói ngữ cảnh",
+      "colDoc": "Tài liệu",
+      "colSection": "Mục",
+      "colSource": "Nguồn",
+      "sectionHint": "Mã mục hoặc * cho cả tệp",
+      "addItem": "Thêm mục",
+      "remove": "Bớt",
+      "removeItem": "Bớt {{item}}",
+      "sources": {
+        "system": "Hệ thống lập",
+        "user_add": "Thêm tay",
+        "user_remove": "Bớt tay"
+      },
+      "changes": "Thay đổi mã theo tệp",
+      "noChanges": "Chưa có thay đổi mã.",
+      "colFile": "Tệp",
+      "colAdded": "Thêm",
+      "colRemoved": "Bớt",
+      "colNote": "Ghi chú",
+      "outOfPlan": "Ngoài danh sách dự kiến",
+      "checks": "Kết quả kiểm tra",
+      "colCheck": "Kiểm tra",
+      "colKind": "Loại",
+      "colResult": "Kết quả",
+      "colDetail": "Chi tiết",
+      "block": "Chặn",
+      "flag": "Gắn cờ",
+      "notChecked": "Chưa chạy",
+      "moreFindings": "(và {{n}} phát hiện khác)",
+      "review": "Review của tác tử",
+      "flagCount": "{{n}} điểm",
+      "decide": "Nhận hoặc trả lại",
+      "failingTitle": "Còn {{n}} kiểm tra loại Chặn chưa đạt",
+      "failingBody": "Chưa nhận được TSK này. Trả lại để tác tử sửa, hoặc chạy kiểm tra lại sau khi sửa trên nhánh.",
+      "reason": "Lý do trả lại",
+      "reasonHint": "Bắt buộc khi trả lại: {{min}} đến {{max}} ký tự. Lý do được chuyển cho tác tử code ở lần chạy sau.",
+      "reasonError": "Lý do cần {{min}} đến {{max}} ký tự.",
+      "accept": "Nhận",
+      "return": "Trả lại",
+      "progress": "Tiến độ tác tử",
+      "noRuns": "Chưa có lần chạy nào cho TSK này.",
+      "agents": {
+        "code": "Tác tử code",
+        "task-review": "Tác tử review"
+      },
+      "runOutcome": {
+        "running": "Đang chạy",
+        "completed": "Xong",
+        "stopped": "Đã dừng",
+        "error": "Lỗi"
+      }
+    },
+    "trace": {
+      "title": "Truy vết FR tới mã nguồn",
+      "sub": "Mỗi FR của pha: các TSK, tệp mã nguồn đã đổi, unit test ghi mã FR hoặc mã BR của FR.",
+      "phase": "Pha",
+      "phaseN": "Pha {{n}}",
+      "files": "Tệp mã nguồn",
+      "tests": "Unit test",
+      "notAccepted": "Chưa có TSK Đã nhận",
+      "empty": "Pha này chưa có FR nào."
     }
   }
 }

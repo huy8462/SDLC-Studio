@@ -7,9 +7,11 @@
 import { Button, NativeSelect, Textarea, TextInput } from '@mantine/core';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 import { TASK_LAYERS, type TaskLayer, type TaskStep } from '../../api/s5.js';
 import { editScope, listOf, renumber, without, type EditTask } from './plan-text.js';
+import { taskLink } from './task-text.js';
 
 /** Ô nhập một danh sách (cách nhau bằng dấu phẩy); giữ nguyên chữ đang gõ. */
 function ListInput({
@@ -52,11 +54,14 @@ function ListInput({
 const blankStep = (order: number): TaskStep => ({ order, action: '', verify: '' });
 
 export function TaskEditor({
+  projectId,
   task,
   milestones,
   canEdit,
   onChange,
 }: {
+  /** Có thì phần đầu có liên kết mở SCR-54 của TSK (TSK-132). */
+  readonly projectId?: string;
   readonly task: EditTask;
   readonly milestones: readonly string[];
   /** Kế hoạch sửa được và người dùng có quyền Người soạn. */
@@ -82,6 +87,9 @@ export function TaskEditor({
       <div className="card-h">
         <h2>{t('s5.plan.editorTitle', { name })}</h2>
         {scope === 'steps' ? <span className="dim">{t('s5.plan.stepsOnly')}</span> : null}
+        {task.code !== undefined && projectId !== undefined ? (
+          <Link to={taskLink(projectId, task.code)}>{t('s5.plan.openTask')}</Link>
+        ) : null}
       </div>
       <div className="card-b">
         <div className="form">

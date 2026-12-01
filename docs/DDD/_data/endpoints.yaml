@@ -1456,7 +1456,18 @@ endpoints:
   scr: SCR-54
   fr: FR-S5-03, FR-S5-11, FR-S5-14, FR-S5-19
   cmp: CMP-25
-  output: "{task:Task!, context:ContextPack!, checks:list:TaskCheckResult!, review:TaskReview}"
+  output: "{task:Task!, context:ContextPack!, checks:list:TaskCheckResult!, review:TaskReview, changes:list:object!}"
+- doc: DDD-05
+  group: Giai đoạn 5
+  method: PUT
+  path: /projects/{projectId}/s5/tasks/{tsk}/context
+  operation: editContextPack
+  summary: Thêm, bớt mục của gói ngữ cảnh trước khi giao
+  scr: SCR-54
+  fr: FR-S5-03, FR-S5-14
+  cmp: CMP-25
+  input: "{add:list:object, remove:list:object}"
+  output: ContextPack
 - doc: DDD-05
   group: Giai đoạn 5
   method: POST

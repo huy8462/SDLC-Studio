@@ -30,6 +30,7 @@ import {
 import type { Task } from './model.js';
 import { brTestsOf, commitInfos, parseCommitLog, s5Pack, testChangesOf } from './pack.js';
 import { formatTools } from './store.js';
+import { parseNumstat } from './task-view.js';
 import { defaultNodeTools } from './tools-config.js';
 
 afterEach(cleanup);
@@ -135,6 +136,14 @@ describe('phần thuần của CHK-S5', () => {
     });
     expect(outOfPlanFiles(t, ['src/a.ts', 'src/lib/x.ts', 'src/b.ts'])).toEqual(['src/b.ts']);
     expect(outOfPlanFiles({ ...t, steps: [{ ...step(1), files: [] }] }, ['src/b.ts'])).toEqual([]);
+  });
+
+  it('SCR-54: thay đổi theo tệp, đánh dấu tệp ngoài tệp dự kiến', () => {
+    const t = task({ code: 'TSK-001' });
+    expect(parseNumstat('3\t1\tsrc/a.ts\n-\t-\tlogo.png\n', t)).toEqual([
+      { path: 'src/a.ts', added: 3, removed: 1, planned: true },
+      { path: 'logo.png', planned: false },
+    ]);
   });
 
   it('CHK-S5-13 tính phủ chặt: chỉ TSK Đã nhận của đợt', () => {

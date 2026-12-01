@@ -1735,6 +1735,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{projectId}/s5/tasks/{tsk}/context": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Thêm, bớt mục của gói ngữ cảnh trước khi giao */
+        put: operations["editContextPack"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{projectId}/s5/tasks/{tsk}/assign": {
         parameters: {
             query?: never;
@@ -8634,7 +8651,41 @@ export interface operations {
                         context: components["schemas"]["ContextPack"];
                         checks: components["schemas"]["TaskCheckResult"][];
                         review?: components["schemas"]["TaskReview"];
+                        changes: Record<string, never>[];
                     };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    editContextPack: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: string;
+                tsk: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    add?: Record<string, never>[];
+                    remove?: Record<string, never>[];
+                };
+            };
+        };
+        responses: {
+            /** @description Thành công */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContextPack"];
                 };
             };
             400: components["responses"]["BadRequest"];

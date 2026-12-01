@@ -29,6 +29,8 @@ import { Threats } from './screens/s3/Threats.js';
 import { A11y } from './screens/s4/A11y.js';
 import { Prototype } from './screens/s4/Prototype.js';
 import { Screenshots } from './screens/s4/Screenshots.js';
+import { CodeTraceScreen } from './screens/s5/CodeTrace.js';
+import { TaskDetailScreen } from './screens/s5/TaskDetail.js';
 import { ToolConfigScreen } from './screens/s5/ToolConfig.js';
 import { WorkPlanScreen } from './screens/s5/WorkPlan.js';
 import { DesignTokens } from './screens/s4/DesignTokens.js';
@@ -100,6 +102,8 @@ export const ROUTE_TABLE = [
   { path: '/p/:projectId/stage/4/a11y', scr: 'SCR-52', element: <A11y /> },
   { path: '/p/:projectId/stage/5/plans', scr: 'SCR-53', element: <WorkPlanScreen /> },
   { path: '/p/:projectId/stage/5/plans/:planId', scr: 'SCR-53', element: <WorkPlanScreen /> },
+  { path: '/p/:projectId/stage/5/tasks/:tsk', scr: 'SCR-54', element: <TaskDetailScreen /> },
+  { path: '/p/:projectId/stage/5/trace', scr: 'SCR-55', element: <CodeTraceScreen /> },
   { path: '/p/:projectId/stage/5/tools', scr: 'SCR-56', element: <ToolConfigScreen /> },
   { path: '/p/:projectId/stage/6/test-plan', scr: 'SCR-57', element: <TestPlan /> },
   { path: '/p/:projectId/stage/6/test-cases/:tc?', scr: 'SCR-58', element: <TestCases /> },

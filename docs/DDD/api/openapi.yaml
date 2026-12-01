@@ -5876,11 +5876,69 @@ paths:
                       $ref: "#/components/schemas/TaskCheckResult"
                   review:
                     $ref: "#/components/schemas/TaskReview"
+                  changes:
+                    type: array
+                    items:
+                      type: object
                 additionalProperties: false
                 required:
                 - task
                 - context
                 - checks
+                - changes
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/projects/{projectId}/s5/tasks/{tsk}/context:
+    put:
+      operationId: editContextPack
+      summary: Thêm, bớt mục của gói ngữ cảnh trước khi giao
+      tags:
+      - Giai đoạn 5
+      x-ddd: DDD-05
+      x-cmp: CMP-25
+      x-scr:
+      - SCR-54
+      x-fr:
+      - FR-S5-03
+      - FR-S5-14
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                add:
+                  type: array
+                  items:
+                    type: object
+                remove:
+                  type: array
+                  items:
+                    type: object
+              additionalProperties: false
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: tsk
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContextPack"
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":

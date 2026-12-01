@@ -1,22 +1,65 @@
 /**
- * Chi tiết một TSK cho SCR-54 (`getTask`; mục 6 của DDD-05; TSK-131): TSK, gói ngữ cảnh (đã ghi hoặc
- * lập mới, chưa ghi), kết quả gần nhất của từng loại kiểm tra và kết quả review gần nhất nếu có.
+ * Chi tiết một TSK cho SCR-54 (`getTask`; mục 6 của DDD-05; TSK-131, TSK-132): TSK, gói ngữ cảnh (đã
+ * ghi hoặc lập mới, chưa ghi), kết quả gần nhất của từng loại kiểm tra, kết quả review gần nhất nếu có,
+ * và thay đổi mã theo tệp: TSK Đã nhận theo commit gộp (so với cha thứ nhất), TSK có nhánh theo khác
+ * biệt của nhánh so với nhánh chính; mỗi tệp đánh dấu có nằm trong tệp dự kiến của các bước không.
  */
-import { headCommit } from '@sdlc-studio/core/git';
+import { gitText, headCommit, type Repo } from '@sdlc-studio/core/git';
 import { err, ok, type Result } from '@sdlc-studio/core/kernel';
 import type { Actor, OpenedProject } from '@sdlc-studio/core/project';
 
-import { latestChecks } from './checks-run.js';
+import { branchHead, latestChecks } from './checks-run.js';
+import { outOfPlanFiles } from './checks.js';
 import { getContextPack, type ContextPack } from './context.js';
 import type { Task, TaskCheckResult } from './model.js';
 import { storedTaskReview, type TaskReview } from './review.js';
 import { readS5Data } from './store.js';
+
+/** Một tệp đổi của TSK. `added`, `removed` vắng với tệp nhị phân. */
+export interface TaskChange {
+  readonly path: string;
+  readonly added?: number;
+  readonly removed?: number;
+  /** Nằm trong tệp dự kiến của các bước (TSK không khai báo tệp nào thì luôn đúng). */
+  readonly planned: boolean;
+}
 
 export interface TaskView {
   readonly task: Task;
   readonly context: ContextPack;
   readonly checks: readonly TaskCheckResult[];
   readonly review?: TaskReview;
+  readonly changes: readonly TaskChange[];
+}
+
+/** Đọc `git diff --numstat`. Hàm thuần. */
+export function parseNumstat(text: string, task: Task): TaskChange[] {
+  return text
+    .split('\n')
+    .filter((l) => l.trim() !== '')
+    .map((l) => {
+      const [a = '-', r = '-', ...rest] = l.split('\t');
+      const path = rest.join('\t');
+      return {
+        path,
+        ...(a === '-' ? {} : { added: Number(a) }),
+        ...(r === '-' ? {} : { removed: Number(r) }),
+        planned: outOfPlanFiles(task, [path]).length === 0,
+      };
+    });
+}
+
+/** Thay đổi mã của TSK; chưa có nhánh hay commit gộp thì rỗng. */
+export async function taskChanges(repo: Repo, head: string, task: Task): Promise<TaskChange[]> {
+  let range: string[] | undefined;
+  if (task.mergeCommit !== undefined) range = [`${task.mergeCommit}^1`, task.mergeCommit];
+  else if (task.branch !== undefined) {
+    const tip = await branchHead(repo, task.branch);
+    if (tip.ok) range = [`${head}...${tip.value}`];
+  }
+  if (range === undefined) return [];
+  const diff = await gitText(repo.root, ['diff', '--numstat', '--no-renames', ...range]);
+  return diff.ok ? parseNumstat(diff.value, task) : [];
 }
 
 /** `getTask`. Cần quyền đọc. */
@@ -40,5 +83,6 @@ export async function getTask(
     context: context.value.pack,
     checks: latestChecks(data.value, code),
     ...(review.value ? { review: review.value } : {}),
+    changes: await taskChanges(opened.repo, head.value, task),
   });
 }
