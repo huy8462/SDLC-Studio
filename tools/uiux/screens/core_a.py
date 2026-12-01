@@ -20,6 +20,8 @@ def scr01(c):
     c.head("SDLC Studio chạy trên máy của bạn. Tạo người dùng cục bộ để ghi tên vào hồ sơ ký và lịch sử thay đổi.")
     return card("Người dùng cục bộ", form(
         field("Tên hiển thị", value="Minh An", req=True, srs=True, hint="1 đến 100 ký tự. Tên này xuất hiện trong hồ sơ ký."),
+        field("Thư điện tử", "text", "minhan@example.com", srs=True,
+              hint="Không bắt buộc. Dùng làm thư điện tử tác giả của commit."),
         field("Ngôn ngữ giao diện", "radio", "Tiếng Việt", ["Tiếng Việt", "English"], req=True, srs=True,
               hint="Đổi lại được bất cứ lúc nào ở thanh trên."),
         alert("blue", "Dữ liệu nằm trên máy này", "Máy chủ web chỉ nhận kết nối từ chính máy cài đặt. Không có tài khoản trực tuyến nào được tạo."),
