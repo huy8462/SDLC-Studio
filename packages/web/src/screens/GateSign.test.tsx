@@ -152,6 +152,32 @@ describe('SCR-11 Ký duyệt', () => {
     );
   });
 
+  it('review chạy xong khi đang mở SCR-11: nút Duyệt tự bật, không cần tải lại trang', async () => {
+    let calls = 0;
+    renderScreen(<GateSign />, {
+      ...route,
+      handlers: handlers([], {
+        [`GET ${G}/submissions/3/review`]: () => {
+          calls += 1;
+          return Promise.resolve(
+            calls === 1
+              ? new Response(JSON.stringify({ code: 'SYS-03', message: 'not found' }), {
+                  status: 404,
+                  headers: { 'Content-Type': 'application/json' },
+                })
+              : new Response(JSON.stringify({ runId: 'run-1', flags: [] }), {
+                  status: 200,
+                  headers: { 'Content-Type': 'application/json' },
+                }),
+          );
+        },
+      }),
+    });
+    await screen.findByText('Chưa có kết quả review của lần nộp này.');
+    await waitFor(() => expect(screen.queryByTestId('blocker')).toBeNull(), { timeout: 5_000 });
+    expect(calls).toBeGreaterThanOrEqual(2);
+  });
+
   it('chạy lại review gọi runReview rồi sang SCR-22', async () => {
     const r = renderScreen(<GateSign />, {
       ...route,

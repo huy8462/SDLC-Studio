@@ -602,6 +602,12 @@ export function useSubmission(
 }
 
 /** Điểm gắn cờ của lần nộp; chưa có review thì `null` (`getReview`). */
+/**
+ * Khoảng hỏi lại kết quả review khi lần nộp chưa có review (tác tử review còn chạy): SCR-11 tự bật nút
+ * Duyệt khi review xong mà người ký không phải tải lại trang.
+ */
+export const REVIEW_POLL_MS = 2_000;
+
 export function useReview(
   id: string,
   gate: number,
@@ -612,6 +618,7 @@ export function useReview(
   return useQuery({
     queryKey: gateKeys.review(id, gate, seq),
     enabled: enabled && seq > 0,
+    refetchInterval: (q) => (q.state.data === null ? REVIEW_POLL_MS : false),
     queryFn: async ({ signal }) => {
       try {
         return await api.call('getReview', `${gatePath(id, gate)}/submissions/${seq}/review`, {
