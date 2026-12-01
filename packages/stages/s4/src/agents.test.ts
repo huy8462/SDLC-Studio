@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -194,7 +194,8 @@ describe('review cổng 4 trong bản cài đặt (CHK-S4-09)', () => {
       author: { name: 'Huy', email: 'huy@example.invalid' },
     });
     if (!w.ok) throw new Error(w.error.code);
-    const dataDir = mkdtempSync(join(tmpdir(), 'sdlc đệm review '));
+    // Dạng dài: bộ nối đổi `--add-dir` sang dạng dài (`%TEMP%` 8.3 trên Windows).
+    const dataDir = realpathSync.native(mkdtempSync(join(tmpdir(), 'sdlc đệm review ')));
     fixtures.push({ dispose: () => rmSync(dataDir, { recursive: true, force: true }) });
     const jobs: string[] = [];
     const registry = [

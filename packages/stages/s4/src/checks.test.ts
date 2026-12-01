@@ -440,12 +440,17 @@ function verifyBaseline(): {
   items: Map<string, string[]>;
   stat: string;
 } {
-  const run = spawnSync('python3', ['tools/uiux/verify.py'], { cwd: ROOT, encoding: 'utf8' });
+  // UTF-8 cho cả tệp đọc và đầu ra: Python trên Windows mặc định theo trang mã của hệ thống.
+  const run = spawnSync('python3', ['tools/uiux/verify.py'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    env: { ...process.env, PYTHONUTF8: '1', PYTHONIOENCODING: 'utf-8' },
+  });
   const counts = new Map<string, number>();
   const items = new Map<string, string[]>();
   let cur = '';
   let stat = '';
-  for (const line of run.stdout.split('\n')) {
+  for (const line of run.stdout.split(/\r?\n/)) {
     const m = /^\s+(CHK-S4-\d\d) \([^)]+\): (ĐẠT|(\d+) vi phạm)/.exec(line);
     if (m?.[1]) {
       cur = m[1];

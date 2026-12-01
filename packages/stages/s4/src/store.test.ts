@@ -460,7 +460,16 @@ describe('đọc ghi dữ liệu giai đoạn 4 (TSK-098)', () => {
       'SCR-01/role-nguoi-soan@dien-thoai.png',
     );
     expect(screenshotCachePath('/data/', 'du-an', 'abc1234', 'SCR-01/error@may-tinh.png')).toBe(
-      '/data/cache/du-an/s4/screenshots/abc1234/SCR-01/error@may-tinh.png',
+      join(
+        '/data',
+        'cache',
+        'du-an',
+        's4',
+        'screenshots',
+        'abc1234',
+        'SCR-01',
+        'error@may-tinh.png',
+      ),
     );
   });
 });
