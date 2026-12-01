@@ -20,6 +20,7 @@
     "skills"
   ],
   "dependencies": {
-    "@sdlc-studio/core": "0.0.0"
+    "@sdlc-studio/core": "0.0.0",
+    "postcss": "8.5.34"
   }
 }

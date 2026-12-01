@@ -1,2 +1,3 @@
-// Gói rỗng, dựng ở TSK-001. Nội dung được thêm ở các TSK sau theo kế hoạch đợt.
-export {};
+/** Gói giai đoạn 4: thiết kế UI/UX và prototype (CMP-24; DDD-04). */
+export * from './model.js';
+export * from './store.js';

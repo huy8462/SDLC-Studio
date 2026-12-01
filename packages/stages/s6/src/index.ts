@@ -1,2 +1,3 @@
-// Gói rỗng, dựng ở TSK-001. Nội dung được thêm ở các TSK sau theo kế hoạch đợt.
-export {};
+/** Gói giai đoạn 6: kiểm thử SIT và UAT (CMP-26; DDD-06). Đợt 2 chỉ có phần thiết kế test. */
+export * from './model.js';
+export * from './store.js';
