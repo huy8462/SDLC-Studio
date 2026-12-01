@@ -898,7 +898,13 @@ export function Prototype() {
                       </button>
                     </p>
                   ) : null}
-                  <div className="frame-view">
+                  {/* Khung cuộn khi prototype rộng hơn vùng xem: cần nhận tiêu điểm để cuộn bằng bàn phím. */}
+                  <div
+                    className="frame-view"
+                    tabIndex={0}
+                    role="region"
+                    aria-label={t('s4b.proto.frameTitle', { scr: current.scr })}
+                  >
                     <iframe
                       key={`${frameKey}#${nonce}`}
                       title={t('s4b.proto.frameTitle', { scr: current.scr })}

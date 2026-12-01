@@ -452,52 +452,57 @@ export function Adrs() {
                     </Tabs.Tab>
                   ))}
                 </Tabs.List>
+                {/* Mỗi tab có bảng điều khiển của nó (aria-controls của tab trỏ tới bảng có thật). */}
+                {ADR_STATUSES.map((s) => (
+                  <Tabs.Panel key={s} value={s} pt="sm">
+                    {s !== tab ? null : inTab.length === 0 ? (
+                      <p className="dim" data-testid="tab-empty">
+                        {t('s3a.adrs.emptyTab')}
+                      </p>
+                    ) : (
+                      <div
+                        className="tbl-wrap"
+                        tabIndex={0}
+                        role="region"
+                        aria-label={t('s3a.adrs.list')}
+                      >
+                        <table className="tbl">
+                          <thead>
+                            <tr>
+                              <th scope="col">{t('s3a.adrs.code')}</th>
+                              <th scope="col">{t('s3a.adrs.colTitle')}</th>
+                              <th scope="col">{t('s3a.adrs.status')}</th>
+                              <th scope="col">{t('s3a.adrs.date')}</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {inTab.map((a) => (
+                              <tr
+                                key={a.code}
+                                data-adr={a.code}
+                                aria-current={a.code === shown?.code ? 'true' : undefined}
+                              >
+                                <td>
+                                  <Link className="code" to={adrLink(a.code)}>
+                                    {a.code}
+                                  </Link>
+                                </td>
+                                <td>{a.title}</td>
+                                <td>
+                                  <Badge tone={ADR_TONE[a.status]}>
+                                    {t(`s3a.adrs.statuses.${a.status}`)}
+                                  </Badge>
+                                </td>
+                                <td>{a.date}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </Tabs.Panel>
+                ))}
               </Tabs>
-              {inTab.length === 0 ? (
-                <p className="dim" data-testid="tab-empty">
-                  {t('s3a.adrs.emptyTab')}
-                </p>
-              ) : (
-                <div
-                  className="tbl-wrap"
-                  tabIndex={0}
-                  role="region"
-                  aria-label={t('s3a.adrs.list')}
-                >
-                  <table className="tbl">
-                    <thead>
-                      <tr>
-                        <th scope="col">{t('s3a.adrs.code')}</th>
-                        <th scope="col">{t('s3a.adrs.colTitle')}</th>
-                        <th scope="col">{t('s3a.adrs.status')}</th>
-                        <th scope="col">{t('s3a.adrs.date')}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {inTab.map((a) => (
-                        <tr
-                          key={a.code}
-                          data-adr={a.code}
-                          aria-current={a.code === shown?.code ? 'true' : undefined}
-                        >
-                          <td>
-                            <Link className="code" to={adrLink(a.code)}>
-                              {a.code}
-                            </Link>
-                          </td>
-                          <td>{a.title}</td>
-                          <td>
-                            <Badge tone={ADR_TONE[a.status]}>
-                              {t(`s3a.adrs.statuses.${a.status}`)}
-                            </Badge>
-                          </td>
-                          <td>{a.date}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
             </div>
             <div className="stack">
               {shown ? (
