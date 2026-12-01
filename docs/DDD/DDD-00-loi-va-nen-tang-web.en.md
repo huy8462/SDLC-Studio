@@ -10,14 +10,14 @@ translationOf: DDD-00
 sourceHashes:
   "1": 6675028b13dd0e66ed84dfd231312c91fede52240a2446bef9f61e62332606c6
   "2": d6da9512a9eadb1c45f5d2e9281085141a602226b2c031c9e13ae3a9a6bda2b4
-  "3": 02080c412ca8f9d503d1b217a83e4f6c1c4e7087f5c74cd927bc363b7f1590c1
+  "3": 479e4b58f2f77359f13dfe48163bc6a0e56e0b777c5bd27049325b98d6c95357
   "4": c6666be9c25319a931ffe6694b0e64c0f4a09e60f7a897fb1dc54db490241d5e
   "5": c3cad839a4a28fd8b324d8c628a2d8e1a9caca83482173109f8af78cb69020c6
   "6": 7e8e94958463cab319595aba588862de3038ca1c38252aca2447d120ddf97dd7
   "7": 30ee7d06a9873fce02f38b3602fdd86caf65eb585986e292591c84fb3e57ef17
   "8": dfcfe80520c229fdf2edbb00204e50d8cea4fcda75d1a973cfab5d3919ba5c45
   "9": 5440130187830e152ccce8a46a95792f03a5eb3450f1653e514dabdc7e9809be
-  bang-ghi-nhan-thay-doi: 182a3c671e8e5fff03e9c01ce0ad97345d5e617c4fbe2da9091171a5e8209dcc
+  bang-ghi-nhan-thay-doi: 55b782295f7cf4df9a7116003affb6de8c123b77a8adcc54d7a6589612366b9e
 ---
 # DDD-00. Core and web platform
 
@@ -45,7 +45,7 @@ sourceHashes:
 | 0.6 | 29/11/2026 | Section 3.2 (add `DoctorCheck`); section 5.16; section 6 (`runDoctor`) | Add the `DoctorCheck` entity as the output of `runDoctor`; the web UI loads Mantine CSS variables and global classes from a CSS file pre-generated from `docs/UIUX/tokens.json`, `MantineProvider` runs with `withCssVariables` and `withGlobalClasses` set to false, responsive style props are not used | Change request no. 11: results of TSK-019 to TSK-021; the CSP header `default-src 'self'` blocks the `<style>` tags that Mantine injects | 0.7 |
 | 0.7 | 29/11/2026 | Section 3.2 (`DocumentView`, `EvalRun`, `Section`); section 5.1; section 5.7; section 5.9; section 5.12; section 5.16; section 5.17; section 6 (`saveConnection`, `testConnection`); UC-7.1 diagram in section 7.7 | `DocumentView` adds `source`, the UI renders Markdown; Claude connector: add the passed environment variables, test the connection before writing to the secret store, error codes and results of the two connection endpoints, subscription login instructions instead of a button; `EvalRun` adds `appVersion`, evaluation suite schema; domain pack templates have a language suffix; diagrams are drawn in a separate frame; `sdlc eval` without a suite uses the bundled suite | Change request no. 12: results of TSK-022 to TSK-033 (Phase 0) | 0.8 |
 | 0.8 | 01/12/2026 | Section 4.2 (step 2); section 4.3 (step 2); section 4.4; section 4.7; end of sections 5.1, 5.2, 5.4, 5.6, 5.8, 5.9, 5.10, 5.12, 5.16; section 8 | Status wording follows the diagram (Awaiting signature requires a submission not yet fully signed; a gate without sign roles is not "fully signed"); a Reopened gate counts as signed when opening later stages; document versions and `draft`; CMP-02 cache; version bump on submission, sign-off record validity; new `AgentDefinition` fields, SSE, review; publishing; translation comparison; CR and evaluation suite; Phase 1 screen paths; `CheckContext` and CHK-COR | Change request no. 13: results of TSK-034 to TSK-089 (Phase 1), approved by the product owner on 01/12/2026 | 0.9 |
-| 0.9 | 01/12/2026 | Section 3.2 (`DomainPackInfo`, `EvalStageResult`, `SignoffView`); section 6 (`saveSection`, `listSignoffs`, `getEvalRun`) | `DomainPackInfo` adds display name, languages, directory, templates and vague words; `EvalStageResult` adds `note`; the `SignoffView` entity (sign-off record with validity) is the output of `listSignoffs`; `saveSection` accepts `confirmUnsigned`; `getEvalRun` accepts `suitePath`. Generated data lives in `docs/DDD/_data`, `openapi.yaml` is regenerated from it | Change request no. 14: results of TSK-090 to TSK-111 (Phase 2) | 0.10 |
+| 0.9 | 01/12/2026 | Section 3.2 (`DomainPackInfo`, `EvalStageResult`, `RunUnit`, `SignoffView`); section 6 (`saveSection`, `listSignoffs`, `getEvalRun`) | `DomainPackInfo` adds display name, languages, directory, templates and vague words; `EvalStageResult` adds `note`; the `SignoffView` entity (sign-off record with validity) is the output of `listSignoffs`; `saveSection` accepts `confirmUnsigned`; `getEvalRun` accepts `suitePath`; `RunUnit` adds `rejectDetail` (file and reason when a unit is rejected). Generated data lives in `docs/DDD/_data`, `openapi.yaml` is regenerated from it | Change request no. 14: results of TSK-090 to TSK-111 (Phase 2) | 0.10 |
 
 ## 1. Scope
 
@@ -620,6 +620,7 @@ Stored in: Inside AgentRun. Managing component: CMP-06.
 | `commit` | commit | O | Present when committed | Commit on the main branch |
 | `files` | list:path | M |  | Files written |
 | `rejectReason` | string | O |  | ERR code when rejected |
+| `rejectDetail` | string | O |  | Detail when rejected (file, reason), so the user knows where to fix |
 
 #### Progress event (`RunEvent`)
 

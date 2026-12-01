@@ -27,12 +27,15 @@ Cách sửa (chi tiết ở mục 1 và mục 4 của CR-014):
 - CHK-S4-04, 06, 08: chụp lại 77 SCR, kiểm tra khả năng truy cập và bấm thử 68 luồng bằng gói giai đoạn 4
   (`captureScreens`) tại commit nội dung hiện tại. Lần chụp ngày 01/12/2026: 768 ảnh (154 ảnh trạng thái mặc định vào repo), 0 vi phạm khả năng truy cập, 68/68 luồng bấm được, 199 giây, commit ee44f61.
 
-Còn lại hai việc không làm được trên máy đám mây, giống Pha 1:
+Hai việc không làm được trên máy đám mây đã làm trong buổi test Windows (mục 3):
 
-- CHK-COR-06: 14 tài liệu (13 TSD, DDD và 1 UI/UX) chưa có bản tiếng Anh. Tác tử dịch sinh trong buổi test trên
-  máy Windows.
-- CHK-S4-05: bộ quy chuẩn giao diện cần Trưởng thiết kế duyệt trên SCR-47. Chủ sản phẩm duyệt trong buổi
-  test (một người giữ vai trò này).
+- CHK-COR-06: 14 bản tiếng Anh (13 TSD, DDD và 1 UI/UX) do tác tử dịch sinh trên máy Windows, đưa vào
+  nhánh ở commit 51dd173. Bản tiếng Anh của DDD-00 sửa tay thêm dòng `rejectDetail` (sửa sau buổi dịch,
+  mục 3). Trên repo sau đó: `sdlc gate 3` 0 vi phạm; chụp lại 77 SCR cho commit mới (768 ảnh, 0 vi phạm
+  khả năng truy cập, 68/68 luồng, commit c0c8544).
+- CHK-S4-05: chủ sản phẩm duyệt bộ quy chuẩn trên SCR-47 của bản sao Windows. Hồ sơ duyệt nằm ở bản sao,
+  chưa ở nhánh này, nên `sdlc gate 4` trên repo còn đúng CHK-S4-05. Chủ sản phẩm duyệt lại trên SCR-47
+  khi chạy sản phẩm trên repo thật.
 
 ## 2. Tiêu chí chấp nhận trên máy đám mây (01/12/2026)
 
@@ -62,17 +65,35 @@ Tiêu chí 2 đến 5, 7, 8 của SRS-06 thuộc SIT, UAT (Pha 3).
 
 ## 3. Kết quả trên máy chủ sản phẩm (Windows)
 
-Chờ buổi test. Việc cần làm, theo bước 2 của TSK-111:
+Ngày 01/12/2026, 17:57 đến 22:15 giờ Việt Nam, Windows Server 2022, Node.js 24.21.0, Git 2.55.0, Claude Code
+2.1.332 đăng nhập thuê bao. Chạy trên bản sao trong `%TEMP%` tại commit 87dd8f1. Báo cáo đầy đủ:
+[`p2-windows-ketqua.md`](p2-windows-ketqua.md).
 
 | Kiểm tra | Lệnh, cách làm | Kết quả |
 |---|---|---|
-| Build và unit test | `npm ci`, `npm run build`, `npx vitest run` | |
-| Lint, giấy phép | `npm run lint`, `npm run licenses` | |
-| Test giao diện | `npx playwright test` (Chromium, Edge) | |
-| Chụp ảnh và axe trên 77 SCR | SCR-51 "Chụp lại" hoặc `POST /s4/screenshots/capture` trên bản sao | |
-| Bản tiếng Anh | Tác tử dịch cho 14 tài liệu TSD, DDD, UI/UX | |
-| Duyệt bộ quy chuẩn | SCR-47, chủ sản phẩm giữ vai trò Trưởng thiết kế | |
-| `sdlc gate 3`, `sdlc gate 4` | CLI trên bản sao có bản tiếng Anh | |
-| Cổng 3, 4 trên web | Nộp, review, xử lý cờ, ký | |
-| Tác tử giai đoạn 3, 4, 6 với Claude thật | Một lần chạy mỗi loại trên dự án thử | |
-| Phép thử khóa API (tiêu chí 7 SRS-00, chuyển từ Pha 1) | Đặt `ANTHROPIC_API_KEY`, kiểm tra kết nối bằng khóa API | |
+| Build và unit test | `npm ci`, `npm run build`, `npx vitest run` | Build đạt. 1.668 test đạt, 6 lỗi do môi trường Windows (L1): 4 do `core.autocrlf=true`, 1 do `%TEMP%` dạng 8.3, 1 test viết theo dấu gạch Linux. Đã sửa ở commit 09273c3 |
+| Lint, giấy phép | `npm run lint`, `npm run licenses` | Đạt; 732 thư viện, 0 vi phạm |
+| Test giao diện | `npx playwright test` (Chromium, Edge) | Chromium 22/22. Edge 18/22: lần mở SRS-00 đầu tiên quá 15 giây (L2), nới thời gian chờ thì đạt |
+| Chụp ảnh và axe trên 77 SCR | `POST /s4/capture` trên bản sao | 768 ảnh, 0 vi phạm khả năng truy cập, khoảng 9 phút |
+| Bản tiếng Anh | Tác tử dịch cho 14 tài liệu TSD, DDD, UI/UX | 14/14 hoàn tất một lượt, 0 lỗi, 58 phút; token vào 7.793.246, ra 294.201 |
+| Duyệt bộ quy chuẩn | SCR-47, chủ sản phẩm giữ vai trò Trưởng thiết kế | Đạt trên bản sao |
+| `sdlc gate 3`, `sdlc gate 4` | CLI trên bản sao có bản tiếng Anh | Cả hai 0 vi phạm |
+| Cổng 3, 4 trên web | Nộp, review, xử lý cờ, ký | Cổng 1 đến 4 Đã ký trên bản sao; số cờ review lần lượt 6, 81, 23, 10. Review cổng 4 lần đầu lỗi ERR-AIC-05 do dòng lệnh quá dài (L3), đã sửa ở commit 2936d14 |
+| Tác tử giai đoạn 3, 4, 6 với Claude thật | Một lần chạy mỗi loại trên dự án thử | `options`, `tokens`, `test-design` hoàn tất. `compose-tsd`, `compose`, `compose-ddd` hoàn tất nhưng có đơn vị bị loại ERR-TRC-01 không kèm lý do (L5, đã thêm `rejectDetail`); `chooseOption` cần sổ ADR có sẵn (L6, đã sửa) |
+| Phép thử khóa API (tiêu chí 7 SRS-00, chuyển từ Pha 1) | Đặt `ANTHROPIC_API_KEY`, kiểm tra kết nối bằng khóa API | Chưa đặt khóa, chuyển tiếp sang Pha 3 |
+
+Lỗi tìm được và cách xử lý:
+
+| Mã | Lỗi | Xử lý |
+|---|---|---|
+| L1 | 6 test lỗi do môi trường Windows | Test tắt `core.autocrlf` khi `git checkout`; thư mục tạm của `test-design` lấy dạng dài bằng `realpath`; đường dẫn thư mục đệm ảnh ghép bằng `path.join` (commit 09273c3) |
+| L2 | Edge mở SRS-00 lần đầu quá 15 giây | Còn mở: đo lại NFR-09 trên máy tham chiếu ở Pha 3 |
+| L3 | Review cổng 4 truyền 77 `--add-dir`, `cmd.exe` báo dòng lệnh quá dài, sản phẩm báo ERR-AIC-05 | `compactDirs` gộp thư mục về thư mục cha, tối đa 8 `--add-dir` (commit 2936d14) |
+| L4 | Chụp ảnh và nộp cổng 4 quá 300 giây, `fetch` mặc định của Node.js cắt kết nối | Còn mở: chỉ ảnh hưởng script gọi API; đề xuất chạy nền có `runId` ở Pha 3 |
+| L5 | Đơn vị bị loại ERR-TRC-01 không kèm lý do | `RunUnit.rejectDetail` ghi tệp và lý do, hiện trên màn hình lần chạy (commit 2936d14) |
+| L6 | Dự án mới chưa có sổ ADR thì không chọn được phương án | `insertAdr` tự thêm mục "Sổ ADR" vào TSD (commit 2936d14) |
+| L8 | Bộ sinh DDD ghi đè khối GEN của bản tiếng Anh bằng văn bản tiếng Việt (thấy khi đưa bản tiếng Anh vào repo) | Bộ sinh bỏ qua bản dịch có `translationOf` (commit 09273c3) |
+
+Điểm gắn cờ nặng nhất của review cổng 3 (bảo mật): khóa API truyền qua biến môi trường nên lệnh con của tác
+tử đọc được; tác tử code có shell nên có thể commit hồ sơ ký qua `.git` dùng chung; trên Windows không chạy
+được tệp `.cmd` mà không qua shell. Ba điểm này chuyển thành điểm mở cho Pha 3 (mục 7 của CR-014).

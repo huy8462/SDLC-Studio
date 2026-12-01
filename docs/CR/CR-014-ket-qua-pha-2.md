@@ -5,7 +5,7 @@
 | Mã | CR số 14 |
 | Ngày | 01/12/2026 |
 | Người đề xuất | Claude, khi làm trọn Pha 2 theo quy tắc "làm trọn một lần, duyệt một lần cho mỗi pha" |
-| Trạng thái | Chờ duyệt. Đã áp dụng trên nhánh của pha: `openapi.yaml` sinh lại (mục 1), SRS-00 0.8, DDD-00 0.10, DDD-01 0.3, DDD-02 0.4, `integrations.yaml`, các tệp `_data` mới (mục 4) |
+| Trạng thái | Chủ sản phẩm duyệt gói ngày 01/12/2026 ("Duyệt, chạy test Windows"); mục 7 bổ sung sau buổi test. Đã áp dụng trên nhánh của pha: `openapi.yaml` sinh lại (mục 1), SRS-00 0.8, DDD-00 0.10, DDD-01 0.3, DDD-02 0.4, `integrations.yaml`, các tệp `_data` mới (mục 4) |
 | Người soạn | Claude |
 | Căn cứ | Kế hoạch đợt P2 (`docs/PLAN/PLAN-P2.md`, TSK-090 đến TSK-111, duyệt 01/12/2026 với lựa chọn "Duyệt, sửa bước khi làm"); TSD, DDD-03, DDD-04, DDD-06; SRS-03, SRS-04, SRS-06; prototype giai đoạn 4 |
 
@@ -92,4 +92,19 @@ Mọi giấy phép nằm trong danh sách của ADR-022; `THIRD-PARTY.md` đã g
 
 ## 7. Kết quả test trên máy chủ sản phẩm
 
-Chờ buổi test trên máy Windows của chủ sản phẩm (bước 2 của TSK-111). Kết quả ghi ở mục 3 của `tools/dev/p2-acceptance.md` và vào mục này khi xong.
+Buổi test trên máy Windows của chủ sản phẩm ngày 01/12/2026 (bản sao tại commit 87dd8f1). Chi tiết ở mục 3
+của `tools/dev/p2-acceptance.md` và báo cáo `tools/dev/p2-windows-ketqua.md`. Tóm tắt: build, lint, giấy
+phép đạt; Chromium 22/22; 14 bản tiếng Anh dịch một lượt, 0 lỗi; 768 ảnh, 0 vi phạm khả năng truy cập; cổng
+1 đến 4 Đã ký trên bản sao. Các điểm sau là sửa mã hoặc điểm mở từ buổi test:
+
+| STT | Điểm | Xử lý |
+|---|---|---|
+| 45 | Review cổng 4 truyền mỗi SCR một `--add-dir`; trên Windows `cmd.exe` giới hạn 8.191 ký tự nên phiên lỗi ERR-AIC-05 | `compactDirs` (`packages/core/claude/cli-flags.ts`) gộp về thư mục cha, tối đa 8 thư mục |
+| 46 | Đơn vị bị loại không kèm lý do | Thuộc tính mới `RunUnit.rejectDetail` (DDD-00 mục 3.2, `entities.yaml`, `openapi.yaml`), màn hình lần chạy hiện chi tiết |
+| 47 | `chooseOption` cần sổ ADR có sẵn trong TSD | `insertAdr` thêm mục "Sổ ADR" khi chưa có; `adrRegister` dùng TSD tổng quan hoặc TSD đầu tiên |
+| 48 | 6 test lỗi do môi trường Windows; đường dẫn thư mục đệm ảnh trộn dấu gạch; thư mục tạm của `test-design` dạng 8.3 | Sửa test và mã (`path.join`, `realpath`) |
+| 49 | Bộ sinh DDD ghi đè khối GEN của bản dịch | Bộ sinh chỉ sinh bản gốc; bản dịch do tác tử dịch cập nhật |
+| 50 | Bản tiếng Anh của DDD-00 dịch trước khi thêm `rejectDetail` | Sửa tay hai dòng tương ứng, cập nhật `sourceHashes`; 14 bản tiếng Anh đều đồng bộ với bản gốc |
+| 51 | Edge mở SRS-00 lần đầu quá 15 giây; thao tác quá 300 giây làm `fetch` mặc định của Node.js cắt kết nối | Điểm mở cho Pha 3: đo lại NFR-09; chạy chụp ảnh và nộp cổng như lần chạy nền có `runId` |
+| 52 | Cờ bảo mật của review cổng 3: khóa API lộ cho lệnh con qua biến môi trường; tác tử có shell có thể commit hồ sơ ký qua `.git` dùng chung; tệp `.cmd` không chạy được nếu không qua shell trên Windows | Điểm mở cho Pha 3, xử lý trước khi tác tử code (giai đoạn 5) chạy thật |
+| 53 | Bộ quy chuẩn duyệt trên bản sao, chưa có hồ sơ duyệt trong repo; phép thử khóa API chưa chạy | Chủ sản phẩm duyệt lại trên SCR-47 khi dùng repo thật; phép thử khóa API chuyển sang Pha 3 |
