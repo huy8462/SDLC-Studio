@@ -126,6 +126,39 @@ export function splitTask(tasks: readonly EditTask[], key: string, newKey: strin
 }
 
 /**
+ * Thêm một TSK trống (TSK-150) ngay sau TSK `after` (không có thì cuối bảng): lớp, mốc, CMP lấy theo TSK
+ * `after` hoặc TSK đầu tiên còn sống để người soạn chỉ cần điền mô tả, FR, bước; mã cấp khi lưu (đợt
+ * Nháp) hoặc khi duyệt bản sửa đổi.
+ */
+export function addTask(
+  tasks: readonly EditTask[],
+  batch: string,
+  newKey: string,
+  after?: string,
+): EditTask[] {
+  const i = after === undefined ? -1 : tasks.findIndex((t) => t.key === after);
+  const like = tasks[i] ?? tasks.find(isLive);
+  const blank: EditTask = {
+    key: newKey,
+    batch,
+    description: '',
+    layer: like?.layer ?? 'other',
+    ...(like?.milestone ? { milestone: like.milestone } : {}),
+    cmp: like?.cmp ?? '',
+    frCodes: [],
+    defCodes: [],
+    designRefs: [],
+    dependsOn: [],
+    steps: [],
+    doneCriteria: '',
+    needsReview: false,
+    status: 'new',
+    returnCount: 0,
+  };
+  return i < 0 ? [...tasks, blank] : [...tasks.slice(0, i + 1), blank, ...tasks.slice(i + 1)];
+}
+
+/**
  * Gộp `drop` vào `keep`: `keep` nhận thêm bước (đánh số tiếp), FR, DEF, mục thiết kế và phụ thuộc của
  * `drop`; `drop` chuyển Không áp dụng (TSK chưa có mã thì bỏ khỏi bảng); TSK khác phụ thuộc `drop` thì
  * chuyển sang phụ thuộc `keep`.

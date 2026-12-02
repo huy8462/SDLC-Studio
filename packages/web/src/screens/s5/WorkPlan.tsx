@@ -43,6 +43,7 @@ import {
   frWithoutTask,
   mergeTasks,
   missingLayers,
+  addTask,
   planEditable,
   planStats,
   splitTask,
@@ -439,6 +440,17 @@ function TaskTable({
               onClick={() => save.mutate(tasksBody(tasks))}
             >
               {t('s5.plan.saveTasks')}
+            </Button>
+            <Button
+              variant="default"
+              onClick={() => {
+                const key = `moi-${seq}`;
+                setSeq(seq + 1);
+                change(addTask(tasks, plan.batch, key, selected));
+                setSelected(key);
+              }}
+            >
+              {t('s5.plan.addTask')}
             </Button>
             {dirty ? (
               <Button

@@ -140,6 +140,8 @@ describe('phần thuần của SCR-54', () => {
       assign: false,
       stop: true,
       runChecks: false,
+      decide: false,
+      giveBack: true,
     });
     expect(failingTypes([check('build', 'pass'), check('lint', 'fail')])).toEqual(
       CHECK_TYPES.filter((t) => t !== 'build'),
@@ -220,6 +222,28 @@ describe('SCR-54 Chi tiết TSK (TSK-132)', () => {
       expect(r.server.calls.some((c) => c.method === 'POST' && c.path.endsWith('/accept'))).toBe(
         true,
       ),
+    );
+  });
+
+  it('Đang làm: chỉ trả lại (TSK-150), không nhận; gửi lý do', async () => {
+    const working: Task = { ...TASK, status: 'in_progress' };
+    const r = renderTask(VIEW(working, []), ['author', 'signer'], {
+      [`POST ${API}/s5/tasks/TSK-131/return`]: {
+        status: 201,
+        body: { ...working, status: 'ready', returnCount: 1 },
+      },
+    });
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Trả lại' })).toBeTruthy());
+    expect(screen.getByText('Trả lại khi đang làm')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Nhận' })).toBeNull();
+    fireEvent.change(screen.getByLabelText('Lý do trả lại'), {
+      target: { value: 'Đổi hướng, giao lại sau' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Trả lại' }));
+    await waitFor(() =>
+      expect(r.server.calls.find((c) => c.path.endsWith('/return'))?.body).toEqual({
+        reason: 'Đổi hướng, giao lại sau',
+      }),
     );
   });
 

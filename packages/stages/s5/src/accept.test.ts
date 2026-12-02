@@ -148,7 +148,7 @@ describe('nhận TSK (FR-S5-15)', () => {
 });
 
 describe('trả lại TSK (FR-S5-15)', () => {
-  it('trả lại không lý do là ERR-S5-03; có lý do thì về Đang làm, tăng số lần, ghi lý do', async () => {
+  it('trả lại không lý do là ERR-S5-03; Chờ nhận về Đang làm, Đang làm về Sẵn sàng; tăng số lần, ghi lý do', async () => {
     const f = await waiting();
     expect(code(await returnTask(f.ctx, f.opened, who, 'TSK-001', '  ngắn  '))).toBe('ERR-S5-03');
     expect(code(await returnTask(f.ctx, f.opened, who, 'TSK-001', undefined))).toBe('ERR-S5-03');
@@ -161,7 +161,25 @@ describe('trả lại TSK (FR-S5-15)', () => {
         lastReturnReason: 'Thiếu test cho danh sách rỗng',
       },
     });
-    expect(code(await returnTask(f.ctx, f.opened, who, 'TSK-001', 'Thiếu test lần hai'))).toBe(
+    // Trả lại ở Đang làm (TSK-150): dừng tác tử trước, TSK về Sẵn sàng, giữ nhánh.
+    const stopped: string[] = [];
+    const again = await returnTask(f.ctx, f.opened, who, 'TSK-001', 'Đổi hướng, giao lại sau', {
+      stopAgents: (t) => {
+        stopped.push(t);
+        return Promise.resolve();
+      },
+    });
+    expect(stopped).toEqual(['TSK-001']);
+    expect(again).toMatchObject({
+      ok: true,
+      value: {
+        status: 'ready',
+        returnCount: 2,
+        lastReturnReason: 'Đổi hướng, giao lại sau',
+        branch: 'tsk/TSK-001',
+      },
+    });
+    expect(code(await returnTask(f.ctx, f.opened, who, 'TSK-001', 'Thiếu test lần ba'))).toBe(
       'ERR-DOC-01',
     );
   });

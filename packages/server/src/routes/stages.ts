@@ -702,6 +702,37 @@ const taskBusy =
     );
   };
 
+/** Thời gian chờ tối đa một lần chạy tác tử kết thúc sau khi bấm dừng (trả lại TSK ở Đang làm). */
+const STOP_WAIT_MS = 30_000;
+
+/** Dừng tác tử code và review đang làm trên TSK rồi chờ chúng kết thúc (TSK-150). */
+const stopTaskAgents =
+  (call: Pick<Call, 'deps'>, projectCode: string) =>
+  async (tsk: string): Promise<void> => {
+    const m = call.deps.agents.manager;
+    const ids = [CODE_AGENT, TASK_REVIEW_AGENT]
+      .map((type) => m.activeTarget(projectCode, type, tsk))
+      .filter((id): id is string => id !== undefined);
+    for (const id of ids) m.stop(id);
+    await Promise.all(
+      ids.map((id) => {
+        const done = m.done(id);
+        if (done === undefined) return undefined;
+        let timer: NodeJS.Timeout | undefined;
+        const late = new Promise<void>((r) => {
+          timer = setTimeout(r, STOP_WAIT_MS);
+        });
+        return Promise.race([
+          done.then(
+            () => undefined,
+            () => undefined,
+          ),
+          late,
+        ]).finally(() => clearTimeout(timer));
+      }),
+    );
+  };
+
 /** Điểm cuối giai đoạn 5 (mục 6 của DDD-05). */
 export const s5Routes: RouteTable = {
   getToolConfig: async (call) => {
@@ -896,6 +927,7 @@ export const s5Routes: RouteTable = {
         p.value.actor,
         call.params['tsk'] ?? '',
         call.body['reason'],
+        { stopAgents: stopTaskAgents(call, p.value.opened.project.value.code) },
       ),
       201,
     );

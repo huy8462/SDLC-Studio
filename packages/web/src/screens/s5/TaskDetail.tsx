@@ -391,10 +391,12 @@ function DecideCard({
   const ret = useReturnTask(projectId, view.task.code);
   const [reason, setReason] = useState('');
   const [tried, setTried] = useState(false);
-  const failing = failingTypes(view.checks);
+  const deciding = view.task.status === 'awaiting_accept';
+  const failing = deciding ? failingTypes(view.checks) : [];
   const lockTitle = t('errors.ERR-PRJ-05.message');
   return (
-    <Card title={t('s5.task.decide')}>
+    <Card title={deciding ? t('s5.task.decide') : t('s5.task.giveBack')}>
+      {deciding ? null : <p className="dim">{t('s5.task.giveBackHint')}</p>}
       {failing.length > 0 ? (
         <div className="alert t-yellow" role="status" data-testid="failing">
           <span className="a-t">{t('s5.task.failingTitle', { n: failing.length })}</span>
@@ -417,18 +419,20 @@ function DecideCard({
         onChange={(e) => setReason(e.currentTarget.value)}
       />
       <div className="row">
-        <Button
-          loading={accept.isPending}
-          {...lockProps(
-            locked || failing.length > 0,
-            locked ? lockTitle : t('s5.task.failingBody'),
-          )}
-          onClick={() => {
-            if (!locked && failing.length === 0) accept.mutate();
-          }}
-        >
-          {t('s5.task.accept')}
-        </Button>
+        {deciding ? (
+          <Button
+            loading={accept.isPending}
+            {...lockProps(
+              locked || failing.length > 0,
+              locked ? lockTitle : t('s5.task.failingBody'),
+            )}
+            onClick={() => {
+              if (!locked && failing.length === 0) accept.mutate();
+            }}
+          >
+            {t('s5.task.accept')}
+          </Button>
+        ) : null}
         <Button
           variant="default"
           loading={ret.isPending}
@@ -615,7 +619,7 @@ export function TaskDetailScreen() {
               </div>
               <div className="stack">
                 <ChecksCard view={view} />
-                {actions.decide ? (
+                {actions.decide || actions.giveBack ? (
                   <DecideCard projectId={projectId} view={view} locked={lockDecide} />
                 ) : null}
                 <ProgressCard projectId={projectId} tsk={task.code} />

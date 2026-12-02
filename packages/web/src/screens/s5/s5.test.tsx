@@ -529,7 +529,10 @@ describe('SCR-53 Kế hoạch triển khai (TSK-125)', () => {
         },
       ),
       ['author', 'signer'],
-      { [`DELETE ${PLANS}/P1/revisions/current`]: { status: 200, body: { ...revising } } },
+      {
+        [`DELETE ${PLANS}/P1/revisions/current`]: { status: 200, body: { ...revising } },
+        [`PUT ${API}/s5/tasks`]: { status: 200, body: { tasks: [], created: [] } },
+      },
       '/p/SDLC-STUDIO/stage/5/plans/P1',
     );
     await tableReady();
@@ -545,6 +548,25 @@ describe('SCR-53 Kế hoạch triển khai (TSK-125)', () => {
     expect(
       (within(editor).getAllByLabelText(/Bước: việc làm/)[0] as HTMLTextAreaElement).readOnly,
     ).toBe(false);
+    // Thêm TSK trong bản sửa đổi (TSK-150): dòng mới chưa có mã, lớp và mốc theo TSK đang chọn.
+    fireEvent.click(screen.getByRole('button', { name: 'Thêm TSK' }));
+    expect(document.querySelectorAll('tr[data-task]')).toHaveLength(3);
+    const added = screen.getByTestId('task-editor');
+    expect(within(added).getByRole('heading', { name: /TSK mới/ })).toBeTruthy();
+    fireEvent.change(within(added).getByLabelText(/Công việc/), {
+      target: { value: 'Sửa phần CR-01' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu TSK' }));
+    await waitFor(() => expect(r.server.calls.some((c) => c.method === 'PUT')).toBe(true));
+    const sent = (r.server.calls.find((c) => c.method === 'PUT')?.body as { tasks: Task[] }).tasks;
+    expect(sent).toHaveLength(3);
+    // Thêm ngay sau TSK đang chọn (TSK-001), chưa có mã.
+    expect(sent.map((x) => x.code)).toEqual(['TSK-001', undefined, 'TSK-002']);
+    expect(sent[1]).toMatchObject({
+      description: 'Sửa phần CR-01',
+      layer: T1.layer,
+      status: 'new',
+    });
     fireEvent.click(screen.getByRole('button', { name: 'Hủy bản sửa đổi' }));
     await waitFor(() => expect(r.server.calls.some((c) => c.method === 'DELETE')).toBe(true));
   });

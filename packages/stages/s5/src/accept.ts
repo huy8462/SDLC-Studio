@@ -7,7 +7,9 @@
  *   của nhánh; xung đột thì nhánh chính không đổi, TSK giữ Chờ nhận và ERR-S5-04 kèm tệp. Thành công: một
  *   commit ghi `mergeCommit` và chuyển `accepted`, rồi gỡ cây làm việc phụ và xóa nhánh.
  * - `returnTask`: cùng quyền; lý do 10 đến 2.000 ký tự (ERR-S5-03); tăng `returnCount`, ghi
- *   `lastReturnReason`, chuyển về `in_progress`. Lần giao kế đưa lý do vào tệp giao việc.
+ *   `lastReturnReason`. Ở `awaiting_accept` thì về `in_progress`; ở `in_progress` (TSK-150) thì dừng
+ *   tác tử đang làm trên TSK trước (`stopAgents`) rồi về `ready`, giữ nhánh để lần giao sau làm tiếp.
+ *   Lần giao kế đưa lý do vào tệp giao việc.
  */
 import { ownBranchDir } from '@sdlc-studio/core/agent';
 import { headCommit, mergeTask, taskBranch, worktreeRemove } from '@sdlc-studio/core/git';
@@ -26,6 +28,17 @@ export interface AcceptOptions {
   /** Lần chạy tác tử đang làm trên TSK (`code`, `task-review`); có thì ERR-AIC-06. */
   readonly busy?: (task: string) => string | undefined;
 }
+
+export interface ReturnOptions {
+  /** Dừng và chờ kết thúc các lần chạy tác tử đang làm trên TSK (trả lại ở Đang làm). */
+  readonly stopAgents?: (task: string) => Promise<void>;
+}
+
+/** Trạng thái sau khi trả lại, theo trạng thái hiện tại; `undefined` là không trả lại được. */
+const RETURN_TO: Partial<Record<Task['status'], Task['status']>> = {
+  awaiting_accept: 'in_progress',
+  in_progress: 'ready',
+};
 
 const allowedFor = (actor: Actor, opened: OpenedProject) =>
   authorize(actor, 'gate.approve', { signRoles: developerSignRoles(opened.project.value) });
@@ -111,6 +124,7 @@ export async function returnTask(
   actor: Actor,
   code: string,
   reason: unknown,
+  options: ReturnOptions = {},
 ): Promise<Result<Task>> {
   const allowed = allowedFor(actor, opened);
   if (!allowed.ok) return allowed;
@@ -120,12 +134,22 @@ export async function returnTask(
     return err('ERR-S5-03', { tsk: code, min: RETURN_REASON.min, max: RETURN_REASON.max });
   const now = await current(opened, code);
   if (!now.ok) return now;
-  const { task } = now.value;
-  if (task.status !== 'awaiting_accept')
-    return err('ERR-DOC-01', { code, from: task.status, to: 'in_progress' });
+  const to = RETURN_TO[now.value.task.status];
+  if (to === undefined)
+    return err('ERR-DOC-01', { code, from: now.value.task.status, to: 'in_progress' });
+  let task = now.value.task;
+  if (to === 'ready' && options.stopAgents) {
+    await options.stopAgents(code);
+    // Tác tử có thể đã ghi TSK trước khi dừng: đọc lại và xét lại.
+    const again = await current(opened, code);
+    if (!again.ok) return again;
+    task = again.value.task;
+    if (RETURN_TO[task.status] === undefined)
+      return err('ERR-DOC-01', { code, from: task.status, to: 'in_progress' });
+  }
   const next: Task = {
     ...task,
-    status: 'in_progress',
+    status: RETURN_TO[task.status] ?? to,
     returnCount: task.returnCount + 1,
     lastReturnReason: text,
   };

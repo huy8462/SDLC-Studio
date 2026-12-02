@@ -35,6 +35,8 @@ export interface TaskActions {
   readonly stop: boolean;
   readonly runChecks: boolean;
   readonly decide: boolean;
+  /** Trả lại ở Đang làm (TSK-150): dừng tác tử đang làm, TSK về Sẵn sàng. */
+  readonly giveBack: boolean;
   readonly editContext: boolean;
 }
 
@@ -45,6 +47,7 @@ export function taskActions(task: Pick<Task, 'status'>, running: boolean): TaskA
     stop: running,
     runChecks: !running && (s === 'in_progress' || s === 'awaiting_accept'),
     decide: !running && s === 'awaiting_accept',
+    giveBack: s === 'in_progress',
     editContext: !running && (s === 'new' || s === 'ready' || s === 'in_progress'),
   };
 }

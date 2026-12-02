@@ -32,6 +32,7 @@ import {
   type PlanJson,
 } from './agents.js';
 import type { Task } from './model.js';
+import { openDefectsFrom } from './open-defects.js';
 import { formatTask, planPath, taskPath } from './store.js';
 
 const MODEL = 'mo-hinh-thu';
@@ -315,6 +316,60 @@ describe('tác tử plan với bộ nối Claude giả (TSK-123)', () => {
       'status: not_applicable',
     );
     expect(existsSync(join(f.t.repo.root, taskPath('TSK-004')))).toBe(true);
+  });
+
+  it('DEF đang mở vào bảng tính sẵn và defCodes của kế hoạch nháp (TSK-150)', async () => {
+    const f = await fixture();
+    const def = (code: string, status: string) =>
+      [
+        `code: ${code}`,
+        'tc: TC-A-01',
+        'requirement: FR-A-01',
+        'outOfScope: false',
+        'build: abc1234',
+        'severity: high',
+        `reproSteps: "Mở danh sách ${code}\\nBấm Lưu"`,
+        `status: ${status}`,
+        'source: sit',
+        'history: []',
+        '',
+      ].join('\n');
+    await f.t.write({
+      '.sdlc/stages/S6/defects/DEF-001.yaml': def('DEF-001', 'new'),
+      '.sdlc/stages/S6/defects/DEF-002.yaml': def('DEF-002', 'closed'),
+      '.sdlc/stages/S6/defects/DEF-003.yaml': def('DEF-003', 'not_a_defect'),
+    });
+    const [first] = PLAN_JSON.tasks;
+    if (first === undefined) throw new Error('thiếu TSK mẫu');
+    const fix = { ...first, ref: 't3', description: 'Sửa DEF-001', frCodes: [] };
+    const done = await f.run('P1', (cwd, command) => {
+      const text = readFileSync(inputPath(command) ?? '', 'utf8');
+      expect(text).toContain('code: DEF-001');
+      expect(text).toContain('summary: Mở danh sách DEF-001');
+      expect(text).not.toContain('DEF-002');
+      expect(text).not.toContain('DEF-003');
+      writeFileSync(
+        join(cwd, PLAN_FILE),
+        JSON.stringify({
+          ...PLAN_JSON,
+          tasks: [...PLAN_JSON.tasks, { ...fix, defCodes: ['DEF-001'] }],
+        }),
+      );
+      return { lines: [RESULT] };
+    });
+    expect(done.outcome).toBe('completed');
+    const plan = readFileSync(join(f.t.repo.root, planPath('P1')), 'utf8');
+    expect(plan).toMatch(/defCodes:\n\s*- DEF-001\n/);
+    expect(readFileSync(join(f.t.repo.root, taskPath('TSK-003')), 'utf8')).toContain('- DEF-001');
+    expect(
+      openDefectsFrom(
+        new Map([
+          ['.sdlc/stages/S6/defects/DEF-009.yaml', 'code: DEF-009\nstatus: deferred\n'],
+          ['.sdlc/stages/S6/defects/hong.yaml', 'status: new\n'],
+          ['.sdlc/stages/S6/defects/DEF-010.yaml', ': : sai'],
+        ]),
+      ).map((d) => [d.code, d.status]),
+    ).toEqual([['DEF-009', 'deferred']]);
   });
 
   it('điều kiện trước: đích là mã đợt; cổng 3, 4 phải Đã ký hoặc không bắt buộc', async () => {

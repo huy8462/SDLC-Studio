@@ -29,6 +29,10 @@ thấy mọi mục thiết kế của đợt đều có TSK hiện thực.
 - `cmps`: mã thành phần CMP còn hiệu lực kèm FR được gán; `cmp` của TSK lấy trong danh sách này.
 - `tasks`: TSK đã có của các đợt khác (mã, đợt, trạng thái, mô tả), để khai `dependsOn` khi cần.
 - `sourceTree`: các thư mục mã nguồn đang có, để đặt tên tệp dự kiến cho đúng chỗ.
+- `defects`: DEF đang mở của dự án (mã, trạng thái, mức độ, yêu cầu hoặc TC liên quan, dòng đầu của
+  bước tái hiện). Kế hoạch của đợt nhận các DEF này. DEF ở `new`, `fixing` cần một TSK sửa, ghi mã DEF
+  vào `defCodes` của TSK (TSK sửa lỗi có thể không có FR); DEF ở `awaiting_retest` đã sửa, chỉ chờ test
+  lại; DEF ở `deferred` chỉ thêm TSK khi đợt này định sửa.
 
 ## 3. Dạng của `plan.json`
 
@@ -85,5 +89,6 @@ thấy mọi mục thiết kế của đợt đều có TSK hiện thực.
 ## 5. Kiểm trước khi kết thúc
 
 - Mọi FR của đợt có TSK; mọi mục thiết kế có TSK, đã có ở đợt khác, hoặc nằm trong `deferred`.
+- Mọi DEF `new`, `fixing` trong `defects` có TSK mang mã DEF trong `defCodes`.
 - Mọi mã trong `frCodes`, `defCodes`, `cmp`, `designRefs`, `brCodes` có trong tài liệu; không bịa mã.
 - `plan.json` là JSON hợp lệ, đúng dạng mục 3.
