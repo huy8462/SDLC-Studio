@@ -407,7 +407,7 @@ export const FIXTURES = {
     const suite = join(dir, 'suite.yaml');
     writeFileSync(
       suite,
-      readFileSync(suite, 'utf8').replace(/^  - library$/m, '  - library\n  - library-2'),
+      readFileSync(suite, 'utf8').replace(/^ {2}- library$/m, '  - library\n  - library-2'),
     );
   },
   // bo-de-so-003, 004, 005: bộ đề một dự án mẫu (library) chấm CR mẫu bo-01 theo BR-COR-24 (TC-EVL-003..005).

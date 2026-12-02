@@ -226,6 +226,26 @@ describe('phạm vi viết lại một mục (BR-S2-22, ERR-S2-03)', () => {
     );
   });
 
+  it('DEF-P4-004: tài liệu song ngữ, sửa mục được chọn ở cả bản vi và bản en: đạt', async () => {
+    const en = SRS_A.replace('language: vi', 'language: en\ntranslationOf: vi').replace(
+      'Hệ thống hiển thị số dư',
+      'The system shows the balance',
+    );
+    await t.write({ 'docs/SRS/srs-a.vi.md': SRS_A, 'docs/SRS/srs-a.en.md': en });
+    const files = await loadDocumentFiles({ repo: t.repo, commit: 'HEAD' });
+    if (!files.ok) throw new Error(files.error.code);
+    const scope = rewriteScope(files.value, 'SRS-A', sel);
+    expect(scope.ok && scope.value.path).toBe('docs/SRS/srs-a.vi.md');
+    const allowed = scope.ok ? scope.value.allowed : new Map();
+    expect([...(allowed.get('docs/SRS/srs-a.en.md') ?? [])]).toContain(sel);
+    expect(
+      await unit({
+        'docs/SRS/srs-a.vi.md': SRS_A.replace('hiển thị số dư |', 'hiển thị số dư khả dụng |'),
+        'docs/SRS/srs-a.en.md': en.replace('shows the balance', 'shows the available balance'),
+      }),
+    ).toBe('ok');
+  });
+
   it('mã khai báo trong mục được chọn không được mất', async () => {
     expect(
       await unit({

@@ -2,10 +2,10 @@
  * SCR-13 Ma trận truy vết (FR-TRC-06; TSK-040): chọn tầng bắt đầu và tầng kết thúc trong chuỗi của
  * FR-TRC-06, lọc pha, lọc tình trạng liên kết, tìm mã; mỗi dòng đi từ một mã của tầng bắt đầu, ô
  * trống tô đỏ "Thiếu"; tỷ lệ phủ từng cặp tầng theo BR-COR-21. Bộ lọc nằm ở chuỗi truy vấn.
- * Nút "Xuất XLSX", "Xuất HTML" (FR-TRC-08; TSK-063) xuất ma trận đủ tầng tại đầu nhánh.
+ * Nút "Xuất XLSX", "Xuất HTML" (FR-TRC-08; TSK-063) xuất đúng tầng, pha, tình trạng, cụm tìm đang
+ * hiển thị (DEF-P4-029). Nút "Chạy kiểm tra truy vết" gọi `checkTrace` (DEF-P4-012).
  */
 import { Button, NativeSelect, Table, TextInput } from '@mantine/core';
-import { useQueryClient } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams, useSearchParams } from 'react-router';
@@ -14,6 +14,7 @@ import { codeTraceLink } from './s5/task-text.js';
 
 import {
   exportFileUrl,
+  useCheckTrace,
   useCreateExport,
   useSession,
   useTraceMatrix,
@@ -191,8 +192,22 @@ function MatrixBody({ projectId, matrix, columns, status, q }: BodyProps) {
 
 type ExportMutation = ReturnType<typeof useCreateExport>;
 
-/** Hai nút xuất ma trận (FR-TRC-08). */
-function MatrixExportButtons({ create }: { readonly create: ExportMutation }) {
+/** Bộ lọc đang hiển thị gửi kèm yêu cầu xuất (FR-TRC-08, DEF-P4-029). */
+interface MatrixView {
+  readonly layers: string;
+  readonly phase: string;
+  readonly status: Status;
+  readonly q: string;
+}
+
+/** Hai nút xuất ma trận (FR-TRC-08): xuất đúng các dòng, cột đang hiển thị. */
+function MatrixExportButtons({
+  create,
+  view,
+}: {
+  readonly create: ExportMutation;
+  readonly view: MatrixView;
+}) {
   const { t, i18n } = useTranslation();
   return (
     <>
@@ -207,6 +222,10 @@ function MatrixExportButtons({ create }: { readonly create: ExportMutation }) {
               kind: 'trace_matrix',
               format,
               language: i18n.language === 'en' ? 'en' : 'vi',
+              layers: view.layers,
+              ...(view.phase === '' ? {} : { phase: Number(view.phase) }),
+              ...(view.status === 'all' ? {} : { status: view.status }),
+              ...(view.q.trim() === '' ? {} : { query: view.q.trim() }),
             })
           }
         >
@@ -242,9 +261,9 @@ export function TraceMatrix() {
   const { t } = useTranslation();
   const { projectId = '' } = useParams();
   const [params, setParams] = useSearchParams();
-  const qc = useQueryClient();
   const session = useSession();
   const exporting = useCreateExport(projectId);
+  const check = useCheckTrace(projectId);
   const f = readFilter(params);
   const columns = LAYERS.slice(f.start, f.end + 1);
   const layers = columns.join(',');
@@ -269,16 +288,21 @@ export function TraceMatrix() {
             <>
               <Button
                 variant="default"
-                loading={matrix.isFetching}
-                onClick={() => void qc.invalidateQueries({ queryKey: ['project', projectId] })}
+                loading={check.isPending || matrix.isFetching}
+                onClick={() => check.mutate()}
               >
                 {t('matrix.run')}
               </Button>
-              <MatrixExportButtons create={exporting} />
+              <MatrixExportButtons
+                create={exporting}
+                view={{ layers, phase: f.phase, status: f.status, q: f.q }}
+              />
             </>
           }
         />
         <div className="stack">
+          {/* Người không có quyền chạy kiểm tra (Người ký, Người xem) thấy ERR-PRJ-05 (DEF-P4-012). */}
+          {check.isError ? <ErrorAlert error={check.error} /> : null}
           <MatrixExportResult create={exporting} projectId={projectId} />
           <div className="toolbar">
             <NativeSelect

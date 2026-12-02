@@ -70,6 +70,8 @@ export interface TestRun {
   readonly runBy: string;
   readonly startedAt: string;
   readonly endedAt?: string;
+  /** Mã lỗi khi đợt dừng giữa chừng: ERR-S6-07 môi trường mất kết nối (DEF-P4-019). */
+  readonly stoppedBy?: string;
   readonly results: readonly TcResult[];
 }
 
@@ -82,6 +84,8 @@ export interface StatusChange {
 
 export interface Defect {
   readonly code: string;
+  /** Tiêu đề (SRS-06 mục 7.2, 5 đến 150 ký tự; DEF-P4-016). DEF ghi trước bản sửa có thể thiếu. */
+  readonly title?: string;
   readonly tc?: string;
   readonly uatStep?: string;
   readonly requirement?: string;
@@ -111,11 +115,12 @@ export interface UatResult {
 
 /** Thứ tự khóa khi ghi, như openapi.yaml. */
 export const EXEC_FIELDS = {
-  TestRun: ['seq', 'build', 'environment', 'runBy', 'startedAt', 'endedAt', 'results'],
+  TestRun: ['seq', 'build', 'environment', 'runBy', 'startedAt', 'endedAt', 'stoppedBy', 'results'],
   TcResult: ['tc', 'build', 'outcome', 'steps', 'evidence', 'def', 'manual'],
   StepResult: ['step', 'outcome', 'message'],
   Defect: [
     'code',
+    'title',
     'tc',
     'uatStep',
     'requirement',
@@ -137,6 +142,10 @@ export const EXEC_FIELDS = {
 } as const;
 
 const text = { type: 'string', minLength: 1 } as const;
+
+/** Độ dài tiêu đề và bước tái hiện khi ghi DEF (SRS-06 mục 7.2; DEF-P4-016). */
+export const DEFECT_TITLE = { min: 5, max: 150 } as const;
+export const DEFECT_REPRO = { min: 10, max: 5000 } as const;
 const datetime = { type: 'string', format: 'date-time' } as const;
 const build = { type: 'string', pattern: BUILD_PATTERN } as const;
 const evidence = {
@@ -188,6 +197,7 @@ export const TEST_RUN_SCHEMA = {
     runBy: text,
     startedAt: datetime,
     endedAt: datetime,
+    stoppedBy: { type: 'string', pattern: '^ERR-[A-Z0-9]+-[0-9]{2}$' },
     results: { type: 'array', items: TC_RESULT_SCHEMA },
   },
 } as const;
@@ -199,6 +209,12 @@ const STATUS_CHANGE_SCHEMA = {
   properties: { at: datetime, by: text, from: { type: 'string' }, to: text },
 } as const;
 
+/**
+ * Lược đồ đọc của DEF: chỉ kiểm kiểu (DEF-P4-007). Ràng buộc nghiệp vụ (mã yêu cầu hoặc CR theo
+ * `outOfScope`; lý do và người quyết định khi Hoãn, Không phải lỗi) do API kiểm khi ghi
+ * (`createDefect`, `changeDefectStatus`) và do CHK-S6-04, CHK-S6-06 báo theo từng DEF khi tệp sửa
+ * tay thiếu, thay vì làm hỏng cả sổ lỗi với ERR-TRC-01.
+ */
 export const DEFECT_SCHEMA = {
   type: 'object',
   additionalProperties: false,
@@ -214,6 +230,7 @@ export const DEFECT_SCHEMA = {
   ],
   properties: {
     code: { type: 'string', pattern: DEF_CODE },
+    title: { type: 'string', minLength: 1, maxLength: DEFECT_TITLE.max },
     tc: { type: 'string', pattern: TC_CODE },
     uatStep: { type: 'string', minLength: 1, maxLength: 200 },
     requirement: { type: 'string', pattern: REQUIREMENT_CODE },
@@ -234,20 +251,6 @@ export const DEFECT_SCHEMA = {
     fixBuild: build,
     history: { type: 'array', items: STATUS_CHANGE_SCHEMA },
   },
-  allOf: [
-    {
-      if: { properties: { outOfScope: { const: true } } },
-      then: { properties: { crCode: true }, required: ['crCode'] },
-      else: { properties: { requirement: true }, required: ['requirement'] },
-    },
-    {
-      if: { properties: { status: { enum: [...DECIDED_STATUSES] } } },
-      then: {
-        properties: { decisionReason: true, decidedBy: true },
-        required: ['decisionReason', 'decidedBy'],
-      },
-    },
-  ],
 } as const;
 
 export const UAT_RESULT_SCHEMA = {

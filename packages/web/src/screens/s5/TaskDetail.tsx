@@ -35,11 +35,12 @@ import {
 import { AppShell, PageHeader, Screen } from '../../components/AppShell.js';
 import { ErrorAlert, LoadingBlock } from '../../components/DataState.js';
 import { Badge, type Tone } from '../../components/StatusBadge.js';
+import { crNewLink } from '../../lib/cr-link.js';
 import { lockProps } from '../s4/Prototype.js';
 import {
   CHECK_TYPES,
   codeTraceLink,
-  crCode,
+  crPrefillOfTask,
   failingTypes,
   reasonOk,
   RETURN_REASON,
@@ -331,15 +332,18 @@ function ChecksCard({ view }: { readonly view: TaskView }) {
                   )}
                 </td>
                 <td>
-                  {first
-                    ? `${first.location ? `${first.location}: ` : ''}${first.description}${
-                        (c?.findings.length ?? 0) > 1
-                          ? ` ${t('s5.task.moreFindings', { n: (c?.findings.length ?? 1) - 1 })}`
-                          : ''
-                      }`
-                    : c
-                      ? c.commit.slice(0, 7)
-                      : ''}
+                  {c?.outcome === 'not_run'
+                    ? // Câu ERR-S5-05 của danh mục kèm loại kiểm tra (SRS-05 mục 9; DEF-P4-001).
+                      `${t('errors.ERR-S5-05.message')}: ${t(`s5.tools.checks.${type}`)} (ERR-S5-05)`
+                    : first
+                      ? `${first.location ? `${first.location}: ` : ''}${first.description}${
+                          (c?.findings.length ?? 0) > 1
+                            ? ` ${t('s5.task.moreFindings', { n: (c?.findings.length ?? 1) - 1 })}`
+                            : ''
+                        }`
+                      : c
+                        ? c.commit.slice(0, 7)
+                        : ''}
                 </td>
               </tr>
             );
@@ -535,6 +539,19 @@ export function TaskDetailScreen() {
                   >
                     {t('s5.task.assign')}
                   </Button>
+                ) : task.status === 'new' && !running ? (
+                  // TSK Mới: kế hoạch chưa duyệt; nút khóa kèm lý do ERR-S5-01 (BR-S5-08; DEF-P4-023).
+                  <>
+                    <Button
+                      {...lockProps(true, t('errors.ERR-S5-01.message'))}
+                      aria-describedby="assign-why"
+                    >
+                      {t('s5.task.assign')}
+                    </Button>
+                    <span className="dim" id="assign-why" data-testid="assign-why">
+                      {t('errors.ERR-S5-01.message')}
+                    </span>
+                  </>
                 ) : null}
                 {actions.stop && running ? (
                   <Button
@@ -560,7 +577,18 @@ export function TaskDetailScreen() {
                 <Button
                   component={Link}
                   variant="default"
-                  to={`/p/${enc(projectId)}/cr/new?code=${enc(crCode(task))}`}
+                  to={crNewLink(projectId, {
+                    codes: crPrefillOfTask(task).codes,
+                    title: t('s5.task.crTitle', { code: task.code }),
+                    ...(crPrefillOfTask(task).designRefs.length > 0
+                      ? {
+                          description: t('s5.task.crDescription', {
+                            code: task.code,
+                            refs: crPrefillOfTask(task).designRefs.join(', '),
+                          }),
+                        }
+                      : {}),
+                  })}
                 >
                   {t('s5.task.createCr')}
                 </Button>

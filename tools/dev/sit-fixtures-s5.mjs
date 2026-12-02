@@ -21,19 +21,6 @@ const edit = (repo, rel, f) => {
   const p = join(repo, rel);
   writeFileSync(p, f(readFileSync(p, 'utf8')));
 };
-const addRows = (repo, rel, kind, rows) =>
-  edit(repo, rel, (t) => {
-    const lines = t.split('\n');
-    let i = lines.findIndex(
-      (l) => l.includes(`declares=${kind} `) || l.endsWith(`declares=${kind} -->`),
-    );
-    if (i < 0) throw new Error(`${rel} không có bảng ${kind}`);
-    i += 1;
-    while (i < lines.length && !lines[i].startsWith('|')) i += 1;
-    while (i < lines.length && lines[i].startsWith('|')) i += 1;
-    lines.splice(i, 0, ...rows);
-    return lines.join('\n');
-  });
 /**
  * Thiết kế mẫu đổi tệp của giai đoạn 2, 3 nên hồ sơ ký cổng 2, 3 trỏ commit cũ: dời commit của lần nộp
  * cuối và hồ sơ ký sang commit `head` (như cổng được ký lại trên thiết kế có dữ liệu SIT).
@@ -444,8 +431,6 @@ const other = (n, t = {}) => ({
   steps: [step(1, `Việc của TSK-M0${n}`, [`src/app/viec-${n}.ts`])],
   ...t,
 });
-const accepted = (repo, code) =>
-  edit(repo, `${S5}/tasks/${code}.yaml`, (t) => t.replace(/^status: .*$/m, 'status: accepted'));
 /** Mục thiết kế sinh thêm: `n` điểm cuối diemCuoiMau0001.. của FR-MAU-02. */
 const manyEndpoints = (n) =>
   Array.from({ length: n }, (_, i) => ({

@@ -63,6 +63,8 @@
     "screenshots": "Thư viện ảnh chụp",
     "a11y": "Kết quả khả năng truy cập",
     "usageReport": "Báo cáo thời gian và chi phí",
+    "workPlan": "Kế hoạch công việc",
+    "codeTrace": "Truy vết FR tới mã nguồn",
     "toolConfig": "Cấu hình công cụ kiểm tra",
     "testRuns": "Đợt chạy SIT",
     "defects": "Sổ lỗi và chi tiết DEF",
@@ -261,9 +263,113 @@
       "message": "Một số thay đổi ngoài phạm vi đã bị loại",
       "action": "Sửa bộ quy chuẩn trên màn hình bộ quy chuẩn nếu cần"
     },
+    "ERR-S5-01": {
+      "message": "Kế hoạch công việc chưa được duyệt",
+      "action": "Duyệt kế hoạch trên SCR-53"
+    },
+    "ERR-S5-02": {
+      "message": "Còn công việc phụ thuộc chưa xong",
+      "action": "Hoàn tất TSK phụ thuộc"
+    },
+    "ERR-S5-03": {
+      "message": "Cần nhập lý do trả lại",
+      "action": "Nhập lý do"
+    },
+    "ERR-S5-04": {
+      "message": "Không gộp được do xung đột",
+      "action": "Trả lại TSK để tác tử cập nhật nhánh, hoặc sửa tay"
+    },
     "ERR-S5-05": {
       "message": "Kiểm tra không chạy được",
       "action": "Kiểm tra cấu hình công cụ trên SCR-56"
+    },
+    "ERR-S5-06": {
+      "message": "Còn kiểm tra chưa đạt",
+      "action": "Trả lại TSK hoặc sửa mã"
+    },
+    "ERR-S5-07": {
+      "message": "Kế hoạch chưa hợp lệ",
+      "action": "Bổ sung TSK hoặc sửa phụ thuộc"
+    },
+    "ERR-S5-08": {
+      "message": "Kế hoạch chưa đủ chi tiết",
+      "action": "Thêm TSK, ghi mục để lại kèm lý do, hoặc bổ sung bước thực hiện"
+    },
+    "ERR-S5-09": {
+      "message": "Công việc cần được rà lại trước khi giao",
+      "action": "Xác nhận đã rà trên SCR-54, hoặc duyệt bản sửa đổi trên SCR-53"
+    },
+    "ERR-S5-10": {
+      "message": "Không mở hoặc không lưu được bản sửa đổi",
+      "action": "Nhập lý do; duyệt hoặc hủy bản sửa đổi đang mở"
+    },
+    "ERR-S6-01": {
+      "message": "Cần chọn bản build và môi trường",
+      "action": "Khai báo trên SCR-60"
+    },
+    "ERR-S6-02": {
+      "message": "Còn lỗi mức Nghiêm trọng hoặc Cao chưa đóng",
+      "action": "Đóng các DEF đó"
+    },
+    "ERR-S6-03": {
+      "message": "Cần nhập lý do và người quyết định",
+      "action": "Nhập đủ"
+    },
+    "ERR-S6-04": {
+      "message": "Chưa có kết quả kiểm thử lại đạt",
+      "action": "Chạy lại TC"
+    },
+    "ERR-S6-05": {
+      "message": "Cần ghi mã yêu cầu hoặc tạo CR",
+      "action": "Chọn mã yêu cầu hoặc tạo CR"
+    },
+    "ERR-S6-06": {
+      "message": "Cần nhập nhận xét cho bước không đạt",
+      "action": "Nhập nhận xét"
+    },
+    "ERR-S6-07": {
+      "message": "Không kết nối được môi trường kiểm thử",
+      "action": "Kiểm tra môi trường, chạy lại"
+    }
+  },
+  "errorDetails": {
+    "labels": {
+      "tsk": "Công việc",
+      "tasks": "Công việc",
+      "batch": "Đợt",
+      "files": "Tệp",
+      "file": "Tệp",
+      "line": "Dòng",
+      "checkTypes": "Loại kiểm tra",
+      "frs": "Chức năng",
+      "cycle": "Vòng phụ thuộc",
+      "fields": "Trường",
+      "items": "Mục thiết kế",
+      "reason": "Nguyên nhân",
+      "defects": "Lỗi",
+      "def": "Lỗi",
+      "build": "Bản build",
+      "crCode": "Mã CR",
+      "crs": "Yêu cầu thay đổi",
+      "requirement": "Mã yêu cầu",
+      "environment": "Môi trường",
+      "address": "Địa chỉ",
+      "step": "Bước",
+      "min": "Số ký tự tối thiểu",
+      "max": "Số ký tự tối đa",
+      "n": "Số câu chưa trả lời",
+      "gate": "Cổng",
+      "missingGates": "Cổng còn thiếu",
+      "maxBytes": "Cỡ tối đa",
+      "extensions": "Định dạng cho phép",
+      "codes": "Mã",
+      "sections": "Mục"
+    },
+    "reasons": {
+      "name": "tên tệp không hợp lệ",
+      "size": "tệp quá cỡ",
+      "type": "định dạng không được hỗ trợ",
+      "signature": "nội dung không khớp định dạng"
     }
   },
   "lang": {
@@ -482,6 +588,8 @@
   },
   "doc": {
     "crumb": "Xem và sửa tài liệu",
+    "claimProposed": "Đề xuất",
+    "claimPending": "Chờ xác nhận · Điểm mở {{n}}",
     "sub": "{{docId}} · phiên bản {{version}} · commit {{commit}}",
     "languages": "Ngôn ngữ của tài liệu",
     "toc": "Mục lục",
@@ -524,7 +632,7 @@
     "sectionBehind": "Mục này chưa cập nhật theo bản gốc",
     "retranslate": "Dịch lại bằng tác tử",
     "translateTo": "Dịch sang {{lang}} bằng tác tử",
-    "unsignedTitle": "Tài liệu này đã ký và chưa có CR được duyệt",
+    "unsignedTitle": "Tài liệu đã ký; cần có yêu cầu thay đổi được duyệt",
     "unsignedBody": "Nếu vẫn lưu, cổng của tài liệu mất chữ ký và phải nộp, ký lại. Nên tạo CR để hệ thống tìm các tài liệu và cổng bị tác động.",
     "saveAnyway": "Vẫn lưu",
     "createCr": "Tạo CR"
@@ -942,6 +1050,7 @@
     "documents": "Tài liệu",
     "searchDocuments": "Tìm tài liệu",
     "needDocument": "Chọn ít nhất một tài liệu",
+    "needLanguage": "Chọn ít nhất một ngôn ngữ",
     "languages": "Ngôn ngữ",
     "language": {
       "label": "Ngôn ngữ",
@@ -950,6 +1059,8 @@
     },
     "format": "Định dạng",
     "formatHint": "XLSX xuất các bảng đặc tả của tài liệu",
+    "commitHint": "Bỏ trống để xuất tại đầu nhánh; nhập mã commit (7 đến 40 ký tự 0-9, a-f) để xuất tài liệu tại commit đó",
+    "badCommit": "Mã commit gồm 7 đến 40 ký tự 0-9, a-f",
     "submit": "Xuất bản",
     "done_one": "Đã xuất {{count}} tệp.",
     "done_other": "Đã xuất {{count}} tệp.",
@@ -1062,6 +1173,13 @@
     "noImpactBody": "Chọn ít nhất một mã bị thay đổi để hệ thống tìm tài liệu và cổng bị tác động.",
     "saveImpact": "Lưu danh sách tác động",
     "saveFirst": "Lưu danh sách tác động trước khi duyệt hoặc từ chối.",
+    "titleError": "Tiêu đề cần từ 1 đến 150 ký tự.",
+    "descriptionError": "Mô tả thay đổi cần từ 10 đến 5.000 ký tự.",
+    "codesError": "Nhập ít nhất một mã bị thay đổi.",
+    "rejectReasonError": "Lý do từ chối cần từ 10 đến 2.000 ký tự.",
+    "createWhy": "Cần tiêu đề, mô tả thay đổi (ít nhất 10 ký tự) và ít nhất một mã bị thay đổi để tạo CR.",
+    "fromComment": "CR tạo từ nhận xét thiết kế số {{n}}; lưu CR xong nhận xét chuyển sang \"Chuyển thành CR\".",
+    "noDecideRight": "Chỉ người có quyền ký và giữ vai trò ký của cổng {{gates}} được duyệt hoặc từ chối CR này.",
     "decision": "Quyết định",
     "createHint": "CR mới chờ người giữ vai trò ký của cổng bị tác động duyệt. Khi duyệt, các cổng đã ký trong danh sách tác động chuyển sang Mở lại.",
     "approver": "Người duyệt",
@@ -1116,6 +1234,7 @@
     "colAt": "Thời điểm",
     "colVersion": "Phiên bản",
     "colModel": "Mô hình",
+    "colSkills": "Phiên bản skill",
     "suite": "bộ đề {{v}}",
     "deterministic": "Chỉ phần tất định"
   },
@@ -1175,6 +1294,11 @@
         "assumption": "Giả định"
       },
       "sources": "Danh mục nguồn",
+      "dataPoints": "Danh mục số liệu",
+      "dpValue": "Giá trị",
+      "dpRetrieved": "Ngày lấy",
+      "dpExcerpt": "Đoạn trích của nguồn",
+      "dpNeedsFix": "Cần sửa",
       "checkLinks": "Kiểm tra đường dẫn",
       "checkedAt": "Đã kiểm tra lúc {{at}}",
       "colCode": "Mã",
@@ -1262,6 +1386,8 @@
       "save": "Ghi quyết định",
       "saved": "Đã ghi quyết định vào BRD",
       "createCr": "Tạo CR",
+      "crTitle": "Quyết định điểm mở {{n}} của BRD đã ký",
+      "crDescription": "Điểm mở {{n}}: {{content}}",
       "history": "Lịch sử quyết định",
       "historyEmpty": "Chưa có quyết định nào.",
       "chose": "Điểm mở {{n}}: {{decision}}",
@@ -1420,6 +1546,9 @@
       "sub": "Danh sách tích hợp và mã lỗi của SRS. Giai đoạn 3 đối chiếu đặc tả API chi tiết với các bảng này.",
       "export": "Xuất XLSX",
       "toDiagrams": "Xem sơ đồ",
+      "io": "Đầu vào, đầu ra của API",
+      "pickApi": "API",
+      "noIo": "Mục của API này trong SRS chưa có bảng đầu vào, đầu ra.",
       "table": {
         "API": "Danh sách API",
         "EVT": "Danh sách sự kiện",
@@ -1484,7 +1613,13 @@
         "mismatch": "Không đạt",
         "incomplete": "Không tính lại được"
       },
-      "missing": "thiếu {{parts}}",
+      "missing": "Ví dụ số chưa đủ thông tin để tính lại: thiếu {{parts}}",
+      "missingParts": {
+        "expression": "biểu thức",
+        "variables": "giá trị các biến",
+        "rounding": "quy tắc làm tròn",
+        "result": "kết quả"
+      },
       "noVague": "Không có từ mơ hồ trong phát biểu yêu cầu.",
       "noExamples": "SRS chưa có ví dụ số."
     }
@@ -1602,6 +1737,10 @@
       "colCount": "Số TC",
       "colResult": "Kết quả lần chạy gần nhất",
       "colDate": "Ngày chạy",
+      "build": "Bản build",
+      "buildLatest": "Lần chạy gần nhất (mọi bản build)",
+      "colResultOn": "Kết quả trên {{build}}",
+      "buildResult": "{{pass}} Đạt, {{fail}} Không đạt, {{notRun}} Chưa chạy",
       "belowMinimum": "(tối thiểu {{n}})",
       "result": {
         "noTc": "Chưa có TC",
@@ -1720,7 +1859,7 @@
       "emptyTitle": "Chưa có đặc tả API chi tiết",
       "emptyBody": "Tác tử thiết kế chi tiết soạn đặc tả API từ danh mục API của SRS.",
       "toDataModel": "Xem mô hình dữ liệu",
-      "specError": "Đặc tả API chi tiết không đọc được theo định dạng đã chọn",
+      "specError": "Đặc tả API không hợp lệ",
       "specErrorAt": "Vị trí: {{at}}. Cách xử lý: Sửa đặc tả rồi chạy đối chiếu lại.",
       "endpoints": "Điểm cuối",
       "apisWithDiff": "API của SRS có khác biệt",
@@ -1939,7 +2078,7 @@
       "toArchitecture": "Xem sơ đồ kiến trúc",
       "tabs": "Trạng thái ADR",
       "statuses": {
-        "chosen": "Đã chấp nhận",
+        "chosen": "Đã chọn",
         "proposed": "Đề xuất",
         "superseded": "Bị thay thế"
       },
@@ -2018,6 +2157,7 @@
       "instructionLength": "5 đến 2.000 ký tự",
       "crCode": "Mã CR",
       "crCodeHint": "Tạo CR trên màn hình yêu cầu thay đổi rồi nhập mã CR ở đây.",
+      "crTitle": "Nhận xét thiết kế của {{scr}}",
       "crCodeInvalid": "Mã CR có dạng CR-0007",
       "createCr": "Tạo CR",
       "reason": "Lý do không sửa",
@@ -2280,7 +2420,7 @@
       "addStep": "Thêm bước",
       "removeStep": "Bỏ bước {{n}}",
       "coverage": "Bảng phủ thiết kế",
-      "coveragePercent": "Phủ {{n}} %",
+      "coveragePercent": "Phủ {{n}}",
       "designItem": "Mục thiết kế",
       "kind": "Loại",
       "kinds": {
@@ -2327,6 +2467,8 @@
       "stop": "Dừng",
       "runChecks": "Chạy kiểm tra",
       "createCr": "Tạo CR",
+      "crTitle": "Thay đổi thiết kế của {{code}}",
+      "crDescription": "Thay đổi phát sinh khi hiện thực {{code}}. Mục thiết kế liên quan (DDD): {{refs}}.",
       "toPlan": "Về kế hoạch và bảng TSK",
       "toTrace": "Truy vết FR tới mã nguồn",
       "needsReview": "Cần rà lại trước lần giao kế",
@@ -2449,6 +2591,7 @@
       "start": "Bắt đầu đợt chạy",
       "build": "Bản build",
       "buildError": "Bản build gồm chữ, số, dấu chấm, gạch ngang, gạch dưới; tối đa 64 ký tự.",
+      "needBuildEnv": "Cần chọn bản build và môi trường",
       "environment": "Môi trường",
       "environmentHint": "Môi trường khai báo trên SCR-65.",
       "emptyTitle": "Chưa có đợt chạy SIT nào",
@@ -2467,6 +2610,10 @@
       "views": "Cách xem kết quả",
       "byTc": "Theo TC",
       "byReq": "Theo FR",
+      "byBuild": "Kết quả theo bản build",
+      "viewBuild": "Xem kết quả trên bản build",
+      "viewBuildNone": "Chọn bản build",
+      "buildCounts": "Trên {{build}}: {{pass}} Đạt, {{fail}} Không đạt, {{flaky}} Không ổn định, {{notRun}} Chưa chạy.",
       "colRequirement": "Mã yêu cầu",
       "colMode": "Cách chạy",
       "colResult": "Kết quả",
@@ -2539,6 +2686,7 @@
       "moveTo": "Chuyển sang",
       "pick": "Chọn trạng thái",
       "deferHint": "Với Hoãn: người giữ vai trò ký Trưởng nhóm kiểm thử của cổng 6.",
+      "signOnlyHint": "Bạn giữ vai trò ký của cổng 6 nhưng không có quyền soạn: chỉ chuyển được DEF sang Hoãn.",
       "apply": "Áp dụng",
       "history": "Lịch sử trạng thái"
     },

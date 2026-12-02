@@ -61,7 +61,7 @@ import {
 } from './exec-store.js';
 import { evidenceListOf } from './evidence.js';
 import { manualSteps, withManualResult } from './outcome.js';
-import type { TestCase } from './rules.js';
+import { scanTestData, TEST_DATA_DIR, type TestCase, type TestDataFinding } from './rules.js';
 import { testCasesAt } from './routes.js';
 
 type Ctx = Pick<ProjectContext, 'paths' | 'clock' | 'commitOptions'>;
@@ -265,6 +265,30 @@ async function runUiTc(
   };
 }
 
+/** Phát hiện của `scanTestData` trên mọi tệp `docs/TEST/_data/test-data/<tên bộ>.yaml` tại `at`. */
+export async function testDataProblems(
+  opened: OpenedProject,
+  at: string,
+): Promise<Result<TestDataFinding[]>> {
+  const listed = await listFiles(opened.repo, at, [TEST_DATA_DIR]);
+  if (!listed.ok) return listed;
+  const files = listed.value.filter((f) => {
+    const rest = f.path.slice(TEST_DATA_DIR.length + 1);
+    return f.path.startsWith(`${TEST_DATA_DIR}/`) && !rest.includes('/') && /\.ya?ml$/.test(rest);
+  });
+  if (files.length === 0) return ok([]);
+  const blobs = await readBlobs(
+    opened.repo,
+    files.map((f) => f.blobHash),
+  );
+  if (!blobs.ok) return blobs;
+  return ok(
+    files.flatMap((f, i) =>
+      scanTestData(f.path, Buffer.from(blobs.value[i] ?? []).toString('utf8')),
+    ),
+  );
+}
+
 /** `startTestRun` (FR-S6-08, FR-S6-21). */
 export async function startTestRun(
   ctx: Ctx,
@@ -307,6 +331,15 @@ export async function startTestRun(
   if (!exec.ok) return exec;
   const scripts = await listFiles(opened.repo, head.value, [SCRIPTS_DIR]);
   if (!scripts.ok) return scripts;
+  // DEF-P4-020 (FR-S6-05, NFR-02): kiểm dữ liệu kiểm thử trước đợt chạy, kể cả tệp sửa tay; có dữ liệu
+  // thật, bí mật hay thiếu `sample: true` thì không chạy (SYS-02 kèm các phát hiện đã che giá trị).
+  const data = await testDataProblems(opened, head.value);
+  if (!data.ok) return data;
+  if (data.value.length > 0)
+    return err('SYS-02', {
+      field: 'testData',
+      reason: data.value.slice(0, 10).map((f) => f.message).join('; '),
+    });
   const blobOf = new Map(scripts.value.map((f) => [f.path, f.blobHash]));
   const present = new Set(blobOf.keys());
 
@@ -314,6 +347,7 @@ export async function startTestRun(
   const startedAt = timestamp(ctx.clock);
   const results: TcResult[] = [];
   const files: CommitFile[] = [];
+  let stoppedBy: string | undefined;
   const work = await mkdtemp(path.join(tmpdir(), 'sdlc-sit-'));
   try {
     for (const [i, tc] of chosen.value.entries()) {
@@ -347,6 +381,7 @@ export async function startTestRun(
       files.push(...done.files);
       if (done.stop) {
         progress(`${runCode(seq)}: môi trường không kết nối được, dừng đợt chạy`);
+        stoppedBy = 'ERR-S6-07';
         break;
       }
     }
@@ -360,6 +395,8 @@ export async function startTestRun(
     runBy: actor.userId,
     startedAt,
     endedAt: timestamp(ctx.clock),
+    // DEF-P4-019: đợt dừng vì môi trường mất kết nối ghi ERR-S6-07 để SCR-60 báo.
+    ...(stoppedBy === undefined ? {} : { stoppedBy }),
     results,
   };
   const done = await commit(

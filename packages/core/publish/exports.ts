@@ -30,6 +30,13 @@ export interface ExportRequest {
   readonly table?: string;
   readonly format: ExportFormat;
   readonly language: 'vi' | 'en';
+  /** Commit cần xuất (FR-PUB-03, DEF-P4-030); bỏ trống là đầu nhánh. */
+  readonly commit?: string;
+  /** Bộ lọc của ma trận truy vết đang hiển thị trên SCR-13 (FR-TRC-08, DEF-P4-029). */
+  readonly layers?: string;
+  readonly phase?: number;
+  readonly status?: 'all' | 'gaps' | 'full';
+  readonly query?: string;
 }
 
 /** Bản ghi `ExportFile`. */

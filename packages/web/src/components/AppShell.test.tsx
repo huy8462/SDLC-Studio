@@ -94,6 +94,8 @@ describe('khung trang', () => {
       '/p/SDLC-STUDIO/stage/4/prototype',
       '/p/SDLC-STUDIO/stage/4/screenshots',
       '/p/SDLC-STUDIO/stage/4/a11y',
+      '/p/SDLC-STUDIO/stage/5/plans',
+      '/p/SDLC-STUDIO/stage/5/trace',
       '/p/SDLC-STUDIO/stage/5/tools',
       '/p/SDLC-STUDIO/stage/6/test-plan',
       '/p/SDLC-STUDIO/stage/6/test-cases',
@@ -114,5 +116,13 @@ describe('khung trang', () => {
       '/p/SDLC-STUDIO/settings/claude',
       '/p/SDLC-STUDIO/settings/pack',
     ]);
+  });
+
+  it('DEF-P4-046: nhóm giai đoạn 5 có mục SCR-53 và SCR-55 kèm tên song ngữ', () => {
+    renderScreen(<Shell />, { path: '/p/SDLC-STUDIO' });
+    const a = document.querySelector('nav a[href="/p/SDLC-STUDIO/stage/5/trace"]');
+    expect(a?.textContent).toBe(RESOURCES.vi.translation.nav.codeTrace);
+    expect(RESOURCES.en.translation.nav.codeTrace).toBe('FR to source code trace');
+    expect(document.querySelector('nav a[href="/p/SDLC-STUDIO/stage/5/plans"]')).not.toBeNull();
   });
 });

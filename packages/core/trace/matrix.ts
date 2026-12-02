@@ -2,9 +2,11 @@
  * Ma trận truy vết theo tầng (FR-TRC-06; `getTraceMatrix` ở mục 6 của DDD-00; TSK-038).
  *
  * Mỗi dòng xuất phát từ một mã còn hiệu lực của tầng đầu tiên được chọn; mỗi cột kế tiếp là tập
- * mã của tầng đó đạt tới được qua liên kết xuống (mục 4.2 của DDD-00). Bộ lọc `phase` giữ FR, NFR
- * có pha nhỏ hơn hoặc bằng giá trị lọc; `onlyGaps` giữ dòng có ít nhất một cột rỗng. Tỷ lệ phủ của
- * từng cặp tầng liền nhau tính theo BR-COR-21 trên cùng bộ lọc pha. Hàm thuần trên chỉ mục.
+ * mã của tầng đó đạt tới được qua liên kết xuống (mục 4.2 của DDD-00). Bộ lọc `phase` giữ mã có
+ * pha nhỏ hơn hoặc bằng giá trị lọc (mã khai báo ở bảng có cột Pha, như BRQ, FR, NFR; DEF-P4-028:
+ * lọc cả dòng theo pha của mã tầng bắt đầu); `onlyGaps` giữ dòng có ít nhất một cột rỗng. Tỷ lệ
+ * phủ của từng cặp tầng liền nhau tính theo BR-COR-21 trên cùng bộ lọc pha, nên ô rỗng và tỷ lệ phủ
+ * luôn khớp nhau. Hàm thuần trên chỉ mục.
  */
 import { codeKind, kindPrefixOf } from '../docstore/index.js';
 import { err, ok, type Result } from '../kernel/index.js';
@@ -13,9 +15,6 @@ import type { CodeEntry, CoverageRow, Index } from './model.js';
 
 /** Các tầng mặc định của SCR-13, đúng danh sách của FR-TRC-06; `+` gộp hai loại vào một tầng. */
 export const DEFAULT_LAYERS = 'BO,BRQ,FR+NFR,BR,SCR,API,TC,DEF,REL,UG';
-
-/** Loại mã chịu bộ lọc pha. */
-const PHASED = new Set(['FR', 'NFR']);
 
 /** Một dòng của ma trận. */
 export interface MatrixRow {
@@ -88,11 +87,9 @@ export function activeEntries(index: Index): Map<string, CodeEntry> {
   return out;
 }
 
+/** Mã thuộc bộ lọc pha: mã không ghi pha luôn được giữ. */
 const inPhase = (phase: number | undefined) => (c: CodeEntry) =>
-  phase === undefined ||
-  !PHASED.has(kindPrefixOf(c.code)) ||
-  c.phase === undefined ||
-  c.phase <= phase;
+  phase === undefined || c.phase === undefined || c.phase <= phase;
 
 /** `traceMatrix(index, layers, {phase, onlyGaps})`. */
 export function traceMatrix(index: Index, filter: MatrixFilter = {}): Result<TraceMatrix> {
@@ -136,6 +133,29 @@ export function traceMatrix(index: Index, filter: MatrixFilter = {}): Result<Tra
     for (const upper of layers[i] ?? []) cov.push(coverage(scoped, upper, layers[i + 1] ?? []));
   }
   return ok({ layers, rows, coverage: cov });
+}
+
+/** Lọc dòng như SCR-13 đang hiển thị: tình trạng liên kết và cụm tìm mã (DEF-P4-029). */
+export interface MatrixRowFilter {
+  /** `gaps`: dòng có ít nhất một ô rỗng; `full`: dòng đủ liên kết; bỏ trống là mọi dòng. */
+  readonly status?: 'all' | 'gaps' | 'full';
+  /** Mã của dòng hoặc một mã trong ô chứa cụm này (không phân biệt hoa thường). */
+  readonly query?: string;
+}
+
+/** Giữ các dòng hợp bộ lọc dòng; tầng và tỷ lệ phủ giữ nguyên. */
+export function filterMatrixRows(m: TraceMatrix, f: MatrixRowFilter): TraceMatrix {
+  const status = f.status ?? 'all';
+  const query = (f.query ?? '').trim().toUpperCase();
+  const gap = (r: MatrixRow) => r.cells.some((c) => c.length === 0);
+  const rows = m.rows.filter(
+    (r) =>
+      (status === 'all' || (status === 'gaps') === gap(r)) &&
+      (query === '' ||
+        r.code.includes(query) ||
+        r.cells.some((c) => c.some((x) => x.includes(query)))),
+  );
+  return { ...m, rows };
 }
 
 /** So hai mã: theo tiền tố, nhóm, rồi số thứ tự theo giá trị số (`FR-PRJ-2` trước `FR-PRJ-10`). */

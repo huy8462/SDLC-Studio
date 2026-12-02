@@ -1,5 +1,5 @@
 /**
- * Nhóm điểm cuối "Truy vết": `checkTrace` (TSK-022); `getTraceMatrix`, `getCodeNeighbors`,
+ * Nhóm điểm cuối "Truy vết": `checkTrace` (TSK-022), `getTraceReport` (DEF-P4-012); `getTraceMatrix`, `getCodeNeighbors`,
  * `searchCodes` (TSK-039). Phản hồi là đúng chuỗi JSON mà
  * `sdlc check --format json` in ra trên cùng commit (tiêu chí chấp nhận 2 của SRS-00; mục 5.17 của
  * DDD-00), nên được tuần tự hóa bằng `stableJson` của lõi và gửi nguyên văn.
@@ -8,6 +8,7 @@ import { ok, stableJson, type Result } from '@sdlc-studio/core/kernel';
 import {
   checkProjectTrace,
   getProjectCodeNeighbors,
+  getProjectTraceReport,
   getProjectTraceMatrix,
   searchProjectCodes,
 } from '@sdlc-studio/core/project';
@@ -25,6 +26,20 @@ export const traceRoutes: RouteTable = {
     if (!p.ok) return p;
     const commit = call.body['commit'];
     const report = await checkProjectTrace(
+      call.ctx,
+      p.value.opened,
+      p.value.actor,
+      { loaders: CODE_LOADERS },
+      typeof commit === 'string' ? commit : undefined,
+    );
+    return report.ok ? ok({ json: stableJson(report.value) }) : report;
+  },
+  /** Xem kết quả kiểm tra (chỉ đọc, mọi quyền; DEF-P4-012): SCR-07 hiện số vi phạm. */
+  getTraceReport: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const commit = call.query['commit'];
+    const report = await getProjectTraceReport(
       call.ctx,
       p.value.opened,
       p.value.actor,

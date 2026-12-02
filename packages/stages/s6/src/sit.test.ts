@@ -81,14 +81,18 @@ let base: string;
 let auths: string[];
 const cleanup: (() => void)[] = [];
 
+let dropAfterProbe = false;
 beforeEach(async () => {
   auths = [];
+  dropAfterProbe = false;
   server = createServer((req, res) => {
     let body = '';
     req.on('data', (c: Buffer) => (body += c.toString('utf8')));
     req.on('end', () => {
       auths.push(req.headers.authorization ?? '');
       if (req.url === '/') return res.writeHead(200).end('ok');
+      // Môi trường mất kết nối sau lần gọi thử (DEF-P4-019).
+      if (dropAfterProbe) return req.socket.destroy();
       if (req.method === 'POST' && req.url === '/api/items') {
         const name = (JSON.parse(body) as { name: string }).name;
         res.writeHead(201, { 'Content-Type': 'application/json' });
@@ -332,6 +336,39 @@ describe('đợt chạy SIT (TSK-135)', () => {
         ),
       ),
     ).toBe('ERR-GAT-01');
+  });
+
+  it('DEF-P4-020: tệp dữ liệu kiểm thử sửa tay có dữ liệu thật thì đợt chạy bị từ chối', async () => {
+    const f = await fixture();
+    const run = () =>
+      startTestRun(f.ctx, f.opened, writer, { build: BUILD, environment: 'SIT cục bộ' }, f.deps);
+    await f.t.write({
+      'docs/TEST/_data/test-data/khach-hang.yaml': 'sample: true\nkhach:\n  - ten: Mẫu A\n',
+    });
+    expect(code(await run())).toBe('ok');
+    await f.t.write({
+      'docs/TEST/_data/test-data/khach-hang.yaml': 'khach:\n  - ten: Mẫu A\n',
+    });
+    const r = await run();
+    expect(!r.ok && [r.error.code, r.error.params['field']]).toEqual(['SYS-02', 'testData']);
+    expect(!r.ok && String(r.error.params['reason'])).toContain('sample: true');
+  });
+
+  it('DEF-P4-019: môi trường mất kết nối giữa đợt: đợt dừng, giữ kết quả, ghi ERR-S6-07', async () => {
+    const f = await fixture();
+    dropAfterProbe = true;
+    const r = await startTestRun(
+      f.ctx,
+      f.opened,
+      writer,
+      { build: BUILD, environment: 'SIT cục bộ' },
+      f.deps,
+    );
+    expect(code(r)).toBe('ok');
+    expect(r.ok && r.value.stoppedBy).toBe('ERR-S6-07');
+    expect(r.ok && r.value.results.map((x) => x.tc)).toEqual(['TC-AB-001']);
+    const read = await readS6Exec(f.t.repo, 'HEAD');
+    expect(read.ok && read.value.data.runs[0]?.stoppedBy).toBe('ERR-S6-07');
   });
 
   it('FR-S6-09: nhập kết quả thủ công từng bước; bước Không đạt cần nhận xét (ERR-S6-06)', async () => {

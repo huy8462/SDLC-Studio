@@ -9,6 +9,8 @@ import {
   checkIdea,
   dataAgeDays,
   decideOpenItem,
+  decisionChangeText,
+  resolveOpenItemMarkers,
   isStale,
   markSource,
   requireAnswered,
@@ -102,6 +104,14 @@ describe('phiếu ý tưởng và tệp đính kèm (ERR-S1-01, ERR-S1-04)', () 
       'users',
     ]);
     expect(checkIdea({ ...idea, outcome: 'x'.repeat(5001) }).ok).toBe(false);
+    // DEF-P4-033: Ràng buộc đã biết = "Không có" (bản en "None") hợp lệ dù ngắn hơn 10 ký tự.
+    expect(checkIdea({ ...idea, constraints: '  Không có ' })).toMatchObject({
+      ok: true,
+      value: { constraints: 'Không có' },
+    });
+    expect(checkIdea({ ...idea, constraints: 'None' }).ok).toBe(true);
+    expect(checkIdea({ ...idea, constraints: 'Không' }).ok).toBe(false);
+    expect(checkIdea({ ...idea, users: 'Không có' }).ok).toBe(false);
   });
 
   it('kiểm đuôi, cỡ và chữ ký đầu tệp', () => {
@@ -309,5 +319,25 @@ describe('đọc văn bản (mục 3.3 của DDD-01)', () => {
     expect(paragraphs(text).map((p) => p.line)).toEqual([4, 6, 8, 12]);
     expect(contentItems('- a\n\n| h |\n|---|\n| r |\n', 1, 5)).toBe(2);
     expect(contentItems('Văn bản\n', 1, 1)).toBe(0);
+  });
+});
+
+describe('ghi quyết định điểm mở cập nhật BRD', () => {
+  it('DEF-P4-036: đổi quyết định ghi giá trị cũ vào bảng thay đổi', () => {
+    expect(decisionChangeText(undefined, 'Phương án C', 'vi')).toBe('Chọn phương án: Phương án C');
+    expect(decisionChangeText('Phương án C', 'Phương án D', 'vi')).toBe(
+      'Đổi phương án: Phương án C thành Phương án D',
+    );
+    expect(decisionChangeText('Option C', 'Option D', 'en')).toBe('Option changed: Option C to Option D');
+  });
+
+  it('DEF-P4-035: đoạn "(chờ xác nhận, Open item n)" được cập nhật theo quyết định', () => {
+    const text = 'Hạn mức 5 triệu (chờ xác nhận, Open item 1). Phí (chờ xác nhận, Open item 12).';
+    expect(resolveOpenItemMarkers(text, 1, 'Hạn mức\n10 triệu', 'vi')).toBe(
+      'Hạn mức 5 triệu (đã quyết định, Open item 1: Hạn mức 10 triệu). Phí (chờ xác nhận, Open item 12).',
+    );
+    expect(resolveOpenItemMarkers('Fee (to be confirmed, Open item 2).', 2, 'None', 'en')).toBe(
+      'Fee (decided, Open item 2: None).',
+    );
   });
 });

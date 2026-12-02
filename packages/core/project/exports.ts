@@ -4,7 +4,7 @@
  * đầu nhánh kèm trạng thái tính từ hồ sơ cổng (nhãn Bản nháp), rồi giao cho CMP-08.
  */
 import { loadDocument } from '../docstore/index.js';
-import { headCommit, readBlobs } from '../git/index.js';
+import { readBlobs } from '../git/index.js';
 import { err, ok, type Result } from '../kernel/index.js';
 import {
   checkExportRequest,
@@ -17,7 +17,7 @@ import {
   type ExportRequest,
   type ExportSource,
 } from '../publish/index.js';
-import { traceIndexAt, traceMatrix } from '../trace/index.js';
+import { filterMatrixRows, resolveCommit, traceIndexAt, traceMatrix } from '../trace/index.js';
 import { authorize } from './authorize.js';
 import type { OpenedProject, ProjectContext } from './context.js';
 import { projectCache, statusResolver, type TraceOptions } from './documents.js';
@@ -38,9 +38,17 @@ async function sourceOf(
   if (request.kind === 'trace_matrix') {
     const index = await traceIndexAt(snap, { ...trace, ...cache });
     if (!index.ok) return index;
-    const matrix = traceMatrix(index.value, {});
+    // Xuất đúng các dòng, cột đang hiển thị (DEF-P4-029): tầng, pha, tình trạng, cụm tìm.
+    const matrix = traceMatrix(index.value, {
+      ...(request.layers ? { layers: request.layers } : {}),
+      ...(request.phase === undefined ? {} : { phase: request.phase }),
+    });
     if (!matrix.ok) return matrix;
-    return ok({ kind: 'trace_matrix', matrix: matrix.value, projectCode: opened.ref.code });
+    const rows = filterMatrixRows(matrix.value, {
+      ...(request.status ? { status: request.status } : {}),
+      ...(request.query ? { query: request.query } : {}),
+    });
+    return ok({ kind: 'trace_matrix', matrix: rows, projectCode: opened.ref.code });
   }
   const statusOf = await statusResolver(opened, commit);
   if (!statusOf.ok) return statusOf;
@@ -61,7 +69,10 @@ async function sourceOf(
   });
 }
 
-/** Tạo bản xuất từ commit đầu nhánh. Cần quyền đọc. */
+/**
+ * Tạo bản xuất từ commit đầu nhánh, hoặc từ `request.commit` (FR-PUB-03, DEF-P4-030: đọc tệp
+ * nguồn tại commit đó và ghi mã commit đó lên tệp). Commit không có: SYS-03. Cần quyền đọc.
+ */
 export async function createProjectExport(
   ctx: Pick<ProjectContext, 'paths' | 'clock'>,
   opened: OpenedProject,
@@ -74,14 +85,17 @@ export async function createProjectExport(
   if (!allowed.ok) return allowed;
   const checked = checkExportRequest(request);
   if (!checked.ok) return checked;
-  const head = await headCommit(opened.repo);
-  if (!head.ok) return head;
-  const source = await sourceOf(ctx, opened, request, head.value, trace);
+  const commit = await resolveCommit({
+    repo: opened.repo,
+    commit: request.commit?.trim() || 'HEAD',
+  });
+  if (!commit.ok) return commit;
+  const source = await sourceOf(ctx, opened, request, commit.value, trace);
   if (!source.ok) return source;
   return createExport(request, source.value, {
     ...options,
     dir: dirOf(ctx, opened),
-    commit: head.value,
+    commit: commit.value,
     now: ctx.clock.now(),
   });
 }

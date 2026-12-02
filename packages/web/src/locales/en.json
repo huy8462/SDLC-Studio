@@ -63,6 +63,8 @@
     "screenshots": "Screenshot library",
     "a11y": "Accessibility results",
     "usageReport": "Time and cost report",
+    "workPlan": "Work plan",
+    "codeTrace": "FR to source code trace",
     "toolConfig": "Check tool configuration",
     "testRuns": "SIT runs",
     "defects": "Defect log and DEF detail",
@@ -261,9 +263,113 @@
       "message": "Some out-of-scope changes were discarded",
       "action": "Edit the design system on the design system screen if needed"
     },
+    "ERR-S5-01": {
+      "message": "The work plan has not been approved",
+      "action": "Approve the plan on SCR-53"
+    },
+    "ERR-S5-02": {
+      "message": "Prerequisite work is not finished",
+      "action": "Complete the prerequisite TSKs"
+    },
+    "ERR-S5-03": {
+      "message": "A return reason is required",
+      "action": "Enter a reason"
+    },
+    "ERR-S5-04": {
+      "message": "Cannot merge due to conflicts",
+      "action": "Return the TSK so the agent updates the branch, or fix by hand"
+    },
     "ERR-S5-05": {
       "message": "The check could not run",
       "action": "Check the tool configuration on SCR-56"
+    },
+    "ERR-S5-06": {
+      "message": "Some checks have not passed",
+      "action": "Return the TSK or fix the code"
+    },
+    "ERR-S5-07": {
+      "message": "The plan is not valid",
+      "action": "Add TSKs or fix the dependencies"
+    },
+    "ERR-S5-08": {
+      "message": "The plan is not detailed enough",
+      "action": "Add TSKs, record deferred items with a reason, or add implementation steps"
+    },
+    "ERR-S5-09": {
+      "message": "The work must be re-reviewed before assignment",
+      "action": "Confirm the review on SCR-54, or approve the revision on SCR-53"
+    },
+    "ERR-S5-10": {
+      "message": "Cannot open or save the revision",
+      "action": "Enter a reason; approve or cancel the open revision"
+    },
+    "ERR-S6-01": {
+      "message": "A build and an environment must be selected",
+      "action": "Declare them on SCR-60"
+    },
+    "ERR-S6-02": {
+      "message": "Critical or High defects are not yet closed",
+      "action": "Close those DEFs"
+    },
+    "ERR-S6-03": {
+      "message": "A reason and a decision maker are required",
+      "action": "Enter both"
+    },
+    "ERR-S6-04": {
+      "message": "No passing retest result yet",
+      "action": "Rerun the TC"
+    },
+    "ERR-S6-05": {
+      "message": "A requirement code is required, or create a CR",
+      "action": "Select a requirement code or create a CR"
+    },
+    "ERR-S6-06": {
+      "message": "A comment is required for a failed step",
+      "action": "Enter a comment"
+    },
+    "ERR-S6-07": {
+      "message": "Cannot connect to the test environment",
+      "action": "Check the environment, run again"
+    }
+  },
+  "errorDetails": {
+    "labels": {
+      "tsk": "Task",
+      "tasks": "Tasks",
+      "batch": "Iteration",
+      "files": "Files",
+      "file": "File",
+      "line": "Line",
+      "checkTypes": "Check types",
+      "frs": "Functions",
+      "cycle": "Dependency cycle",
+      "fields": "Fields",
+      "items": "Design items",
+      "reason": "Cause",
+      "defects": "Defects",
+      "def": "Defect",
+      "build": "Build",
+      "crCode": "CR code",
+      "crs": "Change requests",
+      "requirement": "Requirement code",
+      "environment": "Environment",
+      "address": "Address",
+      "step": "Step",
+      "min": "Minimum characters",
+      "max": "Maximum characters",
+      "n": "Unanswered questions",
+      "gate": "Gate",
+      "missingGates": "Missing gates",
+      "maxBytes": "Maximum size",
+      "extensions": "Allowed formats",
+      "codes": "Codes",
+      "sections": "Sections"
+    },
+    "reasons": {
+      "name": "invalid file name",
+      "size": "file too large",
+      "type": "unsupported format",
+      "signature": "content does not match the format"
     }
   },
   "lang": {
@@ -482,6 +588,8 @@
   },
   "doc": {
     "crumb": "View and edit document",
+    "claimProposed": "Proposed",
+    "claimPending": "Pending confirmation · Open item {{n}}",
     "sub": "{{docId}} · version {{version}} · commit {{commit}}",
     "languages": "Document language",
     "toc": "Table of contents",
@@ -524,7 +632,7 @@
     "sectionBehind": "This section is behind the original",
     "retranslate": "Translate again with the agent",
     "translateTo": "Translate to {{lang}} with the agent",
-    "unsignedTitle": "This document is signed and has no approved CR",
+    "unsignedTitle": "The document is signed; an approved change request is required",
     "unsignedBody": "If you save anyway, the document's gate loses its signature and must be submitted and signed again. Create a CR so the system finds the affected documents and gates.",
     "saveAnyway": "Save anyway",
     "createCr": "Create CR"
@@ -942,6 +1050,7 @@
     "documents": "Documents",
     "searchDocuments": "Find document",
     "needDocument": "Choose at least one document",
+    "needLanguage": "Choose at least one language",
     "languages": "Language",
     "language": {
       "label": "Language",
@@ -950,6 +1059,8 @@
     },
     "format": "Format",
     "formatHint": "XLSX exports the specification tables of the document",
+    "commitHint": "Leave empty to export at the branch head; enter a commit hash (7 to 40 characters 0-9, a-f) to export the document at that commit",
+    "badCommit": "A commit hash has 7 to 40 characters 0-9, a-f",
     "submit": "Publish",
     "done_one": "Exported {{count}} file.",
     "done_other": "Exported {{count}} files.",
@@ -1062,6 +1173,13 @@
     "noImpactBody": "Select at least one changed code so the system can find affected documents and gates.",
     "saveImpact": "Save impact list",
     "saveFirst": "Save the impact list before approving or rejecting.",
+    "titleError": "The title needs 1 to 150 characters.",
+    "descriptionError": "The change description needs 10 to 5,000 characters.",
+    "codesError": "Enter at least one changed code.",
+    "rejectReasonError": "The rejection reason needs 10 to 2,000 characters.",
+    "createWhy": "A title, a change description (at least 10 characters) and at least one changed code are needed to create the CR.",
+    "fromComment": "CR created from design comment {{n}}; once the CR is saved the comment moves to \"Converted to CR\".",
+    "noDecideRight": "Only users with the sign permission who hold a sign role of gate {{gates}} can approve or reject this CR.",
     "decision": "Decision",
     "createHint": "A new CR waits for approval by a holder of a sign role of an affected gate. On approval, signed gates in the impact list move to Reopened.",
     "approver": "Approver",
@@ -1116,6 +1234,7 @@
     "colAt": "Time",
     "colVersion": "Version",
     "colModel": "Model",
+    "colSkills": "Skill versions",
     "suite": "suite {{v}}",
     "deterministic": "Deterministic part only"
   },
@@ -1175,6 +1294,11 @@
         "assumption": "Assumption"
       },
       "sources": "Source list",
+      "dataPoints": "Data point list",
+      "dpValue": "Value",
+      "dpRetrieved": "Retrieved on",
+      "dpExcerpt": "Source excerpt",
+      "dpNeedsFix": "Needs fixing",
       "checkLinks": "Check links",
       "checkedAt": "Checked at {{at}}",
       "colCode": "Code",
@@ -1262,6 +1386,8 @@
       "save": "Record decision",
       "saved": "The decision was recorded in the BRD",
       "createCr": "Create CR",
+      "crTitle": "Decision on open item {{n}} of the signed BRD",
+      "crDescription": "Open item {{n}}: {{content}}",
       "history": "Decision history",
       "historyEmpty": "No decisions yet.",
       "chose": "Open item {{n}}: {{decision}}",
@@ -1420,6 +1546,9 @@
       "sub": "Integrations and error codes of the SRS. Stage 3 compares the detailed API specification against these tables.",
       "export": "Export XLSX",
       "toDiagrams": "View diagrams",
+      "io": "API input and output",
+      "pickApi": "API",
+      "noIo": "This API's section in the SRS has no input or output table yet.",
       "table": {
         "API": "API list",
         "EVT": "Event list",
@@ -1484,7 +1613,13 @@
         "mismatch": "Failed",
         "incomplete": "Could not recalculate"
       },
-      "missing": "missing {{parts}}",
+      "missing": "The numeric example lacks information to recompute: missing {{parts}}",
+      "missingParts": {
+        "expression": "expression",
+        "variables": "variable values",
+        "rounding": "rounding rule",
+        "result": "result"
+      },
       "noVague": "No vague words in requirement statements.",
       "noExamples": "The SRS has no numeric examples yet."
     }
@@ -1602,6 +1737,10 @@
       "colCount": "TC count",
       "colResult": "Latest run result",
       "colDate": "Run date",
+      "build": "Build",
+      "buildLatest": "Latest run (any build)",
+      "colResultOn": "Result on {{build}}",
+      "buildResult": "{{pass}} passed, {{fail}} failed, {{notRun}} not run",
       "belowMinimum": "(minimum {{n}})",
       "result": {
         "noTc": "No TC",
@@ -1720,7 +1859,7 @@
       "emptyTitle": "No detailed API specification yet",
       "emptyBody": "The detailed design agent drafts the API spec from the SRS API catalogue.",
       "toDataModel": "View the data model",
-      "specError": "The detailed API specification cannot be read in the chosen format",
+      "specError": "Invalid API specification",
       "specErrorAt": "Location: {{at}}. Resolution: fix the specification, then run the comparison again.",
       "endpoints": "Endpoints",
       "apisWithDiff": "SRS APIs with differences",
@@ -1939,7 +2078,7 @@
       "toArchitecture": "View architecture diagrams",
       "tabs": "ADR status",
       "statuses": {
-        "chosen": "Accepted",
+        "chosen": "Chosen",
         "proposed": "Proposal",
         "superseded": "Superseded"
       },
@@ -2018,6 +2157,7 @@
       "instructionLength": "5 to 2,000 characters",
       "crCode": "CR code",
       "crCodeHint": "Create the CR on the change request screen, then enter its code here.",
+      "crTitle": "Design comment on {{scr}}",
       "crCodeInvalid": "A CR code looks like CR-0007",
       "createCr": "Create CR",
       "reason": "Reason for not fixing",
@@ -2280,7 +2420,7 @@
       "addStep": "Add step",
       "removeStep": "Remove step {{n}}",
       "coverage": "Design coverage table",
-      "coveragePercent": "{{n}} % covered",
+      "coveragePercent": "{{n}} covered",
       "designItem": "Design item",
       "kind": "Type",
       "kinds": {
@@ -2327,6 +2467,8 @@
       "stop": "Stop",
       "runChecks": "Run checks",
       "createCr": "Create CR",
+      "crTitle": "Design change for {{code}}",
+      "crDescription": "Change raised while implementing {{code}}. Related design items (DDD): {{refs}}.",
       "toPlan": "Back to the plan and TSK table",
       "toTrace": "FR to source code traceability",
       "needsReview": "Re-review needed before the next assignment",
@@ -2449,6 +2591,7 @@
       "start": "Start run",
       "build": "Build",
       "buildError": "A build uses letters, digits, dots, hyphens and underscores; at most 64 characters.",
+      "needBuildEnv": "A build and an environment must be chosen",
       "environment": "Environment",
       "environmentHint": "Environments declared on SCR-65.",
       "emptyTitle": "No SIT run yet",
@@ -2467,6 +2610,10 @@
       "views": "Result views",
       "byTc": "By TC",
       "byReq": "By FR",
+      "byBuild": "Results by build",
+      "viewBuild": "View results on build",
+      "viewBuildNone": "Choose a build",
+      "buildCounts": "On {{build}}: {{pass}} passed, {{fail}} failed, {{flaky}} flaky, {{notRun}} not run.",
       "colRequirement": "Requirement",
       "colMode": "Run mode",
       "colResult": "Result",
@@ -2539,6 +2686,7 @@
       "moveTo": "Move to",
       "pick": "Choose a status",
       "deferHint": "For Deferred: a person holding the Test lead sign role of gate 6.",
+      "signOnlyHint": "You hold a gate 6 sign role but not the author permission: you can only move the DEF to Deferred.",
       "apply": "Apply",
       "history": "Status history"
     },

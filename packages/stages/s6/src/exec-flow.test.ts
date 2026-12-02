@@ -200,6 +200,7 @@ async function fixture() {
     );
   const def = (input: Record<string, unknown>, actor: Actor = writer) =>
     createDefect(ctx, opened, actor, {
+      title: 'Lỗi lấy mục',
       build: BUILD,
       reproSteps: 'Gọi GET /api/items/2',
       source: 'sit',
@@ -221,9 +222,19 @@ describe('sổ lỗi (TSK-137)', () => {
     expect(code(await f.def({ requirement: 'FR-AB-01' }, viewer))).toBe('ERR-PRJ-05');
     expect(code(await f.def({ requirement: 'FR-AB-01', tc: 'TC-XX-001' }))).toBe('SYS-02');
 
+    // DEF-P4-016: tiêu đề 5 đến 150 ký tự, bước tái hiện 10 đến 5.000 ký tự.
+    const sys = async (input: Record<string, unknown>) => {
+      const r = await f.def({ requirement: 'FR-AB-01', ...input });
+      return r.ok ? 'ok' : `${r.error.code} ${String(r.error.params['field'])}`;
+    };
+    expect(await sys({ title: 'Lỗi' })).toBe('SYS-02 title');
+    expect(await sys({ title: undefined })).toBe('SYS-02 title');
+    expect(await sys({ reproSteps: 'Bấm Lưu' })).toBe('SYS-02 reproSteps');
+    expect(await sys({ reproSteps: 'a'.repeat(5001) })).toBe('SYS-02 reproSteps');
     const one = await f.def({ tc: 'TC-AB-002', requirement: 'FR-AB-01' });
     expect(one.ok && one.value).toMatchObject({
       code: 'DEF-001',
+      title: 'Lỗi lấy mục',
       severity: 'high',
       status: 'new',
       outOfScope: false,
@@ -377,6 +388,21 @@ describe('UAT và biên bản nghiệm thu (TSK-137)', () => {
     expect(code(await startUat(f.ctx, f.opened, business, 'UC-99.1', BUILD))).toBe('SYS-03');
   });
 
+  it('DEF-P4-015: DEF Cao đã Hoãn có quyết định không chặn biên bản, được liệt kê kèm quyết định', async () => {
+    const f = await fixture();
+    await f.def({ tc: 'TC-AB-002', requirement: 'FR-AB-01' });
+    expect(code(await composeAcceptanceReport(f.ctx, f.opened, writer, BUILD))).toBe('ERR-S6-02');
+    const moved = await f.move(
+      'DEF-001',
+      { to: 'deferred', decisionReason: 'Chuyển sang đợt sau theo kế hoạch' },
+      lead,
+    );
+    expect(code(moved)).toBe('ok');
+    expect(code(await composeAcceptanceReport(f.ctx, f.opened, writer, BUILD))).toBe('ok');
+    const file = await readFileAt(f.t.repo, 'HEAD', acceptancePath('vi'));
+    expect(file.ok ? file.value.content : '').toContain('Chuyển sang đợt sau theo kế hoạch (lan)');
+  });
+
   it('FR-S6-14, FR-S6-15: ghi kết quả UAT, DEF từ bước UAT, lỗi lọt và biên bản 5 mục', async () => {
     const f = await fixture();
     expect(code(await f.sit(BUILD, ['TC-AB-001']))).toBe('ok');
@@ -389,12 +415,18 @@ describe('UAT và biên bản nghiệm thu (TSK-137)', () => {
       { step: 2, outcome: 'fail', message: 'Không thấy mục A' },
     ]);
     expect(first.ok && first.value.steps.map((s) => s.outcome)).toEqual(['pass', 'fail']);
-    const def = await f.def({
-      source: 'uat',
-      uatStep: 'UC-16.1#2',
-      requirement: 'FR-AB-01',
-      severity: 'medium',
-    });
+    // DEF-P4-014: người dùng nghiệp vụ (vai trò ký của cổng 6) ghi được DEF nguồn UAT, không ghi được
+    // DEF nguồn SIT.
+    expect(code(await f.def({ requirement: 'FR-AB-01' }, business))).toBe('ERR-PRJ-05');
+    const def = await f.def(
+      {
+        source: 'uat',
+        uatStep: 'UC-16.1#2',
+        requirement: 'FR-AB-01',
+        severity: 'medium',
+      },
+      business,
+    );
     expect(def.ok && def.value.code).toBe('DEF-001');
 
     const report = await composeAcceptanceReport(f.ctx, f.opened, writer, BUILD);

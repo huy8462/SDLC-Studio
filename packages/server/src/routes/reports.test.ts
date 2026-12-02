@@ -35,7 +35,7 @@ const run = (runId: string, over: Partial<AgentRun>): AgentRun => ({
 });
 
 describe('getUsageReport (TSK-116)', () => {
-  it('gom theo giai đoạn và loại tác tử, đúng hợp đồng; lọc khoảng ngày; from sau to là SYS-02', async () => {
+  it('gom theo giai đoạn và loại tác tử, đúng hợp đồng; lọc khoảng ngày; from sau to là SYS-02; DEF-P4-049: dòng chéo giai đoạn × loại tác tử', async () => {
     server = await createTestServer();
     const t = await setupProject(server, {});
     repos.push(t);
@@ -89,6 +89,10 @@ describe('getUsageReport (TSK-116)', () => {
       [2, undefined, 1],
       [undefined, 'compose', 3],
       [undefined, 'review', 1],
+      // DEF-P4-049: dòng chéo giai đoạn × loại tác tử trước dòng tổng.
+      [1, 'compose', 2],
+      [1, 'review', 1],
+      [2, 'compose', 1],
       [undefined, undefined, 4],
     ]);
     expect(report.rows.at(-1)).toMatchObject({

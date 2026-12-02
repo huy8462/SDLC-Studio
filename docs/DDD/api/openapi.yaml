@@ -1506,6 +1506,52 @@ paths:
                 $ref: "#/components/schemas/Error"
       x-errors:
       - ERR-TRC-01
+  /api/v1/projects/{projectId}/trace/report:
+    get:
+      operationId: getTraceReport
+      summary: Xem kết quả kiểm tra truy vết (chỉ đọc, mọi quyền; DEF-P4-012)
+      tags:
+      - Truy vết
+      x-ddd: DDD-00
+      x-cmp: CMP-03
+      x-scr:
+      - SCR-07
+      x-fr:
+      - FR-TRC-01
+      - FR-DOC-04
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: commit
+        in: query
+        required: false
+        schema:
+          type: string
+          pattern: ^[0-9a-f]{40}$
+      responses:
+        "200":
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TraceReport"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          description: "Vi phạm quy tắc nghiệp vụ: ERR-TRC-01"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-errors:
+      - ERR-TRC-01
   /api/v1/projects/{projectId}/trace/matrix:
     get:
       operationId: getTraceMatrix
@@ -2249,6 +2295,29 @@ paths:
                   enum:
                   - vi
                   - en
+                commit:
+                  type: string
+                  pattern: ^[0-9a-f]{7,40}$
+                  description: Commit cần xuất (FR-PUB-03); bỏ trống là đầu nhánh
+                layers:
+                  type: string
+                  description: "Ma trận truy vết: chuỗi tầng đang hiển thị (FR-TRC-08)"
+                phase:
+                  type: integer
+                  minimum: 0
+                  maximum: 4
+                  description: "Ma trận truy vết: lọc pha"
+                status:
+                  type: string
+                  enum:
+                  - all
+                  - gaps
+                  - full
+                  description: "Ma trận truy vết: lọc tình trạng liên kết"
+                query:
+                  type: string
+                  maxLength: 100
+                  description: "Ma trận truy vết: cụm tìm mã"
               additionalProperties: false
               required:
               - kind
@@ -5880,6 +5949,9 @@ paths:
                     type: array
                     items:
                       type: object
+                  pendingRevision:
+                    type: integer
+                    description: "Số bản sửa đổi chưa duyệt khi TSK mới chỉ có trong bản sửa đổi đó"
                 additionalProperties: false
                 required:
                 - task
@@ -6866,6 +6938,10 @@ paths:
             schema:
               type: object
               properties:
+                title:
+                  type: string
+                  minLength: 5
+                  maxLength: 150
                 tc:
                   type: string
                   pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
@@ -6902,6 +6978,7 @@ paths:
                     type: string
               additionalProperties: false
               required:
+              - title
               - build
               - reproSteps
               - source
@@ -12161,6 +12238,9 @@ components:
           type: string
           format: date-time
           description: Kết thúc
+        stoppedBy:
+          type: string
+          description: "Mã lỗi khi đợt dừng giữa chừng (ERR-S6-07: môi trường mất kết nối)"
         results:
           type: array
           items:
@@ -12249,6 +12329,9 @@ components:
         code:
           type: string
           description: "Mã Ràng buộc: `^DEF-[0-9]{3,}$`"
+        title:
+          type: string
+          description: "Tiêu đề Ràng buộc: 5 đến 150 ký tự (DEF ghi trước Pha 4 có thể thiếu)"
         tc:
           type: string
           pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$

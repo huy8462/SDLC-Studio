@@ -7,18 +7,22 @@
  * chạy SIT gần nhất có TC của mã (TSK-139); nút "Mở đợt chạy SIT" mở SCR-60. Thẻ lọc theo loại mã giữ
  * trong địa chỉ trang (`?kind=`).
  * "Xuất XLSX" xuất ma trận truy vết đủ tầng (`createExport`, gồm tầng TC) như SCR-13.
+ * Ô "Bản build" (`?build=`, DEF-P4-018) đổi cột kết quả thành số TC Đạt, Không đạt, Chưa chạy của mã
+ * trên bản build đó, tính từ các đợt chạy SIT (`listTestRuns`).
  */
-import { Button } from '@mantine/core';
+import { Button, NativeSelect } from '@mantine/core';
 import { useQuery, type UseQueryResult } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams, useSearchParams } from 'react-router';
 
 import type { ApiError } from '../../api/client.js';
 import { exportFileUrl, useApi, useCreateExport, useSession } from '../../api/endpoints.js';
+import { useTestRuns } from '../../api/s6.js';
 import { AppShell, PageHeader, Screen } from '../../components/AppShell.js';
 import { EmptyState, ErrorAlert, LoadingBlock } from '../../components/DataState.js';
 import { Badge, type Tone } from '../../components/StatusBadge.js';
 import { CodeLink } from '../s2/SrsData.js';
+import { buildOutcomes, usedValues } from './exec-text.js';
 import {
   COVERAGE_KINDS,
   coverageRowsOf,
@@ -54,12 +58,25 @@ const RESULT_TONE: Readonly<Record<ReturnType<typeof lastResultOf>, Tone>> = {
 export const coverageEmpty = (rows: readonly CoverageRowView[]) =>
   rows.length === 0 || rows.every((r) => r.tcCount === 0);
 
+/** Số TC Đạt, Không đạt (gồm Không ổn định), Chưa chạy của một mã trên bản build (DEF-P4-018). */
+export function buildCountsOf(
+  runs: Parameters<typeof buildOutcomes>[0],
+  tcs: readonly string[],
+  build: string,
+): { pass: number; fail: number; notRun: number } {
+  const c = buildOutcomes(runs, tcs, build).counts;
+  return { pass: c.pass, fail: c.fail + c.flaky, notRun: c.notRun };
+}
+
 export function Coverage() {
   const { t, i18n } = useTranslation();
   const { projectId = '' } = useParams();
   const [params, setParams] = useSearchParams();
   const session = useSession();
   const coverage = useTestCoverage(projectId);
+  const runs = useTestRuns(projectId);
+  const builds = usedValues(runs.data ?? [], (r) => r.build);
+  const build = params.get('build') ?? '';
   const exporting = useCreateExport(projectId);
   const rows = coverage.data ?? [];
   const state = coverage.isError
@@ -88,7 +105,7 @@ export function Coverage() {
       aria-current={kind === k ? 'true' : undefined}
       onClick={(e) => {
         e.preventDefault();
-        setParams(k ? { kind: k } : {}, { replace: true });
+        setParams({ ...(k ? { kind: k } : {}), ...(build ? { build } : {}) }, { replace: true });
       }}
     >
       <span>{label}</span>
@@ -166,6 +183,22 @@ export function Coverage() {
                 </div>
               ))}
             </div>
+            <NativeSelect
+              className="field"
+              label={t('s6.cov.build')}
+              value={build}
+              onChange={(e) => {
+                const b = e.currentTarget.value;
+                setParams(
+                  { ...(kind ? { kind } : {}), ...(b ? { build: b } : {}) },
+                  { replace: true },
+                );
+              }}
+              data={[
+                { value: '', label: t('s6.cov.buildLatest') },
+                ...builds.map((b) => ({ value: b, label: b })),
+              ]}
+            />
             <nav className="tabs" aria-label={t('s6.cov.kinds')}>
               {tab(undefined, t('s6.cov.all'), rows.length)}
               {COVERAGE_KINDS.map((k) => tab(k, k, rows.filter((r) => r.kind === k).length))}
@@ -180,7 +213,9 @@ export function Coverage() {
                     <th scope="col" className="num">
                       {t('s6.cov.colCount')}
                     </th>
-                    <th scope="col">{t('s6.cov.colResult')}</th>
+                    <th scope="col">
+                      {build ? t('s6.cov.colResultOn', { build }) : t('s6.cov.colResult')}
+                    </th>
                     <th scope="col">{t('s6.cov.colDate')}</th>
                   </tr>
                 </thead>
@@ -216,7 +251,16 @@ export function Coverage() {
                           ) : null}
                         </td>
                         <td>
-                          <Badge tone={RESULT_TONE[result]}>{t(`s6.cov.result.${result}`)}</Badge>
+                          {build && !r.missing ? (
+                            <span data-testid="build-result">
+                              {t(
+                                's6.cov.buildResult',
+                                buildCountsOf(runs.data ?? [], r.tcs, build),
+                              )}
+                            </span>
+                          ) : (
+                            <Badge tone={RESULT_TONE[result]}>{t(`s6.cov.result.${result}`)}</Badge>
+                          )}
                         </td>
                         <td>{r.lastRunAt ? date(r.lastRunAt) : ''}</td>
                       </tr>

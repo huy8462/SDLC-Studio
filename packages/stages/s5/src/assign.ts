@@ -32,7 +32,7 @@ import { err, ok, type Result } from '@sdlc-studio/core/kernel';
 import { authorize, type Actor, type OpenedProject } from '@sdlc-studio/core/project';
 
 import { branchHead, runChecksIn, writeCheckResults, type CheckRunOptions } from './checks-run.js';
-import { branchOk, checkBranch, COMMIT_CONVENTION, type BranchCheck } from './commit-rules.js';
+import { checkBranch, COMMIT_CONVENTION, type BranchCheck } from './commit-rules.js';
 import {
   contextInput,
   contextPath,
@@ -47,7 +47,7 @@ import { checkDesignDrift } from './drift.js';
 import type { Task, TaskStatus, WorkPlan } from './model.js';
 import type { Ctx } from './plan-io.js';
 import { startTaskReview } from './review.js';
-import { pendingTasks } from './revision.js';
+import { draftOnlyTask, pendingTasks } from './revision.js';
 import { formatTask, readS5Data, taskPath, type S5Data } from './store.js';
 import { missingBlocking } from './tools-config.js';
 
@@ -63,6 +63,9 @@ const ASSIGNABLE: readonly TaskStatus[] = ['ready', 'in_progress'];
 /** Điều kiện giao của mục 5.3 trên dữ liệu (trừ đối chiếu thiết kế và kết nối Claude). */
 export function assignProblem(data: S5Data, code: string): Result<{ task: Task; plan: WorkPlan }> {
   const task = data.tasks.get(code);
+  // DEF-P4-010: TSK mới chỉ có trong bản sửa đổi chưa duyệt thì ERR-S5-09 kèm nguyên nhân.
+  if (task === undefined && draftOnlyTask(data, code) !== undefined)
+    return err('ERR-S5-09', { tsk: code, reason: 'TSK nằm trong bản sửa đổi chưa duyệt' });
   if (task === undefined) return err('SYS-03', { tsk: code });
   const plan = data.plans.get(task.batch);
   if (plan === undefined) return err('SYS-03', { planId: task.batch });
@@ -271,7 +274,12 @@ export async function finishCode(
   const check = await checkBranch(ctx.repo, head.value, task, branch);
   if (!check.ok) return check;
   const units = branchUnits(check.value);
-  if (!branchOk(check.value) || task.status !== 'in_progress') return ok(units);
+  // DEF-P4-047 (BR-S5-23): commit sai quy ước hay thiếu test ghi mã DEF không giữ TSK ở Đang làm; TSK
+  // sang Chờ nhận và việc nhận báo ERR-S5-06. Nhánh chưa có commit nào, hoặc commit ghi ngoài phạm vi
+  // (ERR-PRJ-05), thì giữ Đang làm như cũ.
+  const outside = check.value.problems.some((p) => p.code === 'ERR-PRJ-05');
+  if (check.value.commits.length === 0 || outside || task.status !== 'in_progress')
+    return ok(units);
   // Mục 5.3 bước 4: chạy kiểm tra trên commit đầu nhánh rồi mới sang Chờ nhận; kết quả không đạt
   // không chặn Chờ nhận mà chặn việc nhận (ERR-S5-06).
   const tip = await branchHead(ctx.repo, branch);

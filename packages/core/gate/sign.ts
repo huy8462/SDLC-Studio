@@ -85,18 +85,23 @@ async function authorIsSigner(
     .find((s) => s.seq < sub.seq && fullySigned(inputs, s.seq));
   const range = previous ? `${previous.commit}..${sub.commit}` : sub.commit;
   const dirs = stageDirs(inputs.gate);
+  // Commit `gate.bump` (hệ thống tăng phiên bản khi nộp, DEF-P4-027) không phải soạn nội dung nên
+  // không tính tác giả của nó.
+  const fmt = '--format=%ae%x09%(trailers:key=Sdlc-Action,valueonly,separator=%x2C)';
   const out = await gitText(repo.root, [
     'log',
-    '--format=%ae',
+    fmt,
     range,
     ...(dirs.length > 0 ? ['--', ...dirs] : ['-1']),
   ]);
   if (!out.ok) return out;
-  const head = await gitText(repo.root, ['show', '-s', '--format=%ae', sub.commit]);
+  const head = await gitText(repo.root, ['show', '-s', fmt, sub.commit]);
   if (!head.ok) return head;
   const emails = new Set(
     [...out.value.split('\n'), head.value]
-      .map((e) => e.trim().toLowerCase())
+      .map((line) => line.split('\t'))
+      .filter(([, action]) => (action ?? '').trim() !== 'gate.bump')
+      .map(([e]) => (e ?? '').trim().toLowerCase())
       .filter((e) => e !== ''),
   );
   return ok(emails.has(email.trim().toLowerCase()));

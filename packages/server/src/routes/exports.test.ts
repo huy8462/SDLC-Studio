@@ -154,6 +154,92 @@ describe('điểm cuối xuất bản (TSK-062)', () => {
     expect(list.json()).toEqual([]);
   });
 
+  it('DEF-P4-029: xuất ma trận theo bộ lọc đang hiển thị (tầng, pha, tình trạng, cụm tìm)', async () => {
+    server = await createTestServer();
+    repos.push(await setupProject(server, fixtureFiles('clean')));
+    const all = await create({ kind: 'trace_matrix', format: 'html', language: 'vi' });
+    expect((await download(all.id)).body).toContain('BO-01');
+    const gaps = await create({
+      kind: 'trace_matrix',
+      format: 'html',
+      language: 'vi',
+      layers: 'BRQ,FR+NFR',
+      phase: 0,
+      status: 'gaps',
+    });
+    const body = (await download(gaps.id)).body;
+    // Tầng BO không xuất; BRQ-COR-01 đủ FR pha 0 nên không thuộc "Thiếu liên kết".
+    expect(body).not.toContain('BO-01');
+    expect(body).not.toContain('BRQ-COR-01');
+    expect(body).toContain('BRQ-COR-02');
+    expect(body).not.toContain('FR-PRJ-03');
+    const q = await create({
+      kind: 'trace_matrix',
+      format: 'xlsx',
+      language: 'vi',
+      layers: 'BRQ,FR+NFR',
+      query: 'cor-03',
+    });
+    const z = unzipSync((await download(q.id)).rawPayload);
+    const sheets = Object.keys(z)
+      .filter((k) => k.startsWith('xl/worksheets/'))
+      .map((k) => strFromU8(z[k] ?? new Uint8Array()))
+      .join('');
+    const shared = strFromU8(z['xl/sharedStrings.xml'] ?? new Uint8Array());
+    const text = sheets + shared;
+    expect(text).toContain('BRQ-COR-03');
+    expect(text).not.toContain('BRQ-COR-01');
+    expect(
+      (await create({ kind: 'trace_matrix', format: 'html', language: 'vi', status: 'x' }, 400))
+        .code,
+    ).toBe('SYS-02');
+  });
+
+  it('DEF-P4-030: xuất tài liệu tại một commit chỉ định, tệp ghi mã commit đó; commit không có là SYS-03', async () => {
+    server = await createTestServer();
+    const t = await setupProject(server, fixtureFiles('clean'));
+    repos.push(t);
+    const before = await create({
+      kind: 'document',
+      docId: 'SRS-01',
+      format: 'html',
+      language: 'vi',
+    });
+    const files = fixtureFiles('clean');
+    const path = Object.keys(files).find((f) => f.startsWith('docs/SRS/') && f.endsWith('.vi.md'));
+    if (path === undefined) throw new Error('fixture');
+    await t.write({
+      [path]: (files[path] ?? '').replace('| Tạo dự án |', '| Tạo dự án mới hơn |'),
+    });
+    const head = await create({
+      kind: 'document',
+      docId: 'SRS-01',
+      format: 'html',
+      language: 'vi',
+    });
+    expect(head.commit).not.toBe(before.commit);
+    expect((await download(head.id)).body).toContain('Tạo dự án mới hơn');
+    const old = await create({
+      kind: 'document',
+      docId: 'SRS-01',
+      format: 'html',
+      language: 'vi',
+      commit: before.commit.slice(0, 12),
+    });
+    expect(old.commit).toBe(before.commit);
+    const page = (await download(old.id)).body;
+    expect(page).not.toContain('Tạo dự án mới hơn');
+    expect(page).toContain(before.commit.slice(0, 12));
+    expect(
+      (
+        await create(
+          { kind: 'document', docId: 'SRS-01', format: 'html', language: 'vi', commit: 'abcdef1' },
+          404,
+        )
+      ).code,
+    ).toBe('SYS-03');
+  });
+
   it('tên tệp ngoài ASCII trong Content-Disposition theo RFC 5987', () => {
     expect(attachmentHeader('Bản "x".html')).toBe(
       'attachment; filename="B_n _x_.html"; filename*=UTF-8\'\'B%E1%BA%A3n%20%22x%22.html',

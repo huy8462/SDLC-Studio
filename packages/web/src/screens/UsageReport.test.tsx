@@ -122,4 +122,42 @@ describe('SCR-17 Báo cáo thời gian và chi phí (TSK-116)', () => {
     );
     expect(screen.getByText('Chưa có lần chạy tác tử nào')).toBeDefined();
   });
+
+  it('DEF-P4-049: bảng theo giai đoạn có nhóm con theo loại tác tử', async () => {
+    const report = {
+      ...REPORT,
+      rows: [
+        ...REPORT.rows.slice(0, -1),
+        row({ stage: 1, agentType: 'compose' }),
+        row({ stage: 2, agentType: 'compose' }),
+        row({ stage: 2, agentType: 'review', cost: undefined, pricedRuns: 0, unpricedRuns: 1 }),
+        REPORT.rows.at(-1),
+      ],
+    };
+    renderScreen(<UsageReport />, {
+      path: '/p/SDLC-STUDIO/reports/usage',
+      route: '/p/:projectId/reports/usage',
+      handlers: {
+        'GET /session': SESSION,
+        'GET /connection': { status: 200, body: CONNECTION },
+        [`GET ${P}`]: { status: 200, body: report },
+      },
+    });
+    await waitFor(() =>
+      expect(document.querySelector('main')?.getAttribute('data-state')).toBe('default'),
+    );
+    const rows = [...document.querySelectorAll('tr[data-stage]')].map((tr) => [
+      tr.getAttribute('data-stage'),
+      tr.getAttribute('data-agent'),
+    ]);
+    expect(rows).toEqual([
+      ['1', null],
+      ['1', 'compose'],
+      ['2', null],
+      ['2', 'compose'],
+      ['2', 'review'],
+    ]);
+    // Bảng theo loại tác tử chỉ có dòng không kèm giai đoạn.
+    expect(document.querySelectorAll('tr[data-agent]:not([data-stage])')).toHaveLength(2);
+  });
 });

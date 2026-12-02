@@ -138,8 +138,8 @@ describe('SCR-09 Xuất bản: bốn trạng thái và thao tác', () => {
     );
   });
 
-  it('lỗi xuất hiện mã ERR-PUB-01 và cách xử lý; chưa chọn tài liệu thì nút bị khóa', async () => {
-    open({
+  it('lỗi xuất hiện mã ERR-PUB-01 và cách xử lý; DEF-P4-023: chưa chọn tài liệu thì báo tại trường, không gọi máy chủ', async () => {
+    const r = open({
       [`POST ${P}/exports`]: {
         status: 422,
         body: { code: 'ERR-PUB-01', message: 'Chưa có template cho định dạng này' },
@@ -147,20 +147,47 @@ describe('SCR-09 Xuất bản: bốn trạng thái và thao tác', () => {
     });
     await waitFor(() => expect(state()).toBe('default'));
     const submit = screen.getByRole('button', { name: 'Xuất bản' }) as HTMLButtonElement;
-    expect(submit.disabled).toBe(true);
+    expect(submit.disabled).toBe(false);
+    fireEvent.click(submit);
+    expect(await screen.findByText('Chọn ít nhất một tài liệu')).toBeTruthy();
+    expect(r.server.calls.some((c) => c.method === 'POST')).toBe(false);
     const search = screen.getByRole('textbox', { name: /Tài liệu/ });
     fireEvent.focus(search);
     fireEvent.change(search, { target: { value: 'BRD' } });
     fireEvent.click(
       await screen.findByRole('option', { name: 'BRD-00 0.3 · Đặc tả BRD-00', hidden: true }),
     );
-    await waitFor(() => expect(submit.disabled).toBe(false));
     fireEvent.click(submit);
     const alert = await screen.findByRole('alert');
     expect(alert.querySelector('[data-err="ERR-PUB-01"]')?.textContent).toBe(
       'Chưa có template cho định dạng này',
     );
     expect(alert.textContent).toContain('Chọn định dạng khác hoặc bổ sung template');
+  });
+
+  it('DEF-P4-030: ô Commit gửi mã commit kèm yêu cầu; mã sai báo tại trường, không gọi máy chủ', async () => {
+    const bodies: unknown[] = [];
+    open(
+      {
+        [`POST ${P}/exports`]: (body: unknown) => {
+          bodies.push(body);
+          return { status: 201, body: FILE };
+        },
+      },
+      '?doc=SRS-00',
+    );
+    await waitFor(() => expect(state()).toBe('default'));
+    const field = screen.getByLabelText('Commit');
+    fireEvent.change(field, { target: { value: 'xyz' } });
+    expect(screen.getByText('Mã commit gồm 7 đến 40 ký tự 0-9, a-f')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Xuất bản' }));
+    expect(bodies).toEqual([]);
+    fireEvent.change(field, { target: { value: ' 2BC4482 ' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Xuất bản' }));
+    await screen.findByText(/Đã xuất 1 tệp\./);
+    expect(bodies).toEqual([
+      { kind: 'document', docId: 'SRS-00', format: 'docx', language: 'vi', commit: '2bc4482' },
+    ]);
   });
 
   it('rỗng, đang tải, lỗi tải', async () => {

@@ -3,8 +3,10 @@
  *
  * Gộp bảng khai báo API, EVT và ERR của các SRS bản gốc, giữ cột như bảng trong tài liệu (mỗi SRS
  * có thể ghi thêm cột). Số API, EVT, ERR ở đầu trang; "Xuất XLSX" mở SCR-09; mỗi dòng có nút
- * "Viết lại mục" (FR-S2-12).
+ * "Viết lại mục" (FR-S2-12). Chọn một API thì hiện các bảng của mục API đó trong SRS (bảng mục, Đầu
+ * vào, Đầu ra; DEF-P4-039).
  */
+import { NativeSelect } from '@mantine/core';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
@@ -13,7 +15,7 @@ import { useSession, type DocumentView } from '../../api/endpoints.js';
 import { AppShell, PageHeader, Screen } from '../../components/AppShell.js';
 import { EmptyState, ErrorAlert, LoadingBlock } from '../../components/DataState.js';
 import { Badge } from '../../components/StatusBadge.js';
-import { tablesOf, type SrsTable } from './s2-text.js';
+import { itemTables, tablesOf, type SrsTable } from './s2-text.js';
 import {
   CodeLink,
   RewriteButton,
@@ -117,6 +119,76 @@ function KindTable({
   );
 }
 
+/** Bảng Đầu vào, Đầu ra của API đang chọn, đọc từ mục API của SRS (DEF-P4-039). */
+function ApiDetail({
+  codes,
+  views,
+}: {
+  readonly codes: readonly { docId: string; code: string }[];
+  readonly views: readonly DocumentView[];
+}) {
+  const { t } = useTranslation();
+  const [picked, setPicked] = useState(codes[0]?.code ?? '');
+  const item = codes.find((c) => c.code === picked) ?? codes[0];
+  const view = views.find((v) => v.document.docId === item?.docId);
+  const tables = item && view ? itemTables(view.document.docId, view.source, item.code) : [];
+  if (codes.length === 0) return null;
+  return (
+    <section className="card" aria-label={t('s2.api.io')}>
+      <div className="card-h">
+        <h2>{t('s2.api.io')}</h2>
+      </div>
+      <div className="card-b stack">
+        <NativeSelect
+          className="field"
+          label={t('s2.api.pickApi')}
+          value={item?.code ?? ''}
+          onChange={(e) => setPicked(e.currentTarget.value)}
+          data={codes.map((c) => c.code)}
+        />
+        {tables.length === 0 ? (
+          <p className="dim" data-testid="api-no-io">
+            {t('s2.api.noIo')}
+          </p>
+        ) : (
+          tables.map((tb) => (
+            <div
+              key={tb.line}
+              className="tbl-wrap"
+              tabIndex={0}
+              role="region"
+              aria-label={tb.lead || item?.code}
+              data-testid="api-io-table"
+            >
+              <table className="tbl">
+                {tb.lead ? <caption>{tb.lead.replace(/^[#*\s]+|[*:\s]+$/g, '')}</caption> : null}
+                <thead>
+                  <tr>
+                    {tb.header.map((h, i) => (
+                      <th key={i} scope="col">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {tb.rows.map((r) => (
+                    <tr key={r.line}>
+                      {tb.header.map((_, i) => (
+                        <td key={i}>{r.cells[i] ?? ''}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))
+        )}
+      </div>
+    </section>
+  );
+}
+
 export function Apis() {
   const { t } = useTranslation();
   const { projectId = '' } = useParams();
@@ -172,6 +244,13 @@ export function Apis() {
                 />
               ),
             )}
+            <ApiDetail
+              codes={(all['API']?.rows ?? []).map((r) => ({
+                docId: r.docId,
+                code: (r.cells[0] ?? '').trim(),
+              }))}
+              views={views}
+            />
           </div>
         )}
         <RewriteDialog

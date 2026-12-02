@@ -8,9 +8,10 @@
  * build (BR-S6-22). `/stage/6/defects/:def` mở chi tiết với lịch sử trạng thái và các chuyển hợp lệ
  * theo sơ đồ DEF; Hoãn và Không phải lỗi cần lý do 10 đến 2.000 ký tự; Chờ kiểm thử lại cần bản build
  * chứa bản sửa và chạy lại TC trong việc nền. `?new=1` mở biểu mẫu Ghi DEF, điền sẵn từ SCR-60, SCR-61,
- * SCR-63. Bảng có cột Tiêu đề ngay sau cột Mã như prototype; thực thể DEF không có trường tiêu đề nên
- * tiêu đề là dòng đầu không rỗng của Bước tái hiện, quá 80 ký tự thì cắt kèm "…" (`defectTitle`,
- * TSK-142). Cột TC hoặc bước UAT phát hiện vẫn giữ.
+ * SCR-63. Bảng có cột Tiêu đề ngay sau cột Mã như prototype. Biểu mẫu có trường Tiêu đề 5 đến 150 ký tự
+ * và Bước tái hiện 10 đến 5.000 ký tự (SRS-06 mục 7.2; DEF-P4-016); DEF ghi trước bản sửa không có
+ * tiêu đề thì cột hiện dòng đầu không rỗng của Bước tái hiện, quá 80 ký tự thì cắt kèm "…"
+ * (`defectTitle`, TSK-142). Cột TC hoặc bước UAT phát hiện vẫn giữ.
  */
 import { Button, Checkbox, NativeSelect, Textarea, TextInput } from '@mantine/core';
 import { useState } from 'react';
@@ -37,6 +38,9 @@ import {
   DEFECT_TRANSITIONS,
   defectPrefill,
   defectTitle,
+  inRange,
+  REPRO_LEN,
+  TITLE_LEN,
   filterDefects,
   isClosed,
   leakedDefects,
@@ -72,6 +76,7 @@ function NewDefect({ projectId }: { readonly projectId: string }) {
   const [params] = useSearchParams();
   const pre = defectPrefill(params);
   const create = useCreateDefect(projectId);
+  const [title, setTitle] = useState('');
   const [tc, setTc] = useState(pre.tc);
   const [uatStep, setUatStep] = useState(pre.uatStep);
   const [requirement, setRequirement] = useState(pre.requirement);
@@ -84,7 +89,8 @@ function NewDefect({ projectId }: { readonly projectId: string }) {
   const [evidence, setEvidence] = useState<string[]>([...pre.evidence]);
   const ready =
     BUILD.test(build.trim()) &&
-    reproSteps.trim() !== '' &&
+    inRange(title.trim(), TITLE_LEN) &&
+    inRange(reproSteps.trim(), REPRO_LEN) &&
     (outOfScope ? crCode.trim() !== '' : requirement.trim() !== '');
   return (
     <section className="card" aria-label={t('s6x.def.newTitle')}>
@@ -98,6 +104,7 @@ function NewDefect({ projectId }: { readonly projectId: string }) {
             e.preventDefault();
             if (!ready) return;
             const body: CreateDefectBody = {
+              title: title.trim(),
               build: build.trim(),
               reproSteps: reproSteps.trim(),
               source,
@@ -117,6 +124,15 @@ function NewDefect({ projectId }: { readonly projectId: string }) {
             });
           }}
         >
+          <TextInput
+            className="field"
+            label={t('s6x.def.colTitle')}
+            required
+            minLength={TITLE_LEN.min}
+            maxLength={TITLE_LEN.max}
+            value={title}
+            onChange={(e) => setTitle(e.currentTarget.value)}
+          />
           <div className="row wrap">
             <TextInput
               className="field"
@@ -194,6 +210,8 @@ function NewDefect({ projectId }: { readonly projectId: string }) {
             required
             autosize
             minRows={3}
+            minLength={REPRO_LEN.min}
+            maxLength={REPRO_LEN.max}
             value={reproSteps}
             onChange={(e) => setReproSteps(e.currentTarget.value)}
           />
@@ -227,7 +245,10 @@ function DefectDetail({
   const { t, i18n } = useTranslation();
   const [progress, setProgress] = useState('');
   const change = useChangeDefectStatus(projectId, def.code, setProgress);
-  const next = DEFECT_TRANSITIONS[def.status];
+  // Người chỉ giữ vai trò ký cổng 6 (không có quyền soạn) chỉ chuyển được sang Hoãn, như API
+  // (BR-S6-07; DEF-P4-013).
+  const signOnly = canEdit === false && canApprove === true;
+  const next = DEFECT_TRANSITIONS[def.status].filter((s) => !signOnly || s === 'deferred');
   const [to, setTo] = useState<DefectStatus | ''>('');
   const [reason, setReason] = useState('');
   const [fixBuild, setFixBuild] = useState(def.fixBuild ?? '');
@@ -258,6 +279,8 @@ function DefectDetail({
         <dl className="kv">
           <dt>{t('s6x.def.found')}</dt>
           <dd>{def.tc ?? def.uatStep ?? '—'}</dd>
+          <dt>{t('s6x.def.colTitle')}</dt>
+          <dd>{def.title ?? defectTitle(def.reproSteps)}</dd>
           <dt>{t('s6x.def.requirement')}</dt>
           <dd>{def.requirement ?? '—'}</dd>
           {def.outOfScope ? (
@@ -328,13 +351,18 @@ function DefectDetail({
               className="field"
               label={t('s6x.def.moveTo')}
               value={target}
-              disabled={canEdit === false}
+              disabled={canEdit === false && !signOnly}
               onChange={(e) => setTo(e.currentTarget.value as DefectStatus | '')}
               data={[
                 { value: '', label: t('s6x.def.pick') },
                 ...next.map((s) => ({ value: s, label: t(`s6x.status.${s}`) })),
               ]}
             />
+            {signOnly ? (
+              <p className="dim" data-testid="sign-only">
+                {t('s6x.def.signOnlyHint')}
+              </p>
+            ) : null}
             {target === 'deferred' ? <p className="dim">{t('s6x.def.deferHint')}</p> : null}
             {target !== '' && needsReason(target) ? (
               <Textarea
@@ -370,7 +398,7 @@ function DefectDetail({
             <div className="row">
               <Button
                 type="submit"
-                disabled={!ready || canEdit === false}
+                disabled={!ready || (canEdit === false && !signOnly)}
                 loading={change.isPending}
               >
                 {t('s6x.def.apply')}
@@ -527,7 +555,7 @@ export function Defects() {
                         <Link to={`${s6Link(projectId, 'defects')}/${enc(d.code)}`}>{d.code}</Link>
                       </td>
                       <td data-col="title" title={d.reproSteps}>
-                        {defectTitle(d.reproSteps)}
+                        {d.title ?? defectTitle(d.reproSteps)}
                       </td>
                       <td>{d.tc ?? d.uatStep ?? ''}</td>
                       <td>{d.outOfScope ? (d.crCode ?? '') : (d.requirement ?? '')}</td>

@@ -21,7 +21,8 @@ import { checkRepo, ensureRepoConfig, headCommit, listFiles, openRepo } from '..
 import type { CommitFile } from '../git/index.js';
 import { addProjectRef, readInstallConfig, repoPathKey } from '../install/index.js';
 import { err, ok, timestamp, type Result } from '../kernel/index.js';
-import { domainPackVersionOf, type ProjectContext } from './context.js';
+import { authorize } from './authorize.js';
+import { domainPackVersionOf, installActorOf, type ProjectContext } from './context.js';
 import {
   defaultGates,
   defaultParams,
@@ -147,6 +148,11 @@ export async function createProject(
   creator: User,
   input: CreateProjectInput,
 ): Promise<Result<Project>> {
+  // Tạo dự án cần quyền Quản trị dự án ở mức bản cài đặt (DEF-P4-011).
+  const actor = await installActorOf(ctx, creator);
+  if (!actor.ok) return actor;
+  const allowed = authorize(actor.value, 'project.create');
+  if (!allowed.ok) return allowed;
   const checked = checkInput(input);
   if (!checked.ok) return checked;
   const packVersion = domainPackVersionOf(ctx, input.domainPack);

@@ -145,6 +145,73 @@ function ReportCard({
   );
 }
 
+/**
+ * Danh mục số liệu (FR-S1-04; DEF-P4-034): chọn một số liệu để xem giá trị, nguồn, ngày lấy
+ * dd/mm/yyyy và đoạn trích của nguồn, để đối chiếu với báo cáo.
+ */
+function DataPointsCard({ set }: { readonly set: SourceSet }) {
+  const { t } = useTranslation();
+  const points = [...set.dataPoints].sort((a, b) => a.id - b.id);
+  const [picked, setPicked] = useState<number | undefined>(points[0]?.id);
+  const point = points.find((p) => p.id === picked);
+  const source = point ? set.sources.find((s) => s.no === point.sourceNo) : undefined;
+  if (points.length === 0) return null;
+  return (
+    <section className="card" aria-label={t('s1.market.dataPoints')}>
+      <div className="card-h">
+        <h2>{t('s1.market.dataPoints')}</h2>
+      </div>
+      <div className="card-b stack">
+        <div className="row wrap" role="group" aria-label={t('s1.market.dataPoints')}>
+          {points.map((p) => (
+            <Button
+              key={p.id}
+              size="xs"
+              variant={p.id === picked ? 'filled' : 'default'}
+              aria-pressed={p.id === picked}
+              onClick={() => setPicked(p.id)}
+            >
+              {`SL-${p.id}`}
+            </Button>
+          ))}
+        </div>
+        {point ? (
+          <dl className="kv" data-testid="data-point">
+            <dt>{t('s1.market.dpValue')}</dt>
+            <dd>
+              {point.value}
+              {point.unit ? ` ${point.unit}` : ''}
+              {point.needsFix ? (
+                <>
+                  {' '}
+                  <Badge tone="red">{t('s1.market.dpNeedsFix')}</Badge>
+                </>
+              ) : null}
+            </dd>
+            <dt>{t('s1.market.colSource')}</dt>
+            <dd>
+              <span className="code">{sourceCode(point.sourceNo)}</span>{' '}
+              {source?.kind === 'url' ? (
+                <a href={source.ref} target="_blank" rel="noreferrer noopener">
+                  {source.ref}
+                </a>
+              ) : (
+                (source?.ref ?? '')
+              )}
+            </dd>
+            <dt>{t('s1.market.dpRetrieved')}</dt>
+            <dd>{fmtDate(point.retrievedOn)}</dd>
+            <dt>{t('s1.market.dpExcerpt')}</dt>
+            <dd>
+              <blockquote className="pre">{point.excerpt}</blockquote>
+            </dd>
+          </dl>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
 function SourcesCard({
   projectId,
   set,
@@ -403,6 +470,7 @@ export function Market() {
                   claims={s.claims}
                 />
               ) : null}
+              <DataPointsCard set={s} />
               <SourcesCard
                 projectId={projectId}
                 set={s}

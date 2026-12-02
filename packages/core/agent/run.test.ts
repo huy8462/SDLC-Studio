@@ -231,6 +231,45 @@ describe('bộ điều phối tác tử (TSK-054)', () => {
     expect(manager.isActive('R20261130-080000-aaaa')).toBe(false);
     expect(manager.subscribe('R20261130-080000-aaaa', 0, () => {})?.ended).toBe(true);
   });
+
+  it('DEF-P4-050: đơn vị đã xử lý hiện ngay trên bản ghi đang chạy; kết thúc thì đọc bản ghi', () => {
+    const manager = new RunManager({ clock: { now: () => new Date('2026-11-30T08:00:00Z') } });
+    const runId = 'R20261130-080000-bbbb';
+    const h = manager.register({
+      runId,
+      projectCode: 'A',
+      stage: 1,
+      agentType: 'compose',
+      compose: true,
+    });
+    const run = {
+      runId,
+      stage: 1,
+      agentType: 'compose',
+      model: 'm',
+      connectionMode: 'subscription' as const,
+      startedBy: 'huy',
+      startedAt: '2026-11-30T08:00:00Z',
+      outcome: 'running' as const,
+      units: [],
+    };
+    expect(manager.withLiveUnits(run)).toBe(run);
+    const unit = {
+      name: 'brd',
+      status: 'committed' as const,
+      files: ['docs/BRD/a.vi.md'],
+      commit: 'a'.repeat(40),
+    };
+    h.addUnit(unit);
+    expect(manager.liveUnits(runId)).toEqual([unit]);
+    expect(manager.withLiveUnits(run).units).toEqual([unit]);
+    // Bản ghi đã kết thúc giữ nguyên đơn vị của nó.
+    const ended = { ...run, outcome: 'completed' as const };
+    expect(manager.withLiveUnits(ended)).toBe(ended);
+    h.end('completed');
+    expect(manager.liveUnits(runId)).toBeUndefined();
+    expect(manager.withLiveUnits(run)).toBe(run);
+  });
 });
 
 describe('tác tử tự commit trên nhánh riêng (TSK-127)', () => {

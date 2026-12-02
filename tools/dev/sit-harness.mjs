@@ -898,7 +898,9 @@ async function main() {
             else if (e.isFile()) {
               try {
                 if (readFileSync(p).includes(text)) found.push(`${label}:${p}`);
-              } catch {}
+              } catch {
+                // Tệp không đọc được (bị khóa, vừa xóa): bỏ qua.
+              }
             }
           }
         };
@@ -907,7 +909,9 @@ async function main() {
         try {
           const h = git(states.repo, ['log', '--all', '--format=%H', `-S${text}`]).trim();
           if (h !== '') found.push(...h.split('\n').map((c) => `history:${c}`));
-        } catch {}
+        } catch {
+          // Repo chưa có commit nào: không có lịch sử để tìm.
+        }
         return { found };
       }
       if (name === 'git' && method === 'POST') {

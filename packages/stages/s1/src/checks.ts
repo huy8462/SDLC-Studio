@@ -147,7 +147,8 @@ const chk01: CheckDefinition = {
             v(
               f,
               u.line,
-              `Số liệu không có nguồn: "${u.text}"; ghi vào danh mục số liệu và viết [[SL-n]]`,
+              // Nêu phần còn thiếu là nguồn và ngày lấy (cột cuối của CHK-S1-01; DEF-P4-037).
+              `Số liệu "${u.text}" thiếu nguồn và ngày lấy; ghi vào danh mục số liệu và viết [[SL-n]]`,
             ),
           );
         }

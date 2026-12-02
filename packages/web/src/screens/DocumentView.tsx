@@ -33,6 +33,7 @@ import { TraceBadge } from '../components/TraceBadge.js';
 import { ViolationList } from '../components/ViolationList.js';
 import { anchorOf, ownText, preamble, sectionText, sourceLines } from '../lib/doc-source.js';
 import { SectionEditor } from './SectionEditor.js';
+import { DocStatusBadge } from './StageWorkspace.js';
 
 const isEmpty = (v: View) => v.sections.length === 0 && v.source.trim() === '';
 
@@ -227,13 +228,21 @@ export function DocumentView() {
           }
           title={doc?.title ?? docId}
           sub={
-            doc
-              ? t('doc.sub', {
+            doc ? (
+              <>
+                {t('doc.sub', {
                   docId: doc.docId,
                   version: doc.version,
                   commit: doc.contentCommit.slice(0, 7),
-                })
-              : docId
+                })}{' '}
+                {/* DEF-P4-024: nhãn trạng thái tài liệu cạnh phiên bản. */}
+                <span data-testid="doc-status">
+                  <DocStatusBadge status={doc.status} />
+                </span>
+              </>
+            ) : (
+              docId
+            )
           }
           actions={
             <>

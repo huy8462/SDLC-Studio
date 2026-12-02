@@ -35,6 +35,7 @@ describe('bảng thông báo của mã lỗi', () => {
   const srs03 = srsMessages('SRS-03-danh-gia-ky-thuat-tsd-ddd.vi.md');
   const srs04 = srsMessages('SRS-04-thiet-ke-ui-ux-va-prototype.vi.md');
   const srs05 = srsMessages('SRS-05-lap-trinh.vi.md');
+  const srs06 = srsMessages('SRS-06-kiem-thu-sit-uat.vi.md');
   const vi = loadMessages('vi');
   const en = loadMessages('en');
 
@@ -68,10 +69,21 @@ describe('bảng thông báo của mã lỗi', () => {
         srs02.get(code) ??
         srs03.get(code) ??
         srs04.get(code) ??
-        srs05.get(code)
+        srs05.get(code) ??
+        srs06.get(code)
       )?.replace(/, kèm .*$/, '');
       expect(msg, code).toBe(expected);
     }
+  });
+
+  it('DEF-P4-001: đủ mọi mã ERR-S5-xx của SRS-05 và ERR-S6-xx của SRS-06', () => {
+    const codes = [...srs05.keys(), ...srs06.keys()].filter((c) => /^ERR-S[56]-\d{2}$/.test(c));
+    expect(codes.length).toBe(17);
+    for (const code of codes) {
+      expect(vi, code).toHaveProperty([code]);
+      expect(en, code).toHaveProperty([code]);
+    }
+    expect(formatMessage('ERR-S6-07')).toBe('Không kết nối được môi trường kiểm thử');
   });
 
   it('đủ 8 mã SYS của DDD tổng quan mục 4.2', () => {

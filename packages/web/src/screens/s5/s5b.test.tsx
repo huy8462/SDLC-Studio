@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import type { AgentRun } from '../../api/endpoints.js';
 import type { Task, TaskCheckResult } from '../../api/s5.js';
+import { crPrefillOf } from '../../lib/cr-link.js';
 import { renderScreen, SESSION } from '../../test/render.js';
 import { CodeTraceScreen } from './CodeTrace.js';
 import { developerRoles, TaskDetailScreen } from './TaskDetail.js';
@@ -169,6 +170,27 @@ describe('phần thuần của SCR-54', () => {
 });
 
 describe('SCR-54 Chi tiết TSK (TSK-132)', () => {
+  it('DEF-P4-001: kiểm tra không chạy được hiện câu ERR-S5-05 của danh mục kèm loại kiểm tra', async () => {
+    const view = VIEW(TASK, []);
+    renderTask({
+      ...view,
+      checks: view.checks.map((c) =>
+        c.checkType === 'lint'
+          ? {
+              ...c,
+              outcome: 'not_run' as const,
+              findings: [{ level: 'error' as const, description: 'chưa có cấu hình công cụ' }],
+            }
+          : c,
+      ),
+    });
+    await waitFor(() => expect(screen.getByTestId('checks')).toBeTruthy());
+    const row = document.querySelector('tr[data-check="lint"]');
+    expect(row?.textContent).toContain('Kiểm tra không chạy được');
+    expect(row?.textContent).toContain('(ERR-S5-05)');
+    expect(row?.textContent).not.toContain('chưa có cấu hình công cụ');
+  });
+
   it('Chờ nhận: bước, gói ngữ cảnh, tệp ngoài dự kiến, 8 kiểm tra, review; nhận bị khóa khi còn kiểm tra chưa đạt', async () => {
     renderTask(VIEW());
     await waitFor(() => expect(screen.getByTestId('checks')).toBeTruthy());
@@ -188,7 +210,10 @@ describe('SCR-54 Chi tiết TSK (TSK-132)', () => {
     expect(screen.queryByRole('button', { name: 'Giao việc' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Thêm mục' })).toBeNull();
     const cr = screen.getByRole('link', { name: 'Tạo CR' });
-    expect(cr.getAttribute('href')).toBe('/p/SDLC-STUDIO/cr/new?code=FR-S5-03');
+    // DEF-P4-021: liên kết Tạo CR mang FR và mục thiết kế (DDD) của TSK.
+    const q = crPrefillOf(new URL(cr.getAttribute('href') ?? '', 'http://x').searchParams);
+    expect(q.codes).toEqual(['FR-S5-03']);
+    expect(q.description).toContain('getTask');
   });
 
   it('trả lại: lý do ngắn báo lỗi, lý do đủ thì gửi; nhận khi mọi kiểm tra đạt', async () => {
@@ -287,6 +312,18 @@ describe('SCR-54 Chi tiết TSK (TSK-132)', () => {
       expect(r.server.calls.some((c) => c.path.endsWith('/confirm-review'))).toBe(true);
       expect(r.server.calls.some((c) => c.path.endsWith('/assign'))).toBe(true);
     });
+  });
+
+  it('DEF-P4-023: TSK Mới (kế hoạch chưa duyệt) hiện Giao việc bị khóa kèm lý do ERR-S5-01', async () => {
+    const fresh: Task = { ...TASK, status: 'new' };
+    const r = renderTask({ ...VIEW(fresh), changes: [] }, ['author', 'signer']);
+    const why = await screen.findByTestId('assign-why');
+    expect(why.textContent).toBe('Kế hoạch công việc chưa được duyệt');
+    const btn = screen.getByRole('button', { name: 'Giao việc' });
+    expect(btn.getAttribute('aria-disabled')).toBe('true');
+    expect(btn.getAttribute('aria-describedby')).toBe('assign-why');
+    fireEvent.click(btn);
+    expect(r.server.calls.some((c) => c.path.endsWith('/assign'))).toBe(false);
   });
 
   it('không có quyền: nút bị khóa, không gọi máy chủ', async () => {

@@ -26,10 +26,19 @@ export const FIELD_MAX = 5000;
 export const ATTACHMENT_TYPES = ['pdf', 'docx', 'xlsx', 'md', 'txt'] as const;
 export const ATTACHMENT_MAX_BYTES = 20 * 1024 * 1024;
 
+/** "Không có" (bản en "None") là giá trị hợp lệ của Ràng buộc đã biết, như máy chủ (DEF-P4-033). */
+export const NO_CONSTRAINTS = ['Không có', 'None'] as const;
+
 /** Trường sai độ dài (tính trên nội dung đã bỏ khoảng trắng đầu cuối, như máy chủ). */
 export function invalidFields(idea: Pick<Idea, IdeaField>): IdeaField[] {
   return IDEA_FIELDS.filter((f) => {
-    const n = idea[f].trim().length;
+    const v = idea[f].trim();
+    if (
+      f === 'constraints' &&
+      NO_CONSTRAINTS.some((x) => x.toLocaleLowerCase('vi') === v.toLocaleLowerCase('vi'))
+    )
+      return false;
+    const n = v.length;
     return n < FIELD_MIN || n > FIELD_MAX;
   });
 }
@@ -68,7 +77,14 @@ function IdeaForm({ idea, projectId }: { readonly idea: Idea; readonly projectId
     setError(undefined);
     for (const file of files) {
       if (!attachmentOk(file)) {
-        setError(new ApiError('ERR-S1-04', 422, 'ERR-S1-04', { file: file.name }));
+        // Kèm giới hạn cỡ và định dạng cho phép như lỗi của máy chủ (DEF-P4-002).
+        setError(
+          new ApiError('ERR-S1-04', 422, 'ERR-S1-04', {
+            file: file.name,
+            maxBytes: ATTACHMENT_MAX_BYTES,
+            extensions: ATTACHMENT_TYPES.join(', '),
+          }),
+        );
         return;
       }
       try {

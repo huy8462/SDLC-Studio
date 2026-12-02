@@ -13,7 +13,7 @@
 import { Button, NativeSelect, TextInput } from '@mantine/core';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 
 import { useSession } from '../../api/endpoints.js';
 import { useStartTestRun, useTestRuns, type TestRun as Run } from '../../api/s6.js';
@@ -21,7 +21,9 @@ import { useEnvironments } from '../../api/s7.js';
 import { AppShell, PageHeader, Screen } from '../../components/AppShell.js';
 import { EmptyState, ErrorAlert, LoadingBlock } from '../../components/DataState.js';
 import { Badge, type Tone } from '../../components/StatusBadge.js';
+import { formatPercent } from '../../lib/format.js';
 import {
+  buildOutcomes,
   byRequirement,
   latestRun,
   newDefectQuery,
@@ -73,6 +75,9 @@ function StartForm({
   const environment = chosen ?? envs[0] ?? '';
   const buildBad = build.trim() !== '' && !BUILD.test(build.trim());
   const ready = BUILD.test(build.trim()) && environment.trim() !== '';
+  // Bấm khi thiếu bản build hoặc môi trường: báo ERR-S6-01 tại trường, không gọi máy chủ (DEF-P4-023).
+  const [tried, setTried] = useState(false);
+  const missingText = `${t('s6x.run.needBuildEnv')} (ERR-S6-01)`;
   return (
     <section className="card" aria-label={t('s6x.run.start')}>
       <div className="card-b">
@@ -80,7 +85,7 @@ function StartForm({
           className="row wrap"
           onSubmit={(e) => {
             e.preventDefault();
-            if (!ready) return;
+            if (!ready) return setTried(true);
             setProgress('');
             start.mutate(
               { build: build.trim(), environment: environment.trim() },
@@ -91,12 +96,21 @@ function StartForm({
           <TextInput
             className="field"
             label={t('s6x.run.build')}
-            required
+            withAsterisk
             placeholder="1.0.0-rc.2"
             list="s6-builds"
             value={build}
-            onChange={(e) => setBuild(e.currentTarget.value)}
-            error={buildBad ? t('s6x.run.buildError') : undefined}
+            onChange={(e) => {
+              setBuild(e.currentTarget.value);
+              setTried(false);
+            }}
+            error={
+              buildBad
+                ? t('s6x.run.buildError')
+                : tried && build.trim() === ''
+                  ? missingText
+                  : undefined
+            }
           />
           <datalist id="s6-builds">
             {builds.map((b) => (
@@ -106,7 +120,7 @@ function StartForm({
           <NativeSelect
             className="field"
             label={t('s6x.run.environment')}
-            required
+            withAsterisk
             description={
               declared.isSuccess && envs.length === 0
                 ? t('s6x.run.noEnvironment')
@@ -114,9 +128,10 @@ function StartForm({
             }
             data={envs}
             value={environment}
+            error={tried && environment.trim() === '' ? missingText : undefined}
             onChange={(e) => setEnvironment(e.currentTarget.value)}
           />
-          <Button type="submit" disabled={!ready || canRun === false} loading={start.isPending}>
+          <Button type="submit" disabled={canRun === false} loading={start.isPending}>
             {t('s6x.run.start')}
           </Button>
         </form>
@@ -131,11 +146,81 @@ function StartForm({
   );
 }
 
+/**
+ * Kết quả theo bản build đang chọn (FR-S6-21; DEF-P4-018): mọi TC của bảng TC với kết quả gộp trên
+ * bản build đó; TC chưa chạy trên bản build là Chưa chạy.
+ */
+function BuildView({
+  projectId,
+  runs,
+  tcs,
+  build,
+  onBuild,
+}: {
+  readonly projectId: string;
+  readonly runs: readonly Run[];
+  readonly tcs: readonly string[];
+  readonly build: string;
+  readonly onBuild: (build: string) => void;
+}) {
+  const { t } = useTranslation();
+  const builds = usedValues(runs, (r) => r.build);
+  const view = build !== '' ? buildOutcomes(runs, tcs, build) : undefined;
+  return (
+    <section className="card" aria-label={t('s6x.run.byBuild')}>
+      <div className="card-b stack">
+        <NativeSelect
+          className="field"
+          label={t('s6x.run.viewBuild')}
+          value={build}
+          onChange={(e) => onBuild(e.currentTarget.value)}
+          data={[
+            { value: '', label: t('s6x.run.viewBuildNone') },
+            ...builds.map((b) => ({ value: b, label: b })),
+          ]}
+        />
+        {view ? (
+          <>
+            <p className="dim" data-testid="build-counts">
+              {t('s6x.run.buildCounts', { build, ...view.counts })}
+            </p>
+            <div className="tbl-wrap" tabIndex={0} role="region" aria-label={t('s6x.run.byBuild')}>
+              <table className="tbl">
+                <thead>
+                  <tr>
+                    <th scope="col">TC</th>
+                    <th scope="col">{t('s6x.run.colResult')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {view.rows.map((r) => (
+                    <tr key={r.tc} data-build-tc={r.tc}>
+                      <td>
+                        <Link to={`${s6Link(projectId, 'testCases')}/${enc(r.tc)}`}>{r.tc}</Link>
+                      </td>
+                      <td>
+                        <Badge tone={OUTCOME_TONE[r.outcome]}>
+                          {t(`s6x.outcome.${r.outcome}`)}
+                        </Badge>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
 export function TestRun() {
   const { t, i18n } = useTranslation();
   const { projectId = '', seq: seqParam } = useParams();
   const session = useSession();
   const runs = useTestRuns(projectId);
+  const [params, setParams] = useSearchParams();
   const roles = useS6Roles(projectId);
   const views = useTestViews(projectId);
   const list = runs.data ?? [];
@@ -158,10 +243,6 @@ export function TestRun() {
       dateStyle: 'short',
       timeStyle: 'short',
     }).format(new Date(iso));
-  const pct = (n: number) =>
-    new Intl.NumberFormat(i18n.language === 'en' ? 'en-GB' : 'vi-VN', {
-      maximumFractionDigits: 1,
-    }).format(n);
   return (
     <AppShell user={session.data?.user} project={{ code: projectId }}>
       <Screen scr="SCR-60" state={state}>
@@ -200,6 +281,13 @@ export function TestRun() {
                   </Link>
                 ))}
             </nav>
+            <BuildView
+              projectId={projectId}
+              runs={list}
+              tcs={cases.length > 0 ? cases.map((c) => c.code) : summary.rows.map((r) => r.tc)}
+              build={params.get('build') ?? ''}
+              onBuild={(b) => setParams(b ? { build: b } : {}, { replace: true })}
+            />
             <section className="card" aria-label={t('s6x.run.summary')}>
               <div className="card-h">
                 <h2>
@@ -214,6 +302,14 @@ export function TestRun() {
                 </Badge>
               </div>
               <div className="card-b">
+                {run.stoppedBy ? (
+                  // DEF-P4-019: đợt dừng vì môi trường mất kết nối (ERR-S6-07).
+                  <p className="alert t-red" role="alert" data-testid="run-stopped">
+                    {t(`errors.${run.stoppedBy}.message`, { defaultValue: run.stoppedBy })}
+                    {'. '}
+                    {t(`errors.${run.stoppedBy}.action`, { defaultValue: '' })}
+                  </p>
+                ) : null}
                 <p className="dim">
                   {t('s6x.run.meta', {
                     by: run.runBy,
@@ -225,7 +321,9 @@ export function TestRun() {
                   <div className="stat" data-testid="stat-rate">
                     <span className="l">{t('s6x.run.rate')}</span>
                     <span className="v">
-                      {summary.rate === undefined ? '—' : `${pct(summary.rate)} %`}
+                      {summary.rate === undefined
+                        ? '—'
+                        : formatPercent(summary.rate, i18n.language)}
                     </span>
                     <span className="dim">
                       {t('s6x.run.rateOf', { pass: summary.pass, n: summary.executed })}
@@ -331,6 +429,10 @@ export function TestRun() {
                                     tc: r.tc,
                                     build: run.build,
                                     ...(c?.sources[0] ? { requirement: c.sources[0] } : {}),
+                                    // Bước tái hiện là các bước của TC, kèm bằng chứng của
+                                    // lần chạy, như liên kết của SCR-61 (BR-S6-02; DEF-P4-017).
+                                    ...(c?.steps ? { reproSteps: c.steps } : {}),
+                                    evidence: r.evidence,
                                     source: 'sit',
                                   })}`}
                                 >

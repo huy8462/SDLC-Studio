@@ -19,6 +19,7 @@ import {
 import { AppShell, PageHeader, Screen } from '../components/AppShell.js';
 import { DataState, dataStateOf, EmptyState } from '../components/DataState.js';
 import { GateBadge } from '../components/StatusBadge.js';
+import { formatPercent } from '../lib/format.js';
 
 /** Tỷ lệ phần trăm cắt xuống 1 chữ số thập phân (BR-COR-21); `undefined` khi tổng bằng 0. */
 export function truncPercent(covered: number, total: number): number | undefined {
@@ -26,13 +27,9 @@ export function truncPercent(covered: number, total: number): number | undefined
   return Math.floor((covered * 1000) / total) / 10;
 }
 
-export function formatPercent(value: number | undefined, lang: string): string {
-  if (value === undefined) return '–';
-  const n = new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'vi-VN', {
-    maximumFractionDigits: 1,
-  }).format(value);
-  return lang === 'en' ? `${n}%` : `${n} %`;
-}
+// Định dạng tỷ lệ dùng chung (DEF-P4-003): 1 chữ số thập phân theo ngôn ngữ, "Không áp dụng" khi
+// tổng bằng 0. Giữ xuất lại ở đây cho các màn hình đang nhập từ tệp này.
+export { formatPercent };
 
 /** Tổng số mã và số mã có liên kết của mọi cặp tầng. */
 export function totalCoverage(rows: readonly CoverageRow[]): { covered: number; total: number } {

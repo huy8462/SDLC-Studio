@@ -64,6 +64,20 @@ export function crCode(task: Pick<Task, 'code' | 'frCodes' | 'defCodes' | 'desig
   return task.frCodes?.[0] ?? task.defCodes?.[0] ?? task.designRefs?.[0] ?? task.code;
 }
 
+/**
+ * Ngữ cảnh tạo CR từ SCR-54 (DEF-P4-021, TC-S5-053): mọi FR, DEF và mục thiết kế có dạng mã
+ * (SCR, API) là mã bị thay đổi; các mục thiết kế (cả operationId, tên thực thể) ghi vào mô tả.
+ */
+export function crPrefillOfTask(task: Pick<Task, 'code' | 'frCodes' | 'defCodes' | 'designRefs'>): {
+  readonly codes: string[];
+  readonly designRefs: string[];
+} {
+  const refs = task.designRefs ?? [];
+  const codeLike = refs.filter((r) => /^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$/.test(r));
+  const codes = [...(task.frCodes ?? []), ...(task.defCodes ?? []), ...codeLike];
+  return { codes: codes.length > 0 ? codes : [crCode(task)], designRefs: refs };
+}
+
 /** Đường dẫn SCR-54, SCR-55. */
 const enc = encodeURIComponent;
 export const taskLink = (projectId: string, tsk: string) =>

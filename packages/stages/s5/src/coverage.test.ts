@@ -160,6 +160,12 @@ describe('bảng phủ thiết kế (TSK-121)', () => {
     expect(coveragePercent(1, 8)).toBe(12.5);
   });
 
+  it('DEF-P4-005: còn mục chưa phủ thì tỷ lệ không làm tròn lên 100', () => {
+    expect(coveragePercent(1999, 2000)).toBe(99.9);
+    expect(coveragePercent(19999, 20000)).toBe(99.9);
+    expect(coveragePercent(2000, 2000)).toBe(100);
+  });
+
   it('cảnh báo cỡ TSK: hơn 10 bước hoặc hơn 15 tệp khác nhau (BR-S5-27)', () => {
     const step = (order: number, files: string[]) => ({
       order,

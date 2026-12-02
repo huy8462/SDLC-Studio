@@ -27,6 +27,8 @@ export function RetireDialog({ projectId, docId, text, onClose }: RetireDialogPr
   const codes = declaredCodesIn(text);
   const [code, setCode] = useState<string | null>(codes[0] ?? null);
   const [reason, setReason] = useState('');
+  // Bấm xác nhận khi thiếu lý do: báo ERR-DOC-04 tại trường, không gọi máy chủ (DEF-P4-023).
+  const [tried, setTried] = useState(false);
   const retire = useRetireItem(projectId, docId);
   const len = reason.trim().length;
   const valid = code !== null && len >= REASON_MIN && len <= REASON_MAX;
@@ -36,7 +38,7 @@ export function RetireDialog({ projectId, docId, text, onClose }: RetireDialogPr
         className="form"
         onSubmit={(e) => {
           e.preventDefault();
-          if (!valid || code === null) return;
+          if (!valid || code === null) return setTried(true);
           retire.mutate({ code, reason: reason.trim() }, { onSuccess: onClose });
         }}
       >
@@ -52,19 +54,27 @@ export function RetireDialog({ projectId, docId, text, onClose }: RetireDialogPr
         <Textarea
           label={t('doc.retireReason')}
           description={t('doc.retireReasonHint')}
-          required
+          withAsterisk
           autosize
           minRows={2}
           maxLength={REASON_MAX}
           value={reason}
-          onChange={(e) => setReason(e.currentTarget.value)}
+          error={
+            tried && !valid && code !== null
+              ? `${t('errors.ERR-DOC-04.message')} (ERR-DOC-04)`
+              : undefined
+          }
+          onChange={(e) => {
+            setReason(e.currentTarget.value);
+            setTried(false);
+          }}
         />
         {retire.isError ? <ErrorAlert error={retire.error} /> : null}
         <Group justify="flex-end" gap="xs">
           <Button variant="default" onClick={onClose}>
             {t('doc.cancel')}
           </Button>
-          <Button type="submit" color="red" disabled={!valid} loading={retire.isPending}>
+          <Button type="submit" color="red" disabled={code === null} loading={retire.isPending}>
             {t('doc.retireConfirm')}
           </Button>
         </Group>

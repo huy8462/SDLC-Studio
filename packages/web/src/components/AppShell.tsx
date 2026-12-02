@@ -144,11 +144,13 @@ export const S4_PATHS = {
 } as const;
 
 /**
- * Màn hình của gói giai đoạn 5 và đoạn đường dẫn sau `/stage/5/`: SCR-56 (TSK-120); SCR-53 đến SCR-55
- * thêm khi làm.
+ * Màn hình của gói giai đoạn 5 và đoạn đường dẫn sau `/stage/5/`: SCR-53 kế hoạch công việc, SCR-55
+ * truy vết FR tới mã nguồn (DEF-P4-046), SCR-56 (TSK-120). SCR-54 mở từ một TSK nên không có mục riêng.
  */
-export const S5_SCREENS = ['toolConfig'] as const;
+export const S5_SCREENS = ['workPlan', 'codeTrace', 'toolConfig'] as const;
 export const S5_PATHS: Readonly<Record<(typeof S5_SCREENS)[number], string>> = {
+  workPlan: 'plans',
+  codeTrace: 'trace',
   toolConfig: 'tools',
 };
 

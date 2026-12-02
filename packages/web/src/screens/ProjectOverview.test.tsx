@@ -33,7 +33,16 @@ describe('SCR-04 Tổng quan dự án', () => {
     expect(totalCoverage(OVERVIEW.coverage)).toEqual({ covered: 92, total: 227 });
     expect(formatPercent(98.6, 'vi')).toBe('98,6 %');
     expect(formatPercent(98.6, 'en')).toBe('98.6%');
-    expect(formatPercent(undefined, 'vi')).toBe('–');
+    expect(formatPercent(undefined, 'vi')).toBe('Không áp dụng');
+  });
+
+  it('DEF-P4-003: tỷ lệ luôn 1 chữ số thập phân theo ngôn ngữ, "Không áp dụng" khi tổng bằng 0', () => {
+    expect(formatPercent(75, 'vi')).toBe('75,0 %');
+    expect(formatPercent(100, 'vi')).toBe('100,0 %');
+    expect(formatPercent(100, 'en')).toBe('100.0%');
+    expect(formatPercent(truncPercent(1999, 2000), 'vi')).toBe('99,9 %');
+    expect(formatPercent(truncPercent(39, 41), 'vi')).toBe('95,1 %');
+    expect(formatPercent(truncPercent(1, 0), 'en')).toBe('Not applicable');
   });
 
   it('8 ô giai đoạn kèm trạng thái cổng, tỷ lệ truy vết, số CR đang mở', async () => {

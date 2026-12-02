@@ -324,6 +324,7 @@ async function execute(deps: AgentDeps, p: RunProject, x: Execution): Promise<Ag
       }
       if (r.value === undefined) return;
       units.push(r.value.unit);
+      handle.addUnit(r.value.unit);
       if (r.value.unit.status === 'committed') handle.emit('unit_committed', name);
       else handle.emit('unit_rejected', `${name}: ${r.value.offending.join(', ')}`);
     });
@@ -398,6 +399,7 @@ async function execute(deps: AgentDeps, p: RunProject, x: Execution): Promise<Ag
       } else if (finished.value) {
         for (const u of finished.value) {
           units.push(u);
+          handle.addUnit(u);
           handle.emit(
             u.status === 'committed' ? 'unit_committed' : 'unit_rejected',
             u.rejectDetail ? `${u.name}: ${u.rejectDetail}` : u.name,

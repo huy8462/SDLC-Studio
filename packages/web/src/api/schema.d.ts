@@ -464,6 +464,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{projectId}/trace/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Xem kết quả kiểm tra truy vết (chỉ đọc, mọi quyền; DEF-P4-012) */
+        get: operations["getTraceReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{projectId}/trace/matrix": {
         parameters: {
             query?: never;
@@ -4107,6 +4124,8 @@ export interface components {
              * @description Kết thúc
              */
             endedAt?: string;
+            /** @description Mã lỗi khi đợt dừng giữa chừng (ERR-S6-07: môi trường mất kết nối) */
+            stoppedBy?: string;
             /** @description Kết quả từng TC */
             results: components["schemas"]["TcResult"][];
         };
@@ -4146,6 +4165,8 @@ export interface components {
         Defect: {
             /** @description Mã Ràng buộc: `^DEF-[0-9]{3,}$` */
             code: string;
+            /** @description Tiêu đề Ràng buộc: 5 đến 150 ký tự (DEF ghi trước Pha 4 có thể thiếu) */
+            title?: string;
             /** @description TC Ràng buộc: TC phát hiện */
             tc?: string;
             /** @description Bước UAT phát hiện Ràng buộc: Kịch bản và bước UAT */
@@ -5679,6 +5700,42 @@ export interface operations {
             };
         };
     };
+    getTraceReport: {
+        parameters: {
+            query?: {
+                commit?: string;
+            };
+            header?: never;
+            path: {
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Thành công */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TraceReport"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            /** @description Vi phạm quy tắc nghiệp vụ: ERR-TRC-01 */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     getTraceMatrix: {
         parameters: {
             query?: {
@@ -6197,6 +6254,19 @@ export interface operations {
                     format: "docx" | "html" | "xlsx";
                     /** @enum {string} */
                     language: "vi" | "en";
+                    /** @description Commit cần xuất (FR-PUB-03); bỏ trống là đầu nhánh */
+                    commit?: string;
+                    /** @description Ma trận truy vết: chuỗi tầng đang hiển thị (FR-TRC-08) */
+                    layers?: string;
+                    /** @description Ma trận truy vết: lọc pha */
+                    phase?: number;
+                    /**
+                     * @description Ma trận truy vết: lọc tình trạng liên kết
+                     * @enum {string}
+                     */
+                    status?: "all" | "gaps" | "full";
+                    /** @description Ma trận truy vết: cụm tìm mã */
+                    query?: string;
                 };
             };
         };
@@ -8694,6 +8764,8 @@ export interface operations {
                         checks: components["schemas"]["TaskCheckResult"][];
                         review?: components["schemas"]["TaskReview"];
                         changes: Record<string, never>[];
+                        /** @description Số bản sửa đổi chưa duyệt khi TSK mới chỉ có trong bản sửa đổi đó */
+                        pendingRevision?: number;
                     };
                 };
             };
@@ -9403,6 +9475,7 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": {
+                    title: string;
                     tc?: string;
                     uatStep?: string;
                     requirement?: string;

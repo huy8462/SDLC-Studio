@@ -119,17 +119,18 @@ function sourceFiles(files: readonly DocumentFile[]): Map<string, DocumentFile> 
 }
 
 /**
- * Tài liệu cần tăng phiên bản (bước 2): phiên bản hiện tại bằng phiên bản của lần nộp đủ chữ ký
- * gần nhất chứa nó (nội dung đã đổi sau khi ký), hoặc bằng phiên bản của một lần nộp bị trả lại.
- * Nộp lần đầu và nộp lại sau CHK không đạt giữ nguyên phiên bản.
+ * Tài liệu cần tăng phiên bản (bước 2, FR-DOC-07, DEF-P4-027): tăng khi nộp lần đầu sau lần ký
+ * gần nhất (hoặc lần đầu tiên nộp); không tăng khi nộp lại sau trả lại hay sau CHK không đạt (lần
+ * nộp trước chưa đủ chữ ký đã tăng rồi). Lần nộp đủ chữ ký gần nhất chứa tài liệu: tăng khi phiên
+ * bản hiện tại còn bằng phiên bản đã ký.
  */
 export function needsBump(i: GateInputs, docId: string, version: string): boolean {
   for (const s of [...i.records.submissions].reverse()) {
     const d = s.documents.find((x) => x.docId === docId);
     if (d === undefined) continue;
-    if (fullySigned(i, s.seq) || i.records.returns.has(s.seq)) return d.version === version;
+    return fullySigned(i, s.seq) && d.version === version;
   }
-  return false;
+  return true;
 }
 
 /** `submitToGate` bước 1 đến 5. */
@@ -165,7 +166,13 @@ export async function submitToGate(
     return err('ERR-GAT-01', { gate, missingGates });
   }
   const reopened = upstreamGates(gate).find((x) => v.statusOf(x) === 'reopened');
-  if (reopened !== undefined) return err('ERR-GAT-06', { gate: reopened });
+  if (reopened !== undefined) {
+    // Kèm cổng và mã CR đã mở lại cổng đó (SRS-00 mục 9, ERR-GAT-06; DEF-P4-002), dạng "CR-001, CR-002".
+    const crs = openCrs(v.input(reopened))
+      .map((c) => c.code)
+      .join(', ');
+    return err('ERR-GAT-06', { gate: reopened, ...(crs !== '' ? { crs } : {}) });
+  }
   if (gate === 7 && !v.okOf(8)) return err('ERR-S7-10', { gate: 8 });
 
   const files = await loadDocumentFiles({ repo, commit: 'HEAD' }, engine.trace ?? {});
@@ -190,6 +197,9 @@ export async function submitToGate(
   let bumped: Record<string, { from: string; to: string }> = {};
   if (toBump.length > 0) {
     const crs = crCodes;
+    const firstSubmit = toBump.every(
+      (id) => !gi.records.submissions.some((s) => s.documents.some((d) => d.docId === id)),
+    );
     const b = await bumpVersion(
       repo,
       author(actor),
@@ -199,7 +209,12 @@ export async function submitToGate(
         entry: {
           location: 'Toàn bộ tài liệu',
           description: `Nộp vào cổng ${gate}`,
-          reason: crs.length > 0 ? `Thực hiện ${crs.join(', ')}` : 'Sửa nội dung sau lần nộp trước',
+          reason:
+            crs.length > 0
+              ? `Thực hiện ${crs.join(', ')}`
+              : firstSubmit
+                ? 'Nộp lần đầu'
+                : 'Sửa nội dung sau lần ký trước',
         },
       },
       { ...options, trailers: { 'Sdlc-Gate': String(gate) } },

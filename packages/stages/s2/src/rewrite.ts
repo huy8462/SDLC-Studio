@@ -43,7 +43,10 @@ export function rewriteScope(
   docId: string,
   sectionId: string,
 ): Result<RewriteScope> {
-  const doc = files.find((f) => f.meta.id === docId);
+  // DEF-P4-004: tài liệu song ngữ có hai tệp cùng mã; chọn tệp ngôn ngữ gốc (không có
+  // `translationOf`), không lấy tệp đầu tiên theo tên (thường là bản dịch `.en.md`).
+  const same = files.filter((f) => f.meta.id === docId);
+  const doc = same.find((f) => !f.meta.translationOf) ?? same[0];
   const root = doc?.parsed.sections.find((s) => s.id === sectionId);
   if (!doc || !root) return err('SYS-03', { docId, sectionId });
   const codes = [
@@ -55,6 +58,11 @@ export function rewriteScope(
   ];
   const set = new Set(codes);
   const allowed = new Map<string, Set<string>>([[doc.path, new Set([sectionId])]]);
+  // Bản dịch của tài liệu được chọn: cùng khóa mục được sửa theo (DEF-P4-004).
+  for (const f of same) {
+    if (f === doc || !f.parsed.sections.some((s) => s.id === sectionId)) continue;
+    allowed.set(f.path, new Set([sectionId]));
+  }
   for (const f of files) {
     for (const r of f.parsed.references) {
       if (!set.has(r.code)) continue;

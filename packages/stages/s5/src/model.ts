@@ -364,6 +364,16 @@ export const REVISION_DRAFT_SCHEMA = {
 
 export const validateWorkPlanShape = compileSchema<WorkPlan>(WORK_PLAN_SCHEMA);
 export const validateTaskShape = compileSchema<Task>(TASK_SCHEMA);
+/**
+ * Lược đồ đọc TSK từ repo: cho thiếu `layer` (TSK sửa tay), để một TSK thiếu lớp không làm hỏng cả
+ * kế hoạch với ERR-TRC-01; duyệt kế hoạch báo ERR-S5-08 nêu TSK thiếu lớp (DEF-P4-007). Ghi qua API
+ * vẫn dùng `TASK_SCHEMA` (bắt buộc lớp).
+ */
+const TASK_READ_SCHEMA = {
+  ...TASK_SCHEMA,
+  required: TASK_SCHEMA.required.filter((k) => k !== 'layer'),
+};
+const validateTaskReadShape = compileSchema<Task>(TASK_READ_SCHEMA);
 export const validateCheckResult = compileSchema<TaskCheckResult>(CHECK_RESULT_SCHEMA);
 export const validateRevisionDraftShape = compileSchema<RevisionDraft>(REVISION_DRAFT_SCHEMA);
 
@@ -430,6 +440,10 @@ export const validateWorkPlan = (value: unknown, file: string): Result<WorkPlan>
 
 export const validateTask = (value: unknown, file: string): Result<Task> =>
   withProblem(validateTaskShape(value, { file }), taskProblem, file);
+
+/** Đọc TSK từ tệp trong repo (lược đồ đọc, DEF-P4-007). */
+export const readTask = (value: unknown, file: string): Result<Task> =>
+  withProblem(validateTaskReadShape(value, { file }), taskProblem, file);
 
 export const validateRevisionDraft = (value: unknown, file: string): Result<RevisionDraft> => {
   const shape = validateRevisionDraftShape(value, { file });

@@ -224,7 +224,7 @@ describe('10 CHK-S1 của cổng 1 (TSK-077)', () => {
     });
   });
 
-  it('tiêu chí 2 của SRS-01: 1 số liệu không nguồn, 1 BO không có chỉ số đo, 1 BRQ không ghi BO là đúng 3 vi phạm', async () => {
+  it('DEF-P4-037: tiêu chí 2 của SRS-01: 1 số liệu không nguồn, 1 BO không có chỉ số đo, 1 BRQ không ghi BO là đúng 3 vi phạm', async () => {
     await t.write(
       files({
         boMetric: '',
@@ -234,7 +234,7 @@ describe('10 CHK-S1 của cổng 1 (TSK-077)', () => {
     );
     expect(failing(await gate())).toEqual({
       'CHK-S1-01': [
-        'Số liệu không có nguồn: "15 triệu"; ghi vào danh mục số liệu và viết [[SL-n]]',
+        'Số liệu "15 triệu" thiếu nguồn và ngày lấy; ghi vào danh mục số liệu và viết [[SL-n]]',
       ],
       'CHK-S1-03': ['BO-02 thiếu chỉ số đo'],
       'CHK-S1-04': ['BRQ-COR-03 không ghi BO nào tồn tại, kể cả qua BRQ cha'],

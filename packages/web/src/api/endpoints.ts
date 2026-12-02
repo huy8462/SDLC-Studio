@@ -297,18 +297,31 @@ export function useDocument(
   });
 }
 
-/** Kết quả kiểm tra truy vết tại đầu nhánh (`checkTrace`); dùng cho danh sách vi phạm. */
+/**
+ * Kết quả kiểm tra truy vết tại đầu nhánh để xem (`getTraceReport`, chỉ đọc nên mọi quyền xem được;
+ * DEF-P4-012); dùng cho danh sách vi phạm.
+ */
 export function useTraceReport(id: string, enabled = true): UseQueryResult<TraceReport, ApiError> {
   const api = useApi();
   return useQuery({
     queryKey: keys.trace(id),
     enabled,
     queryFn: ({ signal }) =>
-      api.call('checkTrace', `/projects/${enc(id)}/trace/check`, {
-        method: 'POST',
-        body: {},
-        signal,
-      }),
+      api.call('getTraceReport', `/projects/${enc(id)}/trace/report`, { signal }),
+  });
+}
+
+/**
+ * Chạy kiểm tra truy vết (`checkTrace`; SRS-00 mục 4.9: Quản trị dự án, Người soạn; DEF-P4-012).
+ * Xong thì làm mới mọi dữ liệu truy vết của dự án.
+ */
+export function useCheckTrace(id: string): UseMutationResult<TraceReport, ApiError, void> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      api.call('checkTrace', `/projects/${enc(id)}/trace/check`, { method: 'POST', body: {} }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['project', id] }),
   });
 }
 

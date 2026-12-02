@@ -99,7 +99,13 @@ export const runRoutes: RouteTable = {
       stage === undefined ? {} : { stage: Number(stage) },
     );
     if (!runs.ok) return runs;
-    return ok({ body: runs.value.filter((r) => outcome === undefined || r.outcome === outcome) });
+    // Lần chạy đang chạy kèm đơn vị đã xử lý trong bộ nhớ (DEF-P4-050).
+    const manager = call.deps.agents.manager;
+    return ok({
+      body: runs.value
+        .filter((r) => outcome === undefined || r.outcome === outcome)
+        .map((r) => manager.withLiveUnits(r)),
+    });
   },
 
   getRun: async (call) => {
@@ -111,7 +117,9 @@ export const runRoutes: RouteTable = {
     if (!id.ok) return id;
     const run = await readRun(p.value.opened.repo, id.value);
     if (!run.ok) return run;
-    return run.value ? ok({ body: run.value }) : err('SYS-03', { runId: id.value });
+    return run.value
+      ? ok({ body: call.deps.agents.manager.withLiveUnits(run.value) })
+      : err('SYS-03', { runId: id.value });
   },
 
   streamRunEvents: async (call) => {

@@ -29,6 +29,31 @@ export function resultsOf(runs: readonly TestRun[], tc: string, build: string): 
     .flatMap((r) => r.results.filter((x) => x.tc === tc && x.build === build));
 }
 
+/** Số TC theo kết quả trên một bản build (FR-S6-06, FR-S6-21; DEF-P4-018). */
+export interface BuildCounts {
+  readonly pass: number;
+  readonly fail: number;
+  readonly flaky: number;
+  readonly notRun: number;
+}
+
+/** Kết quả gộp của từng TC trên `build` (mọi đợt chạy); TC chưa chạy trên build là Chưa chạy. */
+export function buildOutcomes(
+  runs: readonly TestRun[],
+  tcs: readonly string[],
+  build: string,
+): {
+  readonly rows: readonly { tc: string; outcome: TcBuildOutcome }[];
+  readonly counts: BuildCounts;
+} {
+  const rows = tcs.map((tc) => ({ tc, outcome: outcomeOf(resultsOf(runs, tc, build)) }));
+  const n = (o: TcBuildOutcome) => rows.filter((r) => r.outcome === o).length;
+  return {
+    rows,
+    counts: { pass: n('pass'), fail: n('fail'), flaky: n('flaky'), notRun: n('not_run') },
+  };
+}
+
 /** Kết quả của một TC từ dãy kết quả theo thời gian: đổi qua lại là Không ổn định (BR-S6-24). */
 export function outcomeOf(results: readonly Pick<TcResult, 'outcome'>[]): TcBuildOutcome {
   const seen = results.map((r) => r.outcome).filter((o) => o !== 'not_run');
@@ -208,6 +233,12 @@ export const DECISION_REASON = { min: 10, max: 2000 } as const;
 
 /** Độ dài tối đa (điểm mã) của tiêu đề DEF trên bảng SCR-62, kể cả dấu ba chấm. */
 export const DEFECT_TITLE_MAX = 80;
+
+/** Độ dài tiêu đề và bước tái hiện khi ghi DEF (SRS-06 mục 7.2; DEF-P4-016). */
+export const TITLE_LEN = { min: 5, max: 150 } as const;
+export const REPRO_LEN = { min: 10, max: 5000 } as const;
+export const inRange = (v: string, r: { readonly min: number; readonly max: number }): boolean =>
+  v.length >= r.min && v.length <= r.max;
 
 /**
  * Tiêu đề của DEF trên bảng SCR-62: dòng đầu không rỗng của Bước tái hiện; dài quá

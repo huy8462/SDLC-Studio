@@ -34,7 +34,14 @@ import {
   codeDefinition,
 } from './assign.js';
 import { TASK_REVIEW_DEFINITION } from './review.js';
-import { commitProblem, missingDefTests, refsOf, type BranchCommit } from './commit-rules.js';
+import {
+  branchFailures,
+  commitProblem,
+  missingDefTests,
+  refsOf,
+  type BranchCommit,
+} from './commit-rules.js';
+import { draftOnlyTask } from './revision.js';
 import { contextPath } from './context.js';
 import type { Task } from './model.js';
 import { without } from './plan-edit.js';
@@ -120,6 +127,37 @@ describe('điều kiện giao TSK (mục 5.3)', () => {
   });
 });
 
+describe('DEF-P4-047: quy ước commit và test ghi mã DEF là kiểm tra Chặn của việc nhận', () => {
+  it('commit sai quy ước, thiếu test ghi mã DEF nêu trong ERR-S5-06; ghi ngoài phạm vi tách riêng', () => {
+    const commit = { sha: 'a'.repeat(40), message: 'x', files: ['src/a.ts'] };
+    const convention = { sha: commit.sha, code: 'SYS-02' as const, reasons: ['thiếu Refs'], files: [] };
+    const scope = { ...convention, code: 'ERR-PRJ-05' as const };
+    expect(branchFailures({ commits: [commit], problems: [], missingDefTests: [] })).toEqual([]);
+    expect(
+      branchFailures({ commits: [commit], problems: [convention], missingDefTests: ['DEF-001'] }),
+    ).toEqual(['quy ước commit', 'test ghi mã DEF']);
+    expect(branchFailures({ commits: [commit], problems: [scope], missingDefTests: [] })).toEqual([
+      'phạm vi ghi',
+    ]);
+  });
+});
+
+describe('DEF-P4-010: TSK chỉ có trong bản sửa đổi chưa duyệt', () => {
+  it('giao việc trả ERR-S5-09 kèm nguyên nhân, không phải SYS-03', () => {
+    const base = data();
+    const draft = { batch: 'P1', number: 1, tasks: [{ ...(READY[0] as Task), code: 'TSK-914' }], removed: [] };
+    const withDraft: S5Data = { ...base, revisions: new Map([['P1', draft]]) };
+    expect(draftOnlyTask(withDraft, 'TSK-914')).toMatchObject({ draft: { number: 1 } });
+    expect(draftOnlyTask(withDraft, 'TSK-001')).toBeUndefined();
+    const r = assignProblem(withDraft, 'TSK-914');
+    expect(!r.ok && [r.error.code, r.error.params['reason']]).toEqual([
+      'ERR-S5-09',
+      'TSK nằm trong bản sửa đổi chưa duyệt',
+    ]);
+    expect(code(assignProblem(base, 'TSK-914'))).toBe('SYS-03');
+  });
+});
+
 const C = (message: string, files: string[] = ['src/a.ts']): BranchCommit => ({
   sha: 'abcdef0123456789abcdef0123456789abcdef01',
   message,
@@ -168,6 +206,11 @@ describe('quy ước commit (FR-S5-06, FR-S5-16)', () => {
     const commits = [C('TSK-003: sửa\n\nRefs: DEF-0001', ['src/a.ts', 'src/a.test.ts'])];
     expect(missingDefTests(d, commits, () => 'it("x", () => {})')).toEqual(['DEF-0001']);
     expect(missingDefTests(d, commits, () => '// DEF-0001\nit("x", () => {})')).toEqual([]);
+    // DEF-P4-006: tên test nối bằng dấu gạch dưới.
+    expect(missingDefTests(d, commits, () => 'it("kiem_tra_DEF-0001_tai_hien", () => {})')).toEqual(
+      [],
+    );
+    expect(missingDefTests(d, commits, () => 'it("DEF-00012", () => {})')).toEqual(['DEF-0001']);
     expect(missingDefTests(d, [C('x', ['src/a.ts'])], () => 'DEF-0001')).toEqual(['DEF-0001']);
   });
 });

@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { crNewLink } from '../../lib/cr-link.js';
 import { renderScreen, SESSION, type Call, type Handlers } from '../../test/render.js';
 import { A11y, a11yCounts, isSevere, sortViolations, type A11yViolation } from './A11y.js';
 import {
@@ -449,7 +450,13 @@ describe('SCR-50 Prototype và nhận xét', () => {
     const form = await screen.findByTestId('resolve-1');
     fireEvent.click(within(form).getByLabelText('Chuyển thành CR'));
     expect(within(form).getByRole('link', { name: 'Tạo CR' }).getAttribute('href')).toBe(
-      '/p/SDLC-STUDIO/cr/new?code=SCR-11',
+      // DEF-P4-021, DEF-P4-022: kèm nội dung nhận xét và số nhận xét.
+      crNewLink('SDLC-STUDIO', {
+        codes: ['SCR-11'],
+        title: 'Nhận xét thiết kế của SCR-11',
+        description: COMMENTS[0]?.content ?? '',
+        fromComment: 1,
+      }),
     );
     fireEvent.change(within(form).getByLabelText(/Mã CR/), { target: { value: 'cr-0009' } });
     fireEvent.click(within(form).getByRole('button', { name: 'Áp dụng' }));

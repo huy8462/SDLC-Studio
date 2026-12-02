@@ -4,7 +4,17 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import type { Cr, ImpactLine } from '../api/endpoints.js';
 import { renderScreen, SESSION, type Handlers } from '../test/render.js';
-import { addLine, crSteps, CrDetail, impactGates, removeLine, restoreLine } from './CrDetail.js';
+import { crNewLink, crPrefillOf, openItemCodes } from '../lib/cr-link.js';
+import {
+  addLine,
+  canDecideCr,
+  crSourceGates,
+  crSteps,
+  CrDetail,
+  impactGates,
+  removeLine,
+  restoreLine,
+} from './CrDetail.js';
 import { CrList } from './CrList.js';
 
 afterEach(cleanup);
@@ -64,7 +74,21 @@ const USERS = {
       { id: 'minh-an', displayName: 'Minh An', uiLanguage: 'vi' },
       { id: 'huy', displayName: 'Huy', uiLanguage: 'vi' },
     ],
-    roles: [],
+    roles: [
+      { userId: 'minh-an', permissions: ['author', 'signer'], signRoles: ['Trưởng nhóm BA'] },
+    ],
+  },
+};
+const PROJECT = {
+  status: 200,
+  body: {
+    code: 'SDLC-STUDIO',
+    name: 'SDLC Studio',
+    currentPhase: 1,
+    gates: [
+      { gate: 2, signRoles: ['Trưởng nhóm BA'] },
+      { gate: 3, signRoles: ['Kiến trúc sư'] },
+    ],
   },
 };
 
@@ -78,6 +102,7 @@ function open(path: string, route: string, handlers: Handlers, lang: 'vi' | 'en'
       [`GET ${BASE}/gates`]: GATES,
       [`GET ${BASE}/documents`]: DOCS,
       [`GET ${BASE}/users`]: USERS,
+      [`GET ${BASE}`]: PROJECT,
       ...handlers,
     },
   });
@@ -196,12 +221,17 @@ describe('SCR-16 tạo CR (TSK-072)', () => {
     );
     expect(document.querySelectorAll('tr[data-gate]')).toHaveLength(1);
     const create = screen.getAllByRole('button', { name: 'Tạo CR' }).at(-1) as HTMLButtonElement;
-    expect(create.disabled).toBe(true);
+    // DEF-P4-023: thiếu dữ liệu thì nút vẫn bấm được, báo lỗi tại trường, không gọi máy chủ.
+    expect(screen.getByTestId('create-why')).toBeTruthy();
+    fireEvent.click(create);
+    expect(screen.getByText('Tiêu đề cần từ 1 đến 150 ký tự.')).toBeTruthy();
+    expect(screen.getByText('Mô tả thay đổi cần từ 10 đến 5.000 ký tự.')).toBeTruthy();
+    expect(r.server.calls.some((c) => c.method === 'POST' && c.path === `${BASE}/crs`)).toBe(false);
     fireEvent.change(screen.getByLabelText(/Tiêu đề/), { target: { value: 'Đổi quy tắc' } });
     fireEvent.change(screen.getByLabelText(/Mô tả thay đổi/), {
       target: { value: 'Mã dự án cho phép chữ thường.' },
     });
-    expect(create.disabled).toBe(false);
+    expect(screen.queryByTestId('create-why')).toBeNull();
     fireEvent.click(create);
     await waitFor(() =>
       expect(screen.getByTestId('location').textContent).toBe('/p/SDLC-STUDIO/cr/CR-01'),
@@ -267,7 +297,10 @@ describe('SCR-16 chi tiết CR (TSK-072)', () => {
     );
     const reject = screen.getByRole('button', { name: 'Từ chối' }) as HTMLButtonElement;
     fireEvent.change(screen.getByLabelText(/Lý do từ chối/), { target: { value: 'ngắn' } });
-    expect(reject.disabled).toBe(true);
+    // DEF-P4-023: lý do ngắn báo tại trường, không gọi rejectCr.
+    fireEvent.click(reject);
+    expect(screen.getByText('Lý do từ chối cần từ 10 đến 2.000 ký tự.')).toBeTruthy();
+    expect(r.server.calls.some((c) => c.path.endsWith('/CR-01/reject'))).toBe(false);
     fireEvent.click(screen.getByRole('button', { name: 'Duyệt' }));
     await waitFor(() =>
       expect(r.server.calls.some((c) => c.path.endsWith('/CR-01/approve'))).toBe(true),
@@ -299,5 +332,102 @@ describe('SCR-16 chi tiết CR (TSK-072)', () => {
     expect(screen.getByText('Rejected by')).toBeTruthy();
     expect(screen.getByText('Trái quy tắc ký của cổng')).toBeTruthy();
     expect(screen.getByTestId('cr-steps').textContent).toContain('Rejected');
+  });
+});
+
+describe('SCR-16 sửa lỗi SIT Pha 4', () => {
+  it('DEF-P4-013: người chỉ có quyền soạn thấy Duyệt, Từ chối bị khóa kèm lý do', async () => {
+    open('/p/SDLC-STUDIO/cr/CR-01', '/p/:projectId/cr/:crCode', {
+      [`GET ${BASE}/crs/CR-01`]: { status: 200, body: CR_NEW },
+      [`GET ${BASE}/users`]: {
+        status: 200,
+        body: {
+          ...USERS.body,
+          roles: [{ userId: 'minh-an', permissions: ['author'], signRoles: [] }],
+        },
+      },
+    });
+    await ready();
+    await waitFor(() => expect(screen.getByTestId('cr-no-right')).toBeTruthy());
+    expect(screen.getByTestId('cr-no-right').textContent).toContain('cổng 2');
+    const approve = screen.getByRole('button', { name: 'Duyệt' }) as HTMLButtonElement;
+    expect(approve.disabled).toBe(true);
+    expect(approve.getAttribute('aria-describedby')).toBe('cr-no-right');
+    expect((screen.getByRole('button', { name: 'Từ chối' }) as HTMLButtonElement).disabled).toBe(
+      true,
+    );
+    expect(
+      canDecideCr(
+        { permissions: ['signer'], signRoles: ['Kiến trúc sư'] },
+        PROJECT.body.gates,
+        [2],
+      ),
+    ).toBe(false);
+    expect(
+      canDecideCr(
+        { permissions: ['signer'], signRoles: ['Kiến trúc sư'] },
+        PROJECT.body.gates,
+        [3],
+      ),
+    ).toBe(true);
+    expect(crSourceGates(CR_NEW)).toEqual([2]);
+  });
+
+  it('DEF-P4-023: thêm dòng tác động không lý do báo ERR-CHG-02 tại trường lý do', async () => {
+    open('/p/SDLC-STUDIO/cr/CR-01', '/p/:projectId/cr/:crCode', {
+      [`GET ${BASE}/crs/CR-01`]: { status: 200, body: CR_NEW },
+    });
+    await ready();
+    await waitFor(() =>
+      expect(screen.getByRole('combobox', { name: 'Tài liệu cần thêm' })).toBeTruthy(),
+    );
+    const add = screen.getByRole('button', { name: 'Thêm dòng' }) as HTMLButtonElement;
+    expect(add.disabled).toBe(false);
+    fireEvent.click(add);
+    expect(screen.getByText('Cần nhập lý do (ERR-CHG-02)')).toBeTruthy();
+    expect(document.querySelector('tr[data-source="manual_add"]')).toBeNull();
+  });
+
+  it('DEF-P4-021, DEF-P4-022: điền sẵn mã, tiêu đề, mô tả từ tham số; tạo CR từ nhận xét chuyển nhận xét sang Chuyển thành CR', async () => {
+    const link = crNewLink('SDLC-STUDIO', {
+      codes: ['FR-PRJ-01', 'API-PRJ-01'],
+      title: 'Nhận xét SCR-11',
+      description: 'Cần thêm trường ngày hiệu lực',
+      fromComment: 7,
+    });
+    expect(crPrefillOf(new URLSearchParams(link.split('?')[1]))).toEqual({
+      codes: ['FR-PRJ-01', 'API-PRJ-01'],
+      title: 'Nhận xét SCR-11',
+      description: 'Cần thêm trường ngày hiệu lực',
+      fromComment: 7,
+    });
+    const r = open(link, '/p/:projectId/cr/new', {
+      [`POST ${BASE}/crs/impact-preview`]: { status: 200, body: { impact: SYSTEM } },
+      [`POST ${BASE}/crs`]: { status: 201, body: CR_NEW },
+      [`PUT ${BASE}/s4/comments/7`]: { status: 200, body: {} },
+    });
+    await waitFor(() => expect(document.querySelectorAll('tr[data-line]')).toHaveLength(2));
+    expect(r.server.calls.find((c) => c.path.endsWith('/impact-preview'))?.body).toEqual({
+      changedCodes: ['FR-PRJ-01', 'API-PRJ-01'],
+    });
+    expect((screen.getByLabelText(/Tiêu đề/) as HTMLInputElement).value).toBe('Nhận xét SCR-11');
+    expect(screen.getByTestId('from-comment')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText(/Mô tả thay đổi/), {
+      target: { value: 'Cần thêm trường ngày hiệu lực cho SCR-11' },
+    });
+    fireEvent.click(screen.getAllByRole('button', { name: 'Tạo CR' }).at(-1) as HTMLElement);
+    await waitFor(() =>
+      expect(screen.getByTestId('location').textContent).toBe('/p/SDLC-STUDIO/cr/CR-01'),
+    );
+    expect(r.server.calls.find((c) => c.method === 'PUT')).toMatchObject({
+      path: `${BASE}/s4/comments/7`,
+      body: { status: 'to_cr', crCode: 'CR-01' },
+    });
+    expect(
+      openItemCodes(
+        '| BRQ-02 | Hạn mức (chờ xác nhận, Open item 2) theo BO-01 |\nBRQ-12 Open item 12',
+        2,
+      ),
+    ).toEqual(['BRQ-02', 'BO-01']);
   });
 });

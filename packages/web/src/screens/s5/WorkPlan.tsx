@@ -32,6 +32,7 @@ import {
 import { AppShell, PageHeader, Screen } from '../../components/AppShell.js';
 import { EmptyState, ErrorAlert, LoadingBlock } from '../../components/DataState.js';
 import { Badge, type Tone } from '../../components/StatusBadge.js';
+import { formatPercent } from '../../lib/format.js';
 import { lockProps } from '../s4/Prototype.js';
 import { Codes } from './Codes.js';
 import { PlanRevision } from './PlanRevision.js';
@@ -634,7 +635,7 @@ function CoverageCard({
   readonly view: WorkPlanView;
   readonly canEdit: boolean;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { plan } = view;
   const save = useSaveWorkPlan(projectId, plan.batch);
   const missing = view.coverage.filter((r) => coverageState(r) === 'missing');
@@ -648,7 +649,7 @@ function CoverageCard({
       title={t('s5.plan.coverage')}
       badge={
         <Badge tone={missing.length > 0 ? 'red' : 'green'}>
-          {t('s5.plan.coveragePercent', { n: view.coveragePercent.toFixed(1) })}
+          {t('s5.plan.coveragePercent', { n: formatPercent(view.coveragePercent, i18n.language) })}
         </Badge>
       }
     >

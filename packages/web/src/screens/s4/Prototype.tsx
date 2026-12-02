@@ -36,6 +36,7 @@ import { useApi, useProject, useSession, useUsers } from '../../api/endpoints.js
 import { AppShell, PageHeader, S4_PATHS, Screen } from '../../components/AppShell.js';
 import { EmptyState, ErrorAlert, LoadingBlock } from '../../components/DataState.js';
 import { Badge, type Tone } from '../../components/StatusBadge.js';
+import { crNewLink } from '../../lib/cr-link.js';
 import { CodeLink } from '../s2/SrsData.js';
 import './s4b.css';
 
@@ -543,7 +544,15 @@ function ResolveForm({
               {t('s4b.proto.choice.to_cr')}
             </Button>
           ) : (
-            <Link className="btn" to={`/p/${enc(projectId)}/cr/new?code=${enc(comment.scr)}`}>
+            <Link
+              className="btn"
+              to={crNewLink(projectId, {
+                codes: [comment.scr],
+                title: t('s4b.proto.crTitle', { scr: comment.scr }),
+                description: comment.content,
+                fromComment: comment.id,
+              })}
+            >
               {t('s4b.proto.createCr')}
             </Link>
           )

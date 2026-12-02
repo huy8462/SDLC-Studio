@@ -8,7 +8,7 @@ import type { ConnectionDeps, ModelPrice, SaveConnectionInput } from '@sdlc-stud
 import { getConnection } from '@sdlc-studio/core/claude';
 import { err, ok, type Result } from '@sdlc-studio/core/kernel';
 import {
-  installActor,
+  installActorOf,
   saveInstallConnection,
   testInstallConnection,
   type Actor,
@@ -25,9 +25,13 @@ async function connectionDeps(call: Pick<Call, 'deps'>): Promise<ConnectionDeps>
   return { paths: deps.paths, clock: deps.clock, ...overrides, secretStore };
 }
 
-function actorOf(call: Pick<Call, 'config'>): Result<Actor> {
+/**
+ * Người thực hiện: người dùng cục bộ với quyền cấp bản cài đặt (hợp quyền ở các dự án; DEF-P4-011),
+ * nên người chỉ giữ Người soạn không đổi được kết nối (ERR-PRJ-05).
+ */
+async function actorOf(call: Pick<Call, 'config' | 'ctx'>): Promise<Result<Actor>> {
   const user = localUser(call);
-  return user.ok ? ok(installActor(user.value)) : user;
+  return user.ok ? installActorOf(call.ctx, user.value) : user;
 }
 
 function priceList(value: unknown): ModelPrice[] | undefined {
@@ -42,7 +46,7 @@ function priceList(value: unknown): ModelPrice[] | undefined {
 export const connectionRoutes: RouteTable = {
   /** Cấu hình kết nối, không có khóa. Chưa cấu hình: SYS-03. */
   getConnection: async (call) => {
-    const actor = actorOf(call);
+    const actor = await actorOf(call);
     if (!actor.ok) return actor;
     const connection = await getConnection(call.deps.paths);
     if (!connection.ok) return connection;
@@ -52,7 +56,7 @@ export const connectionRoutes: RouteTable = {
 
   /** Lưu cách kết nối, danh sách mô hình, bảng đơn giá; kiểm tra kết nối khi lưu (UC-7.1). */
   saveConnection: async (call) => {
-    const actor = actorOf(call);
+    const actor = await actorOf(call);
     if (!actor.ok) return actor;
     const { body } = call;
     const prices = priceList(body['prices']);
@@ -69,7 +73,7 @@ export const connectionRoutes: RouteTable = {
 
   /** Kiểm tra kết nối đã lưu bằng một phiên tối thiểu; ghi `lastTest`. */
   testConnection: async (call) => {
-    const actor = actorOf(call);
+    const actor = await actorOf(call);
     if (!actor.ok) return actor;
     const result = await testInstallConnection(await connectionDeps(call), actor.value);
     return result.ok ? ok({ body: result.value }) : result;

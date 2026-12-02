@@ -441,7 +441,7 @@ describe('12 CHK-S3 của cổng 3 (TSK-092)', () => {
     expect(msg).toMatch(/^Cấu hình bộ sinh sai \(\.sdlc\/project\/generator\.yaml \/errorCmp\)/);
   });
 
-  it('CHK-S3-03: đặc tả không đọc được là ERR-S3-03; integrations.yaml thiếu nhãn trường', async () => {
+  it('DEF-P4-045: CHK-S3-03: đặc tả không đọc được là ERR-S3-03 kèm dòng; integrations.yaml thiếu nhãn trường', async () => {
     const content = files();
     content[DDD_FILES.openapi] = 'openapi: [3.1.0';
     content[API_SPEC_FILES.integrations] = (content[API_SPEC_FILES.integrations] ?? '').replace(
@@ -452,8 +452,10 @@ describe('12 CHK-S3 của cổng 3 (TSK-092)', () => {
     // Tệp không đọc được chỉ là một vi phạm (không thêm dòng lệch đầu ra của bộ sinh).
     expect(out?.violations.map((v) => [v.code ?? '', v.message.split(':')[0]])).toEqual([
       ['API-01', 'integrations.yaml, contracts.0.operations.0.output.properties.result'],
-      ['ERR-S3-03', 'docs/DDD/api/openapi.yaml không đọc được (ERR-S3-03)'],
+      ['ERR-S3-03', 'docs/DDD/api/openapi.yaml không đọc được (ERR-S3-03), dòng 1'],
     ]);
+    // DEF-P4-045: vi phạm kèm số dòng của lỗi đọc.
+    expect(out?.violations.find((v) => v.code === 'ERR-S3-03')?.line).toBe(1);
   });
 
   it('CHK-S3-03: dữ liệu nguồn của bộ sinh sai; chưa có dữ liệu nguồn', async () => {

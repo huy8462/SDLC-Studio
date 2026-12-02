@@ -16,6 +16,7 @@ import { useRecomputeExamples, useVagueWords, type ExampleResult } from '../../a
 import { AppShell, PageHeader, Screen } from '../../components/AppShell.js';
 import { ErrorAlert, LoadingBlock } from '../../components/DataState.js';
 import { Badge, type Tone } from '../../components/StatusBadge.js';
+import { formatNumberString } from '../../lib/format.js';
 import { CodeLink, docLink, useSrsViews } from './SrsData.js';
 
 export type ExampleOutcome = 'match' | 'mismatch' | 'incomplete';
@@ -55,7 +56,7 @@ export function sentenceOf(line: string, word: string): string {
 }
 
 export function Quality() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { projectId = '' } = useParams();
   const session = useSession();
   const vague = useVagueWords(projectId);
@@ -221,16 +222,32 @@ export function Quality() {
                               </td>
                               <td>{exampleText(r)}</td>
                               <td>{r.example?.result}</td>
-                              <td>{r.computed}</td>
+                              <td>
+                                {r.computed === undefined
+                                  ? null
+                                  : formatNumberString(r.computed, i18n.language)}
+                              </td>
                               <td>
                                 <Badge tone={OUTCOME_TONE[o]}>{t(`s2.quality.outcome.${o}`)}</Badge>
                                 {o === 'incomplete' && r.missing?.length ? (
                                   <span className="dim">
                                     {' '}
-                                    {t('s2.quality.missing', { parts: r.missing.join(', ') })}
+                                    {/* Câu ERR-S2-02 kèm phần thiếu đã dịch, không lộ tên trường (DEF-P4-038). */}
+                                    {t('s2.quality.missing', {
+                                      parts: r.missing
+                                        .map((k) =>
+                                          t(`s2.quality.missingParts.${k}`, { defaultValue: k }),
+                                        )
+                                        .join(', '),
+                                    })}
                                   </span>
                                 ) : o === 'incomplete' && r.problem ? (
-                                  <span className="dim"> {r.problem}</span>
+                                  <span className="dim">
+                                    {' '}
+                                    {/^ERR-/.test(r.problem)
+                                      ? `${t(`errors.${r.problem}.message`, { defaultValue: r.problem })} (${r.problem})`
+                                      : r.problem}
+                                  </span>
                                 ) : null}
                               </td>
                             </tr>

@@ -17,7 +17,7 @@ import { err, ok, type Result } from '@sdlc-studio/core/kernel';
 import { authorize, type Actor, type OpenedProject } from '@sdlc-studio/core/project';
 
 import { branchHead, failingChecks } from './checks-run.js';
-import { branchCommits, refsOf } from './commit-rules.js';
+import { branchCommits, branchFailures, checkBranch, refsOf } from './commit-rules.js';
 import type { Task } from './model.js';
 import { developerSignRoles, writeS5, type Ctx } from './plan-io.js';
 import { formatTask, readS5Data, taskPath } from './store.js';
@@ -78,7 +78,10 @@ export async function acceptTask(
   const branch = task.branch ?? taskBranch(code);
   const tip = await branchHead(opened.repo, branch);
   if (!tip.ok) return tip;
-  const failing = failingChecks(data, code, tip.value);
+  // DEF-P4-047: cùng các kiểm tra Chặn của tệp cấu hình, xét "quy ước commit" và "test ghi mã DEF".
+  const rules = await checkBranch(opened.repo, head, task, branch);
+  if (!rules.ok) return rules;
+  const failing = [...failingChecks(data, code, tip.value), ...branchFailures(rules.value)];
   if (failing.length > 0) return err('ERR-S5-06', { tsk: code, checkTypes: failing.join(', ') });
   const commits = await branchCommits(opened.repo, head, branch);
   if (!commits.ok) return commits;

@@ -373,7 +373,7 @@ export const FIXTURES_S46 = {
   // + đợt chạy SIT-001 trên build-mau-101.
   's6-chay-101': run101,
   // TC ví dụ số ghi B = 42 (TC-S6-005).
-  's6-vi-du-sai': (repo, ctx) =>
+  's6-vi-du-sai': (repo) =>
     fs.edit(repo, TC_MAU, (t) => t.replace('A = 39, B = 41', 'A = 39, B = 42')),
   // Tệp dữ liệu kiểm thử sửa tay: thư điện tử tên miền thật, bỏ sample: true (TC-S6-008).
   's6-du-lieu-sai': (repo, ctx) =>
@@ -489,7 +489,7 @@ export const FIXTURES_S46 = {
       mandatoryTcs(repo).map((tc) => [tc, 'pass']),
     ),
   // Bộ TC chưa duyệt (TC-S6-072).
-  's6-tc-chua-duyet': (repo, ctx) => fs.rm(repo, '.sdlc/stages/S6/tc-approval.yaml'),
+  's6-tc-chua-duyet': (repo) => fs.rm(repo, '.sdlc/stages/S6/tc-approval.yaml'),
 };
 
 // ------------------------------------------------------------------ Môi trường và kịch bản của đợt SIT

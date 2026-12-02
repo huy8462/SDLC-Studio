@@ -37,8 +37,10 @@ import {
   BUILD_PATTERN,
   DECISION_REASON,
   DEF_CODE,
+  DEFECT_REPRO,
   DEFECT_SOURCES,
   DEFECT_STATUSES,
+  DEFECT_TITLE,
   SEVERITIES,
   type Defect,
   type DefectSource,
@@ -52,6 +54,7 @@ import { tcOutcome } from './outcome.js';
 import type { TcPriority, TestCase } from './rules.js';
 import { testCasesAt, testLeadSignRoles } from './routes.js';
 import { executionOpen, startTestRun, type SitDeps } from './sit.js';
+import { businessSignRoles } from './uat.js';
 
 type Ctx = Pick<ProjectContext, 'paths' | 'clock' | 'commitOptions'>;
 
@@ -179,6 +182,7 @@ export function decisionReasonOf(raw: unknown): Result<string> {
 }
 
 export interface CreateDefectInput {
+  readonly title?: unknown;
   readonly tc?: unknown;
   readonly uatStep?: unknown;
   readonly requirement?: unknown;
@@ -217,12 +221,22 @@ export async function createDefect(
   input: CreateDefectInput,
   trace: TraceOptions = {},
 ): Promise<Result<Defect>> {
-  const allowed = authorize(actor, 'document.edit');
+  // DEF-P4-014 (FR-S6-14): DEF nguồn UAT ghi được bởi người giữ vai trò ký Người dùng nghiệp vụ của
+  // cổng 6 (người ghi kết quả UAT ở SCR-63), ngoài người soạn.
+  const editor = authorize(actor, 'document.edit');
+  const allowed =
+    editor.ok || input.source !== 'uat'
+      ? editor
+      : authorize(actor, 'gate.approve', { signRoles: businessSignRoles(opened.project.value) });
   if (!allowed.ok) return allowed;
   const build = optionalText(input.build);
   if (build === undefined || !BUILD.test(build)) return err('SYS-02', { field: 'build' });
+  // DEF-P4-016: tiêu đề 5 đến 150 ký tự, bước tái hiện 10 đến 5.000 ký tự (SRS-06 mục 7.2).
+  const title = typeof input.title === 'string' ? input.title.trim() : '';
+  if (title.length < DEFECT_TITLE.min || title.length > DEFECT_TITLE.max)
+    return err('SYS-02', { field: 'title' });
   const reproSteps = typeof input.reproSteps === 'string' ? input.reproSteps.trim() : '';
-  if (reproSteps.length < 1 || reproSteps.length > 10_000)
+  if (reproSteps.length < DEFECT_REPRO.min || reproSteps.length > DEFECT_REPRO.max)
     return err('SYS-02', { field: 'reproSteps' });
   const source = input.source;
   if (!DEFECT_SOURCES.includes(source as DefectSource)) return err('SYS-02', { field: 'source' });
@@ -281,6 +295,7 @@ export async function createDefect(
     const at = timestamp(ctx.clock);
     const defect: Defect = {
       code,
+      title,
       ...(tc === undefined ? {} : { tc }),
       ...(uatStep === undefined ? {} : { uatStep }),
       ...(!outOfScope && requirement !== undefined ? { requirement } : {}),

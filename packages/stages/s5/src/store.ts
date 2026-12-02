@@ -19,7 +19,7 @@ import {
   FIELDS,
   validateCheckResult,
   validateRevisionDraft,
-  validateTask,
+  readTask,
   validateWorkPlan,
   type RevisionDraft,
   type Task,
@@ -93,7 +93,7 @@ export function s5DataFrom(texts: ReadonlyMap<string, string>): Result<S5Data> {
         return err('ERR-TRC-01', { file: path, path: '/batch', reason: `đợt phải là ${plan[1]}` });
       plans.set(p.value.batch, p.value);
     } else if (task) {
-      const t = validateTask(value.value, path);
+      const t = readTask(value.value, path);
       if (!t.ok) return t;
       if (t.value.code !== task[1])
         return err('ERR-TRC-01', { file: path, path: '/code', reason: `mã phải là ${task[1]}` });

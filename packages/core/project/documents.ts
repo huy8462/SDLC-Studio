@@ -318,6 +318,25 @@ export async function checkProjectTrace(
   );
 }
 
+/**
+ * Kết quả kiểm tra truy vết để xem (`getTraceReport`; DEF-P4-012): cùng báo cáo như `checkTrace`
+ * nhưng chỉ cần quyền đọc, để SCR-07 hiện số vi phạm cho mọi quyền.
+ */
+export async function getProjectTraceReport(
+  ctx: Pick<ProjectContext, 'paths'>,
+  opened: OpenedProject,
+  actor: Actor,
+  trace: TraceOptions,
+  commit?: string,
+): Promise<Result<TraceReport>> {
+  const allowed = authorize(actor, 'project.read');
+  if (!allowed.ok) return allowed;
+  return checkTrace(
+    { repo: opened.repo, commit: commit ?? 'HEAD' },
+    { ...trace, ...projectCache(ctx, opened) },
+  );
+}
+
 /** Các phiên bản của tài liệu ở ngôn ngữ nguồn của dự án (`listVersions`). Cần quyền đọc. */
 export async function listDocumentVersions(
   ctx: Pick<ProjectContext, 'paths'>,

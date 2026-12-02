@@ -550,15 +550,19 @@ export function assignmentDrift(snap: GateSnapshot, rules: AssignmentRules): Ass
 const specProblem = (file: string, p: ApiProblem) =>
   v(undefined, undefined, `${file}, ${p.pointer || '/'}: [${p.rule}] ${p.message}`, p.code);
 
-const unreadable = (file: string, r: Result<unknown>) =>
-  r.ok
-    ? undefined
-    : v(
-        undefined,
-        undefined,
-        `${file} không đọc được (ERR-S3-03): ${String(r.error.params['reason'] ?? r.error.code)}`,
-        'ERR-S3-03',
-      );
+/** Tệp đặc tả không đọc được: ERR-S3-03 kèm dòng của lỗi đọc khi bộ đọc YAML có (DEF-P4-045). */
+const unreadable = (file: string, r: Result<unknown>) => {
+  if (r.ok) return undefined;
+  const n = Number(r.error.params['line']);
+  const line = Number.isInteger(n) && n > 0 ? n : undefined;
+  const at = line === undefined ? '' : `, dòng ${line}`;
+  return v(
+    undefined,
+    line,
+    `${file} không đọc được (ERR-S3-03)${at}: ${String(r.error.params['reason'] ?? r.error.code)}`,
+    'ERR-S3-03',
+  );
+};
 
 /**
  * CHK-S3-03: bộ quy tắc ở mục 6.4 của DDD tổng quan trên `openapi.yaml` và `integrations.yaml`

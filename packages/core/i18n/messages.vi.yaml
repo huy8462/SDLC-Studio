@@ -45,7 +45,23 @@ ERR-S4-02: Cần nhập nội dung nhận xét
 ERR-S4-03: Cần nhập lý do không sửa
 ERR-S4-04: Không mở được màn hình
 ERR-S4-05: Một số thay đổi ngoài phạm vi đã bị loại
+ERR-S5-01: Kế hoạch công việc chưa được duyệt
+ERR-S5-02: Còn công việc phụ thuộc chưa xong
+ERR-S5-03: Cần nhập lý do trả lại
+ERR-S5-04: Không gộp được do xung đột
 ERR-S5-05: Kiểm tra không chạy được
+ERR-S5-06: Còn kiểm tra chưa đạt
+ERR-S5-07: Kế hoạch chưa hợp lệ
+ERR-S5-08: Kế hoạch chưa đủ chi tiết
+ERR-S5-09: Công việc cần được rà lại trước khi giao
+ERR-S5-10: Không mở hoặc không lưu được bản sửa đổi
+ERR-S6-01: Cần chọn bản build và môi trường
+ERR-S6-02: Còn lỗi mức Nghiêm trọng hoặc Cao chưa đóng
+ERR-S6-03: Cần nhập lý do và người quyết định
+ERR-S6-04: Chưa có kết quả kiểm thử lại đạt
+ERR-S6-05: Cần ghi mã yêu cầu hoặc tạo CR
+ERR-S6-06: Cần nhập nhận xét cho bước không đạt
+ERR-S6-07: Không kết nối được môi trường kiểm thử
 ERR-TRC-01: Không đọc được tệp nguồn
 ERR-AIC-01: Chưa cấu hình kết nối Claude
 ERR-AIC-02: Không xác thực được với Claude

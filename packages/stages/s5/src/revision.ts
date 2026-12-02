@@ -131,6 +131,22 @@ export const pendingTasks = (draft: RevisionDraft): string[] =>
     (a, b) => numberOf(a) - numberOf(b),
   );
 
+/**
+ * TSK mới chỉ có trong bản sửa đổi chưa duyệt (chưa có tệp TSK trên nhánh chính); không có thì
+ * `undefined` (DEF-P4-010). Hàm thuần.
+ */
+export function draftOnlyTask(
+  data: Pick<S5Data, 'tasks' | 'revisions'>,
+  code: string,
+): { task: Task; draft: RevisionDraft } | undefined {
+  if (data.tasks.has(code)) return undefined;
+  for (const draft of data.revisions.values()) {
+    const task = draft.tasks.find((t) => t.code === code);
+    if (task !== undefined) return { task, draft };
+  }
+  return undefined;
+}
+
 const STEPS_ONLY: readonly TaskStatus[] = ['in_progress', 'awaiting_accept'];
 const FROZEN: readonly TaskStatus[] = ['accepted', 'not_applicable'];
 

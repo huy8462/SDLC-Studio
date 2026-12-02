@@ -71,7 +71,7 @@ describe('ký duyệt và trả lại (TSK-046)', () => {
   });
   afterEach(() => t.dispose());
 
-  it('thiếu vai trò ký thì cổng chưa Đã ký; đủ thì Đã ký; ký lại cùng vai trò trả hồ sơ cũ (BR-COR-26)', async () => {
+  it('thiếu vai trò ký thì cổng chưa Đã ký; đủ thì Đã ký; ký lại cùng vai trò trả hồ sơ cũ (BR-COR-26); DEF-P4-027: commit gate.bump không tính người nộp là người soạn', async () => {
     const seq = await submitted();
     expect(await status()).toBe('awaiting_sign');
     const sign = (a: Actor, signRole: string, note?: string) =>
@@ -107,7 +107,8 @@ describe('ký duyệt và trả lại (TSK-046)', () => {
       signer: 'an',
       signRole: BUSINESS,
       signedAt: '2026-11-30T05:00:00Z',
-      documents: [{ docId: 'SRS-01', version: '0.2' }],
+      // DEF-P4-027: nộp lần đầu đã tăng 0.2 lên 0.3.
+      documents: [{ docId: 'SRS-01', version: '0.3', previousVersion: '0.2' }],
       authorIsSigner: false,
       note: 'Đồng ý',
     });
@@ -216,8 +217,8 @@ describe('ký duyệt và trả lại (TSK-046)', () => {
     expect(valid.ok && valid.value.map((x) => x.validity)).toEqual(['valid', 'valid']);
     const body = 'Sửa sau khi ký (chờ xác nhận, Open item 1).';
     await t.write({
-      'docs/SRS/srs-01.vi.md': srs({ body }),
-      'docs/SRS/srs-01.en.md': srs({ language: 'en', body }),
+      'docs/SRS/srs-01.vi.md': srs({ body, version: '0.3' }),
+      'docs/SRS/srs-01.en.md': srs({ language: 'en', body, version: '0.3' }),
     });
     const invalid = await listSignoffs(t.repo, PROJECT, 2);
     expect(invalid.ok && invalid.value.map((x) => x.validity)).toEqual(['invalid', 'invalid']);
@@ -233,7 +234,7 @@ describe('ký duyệt và trả lại (TSK-046)', () => {
       [1, 'superseded'],
     ]);
     expect(history.value[0]?.documents).toEqual([
-      { docId: 'SRS-01', version: '0.3', previousVersion: '0.2' },
+      { docId: 'SRS-01', version: '0.4', previousVersion: '0.3' },
     ]);
     expect(await listSignoffs(t.repo, PROJECT, 9)).toMatchObject({
       ok: false,
