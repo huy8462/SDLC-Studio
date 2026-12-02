@@ -1,0 +1,60 @@
+# Dự án SDLC Studio (thực thể Project, mục 3.2 của DDD-00). Hệ thống ghi tệp này.
+schemaVersion: 1
+code: SDLC-STUDIO
+name: SDLC Studio
+description: "Dự án mẫu: chính SDLC Studio (test Windows Pha 3)"
+riskLevel: high
+domainPack: default
+domainPackVersion: "0.1"
+sourceLanguage: vi
+mainBranch: claude/project-thread-h5deot
+currentPhase: 3
+createdAt: 2026-12-02T00:18:22Z
+gates:
+- gate: 1
+  required: true
+  signRoles:
+  - Chủ sản phẩm
+- gate: 2
+  required: true
+  signRoles:
+  - Đơn vị nghiệp vụ
+  - Trưởng nhóm BA
+- gate: 3
+  required: true
+  signRoles:
+  - Kiến trúc sư trưởng
+- gate: 4
+  required: true
+  signRoles:
+  - Đơn vị nghiệp vụ
+  - Trưởng thiết kế
+- gate: 5
+  required: true
+  signRoles:
+  - Trưởng nhóm kỹ thuật
+- gate: 6
+  required: true
+  signRoles:
+  - Trưởng nhóm kiểm thử
+  - Đơn vị nghiệp vụ
+- gate: 7
+  required: true
+  signRoles:
+  - Vận hành
+  - An toàn thông tin
+- gate: 8
+  required: true
+  signRoles:
+  - Vận hành
+  - Đơn vị nghiệp vụ
+agentModels: []
+params:
+  maxDataAgeDays: 90
+  viewports:
+  - name: may-tinh
+    width: 1440
+    height: 900
+  - name: dien-thoai
+    width: 390
+    height: 844

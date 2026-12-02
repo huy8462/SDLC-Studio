@@ -1,0 +1,148 @@
+gate: 3
+seq: 1
+commit: bcab3ac7a1c7934b3e8340da47e9dc12fce6d7ba
+submittedBy: huy
+submittedAt: 2026-12-02T00:36:20Z
+documents:
+- docId: DDD-00
+  version: "0.10"
+- docId: DDD-01
+  version: "0.3"
+- docId: DDD-02
+  version: "0.4"
+- docId: DDD-03
+  version: "0.1"
+- docId: DDD-04
+  version: "0.3"
+- docId: DDD-05
+  version: "0.2"
+- docId: DDD-06
+  version: "0.1"
+- docId: DDD-07
+  version: "0.1"
+- docId: DDD-08
+  version: "0.2"
+- docId: DDD-SDLC-STUDIO
+  version: "0.8"
+- docId: TSD-ADR
+  version: "0.6"
+- docId: TSD-GAN-YEU-CAU
+  version: "0.4"
+- docId: TSD-SDLC-STUDIO
+  version: "0.8"
+result: fail
+checks:
+- check: CHK-COR-01
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-02
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-03
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-04
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-05
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-06
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-07
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-08
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-09
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-COR-10
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-COR-11
+  kind: stat
+  outcome: stat
+  value: "5"
+  violations: []
+- check: CHK-S3-01
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S3-02
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S3-03
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S3-04
+  kind: block
+  outcome: fail
+  violations:
+  - kind: rule
+    docId: SRS-SDLC-STUDIO
+    line: 406
+    code: API-08
+    message: 'API-08: thiếu trường "lý do trả lại của lần trước nếu có" của SRS trong DDD'
+    check: CHK-S3-04
+  - kind: rule
+    docId: SRS-SDLC-STUDIO
+    line: 407
+    code: API-09
+    message: 'API-09: thiếu trường "danh sách phát hiện (mức, vị trí, mô tả) khi đọc theo tệp báo cáo" của SRS trong DDD'
+    check: CHK-S3-04
+  - kind: rule
+    docId: SRS-SDLC-STUDIO
+    line: 408
+    code: API-10
+    message: 'API-10: thiếu trường "thân yêu cầu lấy từ dữ liệu của TC" của SRS trong DDD'
+    check: CHK-S3-04
+- check: CHK-S3-05
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S3-06
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S3-07
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S3-08
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S3-09
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S3-10
+  kind: flag
+  outcome: pass
+  value: "16"
+  violations: []
+- check: CHK-S3-11
+  kind: flag
+  outcome: pass
+  value: "20"
+  violations: []
+- check: CHK-S3-12
+  kind: stat
+  outcome: stat
+  value: "ADR: Đề xuất 23, Đã chọn 0, Bị thay thế 0; CMP 28; công nghệ 39; thực thể 111; điểm cuối 177; sơ đồ: component 2, container 1, context 1, er 9, sequence 68, state 23"
+  violations: []

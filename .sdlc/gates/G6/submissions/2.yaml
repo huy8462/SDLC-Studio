@@ -1,0 +1,2496 @@
+gate: 6
+seq: 2
+commit: 897e37d59f8e46bd78b3131d99e27e88e559a408
+submittedBy: huy
+submittedAt: 2026-12-02T05:02:32Z
+documents:
+- docId: TEST-KH
+  version: "0.1"
+- docId: TEST-NGHIEM-THU
+  version: "0.1"
+- docId: TEST-TC-AIC
+  version: "0.1"
+- docId: TEST-TC-CHG
+  version: "0.1"
+- docId: TEST-TC-DOC
+  version: "0.1"
+- docId: TEST-TC-EVL
+  version: "0.1"
+- docId: TEST-TC-GAT
+  version: "0.1"
+- docId: TEST-TC-PRJ
+  version: "0.1"
+- docId: TEST-TC-PUB
+  version: "0.1"
+- docId: TEST-TC-S1
+  version: "0.1"
+- docId: TEST-TC-S2
+  version: "0.1"
+- docId: TEST-TC-S3
+  version: "0.1"
+- docId: TEST-TC-S4
+  version: "0.1"
+- docId: TEST-TC-S5
+  version: "0.1"
+- docId: TEST-TC-S6
+  version: "0.1"
+- docId: TEST-TC-TRC
+  version: "0.1"
+- docId: TEST-UAT
+  version: "0.1"
+result: fail
+checks:
+- check: CHK-COR-01
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-02
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-03
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-04
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-05
+  kind: block
+  outcome: fail
+  violations:
+  - kind: rule
+    check: CHK-COR-05
+    docId: TEST-NGHIEM-THU
+    line: 1
+    message: Không có template acceptance@1 trong gói miền
+- check: CHK-COR-06
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-07
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-08
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-09
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-COR-10
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-COR-11
+  kind: stat
+  outcome: stat
+  value: "0"
+  violations: []
+- check: CHK-S6-01
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S6-02
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S6-03
+  kind: block
+  outcome: fail
+  violations:
+  - kind: rule
+    docId: TEST-TC-AIC
+    line: 18
+    code: TC-AIC-001
+    message: "TC-AIC-001: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-AIC
+    line: 19
+    code: TC-AIC-002
+    message: "TC-AIC-002: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-AIC
+    line: 20
+    code: TC-AIC-003
+    message: "TC-AIC-003: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-AIC
+    line: 21
+    code: TC-AIC-004
+    message: "TC-AIC-004: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-AIC
+    line: 22
+    code: TC-AIC-005
+    message: "TC-AIC-005: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-AIC
+    line: 26
+    code: TC-AIC-009
+    message: "TC-AIC-009: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-AIC
+    line: 28
+    code: TC-AIC-011
+    message: "TC-AIC-011: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-AIC
+    line: 30
+    code: TC-AIC-013
+    message: "TC-AIC-013: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-AIC
+    line: 41
+    code: TC-AIC-024
+    message: "TC-AIC-024: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-AIC
+    line: 44
+    code: TC-AIC-027
+    message: "TC-AIC-027: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-AIC
+    line: 52
+    code: TC-AIC-035
+    message: "TC-AIC-035: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-AIC
+    line: 53
+    code: TC-AIC-036
+    message: "TC-AIC-036: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-CHG
+    line: 29
+    code: TC-CHG-012
+    message: "TC-CHG-012: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-CHG
+    line: 30
+    code: TC-CHG-013
+    message: "TC-CHG-013: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-CHG
+    line: 35
+    code: TC-CHG-018
+    message: "TC-CHG-018: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-CHG
+    line: 39
+    code: TC-CHG-022
+    message: "TC-CHG-022: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-CHG
+    line: 40
+    code: TC-CHG-023
+    message: "TC-CHG-023: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-CHG
+    line: 41
+    code: TC-CHG-024
+    message: "TC-CHG-024: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-CHG
+    line: 42
+    code: TC-CHG-025
+    message: "TC-CHG-025: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-CHG
+    line: 43
+    code: TC-CHG-026
+    message: "TC-CHG-026: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-DOC
+    line: 18
+    code: TC-DOC-001
+    message: "TC-DOC-001: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-DOC
+    line: 19
+    code: TC-DOC-002
+    message: "TC-DOC-002: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-DOC
+    line: 20
+    code: TC-DOC-003
+    message: "TC-DOC-003: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-DOC
+    line: 21
+    code: TC-DOC-004
+    message: "TC-DOC-004: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-DOC
+    line: 22
+    code: TC-DOC-005
+    message: "TC-DOC-005: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-DOC
+    line: 23
+    code: TC-DOC-006
+    message: "TC-DOC-006: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-DOC
+    line: 24
+    code: TC-DOC-007
+    message: "TC-DOC-007: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-DOC
+    line: 25
+    code: TC-DOC-008
+    message: "TC-DOC-008: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-DOC
+    line: 26
+    code: TC-DOC-009
+    message: "TC-DOC-009: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-DOC
+    line: 27
+    code: TC-DOC-010
+    message: "TC-DOC-010: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-DOC
+    line: 32
+    code: TC-DOC-015
+    message: "TC-DOC-015: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-DOC
+    line: 33
+    code: TC-DOC-016
+    message: "TC-DOC-016: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-DOC
+    line: 34
+    code: TC-DOC-017
+    message: "TC-DOC-017: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-DOC
+    line: 35
+    code: TC-DOC-018
+    message: "TC-DOC-018: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-DOC
+    line: 39
+    code: TC-DOC-022
+    message: "TC-DOC-022: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-EVL
+    line: 18
+    code: TC-EVL-001
+    message: "TC-EVL-001: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-EVL
+    line: 19
+    code: TC-EVL-002
+    message: "TC-EVL-002: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-EVL
+    line: 20
+    code: TC-EVL-003
+    message: "TC-EVL-003: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-EVL
+    line: 21
+    code: TC-EVL-004
+    message: "TC-EVL-004: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-EVL
+    line: 22
+    code: TC-EVL-005
+    message: "TC-EVL-005: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-EVL
+    line: 24
+    code: TC-EVL-007
+    message: "TC-EVL-007: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-EVL
+    line: 26
+    code: TC-EVL-009
+    message: "TC-EVL-009: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-EVL
+    line: 28
+    code: TC-EVL-011
+    message: "TC-EVL-011: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 19
+    code: TC-GAT-002
+    message: "TC-GAT-002: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 20
+    code: TC-GAT-003
+    message: "TC-GAT-003: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 22
+    code: TC-GAT-005
+    message: "TC-GAT-005: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 23
+    code: TC-GAT-006
+    message: "TC-GAT-006: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 24
+    code: TC-GAT-007
+    message: "TC-GAT-007: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 25
+    code: TC-GAT-008
+    message: "TC-GAT-008: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 26
+    code: TC-GAT-009
+    message: "TC-GAT-009: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 27
+    code: TC-GAT-010
+    message: "TC-GAT-010: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 29
+    code: TC-GAT-012
+    message: "TC-GAT-012: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 30
+    code: TC-GAT-013
+    message: "TC-GAT-013: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 31
+    code: TC-GAT-014
+    message: "TC-GAT-014: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 39
+    code: TC-GAT-022
+    message: "TC-GAT-022: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 41
+    code: TC-GAT-024
+    message: "TC-GAT-024: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 42
+    code: TC-GAT-025
+    message: "TC-GAT-025: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 43
+    code: TC-GAT-026
+    message: "TC-GAT-026: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 44
+    code: TC-GAT-027
+    message: "TC-GAT-027: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 45
+    code: TC-GAT-028
+    message: "TC-GAT-028: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 47
+    code: TC-GAT-030
+    message: "TC-GAT-030: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 49
+    code: TC-GAT-032
+    message: "TC-GAT-032: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 50
+    code: TC-GAT-033
+    message: "TC-GAT-033: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 51
+    code: TC-GAT-034
+    message: "TC-GAT-034: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 53
+    code: TC-GAT-036
+    message: "TC-GAT-036: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 54
+    code: TC-GAT-037
+    message: "TC-GAT-037: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 56
+    code: TC-GAT-039
+    message: "TC-GAT-039: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 57
+    code: TC-GAT-040
+    message: "TC-GAT-040: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 58
+    code: TC-GAT-041
+    message: "TC-GAT-041: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 59
+    code: TC-GAT-042
+    message: "TC-GAT-042: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 60
+    code: TC-GAT-043
+    message: "TC-GAT-043: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 62
+    code: TC-GAT-045
+    message: "TC-GAT-045: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 63
+    code: TC-GAT-046
+    message: "TC-GAT-046: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 64
+    code: TC-GAT-047
+    message: "TC-GAT-047: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 65
+    code: TC-GAT-048
+    message: "TC-GAT-048: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 66
+    code: TC-GAT-049
+    message: "TC-GAT-049: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-GAT
+    line: 69
+    code: TC-GAT-052
+    message: "TC-GAT-052: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PRJ
+    line: 18
+    code: TC-PRJ-001
+    message: "TC-PRJ-001: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PRJ
+    line: 19
+    code: TC-PRJ-002
+    message: "TC-PRJ-002: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PRJ
+    line: 20
+    code: TC-PRJ-003
+    message: "TC-PRJ-003: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PRJ
+    line: 21
+    code: TC-PRJ-004
+    message: "TC-PRJ-004: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PRJ
+    line: 22
+    code: TC-PRJ-005
+    message: "TC-PRJ-005: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PRJ
+    line: 25
+    code: TC-PRJ-008
+    message: "TC-PRJ-008: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PRJ
+    line: 26
+    code: TC-PRJ-009
+    message: "TC-PRJ-009: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PRJ
+    line: 35
+    code: TC-PRJ-018
+    message: "TC-PRJ-018: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PRJ
+    line: 37
+    code: TC-PRJ-020
+    message: "TC-PRJ-020: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PRJ
+    line: 41
+    code: TC-PRJ-024
+    message: "TC-PRJ-024: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PRJ
+    line: 44
+    code: TC-PRJ-027
+    message: "TC-PRJ-027: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PRJ
+    line: 45
+    code: TC-PRJ-028
+    message: "TC-PRJ-028: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PRJ
+    line: 46
+    code: TC-PRJ-029
+    message: "TC-PRJ-029: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PRJ
+    line: 47
+    code: TC-PRJ-030
+    message: "TC-PRJ-030: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PRJ
+    line: 48
+    code: TC-PRJ-031
+    message: "TC-PRJ-031: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PRJ
+    line: 50
+    code: TC-PRJ-033
+    message: "TC-PRJ-033: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PRJ
+    line: 51
+    code: TC-PRJ-034
+    message: "TC-PRJ-034: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PRJ
+    line: 68
+    code: TC-PRJ-051
+    message: "TC-PRJ-051: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PUB
+    line: 18
+    code: TC-PUB-001
+    message: "TC-PUB-001: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PUB
+    line: 19
+    code: TC-PUB-002
+    message: "TC-PUB-002: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PUB
+    line: 20
+    code: TC-PUB-003
+    message: "TC-PUB-003: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PUB
+    line: 22
+    code: TC-PUB-005
+    message: "TC-PUB-005: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PUB
+    line: 23
+    code: TC-PUB-006
+    message: "TC-PUB-006: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PUB
+    line: 24
+    code: TC-PUB-007
+    message: "TC-PUB-007: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PUB
+    line: 25
+    code: TC-PUB-008
+    message: "TC-PUB-008: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PUB
+    line: 26
+    code: TC-PUB-009
+    message: "TC-PUB-009: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PUB
+    line: 31
+    code: TC-PUB-014
+    message: "TC-PUB-014: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PUB
+    line: 32
+    code: TC-PUB-015
+    message: "TC-PUB-015: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PUB
+    line: 34
+    code: TC-PUB-017
+    message: "TC-PUB-017: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PUB
+    line: 35
+    code: TC-PUB-018
+    message: "TC-PUB-018: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PUB
+    line: 36
+    code: TC-PUB-019
+    message: "TC-PUB-019: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PUB
+    line: 39
+    code: TC-PUB-022
+    message: "TC-PUB-022: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-PUB
+    line: 40
+    code: TC-PUB-023
+    message: "TC-PUB-023: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 18
+    code: TC-S1-001
+    message: "TC-S1-001: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 24
+    code: TC-S1-007
+    message: "TC-S1-007: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 25
+    code: TC-S1-008
+    message: "TC-S1-008: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 27
+    code: TC-S1-010
+    message: "TC-S1-010: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 28
+    code: TC-S1-011
+    message: "TC-S1-011: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 31
+    code: TC-S1-014
+    message: "TC-S1-014: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 32
+    code: TC-S1-015
+    message: "TC-S1-015: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 33
+    code: TC-S1-016
+    message: "TC-S1-016: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 34
+    code: TC-S1-017
+    message: "TC-S1-017: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 35
+    code: TC-S1-018
+    message: "TC-S1-018: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 36
+    code: TC-S1-019
+    message: "TC-S1-019: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 43
+    code: TC-S1-026
+    message: "TC-S1-026: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 44
+    code: TC-S1-027
+    message: "TC-S1-027: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 49
+    code: TC-S1-032
+    message: "TC-S1-032: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 50
+    code: TC-S1-033
+    message: "TC-S1-033: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 51
+    code: TC-S1-034
+    message: "TC-S1-034: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 52
+    code: TC-S1-035
+    message: "TC-S1-035: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 53
+    code: TC-S1-036
+    message: "TC-S1-036: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 54
+    code: TC-S1-037
+    message: "TC-S1-037: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 55
+    code: TC-S1-038
+    message: "TC-S1-038: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 56
+    code: TC-S1-039
+    message: "TC-S1-039: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 57
+    code: TC-S1-040
+    message: "TC-S1-040: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 63
+    code: TC-S1-046
+    message: "TC-S1-046: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 64
+    code: TC-S1-047
+    message: "TC-S1-047: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 68
+    code: TC-S1-051
+    message: "TC-S1-051: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 69
+    code: TC-S1-052
+    message: "TC-S1-052: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 70
+    code: TC-S1-053
+    message: "TC-S1-053: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 71
+    code: TC-S1-054
+    message: "TC-S1-054: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 72
+    code: TC-S1-055
+    message: "TC-S1-055: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 73
+    code: TC-S1-056
+    message: "TC-S1-056: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S1
+    line: 74
+    code: TC-S1-057
+    message: "TC-S1-057: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 18
+    code: TC-S2-001
+    message: "TC-S2-001: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 20
+    code: TC-S2-003
+    message: "TC-S2-003: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 26
+    code: TC-S2-009
+    message: "TC-S2-009: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 31
+    code: TC-S2-014
+    message: "TC-S2-014: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 32
+    code: TC-S2-015
+    message: "TC-S2-015: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 33
+    code: TC-S2-016
+    message: "TC-S2-016: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 34
+    code: TC-S2-017
+    message: "TC-S2-017: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 35
+    code: TC-S2-018
+    message: "TC-S2-018: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 36
+    code: TC-S2-019
+    message: "TC-S2-019: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 37
+    code: TC-S2-020
+    message: "TC-S2-020: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 39
+    code: TC-S2-022
+    message: "TC-S2-022: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 40
+    code: TC-S2-023
+    message: "TC-S2-023: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 41
+    code: TC-S2-024
+    message: "TC-S2-024: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 42
+    code: TC-S2-025
+    message: "TC-S2-025: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 43
+    code: TC-S2-026
+    message: "TC-S2-026: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 45
+    code: TC-S2-028
+    message: "TC-S2-028: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 46
+    code: TC-S2-029
+    message: "TC-S2-029: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 48
+    code: TC-S2-031
+    message: "TC-S2-031: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 49
+    code: TC-S2-032
+    message: "TC-S2-032: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 50
+    code: TC-S2-033
+    message: "TC-S2-033: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 51
+    code: TC-S2-034
+    message: "TC-S2-034: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 52
+    code: TC-S2-035
+    message: "TC-S2-035: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 54
+    code: TC-S2-037
+    message: "TC-S2-037: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 55
+    code: TC-S2-038
+    message: "TC-S2-038: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 57
+    code: TC-S2-040
+    message: "TC-S2-040: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 58
+    code: TC-S2-041
+    message: "TC-S2-041: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 60
+    code: TC-S2-043
+    message: "TC-S2-043: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S2
+    line: 61
+    code: TC-S2-044
+    message: "TC-S2-044: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 18
+    code: TC-S3-001
+    message: "TC-S3-001: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 19
+    code: TC-S3-002
+    message: "TC-S3-002: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 24
+    code: TC-S3-007
+    message: "TC-S3-007: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 25
+    code: TC-S3-008
+    message: "TC-S3-008: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 26
+    code: TC-S3-009
+    message: "TC-S3-009: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 29
+    code: TC-S3-012
+    message: "TC-S3-012: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 31
+    code: TC-S3-014
+    message: "TC-S3-014: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 32
+    code: TC-S3-015
+    message: "TC-S3-015: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 36
+    code: TC-S3-019
+    message: "TC-S3-019: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 38
+    code: TC-S3-021
+    message: "TC-S3-021: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 39
+    code: TC-S3-022
+    message: "TC-S3-022: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 40
+    code: TC-S3-023
+    message: "TC-S3-023: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 42
+    code: TC-S3-025
+    message: "TC-S3-025: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 43
+    code: TC-S3-026
+    message: "TC-S3-026: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 44
+    code: TC-S3-027
+    message: "TC-S3-027: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 45
+    code: TC-S3-028
+    message: "TC-S3-028: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 46
+    code: TC-S3-029
+    message: "TC-S3-029: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 48
+    code: TC-S3-031
+    message: "TC-S3-031: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 50
+    code: TC-S3-033
+    message: "TC-S3-033: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 52
+    code: TC-S3-035
+    message: "TC-S3-035: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 53
+    code: TC-S3-036
+    message: "TC-S3-036: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 54
+    code: TC-S3-037
+    message: "TC-S3-037: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 55
+    code: TC-S3-038
+    message: "TC-S3-038: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 56
+    code: TC-S3-039
+    message: "TC-S3-039: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 57
+    code: TC-S3-040
+    message: "TC-S3-040: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 58
+    code: TC-S3-041
+    message: "TC-S3-041: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 63
+    code: TC-S3-046
+    message: "TC-S3-046: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S3
+    line: 65
+    code: TC-S3-048
+    message: "TC-S3-048: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 18
+    code: TC-S4-001
+    message: "TC-S4-001: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 21
+    code: TC-S4-004
+    message: "TC-S4-004: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 22
+    code: TC-S4-005
+    message: "TC-S4-005: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 23
+    code: TC-S4-006
+    message: "TC-S4-006: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 25
+    code: TC-S4-008
+    message: "TC-S4-008: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 27
+    code: TC-S4-010
+    message: "TC-S4-010: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 28
+    code: TC-S4-011
+    message: "TC-S4-011: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 29
+    code: TC-S4-012
+    message: "TC-S4-012: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 31
+    code: TC-S4-014
+    message: "TC-S4-014: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 32
+    code: TC-S4-015
+    message: "TC-S4-015: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 33
+    code: TC-S4-016
+    message: "TC-S4-016: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 34
+    code: TC-S4-017
+    message: "TC-S4-017: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 35
+    code: TC-S4-018
+    message: "TC-S4-018: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 36
+    code: TC-S4-019
+    message: "TC-S4-019: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 37
+    code: TC-S4-020
+    message: "TC-S4-020: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 38
+    code: TC-S4-021
+    message: "TC-S4-021: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 39
+    code: TC-S4-022
+    message: "TC-S4-022: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 40
+    code: TC-S4-023
+    message: "TC-S4-023: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 43
+    code: TC-S4-026
+    message: "TC-S4-026: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 44
+    code: TC-S4-027
+    message: "TC-S4-027: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 45
+    code: TC-S4-028
+    message: "TC-S4-028: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 46
+    code: TC-S4-029
+    message: "TC-S4-029: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 47
+    code: TC-S4-030
+    message: "TC-S4-030: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 48
+    code: TC-S4-031
+    message: "TC-S4-031: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 51
+    code: TC-S4-034
+    message: "TC-S4-034: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 52
+    code: TC-S4-035
+    message: "TC-S4-035: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 54
+    code: TC-S4-037
+    message: "TC-S4-037: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 55
+    code: TC-S4-038
+    message: "TC-S4-038: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 56
+    code: TC-S4-039
+    message: "TC-S4-039: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 57
+    code: TC-S4-040
+    message: "TC-S4-040: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 60
+    code: TC-S4-043
+    message: "TC-S4-043: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S4
+    line: 64
+    code: TC-S4-047
+    message: "TC-S4-047: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 18
+    code: TC-S5-001
+    message: "TC-S5-001: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 19
+    code: TC-S5-002
+    message: "TC-S5-002: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 20
+    code: TC-S5-003
+    message: "TC-S5-003: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 21
+    code: TC-S5-004
+    message: "TC-S5-004: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 22
+    code: TC-S5-005
+    message: "TC-S5-005: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 23
+    code: TC-S5-006
+    message: "TC-S5-006: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 24
+    code: TC-S5-007
+    message: "TC-S5-007: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 25
+    code: TC-S5-008
+    message: "TC-S5-008: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 27
+    code: TC-S5-010
+    message: "TC-S5-010: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 28
+    code: TC-S5-011
+    message: "TC-S5-011: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 29
+    code: TC-S5-012
+    message: "TC-S5-012: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 30
+    code: TC-S5-013
+    message: "TC-S5-013: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 32
+    code: TC-S5-015
+    message: "TC-S5-015: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 33
+    code: TC-S5-016
+    message: "TC-S5-016: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 34
+    code: TC-S5-017
+    message: "TC-S5-017: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 35
+    code: TC-S5-018
+    message: "TC-S5-018: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 39
+    code: TC-S5-022
+    message: "TC-S5-022: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 40
+    code: TC-S5-023
+    message: "TC-S5-023: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 41
+    code: TC-S5-024
+    message: "TC-S5-024: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 42
+    code: TC-S5-025
+    message: "TC-S5-025: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 43
+    code: TC-S5-026
+    message: "TC-S5-026: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 44
+    code: TC-S5-027
+    message: "TC-S5-027: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 45
+    code: TC-S5-028
+    message: "TC-S5-028: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 46
+    code: TC-S5-029
+    message: "TC-S5-029: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 47
+    code: TC-S5-030
+    message: "TC-S5-030: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 48
+    code: TC-S5-031
+    message: "TC-S5-031: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 49
+    code: TC-S5-032
+    message: "TC-S5-032: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 50
+    code: TC-S5-033
+    message: "TC-S5-033: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 51
+    code: TC-S5-034
+    message: "TC-S5-034: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 52
+    code: TC-S5-035
+    message: "TC-S5-035: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 53
+    code: TC-S5-036
+    message: "TC-S5-036: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 54
+    code: TC-S5-037
+    message: "TC-S5-037: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 55
+    code: TC-S5-038
+    message: "TC-S5-038: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 56
+    code: TC-S5-039
+    message: "TC-S5-039: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 59
+    code: TC-S5-042
+    message: "TC-S5-042: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 66
+    code: TC-S5-049
+    message: "TC-S5-049: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 68
+    code: TC-S5-051
+    message: "TC-S5-051: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 70
+    code: TC-S5-053
+    message: "TC-S5-053: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 72
+    code: TC-S5-055
+    message: "TC-S5-055: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 73
+    code: TC-S5-056
+    message: "TC-S5-056: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 74
+    code: TC-S5-057
+    message: "TC-S5-057: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 79
+    code: TC-S5-062
+    message: "TC-S5-062: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 80
+    code: TC-S5-063
+    message: "TC-S5-063: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 81
+    code: TC-S5-064
+    message: "TC-S5-064: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 82
+    code: TC-S5-065
+    message: "TC-S5-065: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 83
+    code: TC-S5-066
+    message: "TC-S5-066: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 84
+    code: TC-S5-067
+    message: "TC-S5-067: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 85
+    code: TC-S5-068
+    message: "TC-S5-068: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 86
+    code: TC-S5-069
+    message: "TC-S5-069: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 89
+    code: TC-S5-072
+    message: "TC-S5-072: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 90
+    code: TC-S5-073
+    message: "TC-S5-073: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 92
+    code: TC-S5-075
+    message: "TC-S5-075: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 93
+    code: TC-S5-076
+    message: "TC-S5-076: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 104
+    code: TC-S5-087
+    message: "TC-S5-087: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 105
+    code: TC-S5-088
+    message: "TC-S5-088: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 106
+    code: TC-S5-089
+    message: "TC-S5-089: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 107
+    code: TC-S5-090
+    message: "TC-S5-090: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 109
+    code: TC-S5-092
+    message: "TC-S5-092: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 112
+    code: TC-S5-095
+    message: "TC-S5-095: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 113
+    code: TC-S5-096
+    message: "TC-S5-096: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S5
+    line: 117
+    code: TC-S5-100
+    message: "TC-S5-100: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 19
+    code: TC-S6-002
+    message: "TC-S6-002: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 20
+    code: TC-S6-003
+    message: "TC-S6-003: không ổn định trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 21
+    code: TC-S6-004
+    message: "TC-S6-004: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 22
+    code: TC-S6-005
+    message: "TC-S6-005: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 23
+    code: TC-S6-006
+    message: "TC-S6-006: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 24
+    code: TC-S6-007
+    message: "TC-S6-007: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 25
+    code: TC-S6-008
+    message: "TC-S6-008: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 26
+    code: TC-S6-009
+    message: "TC-S6-009: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 27
+    code: TC-S6-010
+    message: "TC-S6-010: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 30
+    code: TC-S6-013
+    message: "TC-S6-013: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 31
+    code: TC-S6-014
+    message: "TC-S6-014: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 32
+    code: TC-S6-015
+    message: "TC-S6-015: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 33
+    code: TC-S6-016
+    message: "TC-S6-016: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 34
+    code: TC-S6-017
+    message: "TC-S6-017: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 35
+    code: TC-S6-018
+    message: "TC-S6-018: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 36
+    code: TC-S6-019
+    message: "TC-S6-019: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 39
+    code: TC-S6-022
+    message: "TC-S6-022: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 40
+    code: TC-S6-023
+    message: "TC-S6-023: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 41
+    code: TC-S6-024
+    message: "TC-S6-024: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 42
+    code: TC-S6-025
+    message: "TC-S6-025: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 48
+    code: TC-S6-031
+    message: "TC-S6-031: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 49
+    code: TC-S6-032
+    message: "TC-S6-032: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 50
+    code: TC-S6-033
+    message: "TC-S6-033: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 51
+    code: TC-S6-034
+    message: "TC-S6-034: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 52
+    code: TC-S6-035
+    message: "TC-S6-035: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 61
+    code: TC-S6-044
+    message: "TC-S6-044: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 62
+    code: TC-S6-045
+    message: "TC-S6-045: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 63
+    code: TC-S6-046
+    message: "TC-S6-046: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 65
+    code: TC-S6-048
+    message: "TC-S6-048: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 67
+    code: TC-S6-050
+    message: "TC-S6-050: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 68
+    code: TC-S6-051
+    message: "TC-S6-051: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 69
+    code: TC-S6-052
+    message: "TC-S6-052: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 71
+    code: TC-S6-054
+    message: "TC-S6-054: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 72
+    code: TC-S6-055
+    message: "TC-S6-055: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 73
+    code: TC-S6-056
+    message: "TC-S6-056: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 74
+    code: TC-S6-057
+    message: "TC-S6-057: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 78
+    code: TC-S6-061
+    message: "TC-S6-061: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 79
+    code: TC-S6-062
+    message: "TC-S6-062: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 80
+    code: TC-S6-063
+    message: "TC-S6-063: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 81
+    code: TC-S6-064
+    message: "TC-S6-064: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 82
+    code: TC-S6-065
+    message: "TC-S6-065: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 83
+    code: TC-S6-066
+    message: "TC-S6-066: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 84
+    code: TC-S6-067
+    message: "TC-S6-067: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 86
+    code: TC-S6-069
+    message: "TC-S6-069: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 87
+    code: TC-S6-070
+    message: "TC-S6-070: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 88
+    code: TC-S6-071
+    message: "TC-S6-071: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 89
+    code: TC-S6-072
+    message: "TC-S6-072: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 92
+    code: TC-S6-075
+    message: "TC-S6-075: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 93
+    code: TC-S6-076
+    message: "TC-S6-076: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 102
+    code: TC-S6-085
+    message: "TC-S6-085: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-S6
+    line: 105
+    code: TC-S6-088
+    message: "TC-S6-088: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-TRC
+    line: 19
+    code: TC-TRC-002
+    message: "TC-TRC-002: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-TRC
+    line: 20
+    code: TC-TRC-003
+    message: "TC-TRC-003: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-TRC
+    line: 21
+    code: TC-TRC-004
+    message: "TC-TRC-004: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-TRC
+    line: 22
+    code: TC-TRC-005
+    message: "TC-TRC-005: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-TRC
+    line: 23
+    code: TC-TRC-006
+    message: "TC-TRC-006: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-TRC
+    line: 24
+    code: TC-TRC-007
+    message: "TC-TRC-007: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-TRC
+    line: 25
+    code: TC-TRC-008
+    message: "TC-TRC-008: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-TRC
+    line: 27
+    code: TC-TRC-010
+    message: "TC-TRC-010: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-TRC
+    line: 30
+    code: TC-TRC-013
+    message: "TC-TRC-013: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-TRC
+    line: 31
+    code: TC-TRC-014
+    message: "TC-TRC-014: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-TRC
+    line: 32
+    code: TC-TRC-015
+    message: "TC-TRC-015: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-TRC
+    line: 33
+    code: TC-TRC-016
+    message: "TC-TRC-016: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-TRC
+    line: 34
+    code: TC-TRC-017
+    message: "TC-TRC-017: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+  - kind: rule
+    docId: TEST-TC-TRC
+    line: 35
+    code: TC-TRC-018
+    message: "TC-TRC-018: chưa chạy trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-03
+- check: CHK-S6-04
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S6-05
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S6-06
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S6-07
+  kind: block
+  outcome: fail
+  violations:
+  - kind: rule
+    code: UC-1.1
+    message: "UC-1.1: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-1.2
+    message: "UC-1.2: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-1.3
+    message: "UC-1.3: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-1.4
+    message: "UC-1.4: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-11.1
+    message: "UC-11.1: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-11.2
+    message: "UC-11.2: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-11.3
+    message: "UC-11.3: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-11.4
+    message: "UC-11.4: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-11.5
+    message: "UC-11.5: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-12.1
+    message: "UC-12.1: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-12.2
+    message: "UC-12.2: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-12.3
+    message: "UC-12.3: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-12.4
+    message: "UC-12.4: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-12.5
+    message: "UC-12.5: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-13.1
+    message: "UC-13.1: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-13.2
+    message: "UC-13.2: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-13.3
+    message: "UC-13.3: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-13.4
+    message: "UC-13.4: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-13.5
+    message: "UC-13.5: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-14.1
+    message: "UC-14.1: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-14.2
+    message: "UC-14.2: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-14.3
+    message: "UC-14.3: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-14.4
+    message: "UC-14.4: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-14.5
+    message: "UC-14.5: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-15.1
+    message: "UC-15.1: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-15.2
+    message: "UC-15.2: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-15.3
+    message: "UC-15.3: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-15.4
+    message: "UC-15.4: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-15.5
+    message: "UC-15.5: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-16.1
+    message: "UC-16.1: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-16.3
+    message: "UC-16.3: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-16.4
+    message: "UC-16.4: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-16.5
+    message: "UC-16.5: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-16.6
+    message: "UC-16.6: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-2.1
+    message: "UC-2.1: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-2.2
+    message: "UC-2.2: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-2.3
+    message: "UC-2.3: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-2.4
+    message: "UC-2.4: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-3.1
+    message: "UC-3.1: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-3.2
+    message: "UC-3.2: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-3.3
+    message: "UC-3.3: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-4.1
+    message: "UC-4.1: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-4.2
+    message: "UC-4.2: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-4.3
+    message: "UC-4.3: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-4.4
+    message: "UC-4.4: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-5.1
+    message: "UC-5.1: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-5.2
+    message: "UC-5.2: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-5.3
+    message: "UC-5.3: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-6.1
+    message: "UC-6.1: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-6.2
+    message: "UC-6.2: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-6.3
+    message: "UC-6.3: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-7.1
+    message: "UC-7.1: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-7.2
+    message: "UC-7.2: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-7.3
+    message: "UC-7.3: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-7.4
+    message: "UC-7.4: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+  - kind: rule
+    code: UC-8.1
+    message: "UC-8.1: chưa có kết quả UAT cho mọi bước trên bản build 0.1.0-p3.ea1f78b"
+    check: CHK-S6-07
+- check: CHK-S6-08
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-S6-09
+  kind: flag
+  outcome: fail
+  violations:
+  - kind: rule
+    code: TC-S6-003
+    message: "TC-S6-003: không ổn định trên bản build 0.1.0-p3.ea1f78b (fail, pass, pass)"
+    check: CHK-S6-09
+- check: CHK-S6-10
+  kind: flag
+  outcome: pass
+  value: "81"
+  violations: []
+- check: CHK-S6-11
+  kind: stat
+  outcome: stat
+  value: "TC 650; theo loại: thuận 252, biên 34, ngoại lệ 125, ví dụ số 4, API 51, giao diện 184; theo cách chạy: tự động 613, thủ công 37; tỷ lệ đạt trên bản build 0.1.0-p3.ea1f78b: 1,2 %; DEF 1, theo mức: medium 1; theo trạng thái: closed 1; số lỗi lọt: 0"
+  violations: []

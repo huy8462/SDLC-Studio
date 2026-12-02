@@ -1,0 +1,4246 @@
+seq: 1
+build: 0.1.0-p3.ea1f78b
+environment: sit-studio
+runBy: huy
+startedAt: 2026-12-02T04:34:17Z
+endedAt: 2026-12-02T04:43:13Z
+results:
+- tc: TC-AIC-001
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-AIC-002
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-AIC-003
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-AIC-004
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-AIC-005
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-AIC-006
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-AIC-007
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: Mã phản hồi 403, mong đợi 422
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-AIC-007/step-1.json
+  manual: false
+- tc: TC-AIC-008
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: Mã phản hồi 403, mong đợi 422
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-AIC-008/step-1.json
+  manual: false
+- tc: TC-AIC-009
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-AIC-010
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-AIC-011
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-AIC-012
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-AIC-013
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-AIC-014
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-20"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-20"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-20"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-AIC-014/screenshot-1.png
+  manual: false
+- tc: TC-AIC-015
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-20"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-20"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-20"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-AIC-015/screenshot-1.png
+  manual: false
+- tc: TC-AIC-016
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-20"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-20"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-20"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-AIC-016/screenshot-1.png
+  manual: false
+- tc: TC-AIC-017
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-20"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-20"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-20"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-AIC-017/screenshot-1.png
+  manual: false
+- tc: TC-AIC-018
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-20"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-20"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-20"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-AIC-018/screenshot-1.png
+  manual: false
+- tc: TC-AIC-019
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-20"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-20"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-20"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-AIC-019/screenshot-1.png
+  manual: false
+- tc: TC-AIC-020
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-20"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-20"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-20"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-AIC-020/screenshot-1.png
+  manual: false
+- tc: TC-AIC-021
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-20"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-20"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-20"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-AIC-021/screenshot-1.png
+  manual: false
+- tc: TC-AIC-022
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-AIC-023
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-AIC-024
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-AIC-025
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: Mã phản hồi 401, mong đợi 200
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-AIC-025/step-1.json
+  manual: false
+- tc: TC-AIC-026
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: Mã phản hồi 401, mong đợi 200
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-AIC-026/step-1.json
+  manual: false
+- tc: TC-AIC-027
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-AIC-028
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-AIC-029
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-AIC-030
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-AIC-031
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-AIC-032
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-AIC-033
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-17"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-17"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-17"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-AIC-033/screenshot-1.png
+  manual: false
+- tc: TC-AIC-034
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-AIC-035
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-AIC-036
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-CHG-001
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-15"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-15"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-15"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-CHG-001/screenshot-1.png
+  manual: false
+- tc: TC-CHG-002
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: Mã phản hồi 403, mong đợi 422
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-CHG-002/step-1.json
+  manual: false
+- tc: TC-CHG-003
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: Mã phản hồi 403, mong đợi 422
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-CHG-003/step-1.json
+  manual: false
+- tc: TC-CHG-004
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-16"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-16"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-16"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-CHG-004/screenshot-1.png
+  manual: false
+- tc: TC-CHG-005
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-16"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-16"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-16"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-CHG-005/screenshot-1.png
+  manual: false
+- tc: TC-CHG-006
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-16"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-16"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-16"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-CHG-006/screenshot-1.png
+  manual: false
+- tc: TC-CHG-007
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-16"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-16"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-16"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-CHG-007/screenshot-1.png
+  manual: false
+- tc: TC-CHG-008
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-16"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-16"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-16"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-CHG-008/screenshot-1.png
+  manual: false
+- tc: TC-CHG-009
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-16"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-16"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-16"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-CHG-009/screenshot-1.png
+  manual: false
+- tc: TC-CHG-010
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: Mã phản hồi 403, mong đợi 200
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-CHG-010/step-1.json
+  manual: false
+- tc: TC-CHG-011
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: Mã phản hồi 403, mong đợi 200
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-CHG-011/step-1.json
+  manual: false
+- tc: TC-CHG-012
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-CHG-013
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-CHG-014
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-CHG-015
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-CHG-016
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-CHG-017
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-CHG-018
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-CHG-019
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: Mã phản hồi 401, mong đợi 200
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-CHG-019/step-1.json
+  manual: false
+- tc: TC-CHG-020
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-16"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-16"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-16"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-CHG-020/screenshot-1.png
+  manual: false
+- tc: TC-CHG-021
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: Mã phản hồi 401, mong đợi 200
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-CHG-021/step-1.json
+  manual: false
+- tc: TC-CHG-022
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-CHG-023
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-CHG-024
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-CHG-025
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-CHG-026
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-CHG-027
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: Mã phản hồi 401, mong đợi 200
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-CHG-027/step-1.json
+  manual: false
+- tc: TC-CHG-028
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-CHG-029
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-001
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-002
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-003
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-004
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-005
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-006
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-007
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-008
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-009
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-010
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-011
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-012
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-013
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-014
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-015
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-016
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-017
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-018
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-019
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-020
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-021
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-022
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-023
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-DOC-024
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-EVL-001
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-EVL-002
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-EVL-003
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-EVL-004
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-EVL-005
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-EVL-006
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-EVL-007
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-EVL-008
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-EVL-009
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-EVL-010
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-EVL-011
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-001
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: Mã phản hồi 401, mong đợi 200
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-GAT-001/step-1.json
+  manual: false
+- tc: TC-GAT-002
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-003
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-004
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: Mã phản hồi 401, mong đợi 200
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-GAT-004/step-1.json
+  manual: false
+- tc: TC-GAT-005
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-GAT-006
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-007
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-GAT-008
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-009
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-010
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-011
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-012
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-013
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-014
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-015
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-016
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-11"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-11"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-11"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-GAT-016/screenshot-1.png
+  manual: false
+- tc: TC-GAT-017
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-11"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-11"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-11"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-GAT-017/screenshot-1.png
+  manual: false
+- tc: TC-GAT-018
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-11"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-11"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-11"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-GAT-018/screenshot-1.png
+  manual: false
+- tc: TC-GAT-019
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-11"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-11"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-11"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-GAT-019/screenshot-1.png
+  manual: false
+- tc: TC-GAT-020
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-11"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-11"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-11"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-GAT-020/screenshot-1.png
+  manual: false
+- tc: TC-GAT-021
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-11"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-11"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-11"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-GAT-021/screenshot-1.png
+  manual: false
+- tc: TC-GAT-022
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-023
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-024
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-025
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-026
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-027
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-028
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-029
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-030
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-031
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-032
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-033
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-034
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-035
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-036
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-037
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-038
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-039
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-040
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-041
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-042
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-043
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-044
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-045
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-046
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-047
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-048
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-GAT-049
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-GAT-050
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-051
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-GAT-052
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-001
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-002
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-003
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-004
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-005
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-006
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-03"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-03"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-03"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-006/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-007
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-03"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-03"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-03"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-007/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-008
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-009
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-010
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-03"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-03"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-03"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-010/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-011
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-03"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-03"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-03"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-011/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-012
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-03"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-03"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-03"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-012/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-013
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-014
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-03"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-03"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-03"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-014/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-015
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-016
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-03"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-03"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-03"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-016/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-017
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-03"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-03"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-03"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-017/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-018
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-019
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-PRJ-020
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-021
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-022
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: Mã phản hồi 401, mong đợi 200
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-022/step-1.json
+  manual: false
+- tc: TC-PRJ-023
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-024
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-025
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-19"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-19"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-19"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-025/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-026
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-19"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-19"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-19"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-026/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-027
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-028
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-029
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-030
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-031
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-032
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-033
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-034
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-035
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-036
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-037
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-038
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-039
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-05"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-05"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-05"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-039/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-040
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: Mã phản hồi 401, mong đợi 200
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-040/step-1.json
+  manual: false
+- tc: TC-PRJ-041
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-05"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-05"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-05"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-041/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-042
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-05"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-05"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-05"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-042/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-043
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-05"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-05"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-05"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-043/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-044
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-05"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-05"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-05"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-044/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-045
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-05"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-05"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-05"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-045/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-046
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-05"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-05"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-05"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-046/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-047
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-05"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-05"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-05"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-047/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-048
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-05"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-05"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-05"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-048/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-049
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-05"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-05"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-05"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-049/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-050
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-05"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-05"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-05"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PRJ-050/screenshot-1.png
+  manual: false
+- tc: TC-PRJ-051
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PRJ-052
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-PUB-001
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PUB-002
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PUB-003
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PUB-004
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PUB-005
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PUB-006
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PUB-007
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PUB-008
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-PUB-009
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PUB-010
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-PUB-011
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-02"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-02"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-02"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PUB-011/screenshot-1.png
+  manual: false
+- tc: TC-PUB-012
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PUB-013
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PUB-014
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PUB-015
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PUB-016
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PUB-017
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PUB-018
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PUB-019
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PUB-020
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-21"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-21"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-21"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-PUB-020/screenshot-1.png
+  manual: false
+- tc: TC-PUB-021
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PUB-022
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-PUB-023
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S1-001
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-002
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-25"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-25"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-25"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-S1-002/screenshot-1.png
+  manual: false
+- tc: TC-S1-003
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-25"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-25"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-25"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-S1-003/screenshot-1.png
+  manual: false
+- tc: TC-S1-004
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-25"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-25"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-25"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-S1-004/screenshot-1.png
+  manual: false
+- tc: TC-S1-005
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-25"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-25"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-25"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-S1-005/screenshot-1.png
+  manual: false
+- tc: TC-S1-006
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-25"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-25"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-25"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-S1-006/screenshot-1.png
+  manual: false
+- tc: TC-S1-007
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-008
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-009
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-010
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-011
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-012
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-013
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-014
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S1-015
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S1-016
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-017
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-018
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-019
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-020
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-021
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-022
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-023
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-024
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-025
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-026
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-027
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-028
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-029
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S1-030
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-031
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-032
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S1-033
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-034
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-035
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-036
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-037
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-038
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-039
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-040
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-041
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-29"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-29"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-29"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-S1-041/screenshot-1.png
+  manual: false
+- tc: TC-S1-042
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-29"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-29"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-29"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-S1-042/screenshot-1.png
+  manual: false
+- tc: TC-S1-043
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-29"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-29"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-29"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-S1-043/screenshot-1.png
+  manual: false
+- tc: TC-S1-044
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-29"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-29"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-29"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-S1-044/screenshot-1.png
+  manual: false
+- tc: TC-S1-045
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-046
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-047
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-048
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S1-049
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-050
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S1-051
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-052
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-053
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-054
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-055
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-056
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-057
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-058
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-059
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-060
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-061
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S1-062
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-001
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S2-002
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: Mã phản hồi 401, mong đợi 200
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-S2-002/step-1.json
+  manual: false
+- tc: TC-S2-003
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-004
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-005
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-006
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-007
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-008
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-009
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S2-010
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-011
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-012
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-013
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-014
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-015
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-016
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-017
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-018
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-019
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-020
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-021
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-022
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-023
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-024
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-025
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-026
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-027
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-028
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-029
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-030
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-031
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-032
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-033
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-034
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-035
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-036
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-037
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-038
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-039
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-040
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-041
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-042
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-043
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S2-044
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-045
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-046
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-047
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S2-048
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-001
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-002
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-003
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-004
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-005
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-006
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-007
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S3-008
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-009
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-010
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-011
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-012
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-013
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-014
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-015
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-016
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-017
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-018
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-019
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-020
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-021
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S3-022
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-023
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-024
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-025
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-026
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-027
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-028
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-029
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-030
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-031
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-032
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-033
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-034
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-035
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-036
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-037
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-038
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-039
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-040
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-041
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-042
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-043
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-044
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-045
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S3-046
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-047
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-048
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-049
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S3-050
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-001
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S4-002
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-003
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-004
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-005
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-006
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-007
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-008
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-009
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-010
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-011
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-012
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-013
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-014
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-015
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-016
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-017
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-018
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-019
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-020
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-021
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-022
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-023
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-024
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-025
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-026
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-027
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-028
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-029
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-030
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-031
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-032
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-033
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-034
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-035
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-036
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-037
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-038
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-039
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-040
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-041
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-042
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-043
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-044
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-045
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-046
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S4-047
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-048
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-049
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-050
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-051
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-052
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-053
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-054
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-055
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S4-056
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-001
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S5-002
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-003
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-004
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-005
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-006
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-007
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-008
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-009
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-010
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-011
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-012
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-013
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-014
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-015
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-016
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-017
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-018
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-019
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-020
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-021
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-022
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-023
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-024
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-025
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-026
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-027
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-028
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-029
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-030
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-031
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-032
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-033
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-034
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-035
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-036
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-037
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-038
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-039
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-040
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-041
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-042
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-043
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-044
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-045
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-046
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-047
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-048
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-049
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-050
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-051
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-052
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-053
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-054
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S5-055
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-056
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-057
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-058
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-059
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-060
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-061
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-062
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-063
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-064
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-065
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-066
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-067
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-068
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-069
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-070
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-071
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-072
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-073
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-074
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-075
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-076
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-077
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-078
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-079
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-080
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-081
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-082
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-083
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-084
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-085
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-086
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-087
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-088
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-089
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-090
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-091
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-092
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-093
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-094
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-095
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-096
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-097
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-098
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-099
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-100
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S5-101
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-001
+  build: 0.1.0-p3.ea1f78b
+  outcome: pass
+  steps:
+  - step: 1
+    outcome: pass
+  - step: 2
+    outcome: pass
+  manual: true
+- tc: TC-S6-002
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-003
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: pass
+  - step: 2
+    outcome: fail
+    message: Không thấy cột như kết quả mong đợi (test Windows Pha 3)
+  manual: true
+- tc: TC-S6-004
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-005
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-006
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S6-007
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-008
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-009
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-010
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-011
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-012
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-013
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S6-014
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-015
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-016
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-017
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-018
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-019
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-020
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-021
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-022
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-023
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-024
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-025
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-026
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-027
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-028
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-029
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-030
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-031
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-032
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-033
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-034
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-035
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-036
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-62"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-62"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-62"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-S6-036/screenshot-1.png
+  manual: false
+- tc: TC-S6-037
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-038
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-62"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-62"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-62"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-S6-038/screenshot-1.png
+  manual: false
+- tc: TC-S6-039
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-040
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-62"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-62"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-62"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-S6-040/screenshot-1.png
+  manual: false
+- tc: TC-S6-041
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-042
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-043
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S6-044
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-045
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-046
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-047
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-048
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-049
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-050
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-051
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-052
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-053
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-054
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-055
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-056
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-057
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-058
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-059
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-060
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-061
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S6-062
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-063
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-064
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-065
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-066
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-067
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-068
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-069
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-070
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-071
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-072
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-073
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-074
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-075
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-076
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-077
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-078
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-079
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-080
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-081
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-082
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-083
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-084
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-085
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S6-086
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-087
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-088
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-TRC-001
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-13"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-13"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-13"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-TRC-001/screenshot-1.png
+  manual: false
+- tc: TC-TRC-002
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-TRC-003
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-TRC-004
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-TRC-005
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-TRC-006
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-TRC-007
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-TRC-008
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-TRC-009
+  build: 0.1.0-p3.ea1f78b
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: fail
+    message: |-
+      Error: expect(locator).toBeVisible() failed
+
+      Locator: locator('[data-scr="SCR-13"]')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+      Call log:
+        - Expect "toBeVisible" locator('[data-scr="SCR-13"]') with timeout 5000ms
+        - waiting for locator('[data-scr="SCR-13"]')
+  evidence:
+  - .sdlc/stages/S6/evidence/SIT-001/TC-TRC-009/screenshot-1.png
+  manual: false
+- tc: TC-TRC-010
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-TRC-011
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-TRC-012
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-TRC-013
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-TRC-014
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-TRC-015
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-TRC-016
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-TRC-017
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-TRC-018
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false

@@ -1,0 +1,23 @@
+# Người dùng và phân vai của dự án (User, RoleAssignment; mục 3.2 của DDD-00). Hệ thống ghi tệp này.
+users:
+- id: huy
+  displayName: Huy
+  email: huy@example.invalid
+  uiLanguage: vi
+roles:
+- userId: huy
+  permissions:
+  - admin
+  - author
+  - signer
+  - viewer
+  signRoles:
+  - Chủ sản phẩm
+  - Đơn vị nghiệp vụ
+  - Trưởng nhóm BA
+  - Kiến trúc sư trưởng
+  - Trưởng thiết kế
+  - Trưởng nhóm kỹ thuật
+  - Trưởng nhóm kiểm thử
+  - Vận hành
+  - An toàn thông tin

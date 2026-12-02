@@ -1,0 +1,19 @@
+runId: R20261202-034240-4x3m
+stage: 6
+agentType: translate
+model: claude-opus-5-5
+connectionMode: subscription
+startedBy: huy
+startedAt: 2026-12-02T03:42:44Z
+outcome: completed
+target: TEST-TC-GAT@en
+units:
+- name: bang-ghi-nhan-thay-doi
+  status: committed
+  commit: ede19375057e5e7bdf3927ed3495219f64e1bb69
+  files:
+  - docs/TEST/test-case-gat.en.md
+endedAt: 2026-12-02T03:44:42Z
+inputTokens: 263694
+outputTokens: 12005
+costNote: subscription

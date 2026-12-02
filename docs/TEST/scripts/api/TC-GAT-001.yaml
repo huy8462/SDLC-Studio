@@ -1,0 +1,38 @@
+tc: TC-GAT-001
+steps:
+  # Điều kiện trước: cổng 1 Đang soạn, giai đoạn 2 Chưa mở
+  - method: GET
+    path: /api/v1/projects/DA-MAU/gates
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: '$[0].gate', equals: 1}
+        - {path: '$[0].status', equals: drafting}
+        - {path: '$[1].gate', equals: 2}
+        - {path: '$[1].status', equals: not_open}
+  # Bước 2: bấm chạy tác tử soạn giai đoạn 2
+  - method: POST
+    path: /api/v1/projects/DA-MAU/runs
+    headers: {Accept: application/json, Content-Type: application/json}
+    body: {stage: 2, agentType: compose}
+    expect:
+      status: 422
+      body:
+        - {path: $.code, equals: ERR-GAT-01}
+        - {path: $.message, contains: Giai đoạn chưa mở}
+  # Kết quả mong đợi: giai đoạn 2 vẫn Chưa mở; không có lần chạy tác tử mới ở giai đoạn 2
+  - method: GET
+    path: /api/v1/projects/DA-MAU/gates
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: '$[1].status', equals: not_open}
+  - method: GET
+    path: /api/v1/projects/DA-MAU/runs?stage=2&outcome=running
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: '$[0]', exists: false}

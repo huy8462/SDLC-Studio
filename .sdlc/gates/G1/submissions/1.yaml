@@ -1,0 +1,121 @@
+gate: 1
+seq: 1
+commit: 247db23e277fe8ba5431cfd38b87fa5f39f7be16
+submittedBy: huy
+submittedAt: 2026-12-02T00:19:50Z
+documents:
+- docId: BRD-00
+  version: "1.2"
+- docId: BRD-01
+  version: "1.1"
+- docId: BRD-02
+  version: "1.1"
+- docId: BRD-03
+  version: "1.1"
+- docId: BRD-04
+  version: "1.1"
+- docId: BRD-05
+  version: "1.2"
+- docId: BRD-06
+  version: "1.1"
+- docId: BRD-07
+  version: "1.1"
+- docId: BRD-08
+  version: "1.1"
+- docId: BRD-SDLC-STUDIO
+  version: "1.2"
+result: pass
+checks:
+- check: CHK-COR-01
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-02
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-03
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-04
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-05
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-06
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-07
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-08
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-09
+  kind: flag
+  outcome: fail
+  violations:
+  - kind: rule
+    check: CHK-COR-09
+    docId: BRD-01
+    code: BR-S1-01
+    line: 113
+    message: 'Từ mơ hồ "một số"; gợi ý: Liệt kê đủ hoặc nêu tiêu chí xác định'
+- check: CHK-COR-10
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-COR-11
+  kind: stat
+  outcome: stat
+  value: "1"
+  violations: []
+- check: CHK-S1-01
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S1-02
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S1-03
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S1-04
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S1-05
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S1-06
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S1-07
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S1-08
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-S1-09
+  kind: flag
+  outcome: pass
+  value: "0"
+  violations: []
+- check: CHK-S1-10
+  kind: stat
+  outcome: stat
+  value: nguồn dùng 0, không dùng 0; số liệu 0; nhận định suy từ nguồn 0, chưa kiểm chứng 0; đoạn chưa phân loại 0; điểm mở còn mở 1; chuỗi chờ xác nhận của điểm mở đã quyết định 0
+  violations: []

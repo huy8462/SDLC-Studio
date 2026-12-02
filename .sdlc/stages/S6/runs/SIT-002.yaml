@@ -1,0 +1,26 @@
+seq: 2
+build: 0.1.0-p3.ea1f78b
+environment: sit-studio
+runBy: huy
+startedAt: 2026-12-02T04:47:31Z
+endedAt: 2026-12-02T04:47:31Z
+results:
+- tc: TC-S6-001
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: true
+- tc: TC-S6-002
+  build: 0.1.0-p3.ea1f78b
+  outcome: not_run
+  steps: []
+  manual: false
+- tc: TC-S6-003
+  build: 0.1.0-p3.ea1f78b
+  outcome: pass
+  steps:
+  - step: 1
+    outcome: pass
+  - step: 2
+    outcome: pass
+  manual: true

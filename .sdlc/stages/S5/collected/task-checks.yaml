@@ -1,0 +1,262 @@
+kind: task-checks
+commit: ea1f78b0a36cbd5523216d9e4bb259c06fd7025a
+at: 2026-12-02T04:32:05Z
+result:
+  results:
+  - checkType: build
+    tool: npm
+    outcome: pass
+    findings: []
+  - checkType: unit_test
+    tool: vitest
+    outcome: pass
+    findings: []
+  - checkType: lint
+    tool: npm
+    outcome: pass
+    findings: []
+  - checkType: api_contract
+    tool: node
+    outcome: pass
+    findings: []
+  - checkType: migration
+    tool: node
+    outcome: pass
+    findings: []
+  - checkType: sast
+    tool: semgrep
+    outcome: pass
+    findings:
+    - level: warning
+      location: .github\workflows\ci.yml:29
+      description: "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag: GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    - level: warning
+      location: .github\workflows\ci.yml:33
+      description: "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag: GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    - level: warning
+      location: .github\workflows\ci.yml:66
+      description: "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag: GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    - level: warning
+      location: .github\workflows\ci.yml:70
+      description: "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag: GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    - level: warning
+      location: .github\workflows\ci.yml:84
+      description: "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag: GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    - level: warning
+      location: .github\workflows\ci.yml:99
+      description: "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag: GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    - level: warning
+      location: .github\workflows\ci.yml:117
+      description: "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag: GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+    - level: warning
+      location: packages\core\change\codes.ts:37
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `to` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\core\docstore\code-kinds.ts:43
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `format` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\core\gate\checks\cor-words.ts:15
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `word` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\core\publish\html.ts:39
+      description: "javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization: Detected a call to `replaceAll()` in an attempt to HTML escape the string `s`. Manually sanitizing input through a manually built list can be circumvented in many situations, and it's better to use a well known sanitization library such as `sanitize-html` or `DOMPurify`."
+    - level: warning
+      location: packages\core\publish\html.ts:39
+      description: |-
+        javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization: Detected a call to `replaceAll()` in an attempt to HTML escape the string `s
+            .replaceAll('&', '&amp;')`. Manually sanitizing input through a manually built list can be circumvented in many situations, and it's better to use a well known sanitization library such as `sanitize-html` or `DOMPurify`.
+    - level: warning
+      location: packages\core\publish\html.ts:39
+      description: |-
+        javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization: Detected a call to `replaceAll()` in an attempt to HTML escape the string `s
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')`. Manually sanitizing input through a manually built list can be circumvented in many situations, and it's better to use a well known sanitization library such as `sanitize-html` or `DOMPurify`.
+    - level: warning
+      location: packages\core\publish\html.ts:39
+      description: |-
+        javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization: Detected a call to `replaceAll()` in an attempt to HTML escape the string `s
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;')`. Manually sanitizing input through a manually built list can be circumvented in many situations, and it's better to use a well known sanitization library such as `sanitize-html` or `DOMPurify`.
+    - level: warning
+      location: packages\core\publish\xlsx.ts:106
+      description: "javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization: Detected a call to `replaceAll()` in an attempt to HTML escape the string `s`. Manually sanitizing input through a manually built list can be circumvented in many situations, and it's better to use a well known sanitization library such as `sanitize-html` or `DOMPurify`."
+    - level: warning
+      location: packages\core\publish\xlsx.ts:106
+      description: |-
+        javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization: Detected a call to `replaceAll()` in an attempt to HTML escape the string `s
+            .replaceAll('&', '&amp;')`. Manually sanitizing input through a manually built list can be circumvented in many situations, and it's better to use a well known sanitization library such as `sanitize-html` or `DOMPurify`.
+    - level: warning
+      location: packages\core\publish\xlsx.ts:106
+      description: |-
+        javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization: Detected a call to `replaceAll()` in an attempt to HTML escape the string `s
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')`. Manually sanitizing input through a manually built list can be circumvented in many situations, and it's better to use a well known sanitization library such as `sanitize-html` or `DOMPurify`.
+    - level: warning
+      location: packages\core\publish\xlsx.ts:106
+      description: |-
+        javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization: Detected a call to `replaceAll()` in an attempt to HTML escape the string `s
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;')`. Manually sanitizing input through a manually built list can be circumvented in many situations, and it's better to use a well known sanitization library such as `sanitize-html` or `DOMPurify`.
+    - level: warning
+      location: packages\core\tools\results.ts:103
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `name` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s1\src\checks.ts:90
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `prefix` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s1\src\text.ts:199
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `units` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s2\src\rules.ts:40
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `prefix` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s2\src\rules.ts:105
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `prefix` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s2\src\rules.ts:263
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `code` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s3\src\apispec.ts:123
+      description: "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop: Possibility of prototype polluting function detected. By adding or modifying attributes of an object prototype, it is possible to create attributes that exist on every object, or replace critical attributes with malicious ones. This can be problematic if the software depends on existence or non-existence of certain attributes, or uses pre-defined attributes of object prototype (such as hasOwnProperty, toString or valueOf). Possible mitigations might be: freezing the object prototype, using an object without prototypes (via Object.create(null) ), blocking modifications of attributes that resolve to object prototype, using Map instead of object."
+    - level: warning
+      location: packages\stages\s3\src\apispec.ts:124
+      description: "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop: Possibility of prototype polluting function detected. By adding or modifying attributes of an object prototype, it is possible to create attributes that exist on every object, or replace critical attributes with malicious ones. This can be problematic if the software depends on existence or non-existence of certain attributes, or uses pre-defined attributes of object prototype (such as hasOwnProperty, toString or valueOf). Possible mitigations might be: freezing the object prototype, using an object without prototypes (via Object.create(null) ), blocking modifications of attributes that resolve to object prototype, using Map instead of object."
+    - level: warning
+      location: packages\stages\s3\src\apispec.ts:783
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `prefix` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s3\src\assignment.ts:227
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `k` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s3\src\checks.ts:187
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `prefix` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s3\src\generate.ts:851
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `k` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s3\src\tsd.ts:38
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `prefix` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s3\src\tsd.ts:347
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `text` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s4\src\agents.test.ts:306
+      description: "javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag: Cannot determine what 'html' is and it is used with a '<script>' tag. This could be susceptible to cross-site scripting (XSS). Ensure 'html' is not externally controlled, or sanitize this data."
+    - level: warning
+      location: packages\stages\s4\src\checks.ts:358
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `input` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s4\src\rules.ts:545
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `tag` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s5\src\code-trace.ts:30
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `code` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s5\src\commit-rules.ts:106
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `d` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s5\src\import.ts:37
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `pr` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s5\src\import.ts:38
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `pr` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s5\src\task-codes.ts:67
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `path` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s5\src\task-codes.ts:67
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `text` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s5\src\task-codes.ts:71
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `path` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s5\src\task-codes.ts:71
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `text` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s6\src\api-script.ts:138
+      description: "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop: Possibility of prototype polluting function detected. By adding or modifying attributes of an object prototype, it is possible to create attributes that exist on every object, or replace critical attributes with malicious ones. This can be problematic if the software depends on existence or non-existence of certain attributes, or uses pre-defined attributes of object prototype (such as hasOwnProperty, toString or valueOf). Possible mitigations might be: freezing the object prototype, using an object without prototypes (via Object.create(null) ), blocking modifications of attributes that resolve to object prototype, using Map instead of object."
+    - level: warning
+      location: packages\stages\s6\src\api-script.ts:142
+      description: "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop: Possibility of prototype polluting function detected. By adding or modifying attributes of an object prototype, it is possible to create attributes that exist on every object, or replace critical attributes with malicious ones. This can be problematic if the software depends on existence or non-existence of certain attributes, or uses pre-defined attributes of object prototype (such as hasOwnProperty, toString or valueOf). Possible mitigations might be: freezing the object prototype, using an object without prototypes (via Object.create(null) ), blocking modifications of attributes that resolve to object prototype, using Map instead of object."
+    - level: warning
+      location: packages\stages\s6\src\rules.ts:62
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `prefix` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s6\src\rules.ts:76
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `prefix` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s6\src\rules.ts:550
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `name` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s6\src\rules.ts:922
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `p` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\web\src\mermaid-frame.ts:28
+      description: "javascript.browser.security.insufficient-postmessage-origin-validation.insufficient-postmessage-origin-validation: No validation of origin is done by the addEventListener API. It may be possible to exploit this flaw to perform Cross Origin attacks such as Cross-Site Scripting(XSS)."
+    - level: warning
+      location: packages\web\src\screens\s1\s1-text.ts:114
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `kind` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\web\src\screens\s2\Apis.tsx:40
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `kind` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packs\default\templates\BRD\template.html.hbs:8
+      description: "javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape: Detected an explicit unescape in a Mustache template, using triple braces '{{{...}}}' or ampersand '&'. If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. If you must do this, ensure no external data can reach this location."
+    - level: warning
+      location: packs\default\templates\BRD\template.html.hbs:11
+      description: "javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape: Detected an explicit unescape in a Mustache template, using triple braces '{{{...}}}' or ampersand '&'. If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. If you must do this, ensure no external data can reach this location."
+    - level: warning
+      location: packs\default\templates\BRD\template.html.hbs:12
+      description: "javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape: Detected an explicit unescape in a Mustache template, using triple braces '{{{...}}}' or ampersand '&'. If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. If you must do this, ensure no external data can reach this location."
+    - level: warning
+      location: packs\default\templates\BRD\template.html.hbs:14
+      description: "javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape: Detected an explicit unescape in a Mustache template, using triple braces '{{{...}}}' or ampersand '&'. If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. If you must do this, ensure no external data can reach this location."
+    - level: warning
+      location: packs\default\templates\BRD\template.html.hbs:16
+      description: "javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape: Detected an explicit unescape in a Mustache template, using triple braces '{{{...}}}' or ampersand '&'. If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. If you must do this, ensure no external data can reach this location."
+    - level: warning
+      location: packs\default\templates\SRS\template.html.hbs:8
+      description: "javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape: Detected an explicit unescape in a Mustache template, using triple braces '{{{...}}}' or ampersand '&'. If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. If you must do this, ensure no external data can reach this location."
+    - level: warning
+      location: packs\default\templates\SRS\template.html.hbs:11
+      description: "javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape: Detected an explicit unescape in a Mustache template, using triple braces '{{{...}}}' or ampersand '&'. If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. If you must do this, ensure no external data can reach this location."
+    - level: warning
+      location: packs\default\templates\SRS\template.html.hbs:12
+      description: "javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape: Detected an explicit unescape in a Mustache template, using triple braces '{{{...}}}' or ampersand '&'. If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. If you must do this, ensure no external data can reach this location."
+    - level: warning
+      location: packs\default\templates\SRS\template.html.hbs:14
+      description: "javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape: Detected an explicit unescape in a Mustache template, using triple braces '{{{...}}}' or ampersand '&'. If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. If you must do this, ensure no external data can reach this location."
+    - level: warning
+      location: packs\default\templates\SRS\template.html.hbs:16
+      description: "javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape: Detected an explicit unescape in a Mustache template, using triple braces '{{{...}}}' or ampersand '&'. If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. If you must do this, ensure no external data can reach this location."
+    - level: warning
+      location: tools\dev\tokens-to-theme.mjs:77
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `name` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: tools\spikes\claude\apikey-env.mjs:207
+      description: "javascript.lang.security.audit.spawn-shell-true.spawn-shell-true: Found '$SPAWN' with '{shell: win}'. This is dangerous because this call will spawn the command using a shell process. Doing so propagates current shell settings and variables, which makes it much easier for a malicious actor to execute commands. Use '{shell: false}' instead."
+    - level: warning
+      location: tools\uiux\capture.js:56
+      description: "javascript.playwright.security.audit.playwright-goto-injection.playwright-goto-injection: If unverified user data can reach the `goto` method it can result in Server-Side Request Forgery vulnerabilities"
+    - level: warning
+      location: tools\uiux\capture.js:70
+      description: "javascript.playwright.security.audit.playwright-evaluate-code-injection.playwright-evaluate-code-injection: If unverified user data can reach the `evaluate` method it can result in Server-Side Request Forgery vulnerabilities"
+    - level: warning
+      location: tools\uiux\capture.js:84
+      description: "javascript.playwright.security.audit.playwright-goto-injection.playwright-goto-injection: If unverified user data can reach the `goto` method it can result in Server-Side Request Forgery vulnerabilities"
+    - level: warning
+      location: tools\uiux\gen.py:285
+      description: "python.lang.security.audit.non-literal-import.non-literal-import: Untrusted user input in `importlib.import_module()` function allows an attacker to load arbitrary code. Avoid dynamic values in `importlib.import_module()` or use a whitelist to prevent running untrusted code."
+  - checkType: secrets
+    tool: gitleaks
+    outcome: pass
+    findings: []
+  - checkType: dependencies
+    tool: osv-scanner
+    outcome: pass
+    findings:
+    - level: warning
+      location: C:/Users/Administrator/AppData/Local/Temp/sdlc-s5-main-k03E9d/package-lock.json
+      description: "CVE-2026-103923: Package 'katex@0.16.47' is vulnerable to 'CVE-2026-103923' (also known as 'GHSA-238p-pmpm-9mq7')."

@@ -1,0 +1,29 @@
+runId: R20261202-045708-4rw7
+stage: 6
+agentType: translate
+model: claude-opus-5-5
+connectionMode: subscription
+startedBy: huy
+startedAt: 2026-12-02T04:57:12Z
+outcome: completed
+target: TEST-NGHIEM-THU@en
+units:
+- name: changelog
+  status: committed
+  commit: 535803097d42c285543986b9fb169b91b4a98414
+  files:
+  - docs/TEST/bien-ban-nghiem-thu.en.md
+- name: "1"
+  status: committed
+  commit: 1b519c29bf86ef8715079386ed8d7afdc65715a1
+  files:
+  - docs/TEST/bien-ban-nghiem-thu.en.md
+- name: "3"
+  status: committed
+  commit: 897e37d59f8e46bd78b3131d99e27e88e559a408
+  files:
+  - docs/TEST/bien-ban-nghiem-thu.en.md
+endedAt: 2026-12-02T04:59:02Z
+inputTokens: 194653
+outputTokens: 8285
+costNote: subscription

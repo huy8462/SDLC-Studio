@@ -1,0 +1,1310 @@
+kind: tc-approval
+commit: 897e37d59f8e46bd78b3131d99e27e88e559a408
+at: 2026-12-02T05:02:14Z
+result:
+  approval:
+    approvedBy: huy
+    approvedAt: 2026-12-02T03:27:52Z
+    commit: 81bf859925e1942d5c222aefe20a4dbba41f1752
+    expectedEdits: []
+  expected:
+  - tc: TC-AIC-001
+    value: Cả lúc lưu và lúc bấm "Kiểm tra" đều báo kết nối thành công trong tối đa 30 giây
+  - tc: TC-AIC-002
+    value: Trường 3 hiện "đã đăng nhập" và thời điểm kiểm tra; không có ô nhập thông tin đăng nhập; không tệp nào của SDLC Studio chứa thông tin đăng nhập hay mã phiên
+  - tc: TC-AIC-003
+    value: Trường 3 hiện "chưa đăng nhập" và hướng dẫn đăng nhập trong Claude Code
+  - tc: TC-AIC-004
+    value: Báo "Không xác thực được với Claude" (ERR-AIC-02); đúng 1 lần gọi, không gọi lại
+  - tc: TC-AIC-005
+    value: Báo "Đã hết hạn mức sử dụng" (ERR-AIC-03); đúng 1 lần gọi, không gọi lại
+  - tc: TC-AIC-006
+    value: Báo kết quả "không kết nối được"; có kết quả trong tối đa 30 giây (không tính thời gian chờ gọi lại)
+  - tc: TC-AIC-007
+    value: Báo "Chưa cấu hình kết nối Claude" (ERR-AIC-01); không có lần chạy mới
+  - tc: TC-AIC-008
+    value: Báo "Mô hình chưa được cho phép" (ERR-AIC-04); không chạy; nhật ký không có lần gọi claude-opus-5-5
+  - tc: TC-AIC-009
+    value: Có 1 lần gọi đầu và 3 lần gọi lại cách nhau 5, 15, 45 giây (sai số 1 giây); sau đó báo "Mất kết nối tới Claude" (ERR-AIC-05); lần chạy có kết quả "lỗi"
+  - tc: TC-AIC-010
+    value: Lần chạy tiếp tục sau lần gọi lại thứ 2 và có kết quả "hoàn thành"; không báo ERR-AIC-05
+  - tc: TC-AIC-011
+    value: Báo ERR-AIC-03; lần chạy dừng; 2 tệp đã commit còn trong repo; không có tệp dở chưa commit
+  - tc: TC-AIC-012
+    value: Sau 10 phút SCR-22 báo "không phản hồi" và cho người soạn chọn dừng hoặc chờ; lần chạy chưa tự dừng
+  - tc: TC-AIC-013
+    value: SCR-20 chỉ hiện 4 ký tự cuối của khóa; không tìm thấy khóa trong repo, lịch sử git và nhật ký
+  - tc: TC-AIC-014
+    value: Không lưu; trường Khóa API báo bắt buộc khi chọn khóa API
+  - tc: TC-AIC-015
+    value: Không lưu; trường Danh sách mô hình báo cần ít nhất 1 mô hình
+  - tc: TC-AIC-016
+    value: Danh sách chỉ có 2 mô hình đã cấu hình; mặc định là claude-sonnet-5-5 (mô hình đầu tiên)
+  - tc: TC-AIC-017
+    value: Không lưu; trường đơn giá báo phải lớn hơn hoặc bằng 0
+  - tc: TC-AIC-018
+    value: Lưu được; đơn giá vào là 0
+  - tc: TC-AIC-019
+    value: Lưu được với 4 chữ số thập phân
+  - tc: TC-AIC-020
+    value: Không lưu; trường báo tối đa 4 chữ số thập phân
+  - tc: TC-AIC-021
+    value: Mặc định là USD; nhập "US" không lưu, trường báo cần 3 ký tự
+  - tc: TC-AIC-022
+    value: '"Không tải được dữ liệu" (ERR-PRJ-06) kèm nút "Thử lại"; lựa chọn đang nhập vẫn giữ'
+  - tc: TC-AIC-023
+    value: Lần chạy soạn ghi mô hình claude-sonnet-5-5; lần chạy review ghi claude-haiku-5-5
+  - tc: TC-AIC-024
+    value: Lần chạy được tạo; đầu vào gồm skill của gói giai đoạn 1 và các tài liệu Đã ký mà giai đoạn 1 cần (phiếu ý tưởng, tài liệu tham khảo); thư mục được phép ghi là docs/BRD
+  - tc: TC-AIC-025
+    value: Báo "Đang có tác tử chạy ở giai đoạn này" (ERR-AIC-06); không có lần chạy thứ hai
+  - tc: TC-AIC-026
+    value: Lần chạy giai đoạn 4 được tạo (quy tắc chỉ giới hạn trên cùng một giai đoạn)
+  - tc: TC-AIC-027
+    value: 'Trước khi dừng: hiện bước hiện tại, tệp đã ghi, thời gian đã chạy. Sau khi dừng: lần chạy có kết quả "bị dừng"; thư mục docs không còn tệp dở chưa commit'
+  - tc: TC-AIC-028
+    value: 'Bước 1: thấy tiến độ. Bước 2: không có nút dừng. Bước 3: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-AIC-029
+    value: Mỗi lần chạy ghi giai đoạn, loại tác tử, mô hình, thời điểm bắt đầu, kết thúc, lượng sử dụng, kết quả (hoàn thành, bị dừng, lỗi); bản ghi không chứa nội dung hội thoại
+  - tc: TC-AIC-030
+    value: Chi phí của lần chạy là 0,81 USD
+  - tc: TC-AIC-031
+    value: Chi phí của lần chạy để trống; lần chạy được đánh dấu "chưa có đơn giá"; token vào 50.000 và token ra 10.000 vẫn được ghi
+  - tc: TC-AIC-032
+    value: Lần chạy chỉ có lượng sử dụng do gói thuê bao báo; cột chi phí không có số tiền
+  - tc: TC-AIC-033
+    value: "Giai đoạn 1: tác tử soạn 10 phút, 0,81 USD; tác tử review 2 phút, 0,20 USD. Giai đoạn 2: tác tử soạn 15 phút, 1,00 USD. Tổng dự án 27 phút, 2,01 USD; mỗi dòng có lượng sử dụng"
+  - tc: TC-AIC-034
+    value: 'Bước 1: trạng thái đang tải rồi trạng thái rỗng; Người xem xem được. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-AIC-035
+    value: Có đúng 5 dòng, mỗi dòng ghi thời điểm, mô hình, giai đoạn 1, mã lần chạy; không tìm thấy nội dung BRD trong nhật ký
+  - tc: TC-AIC-036
+    value: Không tệp skill nào chứa tên mô hình hay cách kết nối; tên mô hình và cách kết nối có trong tham số của lần chạy
+  - tc: TC-CHG-001
+    value: CR được cấp mã CR-01, trạng thái Mới; tệp CR và danh sách tác động có trong .sdlc/cr
+  - tc: TC-CHG-002
+    value: Báo "Cần chọn ít nhất một mã hợp lệ" (ERR-CHG-01); không tạo CR
+  - tc: TC-CHG-003
+    value: Báo ERR-CHG-01; không tạo CR
+  - tc: TC-CHG-004
+    value: Không tạo CR; trường Tiêu đề báo bắt buộc
+  - tc: TC-CHG-005
+    value: CR được tạo; tiêu đề lưu đủ 150 ký tự
+  - tc: TC-CHG-006
+    value: Không tạo CR; trường Tiêu đề báo lỗi 1 đến 150 ký tự hoặc ô nhập không nhận ký tự thứ 151
+  - tc: TC-CHG-007
+    value: Không tạo CR; trường Mô tả thay đổi báo lỗi 10 đến 5.000 ký tự
+  - tc: TC-CHG-008
+    value: CR được tạo
+  - tc: TC-CHG-009
+    value: Không tạo CR; trường Mô tả thay đổi báo lỗi 10 đến 5.000 ký tự hoặc ô nhập không nhận ký tự thứ 5.001
+  - tc: TC-CHG-010
+    value: Danh sách có BO-01 (tầng trên), FR-S1-01 và SCR-25 (tầng dưới) kèm tài liệu, mục, cổng 1 và cổng 2; nhóm theo giai đoạn 1 và giai đoạn 2; mọi dòng có nguồn "hệ thống"
+  - tc: TC-CHG-011
+    value: Danh sách chỉ có BRD (tài liệu chứa BRQ-08) và cổng 1
+  - tc: TC-CHG-012
+    value: Dòng SCR-26 có nguồn "sửa tay" và lý do; dòng SCR-25 được ghi là bớt tay kèm lý do; danh sách do hệ thống lập ban đầu vẫn được lưu
+  - tc: TC-CHG-013
+    value: Báo "Cần nhập lý do" (ERR-CHG-02); không lưu dòng
+  - tc: TC-CHG-014
+    value: Không lưu dòng; báo ERR-CHG-02 hoặc lỗi độ dài 5 đến 500 ký tự
+  - tc: TC-CHG-015
+    value: Dòng được lưu với lý do "Thiếu"
+  - tc: TC-CHG-016
+    value: Dòng được lưu, lý do đủ 500 ký tự
+  - tc: TC-CHG-017
+    value: Không lưu dòng; báo lỗi 5 đến 500 ký tự hoặc ô nhập không nhận ký tự thứ 501
+  - tc: TC-CHG-018
+    value: CR-01 sang Đã duyệt; BRD và SRS sang Cần cập nhật (không về Nháp); cổng 1 và cổng 2 sang Mở lại; bước 3 lưu được, không báo ERR-DOC-03; CR-01 sang Đang thực hiện
+  - tc: TC-CHG-019
+    value: Báo "Cần nhập lý do từ chối" (ERR-CHG-03); CR-02 giữ Mới
+  - tc: TC-CHG-020
+    value: Không lưu; trường Lý do từ chối báo lỗi 10 đến 2.000 ký tự
+  - tc: TC-CHG-021
+    value: CR-02 sang Từ chối, lưu lý do; tài liệu và cổng không đổi trạng thái
+  - tc: TC-CHG-022
+    value: Không có nút "Duyệt", "Từ chối"; gọi trực tiếp bị từ chối với ERR-PRJ-05; CR-03 giữ Mới
+  - tc: TC-CHG-023
+    value: Báo "Có cổng phía trước đang mở lại" kèm số cổng 1 và mã CR-01 (ERR-GAT-06); không tạo lần nộp; nội dung SRS đang soạn giữ nguyên
+  - tc: TC-CHG-024
+    value: Lần nộp được tạo; không báo ERR-GAT-06
+  - tc: TC-CHG-025
+    value: Dòng mới của bảng ghi mã CR-01
+  - tc: TC-CHG-026
+    value: "Bước 1: CR-01 ở Đang thực hiện. Bước 3: CR-01 ở Đã đóng"
+  - tc: TC-CHG-027
+    value: "Không lọc: 8 dòng. Lọc Đã đóng: đúng 3 dòng, mọi dòng ở Đã đóng"
+  - tc: TC-CHG-028
+    value: 'Bước 1: trạng thái đang tải rồi trạng thái rỗng. Bước 2: không có nút "Tạo CR". Bước 3: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-CHG-029
+    value: Dòng được lưu (Người ký có quyền sửa danh sách tác động)
+  - tc: TC-DOC-001
+    value: Tệp nguồn của BRD nằm trong docs/BRD; bản tiếng Việt và bản tiếng Anh cùng thư mục, phân biệt bằng hậu tố .vi và .en; không có tệp tài liệu ngoài docs/BRD
+  - tc: TC-DOC-002
+    value: Hiển thị mục lục; nội dung theo mục, mỗi mục có mã định danh (BO-xx, BRQ-xx); sơ đồ vẽ thành hình; phiên bản 0.1; trạng thái Nháp; ngôn ngữ Tiếng Việt
+  - tc: TC-DOC-003
+    value: Mục hiển thị nội dung mới; repo có đúng 1 commit mới, tác giả "Người dùng mẫu B", thời điểm commit trùng thời điểm lưu (sai số dưới 1 phút)
+  - tc: TC-DOC-004
+    value: Tab thứ nhất báo "Tài liệu đã thay đổi từ lúc bạn mở" (ERR-DOC-02); nội dung đang sửa vẫn còn trên màn hình; không có commit mới từ tab thứ nhất
+  - tc: TC-DOC-005
+    value: Bị từ chối với "Không chuyển được trạng thái tài liệu" (ERR-DOC-01); BRD giữ Nháp
+  - tc: TC-DOC-006
+    value: BRD chuyển Nháp sang Chờ ký; cổng 1 sang Chờ ký
+  - tc: TC-DOC-007
+    value: Mục mới nhận mã FR-MAU-07
+  - tc: TC-DOC-008
+    value: FR-MAU-05 vẫn có trong tài liệu với ghi chú "Không áp dụng" và lý do "Gộp vào FR-MAU-04"; mã FR-MAU-05 vẫn có trong chỉ mục mã với trạng thái không áp dụng
+  - tc: TC-DOC-009
+    value: Mục mới nhận mã FR-MAU-06; không mục nào nhận lại mã FR-MAU-05
+  - tc: TC-DOC-010
+    value: Báo "Cần nhập lý do không áp dụng" (ERR-DOC-04); không lưu; FR-MAU-04 giữ nguyên
+  - tc: TC-DOC-011
+    value: Không lưu; trường Lý do báo lỗi 5 đến 500 ký tự
+  - tc: TC-DOC-012
+    value: Lưu được; FR-MAU-04 ghi "Không áp dụng" với lý do "Gộp 4"
+  - tc: TC-DOC-013
+    value: Lưu được; lý do lưu đủ 500 ký tự
+  - tc: TC-DOC-014
+    value: Không lưu; trường Lý do báo lỗi 5 đến 500 ký tự hoặc ô nhập không nhận ký tự thứ 501
+  - tc: TC-DOC-015
+    value: 'Bước 1: báo "Tài liệu đã ký; cần có yêu cầu thay đổi được duyệt" (ERR-DOC-03) và hỏi xác nhận. Bước 2: có 1 commit mới; BRD về Nháp; cổng 1 về Đang soạn; hồ sơ ký của cổng 1 được đánh dấu hết hiệu lực trên SCR-12'
+  - tc: TC-DOC-016
+    value: Phiên bản thành 0.2; bảng có thêm đúng 1 dòng với cột "Phiên bản mới" là 0.2; dòng này nằm trong 1 commit tạo trước kết quả CHK của lần nộp
+  - tc: TC-DOC-017
+    value: Phiên bản vẫn 0.2; bảng ghi nhận thay đổi không có thêm dòng
+  - tc: TC-DOC-018
+    value: Dòng mới của bảng ghi nhận thay đổi ghi mã CR-01
+  - tc: TC-DOC-019
+    value: BRQ-05 ở nhóm mục thêm; BRQ-04 ở nhóm mục bỏ; BRQ-02 ở nhóm mục sửa kèm nội dung cũ và mới; các mục khác không xuất hiện
+  - tc: TC-DOC-020
+    value: Không so sánh; trường Phiên bản cũ báo phải khác phiên bản mới
+  - tc: TC-DOC-021
+    value: Tài liệu = BRD; Phiên bản mới = bản đang soạn; Phiên bản cũ = 0.2; danh sách Tài liệu chỉ có tài liệu của DA-MAU
+  - tc: TC-DOC-022
+    value: Ba đoạn được hiển thị với ba trạng thái khác nhau; danh sách điểm mở có đúng điểm 1 và điểm 2
+  - tc: TC-DOC-023
+    value: 'Bước 1: trạng thái đang tải rồi nội dung. Bước 2: không có nút sửa. Bước 3: "Không tải được dữ liệu" (ERR-PRJ-06) kèm nút "Thử lại"'
+  - tc: TC-DOC-024
+    value: '"Không tải được dữ liệu" (ERR-PRJ-06) kèm nút "Thử lại"; lựa chọn tài liệu và phiên bản vẫn giữ'
+  - tc: TC-EVL-001
+    value: "Mỗi dự án mẫu có đầu vào, đáp án và danh sách lỗi cài sẵn; danh sách lỗi có đủ 4 loại: mã mồ côi, mã trùng, tham chiếu tới mã không tồn tại, yêu cầu thiếu test case"
+  - tc: TC-EVL-002
+    value: "Có kết quả cho mọi giai đoạn của mọi dự án mẫu: tỷ lệ lỗi cài sẵn được phát hiện, tỷ lệ theo BR-COR-24, số dòng thừa; mã thoát 0"
+  - tc: TC-EVL-003
+    value: Tỷ lệ hiển thị 91,6 %; số dòng thừa là 2
+  - tc: TC-EVL-004
+    value: Tỷ lệ 100,0 %; số dòng thừa 0
+  - tc: TC-EVL-005
+    value: Tỷ lệ 83,3 % (tính trên danh sách trước khi sửa tay, cắt bỏ 83,33); 2 dòng thêm tay không được tính
+  - tc: TC-EVL-006
+    value: Chỉ có kết quả của giai đoạn 1; mã thoát 0
+  - tc: TC-EVL-007
+    value: Báo "Chưa cấu hình kết nối Claude" (ERR-AIC-01) cho phần cần tác tử; mã thoát 2
+  - tc: TC-EVL-008
+    value: Phần lỗi truy vết chạy xong không cần kết nối Claude; có tỷ lệ lỗi cài sẵn được phát hiện; mã thoát 0
+  - tc: TC-EVL-009
+    value: Mỗi lần chạy hiện phiên bản skill và mô hình; bảng so sánh hiện tỷ lệ của từng giai đoạn ở hai lần chạy cạnh nhau
+  - tc: TC-EVL-010
+    value: 'Bước 1: trạng thái đang tải rồi trạng thái rỗng. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-EVL-011
+    value: 0 phát hiện; mọi thư điện tử thuộc tên miền dành cho ví dụ; không có số định danh cá nhân, số điện thoại, số thẻ hợp lệ
+  - tc: TC-GAT-001
+    value: Giai đoạn 2 ở Chưa mở; báo "Giai đoạn chưa mở" kèm cổng còn thiếu là cổng 1 (ERR-GAT-01); không có lần chạy tác tử mới
+  - tc: TC-GAT-002
+    value: Cổng 1 Đã ký; cổng 2 sang Đang soạn; tác tử soạn của giai đoạn 2 chạy được
+  - tc: TC-GAT-003
+    value: Giai đoạn 5 ở Chưa mở; báo ERR-GAT-01 kèm cổng còn thiếu là cổng 4
+  - tc: TC-GAT-004
+    value: Giai đoạn 1 mở (cổng 1 Đang soạn); tác tử chạy được dù không có cổng nào Đã ký
+  - tc: TC-GAT-005
+    value: Cổng 4 được coi là Đã ký; giai đoạn 5 mở; tác tử chạy được (chạy được khi có cơ chế mức rủi ro, xem điểm mở 7 của kế hoạch kiểm thử)
+  - tc: TC-GAT-006
+    value: Cổng 1 sang Máy kiểm không đạt; SCR-10 hiện vi phạm của CHK-S1-01 kèm liên kết tới vị trí; trình ký bị từ chối với "Còn kiểm tra chưa đạt" (ERR-GAT-02); không có phiên review mới
+  - tc: TC-GAT-007
+    value: Không có chức năng bỏ qua CHK Chặn; SCR-11 không cho duyệt; cổng 1 giữ Máy kiểm không đạt
+  - tc: TC-GAT-008
+    value: Cổng 1 sang Chờ ký dù có 2 điểm gắn cờ; mỗi điểm có vị trí, nội dung và mã CHK
+  - tc: TC-GAT-009
+    value: Báo "Còn điểm gắn cờ chưa có cách xử lý" (ERR-GAT-04); không ghi hồ sơ ký; cổng giữ Chờ ký
+  - tc: TC-GAT-010
+    value: Có 1 tệp hồ sơ ký mới, commit vào repo, ghi người ký "Người dùng mẫu A", vai trò Chủ sản phẩm, thời điểm, mã commit của lần nộp, phiên bản BRD, kết quả từng CHK, 2 điểm gắn cờ với cách xử lý Chấp nhận và Không áp dụng, ghi chú "Đã xem nguồn"
+  - tc: TC-GAT-011
+    value: Danh sách điểm gắn cờ rỗng; cổng 1 sang Chờ ký; nút "Duyệt" dùng được
+  - tc: TC-GAT-012
+    value: Mỗi CHK hiện mã, mô tả, loại (Chặn, Gắn cờ hoặc Thống kê) và kết quả; nhóm theo loại; nhật ký không có lần gọi mô hình nào trong lúc chạy các CHK loại Chặn
+  - tc: TC-GAT-013
+    value: Có kết quả của CHK-COR-01 đến CHK-COR-11, CHK-S1-01 đến CHK-S1-10 và CHK bổ sung của gói miền; lần nộp ghi mã commit hiện tại (sau commit tăng phiên bản), số thứ tự tăng 1 so với lần nộp trước
+  - tc: TC-GAT-014
+    value: Lần chạy review là một phiên riêng; danh sách tệp đầu vào chỉ gồm BRD được nộp và đầu vào của giai đoạn 1 (phiếu ý tưởng, tài liệu tham khảo); không có lịch sử hội thoại của phiên soạn
+  - tc: TC-GAT-015
+    value: 'Bước 2: báo "Mất kết nối tới Claude" (ERR-AIC-05); cổng giữ trạng thái trước bước review, không sang Chờ ký. Bước 3: chỉ chạy lại review, không có kết quả CHK mới; cổng sang Chờ ký'
+  - tc: TC-GAT-016
+    value: Báo "Cần nhập lý do trả lại" (ERR-GAT-03); không lưu; cổng giữ Chờ ký
+  - tc: TC-GAT-017
+    value: Không lưu; trường Lý do trả lại báo lỗi 10 đến 2.000 ký tự
+  - tc: TC-GAT-018
+    value: Lưu lý do; BRD về Nháp; cổng 1 về Đang soạn; lý do hiện trong lịch sử cổng
+  - tc: TC-GAT-019
+    value: Lưu được; lý do lưu đủ 2.000 ký tự
+  - tc: TC-GAT-020
+    value: Không lưu; trường báo lỗi 10 đến 2.000 ký tự hoặc ô nhập không nhận ký tự thứ 2.001
+  - tc: TC-GAT-021
+    value: Không lưu; trường Ghi chú báo lỗi tối đa 2.000 ký tự hoặc ô nhập không nhận ký tự thứ 2.001
+  - tc: TC-GAT-022
+    value: Báo "Bạn không giữ vai trò ký của cổng này" (ERR-GAT-05); không ghi hồ sơ ký
+  - tc: TC-GAT-023
+    value: Danh sách có đúng 2 vai trò Trưởng nhóm kiểm thử và Đơn vị nghiệp vụ; mặc định chọn Trưởng nhóm kiểm thử (vai trò đầu tiên còn thiếu)
+  - tc: TC-GAT-024
+    value: "Bước 2: cổng 2 giữ Chờ ký, hiện vai trò còn thiếu là Trưởng nhóm BA. Bước 4: có 2 hồ sơ ký, mỗi hồ sơ ghi đúng một vai trò; SRS và cổng 2 sang Đã ký; cổng 3 và cổng 4 sang Đang soạn; phần thiết kế test của giai đoạn 6 mở"
+  - tc: TC-GAT-025
+    value: Cổng 2 giữ Chờ ký; vai trò còn thiếu là Đơn vị nghiệp vụ (chữ ký ở lần nộp số 1 không tính)
+  - tc: TC-GAT-026
+    value: Không có nút sửa, xóa; yêu cầu xóa bị từ chối; tệp hồ sơ ký trong repo không đổi
+  - tc: TC-GAT-027
+    value: Có 2 hồ sơ ký; hồ sơ cũ vẫn còn trong repo; hồ sơ mới là tệp mới
+  - tc: TC-GAT-028
+    value: Hồ sơ ký ghi "người soạn và người ký là một"; SCR-12 hiển thị cờ này ở dòng hồ sơ
+  - tc: TC-GAT-029
+    value: Hồ sơ ký không có cờ "người soạn và người ký là một"
+  - tc: TC-GAT-030
+    value: Chỉ còn hồ sơ ký của BRD bản 0.3; mỗi dòng hiện hiệu lực
+  - tc: TC-GAT-031
+    value: 'Bước 1: trạng thái đang tải rồi trạng thái rỗng. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06) kèm nút "Thử lại"'
+  - tc: TC-GAT-032
+    value: In kết quả từng CHK loại Chặn và Thống kê của cổng 1, không có CHK Gắn cờ; mã thoát 0; không có lần chạy tác tử review mới
+  - tc: TC-GAT-033
+    value: CHK-S1-03 không đạt kèm vi phạm mã BO; mã thoát 1
+  - tc: TC-GAT-034
+    value: Báo "Không đọc được tệp nguồn" kèm tên tệp (ERR-TRC-01); mã thoát 2
+  - tc: TC-GAT-035
+    value: Không chạy CHK nào; báo số cổng phải từ 1 đến 8; mã thoát khác 0
+  - tc: TC-GAT-036
+    value: BRD về Nháp; cổng 1 về Đang soạn; hồ sơ ký trên SCR-12 được đánh dấu hết hiệu lực
+  - tc: TC-GAT-037
+    value: BRD giữ Cần cập nhật, không về Nháp; hồ sơ ký cũ không bị đánh dấu hết hiệu lực do lần sửa này
+  - tc: TC-GAT-038
+    value: BRD giữ Đã ký; cổng 1 giữ Đã ký; hồ sơ ký còn hiệu lực
+  - tc: TC-GAT-039
+    value: Báo "Tài liệu đã thay đổi sau khi nộp" (ERR-GAT-07); không ghi hồ sơ ký; BRD về Nháp; cổng 1 về Đang soạn
+  - tc: TC-GAT-040
+    value: Bị từ chối với ERR-DOC-01; cổng 3 giữ Chưa mở
+  - tc: TC-GAT-041
+    value: Cổng 1 chuyển Máy kiểm không đạt sang Chờ ký sau khi có kết quả review
+  - tc: TC-GAT-042
+    value: Tỷ lệ hiển thị 75,0 %
+  - tc: TC-GAT-043
+    value: Tỷ lệ của cả dự án là 33,3 % (cắt bỏ 33,33); tài liệu chưa nộp không tính vào D; số lần trả lại là 1
+  - tc: TC-GAT-044
+    value: 'Bước 1: trạng thái rỗng, không có tỷ lệ. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06) kèm nút "Thử lại"'
+  - tc: TC-GAT-045
+    value: "Bước 1: tác tử thiết kế test chạy được. Bước 2: bị từ chối với ERR-GAT-01, cổng còn thiếu là cổng 5"
+  - tc: TC-GAT-046
+    value: Tác tử tự động hóa chạy được; SCR-60 cho chạy đợt SIT
+  - tc: TC-GAT-047
+    value: Cổng 7 và cổng 8 cùng sang Đang soạn
+  - tc: TC-GAT-048
+    value: Không tạo lần nộp; báo cổng 8 chưa Đã ký
+  - tc: TC-GAT-049
+    value: Cổng 5 được coi là Đã ký; phần SIT của giai đoạn 6 mở; đợt SIT chạy (chạy được khi có cơ chế mức rủi ro, xem điểm mở 7)
+  - tc: TC-GAT-050
+    value: 'Bước 1: có đầu vào, danh sách tài liệu, trạng thái cổng, nút chạy tác tử và nút nộp vào cổng. Bước 2: thấy cùng thông tin, không có nút chạy tác tử và nút nộp. Bước 3: "Không tải được dữ liệu" (ERR-PRJ-06) kèm nút "Thử lại"'
+  - tc: TC-GAT-051
+    value: 'Bước 1: trạng thái đang tải rồi danh sách CHK. Bước 2: không có vi phạm nào, mọi CHK Chặn ghi đạt. Bước 3: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-GAT-052
+    value: Không có nút "Duyệt", "Trả lại"; gọi duyệt trực tiếp bị từ chối với ERR-PRJ-05
+  - tc: TC-PRJ-001
+    value: SCR-04 của DA-MAU mở; repo có các thư mục docs/BRD, docs/SRS, docs/TSD, docs/DDD, docs/UIUX, docs/TEST, docs/RELEASE, docs/OPS, docs/UG, .sdlc/project, .sdlc/gates, .sdlc/signoffs, .sdlc/cr, .sdlc/runs; có đúng 1 commit mới; cổng 1 ở Đang soạn, cổng 2 đến 8 ở Chưa mở
+  - tc: TC-PRJ-002
+    value: Thông báo "Repo này đã gắn với dự án khác" (ERR-PRJ-03); không có dự án DA-MAU2 trên SCR-02; repo-da-khac không có commit mới
+  - tc: TC-PRJ-003
+    value: Thông báo "Thư mục không phải là một repo git" (ERR-PRJ-02); không tạo dự án; không tạo thư mục khong-ton-tai
+  - tc: TC-PRJ-004
+    value: Thông báo "Thư mục không phải là một repo git" (ERR-PRJ-02); không tạo dự án; thư mục thu-muc-thuong không có thư mục .git mới
+  - tc: TC-PRJ-005
+    value: Thông báo "Không ghi được vào thư mục repo" (ERR-PRJ-04); không tạo dự án; repo-chi-doc không có commit mới
+  - tc: TC-PRJ-006
+    value: Thông báo "Mã dự án đã được dùng" (ERR-PRJ-01); không tạo dự án; repo-moi-1 không có commit mới
+  - tc: TC-PRJ-007
+    value: Không tạo dự án; trường Mã dự án báo lỗi độ dài 3 đến 20 ký tự
+  - tc: TC-PRJ-008
+    value: Dự án ABC được tạo và có trên SCR-02
+  - tc: TC-PRJ-009
+    value: Dự án ABCDEFGHIJ-KLMNOPQRS được tạo và có trên SCR-02
+  - tc: TC-PRJ-010
+    value: Không tạo dự án; trường Mã dự án báo lỗi độ dài 3 đến 20 ký tự hoặc ô nhập không nhận ký tự thứ 21
+  - tc: TC-PRJ-011
+    value: Không tạo dự án; trường Mã dự án báo lỗi chỉ nhận chữ in hoa, chữ số, gạch nối
+  - tc: TC-PRJ-012
+    value: Không tạo dự án; trường Tên dự án báo bắt buộc
+  - tc: TC-PRJ-013
+    value: Dự án DA-TEN100 được tạo, tên lưu đủ 100 ký tự
+  - tc: TC-PRJ-014
+    value: Không tạo dự án; trường Tên dự án báo lỗi độ dài 1 đến 100 ký tự hoặc ô nhập không nhận ký tự thứ 101
+  - tc: TC-PRJ-015
+    value: Dự án DA-MOTA được tạo, mô tả lưu đủ 1.000 ký tự
+  - tc: TC-PRJ-016
+    value: Không tạo dự án; trường Mô tả báo lỗi tối đa 1.000 ký tự hoặc ô nhập không nhận ký tự thứ 1.001
+  - tc: TC-PRJ-017
+    value: Gói miền = gói ngân hàng; Ngôn ngữ gốc = Tiếng Việt; Mức rủi ro = Trung bình; Mã dự án, Tên dự án, Mô tả, Đường dẫn repo trống
+  - tc: TC-PRJ-018
+    value: Nút "Tạo dự án" không có hoặc bị vô hiệu; mở thẳng SCR-03 báo "Bạn không có quyền thực hiện thao tác này" (ERR-PRJ-05); không tạo được dự án
+  - tc: TC-PRJ-019
+    value: Hệ thống hỏi có mở lại dự án từ repo hay không; sau khi chọn "Có", SCR-04 hiển thị trạng thái cổng đọc từ repo; repo không có commit mới
+  - tc: TC-PRJ-020
+    value: Bảng có đúng 1 dòng DA-MAU với mã DA-MAU, tên "Dự án mẫu ngân hàng", giai đoạn 2, trạng thái cổng "Đang soạn"; không có dòng DA-KHAC
+  - tc: TC-PRJ-021
+    value: 'Bước 1: trạng thái rỗng kèm nút "Tạo dự án". Bước 2: trạng thái đang tải hiện trước khi có dữ liệu. Bước 3: "Không tải được dữ liệu" (ERR-PRJ-06) kèm nút "Thử lại". Bước 4: hiện lại trạng thái rỗng'
+  - tc: TC-PRJ-022
+    value: 'Có 8 ô giai đoạn; ô 1 "Đã ký", ô 2 "Đang soạn", ô 3 đến 8 "Chưa mở"; có tỷ lệ truy vết cho từng cặp tầng; số CR: Mới 2, Đã duyệt 1, Đang thực hiện 1'
+  - tc: TC-PRJ-023
+    value: 'Bước 1: hiện 8 ô giai đoạn, số CR đều 0, tỷ lệ truy vết "Không áp dụng"; không có nút sửa cấu hình. Bước 2: trạng thái đang tải. Bước 3: "Không tải được dữ liệu" (ERR-PRJ-06) kèm nút "Thử lại"'
+  - tc: TC-PRJ-024
+    value: Dòng F hiển thị Người soạn, Người ký và vai trò Trưởng nhóm kỹ thuật; người dùng F thấy vai trò Trưởng nhóm kỹ thuật trong danh sách vai trò ký của cổng 5
+  - tc: TC-PRJ-025
+    value: Không lưu; trường Quyền hệ thống báo cần ít nhất 1 quyền; quyền cũ của F giữ nguyên
+  - tc: TC-PRJ-026
+    value: Danh sách chỉ gồm các vai trò đã cấu hình cho 8 cổng (Chủ sản phẩm, Đơn vị nghiệp vụ, Trưởng nhóm BA, Kiến trúc sư trưởng, Trưởng thiết kế, Trưởng nhóm kỹ thuật, Trưởng nhóm kiểm thử, Vận hành, An toàn thông tin); không nhập được tên vai trò khác
+  - tc: TC-PRJ-027
+    value: Báo "Bạn không có quyền thực hiện thao tác này" (ERR-PRJ-05); quyền của D không đổi
+  - tc: TC-PRJ-028
+    value: Không có nút sửa; gọi lưu trực tiếp bị từ chối với "Bạn không có quyền thực hiện thao tác này" (ERR-PRJ-05); repo không có commit mới
+  - tc: TC-PRJ-029
+    value: Bị từ chối với ERR-PRJ-05; không có lần chạy tác tử mới trên SCR-22
+  - tc: TC-PRJ-030
+    value: Bị từ chối với ERR-PRJ-05; cấu hình kết nối không đổi
+  - tc: TC-PRJ-031
+    value: "Bước 1: bị từ chối với ERR-PRJ-05. Bước 2: kiểm tra chạy và SCR-07 hiển thị số vi phạm theo loại"
+  - tc: TC-PRJ-032
+    value: "Bước 1: bị từ chối với ERR-PRJ-05. Bước 2: CR được tạo ở trạng thái Mới"
+  - tc: TC-PRJ-033
+    value: SCR-01 chỉ hiện ở lần chạy đầu; người dùng A có đủ 4 quyền Quản trị dự án, Người soạn, Người ký, Người xem và mọi vai trò ký trên DA-MAU; commit tạo dự án có tác giả "Người dùng mẫu A" và thư điện tử nguoi-dung-a@example.com
+  - tc: TC-PRJ-034
+    value: Không lưu; trường Tên hiển thị báo bắt buộc; SCR-01 vẫn hiện
+  - tc: TC-PRJ-035
+    value: Lưu được; tên hiển thị đủ 100 ký tự
+  - tc: TC-PRJ-036
+    value: Không lưu; trường Tên hiển thị báo lỗi 1 đến 100 ký tự hoặc ô nhập không nhận ký tự thứ 101
+  - tc: TC-PRJ-037
+    value: Không lưu; trường Thư điện tử báo sai dạng tên@miền
+  - tc: TC-PRJ-038
+    value: Lưu được; giao diện chuyển sang tiếng Anh; trường Thư điện tử để trống không báo lỗi
+  - tc: TC-PRJ-039
+    value: Ba giá trị mới được lưu và hiển thị lại; repo có 1 commit mới trong .sdlc/project
+  - tc: TC-PRJ-040
+    value: Ba thông tin chỉ hiển thị, không có ô sửa; gọi lưu trực tiếp với giá trị khác bị từ chối, giá trị lưu không đổi
+  - tc: TC-PRJ-041
+    value: Không lưu; trường Tên dự án báo lỗi 1 đến 100 ký tự; tên cũ giữ nguyên
+  - tc: TC-PRJ-042
+    value: Không lưu; trường Mô tả báo lỗi tối đa 1.000 ký tự
+  - tc: TC-PRJ-043
+    value: Không lưu; trường Vai trò ký của cổng 2 báo cần ít nhất 1 vai trò ký
+  - tc: TC-PRJ-044
+    value: Lưu được; vai trò 50 ký tự có trong danh sách chọn của SCR-19
+  - tc: TC-PRJ-045
+    value: Không lưu; trường báo lỗi mỗi tên vai trò 1 đến 50 ký tự
+  - tc: TC-PRJ-046
+    value: Không lưu; trường báo lỗi từ 1 đến 3.650; giá trị cũ 90 giữ nguyên
+  - tc: TC-PRJ-047
+    value: Lưu được; giá trị hiển thị lại là 1
+  - tc: TC-PRJ-048
+    value: Lưu được; giá trị hiển thị lại là 3.650
+  - tc: TC-PRJ-049
+    value: Không lưu; trường báo lỗi từ 1 đến 3.650
+  - tc: TC-PRJ-050
+    value: Mức rủi ro = Trung bình; vai trò ký cổng 1 = Chủ sản phẩm; cổng 2 = Đơn vị nghiệp vụ, Trưởng nhóm BA; cổng 3 = Kiến trúc sư trưởng; cổng 4 = Đơn vị nghiệp vụ, Trưởng thiết kế; cổng 5 = Trưởng nhóm kỹ thuật; cổng 6 = Trưởng nhóm kiểm thử, Đơn vị nghiệp vụ; cổng 7 = Vận hành, An toàn thông tin; cổng 8 = Vận hành, Đơn vị nghiệp vụ; số ngày tối đa = 90
+  - tc: TC-PRJ-051
+    value: Không có ô sửa hoặc lưu bị từ chối với ERR-PRJ-05; tên dự án không đổi
+  - tc: TC-PRJ-052
+    value: 'Bước 3: "Không tải được dữ liệu" (ERR-PRJ-06); ô Mô tả vẫn giữ "Nội dung đang nhập dở". Bước 4: lưu thành công'
+  - tc: TC-PUB-001
+    value: Tải được 2 tệp DOCX và 2 tệp HTML (mỗi ngôn ngữ một tệp); bố cục theo template của gói ngân hàng; nội dung khớp tệp nguồn
+  - tc: TC-PUB-002
+    value: Tệp xuất có nội dung của phiên bản 0.1 và ghi mã commit X
+  - tc: TC-PUB-003
+    value: Tệp XLSX có các trang tính bảng FR, BR, API, TC với cùng số dòng như tệp nguồn; tệp ma trận có các tầng như SCR-13
+  - tc: TC-PUB-004
+    value: "Không xuất được BRD ra XLSX: lựa chọn XLSX bị vô hiệu với BRD hoặc báo XLSX chỉ dành cho bảng đặc tả và ma trận"
+  - tc: TC-PUB-005
+    value: Trang đầu DOCX và trang tính đầu XLSX ghi phiên bản 0.2, trạng thái Đã ký, ngôn ngữ Tiếng Việt, mã commit Y
+  - tc: TC-PUB-006
+    value: Nhãn "Bản nháp" có trên mọi trang DOCX, mọi trang tính XLSX và ở đầu trang HTML
+  - tc: TC-PUB-007
+    value: Không có nhãn "Bản nháp"
+  - tc: TC-PUB-008
+    value: Không có chức năng nhập bản xuất vào nguồn; tệp xuất lại sinh từ nguồn, không có câu sửa tay
+  - tc: TC-PUB-009
+    value: Báo "Chưa có template cho định dạng này" (ERR-PUB-01); không có tệp xuất
+  - tc: TC-PUB-010
+    value: Báo "Xuất bản không thành công" (ERR-PUB-02); không có tệp DOCX dở
+  - tc: TC-PUB-011
+    value: Không xuất; trường Tài liệu báo cần ít nhất 1 tài liệu
+  - tc: TC-PUB-012
+    value: Không xuất; trường Ngôn ngữ báo cần ít nhất 1 ngôn ngữ
+  - tc: TC-PUB-013
+    value: 'Tài liệu = BRD; Ngôn ngữ = Tiếng Việt; Định dạng = DOCX. Bước 3: "Không tải được dữ liệu" (ERR-PRJ-06), các lựa chọn vẫn giữ'
+  - tc: TC-PUB-014
+    value: Có tệp bản tiếng Anh cùng thư mục với hậu tố .en; bản tiếng Anh được đánh dấu là bản dịch; bản tiếng Việt là bản gốc
+  - tc: TC-PUB-015
+    value: 'Bước 2: BRQ-02 bản tiếng Anh có dấu "chưa cập nhật", các mục khác không có. Bước 3: dấu được gỡ'
+  - tc: TC-PUB-016
+    value: Dấu "chưa cập nhật" được gỡ; nội dung bản tiếng Anh không đổi
+  - tc: TC-PUB-017
+    value: CHK-COR-06 không đạt; vi phạm nêu đúng mã FR-MAU-08 chỉ có ở bản tiếng Việt
+  - tc: TC-PUB-018
+    value: CHK-COR-06 không đạt; vi phạm nêu hai số phiên bản 0.3 và 0.2
+  - tc: TC-PUB-019
+    value: CHK-COR-06 đạt
+  - tc: TC-PUB-020
+    value: Hiện gói đang dùng là gói ngân hàng; có danh sách template theo loại tài liệu, bảng thuật ngữ có cặp Việt, Anh, danh mục từ mơ hồ, danh sách CHK bổ sung
+  - tc: TC-PUB-021
+    value: 'Bước 1: xem được nội dung gói. Bước 2: không có nút sửa. Bước 3: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-PUB-022
+    value: A thấy giao diện tiếng Anh ở lần dùng sau; B thấy giao diện tiếng Việt
+  - tc: TC-PUB-023
+    value: Danh sách tệp đầu vào của lần chạy có bảng thuật ngữ; bản dịch dùng "gate" cho "cổng"; BRQ-01, số 35 và "SDLC Studio" giữ nguyên
+  - tc: TC-S1-001
+    value: Phiếu ý tưởng được lưu vào docs/BRD trong 1 commit; tệp tai-lieu-tham-khao.pdf có trong tài liệu tham khảo
+  - tc: TC-S1-002
+    value: Báo "Cần nhập đủ 4 trường của phiếu ý tưởng" (ERR-S1-01); không lưu
+  - tc: TC-S1-003
+    value: Báo ERR-S1-01; không lưu
+  - tc: TC-S1-004
+    value: Phiếu được lưu
+  - tc: TC-S1-005
+    value: Phiếu được lưu, trường lưu đủ 5.000 ký tự
+  - tc: TC-S1-006
+    value: Báo ERR-S1-01 hoặc ô nhập không nhận ký tự thứ 5.001; không lưu chuỗi quá dài
+  - tc: TC-S1-007
+    value: Báo "Tệp không hợp lệ" kèm giới hạn 20 MB (ERR-S1-04); tệp không được nhận
+  - tc: TC-S1-008
+    value: Báo ERR-S1-04 kèm danh sách định dạng PDF, DOCX, XLSX, MD, TXT; tệp không được nhận
+  - tc: TC-S1-009
+    value: 'Bước 2: không có nút lưu hoặc bị từ chối với ERR-PRJ-05. Bước 3: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S1-010
+    value: Danh sách câu hỏi được lưu; câu 1 ở Đã trả lời; câu 2 ở Chưa quyết định và có một điểm mở mới liên kết với câu 2
+  - tc: TC-S1-011
+    value: Báo "Còn câu hỏi chưa trả lời" kèm số câu 1 (ERR-S1-02); không chạy tác tử
+  - tc: TC-S1-012
+    value: Không lưu; trường Câu trả lời báo bắt buộc trừ khi đánh dấu "chưa quyết định"
+  - tc: TC-S1-013
+    value: Không lưu chuỗi quá dài; trường báo lỗi 1 đến 5.000 ký tự hoặc ô nhập không nhận ký tự thứ 5.001
+  - tc: TC-S1-014
+    value: "Báo cáo có đủ 7 mục: phạm vi khảo sát, phương pháp, nhóm đối thủ, bảng so sánh, khoảng trống, giới hạn của khảo sát, danh mục nguồn; lần chạy dùng công cụ tìm kiếm và đọc trang web"
+  - tc: TC-S1-015
+    value: Mỗi số liệu có trong trang nguồn tại đoạn trích ghi kèm
+  - tc: TC-S1-016
+    value: Hiện giá trị 35, nguồn, ngày lấy 28/11/2026 và đoạn trích không quá 500 ký tự
+  - tc: TC-S1-017
+    value: Ba đoạn được tô ba kiểu khác nhau; nhận định ghi số thứ tự nguồn 1 và 2
+  - tc: TC-S1-018
+    value: Kết quả lưu thời điểm kiểm tra và mã phản hồi 200; kết quả đạt; CHK-S1-02 đạt
+  - tc: TC-S1-019
+    value: Kết quả kiểm tra không đạt với mã phản hồi 404; CHK-S1-02 không đạt, vi phạm ghi đường dẫn và mã 404
+  - tc: TC-S1-020
+    value: Sau 5 lần chuyển hướng, mã phản hồi cuối 200; kết quả đạt
+  - tc: TC-S1-021
+    value: Kết quả không đạt vì vượt 5 lần chuyển hướng; CHK-S1-02 không đạt
+  - tc: TC-S1-022
+    value: Có 1 lần gọi đầu và 2 lần gọi lại cách nhau 5 giây (sai số 1 giây); kết quả không đạt với mã 503
+  - tc: TC-S1-023
+    value: Mỗi lần gọi bị ngắt sau 15 giây; có 2 lần gọi lại; kết quả không đạt
+  - tc: TC-S1-024
+    value: Đường dẫn không bắt đầu bằng http hoặc https nên không được gọi; kết quả không đạt; CHK-S1-02 không đạt
+  - tc: TC-S1-025
+    value: Yêu cầu không chứa nội dung của dự án (không có nội dung BRD, tên dự án)
+  - tc: TC-S1-026
+    value: Lần nộp số 2 gọi lại API-06; CHK-S1-02 đạt với mã 200 của lần nộp số 2
+  - tc: TC-S1-027
+    value: CHK-S1-02 không đạt với mã 404; kết quả đạt của lần nộp số 1 không được dùng
+  - tc: TC-S1-028
+    value: 2 số liệu và 1 nhận định chuyển sang "cần sửa"; màn hình báo 3 mục cần sửa
+  - tc: TC-S1-029
+    value: Tác tử nghiên cứu chạy lại với yêu cầu; các nguồn không bị loại trước đó vẫn còn
+  - tc: TC-S1-030
+    value: Không gửi; trường báo lỗi 10 đến 2.000 ký tự
+  - tc: TC-S1-031
+    value: Không gửi; trường báo lỗi 10 đến 2.000 ký tự hoặc ô nhập không nhận ký tự thứ 2.001
+  - tc: TC-S1-032
+    value: BRD có đủ 14 mục theo FR-S1-08 theo template của gói ngân hàng; có mã BO và BRQ
+  - tc: TC-S1-033
+    value: Báo "Chưa hoàn tất rà soát báo cáo thị trường" (ERR-S1-05); không chạy tác tử
+  - tc: TC-S1-034
+    value: CHK-S1-03 đạt cho cả BO-01 và BO-02; SCR-28 không đánh dấu thiếu thông tin ở hai dòng
+  - tc: TC-S1-035
+    value: "CHK-S1-03 không đạt với 2 vi phạm: BO-03 thiếu ngưỡng hoặc cách đặt ngưỡng, BO-04 thiếu chỉ số đo; SCR-28 đánh dấu hai dòng"
+  - tc: TC-S1-036
+    value: CHK-S1-04 không đạt với BRQ-05 và BO-05; CHK-S1-05 không đạt với BRQ-06 cột pha
+  - tc: TC-S1-037
+    value: Bảng BO có chỉ số, ngưỡng; bảng BRQ có BO, ưu tiên thuộc Bắt buộc, Nên có, Tùy chọn, pha, BRQ cha; không dòng nào bị đánh dấu thiếu
+  - tc: TC-S1-038
+    value: CHK-COR-07 không đạt, nêu vị trí và số 7 không tồn tại
+  - tc: TC-S1-039
+    value: Điểm mở 2 có quyết định Phương án C và ngày quyết định; BRD phiên bản 0.3; bảng ghi nhận thay đổi có đúng 1 dòng mới; các mục ghi "(chờ xác nhận, Open item 2)" được tác tử cập nhật
+  - tc: TC-S1-040
+    value: Quyết định có hiệu lực là Phương án D; dòng mới của bảng ghi nhận thay đổi ghi giá trị cũ Phương án C và giá trị mới Phương án D
+  - tc: TC-S1-041
+    value: Báo "BRD đã ký; cần có yêu cầu thay đổi" (ERR-S1-03); không lưu quyết định; SCR-16 mở với mã liên quan
+  - tc: TC-S1-042
+    value: Không lưu; trường Nội dung quyết định khác báo lỗi 5 đến 2.000 ký tự
+  - tc: TC-S1-043
+    value: Quyết định "Hoãn." được lưu cho điểm mở 1
+  - tc: TC-S1-044
+    value: Không lưu; trường Ghi chú báo lỗi tối đa 500 ký tự hoặc ô nhập không nhận ký tự thứ 501
+  - tc: TC-S1-045
+    value: "Bước 1: Phương án được chọn mặc định là Phương án A; có lịch sử quyết định. Bước 2: không có nút lưu hoặc bị từ chối với ERR-PRJ-05"
+  - tc: TC-S1-046
+    value: CHK-S1-06 không đạt, vi phạm nêu số điểm mở 1
+  - tc: TC-S1-047
+    value: CHK-S1-06 đạt; CHK-COR-11 thống kê 1 điểm mở chưa quyết định
+  - tc: TC-S1-048
+    value: Mỗi con số ghi nguồn hoặc ghi "ước tính của người dùng"; business case có chi phí dự kiến, lợi ích dự kiến, giả định tính toán
+  - tc: TC-S1-049
+    value: Không có CHK nào không đạt vì thiếu business case
+  - tc: TC-S1-050
+    value: Có 1 BRD tổng quan và 2 BRD chi tiết; mỗi BRQ chi tiết ghi mã BRQ cha có trong BRD tổng quan
+  - tc: TC-S1-051
+    value: CHK-S1-01 không đạt; vi phạm nêu số liệu 40, vị trí, phần còn thiếu là nguồn và ngày lấy
+  - tc: TC-S1-052
+    value: CHK-S1-01 đạt cho so-lieu-4; không có lần gọi API-06 cho nguồn này
+  - tc: TC-S1-053
+    value: CHK-S1-01 đạt cho so-lieu-2; không có lần gọi API-06 cho nguồn này
+  - tc: TC-S1-054
+    value: CHK-S1-01 không đạt; vi phạm nêu số liệu 12 và nguồn không có tệp tương ứng
+  - tc: TC-S1-055
+    value: CHK-S1-08 gắn cờ so-lieu-1 với ngày lấy 28/11/2026 và tuổi 120 ngày; cổng không bị chặn vì CHK-S1-08
+  - tc: TC-S1-056
+    value: Tuổi tính được là 90 ngày; so-lieu-1 không bị gắn cờ
+  - tc: TC-S1-057
+    value: Tuổi tính được là 91 ngày; CHK-S1-08 gắn cờ so-lieu-1
+  - tc: TC-S1-058
+    value: CHK-S1-08 gắn cờ so-lieu-1 (tuổi 61 lớn hơn N = 60)
+  - tc: TC-S1-059
+    value: Không chấp nhận ngày lấy sau ngày hiện tại; số liệu không được lưu với ngày này
+  - tc: TC-S1-060
+    value: 'Bước 1: trạng thái đang tải rồi trạng thái rỗng (chưa có báo cáo). Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S1-061
+    value: 'Bước 1: Người xem xem được; trạng thái rỗng. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S1-062
+    value: 'Bước 1: trạng thái đang tải rồi trạng thái rỗng. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S2-001
+    value: "Báo cáo có ba danh sách: thiếu thông tin (có dòng BRQ-03), mâu thuẫn (có dòng ghi BRQ-04 và BRQ-05), câu hỏi cho nghiệp vụ; mỗi dòng ghi ít nhất một mã BRQ"
+  - tc: TC-S2-002
+    value: Báo ERR-GAT-01 kèm cổng còn thiếu là cổng 1; không chạy tác tử
+  - tc: TC-S2-003
+    value: Q1 sang Đã trả lời, lưu câu trả lời
+  - tc: TC-S2-004
+    value: Không lưu; trường Câu trả lời báo bắt buộc
+  - tc: TC-S2-005
+    value: Q2 sang Thành điểm mở; có điểm mở mới với khuyến nghị đã nhập
+  - tc: TC-S2-006
+    value: Không lưu; trường Khuyến nghị báo lỗi tối đa 500 ký tự hoặc ô nhập không nhận ký tự thứ 501
+  - tc: TC-S2-007
+    value: Không lưu; trường Cách xử lý báo bắt buộc
+  - tc: TC-S2-008
+    value: "Bước 2: SCR-16 mở với Mã bị thay đổi = BRQ-03 và mô tả chứa nội dung Q4. Bước 3: báo ERR-DOC-03 vì BRD Đã ký; BRD không bị sửa nếu không xác nhận"
+  - tc: TC-S2-009
+    value: Có bảng phạm vi theo pha và bảng chức năng; mỗi chức năng có số thứ tự duy nhất, tên, pha thuộc bảng phạm vi
+  - tc: TC-S2-010
+    value: Chức năng được thêm; danh sách Pha chỉ có pha 1 và 2; mặc định pha 1
+  - tc: TC-S2-011
+    value: Không lưu; trường Tên chức năng báo trùng
+  - tc: TC-S2-012
+    value: Không lưu; trường báo lỗi 1 đến 150 ký tự hoặc ô nhập không nhận ký tự thứ 151
+  - tc: TC-S2-013
+    value: Không lưu; trường Ghi chú báo lỗi tối đa 500 ký tự
+  - tc: TC-S2-014
+    value: CHK-S2-02 không đạt với FR-MAU-07, cột pha
+  - tc: TC-S2-015
+    value: Báo "Cần duyệt danh sách chức năng trước" (ERR-S2-01); không chạy tác tử
+  - tc: TC-S2-016
+    value: Danh sách ở Đã duyệt; tác tử soạn lần lượt từng mục theo thứ tự ở UC-12.3; có 1 commit sau mỗi mục
+  - tc: TC-S2-017
+    value: 3 mục cũ không bị soạn lại (không có commit mới chạm tới chúng); tác tử soạn tiếp từ mục thứ 4
+  - tc: TC-S2-018
+    value: SCR-33 đánh dấu FR-MAU-03 thiếu BRQ nguồn; CHK-S2-02 không đạt với FR-MAU-03, cột BRQ nguồn
+  - tc: TC-S2-019
+    value: CHK-S2-01 không đạt, vi phạm nêu BRQ-MAU-03
+  - tc: TC-S2-020
+    value: CHK-S2-01 không có vi phạm với BRQ-MAU-03
+  - tc: TC-S2-021
+    value: CHK-S2-01 không có vi phạm với BRQ-MAU-06 (chỉ xét BRQ Bắt buộc)
+  - tc: TC-S2-022
+    value: CHK-S2-06 không đạt với BR-MAU-22, phần còn thiếu là KHI
+  - tc: TC-S2-023
+    value: Kết quả tính lại 95,1; báo khớp; CHK-S2-05 đạt
+  - tc: TC-S2-024
+    value: "SCR-37 báo không khớp: khai báo 95,2, tính lại 95,1; CHK-S2-05 không đạt với BR-MAU-21, hai giá trị 95,2 và 95,1"
+  - tc: TC-S2-025
+    value: SCR-37 báo "Ví dụ số chưa đủ thông tin để tính lại" kèm BR-MAU-23 (ERR-S2-02), ví dụ ghi "không tính lại được"; CHK-S2-05 không đạt
+  - tc: TC-S2-026
+    value: Không có lần gọi mô hình nào trong lúc tính lại
+  - tc: TC-S2-027
+    value: Kết quả tính lại 0,81; chênh lệch 0; CHK-S2-05 đạt
+  - tc: TC-S2-028
+    value: SCR-33 đánh dấu NFR-MAU-02 thiếu chỉ tiêu; CHK-S2-04 không đạt với NFR-MAU-02
+  - tc: TC-S2-029
+    value: CHK-S2-04 không có vi phạm với NFR-MAU-02
+  - tc: TC-S2-030
+    value: CHK-S2-04 không có vi phạm với NFR-MAU-01
+  - tc: TC-S2-031
+    value: CHK-S2-03 không đạt với SCR-MAU-09
+  - tc: TC-S2-032
+    value: SCR-34 hiện wireframe, bảng trường, phân quyền, trạng thái, thông báo của SCR-MAU-04; CHK-S2-08 không đạt với SCR-MAU-04, trường Số tiền
+  - tc: TC-S2-033
+    value: SCR-35 hiện bảng đầu vào, đầu ra của API-MAU-01; tệp XLSX có API-MAU-01 và API-MAU-02; CHK-S2-03 không đạt với API-MAU-02
+  - tc: TC-S2-034
+    value: CHK-S2-07 không đạt với ERR-MAU-09 và vị trí tham chiếu
+  - tc: TC-S2-035
+    value: SCR-36 hiện 4 sơ đồ theo loại, mỗi sơ đồ có hình vẽ và mô tả nguồn; bản DOCX và HTML có 4 hình tương ứng
+  - tc: TC-S2-036
+    value: Báo "Không vẽ được sơ đồ" kèm vị trí dòng 3 (ERR-S2-04); hiển thị mô tả nguồn thay cho hình ở cả hai màn hình
+  - tc: TC-S2-037
+    value: Khác biệt chỉ nằm trong FR-BAL-03, BR-BAL-02, SCR-04; mã FR-BAL-03 không đổi; có 1 commit sau khi nhận
+  - tc: TC-S2-038
+    value: Phần sửa FR-BAL-04 bị loại; báo "Một số thay đổi ngoài phạm vi đã bị loại" kèm FR-BAL-04 (ERR-S2-03); phần sửa trong tập vẫn được hiển thị để nhận hoặc bỏ
+  - tc: TC-S2-039
+    value: Không có commit mới; nội dung SRS giữ như trước
+  - tc: TC-S2-040
+    value: SCR-37 liệt kê "nhanh chóng" ở FR-MAU-04 kèm gợi ý viết lại bằng chỉ tiêu đo được; CHK-COR-09 không đạt (loại Chặn ở cổng 2)
+  - tc: TC-S2-041
+    value: CHK-COR-09 không có vi phạm với từ "nhanh chóng"
+  - tc: TC-S2-042
+    value: CHK-COR-09 không đạt với 2 vi phạm ở BR-MAU-21 và NFR-MAU-01
+  - tc: TC-S2-043
+    value: Template giữ cấu trúc mục của bộ skill SRS; không còn chữ hay logo của template ngân hàng nội bộ
+  - tc: TC-S2-044
+    value: Phiên bản thành 0.4 (tăng số thứ hai); số đầu giữ 0
+  - tc: TC-S2-045
+    value: Ba bảng FR, BR, NFR chỉ còn các dòng thuộc pha 2 và ưu tiên Bắt buộc
+  - tc: TC-S2-046
+    value: 'Bước 1: mỗi màn hình hiện trạng thái đang tải rồi trạng thái rỗng. Bước 2: mỗi màn hình hiện "Không tải được dữ liệu" (ERR-PRJ-06) kèm nút "Thử lại"'
+  - tc: TC-S2-047
+    value: 'Bước 1: trạng thái rỗng ở cả hai màn hình. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S2-048
+    value: Cả hai thao tác không có nút hoặc bị từ chối với ERR-PRJ-05
+  - tc: TC-S3-001
+    value: Dòng được lưu trong nhóm Bắt buộc dùng; có 1 commit vào docs/TSD
+  - tc: TC-S3-002
+    value: Báo "Ràng buộc mâu thuẫn" kèm tên PostgreSQL (ERR-S3-02); không lưu dòng mới
+  - tc: TC-S3-003
+    value: Không lưu; trường Tên báo bắt buộc
+  - tc: TC-S3-004
+    value: Không lưu; trường báo lỗi 1 đến 100 ký tự hoặc ô nhập không nhận ký tự thứ 101
+  - tc: TC-S3-005
+    value: Không lưu; trường Phiên bản báo tối đa 50 ký tự và trường Ghi chú báo tối đa 500 ký tự
+  - tc: TC-S3-006
+    value: 'Bước 1: Loại mặc định Bắt buộc dùng; bảng ràng buộc rỗng. Bước 2: không có nút thêm hoặc bị từ chối với ERR-PRJ-05. Bước 3: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S3-007
+    value: Có từ 2 đến 3 phương án; bảng có mỗi dòng là một NFR, mỗi cột là một phương án; mỗi ô có một trong 3 giá trị Đáp ứng, Đáp ứng một phần, Không đáp ứng kèm lý do
+  - tc: TC-S3-008
+    value: Báo "Cần ít nhất 2 phương án để chọn" (ERR-S3-01); không tạo ADR
+  - tc: TC-S3-009
+    value: Có ADR mới ở Đã chọn, có mã ADR, bối cảnh, quyết định chứa lý do đã nhập, phương án đã loại là Dịch vụ tách rời và Không máy chủ, hệ quả, NFR liên quan; có 1 commit
+  - tc: TC-S3-010
+    value: Không tạo ADR; trường Lý do chọn báo lỗi 10 đến 2.000 ký tự
+  - tc: TC-S3-011
+    value: Không tạo ADR; trường báo lỗi 10 đến 2.000 ký tự hoặc ô nhập không nhận ký tự thứ 2.001
+  - tc: TC-S3-012
+    value: SCR-40 hiện cảnh báo công nghệ bị cấm ở phương án đó; ADR vẫn được tạo; CHK-S3-07 không đạt với tên "Thư viện cũ X"
+  - tc: TC-S3-013
+    value: CHK-S3-07 đạt
+  - tc: TC-S3-014
+    value: Báo "Phương án chưa được đánh giá đủ theo NFR" (ERR-S3-04); không tạo ADR
+  - tc: TC-S3-015
+    value: ADR được tạo (lý do 1 ký tự hợp lệ)
+  - tc: TC-S3-016
+    value: Ô được lưu đủ 500 ký tự; ADR được tạo
+  - tc: TC-S3-017
+    value: Ô không được lưu với lý do quá 500 ký tự; ô được coi là trống khi chọn phương án (ERR-S3-04)
+  - tc: TC-S3-018
+    value: Ô không được nhận vì giá trị ngoài 3 giá trị cho phép; phương án không chọn được (ERR-S3-04)
+  - tc: TC-S3-019
+    value: ADR-MAU-01 sang Bị thay thế, ghi mã ADR-MAU-03 và có liên kết tới ADR-MAU-03; ADR-MAU-03 ở Đã chọn; không có chức năng xóa ADR, ADR-MAU-01 còn trong TSD
+  - tc: TC-S3-020
+    value: Bị từ chối; chỉ cho phép Đề xuất sang Đã chọn và Đã chọn sang Bị thay thế
+  - tc: TC-S3-021
+    value: "Có 3 sơ đồ: ngữ cảnh hệ thống, khối triển khai, thành phần; bảng CMP mỗi dòng có mã CMP, tên, trách nhiệm"
+  - tc: TC-S3-022
+    value: Dòng PostgreSQL hiện đủ tên, phiên bản, giấy phép, lý do, mã ADR; CHK-S3-05 đạt
+  - tc: TC-S3-023
+    value: CHK-S3-05 không đạt với "Bộ đệm Y", phần còn thiếu là ADR
+  - tc: TC-S3-024
+    value: CHK-S3-05 không đạt với "Thư viện Z", phần còn thiếu là giấy phép
+  - tc: TC-S3-025
+    value: SCR-43 hiện 1 yêu cầu chưa gán và 1 CMP chưa có yêu cầu; CHK-S3-01 không đạt với FR-MAU-01; CHK-S3-02 không đạt với CMP-MAU-05
+  - tc: TC-S3-026
+    value: Số yêu cầu chưa gán và số CMP chưa có yêu cầu đều về 0; CHK-S3-01 và CHK-S3-02 đạt
+  - tc: TC-S3-027
+    value: CHK-S3-01 đạt; FR-MAU-08 không bị tính
+  - tc: TC-S3-028
+    value: CHK-S3-01 không đạt với FR-MAU-09 (pha bằng pha hiện tại vẫn được tính)
+  - tc: TC-S3-029
+    value: CHK-S3-02 không có vi phạm với CMP-MAU-09
+  - tc: TC-S3-030
+    value: CHK-S3-02 không đạt với CMP-MAU-10
+  - tc: TC-S3-031
+    value: CHK-S3-06 không đạt với NFR-MAU-03
+  - tc: TC-S3-032
+    value: CHK-S3-06 không có vi phạm với NFR-MAU-03
+  - tc: TC-S3-033
+    value: Có sơ đồ quan hệ thực thể; bảng thuộc tính mỗi thực thể có tên, kiểu, ràng buộc; cột nơi sử dụng ghi API hoặc CMP
+  - tc: TC-S3-034
+    value: CHK-S3-09 không đạt với "Nhật ký tạm"
+  - tc: TC-S3-035
+    value: SCR-45 liệt kê điểm cuối theo mã API-MAU-01; API-MAU-02 không có điểm cuối nào và bị tính là khác biệt; CHK-S3-04 không đạt
+  - tc: TC-S3-036
+    value: Báo "Đặc tả API không hợp lệ" kèm vị trí dòng 12 (ERR-S3-03); không chạy đối chiếu; CHK-S3-03 không đạt
+  - tc: TC-S3-037
+    value: 'Có 1 khác biệt: API-MAU-01, trường soTien, giá trị ở SRS "số", giá trị ở DDD "chuỗi"; CHK-S3-04 không đạt'
+  - tc: TC-S3-038
+    value: Có 1 khác biệt về tính bắt buộc của maKhachHang
+  - tc: TC-S3-039
+    value: "Có 2 khác biệt: ERR-MAU-02 không có trong DDD; trường ghiChu có ở DDD mà SRS không có"
+  - tc: TC-S3-040
+    value: "Lần 1: số khác biệt 0; CHK-S3-04 đạt. Lần 2: có 1 khác biệt về trường maTruyVet; CHK-S3-04 không đạt"
+  - tc: TC-S3-041
+    value: 'CHK-S3-08 không đạt với 2 vi phạm: UC-MAU-02 và "Khoản vay"'
+  - tc: TC-S3-042
+    value: CHK-S3-08 đạt; mỗi sơ đồ ghi mã UC hoặc tên đối tượng
+  - tc: TC-S3-043
+    value: SCR-46 hiện tài sản, ranh giới tin cậy, mối đe dọa, biện pháp và đánh dấu "Lộ khóa API" chưa có biện pháp; CHK-S3-10 gắn cờ mối đe dọa đó; cổng không bị chặn vì CHK-S3-10
+  - tc: TC-S3-044
+    value: Mỗi biện pháp ghi mã một NFR bảo mật hoặc một CMP
+  - tc: TC-S3-045
+    value: TSD có mục "kiến trúc hiện trạng" mô tả 2 dịch vụ, nằm trước phần phương án
+  - tc: TC-S3-046
+    value: SCR-16 mở với Mã bị thay đổi = API-MAU-01
+  - tc: TC-S3-047
+    value: Không có nút "Tạo CR trên SRS"; Người xem vẫn xem được danh sách điểm cuối và khác biệt
+  - tc: TC-S3-048
+    value: Có 1 commit cho mỗi CMP; lần chạy sau soạn tiếp từ CMP thứ 3; phần DDD của 2 CMP đầu không bị soạn lại
+  - tc: TC-S3-049
+    value: 'Bước 1: mỗi màn hình hiện trạng thái đang tải rồi trạng thái rỗng. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S3-050
+    value: 'Bước 1, 2: không có nút hoặc bị từ chối với ERR-PRJ-05. Bước 3: xem được, trạng thái rỗng. Bước 4: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S4-001
+    value: Bộ quy chuẩn có màu, kiểu chữ, khoảng cách, thành phần dùng lại, mỗi giá trị có tên duy nhất trong nhóm; tệp ở định dạng máy đọc được
+  - tc: TC-S4-002
+    value: Tệp không được nhận; báo giới hạn 20 MB
+  - tc: TC-S4-003
+    value: Tệp không được nhận; báo định dạng phải là PNG, JPG, SVG hoặc PDF
+  - tc: TC-S4-004
+    value: Báo "Bộ quy chuẩn giao diện chưa được duyệt" (ERR-S4-01); không chạy tác tử
+  - tc: TC-S4-005
+    value: Bộ quy chuẩn ghi đã duyệt, người duyệt, thời điểm; tác tử thiết kế chạy được
+  - tc: TC-S4-006
+    value: Bộ quy chuẩn về chờ duyệt; bấm thiết kế báo ERR-S4-01
+  - tc: TC-S4-007
+    value: 'Bước 1: không có nút duyệt hoặc bị từ chối. Bước 2: bị từ chối với ERR-PRJ-05. Bước 3: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S4-008
+    value: Sơ đồ có 3 nút là 3 SCR và các cạnh là thao tác chuyển màn hình; bấm nút mở thiết kế của SCR-MAU-02
+  - tc: TC-S4-009
+    value: 'Bước 1: trạng thái đang tải rồi trạng thái rỗng. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S4-010
+    value: SCR-49 hiện 6 trên 6 trạng thái; CHK-S4-01 không có vi phạm với SCR-MAU-04
+  - tc: TC-S4-011
+    value: SCR-49 hiện 5 trên 6; CHK-S4-01 không đạt với SCR-MAU-04, trạng thái còn thiếu "rỗng"
+  - tc: TC-S4-012
+    value: Số trạng thái bắt buộc là 3; SCR-49 hiện 3 trên 3; CHK-S4-01 không có vi phạm với SCR-MAU-03
+  - tc: TC-S4-013
+    value: CHK-S4-01 không đạt với SCR-MAU-03, trạng thái còn thiếu "đang tải" và "rỗng"
+  - tc: TC-S4-014
+    value: CHK-S4-01 không đạt với SCR-MAU-02; SCR-MAU-05 không bị tính
+  - tc: TC-S4-015
+    value: SCR-49 báo trường thừa "Ghi chú"; CHK-S4-03 không đạt với SCR-MAU-04, trường thừa Ghi chú
+  - tc: TC-S4-016
+    value: CHK-S4-03 không đạt với SCR-MAU-04, trường thiếu Mã khách hàng
+  - tc: TC-S4-017
+    value: Prototype chạy trong khung; mỗi màn hình hiện mã SCR và liên kết tới đặc tả SCR và FR liên quan; dữ liệu hiển thị là dữ liệu mẫu
+  - tc: TC-S4-018
+    value: "CHK-S4-02 không đạt với 2 vi phạm: man-hinh-la.html không có mã SCR; man-hinh-9.html mang mã SCR-MAU-09 không tồn tại"
+  - tc: TC-S4-019
+    value: CHK-S4-04 không đạt với UC-MAU-01 và cạnh SCR-MAU-02 sang SCR-MAU-04
+  - tc: TC-S4-020
+    value: Repo có đúng 2 ảnh trạng thái mặc định của SCR-MAU-04 và 2 dòng chỉ mục, mỗi dòng ghi mã SCR, trạng thái, kích thước, mã commit; SCR-51 hiện đủ 12 ảnh (10 ảnh chụp lại khi mở, không lưu vào repo)
+  - tc: TC-S4-021
+    value: CHK-S4-08 không đạt với SCR-MAU-04, kích thước còn thiếu 390 × 844
+  - tc: TC-S4-022
+    value: "Bước 1: ảnh được đánh dấu không còn hiện tại. Bước 2: CHK-S4-08 không đạt với SCR-MAU-04. Bước 3: ảnh mới ghi mã commit Y; CHK-S4-08 đạt"
+  - tc: TC-S4-023
+    value: Báo "Không mở được màn hình" kèm SCR-MAU-02 (ERR-S4-04); SCR-MAU-02 ghi kết quả không đạt; các màn hình sau vẫn được chụp
+  - tc: TC-S4-024
+    value: Bước bị ngắt sau 10 giây, ghi không đạt kèm thông báo lỗi; không tự gọi lại
+  - tc: TC-S4-025
+    value: Trang không được mở; bước ghi không đạt
+  - tc: TC-S4-026
+    value: SCR-52 hiện vi phạm với quy tắc, mức, phần tử; CHK-S4-06 không đạt với SCR-MAU-01
+  - tc: TC-S4-027
+    value: CHK-S4-06 không đạt (vi phạm thuộc hai mức cao nhất)
+  - tc: TC-S4-028
+    value: CHK-S4-06 đạt; vi phạm vẫn hiện trên SCR-52
+  - tc: TC-S4-029
+    value: "CHK-S4-05 không đạt với SCR-MAU-01, giá trị #123456 và vị trí"
+  - tc: TC-S4-030
+    value: Nhận xét lưu ở trạng thái Mới, gắn SCR-MAU-01, người ghi C, thời điểm
+  - tc: TC-S4-031
+    value: Báo "Cần nhập nội dung nhận xét" (ERR-S4-02); không lưu
+  - tc: TC-S4-032
+    value: Báo ERR-S4-02; không lưu
+  - tc: TC-S4-033
+    value: Không lưu; trường báo lỗi 5 đến 2.000 ký tự hoặc ô nhập không nhận ký tự thứ 2.001
+  - tc: TC-S4-034
+    value: Chỉ tệp của SCR-MAU-01 đổi; tệp bộ quy chuẩn và tệp màn hình khác không đổi; nhận xét sang Đã sửa
+  - tc: TC-S4-035
+    value: Báo "Một số thay đổi ngoài phạm vi đã bị loại" (ERR-S4-05); phần sửa bộ quy chuẩn và SCR-MAU-02 bị loại; phần sửa SCR-MAU-01 được giữ
+  - tc: TC-S4-036
+    value: Không gửi; trường Yêu cầu sửa màn hình báo lỗi 5 đến 2.000 ký tự
+  - tc: TC-S4-037
+    value: SCR-16 mở với mã SCR-MAU-04 và nội dung nhận xét; sau khi lưu CR, nhận xét sang Chuyển thành CR kèm mã CR; khi CR được duyệt, cổng 2 sang Mở lại; tệp thiết kế không bị sửa
+  - tc: TC-S4-038
+    value: Báo "Cần nhập lý do không sửa" (ERR-S4-03); nhận xét giữ Mới
+  - tc: TC-S4-039
+    value: Báo ERR-S4-03; nhận xét giữ Mới
+  - tc: TC-S4-040
+    value: Nhận xét sang Không sửa với lý do "Đã bà"; lý do có trong biên bản nhận xét
+  - tc: TC-S4-041
+    value: Nhận xét sang Không sửa; lý do lưu đủ 1.000 ký tự
+  - tc: TC-S4-042
+    value: Không đổi trạng thái; trường báo lỗi 5 đến 1.000 ký tự hoặc ô nhập không nhận ký tự thứ 1.001
+  - tc: TC-S4-043
+    value: CHK-S4-07 không đạt với SCR-MAU-01 và nội dung nhận xét
+  - tc: TC-S4-044
+    value: CHK-S4-07 đạt
+  - tc: TC-S4-045
+    value: "Bước 1: bị từ chối với ERR-PRJ-05. Bước 2: không có lựa chọn xử lý (xử lý chỉ dành cho Người soạn)"
+  - tc: TC-S4-046
+    value: Không có chức năng này (chủ sản phẩm chốt không làm ở Pha 2)
+  - tc: TC-S4-047
+    value: Mọi tệp prototype nằm trong một thư mục riêng dưới docs/UIUX; không có tệp prototype trong thư mục mã nguồn của sản phẩm
+  - tc: TC-S4-048
+    value: Lưu được (giá trị nhỏ nhất của khoảng)
+  - tc: TC-S4-049
+    value: Không lưu; trường Chiều rộng báo lỗi từ 320 đến 3.840
+  - tc: TC-S4-050
+    value: Không lưu; trường Chiều rộng báo lỗi từ 320 đến 3.840; trường Chiều cao báo lỗi từ 320 đến 2.160
+  - tc: TC-S4-051
+    value: Lưu được
+  - tc: TC-S4-052
+    value: Không lưu; trường Tên kích thước báo trùng
+  - tc: TC-S4-053
+    value: Mặc định có Máy tính 1440 × 900 và Điện thoại 390 × 844; xóa hết thì không lưu, báo cần ít nhất 1 kích thước
+  - tc: TC-S4-054
+    value: 'Bước 1: trạng thái rỗng, xem được. Bước 2: không có nút chụp lại, kiểm tra lại. Bước 3: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S4-055
+    value: 'Bước 1: trạng thái đang tải rồi danh sách SCR với 0 trạng thái đã có. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S4-056
+    value: CHK-S4-10 gắn cờ SCR-MAU-04, ERR-MAU-01, thông báo "Có lỗi xảy ra"; cổng không bị chặn vì CHK-S4-10
+  - tc: TC-S5-001
+    value: Kế hoạch có phần tổng quan (cách tiếp cận, thứ tự xây theo lớp, mốc, rủi ro và giả định), mã commit cơ sở của SRS, DDD, thiết kế giao diện; mỗi TSK có mã, mô tả, CMP, FR liên quan, TSK phụ thuộc, điều kiện hoàn thành; TSK ở Mới
+  - tc: TC-S5-002
+    value: Báo ERR-GAT-01 kèm cổng còn thiếu là cổng 4; không chạy tác tử
+  - tc: TC-S5-003
+    value: TSK-M03 sang Không áp dụng; TSK tách ra nhận mã mới TSK-M08 và TSK-M09 (không nhận lại TSK-M03); thứ tự mới được lưu
+  - tc: TC-S5-004
+    value: Báo "Kế hoạch chưa hợp lệ" kèm FR-MAU-03 (ERR-S5-07); kế hoạch giữ Chưa duyệt
+  - tc: TC-S5-005
+    value: Báo ERR-S5-07 kèm TSK-M06 và TSK-M07; không duyệt
+  - tc: TC-S5-006
+    value: Kế hoạch sang Đã duyệt; TSK sang Sẵn sàng; tệp Markdown được sinh lại sau khi duyệt và có các TSK, bước thực hiện, bảng phủ thiết kế
+  - tc: TC-S5-007
+    value: Báo "Kế hoạch công việc chưa được duyệt" (ERR-S5-01); không giao
+  - tc: TC-S5-008
+    value: Gói ngữ cảnh có mục SRS của FR-MAU-03 và SCR-MAU-04, mục DDD liên quan, thiết kế giao diện của SCR-MAU-04 và bộ quy chuẩn giao diện, mỗi mục kèm mã commit
+  - tc: TC-S5-009
+    value: Đầu vào có mục thêm, không có mục bớt; gói ghi các mục do người dùng thêm, bớt
+  - tc: TC-S5-010
+    value: TSK sang Đang làm; có nhánh riêng tạo từ nhánh chính; đầu vào có 3 bước theo đúng thứ tự, gói ngữ cảnh, điều kiện hoàn thành, quy ước commit; tác tử chỉ commit vào nhánh của TSK; khi xong TSK sang Chờ nhận kèm kết quả kiểm tra và điểm gắn cờ
+  - tc: TC-S5-011
+    value: Lần chạy có kết quả "bị dừng"; TSK giữ Đang làm; các commit đã có trên nhánh của TSK được giữ
+  - tc: TC-S5-012
+    value: Nhánh chính không có commit của tác tử; tác tử không có quyền gộp
+  - tc: TC-S5-013
+    value: Đầu vào của tác tử không chứa giá trị bí mật của môi trường
+  - tc: TC-S5-014
+    value: Báo "Mất kết nối tới Claude" (ERR-AIC-05); lần chạy có kết quả lỗi; TSK giữ Đang làm
+  - tc: TC-S5-015
+    value: "Trước khi nhận: nhánh chính chưa có thay đổi của TSK-M01. Sau khi nhận: nhánh được gộp; TSK sang Đã nhận"
+  - tc: TC-S5-016
+    value: Báo "Không gộp được do xung đột" kèm tệp src/db/migration-001.sql (ERR-S5-04); TSK giữ Chờ nhận; nhánh chính không đổi
+  - tc: TC-S5-017
+    value: TSK về Đang làm; số lần trả lại tăng 1; đầu vào lần chạy sau có lý do trả lại
+  - tc: TC-S5-018
+    value: Báo "Cần nhập lý do trả lại" (ERR-S5-03); TSK giữ Chờ nhận
+  - tc: TC-S5-019
+    value: TSK về Đang làm (10 ký tự hợp lệ)
+  - tc: TC-S5-020
+    value: Báo ERR-S5-03 hoặc lỗi độ dài 10 đến 5.000 ký tự; TSK giữ Chờ nhận
+  - tc: TC-S5-021
+    value: Không đổi trạng thái; trường báo lỗi 10 đến 5.000 ký tự hoặc ô nhập không nhận ký tự thứ 5.001
+  - tc: TC-S5-022
+    value: Báo "Còn kiểm tra chưa đạt" (ERR-S5-06); không gộp nhánh; nhánh chính không đổi
+  - tc: TC-S5-023
+    value: Báo ERR-S5-06; không gộp
+  - tc: TC-S5-024
+    value: Nhận được; TSK sang Đã nhận (điểm gắn cờ không chặn)
+  - tc: TC-S5-025
+    value: Kiểm tra quy ước commit không đạt với commit đó, phần còn thiếu là mã FR hoặc DEF; không gộp (ERR-S5-06)
+  - tc: TC-S5-026
+    value: Kiểm tra quy ước commit đạt; commit gộp ghi TSK-M01 và FR-MAU-01
+  - tc: TC-S5-027
+    value: CHK-S5-01 không tính commit này là vi phạm
+  - tc: TC-S5-028
+    value: CHK-S5-01 không đạt với commit đó, phần còn thiếu là mã TSK và mã FR hoặc DEF
+  - tc: TC-S5-029
+    value: Có ít nhất 1 unit test ghi mã BR-MAU-21 trong tên hoặc chú thích; CHK-S5-09 không có vi phạm với BR-MAU-21
+  - tc: TC-S5-030
+    value: CHK-S5-09 không đạt với BR-MAU-22
+  - tc: TC-S5-031
+    value: CHK-S5-10 gắn cờ commit, tệp test và loại thay đổi "bỏ qua"; cổng không bị chặn vì CHK-S5-10
+  - tc: TC-S5-032
+    value: Kiểm tra hợp đồng API không đạt; CHK-S5-05 không đạt với POST /tai-khoan, soTien, giá trị DDD "số", giá trị thực tế "chuỗi"
+  - tc: TC-S5-033
+    value: CHK-S5-06 không đạt với Tài khoản, soDu, khác kiểu
+  - tc: TC-S5-034
+    value: CHK-S5-07 không đạt; vi phạm ghi công cụ, mức high, vị trí, mô tả
+  - tc: TC-S5-035
+    value: CHK-S5-07 không đạt
+  - tc: TC-S5-036
+    value: CHK-S5-07 đạt
+  - tc: TC-S5-037
+    value: CHK-S5-08 không đạt; vi phạm ghi vị trí tệp và dòng; SCR-10 không hiển thị giá trị bí mật
+  - tc: TC-S5-038
+    value: Kết quả build đạt
+  - tc: TC-S5-039
+    value: Báo "Kiểm tra không chạy được" kèm loại kiểm tra (ERR-S5-05); kết quả ghi "không chạy được" và tính là không đạt
+  - tc: TC-S5-040
+    value: Lệnh bị dừng sau 1 phút; kết quả "không chạy được" (ERR-S5-05); không gọi lại tự động
+  - tc: TC-S5-041
+    value: Danh sách phát hiện có 2 dòng với mức, vị trí, mô tả; kết quả đạt
+  - tc: TC-S5-042
+    value: Cấu hình được lưu; mặc định của Thời gian chờ là 30 và Thư mục chạy là gốc repo
+  - tc: TC-S5-043
+    value: Không lưu; trường Mức được coi là "cao" báo bắt buộc với loại quét
+  - tc: TC-S5-044
+    value: Không lưu; trường báo lỗi từ 1 đến 240
+  - tc: TC-S5-045
+    value: Lưu được
+  - tc: TC-S5-046
+    value: Không lưu; trường báo lỗi từ 1 đến 240
+  - tc: TC-S5-047
+    value: Không lưu; trường báo lỗi 1 đến 500 ký tự hoặc ô nhập không nhận ký tự thứ 501
+  - tc: TC-S5-048
+    value: 'Bước 1: bị từ chối với ERR-PRJ-05. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S5-049
+    value: Hiện trạng thái, bước thực hiện, gói ngữ cảnh, tiến độ, thay đổi mã theo tệp (đánh dấu src/app/ngoai-du-kien.ts là ngoài danh sách dự kiến), kết quả từng kiểm tra, điểm gắn cờ
+  - tc: TC-S5-050
+    value: CHK-S5-14 gắn cờ TSK-M01 và tệp src/app/ngoai-du-kien.ts
+  - tc: TC-S5-051
+    value: Sau tối đa 2 lần bấm thấy TSK-M01, 2 tệp mã nguồn và unit test; mục BR-MAU-21 hiện unit test ghi mã BR
+  - tc: TC-S5-052
+    value: 'Bước 1: xem được, mỗi FR chưa có TSK, tệp, test. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S5-053
+    value: SCR-16 mở với mã bị thay đổi FR-MAU-02 và mục DDD của POST /tai-khoan
+  - tc: TC-S5-054
+    value: Giao diện dùng giá trị của bộ quy chuẩn; không có giá trị màu, cỡ chữ ngoài bộ quy chuẩn
+  - tc: TC-S5-055
+    value: Gói ngữ cảnh có DEF-M01; điều kiện hoàn thành có "có test tái hiện lỗi ghi mã DEF"; kiểm tra test ghi mã DEF đạt; TSK sang Đã nhận
+  - tc: TC-S5-056
+    value: Kiểm tra test ghi mã DEF không đạt; báo ERR-S5-06; không gộp
+  - tc: TC-S5-057
+    value: Báo "Công việc cần được rà lại trước khi giao" kèm nguyên nhân không có bước thực hiện (ERR-S5-09); không giao
+  - tc: TC-S5-058
+    value: Không duyệt; báo ERR-S5-08 kèm TSK và trường việc làm (10 đến 2.000 ký tự)
+  - tc: TC-S5-059
+    value: Không lưu; trường báo tệp dự kiến phải ngoài docs và .sdlc
+  - tc: TC-S5-060
+    value: Không lưu; trường báo BR phải được một FR của TSK tham chiếu
+  - tc: TC-S5-061
+    value: Không lưu; trường báo bắt buộc 1 đến 500 ký tự
+  - tc: TC-S5-062
+    value: Bảng đánh dấu 2 mục chưa phủ; báo "Kế hoạch chưa đủ chi tiết" kèm đúng 2 mục (ERR-S5-08); không duyệt
+  - tc: TC-S5-063
+    value: Kế hoạch được duyệt; bảng phủ ghi SCR-MAU-04 là để lại; CHK-S5-12 thống kê 1 mục để lại
+  - tc: TC-S5-064
+    value: Tỷ lệ phủ hiển thị 94,1 %; không duyệt được (ERR-S5-08)
+  - tc: TC-S5-065
+    value: Tỷ lệ phủ 100,0 %; kế hoạch được duyệt
+  - tc: TC-S5-066
+    value: Tỷ lệ phủ 99,9 %; không duyệt được (ERR-S5-08)
+  - tc: TC-S5-067
+    value: Không duyệt được vì còn 1 mục chưa phủ (ERR-S5-08) theo FR-S5-20 (xem điểm mở 6 của kế hoạch kiểm thử về cách làm tròn)
+  - tc: TC-S5-068
+    value: Lý do không được nhận (dưới 10 ký tự); mục vẫn chưa phủ; báo ERR-S5-08
+  - tc: TC-S5-069
+    value: Mục được tính là phủ; tỷ lệ 100,0 %; kế hoạch được duyệt
+  - tc: TC-S5-070
+    value: Mục bảng Tài khoản được tính là phủ
+  - tc: TC-S5-071
+    value: Mục POST /giao-dich bị đánh dấu chưa phủ
+  - tc: TC-S5-072
+    value: CHK-S5-13 không đạt với mục POST /giao-dich, loại điểm cuối
+  - tc: TC-S5-073
+    value: Báo ERR-S5-08 kèm TSK-M05 thiếu lớp; không duyệt
+  - tc: TC-S5-074
+    value: Danh sách lớp có đúng 6 giá trị; bỏ frontend làm kế hoạch không duyệt được (ERR-S5-08)
+  - tc: TC-S5-075
+    value: Báo "Còn công việc phụ thuộc chưa xong" kèm TSK-M01 (ERR-S5-02); không giao
+  - tc: TC-S5-076
+    value: Giao được; TSK-M02 sang Đang làm
+  - tc: TC-S5-077
+    value: Dòng TSK-M03 có cảnh báo "nên tách"
+  - tc: TC-S5-078
+    value: Dòng TSK-M02 không có cảnh báo
+  - tc: TC-S5-079
+    value: Dòng TSK-M04 có cảnh báo "nên tách"
+  - tc: TC-S5-080
+    value: Cả hai dòng không có cảnh báo
+  - tc: TC-S5-081
+    value: Kế hoạch được duyệt; cảnh báo không chặn
+  - tc: TC-S5-082
+    value: Không duyệt; báo ERR-S5-08 kèm trường Cách tiếp cận
+  - tc: TC-S5-083
+    value: Kế hoạch được duyệt
+  - tc: TC-S5-084
+    value: Không duyệt; báo ERR-S5-08 kèm hai trường hoặc ô nhập không nhận ký tự thứ 10.001
+  - tc: TC-S5-085
+    value: Không lưu; trường Mốc báo trùng tên
+  - tc: TC-S5-086
+    value: "Bước 1: mặc định là các FR pha hiện tại chưa thuộc đợt nào đã duyệt. Bước 2: không có FR-MAU-04. Bước 3: không chạy; báo cần ít nhất 1 FR"
+  - tc: TC-S5-087
+    value: Số bản thành 2; TSK-M14 ở Sẵn sàng; các TSK Đã nhận không đổi; danh sách bản sửa đổi có lý do, người duyệt, thời điểm, TSK thay đổi
+  - tc: TC-S5-088
+    value: Báo "Không mở hoặc không lưu được bản sửa đổi" kèm nguyên nhân thiếu lý do (ERR-S5-10)
+  - tc: TC-S5-089
+    value: Báo ERR-S5-10; không có bản sửa đổi thứ hai
+  - tc: TC-S5-090
+    value: Báo ERR-S5-10; TSK-M01 không đổi
+  - tc: TC-S5-091
+    value: "Bước mới có hiệu lực từ lần giao kế: đầu vào lần chạy sau có 4 bước"
+  - tc: TC-S5-092
+    value: Báo ERR-S5-09 kèm nguyên nhân nằm trong bản sửa đổi chưa duyệt
+  - tc: TC-S5-093
+    value: Báo ERR-S5-10 hoặc lỗi độ dài 10 đến 5.000 ký tự
+  - tc: TC-S5-094
+    value: Kế hoạch về Đã duyệt với nội dung và số bản 2 như trước
+  - tc: TC-S5-095
+    value: TSK-M02 mang dấu "cần rà lại" kèm CR-06 và FR-MAU-02; giao việc bị từ chối với ERR-S5-09; TSK-M01 (Đã nhận) không mang dấu
+  - tc: TC-S5-096
+    value: Dấu được gỡ; giao việc được
+  - tc: TC-S5-097
+    value: TSK-M03 mang dấu cần rà lại; mã commit cơ sở của kế hoạch thành Y
+  - tc: TC-S5-098
+    value: Tiến độ theo lớp và theo mốc hiện số TSK ở từng trạng thái; 1 TSK Sẵn sàng đang chờ phụ thuộc; 1 TSK cần rà lại
+  - tc: TC-S5-099
+    value: 'Bước 1: trạng thái rỗng kèm ô chọn FR của đợt. Bước 2: không có nút hoặc bị từ chối với ERR-PRJ-05. Bước 3: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S5-100
+    value: CHK-S5-02 không đạt với FR-MAU-03
+  - tc: TC-S5-101
+    value: 'Bước 1: không có các nút thao tác. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S6-001
+    value: "Mỗi TC có mã, mã yêu cầu nguồn, điều kiện trước, dữ liệu, các bước, kết quả mong đợi, loại, cách chạy, ưu tiên; BR-MAU-21 có ít nhất 3 TC: 1 TC thuận, 1 TC tại 90 (không gắn cờ), 1 TC tại 91 (gắn cờ)"
+  - tc: TC-S6-002
+    value: Số TC tối thiểu = 3
+  - tc: TC-S6-003
+    value: "BR-MAU-22 có ít nhất 2 TC: 1 TC thuận, 1 TC ngoại lệ trong đó kết quả THÌ không áp dụng"
+  - tc: TC-S6-004
+    value: Có 1 TC có dữ liệu "A = 39, B = 41" và kết quả mong đợi "95,1"; CHK-S6-02 đạt
+  - tc: TC-S6-005
+    value: CHK-S6-02 không đạt với BR-MAU-21 và ví dụ đó
+  - tc: TC-S6-006
+    value: API-MAU-01 có 1 TC luồng đúng, 1 TC thiếu soTien, 1 TC thiếu maKhachHang, 1 TC cho ERR-MAU-01, 1 TC cho ERR-MAU-02; SCR-MAU-04 có TC cho từng quy tắc kiểm tra trường, từng mức phân quyền và từng trạng thái
+  - tc: TC-S6-007
+    value: 'Mọi tệp có đánh dấu "dữ liệu mẫu" (sample: true); thư điện tử thuộc tên miền dành cho ví dụ; 0 phát hiện số thẻ hợp lệ, số định danh, khóa bí mật'
+  - tc: TC-S6-008
+    value: Hệ thống báo tệp thiếu đánh dấu "dữ liệu mẫu" và có dữ liệu cá nhân; tệp không được dùng cho đợt chạy
+  - tc: TC-S6-009
+    value: "Mỗi FR, BR, SCR, API hiện số TC và kết quả lần chạy gần nhất; BR-MAU-21: 4 TC, 3 Đạt, 1 Không đạt; FR-MAU-05 được đánh dấu chưa có TC"
+  - tc: TC-S6-010
+    value: CHK-S6-01 không đạt với FR-MAU-05
+  - tc: TC-S6-011
+    value: CHK-S6-01 đạt
+  - tc: TC-S6-012
+    value: 'Bước 1: trạng thái đang tải rồi mọi mã bị đánh dấu chưa có TC; Người xem xem được. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S6-013
+    value: Có 1 kịch bản điều khiển trình duyệt ghi mã TC-MAU-001 và 1 kịch bản gọi API ghi mã TC-MAU-002; mỗi kịch bản ghi đúng 1 mã TC
+  - tc: TC-S6-014
+    value: Mỗi TC có kết quả gắn build-mau-101; TC giao diện có ảnh chụp; TC API có nội dung yêu cầu, phản hồi và thời gian phản hồi; SCR-60 hiện tỷ lệ đạt và kết quả theo TC, theo FR
+  - tc: TC-S6-015
+    value: Báo "Cần chọn bản build và môi trường" (ERR-S6-01); không chạy
+  - tc: TC-S6-016
+    value: Báo ERR-S6-01; không chạy
+  - tc: TC-S6-017
+    value: Báo "Không kết nối được môi trường kiểm thử" (ERR-S6-07); đợt chạy dừng; kết quả của 4 TC đầu được giữ
+  - tc: TC-S6-018
+    value: TC Không đạt sau 30 giây; đúng 1 lần gọi, không gọi lại
+  - tc: TC-S6-019
+    value: Bằng chứng không chứa thông tin xác thực; repo không chứa thông tin xác thực
+  - tc: TC-S6-020
+    value: Yêu cầu không được gửi; TC Không đạt
+  - tc: TC-S6-021
+    value: 'Bước 1: Bản build mặc định build-mau-102 (mới nhất), Môi trường mặc định SIT cục bộ. Bước 2: bị từ chối với ERR-PRJ-05. Bước 3: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S6-022
+    value: Tỷ lệ đạt 94,0 %
+  - tc: TC-S6-023
+    value: Tỷ lệ đạt 66,6 % (cắt bỏ 66,66; TC Chưa chạy không tính vào mẫu số)
+  - tc: TC-S6-024
+    value: Kết quả TC-MAU-003 là Đạt, gắn với bản build đang chọn; bằng chứng được lưu
+  - tc: TC-S6-025
+    value: Báo "Cần nhập nhận xét cho bước không đạt" (ERR-S6-06); không lưu
+  - tc: TC-S6-026
+    value: Báo ERR-S6-06 hoặc lỗi độ dài 5 đến 2.000 ký tự; không lưu
+  - tc: TC-S6-027
+    value: Lưu được; kết quả TC-MAU-003 là Không đạt
+  - tc: TC-S6-028
+    value: Không lưu; trường báo lỗi 5 đến 2.000 ký tự hoặc ô nhập không nhận ký tự thứ 2.001
+  - tc: TC-S6-029
+    value: Tệp không được nhận; báo giới hạn 20 MB
+  - tc: TC-S6-030
+    value: Không lưu; trường Kết quả của bước 1 báo bắt buộc
+  - tc: TC-S6-031
+    value: DEF được cấp mã; TC phát hiện TC-MAU-003, mã yêu cầu FR-MAU-02, bản build build-mau-101, bước tái hiện là các bước của TC, bằng chứng của kết quả TC được điền sẵn; trạng thái Mới
+  - tc: TC-S6-032
+    value: Báo "Cần ghi mã yêu cầu hoặc tạo CR" (ERR-S6-05); không lưu
+  - tc: TC-S6-033
+    value: DEF được lưu; CHK-S6-04 không có vi phạm với DEF này
+  - tc: TC-S6-034
+    value: Báo ERR-S6-05; không lưu
+  - tc: TC-S6-035
+    value: CHK-S6-04 không đạt với DEF-M02
+  - tc: TC-S6-036
+    value: Không lưu; trường Tiêu đề báo lỗi 5 đến 150 ký tự
+  - tc: TC-S6-037
+    value: DEF được lưu
+  - tc: TC-S6-038
+    value: Không lưu; trường báo lỗi 5 đến 150 ký tự hoặc ô nhập không nhận ký tự thứ 151
+  - tc: TC-S6-039
+    value: Không lưu; trường Mức nghiêm trọng báo bắt buộc; danh sách chỉ có Nghiêm trọng, Cao, Trung bình, Thấp
+  - tc: TC-S6-040
+    value: Không lưu; trường báo lỗi 10 đến 5.000 ký tự
+  - tc: TC-S6-041
+    value: Không lưu; trường Bản build báo phải là mã commit hoặc số bản build tồn tại
+  - tc: TC-S6-042
+    value: Tệp không được nhận; báo giới hạn 20 MB
+  - tc: TC-S6-043
+    value: "Mức mặc định lần lượt: (1) Nghiêm trọng, (2) Cao, (3) Trung bình, (4) Thấp"
+  - tc: TC-S6-044
+    value: DEF-M01 đi qua Mới, Đang sửa, Chờ kiểm thử lại; lịch sử ghi từng lần chuyển
+  - tc: TC-S6-045
+    value: Bị từ chối; DEF-M01 giữ Mới
+  - tc: TC-S6-046
+    value: Báo "Cần nhập lý do và người quyết định" (ERR-S6-03); trạng thái không đổi
+  - tc: TC-S6-047
+    value: Báo ERR-S6-03 hoặc lỗi độ dài 10 đến 2.000 ký tự; trạng thái không đổi
+  - tc: TC-S6-048
+    value: DEF-M02 sang Không phải lỗi, ghi lý do và người quyết định
+  - tc: TC-S6-049
+    value: Không lưu; báo lỗi 10 đến 2.000 ký tự hoặc ô nhập không nhận ký tự thứ 2.001
+  - tc: TC-S6-050
+    value: DEF-M01 sang Hoãn với lý do và người quyết định E; DEF-M01 có trong mục DEF còn mở của biên bản
+  - tc: TC-S6-051
+    value: Không lưu; người quyết định với Hoãn phải giữ vai trò ký của cổng 6; danh sách chọn không có B
+  - tc: TC-S6-052
+    value: CHK-S6-06 không đạt với DEF-M04
+  - tc: TC-S6-053
+    value: Không có lựa chọn quyết định Hoãn (chỉ Người ký)
+  - tc: TC-S6-054
+    value: Hệ thống chạy lại TC-MAU-003, TC-MAU-004, TC-MAU-005 trên build-mau-102
+  - tc: TC-S6-055
+    value: Báo "Chưa có kết quả kiểm thử lại đạt" (ERR-S6-04); DEF-M01 giữ Chờ kiểm thử lại
+  - tc: TC-S6-056
+    value: Báo ERR-S6-04 (kết quả trên bản build cũ không tính)
+  - tc: TC-S6-057
+    value: DEF-M01 sang Đã đóng
+  - tc: TC-S6-058
+    value: DEF-M01 về Đang sửa
+  - tc: TC-S6-059
+    value: Chỉ còn DEF-M01
+  - tc: TC-S6-060
+    value: 'Bước 1: trạng thái đang tải rồi trạng thái rỗng. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S6-061
+    value: Có 2 kịch bản, mỗi UC một kịch bản; mỗi bước có mô tả bằng ngôn ngữ nghiệp vụ, kết quả mong đợi và ít nhất 1 mã FR; không có mã phần tử giao diện hay tên kỹ thuật
+  - tc: TC-S6-062
+    value: Báo "Còn lỗi mức Nghiêm trọng hoặc Cao chưa đóng" kèm DEF-M01 (ERR-S6-02); không mở phiên UAT
+  - tc: TC-S6-063
+    value: Phiên UAT mở (DEF mức Trung bình không chặn)
+  - tc: TC-S6-064
+    value: Báo ERR-S6-02 kèm DEF-M05 (Hoãn không phải Đã đóng hay Không phải lỗi)
+  - tc: TC-S6-065
+    value: Mỗi bước có kết quả gắn build-mau-102, người ghi E, thời điểm; kết quả UC-MAU-01 là Đạt
+  - tc: TC-S6-066
+    value: Có DEF mới điền sẵn UC-MAU-01, bước 3, mã FR của bước, build-mau-102, nhận xét; kết quả UC-MAU-01 là Không đạt
+  - tc: TC-S6-067
+    value: Báo ERR-S6-06; không lưu
+  - tc: TC-S6-068
+    value: 'Bước 1: bị từ chối với ERR-PRJ-05. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S6-069
+    value: Hệ thống báo 4 bước phải làm lại; kết quả trên build-mau-101 không được tính cho UC-MAU-01
+  - tc: TC-S6-070
+    value: "Bước 1: CHK-S6-03 không đạt với các TC Bắt buộc chưa có kết quả trên build-mau-102. Bước 3: CHK-S6-03 đạt"
+  - tc: TC-S6-071
+    value: Lịch sử ghi giá trị cũ, giá trị mới, người sửa, thời điểm; TC được gắn cờ kèm so sánh với BR-MAU-21; CHK-S6-08 gắn cờ TC-MAU-007 với giá trị cũ, giá trị mới, BR-MAU-21
+  - tc: TC-S6-072
+    value: "Bước 1: không có nút duyệt hoặc bị từ chối. Bước 2: bộ TC ở trạng thái đã duyệt"
+  - tc: TC-S6-073
+    value: Thêm được; CHK-S6-08 không gắn cờ do thêm TC
+  - tc: TC-S6-074
+    value: 'Bước 1: trạng thái đang tải rồi trạng thái rỗng. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S6-075
+    value: "Biên bản có đủ 5 mục: phạm vi, bản build build-mau-102, kết quả theo UC, DEF còn mở có DEF-M01 kèm quyết định, kết luận; xuất được 2 tệp DOCX"
+  - tc: TC-S6-076
+    value: CHK-S6-07 không đạt với mục kết luận và UC-MAU-02
+  - tc: TC-S6-077
+    value: 'Bước 1: xem được, trạng thái rỗng. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S6-078
+    value: Số lỗi lọt là 1 (DEF-M06); CHK-S6-11 thống kê 1 lỗi lọt
+  - tc: TC-S6-079
+    value: DEF-M07 không được tính là lỗi lọt
+  - tc: TC-S6-080
+    value: DEF-M08 không được tính là lỗi lọt
+  - tc: TC-S6-081
+    value: TC-MAU-007 được đánh dấu "không ổn định" và không tính là Đạt; CHK-S6-09 gắn cờ TC-MAU-007 kèm hai kết quả
+  - tc: TC-S6-082
+    value: Dấu "không ổn định" được bỏ
+  - tc: TC-S6-083
+    value: Dấu "không ổn định" vẫn còn
+  - tc: TC-S6-084
+    value: TC-MAU-008 không bị đánh dấu "không ổn định"
+  - tc: TC-S6-085
+    value: Kế hoạch có phạm vi, môi trường, tiêu chí vào và tiêu chí ra của SIT và của UAT, trạng thái duyệt
+  - tc: TC-S6-086
+    value: 'Bước 1: không có nút sửa hoặc bị từ chối với ERR-PRJ-05. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06)'
+  - tc: TC-S6-087
+    value: Hệ thống báo TC-MAU-030 thiếu kết quả mong đợi; TC phải có ít nhất 1 mã yêu cầu nguồn và ưu tiên thuộc Bắt buộc, Nên có, Tùy chọn
+  - tc: TC-S6-088
+    value: TC-MAU-003 hiện Chưa chạy trên build-mau-102 ở cả hai màn hình
+  - tc: TC-TRC-001
+    value: BRQ-01 hiện nơi khai báo là BRD mục 7; tầng dưới có FR-S1-01 kèm tài liệu SRS và mục chứa nó; tầng trên có BO mà BRQ-01 ghi
+  - tc: TC-TRC-002
+    value: "Có đúng 4 vi phạm: mã sai định dạng FR-S1-1, mã trùng BRQ-02, tham chiếu tới mã không tồn tại BRQ-99, mã mồ côi BRQ-07; mỗi dòng ghi loại, mã, tài liệu, mục và số dòng trong tệp nguồn; mã thoát 1"
+  - tc: TC-TRC-003
+    value: Hai danh sách có cùng 4 vi phạm, cùng loại, mã, tài liệu, vị trí
+  - tc: TC-TRC-004
+    value: Kiểm tra chạy trên thư mục hiện tại; bảng vi phạm rỗng; có tỷ lệ phủ từng cặp tầng ở dạng bảng và dạng có cấu trúc cho máy đọc; mã thoát 0
+  - tc: TC-TRC-005
+    value: Báo "Không đọc được tệp nguồn" kèm tên tệp docs/SRS/vi-du.vi.md (ERR-TRC-01); kiểm tra dừng; mã thoát 2
+  - tc: TC-TRC-006
+    value: Lệnh chạy xong, cho cùng danh sách vi phạm như TC-TRC-002; không có lần gọi mô hình AI nào trong nhật ký gọi mô hình
+  - tc: TC-TRC-007
+    value: Sau khi lưu, SCR-07 hiển thị số vi phạm theo loại, trong đó "tham chiếu tới mã không tồn tại" tăng thêm 1
+  - tc: TC-TRC-008
+    value: Có các tầng BO, BRQ, FR và NFR, BR, SCR, API, TC, DEF, REL, UG; sau khi lọc chỉ còn các dòng thiếu liên kết của giai đoạn 1, có BRQ-07
+  - tc: TC-TRC-009
+    value: Chỉ còn chuỗi truy vết chứa BRQ-01 (BO, BRQ-01, FR-S1-01 và mã ở tầng dưới của FR-S1-01)
+  - tc: TC-TRC-010
+    value: Hai tệp có cùng các dòng và cột đang hiển thị trên SCR-13 sau khi lọc; không có dòng của giai đoạn khác
+  - tc: TC-TRC-011
+    value: 'Bước 1: trạng thái đang tải rồi trạng thái rỗng (bảng không có dòng). Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06) kèm nút "Thử lại"'
+  - tc: TC-TRC-012
+    value: 'Bước 1: hiện mã tầng trên và tầng dưới, không có nút "Tạo CR". Bước 2: có nút "Tạo CR"'
+  - tc: TC-TRC-013
+    value: Tỷ lệ phủ BRQ tới FR là 75,0 % ở dòng lệnh và trên SCR-04
+  - tc: TC-TRC-014
+    value: Tỷ lệ phủ hiển thị 95,1 %
+  - tc: TC-TRC-015
+    value: Tỷ lệ phủ cặp BRQ tới FR hiển thị "Không áp dụng", không hiển thị 0,0 % và không báo lỗi chia cho 0
+  - tc: TC-TRC-016
+    value: Tỷ lệ phủ cặp BRQ tới FR hiển thị 100,0 %, không hiển thị "Không áp dụng"
+  - tc: TC-TRC-017
+    value: Tỷ lệ phủ hiển thị 99,9 %, không hiển thị 100,0 % (cắt bỏ, không làm tròn lên)
+  - tc: TC-TRC-018
+    value: Tỷ lệ phủ hiển thị 100,0 %; BRQ-05 không bị báo mã mồ côi

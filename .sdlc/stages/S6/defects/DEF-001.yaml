@@ -1,0 +1,43 @@
+code: DEF-001
+tc: TC-S6-003
+requirement: BR-S6-21
+outOfScope: false
+build: 0.1.0-p3.ea1f78b
+severity: medium
+reproSteps: 2. Lọc theo BR-MAU-22. (Không thấy cột như kết quả mong đợi (test Windows Pha 3))
+status: closed
+source: sit
+fixBuild: 0.1.0-p3.fix1
+history:
+- at: 2026-12-02T04:44:50Z
+  by: huy
+  from: ""
+  to: new
+- at: 2026-12-02T04:47:17Z
+  by: huy
+  from: new
+  to: fixing
+- at: 2026-12-02T04:47:28Z
+  by: huy
+  from: fixing
+  to: awaiting_retest
+- at: 2026-12-02T04:47:32Z
+  by: huy
+  from: awaiting_retest
+  to: fixing
+- at: 2026-12-02T04:48:07Z
+  by: huy
+  from: fixing
+  to: awaiting_retest
+- at: 2026-12-02T04:49:27Z
+  by: huy
+  from: awaiting_retest
+  to: fixing
+- at: 2026-12-02T04:49:38Z
+  by: huy
+  from: fixing
+  to: awaiting_retest
+- at: 2026-12-02T04:50:08Z
+  by: huy
+  from: awaiting_retest
+  to: closed

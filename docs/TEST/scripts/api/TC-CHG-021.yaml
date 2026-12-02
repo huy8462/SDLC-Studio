@@ -1,0 +1,39 @@
+tc: TC-CHG-021
+steps:
+  # Điều kiện trước: CR-02 ở Mới; BRD (cổng 1) và SRS (cổng 2) Đã ký
+  - method: GET
+    path: /api/v1/projects/DA-MAU/crs/CR-02
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: $.status, equals: new}
+  - method: GET
+    path: /api/v1/projects/DA-MAU/gates
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: '$[0].status', equals: signed}
+        - {path: '$[1].status', equals: signed}
+  # Bước 1-2: nhập lý do 10 ký tự, bấm "Từ chối"
+  - method: POST
+    path: /api/v1/projects/DA-MAU/crs/CR-02/reject
+    headers: {Accept: application/json, Content-Type: application/json}
+    body: {reason: Không cần.}
+    expect:
+      status: 201
+      body:
+        - {path: $.code, equals: CR-02}
+        - {path: $.status, equals: rejected}
+        - {path: $.decision.approved, equals: false}
+        - {path: $.decision.reason, equals: Không cần.}
+  # Kết quả mong đợi: tài liệu và cổng không đổi trạng thái
+  - method: GET
+    path: /api/v1/projects/DA-MAU/gates
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: '$[0].status', equals: signed}
+        - {path: '$[1].status', equals: signed}

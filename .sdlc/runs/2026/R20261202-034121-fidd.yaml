@@ -1,0 +1,19 @@
+runId: R20261202-034121-fidd
+stage: 6
+agentType: translate
+model: claude-opus-5-5
+connectionMode: subscription
+startedBy: huy
+startedAt: 2026-12-02T03:41:25Z
+outcome: completed
+target: TEST-TC-EVL@en
+units:
+- name: bang-ghi-nhan-thay-doi
+  status: committed
+  commit: 36c48a6ee2a6dbb9262ad52e6f4b4ae3b464ca14
+  files:
+  - docs/TEST/test-case-evl.en.md
+endedAt: 2026-12-02T03:42:30Z
+inputTokens: 60757
+outputTokens: 4223
+costNote: subscription

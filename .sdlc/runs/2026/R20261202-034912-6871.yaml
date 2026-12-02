@@ -1,0 +1,19 @@
+runId: R20261202-034912-6871
+stage: 6
+agentType: translate
+model: claude-opus-5-5
+connectionMode: subscription
+startedBy: huy
+startedAt: 2026-12-02T03:49:16Z
+outcome: completed
+target: TEST-TC-S1@en
+units:
+- name: bang-ghi-nhan-thay-doi
+  status: committed
+  commit: 8401f5f09e8cee446fff298c2067e931131f930d
+  files:
+  - docs/TEST/test-case-s1.en.md
+endedAt: 2026-12-02T03:51:25Z
+inputTokens: 269817
+outputTokens: 12940
+costNote: subscription

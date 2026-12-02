@@ -1,0 +1,72 @@
+sample: true
+description: Dự án mẫu và người dùng giả cho TC-PRJ, TC-DOC, TC-TRC, TC-GAT, TC-PUB, TC-CHG và mọi TC cần một dự án
+project:
+  code: DA-MAU
+  name: Dự án mẫu ngân hàng
+  description: Dự án giả dùng cho kiểm thử SDLC Studio
+  risk_level: Trung bình
+  domain_pack: gói ngân hàng
+  source_language: vi
+  repo_dir: repo-da-mau
+  data_age_max_days: 90
+other_projects:
+  - code: DA-KHAC
+    name: Dự án mẫu khác
+    repo_dir: repo-da-khac
+field_checks:
+  project_code_too_short: AB
+  project_code_min: ABC
+  project_code_max: ABCDEFGHIJ-KLMNOPQRS
+  project_code_too_long: ABCDEFGHIJ-KLMNOPQRST
+  project_code_lowercase: da-mau
+  project_name_100_chars: chuỗi 100 ký tự dựng bằng lặp chữ a
+  project_name_101_chars: chuỗi 101 ký tự dựng bằng lặp chữ a
+  dir_not_exist: khong-ton-tai
+  dir_not_git: thu-muc-thuong
+  dir_read_only: repo-chi-doc
+users:
+  - id: nd-a
+    name: Người dùng mẫu A
+    email: nguoi-dung-a@example.com
+    permissions: [Quản trị dự án, Người soạn, Người ký, Người xem]
+    sign_roles: [Chủ sản phẩm, Đơn vị nghiệp vụ, Trưởng nhóm BA, Kiến trúc sư trưởng, Trưởng thiết kế, Trưởng nhóm kỹ thuật, Trưởng nhóm kiểm thử]
+  - id: nd-b
+    name: Người dùng mẫu B
+    email: nguoi-dung-b@example.com
+    permissions: [Người soạn]
+    sign_roles: []
+  - id: nd-c
+    name: Người dùng mẫu C
+    email: nguoi-dung-c@example.com
+    permissions: [Người ký]
+    sign_roles: [Chủ sản phẩm]
+  - id: nd-d
+    name: Người dùng mẫu D
+    email: nguoi-dung-d@example.com
+    permissions: [Người xem]
+    sign_roles: []
+  - id: nd-e
+    name: Người dùng mẫu E
+    email: nguoi-dung-e@example.com
+    permissions: [Người ký]
+    sign_roles: [Đơn vị nghiệp vụ, Trưởng nhóm kiểm thử]
+  - id: nd-f
+    name: Người dùng mẫu F
+    email: nguoi-dung-f@example.com
+    permissions: [Người soạn, Người ký]
+    sign_roles: [Trưởng nhóm kỹ thuật]
+gate_sign_roles:
+  cong-1: [Chủ sản phẩm]
+  cong-2: [Đơn vị nghiệp vụ, Trưởng nhóm BA]
+  cong-3: [Kiến trúc sư trưởng]
+  cong-4: [Đơn vị nghiệp vụ, Trưởng thiết kế]
+  cong-5: [Trưởng nhóm kỹ thuật]
+  cong-6: [Trưởng nhóm kiểm thử, Đơn vị nghiệp vụ]
+  cong-7: [Vận hành, An toàn thông tin]
+  cong-8: [Vận hành, Đơn vị nghiệp vụ]
+cr_counts_for_overview:
+  Mới: 2
+  Đã duyệt: 1
+  Đang thực hiện: 1
+  Đã đóng: 3
+  Từ chối: 1

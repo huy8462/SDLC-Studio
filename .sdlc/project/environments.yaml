@@ -1,0 +1,6 @@
+environments:
+  - name: sit-studio
+    kind: sit
+    address: http://127.0.0.1:4690
+    isProduction: false
+    usesSampleData: true

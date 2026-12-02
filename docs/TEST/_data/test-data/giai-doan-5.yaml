@@ -1,0 +1,60 @@
+sample: true
+description: Dữ liệu giả của giai đoạn 5 cho TC-S5 (kế hoạch TSK, mục thiết kế, commit, cấu hình công cụ)
+batch_frs: [FR-MAU-01, FR-MAU-02, FR-MAU-03]
+design_items:
+  entities: 4
+  endpoints: 9
+  scr: 3
+  api_nn: 1
+  total: 17
+  with_tsk: 15
+  left_over: 1
+  uncovered: 1
+coverage_boundary:
+  at: tổng 1000, phủ 1000, kết quả 100,0
+  beside: tổng 1000, phủ 999, kết quả 99,9
+  rounding_case: tổng 2000, phủ 1999
+tsks:
+  - id: TSK-M01
+    layer: cơ sở dữ liệu
+    depends_on: []
+    steps: 3
+    files: 4
+  - id: TSK-M02
+    layer: backend
+    depends_on: [TSK-M01]
+    steps: 10
+    files: 15
+  - id: TSK-M03
+    layer: API
+    depends_on: [TSK-M02]
+    steps: 11
+    files: 6
+  - id: TSK-M04
+    layer: frontend
+    depends_on: [TSK-M03]
+    steps: 5
+    files: 16
+  - id: TSK-M05
+    layer: trống
+    depends_on: []
+    steps: 0
+    files: 0
+cycle:
+  - TSK-M06 phụ thuộc TSK-M07
+  - TSK-M07 phụ thuộc TSK-M06
+commits:
+  docs_only: Cập nhật tài liệu, đổi docs/SRS/vi-du.vi.md và .sdlc/runs/lan-chay.yaml
+  mixed_without_code: Sửa tài liệu và mã, đổi docs/SRS/vi-du.vi.md và src/app/vi-du.ts
+  ok: TSK-M01 FR-MAU-01 Tạo bảng tài khoản mẫu, đổi src/db/migration-001.sql
+  missing_fr: TSK-M01 Sửa định dạng, đổi src/app/vi-du.ts
+def_fix:
+  def: DEF-M01
+  test_name: kiem_tra_DEF-M01_tai_hien
+tool_config:
+  build: lệnh build của dự án mẫu, thư mục gốc, chờ 30 phút, đọc theo mã thoát
+  static_scan: lệnh quét mã tĩnh của dự án mẫu, thư mục gốc, chờ 30 phút, đọc theo tệp báo cáo, mức cao là high
+  timeout_boundaries: [0, 1, 240, 241]
+reasons:
+  leftover_9_chars: "Để đợt 4."
+  leftover_10_chars: "Để đợt 4.."

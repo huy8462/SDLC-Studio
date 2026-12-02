@@ -1,0 +1,44 @@
+sample: true
+description: Dữ liệu giả của giai đoạn 6 cho TC-S6 (bản build, lần chạy TC, DEF, kịch bản UAT)
+builds:
+  - id: build-mau-101
+  - id: build-mau-102
+environments:
+  - name: SIT cục bộ
+    url: http://sit-mau.test
+  - name: SIT không truy cập được
+    url: http://khong-ket-noi.test
+srs_sample:
+  br_with_threshold: BR-MAU-21, ngưỡng lớn hơn 90, tại ngưỡng 90, kề ngưỡng 91
+  br_with_exception: BR-MAU-22, 1 ngoại lệ
+  api: API-MAU-01, trường bắt buộc soTien và maKhachHang, mã lỗi ERR-MAU-01 và ERR-MAU-02
+runs:
+  pass_rate_example: 188 Đạt trên 200 đã chạy, kết quả 94,0
+  flaky_tc: TC-MAU-007, Đạt rồi Không đạt trên cùng bản build
+  unflag_at: 3 lần Đạt liên tiếp
+  unflag_beside: 2 lần Đạt liên tiếp
+defects:
+  - id: DEF-M01
+    severity: Cao
+    status: Đang sửa
+    requirement: FR-MAU-02
+  - id: DEF-M02
+    severity: Trung bình
+    status: Mới
+    requirement: trống
+    out_of_scope: true
+    cr: CR-MAU-01
+  - id: DEF-M03
+    severity: Nghiêm trọng
+    status: Không phải lỗi
+    requirement: FR-MAU-01
+text_boundaries:
+  title_4_chars: "Lỗi."
+  title_5_chars: "Lỗi x"
+  reason_9_chars: "Chờ bản 2"
+  reason_10_chars: "Chờ bản 2."
+  comment_4_chars: "Sai."
+  comment_5_chars: "Sai x"
+uat:
+  uc: UC-MAU-01
+  steps: 4
