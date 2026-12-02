@@ -209,7 +209,7 @@ describe('checkProjectTools: công cụ trong tools.yaml của dự án (TSK-118
       {
         platform: 'linux',
         env: { PATH: '/usr/bin' },
-        exists: (f) => f === '/repo/node_modules/.bin/vitest',
+        exists: (f) => f.replaceAll('\\', '/') === '/repo/node_modules/.bin/vitest',
         runCommand: async () => ({ code: 0, stdout: 'vitest/5.1.2 linux-x64 node-v24.2.0' }),
       },
     );

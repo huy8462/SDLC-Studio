@@ -1,5 +1,5 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 
 import { audit, commitWithAudit } from '@sdlc-studio/core/audit';
 import { MemorySecretStore, type DoctorDeps } from '@sdlc-studio/core/install';
@@ -132,7 +132,7 @@ describe('sdlc doctor: công cụ của dự án (TSK-118)', () => {
       { code: 'TRONG', repoPath: join(dir, 'khong-co'), addedAt: at },
     ]);
     expect(checks.map((c) => [c.name, c.ok])).toEqual([
-      ['tool:TOT:node', true],
+      [`tool:TOT:${basename(process.execPath).replace(/\.exe$/i, '')}`, true],
       ['tool:TOT:khong-co-semgrep-xyz', false],
       ['tools:SAI', false],
     ]);

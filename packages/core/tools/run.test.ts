@@ -73,7 +73,7 @@ describe('tools.run (API-09; TSK-118)', () => {
     expect(r.outcome).toBe('fail');
     expect(r.findings.map((f) => f.description)).toEqual([...args, 'ref=abc123']);
     expect(r.reportPath).toBe(path.join(root, 'out/args.json'));
-    expect(r.tool).toBe('node');
+    expect(r.tool).toBe(path.basename(NODE).replace(/\.exe$/i, ''));
     expect(r.via).toBe('direct');
   });
 
@@ -132,22 +132,26 @@ describe('tools.run (API-09; TSK-118)', () => {
       'env.mjs':
         "import { writeFileSync } from 'node:fs';\nwriteFileSync(process.argv[2], JSON.stringify(Object.keys(process.env).map((k) => ({ description: k + '=' + (k === 'PATH' ? process.env[k].split(':')[0] : '') }))));\n",
     });
-    const r = await runTool(
-      config({
-        command: [NODE, 'env.mjs', '{report}'],
-        resultMode: 'json_map',
-        reportPath: 'env.json',
-      }),
-      {
-        root,
-        env: { PATH: '/usr/bin', ANTHROPIC_API_KEY: 'sk-bi-mat', HOME: '/home/x' },
-        platform: 'linux',
-      },
-    );
-    const vars = r.findings.map((f) => f.description).sort();
-    expect(vars).toContain(`PATH=${path.join(root, 'node_modules', '.bin')}`);
-    expect(vars).toContain('CI=');
-    expect(vars.some((v) => v.startsWith('ANTHROPIC_API_KEY'))).toBe(false);
+    // Phần chạy thật giả lập máy Linux (PATH dạng /usr/bin, dấu phân cách ':'), chỉ chạy được trên
+    // máy không phải Windows; trên Windows chỉ kiểm toolEnv (test Windows Pha 3).
+    if (process.platform !== 'win32') {
+      const r = await runTool(
+        config({
+          command: [NODE, 'env.mjs', '{report}'],
+          resultMode: 'json_map',
+          reportPath: 'env.json',
+        }),
+        {
+          root,
+          env: { PATH: '/usr/bin', ANTHROPIC_API_KEY: 'sk-bi-mat', HOME: '/home/x' },
+          platform: 'linux',
+        },
+      );
+      const vars = r.findings.map((f) => f.description).sort();
+      expect(vars).toContain(`PATH=${path.join(root, 'node_modules', '.bin')}`);
+      expect(vars).toContain('CI=');
+      expect(vars.some((v) => v.startsWith('ANTHROPIC_API_KEY'))).toBe(false);
+    }
     expect(
       toolEnv({ Path: 'C:\\x', SystemRoot: 'C:\\Windows', SECRET: 's' }, ['C:\\r\\.bin'], 'win32'),
     ).toEqual({
