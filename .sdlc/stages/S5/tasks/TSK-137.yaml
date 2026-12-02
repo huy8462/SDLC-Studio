@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-137
 batch: P3
-description: 'Giai đoạn 6: sổ lỗi, kiểm thử lại, UAT, biên bản nghiệm thu, lỗi lọt, CHK-S6 phần thực thi. Mục 5.5, 5.6, 8 của DDD-06'
+description: "Giai đoạn 6: sổ lỗi, kiểm thử lại, UAT, biên bản nghiệm thu, lỗi lọt, CHK-S6 phần thực thi. Mục 5.5, 5.6, 8 của DDD-06"
 layer: backend
 milestone: M3.4. Đợt SIT, sổ lỗi, UAT và biên bản nghiệm thu
 cmp: CMP-26
@@ -20,7 +20,7 @@ dependsOn:
 - TSK-135
 steps:
 - order: 1
-  action: '`createDefect` (mức gợi ý theo BR-S6-25), `changeDefectStatus`, kiểm thử lại tự động, lỗi lọt theo BR-S6-22'
+  action: "`createDefect` (mức gợi ý theo BR-S6-25), `changeDefectStatus`, kiểm thử lại tự động, lỗi lọt theo BR-S6-22"
   files:
   - packages/stages/s6/src/defects.ts
   - packages/stages/s6/src/defects.test.ts
@@ -30,7 +30,7 @@ steps:
   - BR-S6-07
   - BR-S6-22
   - BR-S6-25
-  verify: 'Ví dụ SRS-06: đóng DEF khi TC chưa đạt trên `fixBuild` thì ERR-S6-04'
+  verify: "Ví dụ SRS-06: đóng DEF khi TC chưa đạt trên `fixBuild` thì ERR-S6-04"
 - order: 2
   action: Kịch bản UAT theo UC từ `kich-ban-uat`; `startUat`, `saveUatResult`; `composeAcceptanceReport` 5 mục, một commit, xuất DOCX qua trình xuất bản
   files:
@@ -49,8 +49,9 @@ steps:
   brCodes:
   - BR-S6-03
   - BR-S6-23
-  verify: 'Test: TC Bắt buộc `not_run` trên bản build nộp cổng bị CHK-S6-03 báo'
+  verify: "Test: TC Bắt buộc `not_run` trên bản build nộp cổng bị CHK-S6-03 báo"
 doneCriteria: DEF theo sơ đồ trạng thái (ERR-DOC-01, ERR-S6-03, 04, 05); sang Chờ kiểm thử lại thì tự chạy đợt SIT trên `fixBuild`; UAT chặn khi còn DEF Nghiêm trọng, Cao (ERR-S6-02); biên bản 5 mục sinh không qua tác tử; CHK-S6-03 đến 07, 09, 11 chạy trên dữ liệu thật. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37f2ba1c692154ea1df0a709f3f5ea1a682a4084

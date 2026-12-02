@@ -6,6 +6,9 @@
  * Mỗi màn hình được kiểm axe; không có vi phạm CSP. Cổng 5 không có tài liệu vẫn nộp được từ SCR-06
  * (TSK-141).
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import {
   axeSerious,
   commitFiles,
@@ -23,8 +26,16 @@ test('UC-15.1, UC-15.2, UC-15.4: kế hoạch, chi tiết TSK, truy vết FR', a
   csp,
 }) => {
   test.setTimeout(240_000);
+  const dir = studio.repo('self');
+  // Bản sao repo mang trạng thái thật của P3 (Đã nhận sau khi gộp Pha 3): đưa TSK-140 về Sẵn sàng
+  // để màn hình còn nút "Giao việc", không phụ thuộc trạng thái kế hoạch trên nhánh chính.
+  const tsk = '.sdlc/stages/S5/tasks/TSK-140.yaml';
+  const ready = readFileSync(join(dir, tsk), 'utf8')
+    .replace(/^status: .*$/m, 'status: ready')
+    .replace(/^(branch|mergeCommit): .*\n/gm, '');
+  commitFiles(dir, { [tsk]: ready }, 'TSK-140: TSK-140 về Sẵn sàng cho test giao diện');
   await page.goto(`${studio.origin}/projects`);
-  await ensureProject(page, studio, 'PHA5', studio.repo('self'));
+  await ensureProject(page, studio, 'PHA5', dir);
   const base = `${studio.origin}/p/PHA5/stage/5`;
 
   await page.goto(`${base}/plans/P3`);

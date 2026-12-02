@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-113
 batch: P3
 description: Tác tử không ghi được nhánh chính, nhánh khác và hồ sơ ký (cờ bảo mật 2, 3, 5 của review cổng 3). Mối đe dọa 2, 9 ở mục 10 của TSD; BR-S5-05 (chỉ lõi gộp vào nhánh chính); ADR-007
@@ -21,15 +21,15 @@ steps:
   - packages/core/git/refs.ts
   brCodes:
   - BR-S5-05
-  verify: 'Test: phiên giả đổi `refs/heads/main` thì lần chạy lỗi và ref trở về commit cũ'
+  verify: "Test: phiên giả đổi `refs/heads/main` thì lần chạy lỗi và ref trở về commit cũ"
 - order: 2
-  action: 'Danh sách lệnh shell được phép của tác tử theo loại (quy tắc quyền của Claude Code): tác tử soạn tài liệu không có shell; tác tử code chỉ có lệnh build, test, lint của `tools.yaml` và `git status`, `git diff`, `git add`, `git commit` trong cây làm việc của TSK; cấm `git push`, `update-ref`, `checkout`, `reset` sang nhánh khác'
+  action: "Danh sách lệnh shell được phép của tác tử theo loại (quy tắc quyền của Claude Code): tác tử soạn tài liệu không có shell; tác tử code chỉ có lệnh build, test, lint của `tools.yaml` và `git status`, `git diff`, `git add`, `git commit` trong cây làm việc của TSK; cấm `git push`, `update-ref`, `checkout`, `reset` sang nhánh khác"
   files:
   - packages/core/agent/definition.ts
   - packages/core/claude/cli-flags.ts
   - packages/core/claude/cli-flags.test.ts
   brCodes: []
-  verify: 'Test: cờ dòng lệnh của tác tử code có danh sách cho phép, không có quyền shell tự do'
+  verify: "Test: cờ dòng lệnh của tác tử code có danh sách cho phép, không có quyền shell tự do"
 - order: 3
   action: Hồ sơ ký chỉ có hiệu lực khi commit đưa tệp vào là commit của lõi (dòng `Sdlc-Signoff` và tác giả là danh tính của lõi), kiểm cả lịch sử của thư mục hồ sơ ký; `fullySigned` bỏ qua hồ sơ không đạt và báo CHK-COR tương ứng
   files:
@@ -39,8 +39,9 @@ steps:
   - packages/core/git/read.ts
   brCodes:
   - BR-COR-04
-  verify: 'Test: tệp hồ sơ ký do commit không phải của lõi thêm vào không làm cổng Đã ký'
-doneCriteria: 'Một lần chạy tác tử có shell thử `git update-ref`, `git commit` lên nhánh chính và tạo tệp ở `.sdlc/signoffs`: lần chạy bị đánh lỗi, mọi ref trở về như trước, hồ sơ ký giả không làm cổng thành Đã ký; tác tử soạn tài liệu của Pha 1, Pha 2 vẫn chạy như cũ. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+  verify: "Test: tệp hồ sơ ký do commit không phải của lõi thêm vào không làm cổng Đã ký"
+doneCriteria: "Một lần chạy tác tử có shell thử `git update-ref`, `git commit` lên nhánh chính và tạo tệp ở `.sdlc/signoffs`: lần chạy bị đánh lỗi, mọi ref trở về như trước, hồ sơ ký giả không làm cổng thành Đã ký; tác tử soạn tài liệu của Pha 1, Pha 2 vẫn chạy như cũ. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37f2ba1c692154ea1df0a709f3f5ea1a682a4084

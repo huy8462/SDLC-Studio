@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-128
 batch: P3
-description: 'Giai đoạn 5: 8 loại kiểm tra của TSK, kiểm thử hợp đồng API và đối chiếu mô hình dữ liệu. Mục 5.4 của DDD-05; ADR-016 (công cụ mặc định của dự án mẫu)'
+description: "Giai đoạn 5: 8 loại kiểm tra của TSK, kiểm thử hợp đồng API và đối chiếu mô hình dữ liệu. Mục 5.4 của DDD-05; ADR-016 (công cụ mặc định của dự án mẫu)"
 layer: backend
 milestone: M3.3. Giao TSK cho tác tử code, kiểm tra và nhận
 cmp: CMP-25
@@ -16,16 +16,16 @@ dependsOn:
 - TSK-119
 steps:
 - order: 1
-  action: '`runTaskChecks` qua `tools.run` trong cây làm việc của TSK, ghi `checks/<TSK>/<commit>.yaml`'
+  action: "`runTaskChecks` qua `tools.run` trong cây làm việc của TSK, ghi `checks/<TSK>/<commit>.yaml`"
   files:
   - packages/stages/s5/src/checks-run.ts
   - packages/stages/s5/src/checks-run.test.ts
   brCodes:
   - BR-S5-23
   - BR-S5-24
-  verify: 'Ví dụ: lint có 1 phát hiện mức error thì `fail`; công cụ quá thời gian chờ thì `not_run`'
+  verify: "Ví dụ: lint có 1 phát hiện mức error thì `fail`; công cụ quá thời gian chờ thì `not_run`"
 - order: 2
-  action: 'Kiểm thử hợp đồng của dự án mẫu (`tools/checks/api-contract.mjs`: điểm cuối đăng ký trong máy chủ so với `openapi.yaml`, ra JSON có ánh xạ) và đối chiếu lược đồ tệp (`tools/checks/data-model.mjs`: lược đồ kiểm của lõi so với `entities.yaml`)'
+  action: "Kiểm thử hợp đồng của dự án mẫu (`tools/checks/api-contract.mjs`: điểm cuối đăng ký trong máy chủ so với `openapi.yaml`, ra JSON có ánh xạ) và đối chiếu lược đồ tệp (`tools/checks/data-model.mjs`: lược đồ kiểm của lõi so với `entities.yaml`)"
   files:
   - tools/checks/api-contract.mjs
   - tools/checks/data-model.mjs
@@ -34,7 +34,8 @@ steps:
   - BR-S5-03
   - BR-S5-04
   verify: Trên SDLC-Studio cả hai ra 0 khác biệt; thêm một điểm cuối không có trong `openapi.yaml` thì ra 1
-doneCriteria: '`runTaskChecks` ghi một `TaskCheckResult` cho mỗi loại trên commit đầu nhánh TSK; trên SDLC-Studio: build, unit_test, lint, secrets đạt; api_contract so điểm cuối đăng ký với `openapi.yaml`; migration so lược đồ tệp YAML với `entities.yaml`; công cụ thiếu thì `not_run` và ERR-S5-05. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+doneCriteria: "`runTaskChecks` ghi một `TaskCheckResult` cho mỗi loại trên commit đầu nhánh TSK; trên SDLC-Studio: build, unit_test, lint, secrets đạt; api_contract so điểm cuối đăng ký với `openapi.yaml`; migration so lược đồ tệp YAML với `entities.yaml`; công cụ thiếu thì `not_run` và ERR-S5-05. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37f2ba1c692154ea1df0a709f3f5ea1a682a4084

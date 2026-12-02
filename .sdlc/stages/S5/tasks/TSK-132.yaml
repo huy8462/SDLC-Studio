@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-132
 batch: P3
 description: SCR-54 chi tiết TSK và SCR-55 truy vết FR tới mã nguồn
@@ -17,7 +17,7 @@ dependsOn:
 - TSK-131
 steps:
 - order: 1
-  action: 'SCR-54: phần đầu, bước, gói ngữ cảnh, tiến độ qua SSE, khác biệt theo tệp, kiểm tra, review, các nút theo trạng thái và quyền; mở SCR-16 với mã của TSK'
+  action: "SCR-54: phần đầu, bước, gói ngữ cảnh, tiến độ qua SSE, khác biệt theo tệp, kiểm tra, review, các nút theo trạng thái và quyền; mở SCR-16 với mã của TSK"
   files:
   - packages/web/src/screens/s5/TaskDetail.tsx
   - packages/web/src/screens/s5/s5b.test.tsx
@@ -36,5 +36,6 @@ steps:
   verify: Test giao diện; mở từ FR-S5-01 hiện đúng TSK
 doneCriteria: SCR-54 hiện trạng thái, bước, gói ngữ cảnh (thêm, bớt mục), tiến độ tác tử, thay đổi theo tệp, kết quả 8 kiểm tra, review, nút giao, nhận, trả lại, xác nhận đã rà, mở CR điền sẵn mã; SCR-55 mở được từ một FR và từ ma trận truy vết. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37f2ba1c692154ea1df0a709f3f5ea1a682a4084

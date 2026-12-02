@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-141
 batch: P3
-description: 'Đóng Pha 3: dự án mẫu chạy giai đoạn 5, 6 trên sản phẩm, cổng 5 và 6, dọn tập lệnh cũ. CR số 14 điểm 44 (bỏ `tools/tsd-ddd/gen.py`, `spec/*.txt`); `tools/plan/design.py` chuyển sang đọc `docs/DDD/_data`'
+description: "Đóng Pha 3: dự án mẫu chạy giai đoạn 5, 6 trên sản phẩm, cổng 5 và 6, dọn tập lệnh cũ. CR số 14 điểm 44 (bỏ `tools/tsd-ddd/gen.py`, `spec/*.txt`); `tools/plan/design.py` chuyển sang đọc `docs/DDD/_data`"
 layer: other
 milestone: M3.5. Đóng Pha 3
 cmp: CMP-25
@@ -17,12 +17,12 @@ dependsOn:
 - TSK-136
 steps:
 - order: 1
-  action: '`tools/plan/design.py` đọc `docs/DDD/_data/entities.yaml`, `endpoints.yaml`; bỏ `tools/tsd-ddd/gen.py`, `spec/*.txt`; `gen.py --check` vẫn đạt'
+  action: "`tools/plan/design.py` đọc `docs/DDD/_data/entities.yaml`, `endpoints.yaml`; bỏ `tools/tsd-ddd/gen.py`, `spec/*.txt`; `gen.py --check` vẫn đạt"
   files:
   - tools/plan/design.py
   - tools/tsd-ddd/README.md
   brCodes: []
-  verify: '`python3 tools/plan/gen.py --check` đạt mọi kiểm tra'
+  verify: "`python3 tools/plan/gen.py --check` đạt mọi kiểm tra"
 - order: 2
   action: Chạy giai đoạn 5, 6 của SDLC-Studio trên sản phẩm theo kịch bản và ghi biên bản (số TSK giao qua sản phẩm, kết quả kiểm tra, chi phí theo SCR-17, số cờ review của cổng 5, 6)
   files:
@@ -30,7 +30,8 @@ steps:
   - tools/dev/sit-env.mjs
   brCodes: []
   verify: Cổng 5 và cổng 6 ở Đã ký trên bản sao; biên bản đủ số liệu
-doneCriteria: 'Trên SDLC-Studio: ít nhất một TSK của P3 giao qua sản phẩm, qua 8 kiểm tra và được nhận; một đợt SIT trên bản build của Studio (môi trường SIT là phiên `sdlc serve` thứ hai), UAT một UC, biên bản nghiệm thu; cổng 5 và cổng 6 nộp, review, ký trên sản phẩm; `tools/plan` đọc `_data` và `tools/tsd-ddd` cũ được bỏ; biên bản `tools/dev/p3-acceptance.md`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+doneCriteria: "Trên SDLC-Studio: ít nhất một TSK của P3 giao qua sản phẩm, qua 8 kiểm tra và được nhận; một đợt SIT trên bản build của Studio (môi trường SIT là phiên `sdlc serve` thứ hai), UAT một UC, biên bản nghiệm thu; cổng 5 và cổng 6 nộp, review, ký trên sản phẩm; `tools/plan` đọc `_data` và `tools/tsd-ddd` cũ được bỏ; biên bản `tools/dev/p3-acceptance.md`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37f2ba1c692154ea1df0a709f3f5ea1a682a4084

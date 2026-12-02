@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-126
 batch: P3
-description: 'Giai đoạn 5: gói ngữ cảnh của TSK. Mục 5.2 của DDD-05'
+description: "Giai đoạn 5: gói ngữ cảnh của TSK. Mục 5.2 của DDD-05"
 layer: backend
 milestone: M3.3. Giao TSK cho tác tử code, kiểm tra và nhận
 cmp: CMP-25
@@ -16,13 +16,14 @@ dependsOn:
 - TSK-119
 steps:
 - order: 1
-  action: '`buildContextPack(task)` theo 5 bước của mục 5.2 qua chỉ mục CMP-03; thêm, bớt mục bằng tay ghi `source`; đóng băng khi giao, lập lại khi người dùng bấm'
+  action: "`buildContextPack(task)` theo 5 bước của mục 5.2 qua chỉ mục CMP-03; thêm, bớt mục bằng tay ghi `source`; đóng băng khi giao, lập lại khi người dùng bấm"
   files:
   - packages/stages/s5/src/context.ts
   - packages/stages/s5/src/context.test.ts
   brCodes: []
-  verify: 'Test trên TSK mẫu có FR, CMP, SCR: đủ 5 nhóm mục'
+  verify: "Test trên TSK mẫu có FR, CMP, SCR: đủ 5 nhóm mục"
 doneCriteria: Gói ngữ cảnh của một TSK SDLC-Studio có mục SRS của từng FR, BR, SCR, API, ERR liên kết, mục DDD của CMP, thực thể, điểm cuối, ADR; TSK có SCR có `tokens.json`, dòng `screens.yaml`, ảnh mặc định; không mục nào chứa bí mật; gói đóng băng khi giao. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37f2ba1c692154ea1df0a709f3f5ea1a682a4084
