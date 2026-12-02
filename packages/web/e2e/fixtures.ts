@@ -337,7 +337,9 @@ export async function signGate(page: Page, studio: Studio, code: string, gate: n
       page.waitForResponse((r) => r.request().method() === 'POST' && r.url().endsWith('/approve')),
       approve.click(),
     ]);
-    expect(approved.status()).toBe(201);
+    // 201: chữ ký mới; 200: vai trò này đã ký lần nộp đó (máy chủ trả chữ ký cũ, ví dụ trang nạp
+    // lại trước khi trạng thái cổng cập nhật). Cả hai đều hợp lệ, vòng lặp kiểm trạng thái cổng.
+    expect([200, 201]).toContain(approved.status());
     const gates = (await api(page, studio, 'GET', `/projects/${code}/gates`)) as {
       gate: number;
       status: string;
