@@ -1,54 +1,36 @@
 kind: s5-state
-commit: ab9d33a4c814726e4ae03fa6303de64d33abeab2
-at: 2026-12-02T02:55:36Z
+commit: ea1f78b0a36cbd5523216d9e4bb259c06fd7025a
+at: 2026-12-02T04:13:43Z
 result:
-  since: 40d2e52b91502c132dddd1f54fc1043d201cb6cc
-  commitCount: 186
+  since: 0fb6e8d109b3b4f4605df49df936f486bc7da246
+  commitCount: 113
   commits:
-  - sha: ab9d33a4c814726e4ae03fa6303de64d33abeab2
-    subject: "TSK-141: Unit test của giai đoạn 5 ghi mã BR và không lệ thuộc thư mục tạm chung"
+  - sha: ea1f78b0a36cbd5523216d9e4bb259c06fd7025a
+    subject: "TSK-141: CHK-COR-05 bỏ qua bản dịch"
     task: TSK-141
     refs:
-    - FR-S5-08
-    - FR-S5-17
-  - sha: 97cb4b6b51d7dc8ca0b6d89602cb33b471eb2895
-    subject: "TSK-142: Định dạng defectTitle theo Prettier"
-    task: TSK-142
-    refs:
-    - FR-S6-10
-  - sha: f2625756928742e0df5ffc6d2c59ec49aba1bfff
-    subject: "TSK-141: Dòng Refs được nhận khi Claude Code tách Co-Authored-By thành đoạn riêng"
+    - FR-GAT-02
+  - sha: 89beb784f1dacb22916b14def1b492a847988062
+    subject: "TSK-141: test lược đồ TSK không lệ thuộc trạng thái TSK-118 trong repo"
     task: TSK-141
     refs:
-    - FR-S5-06
-    - FR-S5-16
-  - sha: 2e9e0a1be056408abd41ed672a6aa1ff36811d32
-    subject: "TSK-142: Thêm cột Tiêu đề cho bảng DEF trên SCR-62"
-    task: TSK-142
-    refs:
-    - FR-S6-10
-  - sha: f45b8d7a15c5ef69deb48273b29ffee86424ec34
-    subject: "TSK-141: Tên trường của API-08, API-09, API-10 trong integrations.yaml khớp SRS"
+    - FR-S5-18
+  - sha: f6505f06659a3348923f5e270f2a8e3d2b48e109
+    subject: "TSK-141: Gói miền mặc định có template test-plan@1, test-cases@1, uat@1"
     task: TSK-141
     refs:
-    - FR-S5-04
-    - FR-S5-10
+    - FR-S6-01
+    - FR-S6-18
+  - sha: 910042fd37d5ef3cf5cb8c0097e505bb0dae0016
+    subject: "TSK-141: sit-env.mjs chờ sdlc serve tới 180 giây và dừng tiến trình con khi hết giờ"
+    task: TSK-141
+    refs:
     - FR-S6-07
-  - sha: 78a23995ece2343a2a5b92afd22905f984b769b8
-    subject: "TSK-141: Bốn unit test của bộ chạy công cụ chạy được trên Windows"
+  - sha: 65dab4dd982f1afdfd5e7bcfa285fcbcbb023a1b
+    subject: "TSK-141: Skill test-design ghi bảng ghi nhận thay đổi và để mã của dữ liệu mẫu trong dấu `"
     task: TSK-141
     refs:
-    - FR-S5-10
-  - sha: 4b4399e2077128d95541f891f7a41205392c216a
-    subject: "TSK-141: Công cụ kiểm tra chạy Python ở chế độ UTF-8 (Semgrep trên Windows)"
-    task: TSK-141
-    refs:
-    - FR-S5-10
-  - sha: c370bfccf6daf6dd2aed56d21b2725e946e9d8e9
-    subject: "TSK-141: Gitleaks bỏ qua dấu băm bộ quy chuẩn đã duyệt và khóa giả của test"
-    task: TSK-141
-    refs:
-    - FR-S5-10
+    - FR-S6-01
   plans:
   - batch: P0
     frCodes:
@@ -5889,7 +5871,7 @@ result:
   - task: TSK-142
     commit: 97cb4b6b51d7dc8ca0b6d89602cb33b471eb2895
     flags: []
-  testFiles: 255
+  testFiles: 258
   brTests:
     BR-01:
     - packages/stages/s2/src/rules.test.ts
