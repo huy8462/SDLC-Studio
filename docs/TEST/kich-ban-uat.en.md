@@ -20,6 +20,7 @@ sourceHashes:
   "9": 5c828e33876b6bcc23998aeaa30e06857a9b0be43ca296151c2988816c9ba8a7
   "10": 57fec3de11c990c0b577d997f94003978a2a211c91084d13010a520ecf15535b
   "11": 408acd2176551eb213829cab73a6a6827f43dc0026fcf0cb7966c304c111daaf
+  "12": e6d4a202de873c7a0973755c6eb8a4d201a2243ea3acd2d79a5787f60b6d5367
 ---
 # SDLC Studio UAT scripts, Phase 3
 
@@ -371,3 +372,45 @@ Performed by: a person holding the Business unit role, on the build that passed 
 | No. | Description | Expected result | FR |
 |---|---|---|---|
 | 1 | From a difference, click create change request on the SRS | The form is prefilled with the related integration code | FR-S3-13 |
+
+## 12. Stage 4: UI/UX design and prototype
+
+### UC-14.1 Author and approve the design system
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Upload the existing brand identity and author the design system | Has colors, typography, spacing, reusable components; each value has a name | FR-S4-01 |
+| 2 | Run design while the design system is not approved | The system reports that the design system has not been approved | FR-S4-12 |
+| 3 | The Design lead approves the design system | Design can run | FR-S4-12 |
+
+### UC-14.2 Design screens and build the prototype
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Run design | Has a screen flow diagram for each use case and a design of each screen with all states | FR-S4-02, FR-S4-03 |
+| 2 | View the screen list | Sees the missing fields and extra fields compared with the SRS for each screen | FR-S4-04 |
+| 3 | Check where the prototype is stored | The prototype is in a dedicated folder of the design documents, separate from the source code | FR-S4-13 |
+
+### UC-14.3 Take screenshots and check accessibility
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Take screenshots of the screens | The repo has default-state screenshots at each size; screenshots of the other states can be viewed in the image gallery | FR-S4-07 |
+| 2 | Run the accessibility check | Each violation has a rule, level, element | FR-S4-08 |
+
+### UC-14.4 Try the prototype and record comments
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | The Business unit clicks through a whole flow on the prototype | Each screen shows its screen code and a link to the specification; the data is sample data | FR-S4-05, FR-S4-06 |
+| 2 | Record the comment "The save button should be on the right" | The comment is saved in the New state, linked to the screen being viewed | FR-S4-09 |
+| 3 | Submit an empty comment | The system reports that comment content is required | FR-S4-09 |
+| 4 | The Designer chooses "Won't fix" without entering a reason | The system reports that a reason for not fixing is required | FR-S4-09 |
+| 5 | Convert a comment asking for an extra field into a change request | The comment moves to Converted to CR, with the change request code | FR-S4-09 |
+| 6 | Look for a function to import from or export to external design tools | This function does not exist in the current phase | FR-S4-11 |
+
+### UC-14.5 Request changes to a screen
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Request changes to a screen in plain words | Only that screen changes; the design system and the other screens stay unchanged | FR-S4-10 |
