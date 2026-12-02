@@ -254,10 +254,32 @@ function blocks(
             ],
           }),
       );
-    case 'image':
+    case 'image': {
+      const png = pngs.get(`img:${b.src}`);
+      if (png === undefined)
+        return [
+          new Paragraph({
+            children: [new TextRun({ text: `[${b.alt || b.src}]`, italics: true })],
+          }),
+        ];
+      // Ảnh hướng dẫn (FR-S8-12): rộng tối đa bằng vùng in, giữ tỷ lệ.
+      const size = pngSize(png);
+      const w = Math.min(MAX_IMAGE_PX, size.width || MAX_IMAGE_PX);
+      const h = size.width > 0 ? Math.round((w * size.height) / size.width) : w;
       return [
-        new Paragraph({ children: [new TextRun({ text: `[${b.alt || b.src}]`, italics: true })] }),
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          children: [
+            new ImageRun({
+              type: 'png',
+              data: png,
+              transformation: { width: w, height: h },
+              altText: { name: b.src, description: b.alt || b.src, title: b.alt || b.src },
+            }),
+          ],
+        }),
       ];
+    }
     case 'diagram': {
       const png = pngs.get(b.id);
       if (png === undefined) return [];
@@ -386,6 +408,8 @@ export interface DocxExportOptions {
   readonly render?: (
     diagrams: readonly { id: string; source: string }[],
   ) => Promise<Result<readonly { id: string; png?: Uint8Array }[]>>;
+  /** Ảnh PNG theo đường dẫn ghi trong tài liệu (đã đổi theo ngôn ngữ bản xuất). */
+  readonly images?: ReadonlyMap<string, Uint8Array>;
 }
 
 /** Xuất một tài liệu ra DOCX: kiểu của gói miền, sơ đồ PNG, ghi tệp qua tệp tạm. */
@@ -397,6 +421,7 @@ export async function exportDocx(
   if (!t.ok) return t;
   const diagrams = diagramsOf(doc);
   const pngs = new Map<string, Uint8Array>();
+  for (const [src, png] of options.images ?? []) pngs.set(`img:${src}`, png);
   if (diagrams.length > 0) {
     const drawn = await (options.render ?? ((d) => renderDiagrams(d, { png: true })))(diagrams);
     if (!drawn.ok) return drawn;

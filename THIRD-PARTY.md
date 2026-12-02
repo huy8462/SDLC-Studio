@@ -2,7 +2,7 @@
 
 Tệp sinh tự động bằng `npm run licenses` từ `package-lock.json`; không sửa tay. Chính sách giấy phép theo ADR-022: thư viện liên kết vào sản phẩm chỉ mang MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0, CC0-1.0, Unlicense, BlueOak-1.0.0, 0BSD. SDLC Studio phát hành theo Apache-2.0 (tệp `LICENSE`).
 
-Tổng: 732 thư viện (371 liên kết vào sản phẩm, 361 công cụ phát triển). Theo giấy phép: MIT: 606; ISC: 52; Apache-2.0: 25; BSD-3-Clause: 15; MPL-2.0: 14; BSD-2-Clause: 9; BlueOak-1.0.0: 6; (MIT OR CC0-1.0): 1; (MPL-2.0 OR Apache-2.0): 1; 0BSD: 1; Python-2.0: 1; Unlicense: 1.
+Tổng: 734 thư viện (372 liên kết vào sản phẩm, 362 công cụ phát triển). Theo giấy phép: MIT: 608; ISC: 52; Apache-2.0: 25; BSD-3-Clause: 15; MPL-2.0: 14; BSD-2-Clause: 9; BlueOak-1.0.0: 6; (MIT OR CC0-1.0): 1; (MPL-2.0 OR Apache-2.0): 1; 0BSD: 1; Python-2.0: 1; Unlicense: 1.
 
 ## 1. Thư viện liên kết vào sản phẩm
 
@@ -299,6 +299,7 @@ Tổng: 732 thư viện (371 liên kết vào sản phẩm, 361 công cụ phát
 | pino-abstract-transport | 3.0.0 | MIT |
 | pino-std-serializers | 7.1.0 | MIT |
 | playwright-core | 1.63.0 | Apache-2.0 |
+| pngjs | 7.0.0 | MIT |
 | points-on-curve | 0.2.0 | MIT |
 | points-on-path | 0.2.1 | MIT |
 | postcss | 8.5.34 | MIT |
@@ -440,6 +441,7 @@ Ngoài danh sách của ADR-022, công cụ phát triển được mang thêm: P
 | @types/deep-eql | 4.0.2 | MIT |
 | @types/json-schema | 7.0.15 | MIT |
 | @types/node | 24.19.4 | MIT |
+| @types/pngjs | 6.0.5 | MIT |
 | @types/react-dom | 19.2.3 | MIT |
 | @typescript-eslint/eslint-plugin | 8.74.0 | MIT |
 | @typescript-eslint/parser | 8.74.0 | MIT |

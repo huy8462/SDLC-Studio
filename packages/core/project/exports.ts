@@ -4,9 +4,12 @@
  * đầu nhánh kèm trạng thái tính từ hồ sơ cổng (nhãn Bản nháp), rồi giao cho CMP-08.
  */
 import { loadDocument } from '../docstore/index.js';
-import { readBlobs } from '../git/index.js';
+import { listFiles, readBlobs, type Repo } from '../git/index.js';
 import { err, ok, type Result } from '../kernel/index.js';
 import {
+  imageRefs,
+  localizeImage,
+  repoPathOf,
   checkExportRequest,
   createExport,
   listExports,
@@ -62,11 +65,62 @@ async function sourceOf(
   const bytes = blobs.value[0];
   if (bytes === undefined) return err('SYS-03', { docId: request.docId ?? '' });
   const d = loaded.value.document;
+  const source = Buffer.from(bytes).toString('utf8');
+  const images = await imagesOf(
+    opened.repo,
+    commit,
+    loaded.value.file.path,
+    source,
+    request.language,
+  );
+  if (!images.ok) return images;
   return ok({
     kind: request.kind,
-    source: Buffer.from(bytes).toString('utf8'),
+    source,
     meta: { id: d.docId, type: d.type, title: d.title, version: d.version, status: d.status },
+    ...(images.value.size > 0 ? { images: images.value } : {}),
   });
+}
+
+/**
+ * Ảnh PNG mà tài liệu `docPath` ghi, đọc tại `commit` (FR-S8-12; TSK-171): đường dẫn ảnh hướng dẫn
+ * được đổi sang thư mục của ngôn ngữ bản xuất khi tệp đó có, nếu không thì giữ đường dẫn gốc. Ảnh
+ * không có trong repo bị bỏ qua (bản xuất giữ chữ thay thế).
+ */
+export async function imagesOf(
+  repo: Repo,
+  commit: string,
+  docPath: string,
+  source: string,
+  language: string,
+): Promise<Result<Map<string, Uint8Array>>> {
+  const refs = imageRefs(source);
+  const out = new Map<string, Uint8Array>();
+  if (refs.length === 0) return ok(out);
+  const wanted = refs.map((src) => ({
+    src,
+    paths: [repoPathOf(docPath, localizeImage(src, language)), repoPathOf(docPath, src)],
+  }));
+  const dirs = [
+    ...new Set(wanted.flatMap((w) => w.paths.map((p) => p.split('/').slice(0, -1).join('/')))),
+  ];
+  const listed = await listFiles(repo, commit, dirs);
+  if (!listed.ok) return listed;
+  const blobOf = new Map(listed.value.map((f) => [f.path, f.blobHash]));
+  const picks = wanted.flatMap((w) => {
+    const p = w.paths.find((x) => blobOf.has(x));
+    return p === undefined ? [] : [{ src: w.src, blob: blobOf.get(p) ?? '' }];
+  });
+  const blobs = await readBlobs(
+    repo,
+    picks.map((p) => p.blob),
+  );
+  if (!blobs.ok) return blobs;
+  picks.forEach((p, i) => {
+    const b = blobs.value[i];
+    if (b !== undefined) out.set(p.src, b);
+  });
+  return ok(out);
 }
 
 /**

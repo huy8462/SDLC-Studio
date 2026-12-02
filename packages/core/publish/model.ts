@@ -6,6 +6,7 @@
  * khác) bị bỏ. Chữ trong khối là dãy `Run` có định dạng phẳng (đậm, nghiêng, mã, liên kết) để bộ
  * sinh HTML và DOCX dùng chung.
  */
+import { isPngPath } from './images.js';
 import type { Content, Parent, PhrasingContent, Root, RootContent, TableCell } from 'mdast';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
@@ -187,6 +188,15 @@ function blocksOf(
           header: (head?.children ?? []).map((c) => runsOf(c.children)),
           rows: rest.map((r) => r.children.map((c) => runsOf(c.children))),
         });
+        // Ảnh trong ô (cột ảnh của bước UG): khối ảnh ngay sau bảng, theo thứ tự dòng (FR-S8-12).
+        for (const r of rest)
+          for (const c of r.children) {
+            const img = c.children.find((x) => x.type === 'image');
+            const text = plainText(runsOf(c.children)).trim().replace(/^`|`$/g, '');
+            if (img?.type === 'image')
+              out.push({ kind: 'image', alt: img.alt ?? '', src: img.url });
+            else if (isPngPath(text)) out.push({ kind: 'image', alt: text, src: text });
+          }
         break;
       }
       case 'code':

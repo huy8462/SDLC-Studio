@@ -91,7 +91,7 @@ describe('kho bản xuất (TSK-062)', () => {
     const dir = tmp();
     const failed = await createExport(
       { kind: 'document', docId: 'SRS-01', format: 'html', language: 'vi' },
-      { ...DOC, meta: { ...DOC.meta, type: 'OPS' } },
+      { ...DOC, meta: { ...DOC.meta, type: 'TSD' } },
       { dir, packDir: PACK, commit: COMMIT, now: NOW },
     );
     expect(failed.ok ? '' : failed.error.code).toBe('ERR-PUB-01');

@@ -114,12 +114,25 @@ const codeList = (v: unknown, field: string): Result<string[] | undefined> => {
   return ok([...new Set(v as string[])].sort(compareCode));
 };
 
+/**
+ * Tệp thêm vào commit tạo REL (sự kiện `createRelease` của CMP-27 gọi CMP-28: danh sách mục OPS, UG cần
+ * cập nhật ở mục 5.6 của DDD-08; TSK-173). Gói giai đoạn 7 không phụ thuộc gói giai đoạn 8: máy chủ
+ * truyền hàm này vào.
+ */
+export type ReleaseCreatedHook = (
+  repo: Repo,
+  head: string,
+  release: Release,
+  previous: readonly Release[],
+) => Promise<Result<{ path: string; content: string }[]>>;
+
 /** `createRelease` (FR-S7-13). */
 export async function createRelease(
   ctx: Ctx,
   opened: OpenedProject,
   actor: Actor,
   input: CreateReleaseInput,
+  onCreated?: ReleaseCreatedHook,
 ): Promise<Result<Release>> {
   const allowed = authorize(actor, 'document.edit');
   if (!allowed.ok) return allowed;
@@ -152,6 +165,10 @@ export async function createRelease(
     ...(scope.defCodes.length > 0 ? { defCodes: scope.defCodes } : {}),
     status: 'planned',
   };
+  const extra = onCreated
+    ? await onCreated(opened.repo, head.value, release, read.value.data.releases)
+    : ok([]);
+  if (!extra.ok) return extra;
   const files = s7Writes(read.value, [
     { path: s7Path.release(code), content: formatS7.release(release) },
   ]);
@@ -159,7 +176,7 @@ export async function createRelease(
   const done = await commit(
     opened.repo,
     {
-      files: files.value,
+      files: [...files.value, ...extra.value.map((f) => ({ ...f, baseBlobHash: '' }))],
       message: `Tạo ${code} cho bản build ${build}: ${release.frCodes.length} FR, ${scope.defCodes.length} DEF`,
       trailers: { 'Sdlc-Action': 's7.release.create' },
       author: author(actor),

@@ -22,6 +22,7 @@ import {
   retireItem,
   saveSection,
   type Actor as Author,
+  type SaveGuard,
   type DocLanguage,
   type Document,
   type DocumentFilter,
@@ -207,6 +208,7 @@ export async function saveDocumentSection(
     readonly confirmUnsigned?: boolean;
   },
   trace: TraceOptions,
+  guards: readonly SaveGuard[] = [],
 ): Promise<Result<SaveSectionResult>> {
   const allowed = authorize(actor, 'document.edit');
   if (!allowed.ok) return allowed;
@@ -238,6 +240,7 @@ export async function saveDocumentSection(
     {
       ...ctx.commitOptions,
       language: input.language,
+      guards,
       // Bước 6: tài liệu thuộc danh sách tác động của đúng một CR đang mở.
       ...(open.length === 1 && open[0] ? { trailers: { 'Sdlc-Cr': open[0].code } } : {}),
     },

@@ -72,6 +72,14 @@ ERR-S7-07: Không đọc được tệp báo cáo
 ERR-S7-08: Cổng 7 chưa được ký
 ERR-S7-09: Mô tả hạ tầng có thể chứa thông tin bí mật
 ERR-S7-10: Cổng 8 chưa được ký
+ERR-S8-01: Tên cảnh báo đã tồn tại
+ERR-S8-02: Không ghi kết quả chạy thử trên production
+ERR-S8-03: Chỉ chụp ảnh trên môi trường dùng dữ liệu mẫu
+ERR-S8-04: Môi trường đang chạy bản build khác
+ERR-S8-05: Không chụp được
+ERR-S8-06: Tài liệu có thể chứa thông tin bí mật
+ERR-S8-07: Chưa có bản phát hành
+ERR-S8-08: Mục thao tác cần có các bước và bước quay lui
 ERR-TRC-01: Không đọc được tệp nguồn
 ERR-AIC-01: Chưa cấu hình kết nối Claude
 ERR-AIC-02: Không xác thực được với Claude

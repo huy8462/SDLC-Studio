@@ -37,6 +37,26 @@ describe('đủ chữ ký và hiệu lực hồ sơ ký (TSK-043; BR-COR-26, BR-
     );
   });
 
+  it('cổng 8: một vai trò ký thì vẫn Chờ ký; đủ Vận hành và Đơn vị nghiệp vụ thì Đã ký (TSK-169)', () => {
+    const gate8 = defaultGates().find((g) => g.gate === 8);
+    if (gate8 === undefined) throw new Error('cổng 8');
+    expect(gate8.signRoles).toEqual(['Vận hành', 'Đơn vị nghiệp vụ']);
+    const sub = { ...submission(1, C1), gate: 8 };
+    const sign = (role: string) => ({ ...signoff(1, C1, role), gate: 8 });
+    const one = inputs({ submissions: [sub], signoffs: [sign('Vận hành')] }, C1, {
+      gate: 8,
+      config: gate8,
+    });
+    expect(fullySigned(one, 1)).toBe(false);
+    expect(missingSignRoles(one, 1)).toEqual(['Đơn vị nghiệp vụ']);
+    const two = inputs(
+      { submissions: [sub], signoffs: [sign('Vận hành'), sign('Đơn vị nghiệp vụ')] },
+      C1,
+      { gate: 8, config: gate8 },
+    );
+    expect(fullySigned(two, 1)).toBe(true);
+  });
+
   it('hồ sơ ký có hiệu lực, hết hiệu lực khi nội dung đổi, bị thay thế khi lần nộp mới đủ chữ ký', () => {
     const subs = [submission(1, C1), submission(2, C2)];
     const first = ROLES.map((r) => signoff(1, C1, r));

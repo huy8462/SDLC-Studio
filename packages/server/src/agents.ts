@@ -1,6 +1,6 @@
 /**
  * Sổ định nghĩa tác tử của bản cài đặt (CMP-06; TSK-057, TSK-065, TSK-078, TSK-084, TSK-093,
- * TSK-101, TSK-107, TSK-123, TSK-160): tác tử của gói giai đoạn (đặt trước để định nghĩa riêng của giai đoạn được
+ * TSK-101, TSK-107, TSK-123, TSK-160, TSK-170..174): tác tử của gói giai đoạn (đặt trước để định nghĩa riêng của giai đoạn được
  * chọn trước), tác tử review của cổng và tác tử dịch dùng chung.
  */
 import { REVIEW_DEFINITION, type AgentRegistry } from '@sdlc-studio/core/agent';
@@ -13,6 +13,7 @@ import { S4_AGENTS, s4Agents } from '@sdlc-studio/stage-s4';
 import { S5_AGENTS } from '@sdlc-studio/stage-s5';
 import { S6_AGENTS } from '@sdlc-studio/stage-s6';
 import { S7_AGENTS } from '@sdlc-studio/stage-s7';
+import { S8_AGENTS } from '@sdlc-studio/stage-s8';
 
 import { domainPackDir } from './gate-engine.js';
 
@@ -24,6 +25,7 @@ export const AGENT_REGISTRY: AgentRegistry = [
   ...S5_AGENTS,
   ...S6_AGENTS,
   ...S7_AGENTS,
+  ...S8_AGENTS,
   REVIEW_DEFINITION,
   translateDefinition(domainPackDir),
 ];

@@ -21,6 +21,7 @@ import { s4Pack } from '@sdlc-studio/stage-s4';
 import { s5Pack } from '@sdlc-studio/stage-s5';
 import { s6Pack } from '@sdlc-studio/stage-s6';
 import { s7Pack } from '@sdlc-studio/stage-s7';
+import { s8Pack } from '@sdlc-studio/stage-s8';
 
 import { CODE_LOADERS } from './routes/projects.js';
 
@@ -33,6 +34,7 @@ export const STAGE_PACKS: readonly StagePack[] = [
   s5Pack(),
   s6Pack(),
   s7Pack(),
+  s8Pack(),
 ];
 
 /** Sổ CHK của bản cài đặt: 11 CHK-COR và CHK của các gói giai đoạn. */

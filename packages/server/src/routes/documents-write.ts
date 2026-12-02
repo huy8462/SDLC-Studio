@@ -10,6 +10,7 @@ import {
   retireDocumentItem,
   saveDocumentSection,
 } from '@sdlc-studio/core/project';
+import { S8_SAVE_GUARDS } from '@sdlc-studio/stage-s8';
 
 import { projectAndActor } from '../actor.js';
 import type { Outcome, RouteTable } from '../app.js';
@@ -36,6 +37,7 @@ export const documentWriteRoutes: RouteTable = {
           ...(call.body['confirmUnsigned'] === true ? { confirmUnsigned: true } : {}),
         },
         { loaders: CODE_LOADERS },
+        S8_SAVE_GUARDS,
       ),
     );
   },

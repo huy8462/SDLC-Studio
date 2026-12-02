@@ -80,8 +80,9 @@ const BY_PREFIX: ReadonlyMap<string, CodeKind> = new Map(CODE_KINDS.map((k) => [
  * Loại không mã (CR số 14 điểm 17; TSK-115): bảng `sdlc:table declares=<LOẠI>` của loại này là bảng
  * có cấu trúc mà gói giai đoạn đọc theo tên cột (mối đe dọa, công nghệ của TSD). Cột đầu không phải
  * mã: không khai báo mã, không cấp mã, không vào chỉ mục truy vết; tham chiếu mã trong ô vẫn được đọc.
+ * `UGERR` (mục xử lý lỗi của hướng dẫn sử dụng, mục 3.3 của DDD-08; TSK-169): khóa là mã ERR ở cột đầu.
  */
-export const UNCODED_KINDS: readonly string[] = ['THREAT', 'TECH'];
+export const UNCODED_KINDS: readonly string[] = ['THREAT', 'TECH', 'UGERR'];
 
 /** Loại `prefix` là loại không mã. */
 export function isUncodedKind(prefix: string): boolean {

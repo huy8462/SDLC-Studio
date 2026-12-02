@@ -48,7 +48,7 @@ const PLACE: Record<string, string> = {
 const read = (t: PackTemplate): string => readFileSync(`${PACK}${t.file}`, 'utf8');
 
 describe('gói miền mặc định (TSK-030)', () => {
-  it('pack.yaml liệt kê BRD 14 mục, hai template SRS, bốn template TEST và năm template RELEASE', () => {
+  it('pack.yaml liệt kê BRD 14 mục, hai template SRS, bốn template TEST, năm template RELEASE, hai template OPS và một template UG', () => {
     expect(pack.name).toBe('default');
     expect(pack.templates.map((t) => t.id)).toEqual([
       'brd@1',
@@ -63,6 +63,9 @@ describe('gói miền mặc định (TSK-030)', () => {
       'rollback@1',
       'perf-report@1',
       'sec-report@1',
+      'ops@1',
+      'release-notes@1',
+      'ug@1',
     ]);
   });
 

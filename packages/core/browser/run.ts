@@ -68,7 +68,11 @@ export interface BrowserJob {
   readonly steps?: readonly BrowserStep[];
   readonly job: BrowserJobKind;
   readonly uiLanguage?: 'vi' | 'en';
-  /** Tài khoản mẫu theo vai trò (giai đoạn 8); chưa hỗ trợ ở Pha 2. */
+  /**
+   * Tài khoản mẫu theo vai trò (giai đoạn 8; mục 9 của DDD-08): tên mục trong kho bí mật. Bên gọi đọc
+   * kho và truyền `RunBrowserOptions.account`; bước `fill` có giá trị `{{account.username}}` hoặc
+   * `{{account.password}}` được thay ngay trước khi gõ, không ghi vào kịch bản, nhật ký hay kết quả.
+   */
   readonly accountRef?: string;
   /** Mã của trang để gắn lỗi (mã SCR, mã UG); chỉ dùng trong lỗi và kết quả. */
   readonly ref?: string;
@@ -136,6 +140,19 @@ export interface RunBrowserOptions {
   readonly a11yTags?: readonly string[];
   /** Mở trình duyệt; kiểm thử thay bằng bản giả. */
   readonly launch?: LaunchBrowser;
+  /** Tài khoản mẫu đã đọc từ kho bí mật cho `BrowserJob.accountRef`. */
+  readonly account?: { readonly username: string; readonly password: string };
+}
+
+/** Thay chỗ giữ chỗ tài khoản mẫu trong giá trị bước `fill`. Hàm thuần. */
+export function fillValue(
+  value: string,
+  account?: { readonly username: string; readonly password: string },
+): string {
+  if (account === undefined) return value;
+  return value
+    .replaceAll('{{account.username}}', account.username)
+    .replaceAll('{{account.password}}', account.password);
 }
 
 /** WCAG 2.2 mức AA (FR-S4-08) theo thẻ của axe-core. */
@@ -489,7 +506,7 @@ export async function runBrowserJob(
             await page
               .locator(step.selector ?? '')
               .first()
-              .fill(step.value ?? '', { timeout: stepTimeout });
+              .fill(fillValue(step.value ?? '', options.account), { timeout: stepTimeout });
             await shot();
             break;
           case 'wait':

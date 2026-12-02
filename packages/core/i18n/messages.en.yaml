@@ -69,6 +69,14 @@ ERR-S7-07: Could not read the report file
 ERR-S7-08: Gate 7 has not been signed
 ERR-S7-09: The infrastructure description may contain a secret
 ERR-S7-10: Gate 8 has not been signed
+ERR-S8-01: The alert name already exists
+ERR-S8-02: Rehearsal results cannot be recorded on production
+ERR-S8-03: Screenshots are captured only on an environment using sample data
+ERR-S8-04: The environment is running a different build
+ERR-S8-05: Could not capture
+ERR-S8-06: The documentation may contain secrets
+ERR-S8-07: No release yet
+ERR-S8-08: A procedure section needs steps and fallback steps
 ERR-TRC-01: Could not read the source file
 ERR-AIC-01: Claude connection not configured
 ERR-AIC-02: Could not authenticate with Claude

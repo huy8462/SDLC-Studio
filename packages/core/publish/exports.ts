@@ -102,6 +102,8 @@ export type ExportSource =
         readonly version: string;
         readonly status: DocumentStatus;
       };
+      /** Ảnh PNG theo đường dẫn ghi trong tài liệu (FR-S8-12). */
+      readonly images?: ReadonlyMap<string, Uint8Array>;
     }
   | { readonly kind: 'trace_matrix'; readonly matrix: TraceMatrix; readonly projectCode: string };
 
@@ -166,7 +168,11 @@ export async function createExport(
       written = exportTables(meta, sheets, outDir, request.format === 'xlsx' ? 'xlsx' : 'html');
     } else {
       const { render } = options;
-      const o = { packDir: options.packDir, outDir };
+      const o = {
+        packDir: options.packDir,
+        outDir,
+        ...(source.images ? { images: source.images } : {}),
+      };
       written =
         request.format === 'docx'
           ? await exportDocx(doc, render ? { ...o, render: (d) => render(d, true) } : o)

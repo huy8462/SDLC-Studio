@@ -259,6 +259,30 @@ describe('các hàm phụ của bộ đọc', () => {
     expect(parseDirective('<!-- sdlc:changelog -->').ok).toBe(true);
     expect(parseDirective('<!-- sdlc:diagram type=hinh ref=X -->').ok).toBe(false);
   });
+
+  it('chỉ thị bước và bước quay lui của mục OPS: sau chỉ thị phải là bảng (TSK-170)', () => {
+    expect(parseDirective('<!-- sdlc:steps -->')).toEqual({
+      ok: true,
+      directive: { name: 'steps' },
+    });
+    expect(parseDirective('<!-- sdlc:rollback -->')).toEqual({
+      ok: true,
+      directive: { name: 'rollback' },
+    });
+    expect(parseDirective('<!-- sdlc:steps x=1 -->').ok).toBe(false);
+    const doc = (body: string) =>
+      new TextEncoder().encode(
+        `---\nsdlc: 1\nid: OPS-VH\ntype: OPS\nstage: 8\ntitle: VH\nlanguage: vi\nversion: "0.1"\n---\n# VH\n\n${body}`,
+      );
+    const good = parseDocument(
+      'docs/OPS/a.vi.md',
+      doc('<!-- sdlc:rollback -->\n| STT | Lệnh |\n|---|---|\n| 1 | `x` |\n'),
+    );
+    expect(good.ok).toBe(true);
+    const bad = parseDocument('docs/OPS/a.vi.md', doc('<!-- sdlc:steps -->\nKhông có bảng.\n'));
+    expect(!bad.ok && bad.error.code).toBe('ERR-TRC-01');
+    expect(isUncodedKind('UGERR')).toBe(true);
+  });
 });
 
 describe('kiểu Document, Section khớp lược đồ trong openapi.yaml (điều kiện hoàn thành chung số 5)', () => {

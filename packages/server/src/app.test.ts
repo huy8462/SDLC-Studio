@@ -74,8 +74,8 @@ describe('khung Fastify từ openapi.yaml (mục 5.15 của DDD-00)', () => {
   it('điểm cuối chưa làm nhận 404 SYS-03', async () => {
     server = await createTestServer();
     await server.login();
-    // Điểm cuối của giai đoạn 8 chưa làm.
-    const r = await server.call({ method: 'GET', url: '/api/v1/projects/X/s8/alerts' });
+    // Pha 4 làm đủ 186 điểm cuối của openapi.yaml (TSK-175): đường dẫn ngoài hợp đồng cũng nhận 404.
+    const r = await server.call({ method: 'GET', url: '/api/v1/projects/X/s9/khong-co' });
     expect(r.statusCode).toBe(404);
     expect(r.json<{ code: string }>().code).toBe('SYS-03');
   });

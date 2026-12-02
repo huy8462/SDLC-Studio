@@ -134,6 +134,8 @@ import {
   saveEnvironments,
 } from '@sdlc-studio/stage-s7';
 
+import { releaseUpdatesHook } from '@sdlc-studio/stage-s8';
+
 import { projectAndActor } from '../actor.js';
 import { maybeJob } from '../jobs.js';
 import type { Call, Outcome, RouteTable } from '../app.js';
@@ -1407,7 +1409,17 @@ export const s7Routes: RouteTable = {
   createRelease: async (call) => {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
-    return reply(await createRelease(call.ctx, p.value.opened, p.value.actor, call.body), 201);
+    // Tạo REL cũng lập danh sách mục OPS, UG phải cập nhật trong cùng commit (FR-S8-11).
+    return reply(
+      await createRelease(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.body,
+        releaseUpdatesHook(p.value.opened.project.value),
+      ),
+      201,
+    );
   },
 
   recordDeployment: async (call) => {
