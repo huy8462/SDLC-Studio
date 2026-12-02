@@ -55,7 +55,7 @@ test('UC-15.1, UC-15.2, UC-15.4: kế hoạch, chi tiết TSK, truy vết FR', a
 
   await task.getByRole('link', { name: 'Tạo CR' }).click();
   await expect(page.locator('main[data-scr="SCR-16"]')).toBeVisible();
-  await expect(page).toHaveURL(/\/cr\/new\?code=/);
+  await expect(page).toHaveURL(/\/cr\/new\?codes?=/);
 
   await page.goto(`${base}/trace`);
   const trace = page.locator('main[data-scr="SCR-55"]');

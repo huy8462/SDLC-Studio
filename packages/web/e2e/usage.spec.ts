@@ -39,7 +39,8 @@ test('FR-AIC-09: SCR-17 tổng hợp lần chạy tác tử theo giai đoạn', 
   const main = page.locator('main[data-scr="SCR-17"]');
   await expect(main).toHaveAttribute('data-state', 'default');
   await expect(main.getByTestId('total-cost')).toContainText('Thuê bao');
-  await expect(main.locator('tr[data-stage="1"]')).toContainText('Thuê bao');
+  // Dòng giai đoạn kèm dòng con theo tác tử (M4.2): kiểm dòng giai đoạn.
+  await expect(main.locator('tr[data-stage="1"]:not([data-agent])')).toContainText('Thuê bao');
   expect(await axeSerious(page, 'SCR-17')).toEqual([]);
   expect(csp).toEqual([]);
 });
