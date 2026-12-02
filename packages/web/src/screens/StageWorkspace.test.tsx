@@ -120,12 +120,59 @@ describe('SCR-06 Không gian làm việc của giai đoạn', () => {
     expect(r.server.calls.find((c) => c.method === 'POST')?.body).toEqual({ documents: [] });
   });
 
-  it('giai đoạn Chưa mở hiện lý do và khóa nút nộp', async () => {
+  it('lần nộp gần nhất bị trả lại: hiện vai trò, người trả lại và lý do (FR-GAT-08)', async () => {
+    renderScreen(<StageWorkspace />, {
+      path: '/p/SDLC-STUDIO/stage/2',
+      route: '/p/:projectId/stage/:n',
+      handlers: {
+        'GET /session': SESSION,
+        [`GET ${P}`]: {
+          status: 200,
+          body: { ...WS, gate: { gate: 2, status: 'drafting', part: 'whole', lastSubmission: 3 } },
+        },
+        'GET /projects/SDLC-STUDIO/gates/2/submissions': {
+          status: 200,
+          body: [
+            {
+              gate: 2,
+              seq: 3,
+              commit: 'a'.repeat(40),
+              submittedBy: 'huy',
+              submittedAt: '2026-12-01T00:00:00Z',
+              documents: [],
+              result: 'pass',
+              checks: [],
+              returned: {
+                gate: 2,
+                submissionSeq: 3,
+                by: 'nguoi-dung-b',
+                signRole: 'Trưởng nhóm BA',
+                at: '2026-12-01T01:00:00Z',
+                reason: 'Thiếu BO-3 ở mục 2',
+              },
+            },
+          ],
+        },
+      },
+    });
+    const box = await screen.findByTestId('returned');
+    expect(box.textContent).toContain('Lần nộp #3 bị trả lại (Trưởng nhóm BA)');
+    expect(box.textContent).toContain('nguoi-dung-b: Thiếu BO-3 ở mục 2');
+  });
+
+  it('giai đoạn Chưa mở hiện lý do, cổng còn thiếu và khóa nút nộp', async () => {
     renderScreen(<StageWorkspace />, {
       path: '/p/SDLC-STUDIO/stage/5',
       route: '/p/:projectId/stage/:n',
       handlers: {
         'GET /session': SESSION,
+        'GET /projects/SDLC-STUDIO/gates': {
+          status: 200,
+          body: [
+            { gate: 3, status: 'signed', part: 'whole' },
+            { gate: 4, status: 'drafting', part: 'whole' },
+          ],
+        },
         'GET /projects/SDLC-STUDIO/stages/5': {
           status: 200,
           body: {
@@ -141,6 +188,9 @@ describe('SCR-06 Không gian làm việc của giai đoạn', () => {
     });
     const alert = await screen.findByTestId('not-open');
     expect(alert.textContent).toContain('Giai đoạn mở khi Cổng 3, Cổng 4 Đã ký.');
+    expect((await screen.findByTestId('missing-gates')).textContent).toBe(
+      'Cổng còn thiếu: Cổng 4.',
+    );
     expect(
       (screen.getByRole('button', { name: 'Nộp vào cổng' }) as HTMLButtonElement).disabled,
     ).toBe(true);

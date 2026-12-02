@@ -1,0 +1,13 @@
+items:
+  - id: 1
+    content: Ngân hàng mẫu có bao nhiêu khối nghiệp vụ dùng công cụ?
+    status: answered
+    answer: Ngân hàng mẫu có 3 khối nghiệp vụ
+  - id: 2
+    content: Có cần tích hợp với hệ thống lõi không?
+    status: undecided
+    openItem: 2
+  - id: 3
+    content: Người dùng đầu tiên là ai?
+    status: answered
+    answer: Chủ sản phẩm và chuyên viên phân tích

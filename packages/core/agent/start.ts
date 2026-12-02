@@ -16,7 +16,7 @@ import {
   type ClaudeConnection,
   type SessionDeps,
 } from '../claude/index.js';
-import { gateStates, readGateInputs } from '../gate/stage-open.js';
+import { evaluateGates, missingPrerequisites, readGateInputs } from '../gate/stage-open.js';
 import type { ActiveCr } from '../gate/state.js';
 import {
   headCommit,
@@ -166,9 +166,12 @@ async function preflight(
   if (def.compose) {
     const inputs = await readGateInputs(p.repo, 'HEAD', p.project, deps.activeCrs);
     if (!inputs.ok) return inputs;
-    const state = gateStates(inputs.value).find((g) => g.gate === input.stage);
+    const evaluated = evaluateGates(inputs.value);
+    const state = evaluated.states.find((g) => g.gate === input.stage);
     if (state === undefined || state.status === 'not_open') {
-      return err('ERR-GAT-01', { gate: input.stage });
+      // Kèm cổng còn thiếu (SRS-00 mục 9, ERR-GAT-01).
+      const missing = missingPrerequisites(input.stage, state?.part ?? 'whole', evaluated.okOf);
+      return err('ERR-GAT-01', { gate: input.stage, missingGates: missing.join(', ') });
     }
     const holder = deps.manager.activeCompose(p.code, input.stage);
     if (holder !== undefined) return err('ERR-AIC-06', { stage: input.stage, runId: holder });

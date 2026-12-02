@@ -22,7 +22,7 @@ import {
 } from './model.js';
 import { gateResult, runGate } from './run.js';
 import { buildGateSnapshot, stageDirs } from './snapshot.js';
-import { readGateInputs, stageOpen, upstreamGates } from './stage-open.js';
+import { missingPrerequisites, readGateInputs, stageOpen, upstreamGates } from './stage-open.js';
 import {
   documentStatus,
   fullySigned,
@@ -159,7 +159,11 @@ export async function submitToGate(
   } catch {
     return err('SYS-02', { part });
   }
-  if (!open) return err('ERR-GAT-01', { gate });
+  if (!open) {
+    // Kèm cổng còn thiếu (SRS-00 mục 9, ERR-GAT-01), dạng "3, 4".
+    const missingGates = missingPrerequisites(gate, part, v.okOf).join(', ');
+    return err('ERR-GAT-01', { gate, missingGates });
+  }
   const reopened = upstreamGates(gate).find((x) => v.statusOf(x) === 'reopened');
   if (reopened !== undefined) return err('ERR-GAT-06', { gate: reopened });
   if (gate === 7 && !v.okOf(8)) return err('ERR-S7-10', { gate: 8 });

@@ -55,6 +55,8 @@ export interface Submission {
   readonly result: 'pass' | 'fail';
   readonly checks: readonly CheckResult[];
   readonly crCodes?: readonly string[];
+  /** Bản ghi trả lại của lần nộp (giá trị tính khi đọc qua API, không ghi vào tệp lần nộp). */
+  readonly returned?: ReturnRecord;
 }
 
 /** Điểm gắn cờ (`Flag`). `resolution`, `resolvedBy` lấy từ tệp cách xử lý khi đọc. */

@@ -1,0 +1,9 @@
+items:
+  - no: 1
+    kind: url
+    ref: http://may-chu-gia-lap.test/ok
+    status: used
+  - no: 2
+    kind: upload
+    ref: tai-lieu-tham-khao.pdf
+    status: used

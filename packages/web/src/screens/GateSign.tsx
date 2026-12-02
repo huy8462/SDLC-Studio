@@ -132,13 +132,14 @@ function SignBody({
   const signRole = roles.includes(role) ? role : (roles[0] ?? '');
   const [note, setNote] = useState('');
   const [reason, setReason] = useState('');
+  // Trả lại thiếu lý do: báo ERR-GAT-03 tại trường lý do, không gọi máy chủ (mục 7 của SRS-00).
+  const [reasonMissing, setReasonMissing] = useState(false);
   const approve = useApprove(p.projectId, p.gate, sub.seq);
   const ret = useReturn(p.projectId, p.gate, sub.seq);
   const blocker = approveBlocker(sub, review, roles);
   const rerun = useRunReview(p.projectId, p.gate, sub.seq);
   const busy = approve.isPending || ret.isPending;
-  const canReturn =
-    sub.result === 'pass' && !!review && signRole !== '' && reason.trim().length >= REASON_MIN;
+  const canReturn = sub.result === 'pass' && !!review && signRole !== '';
   const flags = review?.flags ?? [];
   return (
     <div className="split">
@@ -265,7 +266,15 @@ function SignBody({
               autosize
               minRows={2}
               value={reason}
-              onChange={(e) => setReason(e.currentTarget.value)}
+              error={
+                reasonMissing ? (
+                  <span data-err="ERR-GAT-03">{t('errors.ERR-GAT-03.message')}</span>
+                ) : undefined
+              }
+              onChange={(e) => {
+                setReason(e.currentTarget.value);
+                setReasonMissing(false);
+              }}
             />
             {approve.isError ? <ErrorAlert error={approve.error} /> : null}
             {ret.isError ? <ErrorAlert error={ret.error} /> : null}
@@ -286,12 +295,16 @@ function SignBody({
                 variant="default"
                 disabled={!canReturn || busy}
                 loading={ret.isPending}
-                onClick={() =>
+                onClick={() => {
+                  if (reason.trim().length < REASON_MIN) {
+                    setReasonMissing(true);
+                    return;
+                  }
                   ret.mutate(
                     { signRole, reason: reason.trim() },
                     { onSuccess: () => void navigate(`${p.base}/stage/${p.gate}`) },
-                  )
-                }
+                  );
+                }}
               >
                 {t('sign.return')}
               </Button>

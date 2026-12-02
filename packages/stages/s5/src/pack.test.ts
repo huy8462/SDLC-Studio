@@ -38,9 +38,12 @@ describe('thu thập task-checks của cổng 5 (TSK-151)', () => {
     writeFileSync(join(t.repo.root, 'node_modules', 'pad', 'index.js'), '');
     const seen: { tool: string; hasDeps: boolean }[] = [];
     const run = (config: ToolConfig, o: RunToolOptions): Promise<ToolRun> => {
-      seen.push({ tool: config.tool, hasDeps: existsSync(join(o.root, 'node_modules', 'pad')) });
+      seen.push({
+        tool: config.tool ?? '',
+        hasDeps: existsSync(join(o.root, 'node_modules', 'pad')),
+      });
       return Promise.resolve({
-        tool: config.tool,
+        tool: config.tool ?? '',
         outcome: 'pass',
         findings: [],
         durationMs: 1,

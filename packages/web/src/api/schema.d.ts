@@ -2861,6 +2861,8 @@ export interface components {
             checks: components["schemas"]["CheckResult"][];
             /** @description Các CR Đã duyệt mà lần nộp này thực hiện */
             crCodes?: string[];
+            /** @description Bản ghi trả lại của lần nộp này (FR-GAT-08) Ràng buộc: Chỉ có khi người ký đã trả lại; giá trị tính, không lưu trong tệp lần nộp */
+            returned?: components["schemas"]["ReturnRecord"];
         };
         /** Tài liệu trong lần nộp */
         SubmittedDoc: {

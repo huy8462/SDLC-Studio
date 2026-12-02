@@ -160,6 +160,8 @@ export function paragraphs(text: string): Paragraph[] {
 /** Đơn vị mặc định cho CHK-S1-01 khi gói miền chưa có danh mục đơn vị. */
 export const DEFAULT_UNITS: readonly string[] = [
   '%',
+  'phần trăm',
+  'percent',
   'triệu',
   'tỷ',
   'nghìn',

@@ -685,7 +685,7 @@
     "CR": "Yêu cầu thay đổi"
   },
   "docStatus": {
-    "draft": "Đang soạn",
+    "draft": "Nháp",
     "awaiting_sign": "Chờ ký",
     "signed": "Đã ký",
     "needs_update": "Cần cập nhật",
@@ -725,6 +725,9 @@
     "history": "Lịch sử hồ sơ ký",
     "notOpenTitle": "Giai đoạn chưa mở",
     "notOpenBody": "Giai đoạn mở khi {{gates}} Đã ký.",
+    "notOpenMissing": "Cổng còn thiếu: {{gates}}.",
+    "returnedTitle": "Lần nộp #{{seq}} bị trả lại ({{role}})",
+    "returnedBody": "{{by}}: {{reason}}",
     "reopenedTitle": "Cổng {{n}} đang mở lại",
     "reopenedBody": "{{crs}} đã được duyệt và tác động tới tài liệu của giai đoạn này. Sửa xong thì nộp lại vào cổng.",
     "runningTitle": "Tác tử đang chạy",

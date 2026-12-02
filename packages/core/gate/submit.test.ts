@@ -180,7 +180,7 @@ describe('nộp vào cổng (TSK-045)', () => {
     ).toMatchObject({ ok: false, error: { code: 'ERR-PRJ-05' } });
     expect(await submit(['SRS-01'], sampleProject())).toMatchObject({
       ok: false,
-      error: { code: 'ERR-GAT-01', params: { gate: 2 } },
+      error: { code: 'ERR-GAT-01', params: { gate: 2, missingGates: '1' } },
     });
     const only8 = sampleProject({
       gates: gates((g) => (g.gate === 8 ? {} : { required: false, signRoles: [] })),

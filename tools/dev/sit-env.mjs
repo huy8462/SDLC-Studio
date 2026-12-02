@@ -87,7 +87,13 @@ export function bootTokenOf(out) {
  * Đăng nhập hệ thống được kiểm thử: đổi mã khởi động lấy cookie `sdlc_session`, hoàn tất thiết lập lần
  * đầu nếu chưa có. Trả tiêu đề gửi kèm mỗi yêu cầu (`Cookie`, và `Origin` mà máy chủ đòi ở thao tác ghi).
  */
-export async function signIn(url, token, fetchImpl = fetch) {
+export async function signIn(
+  url,
+  token,
+  fetchImpl = fetch,
+  displayName = 'Người kiểm thử SIT',
+  email = undefined,
+) {
   const origin = url;
   const call = async (method, path, headers, body) => {
     const res = await fetchImpl(`${url}${path}`, {
@@ -105,7 +111,8 @@ export async function signIn(url, token, fetchImpl = fetch) {
   const session = await (await call('GET', '/api/v1/session', { cookie })).json();
   if (session?.setupDone !== true)
     await call('POST', '/api/v1/setup', headers, {
-      displayName: 'Người kiểm thử SIT',
+      displayName,
+      ...(email ? { email } : {}),
       uiLanguage: 'vi',
     });
   return headers;

@@ -1,0 +1,15 @@
+items:
+  - id: 1
+    value: "35"
+    unit: phần trăm
+    sourceNo: 1
+    retrievedOn: "2026-11-28"
+    excerpt: Đội dự án dành khoảng 35 phần trăm thời gian cho việc đối chiếu tài liệu giữa các giai đoạn.
+    needsFix: false
+  - id: 2
+    value: "120"
+    unit: dự án
+    sourceNo: 2
+    retrievedOn: "2026-11-20"
+    excerpt: Có 120 dự án đã dùng công cụ quản lý tài liệu.
+    needsFix: false

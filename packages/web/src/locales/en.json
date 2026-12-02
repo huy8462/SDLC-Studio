@@ -685,7 +685,7 @@
     "CR": "Change request"
   },
   "docStatus": {
-    "draft": "Drafting",
+    "draft": "Draft",
     "awaiting_sign": "Awaiting sign-off",
     "signed": "Signed",
     "needs_update": "Needs update",
@@ -725,6 +725,9 @@
     "history": "Sign-off record history",
     "notOpenTitle": "The stage is not open",
     "notOpenBody": "The stage opens when {{gates}} is Signed.",
+    "notOpenMissing": "Gates still missing: {{gates}}.",
+    "returnedTitle": "Submission #{{seq}} was returned ({{role}})",
+    "returnedBody": "{{by}}: {{reason}}",
     "reopenedTitle": "Gate {{n}} is reopened",
     "reopenedBody": "{{crs}} was approved and affects documents of this stage. Submit to the gate again once they are fixed.",
     "runningTitle": "Agent running",

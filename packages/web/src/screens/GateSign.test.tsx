@@ -108,7 +108,7 @@ describe('SCR-11 Ký duyệt', () => {
     expect(post?.body).toEqual({ signRole: 'Trưởng nhóm BA', note: 'Đồng ý' });
   });
 
-  it('trả lại đòi lý do từ 10 ký tự', async () => {
+  it('trả lại thiếu lý do hoặc dưới 10 ký tự báo ERR-GAT-03, không gọi máy chủ', async () => {
     const r = renderScreen(<GateSign />, {
       ...route,
       handlers: handlers([], {
@@ -117,12 +117,16 @@ describe('SCR-11 Ký duyệt', () => {
     });
     await screen.findByText('Không có điểm gắn cờ nào.');
     const ret = () => screen.getByRole('button', { name: 'Trả lại' }) as HTMLButtonElement;
-    expect(ret().disabled).toBe(true);
+    await waitFor(() => expect(ret().disabled).toBe(false));
+    fireEvent.click(ret());
+    expect(await screen.findByText('Cần nhập lý do trả lại')).toBeTruthy();
     const reason = screen.getByLabelText(/Lý do trả lại/);
     fireEvent.change(reason, { target: { value: 'ngắn quá' } });
-    expect(ret().disabled).toBe(true);
+    expect(screen.queryByText('Cần nhập lý do trả lại')).toBeNull();
+    fireEvent.click(ret());
+    expect(await screen.findByText('Cần nhập lý do trả lại')).toBeTruthy();
+    expect(r.server.calls.some((c) => c.method === 'POST')).toBe(false);
     fireEvent.change(reason, { target: { value: 'Thiếu nguồn số liệu ở mục 1' } });
-    expect(ret().disabled).toBe(false);
     fireEvent.click(ret());
     await waitFor(() =>
       expect(screen.getByTestId('location').textContent).toBe('/p/SDLC-STUDIO/stage/2'),

@@ -197,6 +197,7 @@ describe('bộ điều phối tác tử (TSK-054)', () => {
       { stage: 2, agentType: 'compose' },
     );
     expect(closed.ok ? '' : closed.error.code).toBe('ERR-GAT-01');
+    expect(closed.ok ? undefined : closed.error.params['missingGates']).toBe('1');
     const noConn = await startRun(
       { ...deps, paths: { ...f.paths, config: join(f.paths.root, 'khong-co.yaml') } },
       f.project,

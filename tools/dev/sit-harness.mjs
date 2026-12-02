@@ -1,0 +1,646 @@
+#!/usr/bin/env node
+// Bộ khung môi trường SIT của dự án mẫu (TSK-152, TSK-153; FR-S6-05, FR-S6-08): hệ thống được kiểm thử
+// (một phiên `sdlc serve` riêng) đứng sau một cổng trung gian. Địa chỉ của môi trường `sit-studio` là cổng
+// trung gian; mọi yêu cầu được chuyển nguyên vẹn tới hệ thống được kiểm thử (đổi `Host`, `Origin` cho
+// khớp), trừ các điểm điều khiển `/__sit/*` dành cho bước chuẩn bị của kịch bản:
+//
+//   POST /__sit/reset  {state: "S0".."S6" | điểm có tên, as?: "A".."F", fixture?: string | string[], claude?: kịch bản,
+//                       khac?: "none", connection?: "none", moi?: mã dự án mới}
+//        Đưa DA-MAU về trạng thái chuẩn (sit-seed-states.yaml), phân vai người dùng cục bộ như người dùng
+//        mẫu `as`, áp bộ dữ liệu `fixture` (sit-fixtures.mjs), đặt kịch bản của bộ giả lập Claude.
+//   POST /__sit/down   Hệ thống "dừng": cổng trung gian cắt mọi kết nối tới khi gọi /__sit/up.
+//   POST /__sit/up
+//   POST /__sit/claude {scenario}   Đổi kịch bản của bộ giả lập Claude (claude-sim.mjs).
+//   GET  /__sit/state  Trạng thái hiện tại và thư mục dữ liệu.
+//
+// Kịch bản giao diện chỉ được nhập `@playwright/test`, kịch bản API chỉ gọi được địa chỉ môi trường, nên
+// bước chuẩn bị đi qua chính địa chỉ môi trường. Điểm điều khiển chỉ có ở môi trường SIT cục bộ này,
+// không có trong sản phẩm.
+//
+// Chạy (giữ chạy tới Ctrl+C):
+//   node tools/dev/sit-harness.mjs --port 4690 --sample <du-an-p3.bundle hoặc repo dự án mẫu> \
+//     [--dir <thư mục kiểm thử>] [--repo <repo dự án SDLC-STUDIO, ghi môi trường sit-studio>]
+//
+// Bộ giả lập Claude được đặt trước trong PATH của hệ thống được kiểm thử: TC không gọi Claude thật.
+import { execFileSync, spawn } from 'node:child_process';
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import http from 'node:http';
+import { tmpdir } from 'node:os';
+import { delimiter, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+import { parse, stringify } from 'yaml';
+
+import { bootTokenOf, signIn } from './sit-env.mjs';
+import { apiClient, SAMPLE_COMMITS, SAMPLE_USERS, TEST_DIRS } from './sit-seed.mjs';
+
+const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const CLI = join(ROOT, 'packages', 'cli', 'bin', 'sdlc.js');
+const SIM = join(ROOT, 'tools', 'dev', 'claude-sim.mjs');
+const PRELOAD = join(ROOT, 'tools', 'dev', 'sit-preload.mjs');
+const START_TIMEOUT_MS = 180_000;
+
+/**
+ * Điểm có tên trong lịch sử dự án mẫu (`du-an-p3.bundle`), cho TC cần cổng ở Chờ ký, đã ký một phần,
+ * còn điểm gắn cờ chưa xử lý: `reset({state: "<tên>"})`. Giai đoạn mở theo trạng thái cổng tại commit.
+ */
+export const SAMPLE_POINTS = {
+  'G1-CO-CO': 'b434ac47', // cổng 1 Chờ ký, 4 điểm gắn cờ chưa xử lý
+  'G1-CHO-KY': 'f897da6b', // cổng 1 Chờ ký, 4 điểm gắn cờ đã Chấp nhận
+  'G2-CO-CO': '1ee69b28', // cổng 2 Chờ ký, 84 điểm gắn cờ chưa xử lý
+  'G2-CHO-KY': '4a5f92c8', // cổng 2 Chờ ký, mọi điểm gắn cờ đã Chấp nhận, chưa vai trò nào ký
+  'G2-MOT-VAI': '121492a6', // cổng 2: Đơn vị nghiệp vụ đã ký, còn Trưởng nhóm BA
+  'G3-KHONG-DAT': 'b09e5ecb', // cổng 3 Máy kiểm không đạt (lần 1); cổng 4 Đang soạn
+  'G4-CO-CO': '58b1b07a', // cổng 4 Chờ ký, 4 điểm gắn cờ chưa xử lý
+  'G4-MOT-VAI': 'f9899221', // cổng 4: Đơn vị nghiệp vụ đã ký, còn Trưởng thiết kế
+  'G3-CHO-KY': '3b4ec8f6', // cổng 3 lần 2 Chờ ký, điểm gắn cờ đã Chấp nhận
+  'G5-KHONG-DAT': '1016b757', // cổng 5 lần 2 không đạt CHK Chặn
+};
+const AUTHOR = ['-c', 'user.name=Bộ khung SIT', '-c', 'user.email=sit@example.invalid'];
+
+const git = (cwd, args) =>
+  execFileSync('git', [...AUTHOR, ...args], { cwd, encoding: 'utf8', stdio: 'pipe' }).trim();
+
+function arg(name, fallback) {
+  const i = process.argv.indexOf(`--${name}`);
+  return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : fallback;
+}
+
+/** Bộ giả lập Claude: tệp `claude` (hoặc `claude.cmd`) gọi claude-sim.mjs, kịch bản ở `simDir`. */
+export function installSimulator(binDir, simDir) {
+  mkdirSync(binDir, { recursive: true });
+  mkdirSync(simDir, { recursive: true });
+  if (process.platform === 'win32') {
+    writeFileSync(
+      join(binDir, 'claude.cmd'),
+      `@echo off\r\nset SDLC_SIM_DIR=${simDir}\r\n"${process.execPath}" "${SIM}" %*\r\n`,
+    );
+  } else {
+    const sh = join(binDir, 'claude');
+    writeFileSync(
+      sh,
+      `#!/bin/sh\nSDLC_SIM_DIR='${simDir}' exec '${process.execPath}' '${SIM}' "$@"\n`,
+    );
+    chmodSync(sh, 0o755);
+  }
+}
+
+/** Khởi động `sdlc serve` với bộ giả lập trong PATH. Trả `{ url, token, proc, home }`. */
+async function startSut(port, binDir, simDir, mockPort) {
+  const home = mkdtempSync(join(tmpdir(), 'sdlc-sit-'));
+  const proc = spawn(process.execPath, [CLI, 'serve', '--no-open', '--port', String(port)], {
+    env: {
+      ...process.env,
+      SDLC_HOME: home,
+      ANTHROPIC_API_KEY: '',
+      PATH: `${binDir}${delimiter}${process.env.PATH ?? ''}`,
+      SDLC_SIM_DIR: simDir,
+      SDLC_SIM_MOCK_PORT: String(mockPort),
+      NODE_OPTIONS:
+        `${process.env.NODE_OPTIONS ?? ''} --import ${pathToFileURL(PRELOAD).href}`.trim(),
+    },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  const started = await new Promise((ok, fail) => {
+    let out = '';
+    const timer = setTimeout(() => {
+      proc.kill();
+      fail(new Error(`sdlc serve không khởi động sau ${START_TIMEOUT_MS / 1000} giây: ${out}`));
+    }, START_TIMEOUT_MS);
+    const onData = (b) => {
+      out += b.toString('utf8');
+      const m = /http:\/\/127\.0\.0\.1:\d+/.exec(out);
+      const token = bootTokenOf(out);
+      if (m && token) {
+        clearTimeout(timer);
+        ok({ url: m[0], token });
+      }
+    };
+    proc.stdout.on('data', onData);
+    proc.stderr.on('data', onData);
+    proc.on('exit', (code) => fail(new Error(`sdlc serve thoát ${code}: ${out}`)));
+  });
+  return { ...started, proc, home };
+}
+
+const projectBody = (code, name, repoPath) => ({
+  code,
+  name,
+  description: 'Dự án giả dùng cho kiểm thử SDLC Studio',
+  repoPath,
+  riskLevel: 'medium',
+  domainPack: 'default',
+  sourceLanguage: 'vi',
+});
+
+const USERS_HEADER =
+  '# Người dùng và phân vai của dự án (User, RoleAssignment; mục 3.2 của DDD-00). Hệ thống ghi tệp này.\n';
+
+/**
+ * Trạng thái chuẩn S1 đến S6 dựng một lần, giữ ở repo trần `states.git` (nhánh `sit/Sn`); mỗi lần đặt
+ * lại thì `repo-da-mau` được nhân bản mới từ nhánh của trạng thái.
+ */
+export class SitStates {
+  constructor({ api, dir, sample, home }) {
+    this.api = api;
+    this.dir = dir;
+    this.sample = sample ? resolve(sample) : undefined;
+    this.home = home;
+    this.store = join(dir, 'states.git');
+    this.repo = join(dir, 'repo-da-mau');
+    this.current = undefined;
+  }
+
+  async build() {
+    const { dir } = this;
+    rmSync(dir, { recursive: true, force: true });
+    mkdirSync(dir, { recursive: true });
+    for (const r of TEST_DIRS.emptyRepos) {
+      mkdirSync(join(dir, r));
+      git(join(dir, r), ['init', '-q', '-b', 'main']);
+    }
+    for (const d of TEST_DIRS.plain) mkdirSync(join(dir, d));
+    for (const r of TEST_DIRS.readOnly) {
+      mkdirSync(join(dir, r));
+      git(join(dir, r), ['init', '-q', '-b', 'main']);
+      chmodSync(join(dir, r), 0o555);
+    }
+    git(dir, ['init', '-q', '--bare', '-b', 'main', this.store]);
+    const session = await this.api('GET', '/session');
+    this.local = session.body.user;
+    // Kết nối Claude theo thuê bao, kiểm bằng bộ giả lập (ket-noi-claude.yaml: 2 mô hình được phép).
+    await this.api('PUT', '/connection', {
+      mode: 'subscription',
+      models: ['claude-sonnet-5-5', 'claude-haiku-5-5'],
+    });
+    this.connection = parse(readFileSync(this.configPath(), 'utf8')).connection;
+    await this.api(
+      'POST',
+      '/projects',
+      projectBody('DA-KHAC', 'Dự án mẫu khác', join(dir, 'repo-da-khac')),
+    );
+    // S1: DA-MAU do hệ thống tạo; người dùng mẫu B đến F qua API.
+    await this.api('POST', '/projects', projectBody('DA-MAU', 'Dự án mẫu ngân hàng', this.repo));
+    this.users = await this.addUsers();
+    git(this.repo, ['push', '-q', this.store, 'main:refs/heads/sit/S1']);
+    git(join(dir, 'repo-da-khac'), ['push', '-q', this.store, 'main:refs/heads/sit/KHAC']);
+    this.usersFile = parse(readFileSync(join(this.repo, '.sdlc/project/users.yaml'), 'utf8'));
+    // S2 đến S6: lịch sử dự án mẫu tại commit ký cổng n-1, đổi mã dự án, thêm người dùng mẫu.
+    if (this.sample) git(this.repo, ['fetch', '-q', this.sample, '+refs/heads/*:refs/sample/*']);
+    for (const n of [2, 3, 4, 5, 6]) {
+      if (!this.sample) break;
+      git(this.repo, ['checkout', '-q', '-B', 'main', SAMPLE_COMMITS[n]]);
+      git(this.repo, ['clean', '-qfdx']);
+      this.rewriteForSit(n);
+      git(this.repo, ['push', '-q', '-f', this.store, `main:refs/heads/sit/S${n}`]);
+    }
+    for (const [name, commit] of Object.entries(this.sample ? SAMPLE_POINTS : {})) {
+      git(this.repo, ['checkout', '-q', '-B', 'main', commit]);
+      git(this.repo, ['clean', '-qfdx']);
+      this.rewriteForSit(name);
+      git(this.repo, ['push', '-q', '-f', this.store, `main:refs/heads/sit/${name}`]);
+    }
+    await this.reset({ state: 'S6' });
+  }
+
+  /** Commit "Dữ liệu SIT" trên lịch sử mẫu: mã DA-MAU, nhánh main, người dùng A đến F như S1. */
+  rewriteForSit(n) {
+    const pf = join(this.repo, '.sdlc/project/project.yaml');
+    writeFileSync(
+      pf,
+      readFileSync(pf, 'utf8')
+        .replace(/^code: .*$/m, 'code: DA-MAU')
+        .replace(/^name: .*$/m, 'name: Dự án mẫu ngân hàng')
+        .replace(/^mainBranch: .*$/m, 'mainBranch: main'),
+    );
+    const uf = join(this.repo, '.sdlc/project/users.yaml');
+    const users = parse(readFileSync(uf, 'utf8'));
+    const ids = new Set(this.usersFile.users.map((u) => u.id));
+    users.users = [...users.users.filter((u) => !ids.has(u.id)), ...this.usersFile.users];
+    users.roles = [
+      ...users.roles.filter((r) => !ids.has(r.userId)),
+      ...this.usersFile.roles.filter((r) => ids.has(r.userId)),
+    ];
+    writeFileSync(uf, USERS_HEADER + stringify(users));
+    git(this.repo, ['add', '.sdlc/project/project.yaml', '.sdlc/project/users.yaml']);
+    git(this.repo, [
+      'commit',
+      '-q',
+      '-m',
+      typeof n === 'number'
+        ? `Dữ liệu SIT: DA-MAU ở giai đoạn ${n} (TSK-147)`
+        : `Dữ liệu SIT: DA-MAU tại điểm ${n} của lịch sử mẫu (TSK-153)`,
+    ]);
+  }
+
+  /** Người dùng mẫu B đến F (A là người dùng cục bộ) và phân vai; trả ánh xạ khóa sang mã người dùng. */
+  async addUsers() {
+    const ids = {};
+    for (const u of SAMPLE_USERS) {
+      let id = u.key === 'A' ? this.local.id : undefined;
+      if (id === undefined) {
+        const added = await this.api('POST', '/projects/DA-MAU/users', {
+          displayName: u.displayName,
+          email: u.email,
+        });
+        id = added.body.id;
+      }
+      ids[u.key] = id;
+      await this.api('PUT', `/projects/DA-MAU/users/${encodeURIComponent(id)}/roles`, {
+        roles: u.permissions,
+        signRoles: u.signRoles,
+      });
+    }
+    return ids;
+  }
+
+  configPath() {
+    return join(this.home, 'config.yaml');
+  }
+
+  registered() {
+    const cfg = parse(readFileSync(this.configPath(), 'utf8'));
+    return cfg.projects.some((p) => p.code === 'DA-MAU');
+  }
+
+  /** Bỏ DA-MAU khỏi danh sách dự án của bản cài đặt (trạng thái S0). */
+  unregister() {
+    const file = this.configPath();
+    const cfg = parse(readFileSync(file, 'utf8'));
+    cfg.projects = cfg.projects.filter((p) => p.code !== 'DA-MAU');
+    writeFileSync(file, stringify(cfg));
+  }
+
+  /** Kết nối Claude của bản cài đặt: như lúc dựng, hoặc chưa cấu hình (`connection: "none"`). */
+  resetConnection(connection) {
+    const file = this.configPath();
+    const cfg = parse(readFileSync(file, 'utf8'));
+    if (connection === 'none') delete cfg.connection;
+    else cfg.connection = this.connection;
+    writeFileSync(file, stringify(cfg));
+  }
+
+  /**
+   * Dự án do TC trước đăng ký thêm (DA-MOI, repo-moi-n) bị bỏ khỏi bản cài đặt, các repo mới khởi tạo lại
+   * rỗng; `moi: "<mã>"` đăng ký sẵn dự án mới tạo `<mã>` trên `repo-moi-1` (cổng 1 Đang soạn).
+   */
+  async resetExtras(moi) {
+    const file = this.configPath();
+    const cfg = parse(readFileSync(file, 'utf8'));
+    cfg.projects = cfg.projects.filter((p) => p.code === 'DA-MAU' || p.code === 'DA-KHAC');
+    writeFileSync(file, stringify(cfg));
+    for (const r of TEST_DIRS.emptyRepos.filter((x) => x.startsWith('repo-moi-'))) {
+      const d = join(this.dir, r);
+      rmSync(d, { recursive: true, force: true, maxRetries: 5 });
+      mkdirSync(d);
+      git(d, ['init', '-q', '-b', 'main']);
+    }
+    if (moi) {
+      const r = await this.api(
+        'POST',
+        '/projects',
+        projectBody(moi, `Dự án mới ${moi}`, join(this.dir, 'repo-moi-1')),
+      );
+      if (r.status !== 201) throw new Error(`Không tạo được ${moi}: ${JSON.stringify(r.body)}`);
+    }
+  }
+
+  async reset({ state = 'S6', as, fixture, claude, khac, connection, moi }) {
+    const point = SAMPLE_POINTS[state] ? state : undefined;
+    const n = point ? 9 : Number(String(state).replace(/^S/, ''));
+    if (!point && !(n >= 0 && n <= 6)) throw new Error(`Trạng thái không hợp lệ: ${state}`);
+    this.resetKhac(khac);
+    await this.resetExtras(moi);
+    this.resetConnection(connection);
+    this.mock?.reset();
+    writeClock(this.simDir, undefined);
+    rmSync(this.repo, { recursive: true, force: true, maxRetries: 5 });
+    if (n === 0) {
+      if (this.registered()) this.unregister();
+      mkdirSync(this.repo);
+      git(this.repo, ['init', '-q', '-b', 'main']);
+    } else {
+      git(this.dir, ['clone', '-q', '-b', `sit/${point ?? `S${n}`}`, this.store, this.repo]);
+      git(this.repo, ['checkout', '-q', '-B', 'main']);
+      git(this.repo, ['remote', 'remove', 'origin']);
+      if (!this.registered())
+        await this.api(
+          'POST',
+          '/projects',
+          projectBody('DA-MAU', 'Dự án mẫu ngân hàng', this.repo),
+        );
+      if (as && as !== 'A') this.actAs(as);
+      const fixtures = fixture === undefined ? [] : [fixture].flat();
+      if (fixtures.length > 0) {
+        // Nạp lại mỗi lần để sửa bộ dữ liệu không phải khởi động lại bộ khung.
+        const { applyFixtures } = await import(`./sit-fixtures.mjs?t=${Date.now()}`);
+        applyFixtures(this.repo, fixtures, { state: n, users: this.users });
+      }
+    }
+    writeSimScenario(this.simDir, claude);
+    this.current = {
+      state: point ?? `S${n}`,
+      as: as ?? 'A',
+      fixture: fixture ?? null,
+      claude: claude ?? null,
+      khac: khac ?? null,
+      moi: moi ?? null,
+    };
+    return this.current;
+  }
+
+  /** DA-KHAC về trạng thái lúc dựng; `khac: "none"` thì người dùng cục bộ không có quyền trên DA-KHAC. */
+  resetKhac(khac) {
+    const repo = join(this.dir, 'repo-da-khac');
+    git(repo, ['fetch', '-q', this.store, 'sit/KHAC']);
+    git(repo, ['reset', '-q', '--hard', 'FETCH_HEAD']);
+    git(repo, ['clean', '-qfdx']);
+    if (khac === 'none') {
+      const uf = join(repo, '.sdlc/project/users.yaml');
+      const users = parse(readFileSync(uf, 'utf8'));
+      users.roles = users.roles.filter((r) => r.userId !== this.local.id);
+      writeFileSync(uf, USERS_HEADER + stringify(users));
+      git(repo, ['commit', '-qam', 'Dữ liệu SIT: người dùng cục bộ không có quyền trên DA-KHAC']);
+    }
+  }
+
+  /**
+   * "Đăng nhập người dùng khác" giữa một TC (bản cài đặt chỉ có một người dùng cục bộ): người dùng cục bộ
+   * mang quyền và vai trò ký hiện có của người dùng `userId` (hoặc người dùng mẫu `key`) trong DA-MAU,
+   * không đặt lại dữ liệu.
+   */
+  switchUser({ userId, key }) {
+    const id = userId ?? this.users[key];
+    const uf = join(this.repo, '.sdlc/project/users.yaml');
+    const users = parse(readFileSync(uf, 'utf8'));
+    const role = users.roles.find((r) => r.userId === id);
+    users.roles = users.roles.filter((r) => r.userId !== this.local.id);
+    if (role) users.roles.push({ ...role, userId: this.local.id });
+    writeFileSync(uf, USERS_HEADER + stringify(users));
+    git(this.repo, ['add', '.sdlc/project/users.yaml']);
+    git(this.repo, ['commit', '-q', '-m', `Dữ liệu SIT: người dùng cục bộ như ${key ?? id}`]);
+    return { as: key ?? id, role: role ?? null };
+  }
+
+  /** Người dùng cục bộ mang quyền và vai trò ký của người dùng mẫu `key`. */
+  actAs(key) {
+    const u = SAMPLE_USERS.find((x) => x.key === key);
+    if (!u) throw new Error(`Người dùng mẫu không có: ${key}`);
+    const uf = join(this.repo, '.sdlc/project/users.yaml');
+    const users = parse(readFileSync(uf, 'utf8'));
+    users.roles = users.roles.filter((r) => r.userId !== this.local.id);
+    if (u.permissions.length > 0)
+      users.roles.push({
+        userId: this.local.id,
+        permissions: u.permissions,
+        signRoles: u.signRoles,
+      });
+    writeFileSync(uf, USERS_HEADER + stringify(users));
+    git(this.repo, ['add', '.sdlc/project/users.yaml']);
+    git(this.repo, [
+      'commit',
+      '-q',
+      '-m',
+      `Dữ liệu SIT: người dùng cục bộ như người dùng mẫu ${key}`,
+    ]);
+  }
+}
+
+/** Độ lệch đồng hồ của hệ thống được kiểm thử (sit-preload.mjs); `date` ISO hoặc `undefined` để bỏ. */
+export function writeClock(simDir, date) {
+  if (!simDir) return { offsetMs: 0 };
+  const offsetMs = date ? new Date(date).getTime() - Date.now() : 0;
+  if (Number.isNaN(offsetMs)) throw new Error(`Ngày không hợp lệ: ${date}`);
+  writeFileSync(join(simDir, 'clock.json'), JSON.stringify({ offsetMs }));
+  return { offsetMs, date: date ?? null };
+}
+
+/**
+ * Máy chủ web giả lập `may-chu-gia-lap.test` (giai-doan-1.yaml, mock_web_server): /ok 200, /khong-co
+ * 404, /chuyen-5-lan và /chuyen-6-lan chuyển hướng 5, 6 lần rồi 200, /loi-may-chu 503, /cham trả lời
+ * sau 20 giây. `overrides` đổi mã của một đường dẫn; mọi yêu cầu được ghi nhật ký.
+ */
+export function startMock(port) {
+  let overrides = {};
+  let log = [];
+  const server = http.createServer((req, res) => {
+    const u = new URL(req.url ?? '/', 'http://may-chu-gia-lap.test');
+    let raw = '';
+    req.on('data', (c) => {
+      raw += c;
+    });
+    req.on('end', () => {
+      log.push({
+        at: new Date().toISOString(),
+        method: req.method,
+        path: u.pathname + u.search,
+        headers: req.headers,
+        body: raw,
+      });
+      const path = u.pathname.replace(/\/$/, '');
+      if (overrides[path] !== undefined) {
+        res.writeHead(Number(overrides[path]));
+        return res.end();
+      }
+      const hop = Number(u.searchParams.get('n') ?? '0');
+      const redirect = (total) => {
+        if (hop >= total) {
+          res.writeHead(200, { 'content-type': 'text/plain' });
+          return res.end('ok');
+        }
+        res.writeHead(302, { location: `${path}?n=${hop + 1}` });
+        return res.end();
+      };
+      switch (path) {
+        case '/ok':
+          res.writeHead(200, { 'content-type': 'text/plain' });
+          return res.end('ok');
+        case '/chuyen-5-lan':
+          return redirect(5);
+        case '/chuyen-6-lan':
+          return redirect(6);
+        case '/loi-may-chu':
+          res.writeHead(503);
+          return res.end();
+        case '/cham':
+          return setTimeout(() => {
+            res.writeHead(200);
+            res.end('ok');
+          }, 20_000).unref();
+        default:
+          res.writeHead(404);
+          return res.end();
+      }
+    });
+  });
+  return new Promise((ok) =>
+    server.listen(port, '127.0.0.1', () =>
+      ok({
+        reset() {
+          overrides = {};
+          log = [];
+        },
+        set(o) {
+          overrides = { ...overrides, ...o };
+          return overrides;
+        },
+        log: () => log,
+      }),
+    ),
+  );
+}
+
+/** Kịch bản của bộ giả lập Claude (claude-sim.mjs); `undefined` là chạy bình thường. */
+export function writeSimScenario(simDir, scenario) {
+  if (!simDir) return;
+  mkdirSync(simDir, { recursive: true });
+  writeFileSync(join(simDir, 'scenario.json'), JSON.stringify(scenario ?? { mode: 'ok' }));
+  rmSync(join(simDir, 'calls.json'), { force: true });
+}
+
+/** Cổng trung gian: chuyển tiếp tới `target`, phục vụ `/__sit/*`. */
+export function startProxy({ port, target, control }) {
+  const t = new URL(target);
+  let down = false;
+  const sockets = new Set();
+  const json = (res, status, body) => {
+    res.writeHead(status, { 'content-type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify(body));
+  };
+  const server = http.createServer(async (req, res) => {
+    if (req.url?.startsWith('/__sit/')) {
+      let raw = '';
+      for await (const c of req) raw += c;
+      const body = raw ? JSON.parse(raw) : {};
+      try {
+        const name = req.url.slice('/__sit/'.length).split('?')[0];
+        if (name === 'down') {
+          down = true;
+          for (const s of sockets) s.destroy();
+          return json(res, 200, { down });
+        }
+        if (name === 'up') {
+          down = false;
+          return json(res, 200, { down });
+        }
+        const out = await control(name, body, req.method);
+        return json(res, out === undefined ? 404 : 200, out ?? { error: 'không có' });
+      } catch (e) {
+        return json(res, 500, { error: e instanceof Error ? e.message : String(e) });
+      }
+    }
+    if (down) {
+      req.socket.destroy();
+      return;
+    }
+    const headers = { ...req.headers, host: t.host };
+    if (headers.origin) headers.origin = t.origin;
+    if (headers.referer) headers.referer = headers.referer.replace(/^http:\/\/[^/]+/, t.origin);
+    const up = http.request(
+      { host: t.hostname, port: t.port, method: req.method, path: req.url, headers },
+      (r) => {
+        res.writeHead(r.statusCode ?? 502, r.headers);
+        r.pipe(res);
+      },
+    );
+    up.on('error', () => {
+      if (!res.headersSent) res.writeHead(502);
+      res.end();
+    });
+    req.pipe(up);
+  });
+  server.on('connection', (s) => {
+    sockets.add(s);
+    s.on('close', () => sockets.delete(s));
+    if (down) s.destroy();
+  });
+  return new Promise((ok) => server.listen(port, '127.0.0.1', () => ok(server)));
+}
+
+async function main() {
+  const port = Number(arg('port', '4690'));
+  const sutPort = port + 1;
+  if (!existsSync(CLI)) throw new Error(`Không thấy ${CLI}; chạy npm run build trước.`);
+  const work = mkdtempSync(join(tmpdir(), 'sdlc-sit-harness-'));
+  const binDir = join(work, 'bin');
+  const simDir = join(work, 'sim');
+  installSimulator(binDir, simDir);
+  writeSimScenario(simDir, undefined);
+  const mockPort = port + 2;
+  const mock = await startMock(mockPort);
+  const sut = await startSut(sutPort, binDir, simDir, mockPort);
+  const address = `http://127.0.0.1:${port}`;
+  // Người dùng cục bộ là người dùng mẫu A của bộ dữ liệu (du-an-mau.yaml).
+  const headers = await signIn(
+    sut.url,
+    sut.token,
+    fetch,
+    'Người dùng mẫu A',
+    'nguoi-dung-a@example.com',
+  );
+  const api = apiClient(sut.url, headers);
+  const states = new SitStates({
+    api,
+    dir: resolve(arg('dir', join(work, 'data'))),
+    sample: arg('sample'),
+    home: sut.home,
+  });
+  states.simDir = simDir;
+  states.mock = mock;
+  const started = Date.now();
+  await states.build();
+  console.log(`Đã dựng S1 đến S6 trong ${Math.round((Date.now() - started) / 1000)} giây.`);
+  await startProxy({
+    port,
+    target: sut.url,
+    control: async (name, body, method) => {
+      if (name === 'reset' && method === 'POST') return states.reset(body);
+      if (name === 'claude' && method === 'POST') {
+        writeSimScenario(simDir, body.scenario);
+        return { claude: body.scenario ?? null };
+      }
+      if (name === 'claude-calls') {
+        const f = join(simDir, 'calls.json');
+        return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : [];
+      }
+      if (name === 'clock' && method === 'POST') return writeClock(simDir, body.date);
+      if (name === 'mock' && method === 'POST')
+        return { overrides: mock.set(body.overrides ?? {}) };
+      if (name === 'mock-log') return mock.log();
+      if (name === 'switch-user' && method === 'POST') return states.switchUser(body);
+      if (name === 'state')
+        return { ...states.current, dir: states.dir, home: sut.home, users: states.users };
+      return undefined;
+    },
+  });
+  // Phiên của hệ thống được kiểm thử, gửi kèm qua địa chỉ cổng trung gian (Origin là địa chỉ môi trường).
+  const envHeaders = { Cookie: headers.Cookie, Origin: address };
+  writeFileSync(join(work, 'headers.json'), JSON.stringify(envHeaders));
+  console.log(`Môi trường SIT: ${address} (hệ thống được kiểm thử ${sut.url}; thư mục ${work})`);
+  console.log(`Tiêu đề phiên: ${join(work, 'headers.json')}`);
+  const stop = () => {
+    sut.proc.kill();
+    setTimeout(() => {
+      rmSync(work, { recursive: true, force: true, maxRetries: 5 });
+      rmSync(sut.home, { recursive: true, force: true, maxRetries: 5 });
+      process.exit(0);
+    }, 300);
+  };
+  process.on('SIGINT', stop);
+  process.on('SIGTERM', stop);
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => {
+    console.error(e instanceof Error ? e.stack : e);
+    process.exit(1);
+  });
+}

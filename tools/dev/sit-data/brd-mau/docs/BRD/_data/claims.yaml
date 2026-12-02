@@ -1,0 +1,10 @@
+items:
+  - id: 1
+    content: Công cụ truy vết giúp giảm thời gian đối chiếu
+    kind: derived
+    sourceNos: [1, 2]
+    needsFix: false
+  - id: 2
+    content: Nhu cầu tự động hóa còn lớn
+    kind: unverified
+    needsFix: false

@@ -1,0 +1,6 @@
+problem: Đội dự án mất nhiều thời gian đối chiếu tài liệu giữa các giai đoạn
+users: Chủ sản phẩm và chuyên viên phân tích của ngân hàng mẫu
+outcome: Mỗi yêu cầu truy vết được tới test case và bản phát hành
+constraints: Không có
+attachments:
+  - docs/BRD/_data/attachments/tai-lieu-tham-khao.pdf

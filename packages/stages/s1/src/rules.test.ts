@@ -293,6 +293,8 @@ describe('đọc văn bản (mục 3.3 của DDD-01)', () => {
       '`50 %` trong mã không tính.',
       '',
       '| Cột | 15 triệu |',
+      '',
+      'Tỷ lệ trễ hạn là 40 phần trăm.',
     ].join('\n');
     expect(dataRefs(text)).toEqual([
       { kind: 'SL', n: 1, line: 4 },
@@ -302,8 +304,9 @@ describe('đọc văn bản (mục 3.3 của DDD-01)', () => {
       [4, '42 %'],
       [6, '1.200 USD'],
       [10, '15 triệu'],
+      [12, '40 phần trăm'],
     ]);
-    expect(paragraphs(text).map((p) => p.line)).toEqual([4, 6, 8]);
+    expect(paragraphs(text).map((p) => p.line)).toEqual([4, 6, 8, 12]);
     expect(contentItems('- a\n\n| h |\n|---|\n| r |\n', 1, 5)).toBe(2);
     expect(contentItems('Văn bản\n', 1, 1)).toBe(0);
   });
