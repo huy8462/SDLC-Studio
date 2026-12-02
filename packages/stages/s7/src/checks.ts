@@ -170,17 +170,31 @@ const TYPE_COL = /^(loại|nhóm|phân loại|type|category)$/i;
 const CODE_COL = /^(mã|code|id)$/i;
 const PERF = /hiệu năng|performance/i;
 
-/** NFR có loại hiệu năng trong bảng NFR của SRS (cột Loại hoặc Nhóm). Hàm thuần. */
+/**
+ * Lời mô tả NFR đo bằng công cụ tải khi bảng NFR không có cột Loại: thời gian phản hồi theo phân vị hoặc
+ * thông lượng (CR-016; SRS của SDLC-STUDIO không có cột Loại, NFR-09 là P95 thời gian phản hồi).
+ */
+const LOAD_TEXT = /\bp9[05]\b|\bp99\b|thời gian phản hồi|response time|thông lượng|throughput/i;
+
+/**
+ * NFR hiệu năng trong bảng NFR của SRS: cột Loại hoặc Nhóm là hiệu năng; bảng không có cột đó thì NFR
+ * có lời mô tả khớp `LOAD_TEXT`. Hàm thuần.
+ */
 export function perfNfrsOf(texts: readonly string[]): string[] {
   const out = new Set<string>();
   for (const text of texts)
     for (const t of allTables(text)) {
       const ci = columnOf(t.header, CODE_COL);
+      if (ci < 0) continue;
       const ti = columnOf(t.header, TYPE_COL);
-      if (ci < 0 || ti < 0) continue;
       for (const r of t.rows) {
         const code = (r.cells[ci] ?? '').trim();
-        if (/^NFR-\d+$/.test(code) && PERF.test(r.cells[ti] ?? '')) out.add(code);
+        if (!/^NFR-\d+$/.test(code)) continue;
+        const perf =
+          ti >= 0
+            ? PERF.test(r.cells[ti] ?? '')
+            : r.cells.some((c, i) => i !== ci && LOAD_TEXT.test(c));
+        if (perf) out.add(code);
       }
     }
   return [...out].sort();
@@ -208,18 +222,21 @@ async function deferredDefects(repo: Repo, commit: string): Promise<Result<strin
 }
 
 /** Hàm thu thập `s7-golive` tại commit nội dung của cổng 7. */
-export const goliveCollector: Collector = async ({ repo, contentCommit }) => {
-  const project = await readProject(repo, contentCommit);
+export const goliveCollector: Collector = async ({ repo, contentCommit, head }) => {
+  // Trạng thái (REL, kết quả đo, quét, diễn tập, môi trường, hồ sơ ký cổng 8, DEF) đọc ở đầu nhánh;
+  // tài liệu đọc ở commit nội dung (CR-016).
+  const state = head ?? contentCommit;
+  const project = await readProject(repo, state);
   if (!project.ok) return project;
   const p = project.value.value;
-  const read = await readS7Data(repo, contentCommit);
+  const read = await readS7Data(repo, state);
   if (!read.ok) return read;
-  const envs = await readEnvironments(repo, contentCommit);
+  const envs = await readEnvironments(repo, state);
   if (!envs.ok) return envs;
-  const inputs = await readGateInputs(repo, contentCommit, p);
+  const inputs = await readGateInputs(repo, state, p);
   if (!inputs.ok) return inputs;
   const g8 = gateStates(inputs.value).find((s) => s.gate === 8)?.status;
-  const deferred = await deferredDefects(repo, contentCommit);
+  const deferred = await deferredDefects(repo, state);
   if (!deferred.ok) return deferred;
   const lang = p.sourceLanguage;
   const docs = await textsUnder(repo, contentCommit, ['docs/SRS', TSD_DIR, RELEASE_DIR]);

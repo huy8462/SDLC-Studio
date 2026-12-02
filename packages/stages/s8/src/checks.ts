@@ -156,16 +156,19 @@ export function opsDocParts(file: string, text: string): OpsDocParts {
 }
 
 /** Hàm thu thập `s8-docs` tại commit nội dung của cổng 8. */
-export const s8Collector: Collector = async ({ repo, contentCommit }) => {
-  const project = await readProject(repo, contentCommit);
+export const s8Collector: Collector = async ({ repo, contentCommit, head }) => {
+  // Trạng thái (cảnh báo, chạy thử, ảnh, mục cần cập nhật, REL) đọc ở đầu nhánh; tài liệu ở commit nội
+  // dung (CR-016).
+  const state = head ?? contentCommit;
+  const project = await readProject(repo, state);
   if (!project.ok) return project;
   const p = project.value.value;
   const lang = p.sourceLanguage;
   const ug = await readUgSources(repo, contentCommit, lang, p.currentPhase ?? 99);
   if (!ug.ok) return ug;
-  const s8 = await readS8Data(repo, contentCommit);
+  const s8 = await readS8Data(repo, state);
   if (!s8.ok) return s8;
-  const s7 = await readReleases(repo, contentCommit);
+  const s7 = await readReleases(repo, state);
   if (!s7.ok) return s7;
   const docs = await textsUnder(repo, contentCommit, ['docs/OPS']);
   if (!docs.ok) return docs;

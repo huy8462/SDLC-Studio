@@ -293,6 +293,15 @@ describe('CHK-S7', () => {
       '| NFR-02 | Mã hóa | Bảo mật |',
     ].join('\n');
     expect(perfNfrsOf([srs])).toEqual(['NFR-01']);
+    // CR-016: bảng không có cột Loại (SRS của SDLC-STUDIO): NFR về thời gian phản hồi P95 là hiệu năng.
+    const noType = [
+      '| Mã | Yêu cầu | Chỉ tiêu đo |',
+      '|---|---|---|',
+      '| NFR-09 | Thời gian phản hồi của màn hình xem | P95 tối đa 2 giây |',
+      '| NFR-10 | Thời gian chạy kiểm tra truy vết | Tối đa 30 giây |',
+      '| NFR-11 | Thông lượng | 50 yêu cầu mỗi giây |',
+    ].join('\n');
+    expect(perfNfrsOf([noType])).toEqual(['NFR-09', 'NFR-11']);
   });
 });
 
@@ -357,5 +366,27 @@ describe('gói giai đoạn 7 với bộ máy cổng', () => {
     expect(byCode.get('CHK-S7-01')?.violations[0]?.message).toContain('chưa có REL');
     expect(byCode.get('CHK-S7-03')?.violations).toEqual([]);
     expect(byCode.get('CHK-S7-12')?.value).toContain('NFR hiệu năng 1, đã đo 0');
+
+    // CR-016: REL ghi sau lần sửa tài liệu cuối (commit nội dung không đổi) vẫn được thu thập.
+    await t.write({
+      '.sdlc/stages/S7/releases/REL-0.1.0.yaml':
+        'code: REL-0.1.0\nbuild: b7\nfrCodes:\n  - FR-01\nstatus: planned\n',
+    });
+    const again = await collectForGate(t.repo, 7, registry, pack.collectors, TEST_AUTHOR, {
+      clock,
+    });
+    expect(again.ok).toBe(true);
+    const snap2 = await buildGateSnapshot(t.repo, 'HEAD', 7);
+    if (!snap2.ok) throw new Error(JSON.stringify(snap2.error));
+    expect(snap2.value.contentCommit).toBe(snap.value.contentCommit);
+    const rs2 = runGate(
+      snap2.value,
+      { gate: 7, currentPhase: 1, project, domain: {}, layers: pack.layers },
+      registry,
+    );
+    const chk01 = rs2.find((r) => r.check === 'CHK-S7-01');
+    expect(chk01?.violations.map((x) => x.message)).toEqual([
+      'NFR-09: chưa có kịch bản tải trong scenarios.yaml',
+    ]);
   });
 });

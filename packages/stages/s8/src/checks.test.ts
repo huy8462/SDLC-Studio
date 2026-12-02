@@ -229,5 +229,25 @@ describe('hàm thu thập s8-docs', () => {
       'REL-0.1.0: chưa có release notes ngôn ngữ en',
     ]);
     expect(byCode.get('CHK-S8-08')?.value).toBe('1');
+
+    // CR-016: REL tạo sau lần sửa tài liệu cuối vẫn được thu thập (trạng thái đọc ở đầu nhánh).
+    await t.write({
+      '.sdlc/stages/S7/releases/REL-0.2.0.yaml': release('REL-0.2.0', 'b2', ['FR-01']),
+    });
+    const again = await collectForGate(t.repo, 8, registry, pack.collectors, TEST_AUTHOR, {
+      clock: new FakeClock('2026-12-02T09:00:00Z'),
+    });
+    expect(again.ok).toBe(true);
+    const snap2 = await buildGateSnapshot(t.repo, 'HEAD', 8);
+    if (!snap2.ok) throw new Error(JSON.stringify(snap2.error));
+    expect(snap2.value.contentCommit).toBe(snap.value.contentCommit);
+    const rs2 = runGate(
+      snap2.value,
+      { gate: 8, currentPhase: 1, project, domain: {}, layers: pack.layers },
+      registry,
+    );
+    expect(rs2.find((r) => r.check === 'CHK-S8-06')?.violations.map((x) => x.message)).toContain(
+      'REL-0.2.0: chưa có release notes ngôn ngữ vi',
+    );
   });
 });
