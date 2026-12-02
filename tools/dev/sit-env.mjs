@@ -22,6 +22,7 @@ import { parse, stringify } from 'yaml';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const CLI = join(ROOT, 'packages', 'cli', 'bin', 'sdlc.js');
 const ENVIRONMENTS = '.sdlc/project/environments.yaml';
+const START_TIMEOUT_MS = 180_000;
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`);
@@ -81,7 +82,12 @@ async function main() {
   process.on('SIGTERM', stop);
   const url = await new Promise((ok, fail) => {
     let out = '';
-    const timer = setTimeout(() => fail(new Error(`sdlc serve không khởi động: ${out}`)), 30_000);
+    // Lần chạy đầu với thư mục dữ liệu mới trên Windows có thể quá 30 giây (test Windows Pha 3: cổng mở
+    // sau khoảng 70 giây khi máy bận); hết giờ thì dừng cả tiến trình con.
+    const timer = setTimeout(() => {
+      proc.kill();
+      fail(new Error(`sdlc serve không khởi động sau ${START_TIMEOUT_MS / 1000} giây: ${out}`));
+    }, START_TIMEOUT_MS);
     const onData = (b) => {
       out += b.toString('utf8');
       const m = /http:\/\/127\.0\.0\.1:\d+/.exec(out);
