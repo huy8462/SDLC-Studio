@@ -16,6 +16,7 @@ sourceHashes:
   "5": 9a4acfa746918f40a43683aed17362168b9fca2de7765d34bc2edab05468685d
   "6": 6ecfae303b63b7123378f8ba99029441feaf416da345f660123c5466b0a2a59e
   "7": 1e87ada3776f92824d43474a99e02facbc9399d99c71977dc9e25acb555ef523
+  "8": 8b3c70e3083a453e873a99b9f9ebff4d51c3f20e367904360ecaeca11eff87bf
 ---
 # SDLC Studio UAT scripts, Phase 3
 
@@ -234,3 +235,13 @@ Performed by: a person holding the Business unit role, on the build that passed 
 | 1 | Open the project's time and cost report | Has totals by stage and agent type: time, usage, cost | FR-AIC-07, FR-AIC-09 |
 | 2 | For an API connection run using 120,000 input tokens and 30,000 output tokens, unit prices 3.00 and 15.00 | The run cost is 0.81 | FR-AIC-08 |
 | 3 | For a run using a model without a unit price | The cost is left empty; the run records "no unit price" | FR-AIC-08 |
+
+## 8. Core: evaluation suite
+
+### UC-8.1 Run the evaluation suite
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | View the suite | Each sample project has inputs, an answer key, a list of seeded errors, and contains only sample data | FR-EVL-01, FR-EVL-04 |
+| 2 | Run the suite | Shows the rate of seeded errors detected, the change request impact rate and the number of extra rows by stage | FR-EVL-02 |
+| 3 | Compare two runs | Sees the skill version, model and rates of each run side by side | FR-EVL-03 |
