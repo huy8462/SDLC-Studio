@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-121
 batch: P3
-description: 'Giai đoạn 5: bảng phủ thiết kế, duyệt kế hoạch, sửa, gộp, tách TSK, tiến độ. Mục 5.1, 5.9 của DDD-05; `tools/plan/gen.py` là đáp án so sánh'
+description: "Giai đoạn 5: bảng phủ thiết kế, duyệt kế hoạch, sửa, gộp, tách TSK, tiến độ. Mục 5.1, 5.9 của DDD-05; `tools/plan/gen.py` là đáp án so sánh"
 layer: backend
 milestone: M3.2. Bộ chạy công cụ và kế hoạch triển khai trên sản phẩm
 cmp: CMP-25
@@ -19,7 +19,7 @@ dependsOn:
 - TSK-119
 steps:
 - order: 1
-  action: '`planCoverage` theo BR-S5-26 dùng chỉ mục của CMP-03, `entities.yaml`, `openapi.yaml`; cảnh báo cỡ TSK theo BR-S5-27'
+  action: "`planCoverage` theo BR-S5-26 dùng chỉ mục của CMP-03, `entities.yaml`, `openapi.yaml`; cảnh báo cỡ TSK theo BR-S5-27"
   files:
   - packages/stages/s5/src/coverage.ts
   - packages/stages/s5/src/coverage.test.ts
@@ -29,7 +29,7 @@ steps:
   - BR-S5-27
   verify: Kết quả trên 4 đợt của SDLC-Studio bằng bảng phủ trong `docs/PLAN/PLAN-P*.md`
 - order: 2
-  action: '`approveWorkPlan` (hai nhóm kiểm tra, Kahn, một commit: người duyệt, trạng thái, TSK `new` sang `ready`, sinh lại `plans/<đợt>.md`); `saveWorkPlan`, `saveTasks` với gộp, tách, bỏ, cấp mã qua `allocateCode`'
+  action: "`approveWorkPlan` (hai nhóm kiểm tra, Kahn, một commit: người duyệt, trạng thái, TSK `new` sang `ready`, sinh lại `plans/<đợt>.md`); `saveWorkPlan`, `saveTasks` với gộp, tách, bỏ, cấp mã qua `allocateCode`"
   files:
   - packages/stages/s5/src/plan.ts
   - packages/stages/s5/src/plan.test.ts
@@ -39,15 +39,16 @@ steps:
   - BR-S5-08
   - BR-S5-22
   - BR-S5-25
-  verify: 'Ví dụ của SRS-05: phụ thuộc vòng thì ERR-S5-07; mục chưa phủ thì ERR-S5-08'
+  verify: "Ví dụ của SRS-05: phụ thuộc vòng thì ERR-S5-07; mục chưa phủ thì ERR-S5-08"
 - order: 3
-  action: '`planProgress` theo lớp và theo mốc; TSK Sẵn sàng còn chờ phụ thuộc; số TSK cần rà lại'
+  action: "`planProgress` theo lớp và theo mốc; TSK Sẵn sàng còn chờ phụ thuộc; số TSK cần rà lại"
   files:
   - packages/stages/s5/src/progress.ts
   - packages/stages/s5/src/progress.test.ts
   brCodes: []
   verify: Test với kế hoạch mẫu 6 TSK, 3 lớp, 2 mốc
-doneCriteria: '`planCoverage` trên kế hoạch P0 đến P3 cho cùng số mục, cùng tỷ lệ phủ như `tools/plan/gen.py`; duyệt kế hoạch thiếu TSK cho một FR trả ERR-S5-07, còn mục chưa phủ trả ERR-S5-08; gộp, tách TSK giữ quy tắc không cấp lại mã; `planProgress` đếm đúng theo lớp và mốc. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+doneCriteria: "`planCoverage` trên kế hoạch P0 đến P3 cho cùng số mục, cùng tỷ lệ phủ như `tools/plan/gen.py`; duyệt kế hoạch thiếu TSK cho một FR trả ERR-S5-07, còn mục chưa phủ trả ERR-S5-08; gộp, tách TSK giữ quy tắc không cấp lại mã; `planProgress` đếm đúng theo lớp và mốc. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39

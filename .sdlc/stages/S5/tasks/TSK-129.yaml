@@ -45,9 +45,7 @@ steps:
   brCodes: []
   verify: "Repo thử có 2 TSK đã nhận: mỗi FR có đúng tệp và test"
 doneCriteria: "Nhận khi mọi loại Chặn `pass` trên đúng commit đầu nhánh, gộp bằng `git.mergeTask` với thông điệp `<TSK>: merge` và dòng `Refs` gom lại; xung đột thì hủy gộp và ERR-S5-04; trả lại không lý do là ERR-S5-03; `getCodeTrace` liệt kê TSK, tệp, test của mỗi FR từ lịch sử git. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
-needsReview: true
-reviewCauses:
-- "TaskReview: đổi sau commit cơ sở"
-- "TaskFlag: đổi sau commit cơ sở"
-status: ready
+needsReview: false
+status: accepted
 returnCount: 0
+mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39

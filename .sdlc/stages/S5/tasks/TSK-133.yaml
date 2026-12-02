@@ -30,8 +30,7 @@ steps:
   brCodes: []
   verify: Tệp sai lược đồ báo ERR-TRC-01
 doneCriteria: "`http.callSut` chỉ gọi địa chỉ gốc của môi trường đã chọn, thời gian chờ 30 giây, không gọi lại, lấy thông tin xác thực từ kho bí mật theo `secretRef` lúc gọi và che tiêu đề xác thực trong bằng chứng; đọc `environments.yaml` đúng lược đồ `Environment` của DDD-07. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
-needsReview: true
-reviewCauses:
-- "API-10: đổi sau commit cơ sở"
-status: ready
+needsReview: false
+status: accepted
 returnCount: 0
+mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39

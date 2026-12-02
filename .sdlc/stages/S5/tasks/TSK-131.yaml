@@ -42,12 +42,7 @@ steps:
   brCodes: []
   verify: Test hợp đồng và test quyền đạt
 doneCriteria: 7 điểm cuối đúng `openapi.yaml`; giao và chạy kiểm tra là việc nền trả `runId`; quyền nhận, trả lại theo vai trò ký Lập trình viên hoặc Trưởng nhóm kỹ thuật của cổng 5. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
-needsReview: true
-reviewCauses:
-- "getTask: đổi sau commit cơ sở"
-- "editContextPack: đổi sau commit cơ sở"
-- "assignTask: đổi sau commit cơ sở"
-- "runTaskChecks: đổi sau commit cơ sở"
-- "acceptTask: đổi sau commit cơ sở"
-status: ready
+needsReview: false
+status: accepted
 returnCount: 0
+mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39

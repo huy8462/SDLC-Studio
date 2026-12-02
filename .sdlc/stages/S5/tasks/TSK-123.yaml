@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-123
 batch: P3
 description: Tác tử lập kế hoạch (skill work-plan) và nạp kế hoạch P0 đến P3 của SDLC-Studio
@@ -22,16 +22,17 @@ steps:
   brCodes:
   - BR-S5-08
   - BR-S5-25
-  verify: 'Test với bộ nối giả: `plan.json` sai lược đồ thì lần chạy lỗi và không tạo tệp'
+  verify: "Test với bộ nối giả: `plan.json` sai lược đồ thì lần chạy lỗi và không tạo tệp"
 - order: 2
-  action: 'Lệnh `sdlc plan import`: đặt `status = accepted`, `mergeCommit` cho TSK của P0, P1, P2 theo commit gộp của PR số 4, 5, 6 (đọc từ lịch sử git), sinh lại bản đọc; không đổi mã TSK'
+  action: "Lệnh `sdlc plan import`: đặt `status = accepted`, `mergeCommit` cho TSK của P0, P1, P2 theo commit gộp của PR số 4, 5, 6 (đọc từ lịch sử git), sinh lại bản đọc; không đổi mã TSK"
   files:
   - packages/cli/src/commands/plan.ts
   - packages/stages/s5/src/import.ts
   - packages/stages/s5/src/import.test.ts
   brCodes: []
-  verify: 'Chạy trên SDLC-Studio: 111 TSK Đã nhận, P3 Đã duyệt, `planCoverage` cả 4 đợt 100,0 %'
+  verify: "Chạy trên SDLC-Studio: 111 TSK Đã nhận, P3 Đã duyệt, `planCoverage` cả 4 đợt 100,0 %"
 doneCriteria: Skill `work-plan` không chứa tên mô hình; tác tử ghi `plan.json`, CMP-25 kiểm lược đồ và mã rồi tạo kế hoạch Chưa duyệt; `sdlc plan import` đưa P0 đến P2 về trạng thái Đã nhận theo commit gộp của PR số 4, 5, 6 và P3 giữ trạng thái đã duyệt; SCR-53 mở được cả 4 đợt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39

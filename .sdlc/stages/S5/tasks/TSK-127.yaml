@@ -59,8 +59,7 @@ steps:
   - BR-S5-21
   verify: "Test: commit thiếu `Refs` bị báo kèm mã commit"
 doneCriteria: Giao TSK kiểm đủ 5 điều kiện (ERR-S5-01, 02, 09, 05, ERR-AIC-01, 04); tạo `tsk/<mã>` và cây làm việc phụ; tác tử commit trên nhánh đó; commit sai quy ước hoặc chạm `docs/`, `.sdlc/` bị báo và TSK không sang Chờ nhận; nhiều TSK không phụ thuộc nhau chạy song song; lần giao lại đưa lý do trả lại vào đầu vào. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
-needsReview: true
-reviewCauses:
-- "API-08: đổi sau commit cơ sở"
-status: ready
+needsReview: false
+status: accepted
 returnCount: 0
+mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39

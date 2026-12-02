@@ -44,8 +44,7 @@ steps:
   brCodes: []
   verify: Thiếu Semgrep thì doctor báo tên công cụ và loại kiểm tra bị ảnh hưởng
 doneCriteria: "`tools.run` chạy lệnh dạng danh sách tham số, thay `{ref}`, `{report}`, có thời gian chờ và dừng cả cây tiến trình; đọc kết quả theo mã thoát, SARIF, JUnit, JSON có ánh xạ ra `ToolFinding`; trên Windows chạy được `npm`, `npx`, `tsc`, `vitest`, `eslint` cài bằng npm mà không mở shell với chuỗi lệnh ghép; `cwd` thoát khỏi repo bị từ chối. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
-needsReview: true
-reviewCauses:
-- "API-09: đổi sau commit cơ sở"
-status: ready
+needsReview: false
+status: accepted
 returnCount: 0
+mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
