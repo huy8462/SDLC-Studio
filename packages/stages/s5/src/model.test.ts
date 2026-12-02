@@ -29,7 +29,14 @@ describe('mô hình giai đoạn 5 (TSK-119; mục 3.2 của DDD-05)', () => {
   });
 
   it('BR-S5-25: lớp sai bị từ chối; bước thiếu cách kiểm tra, order không liên tục, tệp trong docs/ bị từ chối', () => {
-    const base = yamlOf('.sdlc/stages/S5/tasks/TSK-118.yaml') as unknown as Task;
+    // TSK-118 ở trạng thái của kế hoạch đã duyệt (Sẵn sàng, chưa có commit gộp): sau `sdlc plan import
+    // --accept P3=...` tệp trong repo có mergeCommit (test Windows Pha 3).
+    const stored = Object.fromEntries(
+      Object.entries(yamlOf('.sdlc/stages/S5/tasks/TSK-118.yaml')).filter(
+        ([k]) => k !== 'mergeCommit',
+      ),
+    );
+    const base = { ...stored, status: 'ready' } as unknown as Task;
     const f = 'tasks/TSK-118.yaml';
     expect(reason(validateTask({ ...base, layer: 'ui' }, f))).toMatch(/^\/layer /);
     const steps = base.steps ?? [];
