@@ -19,6 +19,7 @@ sourceHashes:
   "8": 8b3c70e3083a453e873a99b9f9ebff4d51c3f20e367904360ecaeca11eff87bf
   "9": 5c828e33876b6bcc23998aeaa30e06857a9b0be43ca296151c2988816c9ba8a7
   "10": 57fec3de11c990c0b577d997f94003978a2a211c91084d13010a520ecf15535b
+  "11": 408acd2176551eb213829cab73a6a6827f43dc0026fcf0cb7966c304c111daaf
 ---
 # SDLC Studio UAT scripts, Phase 3
 
@@ -331,3 +332,42 @@ Performed by: a person holding the Business unit role, on the build that passed 
 | 1 | View the ambiguous word scan results | Each ambiguous word in a requirement statement has a location and a rewrite suggestion | FR-S2-13 |
 | 2 | View the example 39 divided by 41 times 100, truncated to 1 digit, declared 95.1 | The recomputed result is 95.1, reported as a match | FR-S2-06 |
 | 3 | Change the declared result to 95.2 | Reported as a mismatch | FR-S2-06 |
+
+## 11. Stage 3: TSD and DDD
+
+### UC-13.1 Enter technical constraints
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | The Architect enters one mandatory technology, one prohibited technology, one existing infrastructure item | The three constraints are saved in three groups | FR-S3-01 |
+| 2 | Enter the same technology in both the mandatory group and the prohibited group | The system reports conflicting constraints | FR-S3-01 |
+
+### UC-13.2 Compare and choose an architecture option
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Request option proposals | There are 2 to 3 options, compared against each non-functional requirement with the level of fulfilment and the reason | FR-S3-02 |
+| 2 | Choose an option and enter a reason | A new architecture decision exists in the Chosen state with the full context, rejected options, consequences | FR-S3-03 |
+| 3 | For a project with existing source code, propose options | The TSD has a current-state architecture section before the options part | FR-S3-12 |
+| 4 | Choose an option when only one option exists | The system reports that at least 2 options are required | FR-S3-02 |
+
+### UC-13.3 Author the TSD and assign requirements to components
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Author the TSD | Has 3-level diagrams, a component table, a technology table with version, license, reason, related decision, a threat model | FR-S3-04, FR-S3-05, FR-S3-11 |
+| 2 | View the requirement-to-component assignment table | Sees the number of unassigned requirements and the number of components without requirements | FR-S3-06 |
+
+### UC-13.4 Author the DDD and reconcile the API with the SRS
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Author the DDD | Has the data model, detailed integration specification, a sequence diagram for each use case and state diagrams | FR-S3-07, FR-S3-08, FR-S3-10 |
+| 2 | Stop after 2 components, then continue authoring | Authoring continues from component 3 | FR-S3-14 |
+| 3 | View the reconciliation result when a field has a different type from the SRS | There is one difference naming the field, its value in the SRS and in the DDD | FR-S3-09 |
+
+### UC-13.5 Create a CR on the SRS from stage 3
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | From a difference, click create change request on the SRS | The form is prefilled with the related integration code | FR-S3-13 |
