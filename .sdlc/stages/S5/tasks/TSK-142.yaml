@@ -26,4 +26,5 @@ doneCriteria: Bảng DEF trên SCR-62 có cột Tiêu đề ngay sau cột Mã n
 needsReview: false
 status: accepted
 returnCount: 0
-mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
+branch: tsk/TSK-142
+mergeCommit: 42d483902e2cba118e697c2912b10a5f1daca2de
