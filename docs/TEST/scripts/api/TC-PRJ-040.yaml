@@ -1,0 +1,46 @@
+tc: TC-PRJ-040
+steps:
+  # Bước 1: đọc cấu hình đang lưu của DA-MAU (SCR-05)
+  - method: GET
+    path: /api/v1/projects/DA-MAU
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: $.code, equals: DA-MAU}
+  # Bước 2: gọi lưu trực tiếp với mã dự án khác: bị từ chối
+  - method: PATCH
+    path: /api/v1/projects/DA-MAU
+    headers: {Accept: application/json, Content-Type: application/json}
+    body: {code: DA-MAU-SUA}
+    expect:
+      status: 400
+      body:
+        - {path: $.code, exists: true}
+  # Bước 2: gọi lưu trực tiếp với đường dẫn repo khác: bị từ chối
+  - method: PATCH
+    path: /api/v1/projects/DA-MAU
+    headers: {Accept: application/json, Content-Type: application/json}
+    body: {repoPath: repo-khac}
+    expect:
+      status: 400
+      body:
+        - {path: $.code, exists: true}
+  # Bước 2: gọi lưu trực tiếp với gói miền khác: bị từ chối
+  - method: PATCH
+    path: /api/v1/projects/DA-MAU
+    headers: {Accept: application/json, Content-Type: application/json}
+    body: {domainPack: goi-khac}
+    expect:
+      status: 400
+      body:
+        - {path: $.code, exists: true}
+  # Kết quả mong đợi: giá trị lưu không đổi
+  - method: GET
+    path: /api/v1/projects/DA-MAU
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: $.code, equals: DA-MAU}
+        - {path: $.domainPack, exists: true}
