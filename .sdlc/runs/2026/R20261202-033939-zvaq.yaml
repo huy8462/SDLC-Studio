@@ -1,0 +1,10 @@
+runId: R20261202-033939-zvaq
+stage: 6
+agentType: translate
+model: claude-opus-5-5
+connectionMode: subscription
+startedBy: huy
+startedAt: 2026-12-02T03:39:42Z
+outcome: running
+target: TEST-TC-DOC@en
+units: []
