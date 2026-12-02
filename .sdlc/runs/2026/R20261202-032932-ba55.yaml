@@ -1,0 +1,10 @@
+runId: R20261202-032932-ba55
+stage: 6
+agentType: translate
+model: claude-opus-5-5
+connectionMode: subscription
+startedBy: huy
+startedAt: 2026-12-02T03:29:36Z
+outcome: running
+target: TEST-KH@en
+units: []
