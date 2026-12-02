@@ -1,0 +1,22 @@
+tc: TC-CHG-027
+steps:
+  # Bước 1: mở SCR-15, không lọc: 8 dòng
+  - method: GET
+    path: /api/v1/projects/DA-MAU/crs
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: '$[7].code', exists: true}
+        - {path: '$[8]', exists: false}
+  # Bước 2: lọc theo Đã đóng: đúng 3 dòng, mọi dòng ở Đã đóng
+  - method: GET
+    path: /api/v1/projects/DA-MAU/crs?status=closed
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: '$[0].status', equals: closed}
+        - {path: '$[1].status', equals: closed}
+        - {path: '$[2].status', equals: closed}
+        - {path: '$[3]', exists: false}
