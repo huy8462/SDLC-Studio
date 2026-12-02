@@ -15,6 +15,7 @@ sourceHashes:
   "4": a3f822036dee5fee84bc650387778c1a946a5af447fd945bf32663ac60964f91
   "5": 9a4acfa746918f40a43683aed17362168b9fca2de7765d34bc2edab05468685d
   "6": 6ecfae303b63b7123378f8ba99029441feaf416da345f660123c5466b0a2a59e
+  "7": 1e87ada3776f92824d43474a99e02facbc9399d99c71977dc9e25acb555ef523
 ---
 # SDLC Studio UAT scripts, Phase 3
 
@@ -199,3 +200,37 @@ Performed by: a person holding the Business unit role, on the build that passed 
 | 1 | Edit and re-sign the impacted document | The change log has a new row recording the change request code | FR-CHG-07 |
 | 2 | Re-sign every reopened gate | The change request moves to Closed | FR-CHG-08 |
 | 3 | Filter the change request list by the Closed state | Only closed requests remain | FR-CHG-09 |
+
+## 7. Core: Claude connection and agents
+
+### UC-7.1 Configure the Claude connection
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | The Administrator chooses API key, enters a test key, chooses a model, clicks check | Reports a successful connection; the screen shows only the last 4 characters of the key | FR-AIC-01, FR-AIC-02, FR-AIC-03 |
+| 2 | Switch to the subscription account and click check | Sees whether Claude Code is logged in; the system does not ask for login credentials | FR-AIC-01, FR-AIC-03 |
+| 3 | Choose a separate model for the stage 1 review agent | The next review uses the chosen model | FR-AIC-04 |
+| 4 | Enter a wrong key and click check | Reports that authentication with Claude failed | FR-AIC-02 |
+
+### UC-7.2 Run an agent
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Run the stage 1 authoring agent | The run uses the stage's skill and the required documents, and calls only the configured model | FR-AIC-05, FR-AIC-10 |
+| 2 | While the agent is running, run another authoring agent on the same stage | The system reports that an agent is already running in this stage | FR-AIC-05 |
+| 3 | View the model call log | Each call has the time, model, stage, run; no document content | FR-AIC-10 |
+
+### UC-7.3 Monitor and stop an agent
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Monitor the running agent | Sees the current step, files written, elapsed time | FR-AIC-06 |
+| 2 | Stop the agent | The run has a stopped result; no partial files remain in the document folder | FR-AIC-06 |
+
+### UC-7.4 View the time and cost report
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Open the project's time and cost report | Has totals by stage and agent type: time, usage, cost | FR-AIC-07, FR-AIC-09 |
+| 2 | For an API connection run using 120,000 input tokens and 30,000 output tokens, unit prices 3.00 and 15.00 | The run cost is 0.81 | FR-AIC-08 |
+| 3 | For a run using a model without a unit price | The cost is left empty; the run records "no unit price" | FR-AIC-08 |
