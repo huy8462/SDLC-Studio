@@ -5,7 +5,8 @@
 // khớp), trừ các điểm điều khiển `/__sit/*` dành cho bước chuẩn bị của kịch bản:
 //
 //   POST /__sit/reset  {state: "S0".."S6" | điểm có tên, as?: "A".."F", fixture?: string | string[], claude?: kịch bản,
-//                       khac?: "none", connection?: "none", moi?: mã dự án mới}
+//                       khac?: "none", connection?: "none", moi?: mã dự án mới,
+//                       noUser?: true (chưa có người dùng cục bộ)}
 //        Đưa DA-MAU về trạng thái chuẩn (sit-seed-states.yaml), phân vai người dùng cục bộ như người dùng
 //        mẫu `as`, áp bộ dữ liệu `fixture` (sit-fixtures.mjs), đặt kịch bản của bộ giả lập Claude.
 //   POST /__sit/down   Hệ thống "dừng": cổng trung gian cắt mọi kết nối tới khi gọi /__sit/up.
@@ -14,6 +15,7 @@
 //   GET  /__sit/state  Trạng thái hiện tại và thư mục dữ liệu.
 //   POST /__sit/commit {path, append?, replace?: [cũ, mới], message?}   Sửa tệp trong repo DA-MAU bằng git
 //        (người dùng sửa ngoài hệ thống), trả {commit}.
+//   POST /__sit/inspect {repo?, files?}   Số commit, commit đầu, tệp có hay không, cây làm việc sạch.
 //   POST /__sit/cli {args}   Chạy lệnh `sdlc <args>` trong repo DA-MAU (API-04, API-05), trả {code, stdout, stderr}.
 //
 // Kịch bản giao diện chỉ được nhập `@playwright/test`, kịch bản API chỉ gọi được địa chỉ môi trường, nên
@@ -307,12 +309,32 @@ export class SitStates {
   }
 
   /** Kết nối Claude của bản cài đặt: như lúc dựng, hoặc chưa cấu hình (`connection: "none"`). */
-  resetConnection(connection) {
+  resetConnection(connection, noUser) {
     const file = this.configPath();
     const cfg = parse(readFileSync(file, 'utf8'));
     if (connection === 'none') delete cfg.connection;
     else cfg.connection = this.connection;
+    // `noUser: true`: bản cài đặt chưa thiết lập lần đầu (không có người dùng cục bộ, ERR-PRJ-05).
+    if (this.localUser === undefined) this.localUser = cfg.localUser;
+    if (noUser) delete cfg.localUser;
+    else if (this.localUser !== undefined) cfg.localUser = this.localUser;
     writeFileSync(file, stringify(cfg));
+  }
+
+  /** Số commit, commit đầu, tệp có hay không trong repo `repo` (mặc định repo-da-mau, hoặc repo-moi-n). */
+  inspect({ repo, files = [] } = {}) {
+    const dir = repo ? join(this.dir, repo) : this.repo;
+    const head = (() => {
+      try {
+        return git(dir, ['rev-parse', 'HEAD']);
+      } catch {
+        return null;
+      }
+    })();
+    const commits = head ? Number(git(dir, ['rev-list', '--count', 'HEAD'])) : 0;
+    const exists = Object.fromEntries(files.map((f) => [f, existsSync(join(dir, f))]));
+    const status = git(dir, ['status', '--porcelain']);
+    return { dir, head, commits, exists, clean: status === '' };
   }
 
   /**
@@ -340,13 +362,13 @@ export class SitStates {
     }
   }
 
-  async reset({ state = 'S6', as, fixture, claude, khac, connection, moi }) {
+  async reset({ state = 'S6', as, fixture, claude, khac, connection, moi, noUser }) {
     const point = SAMPLE_POINTS[state] ? state : undefined;
     const n = point ? 9 : Number(String(state).replace(/^S/, ''));
     if (!point && !(n >= 0 && n <= 6)) throw new Error(`Trạng thái không hợp lệ: ${state}`);
     this.resetKhac(khac);
     await this.resetExtras(moi);
-    this.resetConnection(connection);
+    this.resetConnection(connection, noUser);
     this.mock?.reset();
     writeClock(this.simDir, undefined);
     rmSync(this.repo, { recursive: true, force: true, maxRetries: 5 });
@@ -380,6 +402,7 @@ export class SitStates {
       claude: claude ?? null,
       khac: khac ?? null,
       moi: moi ?? null,
+      noUser: noUser === true,
     };
     return this.current;
   }
@@ -660,6 +683,7 @@ async function main() {
       if (name === 'mock' && method === 'POST')
         return { overrides: mock.set(body.overrides ?? {}) };
       if (name === 'mock-log') return mock.log();
+      if (name === 'inspect' && method === 'POST') return states.inspect(body);
       if (name === 'switch-user' && method === 'POST') return states.switchUser(body);
       if (name === 'commit' && method === 'POST') return states.commitEdit(body);
       if (name === 'cli' && method === 'POST')
