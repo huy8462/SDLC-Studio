@@ -5,6 +5,15 @@ model: claude-opus-5-5
 connectionMode: subscription
 startedBy: huy
 startedAt: 2026-12-02T03:45:05Z
-outcome: running
+outcome: completed
 target: TEST-TC-PRJ@en
-units: []
+units:
+- name: bang-ghi-nhan-thay-doi
+  status: committed
+  commit: 164c8f0bbbee9dbdfe7b33a124649d8370db3767
+  files:
+  - docs/TEST/test-case-prj.en.md
+endedAt: 2026-12-02T03:47:09Z
+inputTokens: 394916
+outputTokens: 12541
+costNote: subscription
