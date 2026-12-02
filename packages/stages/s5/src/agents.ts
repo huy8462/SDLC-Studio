@@ -394,7 +394,7 @@ export async function planPrecondition(ctx: DefinitionContext): Promise<Result<v
   const view = await gateView(ctx.repo, ctx.project, undefined, ctx.commit);
   if (!view.ok) return view;
   const missing = [3, 4].filter((g) => !view.value.okOf(g));
-  if (missing.length > 0) return err('ERR-GAT-01', { gates: missing.join(', ') });
+  if (missing.length > 0) return err('ERR-GAT-01', { gate: 5, missingGates: missing.join(', ') });
   const data = await readS5Data(ctx.repo, ctx.commit);
   if (!data.ok) return data;
   const plan = data.value.plans.get(batch);

@@ -12,6 +12,9 @@
 //   POST /__sit/up
 //   POST /__sit/claude {scenario}   Đổi kịch bản của bộ giả lập Claude (claude-sim.mjs).
 //   GET  /__sit/state  Trạng thái hiện tại và thư mục dữ liệu.
+//   POST /__sit/commit {path, append?, replace?: [cũ, mới], message?}   Sửa tệp trong repo DA-MAU bằng git
+//        (người dùng sửa ngoài hệ thống), trả {commit}.
+//   POST /__sit/cli {args}   Chạy lệnh `sdlc <args>` trong repo DA-MAU (API-04, API-05), trả {code, stdout, stderr}.
 //
 // Kịch bản giao diện chỉ được nhập `@playwright/test`, kịch bản API chỉ gọi được địa chỉ môi trường, nên
 // bước chuẩn bị đi qua chính địa chỉ môi trường. Điểm điều khiển chỉ có ở môi trường SIT cục bộ này,
@@ -93,20 +96,44 @@ export function installSimulator(binDir, simDir) {
   }
 }
 
+/** Biến môi trường của tiến trình hệ thống được kiểm thử (máy chủ và lệnh `sdlc`). */
+function sutEnv(home, binDir, simDir, mockPort) {
+  return {
+    ...process.env,
+    SDLC_HOME: home,
+    ANTHROPIC_API_KEY: '',
+    PATH: `${binDir}${delimiter}${process.env.PATH ?? ''}`,
+    SDLC_SIM_DIR: simDir,
+    SDLC_SIM_MOCK_PORT: String(mockPort),
+    NODE_OPTIONS:
+      `${process.env.NODE_OPTIONS ?? ''} --import ${pathToFileURL(PRELOAD).href}`.trim(),
+  };
+}
+
+/**
+ * Lệnh `sdlc` (API-04, API-05) chạy trong repo DA-MAU với cùng bản cài đặt của hệ thống được kiểm thử:
+ * kịch bản giao diện chỉ gọi được địa chỉ môi trường nên gọi qua `/__sit/cli`.
+ */
+export function runCli(env, cwd, args) {
+  return new Promise((ok) => {
+    const proc = spawn(process.execPath, [CLI, ...args], {
+      cwd,
+      env,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    let stdout = '';
+    let stderr = '';
+    proc.stdout.on('data', (b) => (stdout += b.toString('utf8')));
+    proc.stderr.on('data', (b) => (stderr += b.toString('utf8')));
+    proc.on('close', (code) => ok({ code, stdout, stderr }));
+  });
+}
+
 /** Khởi động `sdlc serve` với bộ giả lập trong PATH. Trả `{ url, token, proc, home }`. */
 async function startSut(port, binDir, simDir, mockPort) {
   const home = mkdtempSync(join(tmpdir(), 'sdlc-sit-'));
   const proc = spawn(process.execPath, [CLI, 'serve', '--no-open', '--port', String(port)], {
-    env: {
-      ...process.env,
-      SDLC_HOME: home,
-      ANTHROPIC_API_KEY: '',
-      PATH: `${binDir}${delimiter}${process.env.PATH ?? ''}`,
-      SDLC_SIM_DIR: simDir,
-      SDLC_SIM_MOCK_PORT: String(mockPort),
-      NODE_OPTIONS:
-        `${process.env.NODE_OPTIONS ?? ''} --import ${pathToFileURL(PRELOAD).href}`.trim(),
-    },
+    env: sutEnv(home, binDir, simDir, mockPort),
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   const started = await new Promise((ok, fail) => {
@@ -390,6 +417,24 @@ export class SitStates {
     return { as: key ?? id, role: role ?? null };
   }
 
+  /**
+   * Người dùng sửa tệp trong repo DA-MAU bằng git, ngoài hệ thống (TC về tệp nguồn đổi sau khi nộp, sau
+   * khi ký): `append` thêm vào cuối tệp, `replace: [cũ, mới]` thay lần xuất hiện đầu; rồi commit.
+   */
+  commitEdit({ path: rel, append, replace, message }) {
+    const file = join(this.repo, rel);
+    let text = readFileSync(file, 'utf8');
+    if (replace) {
+      if (!text.includes(replace[0])) throw new Error(`Không thấy "${replace[0]}" trong ${rel}`);
+      text = text.replace(replace[0], replace[1]);
+    }
+    if (append) text = `${text.replace(/\n*$/, '\n')}${append}\n`;
+    writeFileSync(file, text);
+    git(this.repo, ['add', rel]);
+    git(this.repo, ['commit', '-q', '-m', message ?? `Sửa ${rel} ngoài hệ thống`]);
+    return { commit: git(this.repo, ['rev-parse', 'HEAD']) };
+  }
+
   /** Người dùng cục bộ mang quyền và vai trò ký của người dùng mẫu `key`. */
   actAs(key) {
     const u = SAMPLE_USERS.find((x) => x.key === key);
@@ -616,6 +661,9 @@ async function main() {
         return { overrides: mock.set(body.overrides ?? {}) };
       if (name === 'mock-log') return mock.log();
       if (name === 'switch-user' && method === 'POST') return states.switchUser(body);
+      if (name === 'commit' && method === 'POST') return states.commitEdit(body);
+      if (name === 'cli' && method === 'POST')
+        return runCli(sutEnv(sut.home, binDir, simDir, mockPort), states.repo, body.args ?? []);
       if (name === 'state')
         return { ...states.current, dir: states.dir, home: sut.home, users: states.users };
       return undefined;

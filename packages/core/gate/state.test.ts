@@ -42,6 +42,20 @@ describe('đủ chữ ký và hiệu lực hồ sơ ký (TSK-043; BR-COR-26, BR-
     const atC1 = inputs({ submissions: subs.slice(0, 1), signoffs: first }, C1);
     expect(signoffValidity(atC1, nth(first, 0))).toBe('valid');
     expect(signoffValidity({ ...atC1, contentCommit: C2 }, nth(first, 0))).toBe('invalid');
+    // Sửa theo CR Đã duyệt mở lại cổng: hồ sơ giữ hiệu lực (FR-GAT-16, câu cuối).
+    const underCr = {
+      ...atC1,
+      contentCommit: C2,
+      activeCrs: [
+        {
+          code: 'CR-01',
+          approvedAt: '2099-01-01T00:00:00Z',
+          reopenedGates: [atC1.gate],
+          impactDocs: [],
+        },
+      ],
+    };
+    expect(signoffValidity(underCr, nth(first, 0))).toBe('valid');
     const second = ROLES.map((r) => signoff(2, C2, r));
     const atC2 = inputs({ submissions: subs, signoffs: [...first, ...second] }, C2);
     expect(signoffValidity(atC2, nth(first, 0))).toBe('superseded');

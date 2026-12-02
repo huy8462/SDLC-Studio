@@ -812,6 +812,8 @@
     "sub": "Each sign-off record is tied to a commit. The record becomes void when the source file changes after signing.",
     "gate": "Gate",
     "validity": "Validity",
+    "version": "Document version",
+    "versionHint": "Version, e.g. 0.3",
     "all": "All",
     "emptyTitle": "The gate has no sign-off record yet",
     "emptyBody": "Sign-off records appear here after a person holding a signing role approves a submission.",

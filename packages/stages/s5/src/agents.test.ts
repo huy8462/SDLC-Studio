@@ -390,7 +390,10 @@ describe('tác tử plan với bộ nối Claude giả (TSK-123)', () => {
     expect(code(await pre(ctx(PROJECT, 'P1')))).toBe('ok');
     const strict = { ...PROJECT, gates: defaultGates() };
     const r = await pre(ctx(strict, 'P1'));
-    expect(r.ok ? {} : r.error).toEqual({ code: 'ERR-GAT-01', params: { gates: '3, 4' } });
+    expect(r.ok ? {} : r.error).toEqual({
+      code: 'ERR-GAT-01',
+      params: { gate: 5, missingGates: '3, 4' },
+    });
     expect(planInputsOf).toBeTypeOf('function');
   });
 });

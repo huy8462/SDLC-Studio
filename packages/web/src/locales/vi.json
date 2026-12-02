@@ -812,6 +812,8 @@
     "sub": "Mỗi hồ sơ ký gắn với một mã commit. Hồ sơ mất hiệu lực khi tệp nguồn đổi sau khi ký.",
     "gate": "Cổng",
     "validity": "Hiệu lực",
+    "version": "Phiên bản tài liệu",
+    "versionHint": "Phiên bản, ví dụ 0.3",
     "all": "Tất cả",
     "emptyTitle": "Cổng chưa có hồ sơ ký",
     "emptyBody": "Hồ sơ ký xuất hiện ở đây sau khi người giữ vai trò ký duyệt một lần nộp.",

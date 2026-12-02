@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 import { parseYamlValue } from '../kernel/index.js';
-import { GATE_FIELDS } from './model.js';
+import { COMPUTED_FIELDS, GATE_FIELDS } from './model.js';
 import {
   CHECK_RESULT_SCHEMA,
   FLAG_SCHEMA,
@@ -44,7 +44,10 @@ describe('hồ sơ cổng khớp openapi.yaml (TSK-041)', () => {
     const theirs = schemas.components.schemas[name];
     expect(theirs, name).toBeDefined();
     if (!theirs) return;
-    expect(Object.keys(ours.properties)).toEqual(Object.keys(theirs.properties));
+    const computed = COMPUTED_FIELDS[name] ?? [];
+    expect(Object.keys(ours.properties)).toEqual(
+      Object.keys(theirs.properties).filter((k) => !computed.includes(k)),
+    );
     expect([...(ours.required ?? [])].sort()).toEqual([...(theirs.required ?? [])].sort());
   });
 

@@ -29,7 +29,7 @@ import path from 'node:path';
 
 import { runUiScript, type UiScriptOptions, type UiScriptRun } from '@sdlc-studio/core/browser';
 import { commit, headCommit, listFiles, readBlobs, type CommitFile } from '@sdlc-studio/core/git';
-import { gateView, stageOpen } from '@sdlc-studio/core/gate';
+import { gateView, missingPrerequisites, stageOpen } from '@sdlc-studio/core/gate';
 import { callSut, credentialHeaders } from '@sdlc-studio/core/http';
 import type { SecretStore } from '@sdlc-studio/core/install';
 import { err, ok, timestamp, type Result } from '@sdlc-studio/core/kernel';
@@ -95,7 +95,10 @@ export async function executionOpen(
   if (!view.ok) return view;
   return stageOpen(6, 'execution', view.value.okOf)
     ? ok(undefined)
-    : err('ERR-GAT-01', { gate: 6 });
+    : err('ERR-GAT-01', {
+        gate: 6,
+        missingGates: missingPrerequisites(6, 'execution', view.value.okOf).join(', '),
+      });
 }
 
 /** Môi trường SIT dùng được để chạy (ERR-S6-01). */
