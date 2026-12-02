@@ -1,0 +1,25 @@
+tc: TC-PRJ-022
+steps:
+  # Bước 1: mở SCR-04 của DA-MAU (dữ liệu tổng quan của màn hình)
+  - method: GET
+    path: /api/v1/projects/DA-MAU/overview
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: $.project.code, equals: DA-MAU}
+        - {path: '$.gates[7].gate', equals: 8}
+        - {path: '$.gates[8]', exists: false}
+        - {path: '$.gates[0].status', equals: signed}
+        - {path: '$.gates[1].status', equals: drafting}
+        - {path: '$.gates[2].status', equals: not_open}
+        - {path: '$.gates[3].status', equals: not_open}
+        - {path: '$.gates[4].status', equals: not_open}
+        - {path: '$.gates[5].status', equals: not_open}
+        - {path: '$.gates[6].status', equals: not_open}
+        - {path: '$.gates[7].status', equals: not_open}
+        - {path: '$.coverage[0].upper', exists: true}
+        - {path: '$.coverage[0].lower', exists: true}
+        - {path: $.crNew, equals: 2}
+        - {path: $.crApproved, equals: 1}
+        - {path: $.crInProgress, equals: 1}
