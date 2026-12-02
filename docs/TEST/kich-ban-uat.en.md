@@ -14,6 +14,7 @@ sourceHashes:
   "3": ccdbc1f627df3a4c5aba0192e581474bda98e2860be08898e3d2527e6dee4384
   "4": a3f822036dee5fee84bc650387778c1a946a5af447fd945bf32663ac60964f91
   "5": 9a4acfa746918f40a43683aed17362168b9fca2de7765d34bc2edab05468685d
+  "6": 6ecfae303b63b7123378f8ba99029441feaf416da345f660123c5466b0a2a59e
 ---
 # SDLC Studio UAT scripts, Phase 3
 
@@ -171,3 +172,30 @@ Performed by: a person holding the Business unit role, on the build that passed 
 |---|---|---|---|
 | 1 | View the project's domain pack | Sees the templates, glossary, list of ambiguous words, additional checks of the banking pack | FR-PUB-08 |
 | 2 | Switch the interface to English, log out and log in again | The interface is still in English | FR-PUB-09 |
+
+## 6. Core: change requests
+
+### UC-6.1 Create a change request
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Create a change request on a signed business requirement | The change request is assigned a code and is in the New state | FR-CHG-01 |
+| 2 | View the impact list | Shows documents, sections, codes, gates in both the upper and lower layers, grouped by stage | FR-CHG-02 |
+| 3 | Add an impact row with a reason | The row is marked as manually edited, with the reason | FR-CHG-03 |
+| 4 | Submit a change request without choosing any code | The system reports that at least one valid code must be chosen | FR-CHG-01 |
+
+### UC-6.2 Approve a change request
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | The Signer of the source document approves the change request | Signed documents in the impact list move to Needs update; the gates containing them move to Reopened | FR-CHG-04, FR-CHG-05 |
+| 2 | Reject another change request without entering a reason | The system reports that a rejection reason is required | FR-CHG-04 |
+| 3 | Submit to a gate after the reopened gate | Refused; the content being authored is kept | FR-CHG-06 |
+
+### UC-6.3 Track and close a change request
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Edit and re-sign the impacted document | The change log has a new row recording the change request code | FR-CHG-07 |
+| 2 | Re-sign every reopened gate | The change request moves to Closed | FR-CHG-08 |
+| 3 | Filter the change request list by the Closed state | Only closed requests remain | FR-CHG-09 |
