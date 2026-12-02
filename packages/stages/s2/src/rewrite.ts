@@ -136,3 +136,61 @@ export function sectionsOutOfScope(
   }
   return out;
 }
+
+/**
+ * Văn bản giữ phần hợp lệ của một tệp đã đổi (DEF-P4-008; ERR-S2-03 "giữ phần hợp lệ"): mục cấp 2
+ * ngoài phạm vi (`sectionsOutOfScope`) lấy lại văn bản cũ, trừ mục con được phép lấy theo bản mới;
+ * mục cấp 2 mới ngoài phạm vi bị bỏ, mục cũ bị xóa ngoài phạm vi được đặt lại sau mục đứng trước nó;
+ * đầu tài liệu đổi thì lấy lại đầu cũ. Mục được phép giữ nguyên bản mới. Hàm thuần.
+ */
+export function keepInScope(base: ParsedText, next: ParsedText, allowed: ReadonlySet<string>): string {
+  const bl = base.text.split('\n');
+  const nl = next.text.split('\n');
+  const bad = new Set(sectionsOutOfScope(base, next, allowed));
+  if (bad.size === 0) return next.text;
+  const top = (ss: readonly Section[]) =>
+    ss.filter((s) => s.level === 2).sort((a, b) => a.lineStart - b.lineStart);
+  const linesOf = (lines: readonly string[], s: Section) => lines.slice(s.lineStart - 1, s.lineEnd);
+  const head = (lines: readonly string[], ss: readonly Section[]) => {
+    const first = top(ss)[0];
+    return lines.slice(0, first === undefined ? lines.length : first.lineStart - 1);
+  };
+  // Mục cấp 2 ngoài phạm vi: văn bản cũ, mục con được phép (ngoài cùng) lấy theo bản mới.
+  const restored = (b: Section): string[] => {
+    const subs = base.sections.filter(
+      (c) => c.id !== b.id && allowed.has(c.id) && inside(c, b),
+    );
+    const outer = subs.filter((c) => !subs.some((o) => o !== c && inside(c, o)));
+    const out: string[] = [];
+    for (let l = b.lineStart; l <= b.lineEnd; l += 1) {
+      const c = outer.find((x) => x.lineStart <= l && l <= x.lineEnd);
+      if (c === undefined) out.push(bl[l - 1] ?? '');
+      else if (l === c.lineStart) {
+        const n = next.sections.find((x) => x.id === c.id);
+        out.push(...(n ? linesOf(nl, n) : linesOf(bl, c)));
+      }
+    }
+    return out;
+  };
+  const blocks: { id: string; lines: string[] }[] = [];
+  for (const n of top(next.sections)) {
+    if (!bad.has(n.id)) {
+      blocks.push({ id: n.id, lines: linesOf(nl, n) });
+      continue;
+    }
+    const b = base.sections.find((s) => s.id === n.id);
+    if (b) blocks.push({ id: n.id, lines: restored(b) });
+  }
+  const bTop = top(base.sections);
+  bTop.forEach((b, i) => {
+    if (!bad.has(b.id) || blocks.some((x) => x.id === b.id)) return;
+    const prev = i === 0 ? undefined : bTop[i - 1]?.id;
+    const at = prev === undefined ? -1 : blocks.findIndex((x) => x.id === prev);
+    blocks.splice(at + 1, 0, { id: b.id, lines: restored(b) });
+  });
+  const pre = bad.has('(đầu tài liệu)') ? head(bl, base.sections) : head(nl, next.sections);
+  const lines = [...pre, ...blocks.flatMap((x) => x.lines)];
+  // Giữ dòng cuối như bản mới (mục cuối có thể không gồm dòng trống sau ký tự xuống dòng cuối).
+  const covered = top(next.sections).reduce((m, s) => Math.max(m, s.lineEnd), pre.length);
+  return [...lines, ...nl.slice(covered)].join('\n');
+}

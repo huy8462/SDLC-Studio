@@ -135,7 +135,12 @@ describe('phạm vi sửa một màn hình (mục 5.7 của DDD-04, ERR-S4-05)',
     const html = read(t, SCR01);
     const screens = read(t, S4_FILES.screens);
     const edit = (files: Readonly<Record<string, string>>) => writeIn(t.repo.root, files);
-    const check = async () => reason(await checkReviseUnit(t.repo.root, 'SCR-01'));
+    const check = async () => {
+      const r = await checkReviseUnit(t.repo.root, 'SCR-01');
+      // DEF-P4-008: phần ngoài phạm vi bị hoàn nguyên, trả cảnh báo ERR-S4-05 kèm phần bị loại.
+      return r.ok && r.value ? `${r.value.code}: ${r.value.detail ?? ''}` : reason(r);
+    };
+    const warned = (files: string) => `ERR-S4-05: scr: SCR-01; files: ${files}`;
 
     edit({ [SCR01]: html.replace('<h1>', '<h1 class="t">') });
     expect(await check()).toBe('ok');
@@ -157,16 +162,20 @@ describe('phạm vi sửa một màn hình (mục 5.7 của DDD-04, ERR-S4-05)',
       [SCR01]: html.replace('<h1>', '<h1 class="t">'),
       [S4_FILES.tokens]: TOKENS_JSON.replace('#13699b', '#000000'),
     });
-    expect(await check()).toBe(`ERR-S4-05: ${S4_FILES.tokens}`);
+    expect(await check()).toBe(warned(S4_FILES.tokens));
+    // Giữ phần sửa của SCR-01, tokens.json về như cũ.
+    expect(read(t, SCR01)).toBe(html.replace('<h1>', '<h1 class="t">'));
+    expect(read(t, S4_FILES.tokens)).toBe(TOKENS_JSON);
     reset(t);
     edit({ 'docs/UIUX/prototype/assets/tokens.css': ':root {}\n' });
-    expect(await check()).toBe('ERR-S4-05: docs/UIUX/prototype/assets/tokens.css');
+    expect(await check()).toBe(warned('docs/UIUX/prototype/assets/tokens.css'));
     reset(t);
     edit({ [SCR02]: read(t, SCR02).replace('<h1>', '<h1 class="t">') });
-    expect(await check()).toBe(`ERR-S4-05: ${SCR02}`);
+    expect(await check()).toBe(warned(SCR02));
     reset(t);
     edit({ [S4_FILES.screens]: screens.replace('fields: []', 'fields: ["Mới"]') });
-    expect(await check()).toBe(`ERR-S4-05: ${S4_FILES.screens} (dòng của SCR khác)`);
+    expect(await check()).toBe(warned(`${S4_FILES.screens} (dòng của SCR khác)`));
+    expect(read(t, S4_FILES.screens)).toBe(screens);
     reset(t);
     edit({ [S4_FILES.screens]: 'screens: [{scr: SCR-01}]\n' });
     expect(await check()).toMatch(/^ERR-TRC-01/);
@@ -228,7 +237,7 @@ describe('reviseScreen với bộ nối Claude giả (FR-S4-10)', () => {
     expect(prompt).not.toContain(`- ${SCR02}`);
   });
 
-  it('tác tử sửa tokens.json hoặc SCR khác: cả đơn vị bị loại với ERR-S4-05, không tệp nào đổi', async () => {
+  it('DEF-P4-008: tác tử sửa tokens.json hoặc SCR khác: phần đó bị loại (ERR-S4-05), phần sửa SCR-01 được commit', async () => {
     const f = await fixture(fixtureFiles());
     const before = await head(f.t);
     const html = read(f.t, SCR01);
@@ -241,29 +250,35 @@ describe('reviseScreen với bộ nối Claude giả (FR-S4-10)', () => {
     expect(tokens.units).toMatchObject([
       {
         name: 'SCR-01',
-        status: 'rejected',
-        files: [SCR01, S4_FILES.tokens],
-        rejectReason: 'ERR-S4-05',
+        status: 'committed',
+        files: [SCR01],
+        warning: 'ERR-S4-05',
+        warningDetail: `scr: SCR-01; files: ${S4_FILES.tokens}`,
       },
     ]);
+    expect(read(f.t, SCR01)).toBe(html.replace('<h1>', '<h1 class="t">'));
+    expect(read(f.t, S4_FILES.tokens)).toBe(TOKENS_JSON);
+    const mid = await head(f.t);
     const other = await run(f, (cwd) =>
       writeIn(cwd, {
         [SCR01]: html.replace('<h1>', '<h1 class="t">'),
         [SCR02]: read(f.t, SCR02).replace('<h1>', '<h1 class="t">'),
       }),
     );
+    // SCR-01 đã như bản sửa: chỉ còn phần ngoài phạm vi, bị loại cả đơn vị.
     expect(other.units).toMatchObject([{ status: 'rejected', rejectReason: 'ERR-S4-05' }]);
+    expect(before).not.toBe(mid);
     const changed = await gitText(f.t.repo.root, [
       'diff',
       '--name-only',
-      before,
+      mid,
       'HEAD',
       '--',
       'docs',
     ]);
     expect(changed.ok ? changed.value.trim() : 'lỗi').toBe('');
     expect(read(f.t, S4_FILES.tokens)).toBe(TOKENS_JSON);
-    expect(read(f.t, SCR01)).toBe(html);
+    expect(read(f.t, SCR02)).not.toContain('<h1 class="t">');
   });
 
   it('kiểm đầu vào: SCR sai dạng hoặc chỉ dẫn ngắn (SYS-02); bộ quy chuẩn chưa duyệt (ERR-S4-01); không quyền (ERR-PRJ-05)', async () => {

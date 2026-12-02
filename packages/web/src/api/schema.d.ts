@@ -1392,6 +1392,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{projectId}/s3/assignment/{fr}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Sửa gán một FR vào CMP (ghi đè trong quy tắc gán, sinh lại bảng gán của TSD; DEF-P4-043) */
+        put: operations["saveFrAssignment"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{projectId}/s3/data-model": {
         parameters: {
             query?: never;
@@ -1420,6 +1437,23 @@ export interface paths {
         put?: never;
         /** Đối chiếu đặc tả API chi tiết với SRS */
         post: operations["compareApiSpec"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{projectId}/s3/integrations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Hợp đồng tích hợp theo mã API của SRS và thao tác của từng hợp đồng (DEF-P4-044) */
+        get: operations["listIntegrationApis"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3144,6 +3178,10 @@ export interface components {
             rejectReason?: string;
             /** @description Chi tiết khi bị loại (tệp, lý do), để người dùng biết sửa ở đâu */
             rejectDetail?: string;
+            /** @description Mã ERR khi một phần thay đổi bị loại Ràng buộc: Có khi committed mà phần ngoài phạm vi đã bị loại (ERR-S2-03, ERR-S4-05) */
+            warning?: string;
+            /** @description Phần bị loại (mục, tệp) */
+            warningDetail?: string;
         };
         /** Sự kiện tiến độ */
         RunEvent: {
@@ -4094,11 +4132,8 @@ export interface components {
             resultMode: "exit_code" | "sarif" | "junit" | "json_map";
             /** @description Tệp báo cáo Ràng buộc: Bắt buộc khi resultMode khác exit_code và lệnh không có {report} (báo cáo ở thư mục tạm) */
             reportPath?: string;
-            /**
-             * @description Mức được coi là "cao" Ràng buộc: Mặc định error; bắt buộc với sast, secrets, dependencies
-             * @enum {string}
-             */
-            highLevel?: "note" | "warning" | "error";
+            /** @description Mức được coi là "cao" Ràng buộc: Tên mức trong thang của công cụ (info, low, medium, high, critical và tên đồng nghĩa) hoặc mức SARIF (note, warning, error); 1 đến 40 ký tự A-Z, a-z, 0-9, _, -; mặc định error; bắt buộc với sast, secrets, dependencies */
+            highLevel?: string;
             /** @description Vị trí mảng khác biệt Ràng buộc: Với json_map; khóa cách nhau bằng dấu chấm, trống thì gốc là mảng */
             jsonPath?: string;
             /** @description Tệp tóm tắt độ phủ Ràng buộc: Tương đối so với gốc repo; tệp json-summary của Istanbul (total.lines.pct) */
@@ -7938,6 +7973,50 @@ export interface operations {
             404: components["responses"]["NotFound"];
         };
     };
+    saveFrAssignment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: string;
+                fr: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    cmps: string[];
+                };
+            };
+        };
+        responses: {
+            /** @description Thành công */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        rows: Record<string, never>[];
+                        stats: components["schemas"]["AssignmentStats"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            /** @description Vi phạm quy tắc nghiệp vụ: ERR-DOC-03 */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     getDataModel: {
         parameters: {
             query?: never;
@@ -7984,6 +8063,48 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ApiDiff"][];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            /** @description Vi phạm quy tắc nghiệp vụ: ERR-S3-03 */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listIntegrationApis: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Thành công */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        contracts: {
+                            api: string;
+                            name: string;
+                            component: string;
+                            transport: string;
+                            operations: string[];
+                        }[];
+                    };
                 };
             };
             400: components["responses"]["BadRequest"];

@@ -240,9 +240,9 @@ describe('bảng phủ của kế hoạch P0 đến P4 của SDLC-Studio', () =>
         }),
       );
       expect(result).toEqual({
-        P0: '63 100',
+        P0: '64 100', // CR-016: getTraceReport (DEF-P4-012)
         P1: '133 100',
-        P2: '64 100',
+        P2: '66 100', // CR-016: listIntegrationApis (DEF-P4-044), saveFrAssignment (DEF-P4-043)
         P3: '68 100',
         P4: '74 100',
       });

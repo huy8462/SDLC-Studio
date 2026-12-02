@@ -325,7 +325,13 @@ async function execute(deps: AgentDeps, p: RunProject, x: Execution): Promise<Ag
       if (r.value === undefined) return;
       units.push(r.value.unit);
       handle.addUnit(r.value.unit);
-      if (r.value.unit.status === 'committed') handle.emit('unit_committed', name);
+      const u = r.value.unit;
+      // DEF-P4-008: đơn vị commit kèm phần ngoài phạm vi đã bị loại thì báo cả mã và phần bị loại.
+      if (u.status === 'committed')
+        handle.emit(
+          'unit_committed',
+          u.warning === undefined ? name : `${name}: ${u.warning} ${u.warningDetail ?? ''}`.trim(),
+        );
       else handle.emit('unit_rejected', `${name}: ${r.value.offending.join(', ')}`);
     });
   };

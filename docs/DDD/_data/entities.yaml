@@ -679,6 +679,14 @@ entities:
     type: list:string
     required: false
     description: Các CR Đã duyệt mà lần nộp này thực hiện
+  - name: returned
+    type: ReturnRecord
+    required: false
+    constraint: Chỉ có khi người ký đã trả lại; giá trị tính, không lưu trong tệp lần nộp
+    description: Bản ghi trả lại của lần nộp này (FR-GAT-08)
+    schema:
+      $ref: "#/components/schemas/ReturnRecord"
+      description: "Bản ghi trả lại của lần nộp này (FR-GAT-08) Ràng buộc: Chỉ có khi người ký đã trả lại; giá trị tính, không lưu trong tệp lần nộp"
 - name: SubmittedDoc
   title: Tài liệu trong lần nộp
   doc: DDD-00
@@ -1152,6 +1160,15 @@ entities:
     type: string
     required: false
     description: Chi tiết khi bị loại (tệp, lý do), để người dùng biết sửa ở đâu
+  - name: warning
+    type: string
+    required: false
+    constraint: Có khi committed mà phần ngoài phạm vi đã bị loại (ERR-S2-03, ERR-S4-05)
+    description: Mã ERR khi một phần thay đổi bị loại
+  - name: warningDetail
+    type: string
+    required: false
+    description: Phần bị loại (mục, tệp)
 - name: RunEvent
   title: Sự kiện tiến độ
   doc: DDD-00
@@ -2967,9 +2984,9 @@ entities:
     constraint: Bắt buộc khi resultMode khác exit_code và lệnh không có {report} (báo cáo ở thư mục tạm)
     description: Tệp báo cáo
   - name: highLevel
-    type: enum[note, warning, error]
+    type: string
     required: false
-    constraint: Mặc định error; bắt buộc với sast, secrets, dependencies
+    constraint: "Tên mức trong thang của công cụ (info, low, medium, high, critical và tên đồng nghĩa) hoặc mức SARIF (note, warning, error); 1 đến 40 ký tự A-Z, a-z, 0-9, _, -; mặc định error; bắt buộc với sast, secrets, dependencies"
     description: Mức được coi là "cao"
   - name: jsonPath
     type: string
@@ -3013,6 +3030,10 @@ entities:
     type: datetime
     required: false
     description: Kết thúc
+  - name: stoppedBy
+    type: string
+    required: false
+    description: "Mã lỗi khi đợt dừng giữa chừng (ERR-S6-07: môi trường mất kết nối)"
   - name: results
     type: list:TcResult
     required: true
@@ -3082,6 +3103,11 @@ entities:
     required: true
     constraint: "`^DEF-[0-9]{3,}$`"
     description: Mã
+  - name: title
+    type: string
+    required: false
+    constraint: 5 đến 150 ký tự (DEF ghi trước Pha 4 có thể thiếu)
+    description: Tiêu đề
   - name: tc
     type: code
     required: false

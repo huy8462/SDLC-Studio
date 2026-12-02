@@ -4,20 +4,22 @@
  * riêng của tác tử review cổng 2. Nội dung skill đọc từ `skills/<tên>/SKILL.md` của gói.
  */
 import { Buffer } from 'node:buffer';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import {
   REVIEW_DEFINITION,
   REVIEW_SKILL,
+  revertPaths,
   type AgentDefinition,
   type DefinitionContext,
+  type UnitWarning,
 } from '@sdlc-studio/core/agent';
 import { loadDocumentFiles, parseDocument } from '@sdlc-studio/core/docstore';
 import { git, listFiles, worktreeChanges } from '@sdlc-studio/core/git';
 import { err, ok, type Result } from '@sdlc-studio/core/kernel';
 
-import { parseRewriteTarget, rewriteScope, sectionsOutOfScope } from './rewrite.js';
+import { keepInScope, parseRewriteTarget, rewriteScope, sectionsOutOfScope } from './rewrite.js';
 import { isApproved, readS2Data, S2_DATA_DIR, S2_FILES } from './store.js';
 
 export const S2_SKILLS = ['brd-review', 'scope', 'compose', 'rewrite', 'review'] as const;
@@ -116,41 +118,60 @@ async function baseText(ctx: DefinitionContext, path: string): Promise<string> {
 /**
  * Kiểm phạm vi sửa của đơn vị trong cây phụ `dir` (BR-S2-22): tệp `.md` của SRS chỉ đổi trong các
  * mục được phép, mã của mục được chọn còn đủ; tệp dữ liệu chỉ được đổi `open-items.yaml`.
+ *
+ * DEF-P4-008 (ERR-S2-03 "giữ phần hợp lệ"): phần ngoài phạm vi bị hoàn nguyên ngay trong `dir` (mục
+ * cấp 2 lấy lại văn bản cũ, tệp khác lấy lại bản cũ hoặc xóa nếu mới) rồi trả cảnh báo ERR-S2-03 kèm
+ * danh sách phần bị loại; lõi commit phần còn lại, hoặc loại đơn vị khi không còn gì. Mất mã của mục
+ * được chọn thì cả đơn vị bị loại (lỗi ERR-S2-03).
  */
-export async function checkRewriteUnit(dir: string, ctx: DefinitionContext): Promise<Result<void>> {
+export async function checkRewriteUnit(
+  dir: string,
+  ctx: DefinitionContext,
+): Promise<Result<void | UnitWarning>> {
   const scope = await scopeOf(ctx);
   if (!scope.ok) return scope;
   const changes = await worktreeChanges(dir);
   if (!changes.ok) return changes;
-  const offending: string[] = [];
+  const dropped: string[] = [];
+  const revert: string[] = [];
+  const lost: string[] = [];
   for (const c of changes.value) {
     if (c.path === S2_FILES.openItems) continue;
     if (!c.path.endsWith('.md') || c.kind === 'deleted') {
-      offending.push(c.path);
+      dropped.push(c.path);
+      revert.push(c.path);
       continue;
     }
-    const text = readFileSync(join(dir, c.path), 'utf8');
+    let text = readFileSync(join(dir, c.path), 'utf8');
     const next = parseDocument(c.path, Buffer.from(text, 'utf8'));
     const before = await baseText(ctx, c.path);
     const base = parseDocument(c.path, Buffer.from(before, 'utf8'));
     // Tệp đọc không được thì bộ kiểm cấu trúc của lõi loại đơn vị với mã của bộ đọc.
     if (!next.ok) continue;
     const allowed = scope.value.allowed.get(c.path) ?? new Set<string>();
-    const out = sectionsOutOfScope(
-      { text: before, sections: base.ok ? base.value.sections : [] },
-      { text, sections: next.value.sections },
-      allowed,
-    );
-    offending.push(...out.map((s) => `${c.path}#${s}`));
+    const was = { text: before, sections: base.ok ? base.value.sections : [] };
+    const now = { text, sections: next.value.sections };
+    const out = sectionsOutOfScope(was, now, allowed);
+    if (out.length > 0) {
+      dropped.push(...out.map((s) => `${c.path}#${s}`));
+      if (!base.ok || before === '') {
+        revert.push(c.path);
+        continue;
+      }
+      text = keepInScope(was, now, allowed);
+      writeFileSync(join(dir, c.path), text);
+    }
     if (c.path === scope.value.path) {
-      const kept = new Set(next.value.declarations.map((d) => d.code));
-      const lost = scope.value.codes.filter((x) => !kept.has(x));
-      offending.push(...lost.map((x) => `${c.path}: mất mã ${x}`));
+      const kept = parseDocument(c.path, Buffer.from(text, 'utf8'));
+      const codes = new Set(kept.ok ? kept.value.declarations.map((d) => d.code) : []);
+      lost.push(...scope.value.codes.filter((x) => !codes.has(x)).map((x) => `${c.path}: mất mã ${x}`));
     }
   }
-  return offending.length === 0
-    ? ok(undefined)
-    : err('ERR-S2-03', { sections: offending.join(', ') });
+  if (lost.length > 0) return err('ERR-S2-03', { sections: [...lost, ...dropped].join(', ') });
+  if (dropped.length === 0) return ok(undefined);
+  const reverted = await revertPaths(dir, revert);
+  if (!reverted.ok) return reverted;
+  return ok({ code: 'ERR-S2-03', detail: `sections: ${dropped.join(', ')}` });
 }
 
 export const REWRITE_DEFINITION: AgentDefinition = {

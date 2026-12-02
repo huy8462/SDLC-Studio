@@ -77,7 +77,7 @@ tasks:
     layer: api
     ms: M2.2
     cmp: CMP-23
-    ops: [listConstraints, saveConstraints, listArchOptions, saveOptionRatings, chooseArchOption, supersedeAdr, getAssignment, getDataModel, compareApiSpec, listThreats]
+    ops: [listConstraints, saveConstraints, listArchOptions, saveOptionRatings, chooseArchOption, supersedeAdr, getAssignment, getDataModel, compareApiSpec, listThreats, listIntegrationApis, saveFrAssignment]
     deps: [p2-s3api]
     est: 2
     done: "10 điểm cuối giai đoạn 3 đạt test hợp đồng."

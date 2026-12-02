@@ -82,6 +82,25 @@ const ready = () =>
 const card = (c: string) => document.querySelector(`section[data-check="${c}"]`) as HTMLElement;
 
 describe('SCR-56 Cấu hình công cụ kiểm tra (TSK-120)', () => {
+  it('DEF-P4-048: "Mức được coi là cao" là văn bản, mặc định trống; nhập tên mức của công cụ (high)', () => {
+    const sast = blankDraft('sast');
+    expect(sast.highLevel).toBe('');
+    expect(
+      draftProblems({ ...sast, command: 'semgrep', reportPath: 'r.sarif', resultMode: 'sarif' })
+        .highLevel,
+    ).toBe('highLevel');
+    const high = {
+      ...sast,
+      command: 'semgrep',
+      reportPath: 'r.sarif',
+      resultMode: 'sarif' as const,
+      highLevel: ' high ',
+    };
+    expect(draftProblems(high)).toEqual({});
+    expect(configOf(high).highLevel).toBe('high');
+    expect(draftProblems({ ...high, highLevel: 'mức cao' }).highLevel).toBe('highLevelFormat');
+  });
+
   it('hàm thuần: tham số theo dòng, giữ số giây, kiểm trường, giữ dòng loại khác', () => {
     expect(argsOf(' npm \n\n run\r\nbuild ')).toEqual(['npm', 'run', 'build']);
     expect(configOf(draftOf(BUILD))).toEqual(BUILD);

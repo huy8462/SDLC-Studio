@@ -77,9 +77,9 @@ Ngoài phạm vi: kế hoạch kiểm thử của giai đoạn 6 và kế hoạc
 
 | Đợt | Pha | Số FR | Số TSK | Số bước | Điểm | Số tuần | Tuần | Mục thiết kế | Tỷ lệ phủ | Mức chi tiết | Tài liệu |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| P0 | Pha 0. Nền móng | 26 | 33 | 95 | 56,5 | 6 | 1 đến 6 | 63 | 100,0 % | TSK có bước thực hiện, trình ký | [PLAN-P0](PLAN-P0.md) |
+| P0 | Pha 0. Nền móng | 26 | 33 | 95 | 56,5 | 6 | 1 đến 6 | 64 | 100,0 % | TSK có bước thực hiện, trình ký | [PLAN-P0](PLAN-P0.md) |
 | P1 | Pha 1. Yêu cầu | 81 | 56 | 75 | 121 | 12 | 7 đến 18 | 133 | 100,0 % | TSK có bước thực hiện, trình ký | [PLAN-P1](PLAN-P1.md) |
-| P2 | Pha 2. Thiết kế | 35 | 22 | 34 | 59,5 | 7 | 19 đến 25 | 64 | 100,0 % | TSK có bước thực hiện, trình ký | [PLAN-P2](PLAN-P2.md) |
+| P2 | Pha 2. Thiết kế | 35 | 22 | 34 | 59,5 | 7 | 19 đến 25 | 66 | 100,0 % | TSK có bước thực hiện, trình ký | [PLAN-P2](PLAN-P2.md) |
 
 Tổng cộng 111 TSK cho 142 FR của Pha 0 đến Pha 2, dự kiến 25 tuần.
 
@@ -213,7 +213,7 @@ Mỗi TSK ghi FR mà nó phục vụ và mục thiết kế mà nó hiện thự
 | Loại mục | Tổng trong thiết kế | Pha 0 | Pha 1 | Pha 2 | Pha 3 | Pha 4 |
 |---|---|---|---|---|---|---|
 | FR | 219 | 26 | 81 | 35 | 38 | 39 |
-| Điểm cuối | 179 | 24 | 62 | 26 | 33 | 34 |
+| Điểm cuối | 182 | 25 | 62 | 28 | 33 | 34 |
 | Màn hình (SCR) | 77 | 8 | 26 | 17 | 10 | 16 |
 | Tích hợp (API-nn) | 13 | 4 | 2 | 1 | 3 | 3 |
 | Thực thể (theo đợt có TSK khai báo lần đầu) | 111 | 26 | 32 | 15 | 38 (Pha 3 và 4) | |

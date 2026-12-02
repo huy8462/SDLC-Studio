@@ -72,4 +72,13 @@ describe('đối chiếu mô hình dữ liệu (BR-S5-04)', () => {
     code.set('Task', { ...task, fields: [...task.fields, 'thuocTinhLa'] });
     expect(diff(code, entities).map((d) => d.location)).toEqual(['Task']);
   });
+
+  it('CR-016: COMPUTED_FIELDS không thay bảng lưu tệp; thuộc tính tính không tính là thiếu', () => {
+    const code = (codeEntities as (m: unknown) => Map<string, { fields: string[] }>)({
+      m: { COMPUTED_FIELDS: { E: ['c'] }, E_FIELDS: { E: ['a'] } },
+    });
+    const diff = modelDifferences as (c: unknown, e: unknown) => Difference[];
+    expect(diff(code, [{ name: 'E', fields: [{ name: 'a' }, { name: 'c' }] }])).toEqual([]);
+    expect(diff(code, [{ name: 'E', fields: [{ name: 'a' }, { name: 'b' }] }])).toHaveLength(1);
+  });
 });

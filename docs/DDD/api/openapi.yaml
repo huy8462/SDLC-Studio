@@ -4765,6 +4765,75 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+  /api/v1/projects/{projectId}/s3/assignment/{fr}:
+    put:
+      operationId: saveFrAssignment
+      summary: Sửa gán một FR vào CMP (ghi đè trong quy tắc gán, sinh lại bảng gán của TSD; DEF-P4-043)
+      tags:
+      - Giai đoạn 3
+      x-ddd: DDD-03
+      x-cmp: CMP-23
+      x-scr:
+      - SCR-43
+      x-fr:
+      - FR-S3-06
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                cmps:
+                  type: array
+                  items:
+                    type: string
+              additionalProperties: false
+              required:
+              - cmps
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: fr
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  rows:
+                    type: array
+                    items:
+                      type: object
+                  stats:
+                    $ref: "#/components/schemas/AssignmentStats"
+                additionalProperties: false
+                required:
+                - rows
+                - stats
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          description: "Vi phạm quy tắc nghiệp vụ: ERR-DOC-03"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-errors:
+      - ERR-DOC-03
   /api/v1/projects/{projectId}/s3/data-model:
     get:
       operationId: getDataModel
@@ -4837,6 +4906,74 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/ApiDiff"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          description: "Vi phạm quy tắc nghiệp vụ: ERR-S3-03"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-errors:
+      - ERR-S3-03
+  /api/v1/projects/{projectId}/s3/integrations:
+    get:
+      operationId: listIntegrationApis
+      summary: Hợp đồng tích hợp theo mã API của SRS và thao tác của từng hợp đồng (DEF-P4-044)
+      tags:
+      - Giai đoạn 3
+      x-ddd: DDD-03
+      x-cmp: CMP-23
+      x-scr:
+      - SCR-45
+      x-fr:
+      - FR-S3-08
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  contracts:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        api:
+                          type: string
+                          pattern: ^API-\d{2}$
+                        name:
+                          type: string
+                        component:
+                          type: string
+                        transport:
+                          type: string
+                        operations:
+                          type: array
+                          items:
+                            type: string
+                      additionalProperties: false
+                      required:
+                      - api
+                      - name
+                      - component
+                      - transport
+                      - operations
+                additionalProperties: false
+                required:
+                - contracts
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":
@@ -5951,7 +6088,7 @@ paths:
                       type: object
                   pendingRevision:
                     type: integer
-                    description: "Số bản sửa đổi chưa duyệt khi TSK mới chỉ có trong bản sửa đổi đó"
+                    description: Số bản sửa đổi chưa duyệt khi TSK mới chỉ có trong bản sửa đổi đó
                 additionalProperties: false
                 required:
                 - task
@@ -10222,6 +10359,12 @@ components:
         rejectDetail:
           type: string
           description: Chi tiết khi bị loại (tệp, lý do), để người dùng biết sửa ở đâu
+        warning:
+          type: string
+          description: "Mã ERR khi một phần thay đổi bị loại Ràng buộc: Có khi committed mà phần ngoài phạm vi đã bị loại (ERR-S2-03, ERR-S4-05)"
+        warningDetail:
+          type: string
+          description: Phần bị loại (mục, tệp)
       required:
       - name
       - status
@@ -12194,11 +12337,7 @@ components:
           description: "Tệp báo cáo Ràng buộc: Bắt buộc khi resultMode khác exit_code và lệnh không có {report} (báo cáo ở thư mục tạm)"
         highLevel:
           type: string
-          enum:
-          - note
-          - warning
-          - error
-          description: 'Mức được coi là "cao" Ràng buộc: Mặc định error; bắt buộc với sast, secrets, dependencies'
+          description: 'Mức được coi là "cao" Ràng buộc: Tên mức trong thang của công cụ (info, low, medium, high, critical và tên đồng nghĩa) hoặc mức SARIF (note, warning, error); 1 đến 40 ký tự A-Z, a-z, 0-9, _, -; mặc định error; bắt buộc với sast, secrets, dependencies'
         jsonPath:
           type: string
           description: "Vị trí mảng khác biệt Ràng buộc: Với json_map; khóa cách nhau bằng dấu chấm, trống thì gốc là mảng"

@@ -55,8 +55,11 @@ export interface ToolConfig {
   readonly resultMode: ResultMode;
   /** Bắt buộc khi `resultMode` khác `exit_code`. */
   readonly reportPath?: string;
-  /** Mức được coi là "cao" của SARIF; mặc định `error`. */
-  readonly highLevel?: FindingLevel;
+  /**
+   * Mức được coi là "cao": tên mức trong thang của công cụ (ví dụ `high` của thang low, medium, high,
+   * critical) hoặc mức SARIF (note, warning, error); mặc định `error` (SRS-05 SCR-56; DEF-P4-048).
+   */
+  readonly highLevel?: string;
   /** Với `json_map`: khóa (cách nhau bằng dấu chấm) của mảng khác biệt; trống thì gốc là mảng. */
   readonly jsonPath?: string;
   /**
@@ -89,7 +92,7 @@ const TOOL_CONFIG_SCHEMA = {
     timeoutSeconds: { type: 'integer', minimum: 1, maximum: TIMEOUT_MAX_SECONDS },
     resultMode: { enum: [...RESULT_MODES] },
     reportPath: { type: 'string', minLength: 1 },
-    highLevel: { enum: [...FINDING_LEVELS] },
+    highLevel: { type: 'string', minLength: 1, maxLength: 40, pattern: '^[A-Za-z0-9_-]+$' },
     jsonPath: { type: 'string', pattern: '^[A-Za-z0-9_$-]+(\\.[A-Za-z0-9_$-]+)*$' },
     coverageReport: { type: 'string', minLength: 1 },
   },

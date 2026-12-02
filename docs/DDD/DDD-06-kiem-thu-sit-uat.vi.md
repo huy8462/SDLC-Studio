@@ -89,6 +89,7 @@ Nơi lưu: `.sdlc/stages/S6/runs/SIT-<nnn>.yaml`. Thành phần quản lý: CMP-
 | `runBy` | ref:User | M |  | Người chạy |
 | `startedAt` | datetime | M |  | Bắt đầu |
 | `endedAt` | datetime | O |  | Kết thúc |
+| `stoppedBy` | string | O |  | Mã lỗi khi đợt dừng giữa chừng (ERR-S6-07: môi trường mất kết nối) |
 | `results` | list:TcResult | M |  | Kết quả từng TC |
 
 #### Kết quả TC (`TcResult`)
@@ -122,6 +123,7 @@ Nơi lưu: `.sdlc/stages/S6/defects/DEF-<nnn>.yaml`. Thành phần quản lý: C
 | Thuộc tính | Kiểu | Bắt buộc | Ràng buộc | Mô tả |
 |---|---|---|---|---|
 | `code` | string | M | `^DEF-[0-9]{3,}$` | Mã |
+| `title` | string | O | 5 đến 150 ký tự (DEF ghi trước Pha 4 có thể thiếu) | Tiêu đề |
 | `tc` | code | O | TC phát hiện | TC |
 | `uatStep` | string | O | Kịch bản và bước UAT | Bước UAT phát hiện |
 | `requirement` | code | O | Bắt buộc, trừ khi outOfScope | Mã yêu cầu |
@@ -306,7 +308,7 @@ Lỗi lọt theo BR-S6-22: DEF có `source = uat` mà `requirement` có ít nh�
 | `GET /projects/{projectId}/s6/runs/{sitRunId}` | `getTestRun` | Kết quả từng TC của một đợt | SCR-60 | FR-S6-08 | CMP-26 |  | `TestRun` |  |
 | `PUT /projects/{projectId}/s6/runs/{sitRunId}/results/{tc}` | `saveManualResult` | Nhập kết quả thủ công theo từng bước | SCR-61 | FR-S6-09 | CMP-26 | `{steps:list:StepResult!, evidence:list:path}` | `TcResult` | ERR-S6-06 |
 | `GET /projects/{projectId}/s6/defects` | `listDefects` | Sổ lỗi | SCR-62 | FR-S6-10, FR-S6-16 | CMP-26 | `{status:string, severity:string}` | `Defect[]` |  |
-| `POST /projects/{projectId}/s6/defects` | `createDefect` | Tạo DEF | SCR-62 | FR-S6-10 | CMP-26 | `{tc:code, uatStep:string, requirement:code, outOfScope:boolean, crCode:string, build:string!, severity:enum[critical, high, medium, low], reproSteps:text!, source:enum[sit, uat, performance, security]!, evidence:list:path}` | `Defect` | ERR-S6-05 |
+| `POST /projects/{projectId}/s6/defects` | `createDefect` | Tạo DEF | SCR-62 | FR-S6-10 | CMP-26 | `{title:string!, tc:code, uatStep:string, requirement:code, outOfScope:boolean, crCode:string, build:string!, severity:enum[critical, high, medium, low], reproSteps:text!, source:enum[sit, uat, performance, security]!, evidence:list:path}` | `Defect` | ERR-S6-05 |
 | `POST /projects/{projectId}/s6/defects/{def}/status` | `changeDefectStatus` | Chuyển trạng thái DEF | SCR-62 | FR-S6-11, FR-S6-12 | CMP-26 | `{to:enum[fixing, awaiting_retest, closed, not_a_defect, deferred]!, decisionReason:text, fixBuild:string}` | `Defect` | ERR-S6-03, ERR-S6-04 |
 | `GET /projects/{projectId}/s6/uat` | `listUatResults` | Kịch bản UAT và kết quả theo UC | SCR-63 | FR-S6-13 | CMP-26 | `{build:string}` | `{scripts:list:object!, results:list:UatResult!}` |  |
 | `POST /projects/{projectId}/s6/uat/{uc}/start` | `startUat` | Bắt đầu phiên UAT của một UC | SCR-63 | FR-S6-20 | CMP-26 | `{build:string!}` | `UatResult` | ERR-S6-02 |

@@ -60,7 +60,53 @@ function sarifLocation(result: Record<string, unknown>): string | undefined {
 }
 
 /** SARIF 2.1.0. */
-export function readSarif(text: string, highLevel: FindingLevel = 'error'): ReadOutcome {
+/**
+ * Thang mức của công cụ quét (DEF-P4-048; BR-S5-24 "tên mức trong thang của công cụ"), từ thấp tới cao;
+ * mỗi bậc gồm các tên đồng nghĩa (trivy, npm audit, Snyk, Sonar, semgrep).
+ */
+export const TOOL_SEVERITY_SCALE: readonly (readonly string[])[] = [
+  ['info', 'informational', 'unknown', 'negligible', 'none'],
+  ['low', 'minor'],
+  ['medium', 'moderate'],
+  ['high', 'major'],
+  ['critical', 'blocker'],
+];
+
+const toolRank = (name: string): number =>
+  TOOL_SEVERITY_SCALE.findIndex((names) => names.includes(name.toLowerCase()));
+
+/** Mức của một phát hiện SARIF trong thang của công cụ: `properties.severity`, điểm `security-severity`
+ * (CVSS), nếu không có thì theo mức SARIF (error là high, warning là medium, note là low). */
+function toolSeverity(r: Record<string, unknown>, level: FindingLevel): string {
+  const props = isRecord(r['properties']) ? r['properties'] : {};
+  const named = props['severity'] ?? props['Severity'] ?? props['problem.severity'];
+  if (typeof named === 'string' && named !== '') return named.toLowerCase();
+  const score = Number(props['security-severity']);
+  if (props['security-severity'] !== undefined && Number.isFinite(score))
+    return score >= 9
+      ? 'critical'
+      : score >= 7
+        ? 'high'
+        : score >= 4
+          ? 'medium'
+          : score > 0
+            ? 'low'
+            : 'info';
+  return level === 'error' ? 'high' : level === 'warning' ? 'medium' : 'low';
+}
+
+/** Phát hiện ở mức `highLevel` trở lên: theo thang SARIF khi `highLevel` là mức SARIF, theo thang của
+ * công cụ khi là tên trong `TOOL_SEVERITY_SCALE`, còn lại so đúng tên. */
+function atOrAbove(level: FindingLevel, severity: string, highLevel: string): boolean {
+  const h = highLevel.toLowerCase();
+  if ((FINDING_LEVELS as readonly string[]).includes(h))
+    return rank(level) >= rank(h as FindingLevel);
+  const hr = toolRank(h);
+  if (hr >= 0) return toolRank(severity) >= hr;
+  return severity === h;
+}
+
+export function readSarif(text: string, highLevel = 'error'): ReadOutcome {
   let doc: unknown;
   try {
     doc = JSON.parse(text);
@@ -69,6 +115,7 @@ export function readSarif(text: string, highLevel: FindingLevel = 'error'): Read
   }
   if (!isRecord(doc) || !Array.isArray(doc['runs'])) return unreadable('Báo cáo SARIF thiếu runs');
   const findings: ToolFinding[] = [];
+  let high = false;
   for (const run of doc['runs']) {
     if (!isRecord(run) || !Array.isArray(run['results'])) continue;
     for (const r of run['results']) {
@@ -79,14 +126,15 @@ export function readSarif(text: string, highLevel: FindingLevel = 'error'): Read
           : '';
       const rule = typeof r['ruleId'] === 'string' ? r['ruleId'] : undefined;
       const location = sarifLocation(r);
+      const level = sarifLevel(r['level']);
+      if (atOrAbove(level, toolSeverity(r, level), highLevel)) high = true;
       findings.push({
-        level: sarifLevel(r['level']),
+        level,
         ...(location !== undefined ? { location } : {}),
         description: rule ? `${rule}: ${msg}` : msg || '(không có thông điệp)',
       });
     }
   }
-  const high = findings.some((f) => rank(f.level) >= rank(highLevel));
   return { outcome: high ? 'fail' : 'pass', findings: cap(findings) };
 }
 

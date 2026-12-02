@@ -998,6 +998,7 @@
     "units": "Units processed",
     "commit": "commit {{commit}}",
     "rejected": "rejected: {{reason}}",
+    "partial": "out-of-scope part removed: {{reason}}",
     "noUnits": "No unit of this run was committed.",
     "summary": "{{units}} units committed · {{input}} input tokens, {{output}} output tokens",
     "cost": "cost {{cost}}",
@@ -1872,6 +1873,13 @@
       "colScr": "SCR",
       "colFr": "FR",
       "colErrors": "Error codes",
+      "apiList": "Integration contracts by SRS API code",
+      "colApi": "API code",
+      "colName": "Name",
+      "colComponent": "Component",
+      "colTransport": "Transport",
+      "colOps": "Contract operations",
+      "noApis": "No matching integration contract.",
       "diffList": "Differences from the SRS",
       "notRun": "The comparison did not run because the detailed API specification cannot be read.",
       "noDiffs": "The detailed API specification matches the SRS.",
@@ -2284,7 +2292,7 @@
       "coverageReport": "Coverage summary file",
       "coverageReportHint": "Optional. A json-summary file (vitest, jest, nyc), relative path inside the repo, e.g. coverage/coverage-summary.json. When set, the gate 5 statistics show line coverage.",
       "highLevel": "Level regarded as \"high\"",
-      "highLevelHint": "Findings at this level or above fail the check. Secret scan: choose note so every finding blocks.",
+      "highLevelHint": "Level name in the tool's scale (for example high in low, medium, high, critical) or a SARIF level (note, warning, error); findings at this level or above fail the check.",
       "jsonPath": "Location of the difference array",
       "jsonPathHint": "Dot-separated keys; leave empty when the root is the array.",
       "test": "Try it",
@@ -2310,7 +2318,8 @@
         "cwd": "A relative path inside the repo",
         "minutes": "From {{min}} to {{max}} minutes",
         "reportPath": "Enter a report file or use {report} in the command",
-        "highLevel": "Choose the level regarded as \"high\""
+        "highLevel": "Enter the level regarded as \"high\"",
+        "highLevelFormat": "A level name has 1 to 40 letters, digits, underscores or hyphens"
       }
     },
     "plan": {

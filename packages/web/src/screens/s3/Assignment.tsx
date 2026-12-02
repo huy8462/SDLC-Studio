@@ -5,12 +5,20 @@
  * `AssignmentStats` của pha hiện tại, BR-S3-24); tên CMP lấy từ bảng `declares=CMP` của TSD. Đầu trang
  * đếm yêu cầu đã gán, chưa gán và CMP chưa có yêu cầu; dòng chưa gán thuộc pha hiện tại bị tô đỏ.
  *
- * Bảng gán FR được sinh từ quy tắc gán (mục 5.3 của DDD-03) và không có điểm cuối ghi, nên ô gán chỉ
- * đọc; "Sửa bảng gán" mở không gian giai đoạn 3 (SCR-06) để chạy lại tác tử soạn TSD. Mỗi dòng có nút
- * mở biểu mẫu CR trên SRS đã điền mã yêu cầu (FR-S3-13).
+ * Ô gán của dòng FR bấm được (DEF-P4-043; SRS-03 SCR-43 "sửa gán", Người soạn): mỗi lần bấm gọi
+ * `saveFrAssignment` với CMP mới của FR (máy chủ ghi đè trong quy tắc gán và sinh lại bảng gán của TSD;
+ * không có quyền là ERR-PRJ-05, TSD Đã ký là ERR-DOC-03). Ô của NFR chỉ đọc (gán NFR ở TSD). "Sửa bảng
+ * gán" mở không gian giai đoạn 3 (SCR-06) để chạy lại tác tử soạn TSD. Mỗi dòng có nút mở biểu mẫu CR
+ * trên SRS đã điền mã yêu cầu (FR-S3-13).
  */
 import { Button, Checkbox, MultiSelect, Select } from '@mantine/core';
-import { useQuery, type UseQueryResult } from '@tanstack/react-query';
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type UseMutationResult,
+  type UseQueryResult,
+} from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
@@ -64,6 +72,30 @@ export function useAssignment(projectId: string): UseQueryResult<AssignmentTable
       return { rows: r.rows as unknown as AssignmentRow[], stats: r.stats };
     },
   });
+}
+
+/** Sửa gán một FR (DEF-P4-043); thành công thì thay bảng gán đang hiện bằng bảng máy chủ trả. */
+export function useSaveFrAssignment(
+  projectId: string,
+): UseMutationResult<AssignmentTable, ApiError, { fr: string; cmps: string[] }> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ fr, cmps }) => {
+      const r = await api.call(
+        'saveFrAssignment',
+        `/projects/${encodeURIComponent(projectId)}/s3/assignment/${encodeURIComponent(fr)}`,
+        { method: 'PUT', body: { cmps } },
+      );
+      return { rows: r.rows as unknown as AssignmentRow[], stats: r.stats };
+    },
+    onSuccess: (table) => qc.setQueryData(['project', projectId, 's3', 'assignment'], table),
+  });
+}
+
+/** CMP của FR sau khi bấm ô `cmp`: bỏ nếu đang có, thêm vào cuối nếu chưa. Hàm thuần. */
+export function toggleCmp(cmps: readonly string[], cmp: string): string[] {
+  return cmps.includes(cmp) ? cmps.filter((c) => c !== cmp) : [...cmps, cmp];
 }
 
 /** Yêu cầu thuộc pha nhỏ hơn hoặc bằng `phase` (BR-S3-24); không đọc được pha thì luôn tính. */
@@ -141,6 +173,7 @@ export function Assignment() {
   const navigate = useNavigate();
   const session = useSession();
   const query = useAssignment(projectId);
+  const save = useSaveFrAssignment(projectId);
   const project = useProject(projectId);
   const tsd = useStageViews(projectId, 'TSD');
   const [kind, setKind] = useState<KindFilter>('all');
@@ -265,6 +298,7 @@ export function Assignment() {
                     onChange={(e) => setOnlyUnassigned(e.currentTarget.checked)}
                   />
                 </div>
+                {save.error ? <ErrorAlert error={save.error} /> : null}
                 <div
                   className="tbl-wrap"
                   tabIndex={0}
@@ -311,8 +345,10 @@ export function Assignment() {
                               <input
                                 type="checkbox"
                                 checked={r.cmps.includes(c)}
-                                readOnly
-                                disabled
+                                disabled={r.kind !== 'FR' || save.isPending}
+                                onChange={() =>
+                                  save.mutate({ fr: r.code, cmps: toggleCmp(r.cmps, c) })
+                                }
                                 aria-label={t('s3b.assign.cell', { code: r.code, cmp: c })}
                               />
                             </td>

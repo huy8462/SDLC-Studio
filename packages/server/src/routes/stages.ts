@@ -43,6 +43,8 @@ import {
   getConstraints,
   getDataModelView,
   getThreats,
+  listIntegrationApis,
+  saveFrAssignment,
   putConstraints,
   putOptionRatings,
   replaceAdr,
@@ -436,6 +438,23 @@ export const s3Routes: RouteTable = {
     return reply(await getAssignmentTable(call.ctx, p.value.opened, p.value.actor, phase.value));
   },
 
+  // DEF-P4-043: SCR-43 sửa gán một FR (Người soạn).
+  saveFrAssignment: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    // Thân đã được kiểm theo openapi.yaml (`cmps` là mảng chuỗi).
+    const cmps = call.body['cmps'] as string[];
+    return reply(
+      await saveFrAssignment(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['fr'] ?? '',
+        cmps,
+      ),
+    );
+  },
+
   getDataModel: async (call) => {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
@@ -452,6 +471,13 @@ export const s3Routes: RouteTable = {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
     return reply(await getThreats(call.ctx, p.value.opened, p.value.actor));
+  },
+
+  // DEF-P4-044: SCR-45 liệt kê thao tác của hợp đồng tích hợp theo mã API của SRS.
+  listIntegrationApis: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await listIntegrationApis(call.ctx, p.value.opened, p.value.actor));
   },
 };
 

@@ -11,7 +11,7 @@ import {
   writeIn,
   type AgentFixture,
 } from './__fixtures__/run-sample.js';
-import { commitUnit, outOfScope, UNIT_MAX_BYTES } from './unit.js';
+import { commitUnit, outOfScope, revertPaths, UNIT_MAX_BYTES } from './unit.js';
 
 const fixtures: AgentFixture[] = [];
 afterEach(() => {
@@ -65,6 +65,41 @@ describe('commitUnit (TSK-054 bước 2)', () => {
     expect((await worktreeChanges(dir)).ok && (await worktreeChanges(dir))).toEqual({
       ok: true,
       value: [],
+    });
+    await worktreeRemove(f.t.repo, wt.value);
+  });
+
+  it('DEF-P4-008: beforeUnit hoàn nguyên phần ngoài phạm vi thì commit phần còn lại kèm cảnh báo; không còn gì thì loại', async () => {
+    const f = await agentFixture();
+    fixtures.push(f);
+    const dir = join(f.paths.worktreesDir, 'A', 'R20261130-080000-mot');
+    const wt = await worktreeAdd(f.t.repo, dir, runBranch('R20261130-080000-mot'));
+    if (!wt.ok) throw new Error(wt.error.code);
+    const ctx = (drop: string[]) => ({
+      repo: f.t.repo,
+      dir,
+      def: COMPOSE,
+      runId: 'R20261130-080000-mot',
+      author: TEST_AUTHOR,
+      prepare: async () => {
+        const r = await revertPaths(dir, drop);
+        return r.ok ? { ok: true as const, value: { code: 'ERR-S2-03', detail: drop.join(', ') } } : r;
+      },
+    });
+    writeIn(dir, { 'docs/BRD/giu.txt': '# Giữ\n', 'docs/BRD/bo.txt': '# Bỏ\n' });
+    const r = await commitUnit(ctx(['docs/BRD/bo.txt']), 'Một phần');
+    expect(r.ok && r.value?.unit).toMatchObject({
+      status: 'committed',
+      files: ['docs/BRD/giu.txt'],
+      warning: 'ERR-S2-03',
+      warningDetail: 'docs/BRD/bo.txt',
+    });
+    writeIn(dir, { 'docs/BRD/bo.txt': '# Bỏ\n' });
+    const all = await commitUnit(ctx(['docs/BRD/bo.txt']), 'Hết');
+    expect(all.ok && all.value?.unit).toMatchObject({
+      status: 'rejected',
+      files: ['docs/BRD/bo.txt'],
+      rejectReason: 'ERR-S2-03',
     });
     await worktreeRemove(f.t.repo, wt.value);
   });

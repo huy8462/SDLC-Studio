@@ -3,9 +3,10 @@
  *
  * `reviseScreen(scr, instruction)` chạy tác tử `revise` với đối tượng là mã SCR. Phạm vi ghi của một
  * đơn vị: thư mục `docs/UIUX/prototype/<SCR>/` và các dòng có `scr` bằng SCR đó trong `screens.yaml`.
- * Trước khi lõi kiểm và commit đơn vị (`beforeUnit`), `checkReviseUnit` loại cả đơn vị với ERR-S4-05
- * khi tác tử sửa `tokens.json`, `tokens.css`, màn hình khác, dòng của SCR khác trong `screens.yaml`
- * hay bất kỳ tệp nào khác; tệp màn hình sai quy ước của mục 2.2 bị loại với SYS-02.
+ * Trước khi lõi kiểm và commit đơn vị (`beforeUnit`), `checkReviseUnit` loại phần sửa ngoài phạm vi
+ * (`tokens.json`, `tokens.css`, màn hình khác, dòng của SCR khác trong `screens.yaml`, tệp khác) và
+ * giữ phần của SCR được chọn, trả cảnh báo ERR-S4-05 (DEF-P4-008); tệp màn hình sai quy ước của mục
+ * 2.2 làm cả đơn vị bị loại với SYS-02.
  *
  * Các hàm đọc ghi trong cây phụ ở đây dùng chung cho `agents.ts`.
  */
@@ -14,11 +15,13 @@ import { dirname, join } from 'node:path';
 
 import {
   OUT_OF_SCOPE,
+  revertPaths,
   startRun,
   type AgentDeps,
   type DefinitionContext,
   type RunProject,
   type StartedRun,
+  type UnitWarning,
 } from '@sdlc-studio/core/agent';
 import { git, listFiles, worktreeChanges, type WorktreeChange } from '@sdlc-studio/core/git';
 import { err, ok, type Result } from '@sdlc-studio/core/kernel';
@@ -26,7 +29,14 @@ import type { Actor } from '@sdlc-studio/core/project';
 
 import { describeProblem, screenFileProblems, SCR_DIR } from './import.js';
 import { validateTokensFile, type DesignTokensFile, type ScreenDesign } from './model.js';
-import { PROTOTYPE_DIR, readS4Data, s4DataFrom, S4_FILES, UIUX_DIR } from './store.js';
+import {
+  formatScreens,
+  PROTOTYPE_DIR,
+  readS4Data,
+  s4DataFrom,
+  S4_FILES,
+  UIUX_DIR,
+} from './store.js';
 
 /** Loại tác tử sửa một màn hình. */
 export const REVISE_AGENT = 'revise';
@@ -142,7 +152,10 @@ export function reviseScopeProblems(
  * ERR-S4-05 kèm `files`); `screens.yaml` đúng lược đồ (ERR-TRC-01); tệp mới hoặc sửa trong thư mục
  * của SCR đúng quy ước tệp màn hình, kể cả giá trị CSS trong bộ quy chuẩn (SYS-02 kèm `reason`).
  */
-export async function checkReviseUnit(dir: string, scr: string): Promise<Result<void>> {
+export async function checkReviseUnit(
+  dir: string,
+  scr: string,
+): Promise<Result<void | UnitWarning>> {
   const changes = await worktreeChanges(dir);
   if (!changes.ok) return changes;
   const touchesScreens = changes.value.some((c) => c.path === S4_FILES.screens);
@@ -157,9 +170,46 @@ export async function checkReviseUnit(dir: string, scr: string): Promise<Result<
     after = a.value;
   }
   const offending = reviseScopeProblems(scr, changes.value, before, after);
-  if (offending.length > 0) return err(REVISE_OUT_OF_SCOPE, { scr, files: offending.join(', ') });
+  // DEF-P4-008 (ERR-S4-05 "Loại phần sửa ngoài phạm vi"): hoàn nguyên phần ngoài phạm vi, giữ phần
+  // của SCR được chọn; lõi commit phần còn lại kèm cảnh báo, hoặc loại đơn vị khi không còn gì.
+  if (offending.length > 0) {
+    const dir0 = scrDir(scr);
+    const revert = changes.value
+      .filter((c) => !c.path.startsWith(dir0) && c.path !== S4_FILES.screens)
+      .map((c) => c.path);
+    if (touchesScreens && offending.some((o) => o.startsWith(`${S4_FILES.screens} (`))) {
+      const own = after.filter((s) => s.scr === scr && s.file.startsWith(`prototype/${scr}/`));
+      const at = before.findIndex((s) => s.scr === scr);
+      const others = before.filter((s) => s.scr !== scr);
+      const pos = at < 0 ? others.length : before.slice(0, at).filter((s) => s.scr !== scr).length;
+      const merged = [...others.slice(0, pos), ...own, ...others.slice(pos)];
+      const unchanged =
+        merged.length === before.length && merged.every((s, i) => rowKey(s) === rowKey(before[i] as ScreenDesign));
+      if (unchanged) revert.push(S4_FILES.screens);
+      else {
+        const w = writeInside(dir, S4_FILES.screens, formatScreens(merged));
+        if (!w.ok) return w;
+      }
+    }
+    const reverted = await revertPaths(dir, revert);
+    if (!reverted.ok) return reverted;
+    const left = await worktreeChanges(dir);
+    if (!left.ok) return left;
+    const kept = await checkConventions(dir, scr, left.value);
+    if (!kept.ok) return kept;
+    return ok({ code: REVISE_OUT_OF_SCOPE, detail: `scr: ${scr}; files: ${offending.join(', ')}` });
+  }
+  return checkConventions(dir, scr, changes.value);
+}
+
+/** Tệp mới hoặc sửa trong thư mục của SCR đúng quy ước tệp màn hình (SYS-02 kèm `reason`). */
+async function checkConventions(
+  dir: string,
+  scr: string,
+  changes: readonly WorktreeChange[],
+): Promise<Result<void>> {
   const tokens = tokensOf(await headText(dir, S4_FILES.tokens));
-  const problems = changes.value
+  const problems = changes
     .filter((c) => c.kind !== 'deleted' && c.path.startsWith(scrDir(scr)))
     .flatMap((c) =>
       screenFileProblems(c.path.slice(UIUX_DIR.length + 1), diskText(dir, c.path) ?? '', tokens),

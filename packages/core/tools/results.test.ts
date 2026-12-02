@@ -33,6 +33,48 @@ describe('đọc kết quả công cụ (TSK-118; BR-S5-24)', () => {
     ).toBe('note');
   });
 
+  it('DEF-P4-048: highLevel là tên mức trong thang của công cụ (high): high, critical không đạt; medium đạt', () => {
+    const sarif = (sev: string) =>
+      JSON.stringify({
+        version: '2.1.0',
+        runs: [
+          {
+            results: [
+              {
+                level: 'warning',
+                ruleId: 'r1',
+                message: { text: 'm' },
+                properties: { severity: sev },
+              },
+            ],
+          },
+        ],
+      });
+    expect(readSarif(sarif('high'), 'high').outcome).toBe('fail');
+    expect(readSarif(sarif('CRITICAL'), 'high').outcome).toBe('fail');
+    expect(readSarif(sarif('medium'), 'high').outcome).toBe('pass');
+    expect(readSarif(sarif('moderate'), 'medium').outcome).toBe('fail');
+    // Không có severity: điểm security-severity (CVSS), rồi mức SARIF (error là high).
+    const cvss = (score: string) =>
+      JSON.stringify({
+        runs: [
+          {
+            results: [
+              { level: 'note', message: { text: 'm' }, properties: { 'security-severity': score } },
+            ],
+          },
+        ],
+      });
+    expect(readSarif(cvss('7.5'), 'high').outcome).toBe('fail');
+    expect(readSarif(cvss('5.0'), 'high').outcome).toBe('pass');
+    const plain = fixture('eslint.sarif');
+    expect(readSarif(plain, 'high').outcome).toBe('pass');
+    expect(readSarif(plain, 'medium').outcome).toBe('fail');
+    // Tên lạ ngoài thang: chỉ đúng tên đó.
+    expect(readSarif(sarif('P1'), 'p1').outcome).toBe('fail');
+    expect(readSarif(sarif('P2'), 'p1').outcome).toBe('pass');
+  });
+
   it('SARIF hỏng hoặc thiếu runs: không đạt kèm lý do', () => {
     expect(readSarif('không phải json')).toEqual({
       outcome: 'fail',

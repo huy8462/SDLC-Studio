@@ -998,6 +998,7 @@
     "units": "Các đơn vị đã xử lý",
     "commit": "commit {{commit}}",
     "rejected": "bị loại: {{reason}}",
+    "partial": "đã loại phần ngoài phạm vi: {{reason}}",
     "noUnits": "Lần chạy không có đơn vị nào được commit.",
     "summary": "{{units}} đơn vị đã commit · {{input}} token vào, {{output}} token ra",
     "cost": "chi phí {{cost}}",
@@ -1872,6 +1873,13 @@
       "colScr": "SCR",
       "colFr": "FR",
       "colErrors": "Mã lỗi",
+      "apiList": "Hợp đồng tích hợp theo mã API của SRS",
+      "colApi": "Mã API",
+      "colName": "Tên",
+      "colComponent": "Thành phần",
+      "colTransport": "Giao thức",
+      "colOps": "Thao tác của hợp đồng",
+      "noApis": "Chưa có hợp đồng tích hợp phù hợp.",
       "diffList": "Khác biệt với SRS",
       "notRun": "Chưa đối chiếu được vì đặc tả API chi tiết không đọc được.",
       "noDiffs": "Đặc tả API chi tiết khớp với SRS.",
@@ -2284,7 +2292,7 @@
       "coverageReport": "Tệp tóm tắt độ phủ",
       "coverageReportHint": "Tùy chọn. Tệp json-summary (vitest, jest, nyc), đường dẫn tương đối trong repo, ví dụ coverage/coverage-summary.json. Có thì thống kê của cổng 5 ghi tỷ lệ phủ dòng.",
       "highLevel": "Mức được coi là \"cao\"",
-      "highLevelHint": "Phát hiện ở mức này trở lên làm kiểm tra không đạt. Quét bí mật: chọn note để mọi phát hiện đều chặn.",
+      "highLevelHint": "Tên mức trong thang của công cụ (ví dụ high trong low, medium, high, critical) hoặc mức SARIF (note, warning, error); phát hiện ở mức này trở lên làm kiểm tra không đạt.",
       "jsonPath": "Vị trí mảng khác biệt",
       "jsonPathHint": "Các khóa cách nhau bằng dấu chấm; để trống khi gốc là mảng.",
       "test": "Chạy thử",
@@ -2310,7 +2318,8 @@
         "cwd": "Đường dẫn tương đối nằm trong repo",
         "minutes": "Từ {{min}} đến {{max}} phút",
         "reportPath": "Nhập tệp báo cáo hoặc dùng {report} trong lệnh",
-        "highLevel": "Chọn mức được coi là \"cao\""
+        "highLevel": "Nhập mức được coi là \"cao\"",
+        "highLevelFormat": "Tên mức gồm 1 đến 40 ký tự chữ, số, gạch dưới, gạch ngang"
       }
     },
     "plan": {

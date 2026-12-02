@@ -41,6 +41,13 @@ export interface RunUnit {
   readonly rejectReason?: string;
   /** Chi tiết khi bị loại: tệp và lý do (test Windows Pha 2: ERR-TRC-01 không nói tệp nào sai). */
   readonly rejectDetail?: string;
+  /**
+   * Mã ERR khi đơn vị được commit nhưng một phần thay đổi ngoài phạm vi đã bị loại (DEF-P4-008:
+   * ERR-S2-03, ERR-S4-05 "giữ phần hợp lệ").
+   */
+  readonly warning?: string;
+  /** Phần bị loại (mục, tệp) của `warning`. */
+  readonly warningDetail?: string;
 }
 
 /** Lần chạy tác tử (`AgentRun`). */
@@ -93,7 +100,16 @@ export const AGENT_FIELDS = {
     'target',
     'units',
   ],
-  RunUnit: ['name', 'status', 'commit', 'files', 'rejectReason', 'rejectDetail'],
+  RunUnit: [
+    'name',
+    'status',
+    'commit',
+    'files',
+    'rejectReason',
+    'rejectDetail',
+    'warning',
+    'warningDetail',
+  ],
   RunEvent: ['runId', 'seq', 'at', 'kind', 'message'],
 } as const satisfies Record<string, readonly string[]>;
 
@@ -143,6 +159,8 @@ export const RUN_UNIT_SCHEMA = {
     files: { type: 'array', items: { type: 'string', minLength: 1 } },
     rejectReason: { type: 'string', minLength: 1 },
     rejectDetail: { type: 'string', minLength: 1 },
+    warning: { type: 'string', minLength: 1 },
+    warningDetail: { type: 'string', minLength: 1 },
   },
 } as const;
 
