@@ -316,6 +316,7 @@ export function useDocument(
   id: string,
   docId: string,
   lang: DocLanguage | undefined,
+  enabled = true,
 ): UseQueryResult<DocumentView, ApiError> {
   const api = useApi();
   return useQuery({
@@ -325,6 +326,7 @@ export function useDocument(
         signal,
         query: { language: lang },
       }),
+    enabled,
   });
 }
 

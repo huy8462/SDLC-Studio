@@ -2,7 +2,8 @@
  * SCR-65 Môi trường và mô tả hạ tầng, phần môi trường (FR-S7-01; mục 5.1 của DDD-07; TSK-145). Sửa:
  * Người soạn; mọi quyền xem. Phần mô tả hạ tầng và khác biệt với TSD ở `Infra.tsx` (TSK-162).
  *
- * Bảng môi trường (tên, mục đích, dùng dữ liệu mẫu, production, địa chỉ) theo prototype; "Thêm môi
+ * Bảng môi trường (tên, mục đích, dùng dữ liệu mẫu, production, địa chỉ, bản build đang chạy: với
+ * production là bản build của REL Đã triển khai mới nhất, TSK-168) theo prototype; "Thêm môi
  * trường" và "Sửa" mở biểu mẫu dưới bảng; "Lưu" gửi cả danh sách qua `saveEnvironments` (một commit).
  * Máy chủ kiểm tên trùng, tối đa một production, địa chỉ; lỗi hiện kèm trường. Thông tin xác thực
  * không nhập ở đây: chỉ tên mục trong kho bí mật (`secretRef`).
@@ -16,6 +17,7 @@ import { useSession, useUsers } from '../../api/endpoints.js';
 import {
   ENVIRONMENT_KINDS,
   useEnvironments,
+  useReleases,
   useSaveEnvironments,
   type Environment,
   type EnvironmentKind,
@@ -24,6 +26,7 @@ import { AppShell, PageHeader, Screen } from '../../components/AppShell.js';
 import { EmptyState, ErrorAlert, LoadingBlock } from '../../components/DataState.js';
 import { Badge } from '../../components/StatusBadge.js';
 import { RoleNotice } from '../s6/TestPlan.js';
+import { runningBuild } from './golive-text.js';
 import { InfraSection } from './Infra.js';
 
 /** Bản nháp của biểu mẫu: chuỗi cho ô nhập, chuỗi rỗng là bỏ trường. */
@@ -176,6 +179,9 @@ export function Environments() {
   const users = useUsers(projectId);
   const envs = useEnvironments(projectId);
   const save = useSaveEnvironments(projectId);
+  /** Bản build đang chạy trên production: REL Đã triển khai mới nhất (TSK-168). */
+  const releases = useReleases(projectId);
+  const running = releases.data ? runningBuild(releases.data) : undefined;
   /** `null`: không mở biểu mẫu; `undefined`: thêm mới; số: sửa môi trường ở vị trí đó. */
   const [editing, setEditing] = useState<number | undefined | null>(null);
   const me = session.data?.user?.id;
@@ -232,6 +238,7 @@ export function Environments() {
                     <th scope="col">{t('s7.env.usesSampleData')}</th>
                     <th scope="col">{t('s7.env.production')}</th>
                     <th scope="col">{t('s7.env.address')}</th>
+                    <th scope="col">{t('s7.env.runningBuild')}</th>
                     <th scope="col">{t('s7.env.actions')}</th>
                   </tr>
                 </thead>
@@ -243,6 +250,9 @@ export function Environments() {
                       <td>{yes(e.usesSampleData)}</td>
                       <td>{e.isProduction ? <Badge tone="red">{yes(true)}</Badge> : yes(false)}</td>
                       <td className="mono">{e.address ?? '—'}</td>
+                      <td className="mono" data-testid="running-build">
+                        {e.isProduction ? (running ?? '—') : '—'}
+                      </td>
                       <td>
                         <Button
                           variant="subtle"

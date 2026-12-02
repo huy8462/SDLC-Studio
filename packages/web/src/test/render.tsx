@@ -46,12 +46,26 @@ export interface Call {
 /** Máy chủ giả: khóa là "GET /projects" (đường dẫn sau /api/v1, không có chuỗi truy vấn). */
 export function fakeServer(handlers: Handlers) {
   const calls: Call[] = [];
+  /** "PHƯƠNG THỨC /đường-dẫn?truy-vấn" của từng lời gọi, để test kiểm chuỗi truy vấn. */
+  const urls: string[] = [];
   const fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = new URL(String(input), 'http://127.0.0.1');
     const method = init?.method ?? 'GET';
     const path = url.pathname.replace(/^\/api\/v1/, '');
-    const body = typeof init?.body === 'string' ? (JSON.parse(init.body) as unknown) : undefined;
+    // Thân multipart ghi thành đối tượng: trường chuỗi giữ nguyên, trường tệp thành `{ name }`.
+    const body =
+      typeof init?.body === 'string'
+        ? (JSON.parse(init.body) as unknown)
+        : init?.body instanceof FormData
+          ? Object.fromEntries(
+              [...init.body.entries()].map(([k, v]) => [
+                k,
+                typeof v === 'string' ? v : { name: v.name },
+              ]),
+            )
+          : undefined;
     calls.push({ method, path, body });
+    urls.push(`${method} ${path}${url.search}`);
     const h = handlers[`${method} ${path}`];
     if (h === undefined) {
       return new Response(JSON.stringify({ code: 'SYS-03', message: 'not found' }), {
@@ -70,7 +84,7 @@ export function fakeServer(handlers: Handlers) {
       headers: { 'Content-Type': 'application/json' },
     });
   }) as typeof globalThis.fetch;
-  return { fetch, calls };
+  return { fetch, calls, urls };
 }
 
 /** Hiện đường dẫn hiện tại để test kiểm chuyển hướng. */

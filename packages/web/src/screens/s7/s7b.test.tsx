@@ -234,6 +234,40 @@ describe('SCR-65 phần mô tả hạ tầng', () => {
     });
   });
 
+  it('cột Bản build đang chạy: production lấy REL Đã triển khai mới nhất, môi trường khác "—" (TSK-168)', async () => {
+    open({
+      [`GET ${S7}/infra-check`]: { status: 200, body: { violations: [] } },
+      [`GET ${S7}/releases`]: {
+        status: 200,
+        body: [
+          {
+            code: 'REL-0.9.0',
+            build: '0.9.0',
+            frCodes: [],
+            status: 'deployed',
+            deployedAt: '2026-11-10T09:00:00Z',
+          },
+          {
+            code: 'REL-0.9.1',
+            build: '0.9.1',
+            frCodes: [],
+            status: 'deployed',
+            deployedAt: '2026-11-20T09:00:00Z',
+          },
+          { code: 'REL-1.0.0', build: '1.0.0-rc.3', frCodes: [], status: 'planned' },
+        ],
+      },
+    });
+    await stateIs('default');
+    expect(screen.getByRole('columnheader', { name: 'Bản build đang chạy' })).toBeTruthy();
+    const prod = document.querySelector('tr[data-env="production"]') as HTMLElement;
+    await waitFor(() =>
+      expect(within(prod).getByTestId('running-build').textContent).toBe('0.9.1'),
+    );
+    const staging = document.querySelector('tr[data-env="staging"]') as HTMLElement;
+    expect(within(staging).getByTestId('running-build').textContent).toBe('—');
+  });
+
   it('mô tả có bí mật: ERR-S7-09 kèm tệp và dòng; không phải Người soạn thì khóa nút soạn', async () => {
     open(
       {
@@ -333,6 +367,10 @@ describe('SCR-67 Hiệu năng theo NFR', () => {
     expect(within(bad).getByRole('link', { name: 'Tạo CR cho NFR-10' })).toBeTruthy();
     const none = document.querySelector('tr[data-nfr="NFR-11"]') as HTMLElement;
     expect(within(none).getByText('Chưa đo')).toBeTruthy();
+    // Liên kết sang SCR-68 (TSK-168).
+    expect(
+      screen.getByRole('link', { name: 'Sang văn bản cho phép pentest' }).getAttribute('href'),
+    ).toBe(`${P}/permits`);
   });
 
   it('chạy kiểm thử: chỉ môi trường không phải production, gửi bản build và môi trường', async () => {

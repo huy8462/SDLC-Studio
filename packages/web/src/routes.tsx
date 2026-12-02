@@ -1,7 +1,7 @@
 /**
  * Bảng đường dẫn của giao diện web theo mục 5.16 của DDD-00. Mốc M0.3 có SCR-01 đến SCR-05 và
  * SCR-19; mốc M0.4 thêm SCR-07, SCR-20 và danh sách tài liệu của giai đoạn (phần đầu của SCR-06); mốc M1.1
- * thêm SCR-08, SCR-13, SCR-14; mốc M1.2 thay danh sách tài liệu bằng SCR-06 đầy đủ và thêm SCR-10, SCR-11, SCR-12, SCR-18; mốc M1.3 thêm SCR-22; mốc M1.4 thêm SCR-09, SCR-21; mốc M1.5 thêm SCR-15, SCR-16, SCR-23; mốc M1.6 thêm màn hình của gói giai đoạn 1 (SCR-25 đến SCR-29) dưới `/p/:projectId/stage/1/`; mốc M1.7 thêm màn hình của gói giai đoạn 2 (SCR-31 đến SCR-37) dưới `/p/:projectId/stage/2/`; mốc M2.2 thêm SCR-39 đến SCR-46 dưới `/p/:projectId/stage/3/`; mốc M2.3 thêm SCR-47 đến SCR-52 dưới `/p/:projectId/stage/4/`; mốc M2.4 thêm SCR-57 đến SCR-59 dưới `/p/:projectId/stage/6/`; mốc M3.2 thêm SCR-53, SCR-56 dưới `/p/:projectId/stage/5/`; mốc M3.4 thêm SCR-60 đến SCR-64 dưới `/p/:projectId/stage/6/`; mốc M4.1 thêm SCR-65 dưới `/p/:projectId/stage/7/`; đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
+ * thêm SCR-08, SCR-13, SCR-14; mốc M1.2 thay danh sách tài liệu bằng SCR-06 đầy đủ và thêm SCR-10, SCR-11, SCR-12, SCR-18; mốc M1.3 thêm SCR-22; mốc M1.4 thêm SCR-09, SCR-21; mốc M1.5 thêm SCR-15, SCR-16, SCR-23; mốc M1.6 thêm màn hình của gói giai đoạn 1 (SCR-25 đến SCR-29) dưới `/p/:projectId/stage/1/`; mốc M1.7 thêm màn hình của gói giai đoạn 2 (SCR-31 đến SCR-37) dưới `/p/:projectId/stage/2/`; mốc M2.2 thêm SCR-39 đến SCR-46 dưới `/p/:projectId/stage/3/`; mốc M2.3 thêm SCR-47 đến SCR-52 dưới `/p/:projectId/stage/4/`; mốc M2.4 thêm SCR-57 đến SCR-59 dưới `/p/:projectId/stage/6/`; mốc M3.2 thêm SCR-53, SCR-56 dưới `/p/:projectId/stage/5/`; mốc M3.4 thêm SCR-60 đến SCR-64 dưới `/p/:projectId/stage/6/`; mốc M4.1 thêm SCR-65 dưới `/p/:projectId/stage/7/`; mốc M4.3 thêm SCR-66, SCR-67; mốc M4.4 thêm SCR-68 đến SCR-73; đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
  */
 import { Navigate, type RouteObject } from 'react-router';
 
@@ -44,9 +44,15 @@ import { TestCases } from './screens/s6/TestCases.js';
 import { TestPlan } from './screens/s6/TestPlan.js';
 import { TestRun } from './screens/s6/TestRun.js';
 import { Uat } from './screens/s6/Uat.js';
+import { Checklist } from './screens/s7/Checklist.js';
 import { Environments } from './screens/s7/Environments.js';
+import { EvidencePack } from './screens/s7/EvidencePack.js';
+import { Findings } from './screens/s7/Findings.js';
 import { Performance } from './screens/s7/Performance.js';
+import { Permits } from './screens/s7/Permits.js';
 import { Pipeline } from './screens/s7/Pipeline.js';
+import { Releases } from './screens/s7/Releases.js';
+import { Rollback } from './screens/s7/Rollback.js';
 import { ClaudeConnection } from './screens/ClaudeConnection.js';
 import { CodeLookup } from './screens/CodeLookup.js';
 import { CrDetail } from './screens/CrDetail.js';
@@ -128,6 +134,12 @@ export const ROUTE_TABLE = [
   { path: '/p/:projectId/stage/7/environments', scr: 'SCR-65', element: <Environments /> },
   { path: '/p/:projectId/stage/7/pipeline', scr: 'SCR-66', element: <Pipeline /> },
   { path: '/p/:projectId/stage/7/performance', scr: 'SCR-67', element: <Performance /> },
+  { path: '/p/:projectId/stage/7/permits', scr: 'SCR-68', element: <Permits /> },
+  { path: '/p/:projectId/stage/7/findings', scr: 'SCR-69', element: <Findings /> },
+  { path: '/p/:projectId/stage/7/checklist', scr: 'SCR-70', element: <Checklist /> },
+  { path: '/p/:projectId/stage/7/rollback', scr: 'SCR-71', element: <Rollback /> },
+  { path: '/p/:projectId/stage/7/evidence', scr: 'SCR-72', element: <EvidencePack /> },
+  { path: '/p/:projectId/stage/7/releases', scr: 'SCR-73', element: <Releases /> },
   { path: '/p/:projectId/doc/:docId', scr: 'SCR-07', element: <DocumentView /> },
   { path: '/p/:projectId/doc/:docId/diff', scr: 'SCR-08', element: <VersionDiff /> },
   { path: '/p/:projectId/export', scr: 'SCR-09', element: <Export /> },

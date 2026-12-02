@@ -5,7 +5,8 @@
  * Mỗi kịch bản tải của `docs/RELEASE/perf/scenarios.yaml` một dòng: NFR, kịch bản, ngưỡng, giá trị đo
  * gần nhất, đạt hay không, bản build và cấu hình môi trường lúc đo. Dòng không đạt có "Tạo DEF" (mở
  * biểu mẫu SCR-62 với nguồn hiệu năng và mã NFR điền sẵn) và "Tạo CR" (đổi ngưỡng qua SCR-16). Lần chạy
- * là việc nền (API-11): chọn bản build và môi trường không phải production.
+ * là việc nền (API-11): chọn bản build và môi trường không phải production. Đầu trang có liên kết sang
+ * SCR-68 (văn bản cho phép pentest, TSK-168).
  */
 import { Button, NativeSelect, TextInput } from '@mantine/core';
 import { useState } from 'react';
@@ -141,12 +142,21 @@ export function Performance() {
           title={t('s7.perf.title')}
           sub={t('s7.perf.sub')}
           actions={
-            <Button
-              disabled={canEdit !== true || running || state === 'loading' || state === 'empty'}
-              onClick={() => setRunning(true)}
-            >
-              {t('s7.perf.run')}
-            </Button>
+            <>
+              <Button
+                disabled={canEdit !== true || running || state === 'loading' || state === 'empty'}
+                onClick={() => setRunning(true)}
+              >
+                {t('s7.perf.run')}
+              </Button>
+              <Button
+                component={Link}
+                variant="default"
+                to={`/p/${encodeURIComponent(projectId)}/stage/7/permits`}
+              >
+                {t('s7.perf.toPermits')}
+              </Button>
+            </>
           }
         />
         {canEdit === false ? <RoleNotice held={held} needs={t('s7.env.needs')} /> : null}
