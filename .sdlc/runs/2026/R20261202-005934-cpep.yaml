@@ -5,6 +5,20 @@ model: claude-opus-5-5
 connectionMode: subscription
 startedBy: huy
 startedAt: 2026-12-02T00:59:41Z
-outcome: running
+outcome: completed
 target: TSK-142
-units: []
+units:
+- name: 2e9e0a1
+  status: rejected
+  files:
+  - packages/web/src/locales/en.json
+  - packages/web/src/locales/vi.json
+  - packages/web/src/screens/s6/Defects.tsx
+  - packages/web/src/screens/s6/exec-text.ts
+  - packages/web/src/screens/s6/s6b.test.tsx
+  rejectReason: SYS-02
+  rejectDetail: 'thiếu dòng "Refs: <FR hoặc DEF>" ở đoạn cuối'
+endedAt: 2026-12-02T01:03:24Z
+inputTokens: 1939480
+outputTokens: 12739
+costNote: subscription
