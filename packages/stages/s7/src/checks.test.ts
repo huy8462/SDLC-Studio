@@ -54,7 +54,7 @@ const finding = (id: number, over: Partial<SecurityFinding> = {}): SecurityFindi
   location: '/x',
   status: 'new',
   build: B,
-  source: 'tool_scan',
+  source: 'tool',
   ...over,
 });
 
@@ -71,7 +71,7 @@ const GOOD: S7Data = {
       environment: 'SIT',
       sizing: '2 vCPU',
       metric: 'p95',
-      comparator: '<=',
+      comparator: 'lte',
       threshold: '500ms',
       measured: '410ms',
       passed: true,
