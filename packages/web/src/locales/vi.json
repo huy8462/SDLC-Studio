@@ -407,7 +407,8 @@
     "awaiting_sign": "Chờ ký",
     "signed": "Đã ký",
     "reopened": "Mở lại",
-    "label": "Cổng {{n}}"
+    "label": "Cổng {{n}}",
+    "optional": "Không bắt buộc"
   },
   "permission": {
     "admin": "Quản trị dự án",
@@ -480,9 +481,10 @@
     "domainPackHint": "Không sửa được sau khi tạo.",
     "sourceLanguage": "Ngôn ngữ gốc",
     "riskLevel": "Mức rủi ro",
-    "riskLevelHint": "Trước Pha 4 trường này chỉ để ghi nhận.",
+    "riskLevelHint": "Mức rủi ro quyết định cổng nào bắt buộc và vai trò ký của từng cổng.",
     "submit": "Tạo dự án",
-    "cancel": "Hủy"
+    "cancel": "Hủy",
+    "riskGates": "Cổng bắt buộc theo mức đã chọn: {{gates}}. Cổng khác là Không bắt buộc."
   },
   "overview": {
     "title": "Tổng quan dự án",
@@ -513,10 +515,10 @@
     "name": "Tên dự án",
     "nameError": "Nhập từ 1 đến 100 ký tự.",
     "riskLevel": "Mức rủi ro",
-    "riskLevelHint": "Từ Pha 4, mức rủi ro quyết định số cổng và vai trò ký.",
+    "riskLevelHint": "Đổi mức áp cấu hình cổng của mức mới cho các cổng chưa Đã ký.",
     "description": "Mô tả",
     "descriptionError": "Tối đa 1.000 ký tự.",
-    "gates": "Vai trò ký của từng cổng",
+    "gates": "Cổng bắt buộc và vai trò ký",
     "colGate": "Cổng",
     "colSignRoles": "Vai trò ký",
     "gateRoles": "Vai trò ký của cổng {{n}}",
@@ -548,7 +550,12 @@
       "project_config": "Sửa cấu hình dự án",
       "roles": "Gán vai trò",
       "connection": "Sửa kết nối Claude"
-    }
+    },
+    "colRequired": "Bắt buộc",
+    "gateRequired": "Cổng {{n}} bắt buộc",
+    "required": "Bắt buộc",
+    "optional": "Không bắt buộc",
+    "riskPreview": "Xem trước cấu hình cổng của mức {{level}}. Khi lưu, cổng chưa Đã ký nhận cấu hình này; cổng Đã ký giữ nguyên. Sửa vai trò ký sau khi lưu mức rủi ro."
   },
   "users": {
     "title": "Người dùng và vai trò",

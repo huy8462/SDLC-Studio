@@ -21,6 +21,7 @@ import {
 } from '../api/endpoints.js';
 import { AppShell, PageHeader, Screen } from '../components/AppShell.js';
 import { ErrorAlert } from '../components/DataState.js';
+import { requiredGates } from '../lib/risk.js';
 
 /** Gói miền của bản cài đặt; thay bằng `listDomainPacks` khi điểm cuối đó có (FR-PUB-08). */
 export const DOMAIN_PACKS = ['default'] as const;
@@ -207,6 +208,9 @@ export function ProjectCreate() {
                   }
                 />
               </div>
+              <p className="dim" data-testid="risk-gates">
+                {t('create.riskGates', { gates: requiredGates(form.riskLevel).join(', ') })}
+              </p>
               <div className="form-actions">
                 <Button type="submit" loading={create.isPending} disabled={denied}>
                   {t('create.submit')}

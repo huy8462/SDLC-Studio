@@ -13,6 +13,7 @@ import { err, ok, type Result } from '../kernel/index.js';
 import { authorizeAndLog } from './authorize.js';
 import type { OpenedProject, ProjectContext } from './context.js';
 import {
+  defaultGates,
   GATE_COUNT,
   RISK_LEVELS,
   type Actor,
@@ -135,9 +136,28 @@ async function saveProject(
 }
 
 /**
+ * Cấu hình cổng sau khi đổi mức rủi ro (FR-PRJ-10; TSK-158): cổng chưa Đã ký nhận cấu hình mặc định
+ * của mức mới (bắt buộc hay không, vai trò ký); cổng Đã ký hoặc Mở lại giữ nguyên cấu hình để hồ sơ
+ * ký đang có không đổi nghĩa. Hàm thuần.
+ */
+export function gatesForRiskChange(
+  current: readonly GateConfig[],
+  level: RiskLevel,
+  states: readonly Pick<GateState, 'gate' | 'status'>[],
+): GateConfig[] {
+  const keep = new Set(
+    states.filter((s) => s.status === 'signed' || s.status === 'reopened').map((s) => s.gate),
+  );
+  return defaultGates(level).map((d) => {
+    const old = current.find((g) => g.gate === d.gate);
+    return keep.has(d.gate) && old !== undefined ? old : d;
+  });
+}
+
+/**
  * Sửa tên, mô tả, mức rủi ro, pha hiện tại, tham số (điểm cuối `updateProject`). Trường khác (mã,
- * đường dẫn repo, gói miền) bị từ chối với SYS-02. Trước Pha 4 đổi mức rủi ro chỉ để ghi nhận,
- * không đổi cấu hình cổng (FR-PRJ-10).
+ * đường dẫn repo, gói miền) bị từ chối với SYS-02. Đổi mức rủi ro áp cấu hình cổng mặc định của mức
+ * mới cho các cổng chưa Đã ký (`gatesForRiskChange`), cùng một commit (FR-PRJ-10).
  */
 export async function updateProject(
   ctx: ProjectContext,
@@ -159,8 +179,15 @@ export async function updateProject(
     return err('SYS-02', { field: 'riskLevel' });
   }
   const current = opened.project.value;
+  let gates = current.gates;
+  if (patch.riskLevel !== undefined && patch.riskLevel !== current.riskLevel) {
+    const inputs = await readGateInputs(opened.repo, 'HEAD', current);
+    if (!inputs.ok) return inputs;
+    gates = gatesForRiskChange(current.gates, patch.riskLevel, gateStates(inputs.value));
+  }
   const next: Project = {
     ...current,
+    gates,
     ...(patch.name === undefined ? {} : { name: patch.name.trim() }),
     ...(patch.description === undefined ? {} : { description: patch.description }),
     ...(patch.riskLevel === undefined ? {} : { riskLevel: patch.riskLevel }),
@@ -170,9 +197,10 @@ export async function updateProject(
   if (next.description === '') delete (next as { description?: string }).description;
   const valid = validateProject(next);
   if (!valid.ok) return err('SYS-02', { field: String(valid.error.params['path'] ?? '') });
-  const changed = PATCH_FIELDS.filter(
+  const changed: string[] = PATCH_FIELDS.filter(
     (f) => !same((current as unknown as Record<string, unknown>)[f], next[f]),
   );
+  if (!same(current.gates, next.gates)) changed.push('gates');
   if (changed.length === 0) return ok(current);
   return saveProject(
     ctx,
@@ -186,8 +214,9 @@ export async function updateProject(
 }
 
 /**
- * Sửa vai trò ký của từng cổng (điểm cuối `saveGateConfig`). Phải đủ 8 cổng; trước Pha 4 mọi cổng
- * bắt buộc (FR-PRJ-10), gửi `required: false` bị từ chối với SYS-02.
+ * Sửa vai trò ký và cổng bắt buộc của từng cổng (điểm cuối `saveGateConfig`). Phải đủ 8 cổng. Từ
+ * Pha 4 cổng nhận `required: false` (FR-PRJ-10; TSK-158), ví dụ tắt cổng 4 của dự án không có giao
+ * diện ở mức Trung bình. Cổng không bắt buộc vẫn giữ vai trò ký (dùng khi bật lại hoặc vẫn nộp).
  */
 export async function saveGateConfig(
   ctx: ProjectContext,
@@ -210,9 +239,6 @@ export async function saveGateConfig(
     signRoles: g.signRoles.map((r) => r.trim()),
   }));
   const current = opened.project.value;
-  if (current.currentPhase < 4 && cleaned.some((g) => !g.required)) {
-    return err('SYS-02', { field: 'gates.required' });
-  }
   const next: Project = { ...current, gates: cleaned };
   const valid = validateProject(next);
   if (!valid.ok) return err('SYS-02', { field: String(valid.error.params['path'] ?? 'gates') });

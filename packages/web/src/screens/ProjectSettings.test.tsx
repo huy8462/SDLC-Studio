@@ -7,6 +7,7 @@ import { renderScreen, SESSION } from '../test/render.js';
 import {
   diffSettings,
   ProjectSettings,
+  riskPreview,
   splitRoles,
   validateSettings,
   valuesOf,
@@ -40,6 +41,46 @@ const PROJECT = {
   gates: ROLES.map((signRoles, i) => ({ gate: i + 1, required: true, signRoles })),
   params: { maxDataAgeDays: 90, viewports: [{ name: 'Máy tính', width: 1440, height: 900 }] },
 } as unknown as Project;
+
+describe('SCR-05 mức rủi ro quyết định cổng (TSK-158, FR-PRJ-10)', () => {
+  it('đổi mức chỉ gửi riskLevel; xem trước cổng bắt buộc và vai trò ký của mức mới', () => {
+    const v = valuesOf(PROJECT);
+    expect(diffSettings(PROJECT, { ...v, riskLevel: 'low' })).toEqual({
+      patch: { riskLevel: 'low' },
+    });
+    const low = riskPreview({ ...v, riskLevel: 'low' });
+    expect(low.required.map((r, i) => (r ? i + 1 : 0)).filter(Boolean)).toEqual([2, 5, 6]);
+    expect(riskPreview({ ...v, riskLevel: 'medium' }).roles[6]).toBe('Vận hành');
+    expect(riskPreview({ ...v, riskLevel: 'high' }).roles[6]).toBe('Vận hành, An toàn thông tin');
+  });
+
+  it('tắt cổng 4 gửi cấu hình cổng với required sai', () => {
+    const v = valuesOf(PROJECT);
+    const req = [...v.gateRequired];
+    req[3] = false;
+    const gates = diffSettings(PROJECT, { ...v, gateRequired: req }).gates;
+    expect(gates?.[3]).toEqual({
+      gate: 4,
+      required: false,
+      signRoles: ['Đơn vị nghiệp vụ', 'Trưởng thiết kế'],
+    });
+  });
+
+  it('chọn mức mới trên màn hình hiện xem trước, khóa bảng cổng', async () => {
+    renderScreen(<ProjectSettings />, {
+      path: '/p/SDLC-STUDIO/settings',
+      route: '/p/:projectId/settings',
+      handlers: {
+        'GET /session': SESSION,
+        'GET /projects/SDLC-STUDIO': { status: 200, body: PROJECT },
+        'GET /projects/SDLC-STUDIO/audit': { status: 200, body: [] },
+      },
+    });
+    const box = await screen.findByRole('checkbox', { name: 'Cổng 4 bắt buộc' });
+    expect((box as HTMLInputElement).checked).toBe(true);
+    expect((box as HTMLInputElement).disabled).toBe(false);
+  });
+});
 
 describe('SCR-05 Cấu hình dự án: kiểm và phần thay đổi', () => {
   it('tách vai trò ký theo dấu phẩy', () => {

@@ -216,7 +216,7 @@ export async function createProject(
     mainBranch: check.value.branch,
     currentPhase: 0,
     createdAt: timestamp(ctx.clock),
-    gates: defaultGates(),
+    gates: defaultGates(input.riskLevel),
     agentModels: [],
     params: defaultParams(),
   };

@@ -407,7 +407,8 @@
     "awaiting_sign": "Awaiting sign-off",
     "signed": "Signed",
     "reopened": "Reopened",
-    "label": "Gate {{n}}"
+    "label": "Gate {{n}}",
+    "optional": "Optional"
   },
   "permission": {
     "admin": "Project admin",
@@ -480,9 +481,10 @@
     "domainPackHint": "Cannot be changed after creation.",
     "sourceLanguage": "Source language",
     "riskLevel": "Risk level",
-    "riskLevelHint": "Before Phase 4 this field is for the record only.",
+    "riskLevelHint": "The risk level decides which gates are required and the sign-off roles of each gate.",
     "submit": "Create project",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "riskGates": "Required gates for the selected level: {{gates}}. Other gates are Optional."
   },
   "overview": {
     "title": "Project overview",
@@ -513,10 +515,10 @@
     "name": "Project name",
     "nameError": "Enter 1 to 100 characters.",
     "riskLevel": "Risk level",
-    "riskLevelHint": "From Phase 4, the risk level decides the number of gates and signing roles.",
+    "riskLevelHint": "Changing the level applies the new level's gate configuration to gates that are not Signed.",
     "description": "Description",
     "descriptionError": "Up to 1,000 characters.",
-    "gates": "Signing role for each gate",
+    "gates": "Required gates and sign-off roles",
     "colGate": "Gate",
     "colSignRoles": "Signing roles",
     "gateRoles": "Signing roles for gate {{n}}",
@@ -548,7 +550,12 @@
       "project_config": "Change project settings",
       "roles": "Assign roles",
       "connection": "Change Claude connection"
-    }
+    },
+    "colRequired": "Required",
+    "gateRequired": "Gate {{n}} required",
+    "required": "Required",
+    "optional": "Optional",
+    "riskPreview": "Preview of the gate configuration for level {{level}}. On save, gates that are not Signed take this configuration; Signed gates stay unchanged. Edit sign-off roles after saving the risk level."
   },
   "users": {
     "title": "Users and roles",

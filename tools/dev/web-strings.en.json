@@ -1236,5 +1236,15 @@
   "s3b.api.colComponent": "Component",
   "s3b.api.colTransport": "Transport",
   "s3b.api.colOps": "Contract operations",
-  "s3b.api.noApis": "No matching integration contract."
+  "s3b.api.noApis": "No matching integration contract.",
+  "create.riskLevelHint": "The risk level decides which gates are required and the sign-off roles of each gate.",
+  "create.riskGates": "Required gates for the selected level: {{gates}}. Other gates are Optional.",
+  "settings.riskLevelHint": "Changing the level applies the new level's gate configuration to gates that are not Signed.",
+  "settings.gates": "Required gates and sign-off roles",
+  "settings.colRequired": "Required",
+  "settings.gateRequired": "Gate {{n}} required",
+  "settings.required": "Required",
+  "settings.optional": "Optional",
+  "settings.riskPreview": "Preview of the gate configuration for level {{level}}. On save, gates that are not Signed take this configuration; Signed gates stay unchanged. Edit sign-off roles after saving the risk level.",
+  "gate.optional": "Optional"
 }

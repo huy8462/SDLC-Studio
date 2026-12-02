@@ -227,6 +227,29 @@ describe('điểm cuối nhóm dự án, người dùng, lưu vết, tổng quan
     expect(r.json<{ code: string }>().code).toBe('SYS-02');
   });
 
+  it('mức rủi ro: tạo dự án mức Thấp có 3 cổng bắt buộc; PATCH sang Cao bật lại đủ 8 cổng (TSK-158)', async () => {
+    server = await createTestServer();
+    await server.login();
+    await call('completeSetup', 'POST', '/api/v1/setup', 201, SETUP);
+    const t = await newRepo();
+    const created = await call('createProject', 'POST', '/api/v1/projects', 201, {
+      ...projectBody(t.repo.root),
+      riskLevel: 'low',
+    });
+    const required = (b: unknown) =>
+      (b as { gates: { gate: number; required: boolean }[] }).gates
+        .filter((g) => g.required)
+        .map((g) => g.gate);
+    expect(required(created)).toEqual([2, 5, 6]);
+    const r = await server.call({
+      method: 'PATCH',
+      url: '/api/v1/projects/SDLC-STUDIO',
+      payload: { riskLevel: 'high' },
+    });
+    expect(r.statusCode).toBe(200);
+    expect(required(r.json())).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  });
+
   it('tổng quan ghi bộ đệm phân tích tệp nguồn của dự án, lần mở sau không phân tích lại (NFR-09)', async () => {
     server = await createTestServer();
     repos.push(await setupProject(server, fixtureFiles('clean')));

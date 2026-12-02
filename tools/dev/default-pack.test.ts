@@ -4,6 +4,11 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import { parseDocument } from '@sdlc-studio/core/docstore';
+import { DEFAULT_SIGN_ROLES, RISK_LEVEL_GATES } from '@sdlc-studio/core/project';
+import {
+  DEFAULT_SIGN_ROLES as WEB_SIGN_ROLES,
+  RISK_LEVEL_GATES as WEB_RISK_LEVEL_GATES,
+} from '../../packages/web/src/lib/risk.js';
 import { createTempRepo } from '@sdlc-studio/core/testing';
 import { checkTrace } from '@sdlc-studio/core/trace';
 import { parse as parseYaml } from 'yaml';
@@ -21,6 +26,7 @@ interface PackTemplate {
 const pack = parseYaml(readFileSync(`${PACK}pack.yaml`, 'utf8')) as {
   name: string;
   templates: PackTemplate[];
+  riskLevels: unknown;
 };
 
 /** Chỗ đặt từng template trong repo thử, theo tên tệp ở DDD-01, DDD-02 mục 2.1. */
@@ -48,6 +54,12 @@ describe('gói miền mặc định (TSK-030)', () => {
       'uat@1',
       'acceptance@1',
     ]);
+  });
+
+  it('bảng mức rủi ro của gói khớp bảng của lõi (TSK-158, Open item 22)', () => {
+    expect(pack.riskLevels).toEqual(RISK_LEVEL_GATES);
+    expect(WEB_RISK_LEVEL_GATES).toEqual(RISK_LEVEL_GATES);
+    expect(WEB_SIGN_ROLES).toEqual(DEFAULT_SIGN_ROLES);
   });
 
   it.each(pack.templates)('parseDocument đọc được $id', (t) => {
