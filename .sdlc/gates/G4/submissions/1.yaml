@@ -1,0 +1,102 @@
+gate: 4
+seq: 1
+commit: 51dd173a14f39924c5796224868c8aded9b04d55
+submittedBy: huy
+submittedAt: 2026-12-02T00:44:03Z
+documents:
+- docId: UIUX
+  version: "0.2"
+result: pass
+checks:
+- check: CHK-COR-01
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-02
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-03
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-04
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-05
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-06
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-07
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-08
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-09
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-COR-10
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-COR-11
+  kind: stat
+  outcome: stat
+  value: "0"
+  violations: []
+- check: CHK-S4-01
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S4-02
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S4-03
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S4-04
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S4-05
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S4-06
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S4-07
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S4-08
+  kind: block
+  outcome: pass
+  value: 154/154
+  violations: []
+- check: CHK-S4-09
+  kind: flag
+  outcome: pass
+  value: "768"
+  violations: []
+- check: CHK-S4-10
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-S4-11
+  kind: stat
+  outcome: stat
+  value: "SCR 77; thiết kế 384; tệp màn hình 384; luồng 68; cạnh 108; ảnh 154; khả năng truy cập: critical 0, serious 0, moderate 0, minor 0; nhận xét: mới 0, đã sửa 0, thành CR 0, không sửa 0"
+  violations: []
