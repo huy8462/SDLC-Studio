@@ -199,6 +199,17 @@ describe('CHK-S7', () => {
     expect(failing(run(golive({ findings: [finding(1, { build: 'b6' })] })))).toEqual([]);
   });
 
+  it('tiêu chí chấp nhận 5 của SRS-07: 1 NFR không đạt, 1 phát hiện mức cao mở, checklist còn 1 mục: đúng 3 vi phạm', () => {
+    const perf = [{ ...(GOOD.perf[0] as PerfResult), measured: '900ms', passed: false }];
+    const checklist = GOOD.checklists[0] as S7Data['checklists'][number];
+    const items = checklist.items.map((i, n) => (n === 0 ? { ...i, done: false } : i));
+    const rs = run(golive({ perf, findings: [finding(1)], checklists: [{ ...checklist, items }] }));
+    expect(failing(rs)).toEqual(['CHK-S7-02', 'CHK-S7-04', 'CHK-S7-06']);
+    expect(
+      [...rs.values()].filter((r) => r.kind === 'block').flatMap((r) => r.violations),
+    ).toHaveLength(3);
+  });
+
   it('thiếu REL Dự kiến, thiếu kết quả đo, diễn tập, checklist, gói bằng chứng lệch commit', () => {
     expect(failing(run(golive({ releases: [] })))).toEqual([
       'CHK-S7-01',

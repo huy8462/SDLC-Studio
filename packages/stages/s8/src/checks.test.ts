@@ -128,6 +128,41 @@ describe('CHK-S8', () => {
     );
   });
 
+  it('tiêu chí chấp nhận 4 của SRS-08: 1 SCR thiếu UG, 1 cảnh báo thiếu bước xử lý, 1 ảnh của SCR đã đổi từ bản build cũ: đúng 3 vi phạm', () => {
+    const rs = run(
+      collected({
+        coverage: { missingScreens: ['SCR-03'], missingErrors: [], errorHelp: [], itemIssues: [] },
+        alerts: [{ name: 'Đầy đĩa', meaning: 'm', level: 'warning', emitter: 'e' }],
+        firstRelease: false,
+        updates: [
+          {
+            rel: 'REL-0.1.0',
+            target: 'UG-01',
+            cause: ['SCR-02'],
+            status: 'pending',
+            baseHash: 'h',
+          },
+        ],
+        screenshots: [
+          shot(1, 'vi'),
+          { ...shot(2, 'vi'), build: 'b0' },
+          shot(1, 'en'),
+          shot(2, 'en'),
+        ],
+      }),
+    );
+    expect(failing(rs)).toEqual(['CHK-S8-01', 'CHK-S8-03', 'CHK-S8-04']);
+    expect(
+      [...rs.values()].filter((r) => r.kind === 'block').flatMap((r) => r.violations),
+    ).toHaveLength(3);
+  });
+
+  it('tiêu chí chấp nhận 8 của SRS-08: release notes thiếu 1 DEF của REL: CHK-S8-06 đúng 1 vi phạm', () => {
+    const rs = run(collected({ releaseNotes: { vi: ['DEF-P4-001'], en: [] } }));
+    expect(failing(rs)).toEqual(['CHK-S8-06']);
+    expect(rs.get('CHK-S8-06')?.violations).toHaveLength(1);
+  });
+
   it('REL sau REL đầu: chỉ bước có SCR đã đổi cần ảnh mới', () => {
     const c = collected({
       firstRelease: false,
