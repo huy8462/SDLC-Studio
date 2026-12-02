@@ -3984,10 +3984,10 @@ export interface components {
             /** @description Mô tả */
             description: string;
             /**
-             * @description Lớp (BR-S5-25)
+             * @description Lớp (BR-S5-25) Ràng buộc: Bắt buộc khi ghi qua API; TSK sửa tay thiếu lớp vẫn đọc được, duyệt kế hoạch báo ERR-S5-08 (BR-S5-25)
              * @enum {string}
              */
-            layer: "database" | "backend" | "api" | "frontend" | "integration" | "other";
+            layer?: "database" | "backend" | "api" | "frontend" | "integration" | "other";
             /** @description Mốc Ràng buộc: Có trong WorkPlan.milestones */
             milestone?: string;
             /** @description Thành phần Ràng buộc: CMP tồn tại */

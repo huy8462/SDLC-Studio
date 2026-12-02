@@ -526,7 +526,7 @@ function TaskTable({
                     </Button>
                   </td>
                   <td>{x.description}</td>
-                  <td>{t(`s5.plan.layers.${x.layer}`)}</td>
+                  <td>{x.layer === undefined ? '—' : t(`s5.plan.layers.${x.layer}`)}</td>
                   <td title={x.milestone}>{shortMilestone(x.milestone)}</td>
                   <td>
                     <span className="code">{x.cmp}</span>

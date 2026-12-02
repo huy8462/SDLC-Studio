@@ -216,7 +216,7 @@ describe('SCR-54 Chi tiết TSK (TSK-132)', () => {
     expect(q.description).toContain('getTask');
   });
 
-  it('trả lại: lý do ngắn báo lỗi, lý do đủ thì gửi; nhận khi mọi kiểm tra đạt', async () => {
+  it('DEF-P4-051: trả lại: lý do trống báo ERR-S5-03, lý do ngắn báo lỗi, lý do đủ thì gửi; nhận khi mọi kiểm tra đạt', async () => {
     const r = renderTask(VIEW(TASK, []), ['author', 'signer'], {
       [`POST ${API}/s5/tasks/TSK-131/return`]: {
         status: 201,
@@ -229,9 +229,16 @@ describe('SCR-54 Chi tiết TSK (TSK-132)', () => {
     });
     await waitFor(() => expect(screen.getByRole('button', { name: 'Trả lại' })).toBeTruthy());
     expect(screen.queryByTestId('failing')).toBeNull();
+    // DEF-P4-051: lý do trống báo câu ERR-S5-03, không gọi máy chủ
+    fireEvent.click(screen.getByRole('button', { name: 'Trả lại' }));
+    await waitFor(() =>
+      expect(screen.getByText('Cần nhập lý do trả lại (ERR-S5-03)')).toBeTruthy(),
+    );
     fireEvent.change(screen.getByLabelText('Lý do trả lại'), { target: { value: 'ngắn' } });
     fireEvent.click(screen.getByRole('button', { name: 'Trả lại' }));
-    await waitFor(() => expect(screen.getByText('Lý do cần 10 đến 2000 ký tự.')).toBeTruthy());
+    await waitFor(() =>
+      expect(screen.getByText('Lý do cần 10 đến 2000 ký tự. (ERR-S5-03)')).toBeTruthy(),
+    );
     expect(r.server.calls.some((c) => c.path.endsWith('/return'))).toBe(false);
     fireEvent.change(screen.getByLabelText('Lý do trả lại'), {
       target: { value: 'Thiếu test cho BR-S5-05' },
@@ -326,6 +333,17 @@ describe('SCR-54 Chi tiết TSK (TSK-132)', () => {
     expect(r.server.calls.some((c) => c.path.endsWith('/assign'))).toBe(false);
   });
 
+  it('DEF-P4-055: TSK chỉ có trong bản sửa đổi chưa duyệt hiện Giao việc khóa kèm lý do ERR-S5-09', async () => {
+    const fresh: Task = { ...TASK, status: 'new' };
+    const r = renderTask({ ...VIEW(fresh), changes: [], pendingRevision: 2 }, ['author', 'signer']);
+    const why = await screen.findByTestId('assign-why');
+    expect(why.textContent).toBe(
+      'Công việc cần được rà lại trước khi giao: TSK nằm trong bản sửa đổi chưa duyệt (bản 2) (ERR-S5-09)',
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Giao việc' }));
+    expect(r.server.calls.some((c) => c.path.endsWith('/assign'))).toBe(false);
+  });
+
   it('không có quyền: nút bị khóa, không gọi máy chủ', async () => {
     const r = renderTask(VIEW(TASK, []), ['reader']);
     await waitFor(() => expect(screen.getByRole('button', { name: 'Nhận' })).toBeTruthy());
@@ -340,7 +358,7 @@ describe('SCR-54 Chi tiết TSK (TSK-132)', () => {
 });
 
 describe('SCR-55 Truy vết FR tới mã nguồn (TSK-132)', () => {
-  it('mở từ FR-S5-01: dòng của FR được đánh dấu, TSK mở SCR-54, FR chưa nhận tô màu', async () => {
+  it('mở từ FR-S5-01: dòng của FR được đánh dấu, TSK mở SCR-54, FR chưa nhận tô màu; DEF-P4-058: mỗi BR hiện unit test ghi mã BR', async () => {
     renderScreen(<CodeTraceScreen />, {
       path: '/p/SDLC-STUDIO/stage/5/trace?phase=3&fr=FR-S5-01',
       route: '/p/:projectId/stage/5/trace',
@@ -356,6 +374,10 @@ describe('SCR-55 Truy vết FR tới mã nguồn (TSK-132)', () => {
                 tasks: [{ code: 'TSK-121', status: 'accepted' }],
                 files: ['packages/stages/s5/src/plan.ts'],
                 tests: ['packages/stages/s5/src/plan.test.ts'],
+                brs: [
+                  { br: 'BR-S5-02', tests: ['packages/stages/s5/src/plan.test.ts'] },
+                  { br: 'BR-S5-03', tests: [] },
+                ],
                 accepted: true,
               },
               { fr: 'FR-S5-02', tasks: [], files: [], tests: [], accepted: false },
@@ -370,5 +392,11 @@ describe('SCR-55 Truy vết FR tới mã nguồn (TSK-132)', () => {
     expect(row.querySelector('a[href="/p/SDLC-STUDIO/stage/5/tasks/TSK-121"]')).toBeTruthy();
     expect(row.textContent).toContain('packages/stages/s5/src/plan.test.ts');
     expect(document.querySelector('tr[data-fr="FR-S5-02"]')?.className).toBe('flag');
+    expect(row.querySelector('li[data-br="BR-S5-02"]')?.textContent).toBe(
+      'BR-S5-02: packages/stages/s5/src/plan.test.ts',
+    );
+    expect(row.querySelector('li[data-br="BR-S5-03"]')?.textContent).toBe(
+      'BR-S5-03: chưa có unit test ghi mã BR',
+    );
   });
 });

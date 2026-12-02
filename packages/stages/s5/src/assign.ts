@@ -368,7 +368,13 @@ export async function assignTask(
   const before = await readS5Data(opened.repo, head.value);
   if (!before.ok) return before;
   const task = before.value.tasks.get(code);
-  if (task === undefined) return err('SYS-03', { tsk: code });
+  if (task === undefined) {
+    // DEF-P4-057: TSK chỉ có trong bản sửa đổi chưa duyệt báo ERR-S5-09 kèm nguyên nhân (bổ sung
+    // DEF-P4-010: điều kiện đã có ở `assignProblem` nhưng hàm giao dừng ở SYS-03 trước khi gọi tới).
+    const why = assignProblem(before.value, code);
+    if (!why.ok) return why;
+    return err('SYS-03', { tsk: code });
+  }
   const drift = await checkDesignDrift(ctx, opened, actor, task.batch);
   if (!drift.ok) return drift;
   const now = drift.value.marked.length > 0 ? await headCommit(opened.repo) : head;

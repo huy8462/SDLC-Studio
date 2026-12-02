@@ -252,7 +252,9 @@ describe('phạm vi viết lại một mục (BR-S2-22, ERR-S2-03)', () => {
   it('DEF-P4-008: mục cấp 2 ngoài phạm vi có mục con được phép: giữ mục con mới, lấy lại phần còn lại', async () => {
     const sub = SRS_B.replace('FR liên quan: FR-BAL-03.', 'FR liên quan: FR-BAL-03 (khả dụng).');
     expect(
-      await unit({ 'docs/SRS/srs-b.vi.md': sub.replace('## 1. Màn hình\n', '## 1. Màn hình\n\nThêm.\n') }),
+      await unit({
+        'docs/SRS/srs-b.vi.md': sub.replace('## 1. Màn hình\n', '## 1. Màn hình\n\nThêm.\n'),
+      }),
     ).toBe('giữ phần hợp lệ, ERR-S2-03: sections: docs/SRS/srs-b.vi.md#1');
     expect(disk('docs/SRS/srs-b.vi.md')).toBe(sub);
   });

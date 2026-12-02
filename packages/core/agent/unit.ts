@@ -43,6 +43,7 @@ export interface UnitContext {
   readonly author: CommitAuthor;
   readonly commitOptions?: CommitOptions;
   /** Việc của định nghĩa tác tử trước khi kiểm đơn vị (`AgentDefinition.beforeUnit`). */
+  // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- Result<void> của hàm cũ vẫn hợp lệ
   readonly prepare?: (name: string) => Promise<Result<void | UnitWarning>>;
 }
 

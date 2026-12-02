@@ -410,6 +410,9 @@ export const FIXTURES_S46 = {
   // TC-MAU-003 Đạt trên build-mau-101 (SIT-002) (TC-S6-056, 088).
   's6-003-dat-101': (repo, ctx) =>
     sitRun(repo, ctx, 2, 'build-mau-101', [['TC-MAU-003', 'pass', true]]),
+  // Đợt SIT-003 trên build-mau-102 chỉ chạy TC-MAU-006: build-mau-102 đã khai báo, TC-MAU-003 chưa chạy trên đó (TC-S6-088).
+  's6-102-khong-003': (repo, ctx) =>
+    sitRun(repo, ctx, 3, 'build-mau-102', [['TC-MAU-006', 'pass']]),
   // TC-MAU-003 Đạt trên build-mau-102 (SIT-003) (TC-S6-057).
   's6-003-dat-102': (repo, ctx) =>
     sitRun(repo, ctx, 3, 'build-mau-102', [['TC-MAU-003', 'pass', true]]),

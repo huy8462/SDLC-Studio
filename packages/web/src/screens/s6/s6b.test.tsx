@@ -572,7 +572,7 @@ describe('SCR-61 Nhập kết quả thủ công', () => {
     expect(screen.queryByRole('link', { name: `${'a'.repeat(64)}.png` })).toBeNull();
   });
 
-  it('bước Không đạt cần nhận xét; lưu gửi từng bước; mở Ghi DEF điền sẵn', async () => {
+  it('DEF-P4-052: bước Không đạt cần nhận xét (câu ERR-S6-06); lưu gửi từng bước; mở Ghi DEF điền sẵn', async () => {
     const r = open(
       <ManualResult />,
       `${P}/runs/2/results/TC-AB-003`,
@@ -594,7 +594,12 @@ describe('SCR-61 Nhập kết quả thủ công', () => {
     fireEvent.click(within(step1).getByLabelText('Đạt'));
     fireEvent.click(within(step2).getByLabelText('Không đạt'));
     fireEvent.click(screen.getByRole('button', { name: 'Lưu kết quả' }));
-    await screen.findByText(/Nhận xét cần 5 đến 2.000 ký tự/);
+    // DEF-P4-052: nhận xét trống báo câu ERR-S6-06; sai độ dài báo cỡ kèm mã
+    await screen.findByText('Cần nhập nhận xét cho bước không đạt (ERR-S6-06)');
+    expect(r.server.calls.some((c) => c.method === 'PUT')).toBe(false);
+    fireEvent.change(within(step2).getByLabelText('Nhận xét'), { target: { value: 'lỗi' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu kết quả' }));
+    await screen.findByText('Nhận xét cần 5 đến 2.000 ký tự (đang có 3). (ERR-S6-06)');
     expect(r.server.calls.some((c) => c.method === 'PUT')).toBe(false);
     fireEvent.change(within(step2).getByLabelText('Nhận xét'), {
       target: { value: 'Không báo cần lý do' },
@@ -729,6 +734,36 @@ describe('SCR-62 Sổ lỗi và chi tiết DEF', () => {
       tc: 'TC-AB-004',
       requirement: 'FR-AB-02',
     });
+  });
+
+  it('DEF-P4-056: Lưu DEF bấm được; thiếu mã yêu cầu báo ERR-S6-05, tiêu đề và bước tái hiện sai độ dài báo tại trường, không gọi máy chủ', async () => {
+    const r = open(
+      <Defects />,
+      `${P}/defects${newDefectQuery({ tc: 'TC-AB-004', requirement: '', build: B, reproSteps: 'Mở màn' })}`,
+      '/p/:projectId/stage/6/defects/:def?',
+      {
+        [`GET ${S6}/defects`]: { status: 200, body: [] },
+        [`POST ${S6}/defects`]: { status: 201, body: defect('DEF-004') },
+      },
+    );
+    await stateIs('default');
+    fireEvent.change(screen.getByLabelText(/^Tiêu đề/), { target: { value: 'Lỗi.' } });
+    const save = screen.getByRole('button', { name: 'Lưu DEF' }) as HTMLButtonElement;
+    expect(save.disabled).toBe(false);
+    fireEvent.click(save);
+    await screen.findByText('Cần ghi mã yêu cầu hoặc tạo CR (ERR-S6-05)');
+    expect(screen.getByText('Tiêu đề cần 5 đến 150 ký tự (đang có 4).')).toBeTruthy();
+    expect(screen.getByText('Bước tái hiện cần 10 đến 5.000 ký tự (đang có 6).')).toBeTruthy();
+    expect(r.server.calls.some((c) => c.method === 'POST')).toBe(false);
+    // Ngoài yêu cầu mà không có mã CR: câu ERR-S6-05 ở ô Mã CR
+    fireEvent.click(screen.getByLabelText(/^Ngoài yêu cầu/));
+    fireEvent.click(save);
+    expect(
+      within(screen.getByLabelText(/^Mã CR/).closest('.field') as HTMLElement).getByText(
+        'Cần ghi mã yêu cầu hoặc tạo CR (ERR-S6-05)',
+      ),
+    ).toBeTruthy();
+    expect(r.server.calls.some((c) => c.method === 'POST')).toBe(false);
   });
 
   it('sổ lỗi trống', async () => {

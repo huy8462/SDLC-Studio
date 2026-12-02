@@ -194,7 +194,7 @@ describe('truy vết FR tới mã nguồn (FR-S5-12)', () => {
     expect(mentions('SBR-A-01', 'FR-A-01')).toBe(false);
   });
 
-  it('hàm thuần: FR chưa có TSK Đã nhận được đánh dấu; tệp theo commit gộp; test theo mã FR, BR', () => {
+  it('hàm thuần: FR chưa có TSK Đã nhận được đánh dấu; tệp theo commit gộp; test theo mã FR, BR (DEF-P4-058: mỗi BR kèm unit test ghi mã BR)', () => {
     const rows = codeTraceRows({
       frs: ['FR-A-01', 'FR-A-02'],
       tasks: [
@@ -203,7 +203,7 @@ describe('truy vết FR tới mã nguồn (FR-S5-12)', () => {
         { code: 'TSK-003', status: 'not_applicable', frCodes: ['FR-A-02'] },
       ],
       mergeFiles: new Map([['m1', ['src/a.ts', 'src/a.test.ts']]]),
-      brOf: (fr) => (fr === 'FR-A-01' ? ['BR-A-01'] : []),
+      brOf: (fr) => (fr === 'FR-A-01' ? ['BR-A-02', 'BR-A-01'] : []),
       tests: new Map([
         ['src/a.test.ts', 'it("BR-A-01: a")'],
         ['src/b.test.ts', 'it("khác")'],
@@ -215,6 +215,10 @@ describe('truy vết FR tới mã nguồn (FR-S5-12)', () => {
         tasks: [{ code: 'TSK-001', status: 'accepted' }],
         files: ['src/a.test.ts', 'src/a.ts'],
         tests: ['src/a.test.ts'],
+        brs: [
+          { br: 'BR-A-01', tests: ['src/a.test.ts'] },
+          { br: 'BR-A-02', tests: [] },
+        ],
         accepted: true,
       },
       {
@@ -222,6 +226,7 @@ describe('truy vết FR tới mã nguồn (FR-S5-12)', () => {
         tasks: [{ code: 'TSK-002', status: 'ready' }],
         files: [],
         tests: [],
+        brs: [],
         accepted: false,
       },
     ]);
@@ -241,6 +246,7 @@ describe('truy vết FR tới mã nguồn (FR-S5-12)', () => {
         tasks: [{ code: 'TSK-001', status: 'accepted' }],
         files: ['src/a.test.ts', 'src/a.ts'],
         tests: ['src/a.test.ts'],
+        brs: [],
         accepted: true,
       },
       {
@@ -248,6 +254,7 @@ describe('truy vết FR tới mã nguồn (FR-S5-12)', () => {
         tasks: [{ code: 'TSK-002', status: 'ready' }],
         files: [],
         tests: [],
+        brs: [],
         accepted: false,
       },
     ]);

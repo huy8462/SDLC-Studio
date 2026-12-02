@@ -7,7 +7,7 @@ import type { ExampleResult } from '../../api/s2.js';
 import { renderScreen, SESSION, type Handlers } from '../../test/render.js';
 import { Apis } from './Apis.js';
 import { Diagrams } from './Diagrams.js';
-import { exampleText, outcomeOf, Quality, sentenceOf } from './Quality.js';
+import { declaredText, exampleText, outcomeOf, Quality, sentenceOf } from './Quality.js';
 import {
   diagramBlocks,
   fieldTables,
@@ -208,7 +208,7 @@ describe('đọc văn bản SRS (s2-text)', () => {
     expect(f.nfr).toHaveLength(2);
   });
 
-  it('ví dụ số: kết quả và văn bản; câu chứa từ mơ hồ', () => {
+  it('ví dụ số: kết quả và văn bản; câu chứa từ mơ hồ (DEF-P4-062: định dạng kết quả khai báo)', () => {
     const ex: ExampleResult = {
       br: 'BR-ORD-01',
       matches: false,
@@ -225,6 +225,14 @@ describe('đọc văn bản SRS (s2-text)', () => {
     expect(outcomeOf(ex)).toBe('mismatch');
     expect(outcomeOf({ br: 'BR-1', matches: false, problem: 'ERR-S2-02' })).toBe('incomplete');
     expect(exampleText(ex)).toBe('A ÷ B × 100 (A = 39, B = 41)');
+    // DEF-P4-062: kết quả khai báo cùng định dạng số với cột Tính lại
+    expect(declaredText(ex, 'vi')).toBe('95,2');
+    const dot: ExampleResult = {
+      ...ex,
+      example: { ...(ex.example as NonNullable<ExampleResult['example']>), result: '95.2' },
+    };
+    expect(declaredText(dot, 'vi')).toBe('95,2');
+    expect(declaredText(dot, 'en')).toBe('95.2');
     expect(sentenceOf('| FR-TRC-01 | Kiểm tra truy vết nhanh | BRQ-1 |', 'nhanh')).toBe(
       'Kiểm tra truy vết nhanh',
     );

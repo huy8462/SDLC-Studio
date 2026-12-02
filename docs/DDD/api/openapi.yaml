@@ -12014,7 +12014,7 @@ components:
           - frontend
           - integration
           - other
-          description: Lớp (BR-S5-25)
+          description: "Lớp (BR-S5-25) Ràng buộc: Bắt buộc khi ghi qua API; TSK sửa tay thiếu lớp vẫn đọc được, duyệt kế hoạch báo ERR-S5-08 (BR-S5-25)"
         milestone:
           type: string
           description: "Mốc Ràng buộc: Có trong WorkPlan.milestones"
@@ -12088,7 +12088,6 @@ components:
       - code
       - batch
       - description
-      - layer
       - cmp
       - doneCriteria
       - needsReview

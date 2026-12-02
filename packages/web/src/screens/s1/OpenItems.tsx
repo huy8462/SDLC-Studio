@@ -150,9 +150,10 @@ function DecisionForm({
 }
 
 /** Tài liệu BRD gốc (không phải bản dịch) của dự án, nếu có. */
-function useBrdId(projectId: string): string | undefined {
+function useBrdId(projectId: string): { readonly pending: boolean; readonly id?: string } {
   const docs = useDocuments(projectId, 1);
-  return docs.data?.find((d) => d.type === 'BRD' && d.translationOf === undefined)?.docId;
+  const id = docs.data?.find((d) => d.type === 'BRD' && d.translationOf === undefined)?.docId;
+  return { pending: docs.isPending, ...(id ? { id } : {}) };
 }
 
 function BrdCodes({
@@ -167,6 +168,9 @@ function BrdCodes({
   readonly children: (codes: readonly string[]) => ReactNode;
 }) {
   const view = useDocument(projectId, docId, undefined);
+  // Chờ đọc xong BRD mới hiện liên kết, tránh bấm sớm mở SCR-16 thiếu mã liên quan (DEF-P4-063);
+  // đọc lỗi thì vẫn hiện liên kết không kèm mã.
+  if (view.isPending) return null;
   return <>{children(view.data ? openItemCodes(view.data.source, n) : [])}</>;
 }
 
@@ -197,8 +201,10 @@ function CrLink({
       {t('s1.openItems.createCr')}
     </Link>
   );
-  return brd ? (
-    <BrdCodes projectId={projectId} docId={brd} n={item.no}>
+  // Chờ danh sách tài liệu để liên kết mang mã liên quan (DEF-P4-063).
+  if (brd.pending) return null;
+  return brd.id ? (
+    <BrdCodes projectId={projectId} docId={brd.id} n={item.no}>
       {link}
     </BrdCodes>
   ) : (

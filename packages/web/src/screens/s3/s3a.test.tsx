@@ -652,9 +652,9 @@ describe('SCR-41 ADR', () => {
     fireEvent.click(within(detail).getByRole('link', { name: 'ADR-010' }));
     await waitFor(() => expect(card('section[data-adr]').getAttribute('data-adr')).toBe('ADR-010'));
     expect(location()).toBe('/p/SDLC-STUDIO/stage/3/adrs/ADR-010');
-    expect(screen.getByRole('tab', { name: 'Đã chọn 2' /* DEF-P4-041 */ }).getAttribute('aria-selected')).toBe(
-      'true',
-    );
+    expect(
+      screen.getByRole('tab', { name: 'Đã chọn 2' /* DEF-P4-041 */ }).getAttribute('aria-selected'),
+    ).toBe('true');
   });
 
   it('DEF-P4-042: dòng ADR Bị thay thế ở danh sách liên kết tới ADR mới', async () => {

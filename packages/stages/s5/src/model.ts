@@ -441,9 +441,20 @@ export const validateWorkPlan = (value: unknown, file: string): Result<WorkPlan>
 export const validateTask = (value: unknown, file: string): Result<Task> =>
   withProblem(validateTaskShape(value, { file }), taskProblem, file);
 
+/**
+ * Lớp để trống trong tệp sửa tay (`layer:` hay `layer: ''`, YAML đọc ra null) coi như thiếu lớp
+ * (DEF-P4-053, bổ sung DEF-P4-007).
+ */
+function dropEmptyLayer(value: unknown): unknown {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return value;
+  const layer = (value as { layer?: unknown }).layer;
+  if (layer !== null && layer !== '') return value;
+  return Object.fromEntries(Object.entries(value).filter(([k]) => k !== 'layer'));
+}
+
 /** Đọc TSK từ tệp trong repo (lược đồ đọc, DEF-P4-007). */
 export const readTask = (value: unknown, file: string): Result<Task> =>
-  withProblem(validateTaskReadShape(value, { file }), taskProblem, file);
+  withProblem(validateTaskReadShape(dropEmptyLayer(value), { file }), taskProblem, file);
 
 export const validateRevisionDraft = (value: unknown, file: string): Result<RevisionDraft> => {
   const shape = validateRevisionDraftShape(value, { file });

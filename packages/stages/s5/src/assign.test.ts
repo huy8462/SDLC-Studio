@@ -41,7 +41,8 @@ import {
   refsOf,
   type BranchCommit,
 } from './commit-rules.js';
-import { draftOnlyTask } from './revision.js';
+import { saveTasks } from './plan.js';
+import { draftOnlyTask, openPlanRevision } from './revision.js';
 import { contextPath } from './context.js';
 import type { Task } from './model.js';
 import { without } from './plan-edit.js';
@@ -130,7 +131,12 @@ describe('điều kiện giao TSK (mục 5.3)', () => {
 describe('DEF-P4-047: quy ước commit và test ghi mã DEF là kiểm tra Chặn của việc nhận', () => {
   it('commit sai quy ước, thiếu test ghi mã DEF nêu trong ERR-S5-06; ghi ngoài phạm vi tách riêng', () => {
     const commit = { sha: 'a'.repeat(40), message: 'x', files: ['src/a.ts'] };
-    const convention = { sha: commit.sha, code: 'SYS-02' as const, reasons: ['thiếu Refs'], files: [] };
+    const convention = {
+      sha: commit.sha,
+      code: 'SYS-02' as const,
+      reasons: ['thiếu Refs'],
+      files: [],
+    };
     const scope = { ...convention, code: 'ERR-PRJ-05' as const };
     expect(branchFailures({ commits: [commit], problems: [], missingDefTests: [] })).toEqual([]);
     expect(
@@ -145,7 +151,12 @@ describe('DEF-P4-047: quy ước commit và test ghi mã DEF là kiểm tra Ch�
 describe('DEF-P4-010: TSK chỉ có trong bản sửa đổi chưa duyệt', () => {
   it('giao việc trả ERR-S5-09 kèm nguyên nhân, không phải SYS-03', () => {
     const base = data();
-    const draft = { batch: 'P1', number: 1, tasks: [{ ...(READY[0] as Task), code: 'TSK-914' }], removed: [] };
+    const draft = {
+      batch: 'P1',
+      number: 1,
+      tasks: [{ ...(READY[0] as Task), code: 'TSK-914' }],
+      removed: [],
+    };
     const withDraft: S5Data = { ...base, revisions: new Map([['P1', draft]]) };
     expect(draftOnlyTask(withDraft, 'TSK-914')).toMatchObject({ draft: { number: 1 } });
     expect(draftOnlyTask(withDraft, 'TSK-001')).toBeUndefined();
@@ -339,6 +350,48 @@ function commitIn(cwd: string, command: ClaudeCommand, file: string, message: st
 const taskFile = (root: string, c: string) => readFileSync(join(root, taskPath(c)), 'utf8');
 
 describe('giao TSK với bộ nối Claude giả (TSK-127)', () => {
+  it('DEF-P4-057: giao TSK chỉ có trong bản sửa đổi chưa duyệt trả ERR-S5-09 kèm nguyên nhân, không phải SYS-03', async () => {
+    const f = await agentSetup();
+    const who = actor(['author']);
+    const clock = new FakeClock('2026-12-02T09:00:00Z');
+    const opening = await openPlanRevision(
+      f.ctx,
+      f.opened,
+      who,
+      'P1',
+      'Thêm TSK theo CR-05 đã duyệt',
+      clock,
+    );
+    if (!opening.ok) throw new Error(JSON.stringify(opening.error));
+    const added = without(READY[1] as Task, ['code', 'status']) as Task;
+    const saved = await saveTasks(f.ctx, f.opened, who, 'P1', [...READY, added]);
+    if (!saved.ok) throw new Error(JSON.stringify(saved.error));
+    const [created] = saved.value.created;
+    const r = await assignTask(
+      f.ctx,
+      f.opened,
+      f.deps(() => ({ lines: [RESULT] })),
+      who,
+      created ?? '',
+    );
+    expect(!r.ok && [r.error.code, r.error.params['reason']]).toEqual([
+      'ERR-S5-09',
+      'TSK nằm trong bản sửa đổi chưa duyệt',
+    ]);
+    expect(f.commands).toHaveLength(0);
+    expect(
+      code(
+        await assignTask(
+          f.ctx,
+          f.opened,
+          f.deps(() => ({ lines: [RESULT] })),
+          who,
+          'TSK-999',
+        ),
+      ),
+    ).toBe('SYS-03');
+  });
+
   it('phụ thuộc chưa nhận: ERR-S5-02, không tạo nhánh', async () => {
     const f = await agentSetup();
     const r = await assignTask(

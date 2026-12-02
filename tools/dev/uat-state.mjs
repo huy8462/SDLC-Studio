@@ -50,7 +50,11 @@ async function main() {
   const argv = process.argv.slice(2);
   if (argv.includes('--list')) {
     for (const [uc, p] of Object.entries(UAT_PREP))
-      console.log(uc, JSON.stringify(p.reset), p.steps ? `(bước riêng: ${Object.keys(p.steps)})` : '');
+      console.log(
+        uc,
+        JSON.stringify(p.reset),
+        p.steps ? `(bước riêng: ${Object.keys(p.steps)})` : '',
+      );
     return;
   }
   const i = argv.indexOf('--url');

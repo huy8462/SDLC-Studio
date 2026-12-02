@@ -419,7 +419,14 @@ function DecideCard({
         autosize
         minRows={2}
         value={reason}
-        error={tried && !reasonOk(reason) ? t('s5.task.reasonError', RETURN_REASON) : undefined}
+        error={
+          tried && !reasonOk(reason)
+            ? // DEF-P4-051: lý do trống báo câu ERR-S5-03 (SRS-05 mục 9), sai độ dài báo cỡ kèm mã
+              reason.trim() === ''
+              ? `${t('errors.ERR-S5-03.message')} (ERR-S5-03)`
+              : `${t('s5.task.reasonError', RETURN_REASON)} (ERR-S5-03)`
+            : undefined
+        }
         onChange={(e) => setReason(e.currentTarget.value)}
       />
       <div className="row">
@@ -513,6 +520,10 @@ export function TaskDetailScreen() {
   const lockDecide = !roles.canDecide;
   const lockTitle = t('errors.ERR-PRJ-05.message');
   const task = view?.task;
+  const assignWhy = (v: typeof view): string =>
+    v?.pendingRevision === undefined
+      ? t('errors.ERR-S5-01.message')
+      : `${t('errors.ERR-S5-09.message')}: ${t('s5.task.inRevision', { n: v.pendingRevision })} (ERR-S5-09)`;
   return (
     <AppShell user={session.data?.user} project={{ code: projectId }}>
       <Screen scr="SCR-54" state={state}>
@@ -541,15 +552,13 @@ export function TaskDetailScreen() {
                   </Button>
                 ) : task.status === 'new' && !running ? (
                   // TSK Mới: kế hoạch chưa duyệt; nút khóa kèm lý do ERR-S5-01 (BR-S5-08; DEF-P4-023).
+                  // TSK chỉ có trong bản sửa đổi chưa duyệt: lý do ERR-S5-09 kèm nguyên nhân (DEF-P4-055).
                   <>
-                    <Button
-                      {...lockProps(true, t('errors.ERR-S5-01.message'))}
-                      aria-describedby="assign-why"
-                    >
+                    <Button {...lockProps(true, assignWhy(view))} aria-describedby="assign-why">
                       {t('s5.task.assign')}
                     </Button>
                     <span className="dim" id="assign-why" data-testid="assign-why">
-                      {t('errors.ERR-S5-01.message')}
+                      {assignWhy(view)}
                     </span>
                   </>
                 ) : null}

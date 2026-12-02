@@ -87,7 +87,10 @@ export function StepForm({
                   onChange={(e) => onChange(s.n, { ...d, message: e.currentTarget.value })}
                   error={
                     (showErrors || charCount(d.message) > STEP_MESSAGE.max) && problem === 'message'
-                      ? t('s6x.step.messageError', { n: charCount(d.message) })
+                      ? // DEF-P4-052: nhận xét trống báo câu ERR-S6-06 (SRS-06), sai độ dài báo cỡ kèm mã
+                        d.message.trim() === ''
+                        ? `${t('errors.ERR-S6-06.message')} (ERR-S6-06)`
+                        : `${t('s6x.step.messageError', { n: charCount(d.message) })} (ERR-S6-06)`
                       : undefined
                   }
                 />

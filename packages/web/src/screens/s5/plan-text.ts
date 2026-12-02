@@ -33,7 +33,7 @@ export function taskOrder(
   buildOrder: readonly string[] = [],
 ): EditTask[] {
   const rank = (t: EditTask) => {
-    const i = buildOrder.indexOf(t.layer);
+    const i = t.layer === undefined ? -1 : buildOrder.indexOf(t.layer);
     return i < 0 ? buildOrder.length : i;
   };
   const byKey = (a: EditTask, b: EditTask) =>
@@ -263,5 +263,5 @@ export function planStats(view: WorkPlanView, tasks: readonly EditTask[]): PlanS
 /** Lớp có TSK còn sống nhưng chưa có trong thứ tự xây (máy chủ báo SYS-02 khi lưu). */
 export const missingLayers = (buildOrder: readonly string[], tasks: readonly EditTask[]) =>
   [...new Set(tasks.filter(isLive).map((t) => t.layer))].filter(
-    (l): l is TaskLayer => !buildOrder.includes(l),
+    (l): l is TaskLayer => l !== undefined && !buildOrder.includes(l),
   );

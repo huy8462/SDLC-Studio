@@ -452,7 +452,7 @@ describe('SCR-29 Điểm mở và quyết định', () => {
     expect(history.textContent).toContain('Điểm mở 54: Chakra (2026-11-20)');
   });
 
-  it('BRD đã ký: báo ERR-S1-03 và nút Tạo CR dẫn sang SCR-16 (DEF-P4-021: kèm mã liên quan)', async () => {
+  it('BRD đã ký: báo ERR-S1-03 và nút Tạo CR dẫn sang SCR-16 (DEF-P4-021: kèm mã liên quan; DEF-P4-063: liên kết chỉ hiện khi đã có mã)', async () => {
     open(<OpenItems />, `${P}/open-items`, route, {
       [`GET ${API}/open-items`]: { status: 200, body: ITEMS },
       [`GET /projects/SDLC-STUDIO/documents`]: {
@@ -483,13 +483,12 @@ describe('SCR-29 Điểm mở và quyết định', () => {
     fireEvent.click(save);
     const alert = await screen.findByRole('alert');
     expect(alert.querySelector('[data-err]')?.getAttribute('data-err')).toBe('ERR-S1-03');
-    const cr = screen.getByRole('link', { name: 'Tạo CR' });
+    const cr = await screen.findByRole('link', { name: 'Tạo CR' });
     expect(cr.className).toContain('primary');
     // DEF-P4-021: mở SCR-16 với mã liên quan (BO, BRQ của đoạn nhắc điểm mở) và nội dung điểm mở.
-    await waitFor(() =>
-      expect(new URL(cr.getAttribute('href') ?? '', 'http://x').searchParams.get('codes')).toBe(
-        'BRQ-02',
-      ),
+    // DEF-P4-063: liên kết chỉ hiện sau khi đọc xong BRD, nên ngay lần đầu thấy đã kèm mã.
+    expect(new URL(cr.getAttribute('href') ?? '', 'http://x').searchParams.get('codes')).toBe(
+      'BRQ-02',
     );
     expect(cr.getAttribute('href')).toContain('/p/SDLC-STUDIO/cr/new?');
   });

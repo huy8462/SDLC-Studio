@@ -127,6 +127,7 @@ async function baseText(ctx: DefinitionContext, path: string): Promise<string> {
 export async function checkRewriteUnit(
   dir: string,
   ctx: DefinitionContext,
+  // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- Result<void> của hàm cũ vẫn hợp lệ
 ): Promise<Result<void | UnitWarning>> {
   const scope = await scopeOf(ctx);
   if (!scope.ok) return scope;
@@ -164,7 +165,9 @@ export async function checkRewriteUnit(
     if (c.path === scope.value.path) {
       const kept = parseDocument(c.path, Buffer.from(text, 'utf8'));
       const codes = new Set(kept.ok ? kept.value.declarations.map((d) => d.code) : []);
-      lost.push(...scope.value.codes.filter((x) => !codes.has(x)).map((x) => `${c.path}: mất mã ${x}`));
+      lost.push(
+        ...scope.value.codes.filter((x) => !codes.has(x)).map((x) => `${c.path}: mất mã ${x}`),
+      );
     }
   }
   if (lost.length > 0) return err('ERR-S2-03', { sections: [...lost, ...dropped].join(', ') });

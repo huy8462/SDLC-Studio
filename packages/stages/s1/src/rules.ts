@@ -97,7 +97,11 @@ export function safeAttachmentName(name: string): string | undefined {
 /** Kiểm một tệp đính kèm: cỡ, đuôi, chữ ký đầu tệp (ERR-S1-04). Trả đường dẫn lưu trong repo. */
 export function checkAttachment(name: string, bytes: Uint8Array): Result<{ path: string }> {
   const safe = safeAttachmentName(name);
-  const limit = { maxBytes: ATTACHMENT_MAX_BYTES, extensions: ATTACHMENT_EXTENSIONS.join(', ') };
+  // Định dạng viết hoa như SRS-01 ("PDF, DOCX, ...") để hiện trong thông báo (DEF-P4-061).
+  const limit = {
+    maxBytes: ATTACHMENT_MAX_BYTES,
+    extensions: ATTACHMENT_EXTENSIONS.map((x) => x.toUpperCase()).join(', '),
+  };
   if (safe === undefined) return err('ERR-S1-04', { ...limit, reason: 'name' });
   if (bytes.byteLength > ATTACHMENT_MAX_BYTES)
     return err('ERR-S1-04', { ...limit, reason: 'size' });
@@ -360,7 +364,9 @@ export function decisionChangeText(
 ): string {
   const old = prev?.trim();
   if (old && old !== next)
-    return lang === 'vi' ? `Đổi phương án: ${old} thành ${next}` : `Option changed: ${old} to ${next}`;
+    return lang === 'vi'
+      ? `Đổi phương án: ${old} thành ${next}`
+      : `Option changed: ${old} to ${next}`;
   return lang === 'vi' ? `Chọn phương án: ${next}` : `Option chosen: ${next}`;
 }
 
@@ -377,7 +383,8 @@ export function resolveOpenItemMarkers(
 ): string {
   const d = decision.replace(/\s+/g, ' ').trim();
   const marker = new RegExp(`\\((?:chờ xác nhận|to be confirmed), Open item ${no}\\)`, 'gi');
-  const done = lang === 'vi' ? `(đã quyết định, Open item ${no}: ${d})` : `(decided, Open item ${no}: ${d})`;
+  const done =
+    lang === 'vi' ? `(đã quyết định, Open item ${no}: ${d})` : `(decided, Open item ${no}: ${d})`;
   return text.replace(marker, () => done);
 }
 

@@ -155,6 +155,7 @@ export function reviseScopeProblems(
 export async function checkReviseUnit(
   dir: string,
   scr: string,
+  // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- Result<void> của hàm cũ vẫn hợp lệ
 ): Promise<Result<void | UnitWarning>> {
   const changes = await worktreeChanges(dir);
   if (!changes.ok) return changes;
@@ -184,7 +185,8 @@ export async function checkReviseUnit(
       const pos = at < 0 ? others.length : before.slice(0, at).filter((s) => s.scr !== scr).length;
       const merged = [...others.slice(0, pos), ...own, ...others.slice(pos)];
       const unchanged =
-        merged.length === before.length && merged.every((s, i) => rowKey(s) === rowKey(before[i] as ScreenDesign));
+        merged.length === before.length &&
+        merged.every((s, i) => rowKey(s) === rowKey(before[i] as ScreenDesign));
       if (unchanged) revert.push(S4_FILES.screens);
       else {
         const w = writeInside(dir, S4_FILES.screens, formatScreens(merged));

@@ -2473,6 +2473,7 @@
     },
     "task": {
       "assign": "Giao việc",
+      "inRevision": "TSK nằm trong bản sửa đổi chưa duyệt (bản {{n}})",
       "stop": "Dừng",
       "runChecks": "Chạy kiểm tra",
       "createCr": "Tạo CR",
@@ -2551,6 +2552,8 @@
       "phaseN": "Pha {{n}}",
       "files": "Tệp mã nguồn",
       "tests": "Unit test",
+      "byBr": "Unit test theo BR",
+      "noBrTest": "chưa có unit test ghi mã BR",
       "notAccepted": "Chưa có TSK Đã nhận",
       "empty": "Pha này chưa có FR nào."
     }
@@ -2682,6 +2685,9 @@
       "outOfScopeHint": "Khi chọn, bắt buộc có mã CR đề xuất bổ sung yêu cầu.",
       "crCode": "Mã CR",
       "repro": "Bước tái hiện",
+      "titleError": "Tiêu đề cần 5 đến 150 ký tự (đang có {{n}}).",
+      "reproError": "Bước tái hiện cần 10 đến 5.000 ký tự (đang có {{n}}).",
+      "buildError": "Cần nhập bản build: chữ, số, dấu chấm, gạch dưới, gạch ngang (tối đa 64 ký tự).",
       "newTitle": "Ghi DEF",
       "create": "Lưu DEF",
       "cancel": "Hủy",

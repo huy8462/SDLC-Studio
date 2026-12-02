@@ -2473,6 +2473,7 @@
     },
     "task": {
       "assign": "Assign",
+      "inRevision": "The TSK is in an unapproved plan revision (revision {{n}})",
       "stop": "Stop",
       "runChecks": "Run checks",
       "createCr": "Create CR",
@@ -2551,6 +2552,8 @@
       "phaseN": "Phase {{n}}",
       "files": "Source files",
       "tests": "Unit test",
+      "byBr": "Unit tests by BR",
+      "noBrTest": "no unit test cites this BR yet",
       "notAccepted": "No accepted TSK",
       "empty": "This phase has no FR."
     }
@@ -2682,6 +2685,9 @@
       "outOfScopeHint": "When selected, a CR code proposing the added requirement is required.",
       "crCode": "CR code",
       "repro": "Steps to reproduce",
+      "titleError": "The title needs 5 to 150 characters (currently {{n}}).",
+      "reproError": "Steps to reproduce need 10 to 5,000 characters (currently {{n}}).",
+      "buildError": "Enter the build: letters, digits, dots, underscores, hyphens (up to 64 characters).",
       "newTitle": "Log DEF",
       "create": "Save DEF",
       "cancel": "Cancel",

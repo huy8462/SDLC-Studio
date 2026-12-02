@@ -126,7 +126,7 @@ Nơi lưu: `.sdlc/stages/S5/tasks/TSK-<nnn>.yaml`. Thành phần quản lý: CMP
 | `code` | string | M | `^TSK-[0-9]{3,}$`; không cấp lại | Mã |
 | `batch` | string | M |  | Đợt |
 | `description` | text | M |  | Mô tả |
-| `layer` | enum[database, backend, api, frontend, integration, other] | M |  | Lớp (BR-S5-25) |
+| `layer` | enum[database, backend, api, frontend, integration, other] | O | Bắt buộc khi ghi qua API; TSK sửa tay thiếu lớp vẫn đọc được, duyệt kế hoạch báo ERR-S5-08 (BR-S5-25) | Lớp (BR-S5-25) |
 | `milestone` | string | O | Có trong WorkPlan.milestones | Mốc |
 | `cmp` | code | M | CMP tồn tại | Thành phần |
 | `frCodes` | list:code | O | Ít nhất 1 FR hoặc 1 DEF | FR liên quan |

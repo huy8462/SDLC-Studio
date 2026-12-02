@@ -338,7 +338,10 @@ export async function startTestRun(
   if (data.value.length > 0)
     return err('SYS-02', {
       field: 'testData',
-      reason: data.value.slice(0, 10).map((f) => f.message).join('; '),
+      reason: data.value
+        .slice(0, 10)
+        .map((f) => f.message)
+        .join('; '),
     });
   const blobOf = new Map(scripts.value.map((f) => [f.path, f.blobHash]));
   const present = new Set(blobOf.keys());

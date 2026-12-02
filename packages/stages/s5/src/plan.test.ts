@@ -62,6 +62,18 @@ describe('kế hoạch triển khai: hàm thuần (TSK-121)', () => {
     expect([code(r), params(r)]).toEqual(['ERR-S5-08', { tasks: 'TSK-002', fields: 'layer' }]);
   });
 
+  it('DEF-P4-053: TSK sửa tay có lớp để trống (null, chuỗi rỗng) đọc như thiếu lớp; duyệt báo ERR-S5-08', () => {
+    for (const empty of [null, '']) {
+      const blank = { ...(TASKS[1] as Task), layer: empty } as unknown as Task;
+      const read = readTask(blank, '.sdlc/stages/S5/tasks/TSK-002.yaml');
+      expect(read.ok).toBe(true);
+      const t = (read as { ok: true; value: Task }).value;
+      expect('layer' in t).toBe(false);
+      const r = approvalProblem(PLAN, [TASKS[0] as Task, t], MODEL, CMPS);
+      expect([code(r), params(r)]).toEqual(['ERR-S5-08', { tasks: 'TSK-002', fields: 'layer' }]);
+    }
+  });
+
   it('duyệt: nhóm 1 (ERR-S5-07) trước nhóm 2 (ERR-S5-08); đạt thì trả bảng phủ', () => {
     expect(code(approvalProblem(PLAN, TASKS, MODEL, CMPS))).toBe('ok');
     // Ví dụ của SRS-05: FR chưa có TSK.

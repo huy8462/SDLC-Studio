@@ -42,6 +42,17 @@ export function exampleText(r: ExampleResult): string {
   return `${e.expression ?? ''}${vars ? ` (${vars})` : ''}`.trim();
 }
 
+/**
+ * Kết quả khai báo theo định dạng số của ngôn ngữ giao diện, như cột "Tính lại" (DEF-P4-062):
+ * nhận cả "95,2" (văn bản SRS) và "95.2"; giá trị không phải số giữ nguyên.
+ */
+export function declaredText(r: ExampleResult, lang: string): string {
+  const v = r.example?.result;
+  if (v === undefined) return '';
+  const s = String(v).trim();
+  return formatNumberString(/^-?\d+,\d+$/.test(s) ? s.replace(',', '.') : s, lang);
+}
+
 /** Câu chứa từ: ô bảng có từ đó, hoặc cả dòng khi không phải dòng bảng. */
 export function sentenceOf(line: string, word: string): string {
   const text = line.trim();
@@ -221,7 +232,7 @@ export function Quality() {
                                 <CodeLink code={r.br} base={base} />
                               </td>
                               <td>{exampleText(r)}</td>
-                              <td>{r.example?.result}</td>
+                              <td>{declaredText(r, i18n.language)}</td>
                               <td>
                                 {r.computed === undefined
                                   ? null

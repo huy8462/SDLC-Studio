@@ -205,7 +205,12 @@ describe('điểm cuối giai đoạn 6, phần SIT và UAT (TSK-138)', () => {
     expect(manual).toMatchObject({ tc: 'TC-AB-002', outcome: 'pass', manual: true });
 
     // Sổ lỗi: thiếu mã yêu cầu là ERR-S6-05; mức gợi ý khi không chọn.
-    const bad = { title: 'Lỗi lấy mục', build: BUILD, reproSteps: 'Gọi GET /api/items/2', source: 'sit' };
+    const bad = {
+      title: 'Lỗi lấy mục',
+      build: BUILD,
+      reproSteps: 'Gọi GET /api/items/2',
+      source: 'sit',
+    };
     expect(await fails('POST', `${P}/defects`, bad)).toMatchObject({
       status: 422,
       code: 'ERR-S6-05',

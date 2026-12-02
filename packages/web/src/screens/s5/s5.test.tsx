@@ -473,6 +473,30 @@ describe('SCR-53 Kế hoạch triển khai (TSK-125)', () => {
     await waitFor(() => expect(screen.getByText(/ERR-S5-07/)).toBeTruthy());
   });
 
+  it('DEF-P4-053: TSK sửa tay thiếu lớp vẫn hiện trong bảng (ô Lớp "—"); duyệt hiện ERR-S5-08', async () => {
+    const noLayer = Object.fromEntries(
+      Object.entries(T2).filter(([k]) => k !== 'layer'),
+    ) as unknown as Task;
+    expect(taskOrder(E([T1, noLayer]), ['backend']).map((x) => x.key)).toEqual([
+      'TSK-001',
+      'TSK-002',
+    ]);
+    renderPlan([PLAN_P1], viewOfPlan(PLAN_P1, [T1, noLayer, T3]), ['author', 'signer'], {
+      [`POST ${PLANS}/P1/approve`]: {
+        status: 422,
+        body: {
+          code: 'ERR-S5-08',
+          message: 'Kế hoạch triển khai chưa đủ thông tin',
+          details: { tasks: 'TSK-002', fields: 'layer' },
+        },
+      },
+    });
+    await tableReady();
+    expect(within(row('TSK-002')).getByText('—')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Duyệt kế hoạch' }));
+    await waitFor(() => expect(screen.getByText(/ERR-S5-08/)).toBeTruthy());
+  });
+
   it('tách TSK thêm dòng TSK mới; sửa bước trong thẻ sửa', async () => {
     renderPlan([PLAN_P1], viewOfPlan(PLAN_P1, [T1, T2]));
     await tableReady();
@@ -484,7 +508,7 @@ describe('SCR-53 Kế hoạch triển khai (TSK-125)', () => {
     expect(within(editor).getByText('Bước 2 trên 2')).toBeTruthy();
   });
 
-  it('kế hoạch Đã duyệt: chỉ xem; mở bản sửa đổi cần lý do 10 ký tự', async () => {
+  it('DEF-P4-054: kế hoạch Đã duyệt: chỉ xem; mở bản sửa đổi cần lý do 10 ký tự (câu ERR-S5-10)', async () => {
     const approved: WorkPlan = {
       ...PLAN_P1,
       status: 'approved',
@@ -510,7 +534,14 @@ describe('SCR-53 Kế hoạch triển khai (TSK-125)', () => {
     const open = screen.getByRole('button', { name: 'Mở bản sửa đổi' });
     fireEvent.change(screen.getByLabelText(/Lý do sửa đổi/), { target: { value: 'ngắn' } });
     fireEvent.click(open);
-    await waitFor(() => expect(screen.getByText('Từ 10 đến 5000 ký tự')).toBeTruthy());
+    // DEF-P4-054: câu ERR-S5-10 kèm nguyên nhân
+    await waitFor(() =>
+      expect(
+        screen.getByText(
+          'Không mở hoặc không lưu được bản sửa đổi. Lý do sửa đổi: Từ 10 đến 5000 ký tự (ERR-S5-10)',
+        ),
+      ).toBeTruthy(),
+    );
     expect(r.server.calls.some((c) => c.method === 'POST')).toBe(false);
     fireEvent.change(screen.getByLabelText(/Lý do sửa đổi/), {
       target: { value: 'CR-01 đổi BR, thêm TSK cho phần sửa' },

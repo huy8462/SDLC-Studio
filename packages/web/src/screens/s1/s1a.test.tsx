@@ -130,6 +130,15 @@ describe('SCR-25 Phiếu ý tưởng', () => {
     expect(server.calls.some((c) => c.method === 'POST')).toBe(false);
   });
 
+  it('DEF-P4-061: lỗi ERR-S1-04 kèm danh sách định dạng viết hoa như SRS-01', async () => {
+    openIdea({ [`GET ${API}/s1/idea`]: { status: 200, body: EMPTY_IDEA } });
+    await screen.findByLabelText(/^Vấn đề/);
+    const input = document.getElementById('idea-files') as HTMLInputElement;
+    fireEvent.change(input, { target: { files: [new File(['MZ'], 'hinh-anh.exe')] } });
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toContain('PDF, DOCX, XLSX, MD, TXT');
+  });
+
   it('lưu được nhưng chưa có kết nối Claude: báo đã lưu, giữ màn hình', async () => {
     openIdea({
       [`GET ${API}/s1/idea`]: { status: 200, body: { ...VALID, attachments: [] } },

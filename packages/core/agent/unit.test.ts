@@ -83,7 +83,9 @@ describe('commitUnit (TSK-054 bước 2)', () => {
       author: TEST_AUTHOR,
       prepare: async () => {
         const r = await revertPaths(dir, drop);
-        return r.ok ? { ok: true as const, value: { code: 'ERR-S2-03', detail: drop.join(', ') } } : r;
+        return r.ok
+          ? { ok: true as const, value: { code: 'ERR-S2-03', detail: drop.join(', ') } }
+          : r;
       },
     });
     writeIn(dir, { 'docs/BRD/giu.txt': '# Giữ\n', 'docs/BRD/bo.txt': '# Bỏ\n' });

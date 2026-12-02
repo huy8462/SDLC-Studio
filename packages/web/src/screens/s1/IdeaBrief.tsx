@@ -77,12 +77,12 @@ function IdeaForm({ idea, projectId }: { readonly idea: Idea; readonly projectId
     setError(undefined);
     for (const file of files) {
       if (!attachmentOk(file)) {
-        // Kèm giới hạn cỡ và định dạng cho phép như lỗi của máy chủ (DEF-P4-002).
+        // Kèm giới hạn cỡ và định dạng cho phép như lỗi của máy chủ (DEF-P4-002); định dạng viết hoa như SRS-01 (DEF-P4-061).
         setError(
           new ApiError('ERR-S1-04', 422, 'ERR-S1-04', {
             file: file.name,
             maxBytes: ATTACHMENT_MAX_BYTES,
-            extensions: ATTACHMENT_TYPES.join(', '),
+            extensions: ATTACHMENT_TYPES.map((x) => x.toUpperCase()).join(', '),
           }),
         );
         return;

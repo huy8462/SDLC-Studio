@@ -136,6 +136,17 @@ export function CodeTraceScreen() {
                             </span>
                           ))}
                         </div>
+                        {/* Mỗi BR: unit test ghi mã BR (SRS-05 SCR-55; DEF-P4-058) */}
+                        {(r.brs ?? []).length > 0 ? (
+                          <ul className="s5-list dim" aria-label={t('s5.trace.byBr')}>
+                            {(r.brs ?? []).map((b) => (
+                              <li key={b.br} data-br={b.br}>
+                                <span className="code">{b.br}</span>:{' '}
+                                {b.tests.length > 0 ? b.tests.join(', ') : t('s5.trace.noBrTest')}
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
                       </td>
                     </tr>
                   ))}

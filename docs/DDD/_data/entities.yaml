@@ -2700,7 +2700,8 @@ entities:
     description: Mô tả
   - name: layer
     type: enum[database, backend, api, frontend, integration, other]
-    required: true
+    required: false
+    constraint: Bắt buộc khi ghi qua API; TSK sửa tay thiếu lớp vẫn đọc được, duyệt kế hoạch báo ERR-S5-08 (BR-S5-25)
     description: Lớp (BR-S5-25)
   - name: milestone
     type: string

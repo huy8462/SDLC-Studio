@@ -111,7 +111,12 @@ export function PlanRevision({
               minRows={2}
               value={reason}
               onChange={(e) => setReason(e.currentTarget.value)}
-              error={shown && bad ? t('s5.plan.revisionReasonError', REVISION_REASON) : undefined}
+              error={
+                shown && bad
+                  ? // DEF-P4-054: câu ERR-S5-10 kèm nguyên nhân (thiếu lý do hoặc sai độ dài), SRS-05 mục 9
+                    `${t('errors.ERR-S5-10.message')}. ${t('s5.plan.revisionReason')}: ${t('s5.plan.revisionReasonError', REVISION_REASON)} (ERR-S5-10)`
+                  : undefined
+              }
             />
             <div className="form-actions">
               <Button

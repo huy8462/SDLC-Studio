@@ -75,6 +75,7 @@ export interface AgentDefinition {
     dir: string,
     unit: string,
     ctx: DefinitionContext,
+    // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- Result<void> của hàm cũ vẫn hợp lệ
   ): Promise<Result<void | UnitWarning>>;
   /**
    * Gọi `beforeUnit` cả khi đơn vị chưa đổi tệp nào (tác tử dịch ghi `sourceHashes` cho mục nó xác

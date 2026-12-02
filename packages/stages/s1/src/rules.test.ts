@@ -113,6 +113,10 @@ describe('phiếu ý tưởng và tệp đính kèm (ERR-S1-01, ERR-S1-04)', () 
     expect(checkIdea({ ...idea, constraints: 'Không' }).ok).toBe(false);
     expect(checkIdea({ ...idea, users: 'Không có' }).ok).toBe(false);
   });
+  it('DEF-P4-061: lỗi ERR-S1-04 kèm định dạng viết hoa như SRS-01', () => {
+    const r = checkAttachment('chay.exe', new Uint8Array([77, 90]));
+    expect(!r.ok && r.error.params['extensions']).toMatch(/^PDF, DOCX, XLSX, MD, TXT/);
+  });
 
   it('kiểm đuôi, cỡ và chữ ký đầu tệp', () => {
     const pdf = new TextEncoder().encode('%PDF-1.7\n');
@@ -328,7 +332,9 @@ describe('ghi quyết định điểm mở cập nhật BRD', () => {
     expect(decisionChangeText('Phương án C', 'Phương án D', 'vi')).toBe(
       'Đổi phương án: Phương án C thành Phương án D',
     );
-    expect(decisionChangeText('Option C', 'Option D', 'en')).toBe('Option changed: Option C to Option D');
+    expect(decisionChangeText('Option C', 'Option D', 'en')).toBe(
+      'Option changed: Option C to Option D',
+    );
   });
 
   it('DEF-P4-035: đoạn "(chờ xác nhận, Open item n)" được cập nhật theo quyết định', () => {

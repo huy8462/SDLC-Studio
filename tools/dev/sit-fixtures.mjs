@@ -221,6 +221,27 @@ export const FIXTURES = {
     rmSync(join(repo, 'docs/BRD/.gitkeep'), { force: true });
     copyTree(repo, 'brd-mau');
   },
+  // BRD mẫu (BRD-DA-MAU, BRD-DA-MAU-01, bản gốc và bản en) ở phiên bản 0.1 chưa nộp: nộp lần đầu tăng lên 0.2 theo FR-DOC-07
+  // (DEF-P4-027), nên ký cổng 1 lần đầu cho "BRD Đã ký 0.2" như TC-PUB-005, TC-GAT-030.
+  'brd-0-1': (repo) => {
+    for (const rel of [BRD, 'docs/BRD/BRD-DA-MAU-01-doi-chieu.vi.md']) {
+      for (const f of [rel, rel.replace('.vi.md', '.en.md')]) {
+        edit(repo, f, (t) =>
+          t
+            .replace('version: "0.2"', 'version: "0.1"')
+            .replace(/\n\| 0\.1 \| 29\/11\/2026 \|[^\n]*\| 0\.2 \|/, ''),
+        );
+      }
+    }
+  },
+  // Dòng BRQ-02 của BRD mẫu chờ xác nhận theo điểm mở 2 (TC-S1-041: mã liên quan khi tạo CR từ SCR-29).
+  'brd-diem-mo-2': (repo) =>
+    edit(repo, BRD, (t) =>
+      t.replace(
+        '| BRQ-02 | Tra cứu truy vết theo mã yêu cầu | BO-02 | Nên có | 1 | |',
+        '| BRQ-02 | Tra cứu truy vết theo mã yêu cầu (chờ xác nhận, Open item 2) | BO-02 | Nên có | 1 | |',
+      ),
+    ),
   // BO-03 có chỉ số, không ngưỡng; BO-04 không chỉ số (TC-S1-035).
   'bo-thieu': (repo) => {
     addRow(repo, BRD, 'BO', '| BO-03 | Tăng số dự án dùng công cụ | Số dự án | 2 | |');
@@ -751,6 +772,15 @@ export const FIXTURES = {
       t.replace(
         '| 1 | Số tiền | Số | M | (trống) | Từ 1 đến 500.000.000 theo BR-MAU-22: ERR-MAU-01 |',
         '| 1 | Số tiền | Số | M | (trống) | |',
+      ),
+    ),
+  // Mục 7.1 của SRS mẫu đánh dấu `sdlc:item code=API-MAU-01` theo quy ước DDD-02 mục 5 (bảng đầu vào,
+  // đầu ra của API nằm trong mục có chỉ thị), để SCR-35 tìm được bảng của API (TC-S2-033).
+  'api-mau-01-item': (repo) =>
+    edit(repo, SRS_MAU, (t) =>
+      t.replace(
+        '### 7.1. Đầu vào, đầu ra của API-MAU-01\n',
+        '<!-- sdlc:item code=API-MAU-01 -->\n### 7.1. Đầu vào, đầu ra của API-MAU-01\n',
       ),
     ),
   'api-mau-02-thieu-fr': (repo) =>

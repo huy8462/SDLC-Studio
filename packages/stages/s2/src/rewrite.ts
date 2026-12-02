@@ -143,7 +143,11 @@ export function sectionsOutOfScope(
  * mục cấp 2 mới ngoài phạm vi bị bỏ, mục cũ bị xóa ngoài phạm vi được đặt lại sau mục đứng trước nó;
  * đầu tài liệu đổi thì lấy lại đầu cũ. Mục được phép giữ nguyên bản mới. Hàm thuần.
  */
-export function keepInScope(base: ParsedText, next: ParsedText, allowed: ReadonlySet<string>): string {
+export function keepInScope(
+  base: ParsedText,
+  next: ParsedText,
+  allowed: ReadonlySet<string>,
+): string {
   const bl = base.text.split('\n');
   const nl = next.text.split('\n');
   const bad = new Set(sectionsOutOfScope(base, next, allowed));
@@ -157,9 +161,7 @@ export function keepInScope(base: ParsedText, next: ParsedText, allowed: Readonl
   };
   // Mục cấp 2 ngoài phạm vi: văn bản cũ, mục con được phép (ngoài cùng) lấy theo bản mới.
   const restored = (b: Section): string[] => {
-    const subs = base.sections.filter(
-      (c) => c.id !== b.id && allowed.has(c.id) && inside(c, b),
-    );
+    const subs = base.sections.filter((c) => c.id !== b.id && allowed.has(c.id) && inside(c, b));
     const outer = subs.filter((c) => !subs.some((o) => o !== c && inside(c, o)));
     const out: string[] = [];
     for (let l = b.lineStart; l <= b.lineEnd; l += 1) {

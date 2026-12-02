@@ -87,11 +87,16 @@ function NewDefect({ projectId }: { readonly projectId: string }) {
   const [reproSteps, setReproSteps] = useState(pre.reproSteps);
   const [source, setSource] = useState<Defect['source']>(pre.source);
   const [evidence, setEvidence] = useState<string[]>([...pre.evidence]);
-  const ready =
-    BUILD.test(build.trim()) &&
-    inRange(title.trim(), TITLE_LEN) &&
-    inRange(reproSteps.trim(), REPRO_LEN) &&
-    (outOfScope ? crCode.trim() !== '' : requirement.trim() !== '');
+  // Giao diện chặn trước (DEF-P4-056, mẫu của DEF-P4-023): nút Lưu DEF luôn bấm được; thiếu hoặc sai
+  // dữ liệu thì báo lỗi tại trường và không gọi máy chủ. Thiếu mã yêu cầu (hoặc mã CR khi ngoài yêu
+  // cầu) báo câu ERR-S6-05 (BR-S6-02).
+  const [tried, setTried] = useState(false);
+  const buildOk = BUILD.test(build.trim());
+  const titleOk = inRange(title.trim(), TITLE_LEN);
+  const reproOk = inRange(reproSteps.trim(), REPRO_LEN);
+  const traceOk = outOfScope ? crCode.trim() !== '' : requirement.trim() !== '';
+  const ready = buildOk && titleOk && reproOk && traceOk;
+  const traceError = `${t('errors.ERR-S6-05.message')} (ERR-S6-05)`;
   return (
     <section className="card" aria-label={t('s6x.def.newTitle')}>
       <div className="card-h">
@@ -100,8 +105,10 @@ function NewDefect({ projectId }: { readonly projectId: string }) {
       <div className="card-b">
         <form
           className="form"
+          noValidate
           onSubmit={(e) => {
             e.preventDefault();
+            setTried(true);
             if (!ready) return;
             const body: CreateDefectBody = {
               title: title.trim(),
@@ -128,9 +135,13 @@ function NewDefect({ projectId }: { readonly projectId: string }) {
             className="field"
             label={t('s6x.def.colTitle')}
             required
-            minLength={TITLE_LEN.min}
             maxLength={TITLE_LEN.max}
             value={title}
+            error={
+              tried && !titleOk
+                ? t('s6x.def.titleError', { n: charCount(title.trim()) })
+                : undefined
+            }
             onChange={(e) => setTitle(e.currentTarget.value)}
           />
           <div className="row wrap">
@@ -166,6 +177,7 @@ function NewDefect({ projectId }: { readonly projectId: string }) {
               required={!outOfScope}
               placeholder="BR-S4-23"
               value={requirement}
+              error={tried && !outOfScope && !traceOk ? traceError : undefined}
               onChange={(e) => setRequirement(e.currentTarget.value)}
             />
             <TextInput
@@ -174,6 +186,7 @@ function NewDefect({ projectId }: { readonly projectId: string }) {
               required
               placeholder="1.0.0-rc.2"
               value={build}
+              error={tried && !buildOk ? t('s6x.def.buildError') : undefined}
               onChange={(e) => setBuild(e.currentTarget.value)}
             />
             <NativeSelect
@@ -201,6 +214,7 @@ function NewDefect({ projectId }: { readonly projectId: string }) {
               required
               placeholder="CR-15"
               value={crCode}
+              error={tried && outOfScope && !traceOk ? traceError : undefined}
               onChange={(e) => setCrCode(e.currentTarget.value)}
             />
           ) : null}
@@ -210,15 +224,19 @@ function NewDefect({ projectId }: { readonly projectId: string }) {
             required
             autosize
             minRows={3}
-            minLength={REPRO_LEN.min}
             maxLength={REPRO_LEN.max}
             value={reproSteps}
+            error={
+              tried && !reproOk
+                ? t('s6x.def.reproError', { n: charCount(reproSteps.trim()) })
+                : undefined
+            }
             onChange={(e) => setReproSteps(e.currentTarget.value)}
           />
           <EvidenceField projectId={projectId} value={evidence} onChange={setEvidence} />
           {create.isError ? <ErrorAlert error={create.error} /> : null}
           <div className="row">
-            <Button type="submit" disabled={!ready} loading={create.isPending}>
+            <Button type="submit" loading={create.isPending}>
               {t('s6x.def.create')}
             </Button>
             <Link className="btn" to={s6Link(projectId, 'defects')}>

@@ -39,6 +39,31 @@ describe('SCR-03 Tạo dự án', () => {
     expect(fieldOfError('ERR-PRJ-05', {})).toBeUndefined();
   });
 
+  it('DEF-P4-065: người không giữ Quản trị dự án mở SCR-03 thấy ERR-PRJ-05, nút Tạo dự án khóa', async () => {
+    renderScreen(<ProjectCreate />, {
+      path: '/projects/new',
+      handlers: {
+        'GET /session': SESSION,
+        'GET /projects': {
+          status: 200,
+          body: [{ code: 'DA-MAU', name: 'Dự án mẫu', activeStage: 1, gateStatus: 'drafting' }],
+        },
+        'GET /projects/DA-MAU/users': {
+          status: 200,
+          body: {
+            users: [{ id: 'minh-an', displayName: 'Minh An' }],
+            roles: [{ userId: 'minh-an', permissions: ['author'], signRoles: [] }],
+          },
+        },
+      },
+    });
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toContain('Bạn không có quyền thực hiện thao tác này');
+    expect(alert.querySelector('[data-err]')?.getAttribute('data-err')).toBe('ERR-PRJ-05');
+    const btn = screen.getByRole('button', { name: 'Tạo dự án' }) as HTMLButtonElement;
+    expect(btn.disabled).toBe(true);
+  });
+
   it('mã sai định dạng không gửi được', async () => {
     const { server } = renderScreen(<ProjectCreate />, {
       path: '/projects/new',
@@ -82,7 +107,9 @@ describe('SCR-03 Tạo dự án', () => {
     const input = screen.getByLabelText(/Đường dẫn repo/);
     expect(input.getAttribute('aria-invalid')).toBe('true');
     expect(input.getAttribute('aria-describedby')).toContain(err.id);
-    expect(server.calls[server.calls.length - 1]?.body).toEqual({
+    // Lệnh gọi POST cuối (màn hình còn đọc danh sách dự án cho quyền cấp bản cài đặt, DEF-P4-065)
+    const posts = server.calls.filter((c) => c.method === 'POST');
+    expect(posts[posts.length - 1]?.body).toEqual({
       code: 'SDLC-STUDIO',
       name: 'SDLC Studio',
       repoPath: '/tmp/x',
