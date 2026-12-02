@@ -431,7 +431,8 @@ tasks:
     ms: M4.5
     cmp: CMP-28
     fr: [FR-S8-01, FR-S8-02, FR-S8-03, FR-S8-04, FR-S8-14, FR-S8-15]
-    ops: [checkOpsDocs, listAlerts, addAlert, saveAlert, listTrialRuns, addTrialRun]
+    ent: [OpsItem, OpsStep]
+    ops: [checkOpsDocs, listAlerts, addAlert, saveAlert, listTrialRuns, addTrialRun, listOpsItems]
     deps: [p4-s8data]
     est: 3.5
     effort: medium
@@ -446,7 +447,8 @@ tasks:
     ms: M4.5
     cmp: CMP-28
     fr: [FR-S8-05, FR-S8-06, FR-S8-07, FR-S8-12, FR-S8-16]
-    ops: [getUgCoverage]
+    ent: [UgItem, UgStep]
+    ops: [getUgCoverage, listUgItems]
     deps: [p4-s8data]
     est: 3
     effort: medium

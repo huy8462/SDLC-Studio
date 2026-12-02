@@ -2359,6 +2359,16 @@ entities:
     type: string
     required: false
     description: Môi trường
+  - name: rel
+    type: string
+    required: false
+    constraint: Giai đoạn 8 (CR-016)
+    description: REL được chụp cho
+  - name: original
+    type: path
+    required: false
+    constraint: Giai đoạn 8, ảnh chưa đánh dấu ở `.sdlc/stages/S8/screenshots/` (CR-016)
+    description: Ảnh gốc
 - name: ScreenDesignView
   title: Dòng thiết kế màn hình
   doc: DDD-04
@@ -3812,6 +3822,16 @@ entities:
     type: string
     required: false
     description: Ghi chú
+  - name: seq
+    type: integer
+    required: false
+    constraint: Chỉ ở đầu ra của `listTrialRuns`, `addTrialRun`; số của tệp (CR-016)
+    description: Số thứ tự
+  - name: stale
+    type: boolean
+    required: false
+    constraint: Chỉ ở đầu ra; true khi mã băm hiện tại của mục khác `contentHash` (BR-S8-21, CR-016)
+    description: Đã lệch mã băm
 - name: ErrorHelp
   title: Mục xử lý lỗi
   doc: DDD-08
@@ -3846,8 +3866,9 @@ entities:
   cmp: CMP-28
   fields:
   - name: rel
-    type: code
+    type: string
     required: true
+    constraint: "`^REL-[0-9]+\\.[0-9]+\\.[0-9]+$`"
     description: REL
   - name: language
     type: enum[vi, en]
@@ -3862,6 +3883,15 @@ entities:
     type: list:code
     required: true
     description: DEF được nêu
+  - name: content
+    type: text
+    required: false
+    description: Nội dung tệp (CR-016)
+  - name: missing
+    type: list:code
+    required: false
+    constraint: Mã FR, DEF của REL chưa được nêu (BR-S8-25, CR-016)
+    description: Mã còn thiếu
 - name: UpdateItem
   title: Mục cần cập nhật
   doc: DDD-08
@@ -3869,8 +3899,9 @@ entities:
   cmp: CMP-28
   fields:
   - name: rel
-    type: code
+    type: string
     required: true
+    constraint: "`^REL-[0-9]+\\.[0-9]+\\.[0-9]+$`"
     description: REL
   - name: target
     type: code
@@ -3891,6 +3922,179 @@ entities:
     required: false
     constraint: Bắt buộc khi no_change
     description: Lý do không cần đổi
+  - name: baseHash
+    type: hash
+    required: true
+    constraint: Mã băm của mục lúc lập danh sách; `updated` chỉ nhận khi mã băm hiện tại khác (CR-016)
+    description: Mã băm gốc
+- name: OpsStep
+  title: Bước của mục OPS
+  doc: DDD-08
+  store: Không lưu; đọc từ bảng sau chỉ thị `sdlc:steps` hoặc `sdlc:rollback` (CR-016)
+  cmp: CMP-28
+  fields:
+  - name: 'no'
+    type: string
+    required: true
+    description: Số bước
+  - name: action
+    type: text
+    required: true
+    description: Thao tác
+  - name: expected
+    type: text
+    required: true
+    description: Kết quả mong đợi
+  - name: line
+    type: integer
+    required: true
+    description: Dòng trong tệp
+- name: OpsItem
+  title: Mục tài liệu vận hành
+  doc: DDD-08
+  store: Không lưu; đọc từ vùng mục `OPS-nn` trong `docs/OPS/*.md` (CR-016)
+  cmp: CMP-28
+  fields:
+  - name: code
+    type: code
+    required: true
+    description: Mã OPS
+  - name: title
+    type: string
+    required: true
+    description: Tên mục
+  - name: part
+    type: object
+    required: false
+    description: Phần của template chứa mục
+    schema:
+      type: object
+      properties:
+        title:
+          type: string
+        index:
+          type: integer
+  - name: kind
+    type: enum[operation, reference]
+    required: true
+    description: Loại mục
+  - name: condition
+    type: string
+    required: false
+    description: Điều kiện áp dụng
+  - name: cmps
+    type: list:code
+    required: true
+    description: CMP liên quan
+  - name: alerts
+    type: list:string
+    required: true
+    description: Cảnh báo được xử lý
+  - name: steps
+    type: list:OpsStep
+    required: true
+    description: Các bước
+  - name: rollback
+    type: list:OpsStep
+    required: true
+    description: Bước quay lui
+  - name: hash
+    type: hash
+    required: true
+    description: Mã băm nội dung mục
+  - name: file
+    type: path
+    required: true
+    description: Tệp
+  - name: line
+    type: integer
+    required: true
+    description: Dòng
+  - name: trialState
+    type: enum[not_run, passed, failed, rerun_needed]
+    required: false
+    constraint: Chỉ mục loại thao tác (BR-S8-21)
+    description: Trạng thái chạy thử
+- name: UgStep
+  title: Bước của mục UG
+  doc: DDD-08
+  store: Không lưu; đọc từ bảng bước của mục UG (CR-016)
+  cmp: CMP-28
+  fields:
+  - name: 'no'
+    type: integer
+    required: true
+    description: Số bước
+  - name: action
+    type: text
+    required: true
+    description: Thao tác
+  - name: scrs
+    type: list:code
+    required: true
+    description: SCR của bước
+  - name: image
+    type: path
+    required: false
+    description: Ảnh của bước
+  - name: line
+    type: integer
+    required: true
+    description: Dòng
+- name: UgItem
+  title: Mục hướng dẫn sử dụng
+  doc: DDD-08
+  store: Không lưu; đọc từ vùng mục `UG-nn` trong `docs/UG/*.md` (CR-016)
+  cmp: CMP-28
+  fields:
+  - name: code
+    type: code
+    required: true
+    description: Mã UG
+  - name: title
+    type: string
+    required: true
+    description: Tên mục
+  - name: file
+    type: path
+    required: true
+    description: Tệp
+  - name: line
+    type: integer
+    required: true
+    description: Dòng
+  - name: guide
+    type: string
+    required: true
+    description: Vai trò của tệp hướng dẫn
+  - name: ucs
+    type: list:code
+    required: true
+    description: UC
+  - name: roles
+    type: list:string
+    required: true
+    description: Vai trò áp dụng
+  - name: purpose
+    type: text
+    required: false
+    description: Mục đích
+  - name: scrs
+    type: list:code
+    required: true
+    description: SCR
+  - name: frs
+    type: list:code
+    required: true
+    description: FR
+  - name: steps
+    type: list:UgStep
+    required: true
+    description: Các bước
+  - name: hash
+    type: hash
+    required: true
+    description: Mã băm nội dung mục
 - name: CaptureStepFailure
   title: Bước không chụp được
   doc: DDD-08

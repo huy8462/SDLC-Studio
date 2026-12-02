@@ -2512,6 +2512,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{projectId}/s8/ops-items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mục OPS kèm bước, bước quay lui và trạng thái chạy thử (CR-016) */
+        get: operations["listOpsItems"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{projectId}/s8/trials": {
         parameters: {
             query?: never;
@@ -2524,6 +2541,23 @@ export interface paths {
         put?: never;
         /** Ghi kết quả chạy thử một mục runbook */
         post: operations["addTrialRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{projectId}/s8/ug-items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mục UG kèm bước và ảnh (CR-016) */
+        get: operations["listUgItems"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3815,6 +3849,10 @@ export interface components {
             takenAt: string;
             /** @description Môi trường */
             environment?: string;
+            /** @description REL được chụp cho Ràng buộc: Giai đoạn 8 (CR-016) */
+            rel?: string;
+            /** @description Ảnh gốc Ràng buộc: Giai đoạn 8, ảnh chưa đánh dấu ở `.sdlc/stages/S8/screenshots/` (CR-016) */
+            original?: string;
         };
         /** Dòng thiết kế màn hình */
         ScreenDesignView: {
@@ -4626,6 +4664,10 @@ export interface components {
             passed: boolean;
             /** @description Ghi chú */
             note?: string;
+            /** @description Số thứ tự Ràng buộc: Chỉ ở đầu ra của `listTrialRuns`, `addTrialRun`; số của tệp (CR-016) */
+            seq?: number;
+            /** @description Đã lệch mã băm Ràng buộc: Chỉ ở đầu ra; true khi mã băm hiện tại của mục khác `contentHash` (BR-S8-21, CR-016) */
+            stale?: boolean;
         };
         /** Mục xử lý lỗi */
         ErrorHelp: {
@@ -4642,7 +4684,7 @@ export interface components {
         };
         /** Release notes */
         ReleaseNotes: {
-            /** @description REL */
+            /** @description REL Ràng buộc: `^REL-[0-9]+\.[0-9]+\.[0-9]+$` */
             rel: string;
             /**
              * @description Ngôn ngữ Ràng buộc: Mỗi REL 1 bản cho mỗi ngôn ngữ
@@ -4653,10 +4695,14 @@ export interface components {
             frCodes: string[];
             /** @description DEF được nêu */
             defCodes: string[];
+            /** @description Nội dung tệp (CR-016) */
+            content?: string;
+            /** @description Mã còn thiếu Ràng buộc: Mã FR, DEF của REL chưa được nêu (BR-S8-25, CR-016) */
+            missing?: string[];
         };
         /** Mục cần cập nhật */
         UpdateItem: {
-            /** @description REL */
+            /** @description REL Ràng buộc: `^REL-[0-9]+\.[0-9]+\.[0-9]+$` */
             rel: string;
             /** @description Mục Ràng buộc: Mục OPS hoặc UG */
             target: string;
@@ -4669,6 +4715,97 @@ export interface components {
             status: "pending" | "updated" | "no_change";
             /** @description Lý do không cần đổi Ràng buộc: Bắt buộc khi no_change */
             noChangeReason?: string;
+            /** @description Mã băm gốc Ràng buộc: Mã băm của mục lúc lập danh sách; `updated` chỉ nhận khi mã băm hiện tại khác (CR-016) */
+            baseHash: string;
+        };
+        /** Bước của mục OPS */
+        OpsStep: {
+            /** @description Số bước */
+            no: string;
+            /** @description Thao tác */
+            action: string;
+            /** @description Kết quả mong đợi */
+            expected: string;
+            /** @description Dòng trong tệp */
+            line: number;
+        };
+        /** Mục tài liệu vận hành */
+        OpsItem: {
+            /** @description Mã OPS */
+            code: string;
+            /** @description Tên mục */
+            title: string;
+            /** @description Phần của template chứa mục */
+            part?: {
+                title?: string;
+                index?: number;
+            };
+            /**
+             * @description Loại mục
+             * @enum {string}
+             */
+            kind: "operation" | "reference";
+            /** @description Điều kiện áp dụng */
+            condition?: string;
+            /** @description CMP liên quan */
+            cmps: string[];
+            /** @description Cảnh báo được xử lý */
+            alerts: string[];
+            /** @description Các bước */
+            steps: components["schemas"]["OpsStep"][];
+            /** @description Bước quay lui */
+            rollback: components["schemas"]["OpsStep"][];
+            /** @description Mã băm nội dung mục */
+            hash: string;
+            /** @description Tệp */
+            file: string;
+            /** @description Dòng */
+            line: number;
+            /**
+             * @description Trạng thái chạy thử Ràng buộc: Chỉ mục loại thao tác (BR-S8-21)
+             * @enum {string}
+             */
+            trialState?: "not_run" | "passed" | "failed" | "rerun_needed";
+        };
+        /** Bước của mục UG */
+        UgStep: {
+            /** @description Số bước */
+            no: number;
+            /** @description Thao tác */
+            action: string;
+            /** @description SCR của bước */
+            scrs: string[];
+            /** @description Ảnh của bước */
+            image?: string;
+            /** @description Dòng */
+            line: number;
+        };
+        /** Mục hướng dẫn sử dụng */
+        UgItem: {
+            /** @description Mã UG */
+            code: string;
+            /** @description Tên mục */
+            title: string;
+            /** @description Tệp */
+            file: string;
+            /** @description Dòng */
+            line: number;
+            /** @description Vai trò của tệp hướng dẫn */
+            guide: string;
+            /** @description UC */
+            ucs: string[];
+            /** @description Vai trò áp dụng */
+            roles: string[];
+            /** @description Mục đích */
+            purpose?: string;
+            /** @description SCR */
+            scrs: string[];
+            /** @description FR */
+            frs: string[];
+            /** @description Các bước */
+            steps: components["schemas"]["UgStep"][];
+            /** @description Mã băm nội dung mục */
+            hash: string;
         };
         /** Bước không chụp được */
         CaptureStepFailure: {
@@ -10866,6 +11003,31 @@ export interface operations {
             };
         };
     };
+    listOpsItems: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Thành công */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsItem"][];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
     listTrialRuns: {
         parameters: {
             query?: {
@@ -10939,6 +11101,31 @@ export interface operations {
             };
         };
     };
+    listUgItems: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Thành công */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UgItem"][];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
     getUgCoverage: {
         parameters: {
             query?: never;
@@ -10960,6 +11147,7 @@ export interface operations {
                         missingScreens: string[];
                         missingErrors: string[];
                         errorHelp: components["schemas"]["ErrorHelp"][];
+                        itemIssues: components["schemas"]["Violation"][];
                     };
                 };
             };
@@ -11032,7 +11220,10 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Screenshot"][];
+                    "application/json": {
+                        screenshots: components["schemas"]["Screenshot"][];
+                        failures: components["schemas"]["CaptureStepFailure"][];
+                    };
                 };
             };
             400: components["responses"]["BadRequest"];

@@ -140,6 +140,10 @@ export interface Screenshot {
   readonly highlight?: Highlight;
   readonly takenAt: string;
   readonly environment?: string;
+  /** Giai đoạn 8: REL mà ảnh được chụp cho (CR-016). */
+  readonly rel?: string;
+  /** Giai đoạn 8: ảnh gốc chưa đánh dấu vùng (CR-016). */
+  readonly original?: string;
 }
 
 /** Kích thước đã dùng khi chụp, ghi kèm trong `index.yaml`. */
@@ -225,6 +229,8 @@ export const FIELDS = {
     'highlight',
     'takenAt',
     'environment',
+    'rel',
+    'original',
   ],
   A11yViolation: ['scr', 'state', 'rule', 'impact', 'element', 'commit'],
   DesignComment: ['id', 'scr', 'content', 'author', 'at', 'status', 'crCode', 'wontFixReason'],
@@ -399,6 +405,8 @@ export const SCREENSHOT_SCHEMA = {
     highlight: HIGHLIGHT_SCHEMA,
     takenAt: dateTime,
     environment: text,
+    rel: text,
+    original: text,
   },
 } as const;
 

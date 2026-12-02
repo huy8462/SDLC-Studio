@@ -16,7 +16,7 @@
 
 39 FR có cột Pha bằng 4 trong bảng gán yêu cầu của TSD: FR-PRJ-10, FR-S7-01 đến 21, FR-S8-01 đến 17.
 
-Đợt có 35 TSK, tổng 92,5 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 9 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 78 mục; tỷ lệ phủ 100,0 %.
+Đợt có 35 TSK, tổng 92,5 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 9 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 84 mục; tỷ lệ phủ 100,0 %.
 
 ## 2. Cách tiếp cận
 
@@ -628,7 +628,7 @@ Cột "Effort" là mức effort đề xuất khi giao TSK cho Claude Code (Opus 
 |---|---|
 | Lớp, mốc, thành phần | Backend; M4.5. Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng; CMP-28 Gói giai đoạn 8 |
 | FR | FR-S8-01 đến 04, FR-S8-14, FR-S8-15 |
-| Mục thiết kế phải hiện thực | Điểm cuối: `checkOpsDocs`, `listAlerts`, `addAlert`, `saveAlert`, `listTrialRuns`, `addTrialRun` |
+| Mục thiết kế phải hiện thực | Thực thể: `OpsItem`, `OpsStep`; Điểm cuối: `checkOpsDocs`, `listAlerts`, `addAlert`, `saveAlert`, `listTrialRuns`, `addTrialRun`, `listOpsItems` |
 | Phụ thuộc | TSK-169 |
 | Effort đề xuất | medium |
 | Căn cứ thiết kế | DDD-08 mục 2.3, 5.1, 5.2; BR-S8-21; skill `ops-docs` |
@@ -648,7 +648,7 @@ Cột "Effort" là mức effort đề xuất khi giao TSK cho Claude Code (Opus 
 |---|---|
 | Lớp, mốc, thành phần | Backend; M4.5. Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng; CMP-28 Gói giai đoạn 8 |
 | FR | FR-S8-05 đến 07, FR-S8-12, FR-S8-16 |
-| Mục thiết kế phải hiện thực | Điểm cuối: `getUgCoverage` |
+| Mục thiết kế phải hiện thực | Thực thể: `UgItem`, `UgStep`; Điểm cuối: `getUgCoverage`, `listUgItems` |
 | Phụ thuộc | TSK-169 |
 | Effort đề xuất | medium |
 | Căn cứ thiết kế | DDD-08 mục 5.3, 5.7; BR-S8-24 (khi SRS chưa có cột đánh dấu, mọi SCR coi là dành cho người dùng cuối) |
@@ -779,12 +779,12 @@ Cột "Effort" là mức effort đề xuất khi giao TSK cho Claude Code (Opus 
 
 ## 6. Bảng phủ thiết kế
 
-Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 78 mục, được phủ 78 mục, tỷ lệ phủ 100,0 %.
+Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 84 mục, được phủ 84 mục, tỷ lệ phủ 100,0 %.
 
 | Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại | Có TSK ở đợt sau |
 |---|---|---|---|---|---|
-| Thực thể | 23 | 18 | 5 | 0 | 0 |
-| Điểm cuối | 36 | 36 | 0 | 0 | 0 |
+| Thực thể | 27 | 22 | 5 | 0 | 0 |
+| Điểm cuối | 38 | 38 | 0 | 0 | 0 |
 | Màn hình | 16 | 16 | 0 | 0 | 0 |
 | Tích hợp | 3 | 3 | 0 | 0 | 0 |
 
@@ -798,6 +798,8 @@ Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 78 mụ
 | Thực thể | `ErrorHelp` (Mục xử lý lỗi) | TSK-169 |  |
 | Thực thể | `EvidenceComponent` (Thành phần gói bằng chứng) | TSK-159 |  |
 | Thực thể | `EvidencePack` (Gói bằng chứng) | TSK-159 |  |
+| Thực thể | `OpsItem` (Mục tài liệu vận hành) | TSK-170 |  |
+| Thực thể | `OpsStep` (Bước của mục OPS) | TSK-170 |  |
 | Thực thể | `PentestImport` (Kết quả nhập báo cáo pentest) | TSK-164 |  |
 | Thực thể | `PentestPermit` (Văn bản cho phép) | TSK-159 |  |
 | Thực thể | `PerfResult` (Kết quả đo hiệu năng) | TSK-159 |  |
@@ -810,6 +812,8 @@ Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 78 mụ
 | Thực thể | `Screenshot` (Ảnh chụp) | Không | Đã có TSK ở đợt trước: TSK-098 |
 | Thực thể | `SecurityFinding` (Phát hiện bảo mật) | TSK-159 |  |
 | Thực thể | `TrialRun` (Kết quả chạy thử) | TSK-169 |  |
+| Thực thể | `UgItem` (Mục hướng dẫn sử dụng) | TSK-171 |  |
+| Thực thể | `UgStep` (Bước của mục UG) | TSK-171 |  |
 | Thực thể | `UpdateItem` (Mục cần cập nhật) | TSK-169 |  |
 | Thực thể | `User` (Người dùng) | Không | Đã có TSK ở đợt trước: TSK-015 |
 | Thực thể | `Violation` (Vi phạm) | Không | Đã có TSK ở đợt trước: TSK-009 |
@@ -840,8 +844,10 @@ Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 78 mụ
 | Điểm cuối | `addAlert` | TSK-170 |  |
 | Điểm cuối | `saveAlert` | TSK-170 |  |
 | Điểm cuối | `checkOpsDocs` | TSK-170 |  |
+| Điểm cuối | `listOpsItems` | TSK-170 |  |
 | Điểm cuối | `listTrialRuns` | TSK-170 |  |
 | Điểm cuối | `addTrialRun` | TSK-170 |  |
+| Điểm cuối | `listUgItems` | TSK-171 |  |
 | Điểm cuối | `getUgCoverage` | TSK-171 |  |
 | Điểm cuối | `captureGuideScreens` | TSK-172 |  |
 | Điểm cuối | `listGuideScreenshots` | TSK-172 |  |

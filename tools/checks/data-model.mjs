@@ -28,6 +28,8 @@ export const MODULES = [
   '@sdlc-studio/stage-s4',
   '@sdlc-studio/stage-s5',
   '@sdlc-studio/stage-s6',
+  '@sdlc-studio/stage-s7',
+  '@sdlc-studio/stage-s8',
 ];
 
 /**

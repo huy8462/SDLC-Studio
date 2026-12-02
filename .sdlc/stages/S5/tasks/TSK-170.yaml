@@ -14,12 +14,15 @@ frCodes:
 - FR-S8-15
 defCodes: []
 designRefs:
+- OpsItem
+- OpsStep
 - checkOpsDocs
 - listAlerts
 - addAlert
 - saveAlert
 - listTrialRuns
 - addTrialRun
+- listOpsItems
 dependsOn:
 - TSK-169
 steps:

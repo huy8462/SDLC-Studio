@@ -13,7 +13,10 @@ frCodes:
 - FR-S8-16
 defCodes: []
 designRefs:
+- UgItem
+- UgStep
 - getUgCoverage
+- listUgItems
 dependsOn:
 - TSK-169
 steps:

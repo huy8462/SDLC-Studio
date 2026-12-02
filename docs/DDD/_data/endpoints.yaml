@@ -2251,6 +2251,16 @@ endpoints:
 - doc: DDD-08
   group: Giai đoạn 8
   method: GET
+  path: /projects/{projectId}/s8/ops-items
+  operation: listOpsItems
+  summary: Mục OPS kèm bước, bước quay lui và trạng thái chạy thử (CR-016)
+  scr: SCR-74
+  fr: FR-S8-01, FR-S8-02, FR-S8-04
+  cmp: CMP-28
+  output: OpsItem[]
+- doc: DDD-08
+  group: Giai đoạn 8
+  method: GET
   path: /projects/{projectId}/s8/trials
   operation: listTrialRuns
   summary: Kết quả chạy thử runbook và mục đã lệch mã băm
@@ -2274,13 +2284,23 @@ endpoints:
 - doc: DDD-08
   group: Giai đoạn 8
   method: GET
+  path: /projects/{projectId}/s8/ug-items
+  operation: listUgItems
+  summary: Mục UG kèm bước và ảnh (CR-016)
+  scr: SCR-77
+  fr: FR-S8-05, FR-S8-06
+  cmp: CMP-28
+  output: UgItem[]
+- doc: DDD-08
+  group: Giai đoạn 8
+  method: GET
   path: /projects/{projectId}/s8/ug-coverage
   operation: getUgCoverage
   summary: SCR và ERR dành cho người dùng cuối chưa có mục UG
   scr: SCR-77
   fr: FR-S8-05, FR-S8-06, FR-S8-07, FR-S8-16
   cmp: CMP-28
-  output: "{missingScreens:list:string!, missingErrors:list:string!, errorHelp:list:ErrorHelp!}"
+  output: "{missingScreens:list:string!, missingErrors:list:string!, errorHelp:list:ErrorHelp!, itemIssues:list:Violation!}"
 - doc: DDD-08
   group: Giai đoạn 8
   method: POST
@@ -2303,7 +2323,7 @@ endpoints:
   fr: FR-S8-08
   cmp: CMP-28
   input: "{rel:string}"
-  output: Screenshot[]
+  output: "{screenshots:list:Screenshot!, failures:list:CaptureStepFailure!}"
 - doc: DDD-08
   group: Giai đoạn 8
   method: POST

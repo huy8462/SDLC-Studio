@@ -54,8 +54,8 @@ const value = <T>(r: { ok: true; value: T } | { ok: false }) => (r.ok ? r.value 
 
 describe('dữ liệu nguồn của bộ DDD (TSK-092)', () => {
   it('đọc được hai tệp _data của repo', () => {
-    expect(entities).toHaveLength(113); // CR-016: thêm PerfScenario (TSK-161), PentestImport (TSK-164)
-    expect(endpoints).toHaveLength(184); // CR-016: thêm getTraceReport (DEF-P4-012), listIntegrationApis (DEF-P4-044), saveFrAssignment (DEF-P4-043), listPerfScenarios (TSK-161), getEvidencePack (TSK-165)
+    expect(entities).toHaveLength(117); // CR-016: thêm PerfScenario (TSK-161), PentestImport (TSK-164), OpsStep, OpsItem, UgStep, UgItem (TSK-170, 171)
+    expect(endpoints).toHaveLength(186); // CR-016: thêm listOpsItems, listUgItems (TSK-170, 171), getTraceReport (DEF-P4-012), listIntegrationApis (DEF-P4-044), saveFrAssignment (DEF-P4-043), listPerfScenarios (TSK-161), getEvidencePack (TSK-165)
     expect(entities[0]).toMatchObject({ name: 'InstallConfig', doc: 'DDD-00', cmp: 'CMP-13' });
     expect(endpoints[1]).toMatchObject({ operation: 'exchangeToken', errors: 'ERR-PRJ-05' });
     expect(endpoints[1]?.scr).toBeUndefined();
