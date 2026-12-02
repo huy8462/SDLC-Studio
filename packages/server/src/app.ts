@@ -48,7 +48,7 @@ import { createCrEvents, type CrEvents } from '@sdlc-studio/core/change';
 import { userEmail, type ProjectContext } from '@sdlc-studio/core/project';
 import type { CreateExportOptions } from '@sdlc-studio/core/publish';
 import { registerS5Events } from '@sdlc-studio/stage-s5';
-import type { PerfDeps, SecretScanDeps } from '@sdlc-studio/stage-s7';
+import type { PerfDeps, ScanDeps, SecretScanDeps } from '@sdlc-studio/stage-s7';
 import Fastify, {
   type FastifyError,
   type FastifyInstance,
@@ -112,7 +112,7 @@ export interface ServerDeps {
    */
   readonly warmCache?: boolean;
   /** Phụ thuộc của gói giai đoạn 7 mà kiểm thử thay (công cụ tải giả; TSK-161). */
-  readonly s7?: PerfDeps & SecretScanDeps;
+  readonly s7?: PerfDeps & SecretScanDeps & ScanDeps;
 }
 
 export interface AgentsDeps {

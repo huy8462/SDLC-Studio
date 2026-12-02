@@ -69,8 +69,26 @@ export interface ToolConfig {
   readonly coverageReport?: string;
 }
 
+/**
+ * Ánh xạ cột của báo cáo pentest dạng CSV (API-13; mục 5.4 của DDD-07; TSK-164): tên cột (tiêu đề) của
+ * mô tả, mức, vị trí, cách tái hiện, khuyến nghị; bảng đổi tên mức của báo cáo sang 4 mức của hệ thống.
+ * Không khai báo thì dùng tên cột thường gặp (tiếng Việt, tiếng Anh).
+ */
+export interface PentestReportMapping {
+  readonly columns?: {
+    readonly description?: string;
+    readonly level?: string;
+    readonly location?: string;
+    readonly repro?: string;
+    readonly recommendation?: string;
+  };
+  readonly levels?: Readonly<Record<string, 'low' | 'medium' | 'high' | 'critical'>>;
+  readonly delimiter?: ',' | ';' | '\t';
+}
+
 export interface ToolsFile {
   readonly tools: readonly ToolConfig[];
+  readonly pentestReport?: PentestReportMapping;
 }
 
 export const TOOLS_FILE = '.sdlc/project/tools.yaml';
@@ -103,7 +121,30 @@ export const validateToolsFile = compileSchema<ToolsFile>({
   type: 'object',
   additionalProperties: false,
   required: ['tools'],
-  properties: { tools: { type: 'array', items: TOOL_CONFIG_SCHEMA } },
+  properties: {
+    tools: { type: 'array', items: TOOL_CONFIG_SCHEMA },
+    pentestReport: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        columns: {
+          type: 'object',
+          additionalProperties: false,
+          properties: Object.fromEntries(
+            ['description', 'level', 'location', 'repro', 'recommendation'].map((k) => [
+              k,
+              { type: 'string', minLength: 1, maxLength: 100 },
+            ]),
+          ),
+        },
+        levels: {
+          type: 'object',
+          additionalProperties: { enum: ['low', 'medium', 'high', 'critical'] },
+        },
+        delimiter: { enum: [',', ';', '\t'] },
+      },
+    },
+  },
 });
 
 /** Tên công cụ của cấu hình. */

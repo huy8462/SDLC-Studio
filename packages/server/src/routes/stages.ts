@@ -5,6 +5,7 @@
 import { startRun } from '@sdlc-studio/core/agent';
 import { renderDiagrams } from '@sdlc-studio/core/browser';
 import { err, ok, type Result } from '@sdlc-studio/core/kernel';
+import { createProjectExport, readProjectExport } from '@sdlc-studio/core/project';
 import {
   answer,
   checkLinks,
@@ -108,10 +109,27 @@ import {
   type SitDeps,
 } from '@sdlc-studio/stage-s6';
 import {
+  addPermit,
+  addRollbackDrill,
+  buildEvidencePack,
+  changeFindingStatus,
+  createRelease,
+  downloadEvidencePack,
+  getChecklist,
+  getEvidencePack,
+  listReleases,
+  listRollbackDrills,
+  recordDeployment,
+  saveChecklistItem,
   checkInfra,
+  importPentestReport,
   listEnvironments,
+  listFindings,
   listPerfResults,
   listPerfScenarios,
+  listPermits,
+  listScans,
+  requestScan,
   runPerfTest,
   saveEnvironments,
 } from '@sdlc-studio/stage-s7';
@@ -119,7 +137,7 @@ import {
 import { projectAndActor } from '../actor.js';
 import { maybeJob } from '../jobs.js';
 import type { Call, Outcome, RouteTable } from '../app.js';
-import { gateEngine } from '../gate-engine.js';
+import { domainPackDir, gateEngine } from '../gate-engine.js';
 import { uploadedFile } from '../multipart.js';
 import { CODE_LOADERS } from './projects.js';
 import { agentDeps } from './runs.js';
@@ -1204,6 +1222,206 @@ export const s7Routes: RouteTable = {
             signal,
           ),
         ),
+    );
+  },
+
+  // Văn bản cho phép và lần quét (TSK-163; mục 5.3 của DDD-07; API-12).
+  listPermits: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await listPermits(p.value.opened, p.value.actor));
+  },
+
+  addPermit: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const file = uploadedFile(call.request);
+    return reply(
+      await addPermit(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.body['meta'],
+        file === undefined ? undefined : { fileName: file.fileName, data: file.data },
+      ),
+      201,
+    );
+  },
+
+  listScans: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await listScans(p.value.opened, p.value.actor));
+  },
+
+  requestScan: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    // Lần quét chạy tới khi xong hoặc tới hạn của văn bản: chạy nền khi trình duyệt yêu cầu.
+    return maybeJob(
+      call,
+      { projectCode: opened.project.value.code, stage: 7, type: 's7.scan' },
+      async (_progress, signal) =>
+        reply(
+          await requestScan(call.ctx, opened, actor, call.body, call.deps.s7 ?? {}, signal),
+          201,
+        ),
+    );
+  },
+
+  // Phát hiện bảo mật (TSK-164; mục 5.4 của DDD-07; API-13).
+  importPentestReport: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const file = uploadedFile(call.request);
+    return reply(
+      await importPentestReport(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.body['meta'],
+        file === undefined ? undefined : { fileName: file.fileName, data: file.data },
+      ),
+      201,
+    );
+  },
+
+  listFindings: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const status = queryText(call.query['status']);
+    const severity = queryText(call.query['severity']);
+    return reply(
+      await listFindings(p.value.opened, p.value.actor, {
+        ...(status === undefined ? {} : { status }),
+        ...(severity === undefined ? {} : { severity }),
+      }),
+    );
+  },
+
+  changeFindingStatus: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await changeFindingStatus(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['findingId'] ?? '',
+        call.body,
+      ),
+      201,
+    );
+  },
+
+  // Checklist, diễn tập rollback, gói bằng chứng (TSK-165; mục 5.5 của DDD-07).
+  getChecklist: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await getChecklist(p.value.opened, p.value.actor, call.params['rel'] ?? ''));
+  },
+
+  saveChecklistItem: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await saveChecklistItem(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['rel'] ?? '',
+        call.params['item'] ?? '',
+        call.body,
+      ),
+    );
+  },
+
+  listRollbackDrills: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await listRollbackDrills(p.value.opened, p.value.actor));
+  },
+
+  addRollbackDrill: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await addRollbackDrill(call.ctx, p.value.opened, p.value.actor, call.body), 201);
+  },
+
+  getEvidencePack: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await getEvidencePack(p.value.opened, p.value.actor, call.params['rel'] ?? ''));
+  },
+
+  buildEvidencePack: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    const packDir = domainPackDir(opened.project.value.domainPack);
+    const render = call.deps.renderDiagrams;
+    // Biên bản nghiệm thu xuất DOCX như `createExport` (CMP-08); không xuất được thì gói lấy bản Markdown.
+    const acceptanceDocx = async (docId: string): Promise<Result<Uint8Array>> => {
+      if (packDir === undefined)
+        return err('SYS-03', { domainPack: opened.project.value.domainPack });
+      const made = await createProjectExport(
+        call.ctx,
+        opened,
+        actor,
+        { kind: 'document', docId, format: 'docx', language: opened.project.value.sourceLanguage },
+        { loaders: CODE_LOADERS },
+        { packDir, ...(render ? { render } : {}) },
+      );
+      if (!made.ok) return made;
+      const file = readProjectExport(call.ctx, opened, actor, made.value.id);
+      return file.ok ? ok(file.value.data) : file;
+    };
+    return reply(
+      await buildEvidencePack(call.ctx, opened, actor, call.params['rel'] ?? '', {
+        acceptanceDocx,
+      }),
+      201,
+    );
+  },
+
+  downloadEvidencePack: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const file = await downloadEvidencePack(
+      call.ctx,
+      p.value.opened,
+      p.value.actor,
+      call.params['rel'] ?? '',
+    );
+    return file.ok ? ok({ file: file.value }) : file;
+  },
+
+  // Bản phát hành (TSK-166; mục 5.6 của DDD-07).
+  listReleases: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await listReleases(p.value.opened, p.value.actor));
+  },
+
+  createRelease: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await createRelease(call.ctx, p.value.opened, p.value.actor, call.body), 201);
+  },
+
+  recordDeployment: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await recordDeployment(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['rel'] ?? '',
+        call.body,
+      ),
+      201,
     );
   },
 };

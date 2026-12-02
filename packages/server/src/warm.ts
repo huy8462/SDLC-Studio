@@ -14,9 +14,10 @@ import {
 import { checkTrace } from '@sdlc-studio/core/trace';
 import { loadTaskCodes } from '@sdlc-studio/stage-s5';
 import { loadDefectCodes } from '@sdlc-studio/stage-s6';
+import { loadReleaseCodes } from '@sdlc-studio/stage-s7';
 
 /** Bộ nạp mã của gói giai đoạn, như của `sdlc check`, để web và dòng lệnh cho cùng tỷ lệ phủ. */
-export const CODE_LOADERS = [loadTaskCodes, loadDefectCodes, loadCrCodes];
+export const CODE_LOADERS = [loadTaskCodes, loadDefectCodes, loadReleaseCodes, loadCrCodes];
 
 /** Dựng chỉ mục và trạng thái tài liệu tại đầu nhánh của dự án `code`. */
 export async function warmProject(ctx: Pick<ProjectContext, 'paths'>, code: string): Promise<void> {

@@ -149,7 +149,7 @@ export async function gitleaksHits(
 }
 
 /** Gộp, bỏ trùng theo tệp và dòng, sắp theo tệp rồi dòng. */
-function uniqueHits(hits: readonly SecretHit[]): SecretHit[] {
+export function uniqueHits(hits: readonly SecretHit[]): SecretHit[] {
   const seen = new Map<string, SecretHit>();
   for (const h of hits) if (!seen.has(`${h.file}:${h.line}`)) seen.set(`${h.file}:${h.line}`, h);
   return [...seen.values()].sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
@@ -482,7 +482,7 @@ export function compareInfra(
 
 // ---------------------------------------------------------------- điểm cuối
 
-async function textsUnder(
+export async function textsUnder(
   repo: Repo,
   commit: string,
   dirs: readonly string[],
