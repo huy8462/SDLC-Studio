@@ -1,0 +1,9 @@
+runId: R20261202-010048-obc4
+stage: 6
+agentType: test-design
+model: claude-opus-5-5
+connectionMode: subscription
+startedBy: huy
+startedAt: 2026-12-02T01:00:54Z
+outcome: running
+units: []
