@@ -319,7 +319,7 @@ contracts:
             steps: {type: array, x-srs-field: Các bước thực hiện của TSK, items: {$ref: 'openapi.yaml#/components/schemas/TaskStep'}}
             branch: {type: string, pattern: '^tsk/TSK-[0-9]{3,}$', x-srs-field: Nhánh của TSK}
             commitConvention: {type: string, x-srs-field: Quy ước commit, description: 'Mẫu: "<TSK>: <tóm tắt>" và dòng cuối "Refs: <FR, BR>"'}
-            returnReason: {type: string, x-srs-field: Lý do trả lại của lần trước}
+            returnReason: {type: string, x-srs-field: Lý do trả lại của lần trước nếu có}
         output:
           type: object
           required: [status, commits, usage]
@@ -355,7 +355,7 @@ contracts:
           properties:
             exitCode: {type: integer, x-srs-field: Mã thoát}
             reportPath: {type: string, x-srs-field: Tệp báo cáo}
-            findings: {type: array, items: {$ref: '#/definitions/Finding'}, x-srs-field: Danh sách phát hiện}
+            findings: {type: array, items: {$ref: '#/definitions/Finding'}, x-srs-field: 'Danh sách phát hiện (mức, vị trí, mô tả) khi đọc theo tệp báo cáo'}
             outcome: {type: string, enum: [pass, fail, not_run], x-srs-field: Điều kiện đạt, description: 'exit_code: pass khi mã thoát bằng 0. report: pass khi không có phát hiện mức high trở lên. not_run khi quá thời gian chờ hoặc không khởi chạy được (ERR-S5-05).'}
 
   - x-srs-api: API-10
@@ -379,7 +379,7 @@ contracts:
             method: {type: string, enum: [GET, POST, PUT, PATCH, DELETE], x-srs-field: Phương thức}
             path: {type: string, x-srs-field: Đường dẫn}
             headers: {type: object, additionalProperties: {type: string}, x-srs-field: Tiêu đề}
-            body: {x-srs-field: Thân yêu cầu}
+            body: {x-srs-field: Thân yêu cầu lấy từ dữ liệu của TC}
             credentialRef: {type: string, x-technical: true, x-adr: ADR-013}
         output:
           type: object
