@@ -3646,8 +3646,13 @@ results:
   manual: false
 - tc: TC-S6-003
   build: 0.1.0-p3.ea1f78b
-  outcome: not_run
-  steps: []
+  outcome: fail
+  steps:
+  - step: 1
+    outcome: pass
+  - step: 2
+    outcome: fail
+    message: Không thấy cột như kết quả mong đợi (test Windows Pha 3)
   manual: true
 - tc: TC-S6-004
   build: 0.1.0-p3.ea1f78b
