@@ -51,3 +51,10 @@ Phạm vi: FR-AIC-01 đến FR-AIC-11 (SRS-00 mục 4.7), BR-COR-22, BR-COR-27, 
 | TC-AIC-034 | FR-AIC-09, SCR-17 | Dự án DA-MOI chưa có lần chạy; người dùng D (Người xem) | Người dùng = nd-d | 1. Mở SCR-17, quan sát lúc tải. 2. Dừng máy chủ, tải lại. | Bước 1: trạng thái đang tải rồi trạng thái rỗng; Người xem xem được. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06) | Giao diện | Tự động | Có thể có |
 | TC-AIC-035 | FR-AIC-10, API-01 | Đã chạy tác tử soạn giai đoạn 1 với 5 lần gọi mô hình | Giai đoạn = 1 | 1. Mở nhật ký gọi mô hình. 2. Tìm một đoạn văn bản của BRD trong nhật ký. | Có đúng 5 dòng, mỗi dòng ghi thời điểm, mô hình, giai đoạn 1, mã lần chạy; không tìm thấy nội dung BRD trong nhật ký | Thuận | Tự động | Bắt buộc |
 | TC-AIC-036 | FR-AIC-11 | Bộ skill của mọi gói giai đoạn đã cài | Từ khóa tìm = claude-, sonnet, opus, haiku, khóa API, thuê bao | 1. Tìm các từ khóa trong mọi tệp skill. 2. Chạy tác tử, xem đầu vào của lần chạy. | Không tệp skill nào chứa tên mô hình hay cách kết nối; tên mô hình và cách kết nối có trong tham số của lần chạy | Thuận | Tự động | Bắt buộc |
+
+## Bảng ghi nhận thay đổi
+
+<!-- sdlc:changelog -->
+| Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
+|---|---|---|---|---|---|
+| (chưa có) | 02/12/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ bộ SRS đã ký | Mở phần thiết kế test của giai đoạn 6 (BR-COR-25) | 0.1 |

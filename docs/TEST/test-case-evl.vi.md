@@ -26,3 +26,10 @@ Phạm vi: FR-EVL-01 đến FR-EVL-04 (SRS-00 mục 4.8), BR-COR-24 và ví dụ
 | TC-EVL-009 | FR-EVL-03, SCR-23 | Đã chạy bộ đề 2 lần: lần 1 với skill bản 1.0 và claude-sonnet-5-5, lần 2 với skill bản 1.1 và claude-haiku-5-5 | Số lần chạy = 2 | 1. Mở SCR-23. 2. Chọn so sánh hai lần chạy. | Mỗi lần chạy hiện phiên bản skill và mô hình; bảng so sánh hiện tỷ lệ của từng giai đoạn ở hai lần chạy cạnh nhau | Thuận | Tự động | Bắt buộc |
 | TC-EVL-010 | FR-EVL-03, SCR-23 | Chưa có lần chạy bộ đề nào; sau đó máy chủ bị dừng | Số lần chạy = 0 | 1. Mở SCR-23, quan sát lúc tải. 2. Dừng máy chủ, tải lại. | Bước 1: trạng thái đang tải rồi trạng thái rỗng. Bước 2: "Không tải được dữ liệu" (ERR-PRJ-06) | Giao diện | Tự động | Có thể có |
 | TC-EVL-011 | FR-EVL-04 | Bộ đề đánh giá của bản cài đặt | Thư mục bộ đề = thư mục mặc định | 1. Chạy công cụ quét bí mật và quét dữ liệu cá nhân trên thư mục bộ đề. | 0 phát hiện; mọi thư điện tử thuộc tên miền dành cho ví dụ; không có số định danh cá nhân, số điện thoại, số thẻ hợp lệ | Thuận | Tự động | Bắt buộc |
+
+## Bảng ghi nhận thay đổi
+
+<!-- sdlc:changelog -->
+| Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
+|---|---|---|---|---|---|
+| (chưa có) | 02/12/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ bộ SRS đã ký | Mở phần thiết kế test của giai đoạn 6 (BR-COR-25) | 0.1 |

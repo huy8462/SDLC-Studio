@@ -501,3 +501,10 @@ Người thực hiện: người giữ vai trò Đơn vị nghiệp vụ, trên 
 |---|---|---|---|
 | 1 | Lập biên bản nghiệm thu | Biên bản có 5 mục: phạm vi, bản build, kết quả theo use case, lỗi còn mở và quyết định, kết luận | FR-S6-15 |
 | 2 | Xuất biên bản ra DOCX ở hai ngôn ngữ | Có 2 tệp DOCX | FR-S6-15 |
+
+## Bảng ghi nhận thay đổi
+
+<!-- sdlc:changelog -->
+| Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
+|---|---|---|---|---|---|
+| (chưa có) | 02/12/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ bộ SRS đã ký | Mở phần thiết kế test của giai đoạn 6 (BR-COR-25) | 0.1 |

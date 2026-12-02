@@ -67,3 +67,10 @@ Phạm vi: FR-PRJ-01 đến FR-PRJ-09 (SRS-00 mục 4.1), BR-COR-09, API-02 (lu�
 | TC-PRJ-050 | FR-PRJ-09, SCR-05 | DA-MAU vừa tạo, chưa sửa cấu hình | Màn hình = SCR-05 | 1. Mở SCR-05. 2. Đọc giá trị mặc định. | Mức rủi ro = Trung bình; vai trò ký cổng 1 = Chủ sản phẩm; cổng 2 = Đơn vị nghiệp vụ, Trưởng nhóm BA; cổng 3 = Kiến trúc sư trưởng; cổng 4 = Đơn vị nghiệp vụ, Trưởng thiết kế; cổng 5 = Trưởng nhóm kỹ thuật; cổng 6 = Trưởng nhóm kiểm thử, Đơn vị nghiệp vụ; cổng 7 = Vận hành, An toàn thông tin; cổng 8 = Vận hành, Đơn vị nghiệp vụ; số ngày tối đa = 90 | Giao diện | Tự động | Nên có |
 | TC-PRJ-051 | FR-PRJ-07, SCR-05 | Người dùng B (Người soạn) | Người dùng = nd-b, Tên dự án = Đổi trái quyền | 1. Mở SCR-05. 2. Sửa tên. 3. Lưu. | Không có ô sửa hoặc lưu bị từ chối với ERR-PRJ-05; tên dự án không đổi | Giao diện | Tự động | Bắt buộc |
 | TC-PRJ-052 | FR-PRJ-09, SCR-05 | Người dùng A đang sửa SCR-05; máy chủ SDLC Studio bị dừng trước khi lưu | Mô tả = Nội dung đang nhập dở | 1. Nhập mô tả. 2. Dừng máy chủ. 3. Bấm lưu. 4. Khởi động lại máy chủ, bấm "Thử lại". | Bước 3: "Không tải được dữ liệu" (ERR-PRJ-06); ô Mô tả vẫn giữ "Nội dung đang nhập dở". Bước 4: lưu thành công | Giao diện | Thủ công | Nên có |
+
+## Bảng ghi nhận thay đổi
+
+<!-- sdlc:changelog -->
+| Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
+|---|---|---|---|---|---|
+| (chưa có) | 02/12/2026 | Toàn bộ tài liệu | Lập bản nháp đầu tiên từ bộ SRS đã ký | Mở phần thiết kế test của giai đoạn 6 (BR-COR-25) | 0.1 |
