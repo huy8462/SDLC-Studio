@@ -1,0 +1,137 @@
+gate: 6
+seq: 1
+commit: 4f24d1c27f14cd3b86f920bf7b456d9ad923bf0e
+submittedBy: huy
+submittedAt: 2026-12-02T04:12:42Z
+documents:
+- docId: TEST-KH
+  version: "0.1"
+- docId: TEST-TC-AIC
+  version: "0.1"
+- docId: TEST-TC-CHG
+  version: "0.1"
+- docId: TEST-TC-DOC
+  version: "0.1"
+- docId: TEST-TC-EVL
+  version: "0.1"
+- docId: TEST-TC-GAT
+  version: "0.1"
+- docId: TEST-TC-PRJ
+  version: "0.1"
+- docId: TEST-TC-PUB
+  version: "0.1"
+- docId: TEST-TC-S1
+  version: "0.1"
+- docId: TEST-TC-S2
+  version: "0.1"
+- docId: TEST-TC-S3
+  version: "0.1"
+- docId: TEST-TC-S4
+  version: "0.1"
+- docId: TEST-TC-S5
+  version: "0.1"
+- docId: TEST-TC-S6
+  version: "0.1"
+- docId: TEST-TC-TRC
+  version: "0.1"
+- docId: TEST-UAT
+  version: "0.1"
+result: fail
+checks:
+- check: CHK-COR-01
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-02
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-03
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-04
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-05
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-06
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-07
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-08
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-09
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-COR-10
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-COR-11
+  kind: stat
+  outcome: stat
+  value: "0"
+  violations: []
+- check: CHK-S6-01
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S6-02
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S6-03
+  kind: block
+  outcome: fail
+  violations:
+  - kind: rule
+    message: chưa có biên bản nghiệm thu ghi bản build nộp vào cổng (trường build)
+    check: CHK-S6-03
+- check: CHK-S6-04
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S6-05
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S6-06
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S6-07
+  kind: block
+  outcome: fail
+  violations:
+  - kind: rule
+    message: chưa có biên bản nghiệm thu ghi bản build nộp vào cổng (trường build)
+    check: CHK-S6-07
+- check: CHK-S6-08
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-S6-09
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-S6-10
+  kind: flag
+  outcome: pass
+  value: "81"
+  violations: []
+- check: CHK-S6-11
+  kind: stat
+  outcome: stat
+  value: "TC 650; theo loại: thuận 252, biên 34, ngoại lệ 125, ví dụ số 4, API 51, giao diện 184; theo cách chạy: tự động 613, thủ công 37; tỷ lệ đạt, số DEF theo mức và trạng thái, số lỗi lọt: chưa có đợt chạy SIT"
+  violations: []
