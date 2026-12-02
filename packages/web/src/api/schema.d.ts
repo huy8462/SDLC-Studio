@@ -4019,6 +4019,8 @@ export interface components {
             outcome: "pass" | "fail" | "not_run";
             /** @description Phát hiện */
             findings: components["schemas"]["ToolFinding"][];
+            /** @description Tỷ lệ phủ dòng Ràng buộc: 0..100, một chữ số thập phân; khi ToolConfig có coverageReport */
+            coveragePercent?: string;
         };
         /** Kết quả review của TSK */
         TaskReview: {
@@ -4080,6 +4082,8 @@ export interface components {
             highLevel?: "note" | "warning" | "error";
             /** @description Vị trí mảng khác biệt Ràng buộc: Với json_map; khóa cách nhau bằng dấu chấm, trống thì gốc là mảng */
             jsonPath?: string;
+            /** @description Tệp tóm tắt độ phủ Ràng buộc: Tương đối so với gốc repo; tệp json-summary của Istanbul (total.lines.pct) */
+            coverageReport?: string;
         };
         /** Đợt chạy SIT */
         TestRun: {

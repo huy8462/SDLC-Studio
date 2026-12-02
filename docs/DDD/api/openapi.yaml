@@ -11992,6 +11992,10 @@ components:
           items:
             $ref: "#/components/schemas/ToolFinding"
           description: Phát hiện
+        coveragePercent:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+          description: "Tỷ lệ phủ dòng Ràng buộc: 0..100, một chữ số thập phân; khi ToolConfig có coverageReport"
       required:
       - task
       - commit
@@ -12118,6 +12122,9 @@ components:
         jsonPath:
           type: string
           description: "Vị trí mảng khác biệt Ràng buộc: Với json_map; khóa cách nhau bằng dấu chấm, trống thì gốc là mảng"
+        coverageReport:
+          type: string
+          description: "Tệp tóm tắt độ phủ Ràng buộc: Tương đối so với gốc repo; tệp json-summary của Istanbul (total.lines.pct)"
       required:
       - checkType
       - command

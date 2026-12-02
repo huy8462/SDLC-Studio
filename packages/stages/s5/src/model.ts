@@ -111,6 +111,8 @@ export interface TaskCheckResult {
   readonly tool: string;
   readonly outcome: CheckOutcome;
   readonly findings: readonly ToolFinding[];
+  /** Tỷ lệ phủ dòng (%) khi cấu hình công cụ có `coverageReport` (TSK-151). */
+  readonly coveragePercent?: number;
 }
 
 /**
@@ -177,7 +179,15 @@ export const FIELDS = {
     'mergeCommit',
   ],
   TaskStep: ['order', 'action', 'files', 'brCodes', 'verify'],
-  TaskCheckResult: ['task', 'commit', 'checkType', 'tool', 'outcome', 'findings'],
+  TaskCheckResult: [
+    'task',
+    'commit',
+    'checkType',
+    'tool',
+    'outcome',
+    'findings',
+    'coveragePercent',
+  ],
   ToolFinding: ['level', 'location', 'description'],
   ToolConfig: [
     'checkType',
@@ -189,6 +199,7 @@ export const FIELDS = {
     'reportPath',
     'highLevel',
     'jsonPath',
+    'coverageReport',
   ],
   RevisionDraft: ['batch', 'number', 'plan', 'tasks', 'removed'],
 } as const satisfies Record<string, readonly string[]>;
@@ -334,6 +345,7 @@ export const CHECK_RESULT_SCHEMA = {
         },
       },
     },
+    coveragePercent: { type: 'number', minimum: 0, maximum: 100 },
   },
 } as const;
 

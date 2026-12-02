@@ -33,6 +33,7 @@ export interface MainCheck {
   readonly tool: string;
   readonly outcome: CheckOutcome;
   readonly findings: readonly ToolFinding[];
+  readonly coveragePercent?: number;
 }
 
 export interface TaskChecksCollected {
@@ -92,6 +93,7 @@ const validateTaskChecks = compileSchema<TaskChecksCollected>({
           tool: { type: 'string' },
           outcome: { enum: ['pass', 'fail', 'not_run'] },
           findings: LIST,
+          coveragePercent: { type: 'number', minimum: 0, maximum: 100 },
         },
       },
     },
@@ -463,6 +465,12 @@ const chk14: CheckDefinition = {
 
 // ---------------------------------------------------------------- CHK-S5-12
 
+/** Tỷ lệ phủ dòng của kiểm thử đơn vị trên nhánh chính (dấu phẩy thập phân), chưa có thì ghi rõ. */
+function coverageText(results: readonly MainCheck[]): string {
+  const pct = results.find((r) => r.checkType === 'unit_test')?.coveragePercent;
+  return pct === undefined ? '(chưa có báo cáo độ phủ)' : `${String(pct).replace('.', ',')} %`;
+}
+
 /** Giá trị thống kê của CHK-S5-12. Hàm thuần. */
 export function s5Stats(
   s: S5StateCollected,
@@ -486,6 +494,7 @@ export function s5Stats(
     `Lần trả lại: ${tasks.reduce((n, t) => n + t.returnCount, 0)}`,
     `Commit: ${s.commitCount}`,
     `Tệp test: ${s.testFiles}`,
+    `Tỷ lệ phủ dòng: ${coverageText(results)}`,
     `Phát hiện: ${findings || '0'}`,
     `Bản sửa đổi của kế hoạch: ${plan ? plan.version - 1 : 0}`,
     `Mục thiết kế để lại: ${plan?.deferred?.length ?? 0}`,

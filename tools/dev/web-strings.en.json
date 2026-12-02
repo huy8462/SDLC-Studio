@@ -749,6 +749,8 @@
   "s5.tools.modes.json_map": "Mapped JSON report file",
   "s5.tools.reportPath": "Report file",
   "s5.tools.reportPathHint": "Relative path inside the repo. Leave empty when the command has {report} (report written to a temporary folder).",
+  "s5.tools.coverageReport": "Coverage summary file",
+  "s5.tools.coverageReportHint": "Optional. A json-summary file (vitest, jest, nyc), relative path inside the repo, e.g. coverage/coverage-summary.json. When set, the gate 5 statistics show line coverage.",
   "s5.tools.highLevel": "Level regarded as \"high\"",
   "s5.tools.highLevelHint": "Findings at this level or above fail the check. Secret scan: choose note so every finding blocks.",
   "s5.tools.jsonPath": "Location of the difference array",

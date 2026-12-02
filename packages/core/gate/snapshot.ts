@@ -120,7 +120,15 @@ export async function contentCommitOf(
   return ok(root.value.trim().split('\n').at(-1) ?? commit);
 }
 
-/** Dựng ảnh chụp của cổng `gate` tại `commit`. */
+/**
+ * Ảnh chụp đã dựng theo bộ đệm của dự án (`options.indexes`, máy chủ giữ một bộ cho mỗi dự án), theo
+ * repo, commit và cổng (TSK-151): ảnh chụp của một commit không đổi, SCR-53 dựng lại nhiều lần mỗi lần
+ * mở. Giữ vài ảnh gần nhất.
+ */
+const SNAPSHOTS = new WeakMap<object, Map<string, GateSnapshot>>();
+const SNAPSHOT_KEEP = 6;
+
+/** Dựng ảnh chụp của cổng `gate` tại `commit` (dùng lại ảnh đã dựng khi có bộ đệm của dự án). */
 export async function buildGateSnapshot(
   repo: Repo,
   commitRef: string,
@@ -130,6 +138,27 @@ export async function buildGateSnapshot(
   const resolved = await resolveCommit({ repo, commit: commitRef });
   if (!resolved.ok) return resolved;
   const commit = resolved.value;
+  const memo = options.indexes;
+  const key = `${repo.root}\0${commit}\0${gate}`;
+  const kept = memo === undefined ? undefined : SNAPSHOTS.get(memo);
+  const hit = kept?.get(key);
+  if (hit !== undefined) return ok(hit);
+  const built = await buildSnapshotAt(repo, commit, gate, options);
+  if (built.ok && memo !== undefined) {
+    const m = kept ?? new Map<string, GateSnapshot>();
+    if (kept === undefined) SNAPSHOTS.set(memo, m);
+    m.set(key, built.value);
+    if (m.size > SNAPSHOT_KEEP) m.delete(m.keys().next().value ?? '');
+  }
+  return built;
+}
+
+async function buildSnapshotAt(
+  repo: Repo,
+  commit: string,
+  gate: number,
+  options: CheckOptions,
+): Promise<Result<GateSnapshot>> {
   const snap = { repo, commit };
   const index = await traceIndexAt(snap, options);
   if (!index.ok) return index;

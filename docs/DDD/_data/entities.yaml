@@ -2854,6 +2854,11 @@ entities:
     type: list:ToolFinding
     required: true
     description: Phát hiện
+  - name: coveragePercent
+    type: decimal
+    required: false
+    constraint: 0..100, một chữ số thập phân; khi ToolConfig có coverageReport
+    description: Tỷ lệ phủ dòng
 - name: TaskReview
   title: Kết quả review của TSK
   doc: DDD-05
@@ -2971,6 +2976,11 @@ entities:
     required: false
     constraint: Với json_map; khóa cách nhau bằng dấu chấm, trống thì gốc là mảng
     description: Vị trí mảng khác biệt
+  - name: coverageReport
+    type: path
+    required: false
+    constraint: Tương đối so với gốc repo; tệp json-summary của Istanbul (total.lines.pct)
+    description: Tệp tóm tắt độ phủ
 - name: TestRun
   title: Đợt chạy SIT
   doc: DDD-06

@@ -3,8 +3,8 @@
  * không có loại tài liệu; tầng TSK cho CHK-COR-04; 14 CHK-S5 và hai hàm thu thập:
  *
  * - `task-checks`: gắn một cây làm việc tạm (tách rời, không nhánh) ở commit nội dung của cổng 5, chạy
- *   lại 8 loại kiểm tra theo `tools.yaml` (cùng bộ chạy với kiểm tra của TSK, kể cả `npm ci` khi cây chưa
- *   có `node_modules`), rồi gỡ cây.
+ *   lại 8 loại kiểm tra theo `tools.yaml` (cùng bộ chạy với kiểm tra của TSK), rồi gỡ cây. Cây tạm dùng
+ *   chung `node_modules` của cây chính khi tệp khóa giống nhau (`shareDeps`), nếu không thì `npm ci`.
  * - `s5-state`: commit kể từ lần ký cổng 5 gần nhất (không có thì từ commit `project.create`), dữ liệu
  *   giai đoạn 5 ở đầu nhánh (hồ sơ `.sdlc` không đổi commit nội dung), review của TSK, mã BR trong tệp
  *   test ở commit nội dung, thay đổi bỏ qua hay xóa test, tệp đổi trong commit gộp của TSK đã nhận.
@@ -17,7 +17,7 @@ import { join } from 'node:path';
 
 import type { DocType } from '@sdlc-studio/core/docstore';
 import type { CheckDefinition, Collector } from '@sdlc-studio/core/gate';
-import { git, gitText, listFiles, type Repo } from '@sdlc-studio/core/git';
+import { git, gitText, listFiles, shareDeps, unshareDeps, type Repo } from '@sdlc-studio/core/git';
 import { ok, type Result } from '@sdlc-studio/core/kernel';
 
 import { runChecksIn, type CheckRunOptions } from './checks-run.js';
@@ -59,6 +59,12 @@ export function taskChecksCollector(options: CheckRunOptions = {}): Collector {
     try {
       const added = await git(repo.root, ['worktree', 'add', '-q', '--detach', dir, contentCommit]);
       if (!added.ok) return added;
+      // Dùng chung node_modules của cây chính thay cho `npm ci` (TSK-151): lần nộp cổng 5 nhanh hơn.
+      try {
+        shareDeps(repo.root, dir);
+      } catch {
+        unshareDeps(dir);
+      }
       const results = await runChecksIn(dir, 'main', contentCommit, data.value.tools, options);
       return ok({
         results: results.map((r) => ({
@@ -66,9 +72,11 @@ export function taskChecksCollector(options: CheckRunOptions = {}): Collector {
           tool: r.tool,
           outcome: r.outcome,
           findings: r.findings,
+          ...(r.coveragePercent !== undefined ? { coveragePercent: r.coveragePercent } : {}),
         })),
       } satisfies TaskChecksCollected);
     } finally {
+      unshareDeps(dir);
       await git(repo.root, ['worktree', 'remove', '--force', '--force', dir]);
       rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
       await git(repo.root, ['worktree', 'prune']);

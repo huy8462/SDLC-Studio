@@ -24,7 +24,7 @@ import {
   type ToolConfig,
   type ToolFinding,
 } from './model.js';
-import { readResult } from './results.js';
+import { readCoverageSummary, readResult } from './results.js';
 import { resolveCommand, type ResolvedCommand } from './win-shim.js';
 
 /** Biến môi trường được truyền cho công cụ (so không phân biệt hoa thường). */
@@ -84,6 +84,8 @@ export interface ToolRun {
   /** Đuôi đầu ra chuẩn và đầu ra lỗi. */
   readonly output: string;
   readonly via?: ResolvedCommand['via'];
+  /** Tỷ lệ phủ dòng đọc từ `coverageReport` (nếu cấu hình có và tệp đọc được). */
+  readonly coveragePercent?: number;
 }
 
 export interface RunToolOptions {
@@ -181,6 +183,11 @@ export async function runTool(config: ToolConfig, options: RunToolOptions): Prom
   )
     return notRun(tool, `Thư mục chạy ${config.cwd} không có hoặc nằm ngoài repo`, started);
 
+  // Tệp độ phủ của lần chạy trước không được tính cho lần này.
+  if (config.coverageReport !== undefined) {
+    const cov = insideRoot(options.root, config.coverageReport);
+    if (cov !== undefined) await rm(cov, { force: true });
+  }
   let reportPath: string | undefined;
   let tempDir: string | undefined;
   if (config.reportPath !== undefined) {
@@ -285,6 +292,14 @@ export async function runTool(config: ToolConfig, options: RunToolOptions): Prom
         ? undefined
         : await readFile(reportPath, 'utf8').catch(() => undefined);
     const read = readResult(config, result.exitCode, report);
+    const coverageFile =
+      config.coverageReport === undefined
+        ? undefined
+        : insideRoot(options.root, config.coverageReport);
+    const coveragePercent =
+      coverageFile === undefined
+        ? undefined
+        : readCoverageSummary(await readFile(coverageFile, 'utf8').catch(() => undefined));
     return {
       tool,
       outcome: read.outcome,
@@ -294,6 +309,7 @@ export async function runTool(config: ToolConfig, options: RunToolOptions): Prom
       durationMs: Date.now() - started,
       output,
       via: resolved.via,
+      ...(coveragePercent !== undefined ? { coveragePercent } : {}),
     };
   } finally {
     if (tempDir) await rm(tempDir, { recursive: true, force: true });

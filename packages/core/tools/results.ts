@@ -170,3 +170,21 @@ export function readResult(
   if (config.resultMode === 'junit') return readJunit(report);
   return readJsonMap(report, config.jsonPath);
 }
+
+/**
+ * Tỷ lệ phủ dòng (phần trăm, một chữ số thập phân) từ tệp `json-summary` của Istanbul
+ * (`{"total": {"lines": {"pct": 83.5}}}`); tệp sai dạng thì `undefined` (TSK-151). Hàm thuần.
+ */
+export function readCoverageSummary(text: string | undefined): number | undefined {
+  if (text === undefined) return undefined;
+  let v: unknown;
+  try {
+    v = JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+  const pct = (v as { total?: { lines?: { pct?: unknown } } } | null)?.total?.lines?.pct;
+  return typeof pct === 'number' && Number.isFinite(pct) && pct >= 0 && pct <= 100
+    ? Math.round(pct * 10) / 10
+    : undefined;
+}

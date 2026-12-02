@@ -23,9 +23,11 @@ import {
   FINDING_LIMIT,
   outOfPlanFiles,
   S5_CHECKS,
+  s5Stats,
   strictCoverage,
   taskOfMessage,
   type MainCheck,
+  type S5StateCollected,
 } from './checks.js';
 import type { Task } from './model.js';
 import { brTestsOf, commitInfos, parseCommitLog, s5Pack, testChangesOf } from './pack.js';
@@ -340,6 +342,7 @@ describe('cổng 5 trên repo tạm', () => {
     expect(of(rs, 'CHK-S5-03')?.outcome).toBe('pass');
     expect(of(rs, 'CHK-S5-04')?.violations[0]?.message).toContain('lint');
     expect(of(rs, 'CHK-S5-12')?.value).toContain('TSK: 2 (Đã nhận 2)');
+    expect(of(rs, 'CHK-S5-12')?.value).toContain('Tỷ lệ phủ dòng: (chưa có báo cáo độ phủ)');
     // Cây làm việc tạm của bước thu thập đã gỡ.
     expect(mainDirs().filter((d) => !before.has(d))).toEqual([]);
   });
@@ -375,5 +378,25 @@ describe('cổng 5 trên repo tạm', () => {
     const rs = runGate(snap.value, { gate: 5, currentPhase: 1, domain: {} as never }, g.registry);
     expect(of(rs, 'CHK-S5-03')?.violations[0]?.message).toContain(NOT_COLLECTED);
     expect(existsSync(g.t.repo.root)).toBe(true);
+  });
+});
+
+describe('CHK-S5-12 tỷ lệ phủ dòng (TSK-151)', () => {
+  it('kiểm thử đơn vị có báo cáo json-summary 83,5 % thì thống kê ghi 83,5 %', () => {
+    const state = { tasks: [], commitCount: 3, testFiles: 4 } as unknown as S5StateCollected;
+    const value = s5Stats(
+      state,
+      [
+        {
+          checkType: 'unit_test',
+          tool: 'vitest',
+          outcome: 'pass',
+          findings: [],
+          coveragePercent: 83.5,
+        },
+      ],
+      undefined,
+    );
+    expect(value).toContain('Tỷ lệ phủ dòng: 83,5 %');
   });
 });

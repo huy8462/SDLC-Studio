@@ -6,6 +6,7 @@
  * (junction trên Windows, không cần quyền quản trị). Liên kết của gói trong workspace (trỏ vào chính
  * repo) được trỏ sang gói tương ứng của cây phụ, để test trong cây phụ dùng mã nguồn của nhánh TSK.
  *
+ * Chỉ dùng chung khi `package-lock.json` của hai cây giống nhau; khác thì để bước kiểm tra tự cài.
  * Thư mục dựng ra có tệp đánh dấu `.sdlc-shared`; `unshareDeps` gỡ các liên kết trước khi xóa cây phụ
  * để việc xóa không đi theo liên kết vào cây chính.
  */
@@ -15,6 +16,7 @@ import {
   lstatSync,
   mkdirSync,
   readdirSync,
+  readFileSync,
   realpathSync,
   rmSync,
   symlinkSync,
@@ -88,6 +90,8 @@ function linkEntry(main: string, wt: string, from: string, to: string): void {
  * cây phụ không có thư mục cha tương ứng thì bỏ qua. Trả các thư mục đã dựng.
  */
 export function shareDeps(main: string, wt: string): string[] {
+  // Tệp khóa phụ thuộc khác cây chính (nhánh đổi phụ thuộc): không dùng chung, để bước kiểm tra cài.
+  if (!sameLock(main, wt)) return [];
   const made: string[] = [];
   for (const rel of depDirs(main)) {
     const to = join(wt, rel);
@@ -103,6 +107,16 @@ export function shareDeps(main: string, wt: string): string[] {
     made.push(rel);
   }
   return made;
+}
+
+const LOCK = 'package-lock.json';
+
+function sameLock(main: string, wt: string): boolean {
+  const a = join(main, LOCK);
+  const b = join(wt, LOCK);
+  if (!existsSync(a) && !existsSync(b)) return true;
+  if (!existsSync(a) || !existsSync(b)) return false;
+  return readFileSync(a).equals(readFileSync(b));
 }
 
 function unlinkAll(dir: string): void {

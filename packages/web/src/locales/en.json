@@ -2136,6 +2136,8 @@
       },
       "reportPath": "Report file",
       "reportPathHint": "Relative path inside the repo. Leave empty when the command has {report} (report written to a temporary folder).",
+      "coverageReport": "Coverage summary file",
+      "coverageReportHint": "Optional. A json-summary file (vitest, jest, nyc), relative path inside the repo, e.g. coverage/coverage-summary.json. When set, the gate 5 statistics show line coverage.",
       "highLevel": "Level regarded as \"high\"",
       "highLevelHint": "Findings at this level or above fail the check. Secret scan: choose note so every finding blocks.",
       "jsonPath": "Location of the difference array",

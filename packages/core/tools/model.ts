@@ -59,6 +59,11 @@ export interface ToolConfig {
   readonly highLevel?: FindingLevel;
   /** Với `json_map`: khóa (cách nhau bằng dấu chấm) của mảng khác biệt; trống thì gốc là mảng. */
   readonly jsonPath?: string;
+  /**
+   * Tệp tóm tắt độ phủ dạng `json-summary` của Istanbul (vitest, jest, nyc), tương đối so với gốc
+   * repo; có thì kết quả mang tỷ lệ phủ dòng (CHK-S5-12; TSK-151).
+   */
+  readonly coverageReport?: string;
 }
 
 export interface ToolsFile {
@@ -86,6 +91,7 @@ const TOOL_CONFIG_SCHEMA = {
     reportPath: { type: 'string', minLength: 1 },
     highLevel: { enum: [...FINDING_LEVELS] },
     jsonPath: { type: 'string', pattern: '^[A-Za-z0-9_$-]+(\\.[A-Za-z0-9_$-]+)*$' },
+    coverageReport: { type: 'string', minLength: 1 },
   },
 } as const;
 
@@ -144,6 +150,14 @@ export function toolConfigProblem(
     };
   if (config.reportPath !== undefined && insideRoot('/repo', config.reportPath) === undefined)
     return { field: 'reportPath', reason: 'reportPath phải là đường dẫn tương đối nằm trong repo' };
+  if (
+    config.coverageReport !== undefined &&
+    insideRoot('/repo', config.coverageReport) === undefined
+  )
+    return {
+      field: 'coverageReport',
+      reason: 'coverageReport phải là đường dẫn tương đối nằm trong repo',
+    };
   return undefined;
 }
 

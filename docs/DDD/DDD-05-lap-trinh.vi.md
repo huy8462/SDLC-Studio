@@ -187,6 +187,7 @@ Nơi lưu: `.sdlc/stages/S5/checks/TSK-<nnn>/<số>.yaml`. Thành phần quản 
 | `tool` | string | M |  | Công cụ |
 | `outcome` | enum[pass, fail, not_run] | M |  | Kết quả |
 | `findings` | list:ToolFinding | M |  | Phát hiện |
+| `coveragePercent` | decimal | O | 0..100, một chữ số thập phân; khi ToolConfig có coverageReport | Tỷ lệ phủ dòng |
 
 #### Kết quả review của TSK (`TaskReview`)
 
@@ -235,6 +236,7 @@ Nơi lưu: `.sdlc/project/tools.yaml`. Thành phần quản lý: CMP-25. Dùng c
 | `reportPath` | path | O | Bắt buộc khi resultMode khác exit_code và lệnh không có {report} (báo cáo ở thư mục tạm) | Tệp báo cáo |
 | `highLevel` | enum[note, warning, error] | O | Mặc định error; bắt buộc với sast, secrets, dependencies | Mức được coi là "cao" |
 | `jsonPath` | string | O | Với json_map; khóa cách nhau bằng dấu chấm, trống thì gốc là mảng | Vị trí mảng khác biệt |
+| `coverageReport` | path | O | Tương đối so với gốc repo; tệp json-summary của Istanbul (total.lines.pct) | Tệp tóm tắt độ phủ |
 <!-- GEN:ENTITIES:END -->
 
 "Thay đổi mã" của SRS-05 không lưu thành tệp: nó được đọc từ lịch sử git của nhánh chính (commit, tệp đã đổi, mã ghi ở thông điệp và trong tệp test) qua hàm `codeChanges(task)`.

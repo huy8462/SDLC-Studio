@@ -90,6 +90,10 @@ describe('SCR-56 Cấu hình công cụ kiểm tra (TSK-120)', () => {
     expect(unit.minutes).toBe(2);
     expect(configOf(unit).timeoutSeconds).toBe(90);
     expect(configOf({ ...unit, minutes: 5 }).timeoutSeconds).toBe(300);
+    // Tệp độ phủ (TSK-151): giữ khi lưu lại; chỉ kiểm thử đơn vị.
+    const covered = { ...UNIT, coverageReport: 'coverage/coverage-summary.json' };
+    expect(configOf(draftOf(covered))).toEqual(covered);
+    expect(configOf({ ...draftOf(BUILD), coverageReport: 'x.json' })).toEqual(BUILD);
     expect(draftProblems(blankDraft('lint'))).toEqual({});
     expect(
       draftProblems({

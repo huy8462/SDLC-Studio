@@ -2136,6 +2136,8 @@
       },
       "reportPath": "Tệp báo cáo",
       "reportPathHint": "Đường dẫn tương đối trong repo. Để trống khi lệnh có {report} (báo cáo ghi vào thư mục tạm).",
+      "coverageReport": "Tệp tóm tắt độ phủ",
+      "coverageReportHint": "Tùy chọn. Tệp json-summary (vitest, jest, nyc), đường dẫn tương đối trong repo, ví dụ coverage/coverage-summary.json. Có thì thống kê của cổng 5 ghi tỷ lệ phủ dòng.",
       "highLevel": "Mức được coi là \"cao\"",
       "highLevelHint": "Phát hiện ở mức này trở lên làm kiểm tra không đạt. Quét bí mật: chọn note để mọi phát hiện đều chặn.",
       "jsonPath": "Vị trí mảng khác biệt",

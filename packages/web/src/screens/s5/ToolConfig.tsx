@@ -82,6 +82,8 @@ export interface ToolDraft {
   readonly reportPath: string;
   readonly highLevel: FindingLevel | '';
   readonly jsonPath: string;
+  /** Tệp json-summary của độ phủ (kiểm thử đơn vị; TSK-151). */
+  readonly coverageReport: string;
   readonly tool: string;
 }
 
@@ -95,6 +97,7 @@ export function blankDraft(checkType: TaskCheck): ToolDraft {
     reportPath: '',
     highLevel: SCAN_CHECKS.includes(checkType) ? 'error' : '',
     jsonPath: '',
+    coverageReport: '',
     tool: '',
   };
 }
@@ -111,6 +114,7 @@ export function draftOf(t: ToolConfig): ToolDraft {
     reportPath: t.reportPath ?? '',
     highLevel: t.highLevel ?? '',
     jsonPath: t.jsonPath ?? '',
+    coverageReport: t.coverageReport ?? '',
     tool: t.tool ?? '',
   };
 }
@@ -129,6 +133,7 @@ export const configured = (d: ToolDraft) => argsOf(d.command).length > 0;
 export function configOf(d: ToolDraft): ToolConfig {
   const reportPath = d.resultMode === 'exit_code' ? '' : d.reportPath.trim();
   const jsonPath = d.resultMode === 'json_map' ? d.jsonPath.trim() : '';
+  const coverageReport = d.checkType === 'unit_test' ? d.coverageReport.trim() : '';
   const seconds =
     d.seconds !== undefined && Math.max(1, Math.round(d.seconds / 60)) === d.minutes
       ? d.seconds
@@ -143,6 +148,7 @@ export function configOf(d: ToolDraft): ToolConfig {
     ...(reportPath !== '' ? { reportPath } : {}),
     ...(d.highLevel !== '' ? { highLevel: d.highLevel } : {}),
     ...(jsonPath !== '' ? { jsonPath } : {}),
+    ...(coverageReport !== '' ? { coverageReport } : {}),
   };
 }
 
@@ -373,6 +379,19 @@ function ToolCard({
                 value={draft.reportPath}
                 onChange={(e) => set({ reportPath: e.currentTarget.value })}
                 error={problems.reportPath ? t('s5.tools.errors.reportPath') : undefined}
+              />
+            ) : null}
+            {draft.checkType === 'unit_test' ? (
+              <TextInput
+                id={id('coverage')}
+                className="field"
+                data-field="Tệp tóm tắt độ phủ"
+                label={t('s5.tools.coverageReport')}
+                description={t('s5.tools.coverageReportHint')}
+                inputWrapperOrder={['label', 'input', 'description', 'error']}
+                readOnly={!canEdit}
+                value={draft.coverageReport}
+                onChange={(e) => set({ coverageReport: e.currentTarget.value })}
               />
             ) : null}
             {isScan || draft.resultMode === 'sarif' ? (
