@@ -12,6 +12,7 @@ sourceHashes:
   "1": 65cfa847da135e3c6791db7c0efc3da8cecf01ac9c7bee7c4e18380c772761c9
   "2": d9f197e3fb2234290c7c316e87d869540b97e56ed2b518cbe7ff29ebe1ae132e
   "3": ccdbc1f627df3a4c5aba0192e581474bda98e2860be08898e3d2527e6dee4384
+  "4": a3f822036dee5fee84bc650387778c1a946a5af447fd945bf32663ac60964f91
 ---
 # SDLC Studio UAT scripts, Phase 3
 
@@ -106,3 +107,40 @@ Performed by: a person holding the Business unit role, on the build that passed 
 | No. | Description | Expected result | FR |
 |---|---|---|---|
 | 1 | Look up a business requirement | Sees the objective in the upper layer and the functional requirements in the lower layer, with the document and section containing each code | FR-TRC-07 |
+
+## 4. Core: gates and sign-off
+
+### UC-4.1 Submit to a gate
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Submit a BRD with a data point that has no source | The gate is in the machine check failed state, the violation is shown with its location, and it cannot be sent for signing | FR-GAT-04, FR-GAT-05 |
+| 2 | Add the source and submit again | The machine check passes, the review agent runs separately, the gate moves to Awaiting signature with the list of flagged items | FR-GAT-06, FR-GAT-07 |
+| 3 | While an earlier gate is reopened by a change request, submit to a later gate | The system reports that an earlier gate is reopened, with the gate number and change request code | FR-CHG-06 |
+| 4 | View the result of each check of the submission | Each check has a code, description, type and result | FR-GAT-03 |
+
+### UC-4.2 Approve or return
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | The Signer clicks approve while some flagged items have no handling chosen | The system reports that flagged items without handling remain | FR-GAT-09 |
+| 2 | Choose handling for every item and approve with the Product owner role | The sign-off record is written with the signer, role, time, version, check results, handling; the document moves to Signed when all signatures are present | FR-GAT-10, FR-GAT-11, FR-GAT-13 |
+| 3 | At a gate requiring two roles, one person holding both roles signs once | The gate is still awaiting signature and shows the missing role | FR-GAT-13 |
+| 4 | Return a document without entering a reason | The system reports that a return reason is required | FR-GAT-08 |
+| 5 | A person authors and then signs their own document | The sign-off record notes "the author and the signer are the same person" | FR-GAT-12 |
+| 6 | The document is edited after submission, then the Signer clicks approve | The system reports that the document has changed since submission and does not write a sign-off record | FR-GAT-16 |
+
+### UC-4.3 View the sign-off record history
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Open the sign-off record history, filter by gate 1 and version 0.3 | Sees only the sign-off records of BRD version 0.3 with their validity | FR-GAT-14 |
+| 2 | Try to edit or delete a sign-off record | No edit or delete function exists | FR-GAT-11 |
+
+### UC-4.4 Run a gate in CI
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Run the gate 1 command on a sample project that passes the machine check | Results of the Blocking and Statistics checks are shown, exit code 0, review does not run | FR-GAT-15 |
+| 2 | Run the gate 1 command when an objective lacks a metric | Exit code 1; the violation names the objective code | FR-GAT-15 |
+| 3 | View the gate report | Sees the first-pass gate rate by gate and for the whole project | FR-GAT-17 |
