@@ -17,6 +17,10 @@ results:
   manual: false
 - tc: TC-S6-003
   build: 0.1.0-p3.ea1f78b
-  outcome: not_run
-  steps: []
+  outcome: pass
+  steps:
+  - step: 1
+    outcome: pass
+  - step: 2
+    outcome: pass
   manual: true
