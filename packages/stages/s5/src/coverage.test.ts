@@ -237,7 +237,7 @@ describe('bảng phủ của kế hoạch P0 đến P4 của SDLC-Studio', () =>
         P0: '63 100',
         P1: '133 100',
         P2: '64 100',
-        P3: '66 100',
+        P3: '68 100',
         P4: '74 100',
       });
       expect(sizeWarnings(all)).toEqual([]);

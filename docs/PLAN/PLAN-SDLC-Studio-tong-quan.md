@@ -109,14 +109,14 @@ Tuần đánh số từ tuần đầu tiên sau khi kế hoạch được ký. C
 
 ### 3.3. Pha 3 và Pha 4
 
-Pha 3 có 38 FR, 31 điểm cuối, 10 màn hình; Pha 4 có 39 FR, 34 điểm cuối, 16 màn hình. Bảng dưới là gói việc theo thành phần; số liệu đếm từ bảng gán yêu cầu của TSD và `openapi.yaml`.
+Pha 3 có 38 FR, 33 điểm cuối, 10 màn hình; Pha 4 có 39 FR, 34 điểm cuối, 16 màn hình. Bảng dưới là gói việc theo thành phần; số liệu đếm từ bảng gán yêu cầu của TSD và `openapi.yaml`.
 
 | Pha | Thành phần | Số FR | FR | Điểm cuối | Màn hình | Thực thể mới | Tích hợp |
 |---|---|---|---|---|---|---|---|
 | 3 | CMP-11 Báo cáo | 2 | FR-AIC-08, FR-AIC-09 | 1 | SCR-17 | 0 | Không |
 | 3 | CMP-18 Bộ chạy công cụ ngoài | 0 |  | 0 | Không | 0 | API-09 |
 | 3 | CMP-25 Gói giai đoạn 5 | 23 | FR-S5-01 đến 23 | 19 | SCR-53 đến 56 | 12 | API-08 |
-| 3 | CMP-26 Gói giai đoạn 6 | 13 | FR-S6-07 đến 17, FR-S6-20, FR-S6-21 | 11 | SCR-60 đến 64 | 6 | API-10 |
+| 3 | CMP-26 Gói giai đoạn 6 | 13 | FR-S6-07 đến 17, FR-S6-20, FR-S6-21 | 13 | SCR-60 đến 64 | 6 | API-10 |
 | 4 | CMP-05 Dự án và phân quyền | 1 | FR-PRJ-10 | 0 | Không | 0 | Không |
 | 4 | CMP-27 Gói giai đoạn 7 | 21 | FR-S7-01 đến 21 | 21 | SCR-65 đến 73 | 10 | API-11, API-12, API-13 |
 | 4 | CMP-28 Gói giai đoạn 8 | 17 | FR-S8-01 đến 17 | 13 | SCR-74 đến 80 | 6 | Không |
@@ -213,7 +213,7 @@ Mỗi TSK ghi FR mà nó phục vụ và mục thiết kế mà nó hiện thự
 | Loại mục | Tổng trong thiết kế | Pha 0 | Pha 1 | Pha 2 | Pha 3 | Pha 4 |
 |---|---|---|---|---|---|---|
 | FR | 219 | 26 | 81 | 35 | 38 | 39 |
-| Điểm cuối | 177 | 24 | 62 | 26 | 31 | 34 |
+| Điểm cuối | 179 | 24 | 62 | 26 | 33 | 34 |
 | Màn hình (SCR) | 77 | 8 | 26 | 17 | 10 | 16 |
 | Tích hợp (API-nn) | 13 | 4 | 2 | 1 | 3 | 3 |
 | Thực thể (theo đợt có TSK khai báo lần đầu) | 111 | 26 | 32 | 15 | 38 (Pha 3 và 4) | |

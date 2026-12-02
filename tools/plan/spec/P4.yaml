@@ -83,6 +83,7 @@ tasks:
     ms: M4.1
     cmp: CMP-26
     fr: [FR-S6-08, FR-S6-09, FR-S6-10, FR-S6-14]
+    ops: [uploadEvidence, downloadEvidence]
     est: 2.5
     effort: medium
     note: "CR số 15 điểm 94, 102: Pha 3 chỉ hiện đường dẫn tệp bằng chứng. Hai điểm cuối mới (`uploadEvidence`, `downloadEvidence`) thêm vào `docs/DDD/_data/endpoints.yaml`, DDD-06 và openapi.yaml qua CR gộp của đợt"

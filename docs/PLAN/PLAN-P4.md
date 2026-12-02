@@ -150,7 +150,7 @@ Cột "Effort" là mức effort đề xuất khi giao TSK cho Claude Code (Opus 
 |---|---|
 | Lớp, mốc, thành phần | Backend; M4.1. Tồn đọng Pha 3 và chuẩn bị cổng 6; CMP-26 Gói giai đoạn 6 |
 | FR | FR-S6-08 đến 10, FR-S6-14 |
-| Mục thiết kế phải hiện thực | Không có mục thiết kế riêng (việc khung, công cụ, kiểm thử) |
+| Mục thiết kế phải hiện thực | Điểm cuối: `uploadEvidence`, `downloadEvidence` |
 | Phụ thuộc | Không |
 | Effort đề xuất | medium |
 | Căn cứ thiết kế | CR số 15 điểm 94, 102: Pha 3 chỉ hiện đường dẫn tệp bằng chứng. Hai điểm cuối mới (`uploadEvidence`, `downloadEvidence`) thêm vào `docs/DDD/_data/endpoints.yaml`, DDD-06 và openapi.yaml qua CR gộp của đợt |

@@ -11,7 +11,9 @@ frCodes:
 - FR-S6-10
 - FR-S6-14
 defCodes: []
-designRefs: []
+designRefs:
+- uploadEvidence
+- downloadEvidence
 dependsOn: []
 steps:
 - order: 1
