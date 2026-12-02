@@ -108,6 +108,7 @@ import {
   type SitDeps,
 } from '@sdlc-studio/stage-s6';
 import {
+  checkInfra,
   listEnvironments,
   listPerfResults,
   listPerfScenarios,
@@ -1159,6 +1160,13 @@ export const s7Routes: RouteTable = {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
     return reply(await saveEnvironments(call.ctx, p.value.opened, p.value.actor, call.body));
+  },
+
+  // Mô tả hạ tầng (TSK-160; mục 5.1 của DDD-07): quét bí mật rồi đối chiếu với TSD.
+  checkInfra: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await checkInfra(p.value.opened, p.value.actor, call.deps.s7 ?? {}));
   },
 
   // Hiệu năng (TSK-161; mục 5.2 của DDD-07).

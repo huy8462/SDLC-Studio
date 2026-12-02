@@ -35,6 +35,26 @@ templates:
     type: TEST
     language: vi
     file: templates/TEST/acceptance@1.vi.md
+  - id: infra@1
+    type: RELEASE
+    language: vi
+    file: templates/RELEASE/infra@1.vi.md
+  - id: cicd@1
+    type: RELEASE
+    language: vi
+    file: templates/RELEASE/cicd@1.vi.md
+  - id: rollback@1
+    type: RELEASE
+    language: vi
+    file: templates/RELEASE/rollback@1.vi.md
+  - id: perf-report@1
+    type: RELEASE
+    language: vi
+    file: templates/RELEASE/perf-report@1.vi.md
+  - id: sec-report@1
+    type: RELEASE
+    language: vi
+    file: templates/RELEASE/sec-report@1.vi.md
 # Định dạng xuất có khung (templates/<loại>/template.html.hbs, template.docx.json); TSK-059, TSK-060.
 formats: [html, docx]
 # Bảng mức rủi ro sang cổng bắt buộc và vai trò ký khác mặc định (FR-PRJ-10, Open item 22; TSK-158).

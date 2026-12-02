@@ -1,4 +1,4 @@
-/** Điểm cuối giai đoạn 7, phần môi trường (TSK-144): `listEnvironments`, `saveEnvironments`. */
+/** Điểm cuối giai đoạn 7: môi trường (TSK-144), hiệu năng (TSK-161), đối chiếu hạ tầng (TSK-160). */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -175,5 +175,35 @@ describe('điểm cuối hiệu năng (TSK-161; API-11)', () => {
     });
     expect(prod.status).toBe(422);
     expect((prod.body as unknown as { code: string }).code).toBe('ERR-S7-06');
+  });
+});
+
+describe('điểm cuối đối chiếu hạ tầng (TSK-160)', () => {
+  const P = '/api/v1/projects/SDLC-STUDIO/s7/infra-check';
+
+  it('có bí mật: 422 ERR-S7-09 kèm tệp, dòng, không kèm giá trị; không có: danh sách khác biệt', async () => {
+    server = await createTestServer({}, ROUTES);
+    const t = await setupProject(server, {
+      'docs/RELEASE/infra/local/compose.yaml': 'services:\n  db:\n    password: abc123\n',
+    });
+    repos.push(t);
+    const leak = await server.call({ method: 'GET', url: P });
+    expect(leak.statusCode).toBe(422);
+    expect(matchesContract('checkInfra', 422, leak.json()).errors, leak.body).toBe('');
+    expect(leak.json()).toMatchObject({
+      code: 'ERR-S7-09',
+      details: { file: 'docs/RELEASE/infra/local/compose.yaml', line: 3 },
+    });
+    expect(leak.body).not.toContain('abc123');
+
+    await t.write({
+      'docs/RELEASE/infra/local/compose.yaml': 'services:\n  db:\n    image: node:24\n',
+    });
+    const clean = await server.call({ method: 'GET', url: P });
+    expect(clean.statusCode, clean.body).toBe(200);
+    expect(matchesContract('checkInfra', 200, clean.json()).errors, clean.body).toBe('');
+    const body = clean.json() as { violations: { check: string }[] };
+    expect(body.violations.length).toBeGreaterThan(0);
+    expect(body.violations.every((v) => v.check === 'CHK-S7-09')).toBe(true);
   });
 });
