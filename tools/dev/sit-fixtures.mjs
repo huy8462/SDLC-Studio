@@ -179,6 +179,42 @@ export const FIXTURES = {
     edit(repo, `docs/UIUX/${f}`, (t) => `${t.trimEnd()}\n\nCâu bổ sung để thử hiệu lực chữ ký.\n`);
   },
   // Tệp nguồn BRD sai cấu trúc: đầu tệp không đóng (TC-GAT-034).
+  // cr-so-lieu: số CR theo bộ dữ liệu du-an-mau (TC-PRJ-022): Mới 2, Đã duyệt 1, Đang thực hiện 1,
+  // Đã đóng 3. CR Đã duyệt và Đang thực hiện mở lại cổng 3 (chưa mở ở S2 nên trạng thái cổng không đổi),
+  // tác động tài liệu giai đoạn 3 chưa có tệp (đường dẫn `.sdlc/stages/S3`); CR Đã đóng không mở lại cổng
+  // nào. "Đang thực hiện" theo lịch sử git: có commit chạm đường dẫn tác động sau commit duyệt (trailer
+  // `Sdlc-Action: cr.approve`, `Sdlc-Cr`), như `listCrViews` của lõi.
+  'cr-so-lieu': (repo) => {
+    const line =
+      '- stage: 3\n  docId: TSD-DA-MAU\n  sectionId: "1"\n  code: NFR-01\n  gate: 3\n  source: system\n';
+    const cr = (n, title, decision) =>
+      put(
+        repo,
+        `.sdlc/cr/CR-0${n}.yaml`,
+        `code: CR-0${n}\ntitle: ${title}\ndescription: Thay đổi mẫu số ${n} của bộ dữ liệu SIT\nchangedCodes:\n- NFR-01\ncreatedBy: nguoi-dung-mau-a\ncreatedAt: 2026-01-0${n}T08:00:00Z\nimpact:\n${line}systemImpact:\n${line}${decision ?? ''}`,
+      );
+    const approved = (at, gates) =>
+      `decision:\n  by: nguoi-dung-mau-a\n  at: ${at}\n  approved: true\n  reopenedGates: [${gates.join(', ')}]\n`;
+    const approve = (code) => {
+      git(repo, ['add', '-A']);
+      git(repo, [
+        'commit',
+        '-q',
+        '-m',
+        `Dữ liệu SIT: duyệt ${code}\n\nSdlc-Action: cr.approve\nSdlc-Cr: ${code}`,
+      ]);
+    };
+    cr(1, 'CR mới thứ nhất');
+    cr(2, 'CR mới thứ hai');
+    for (const n of [5, 6, 7]) cr(n, `CR đã đóng số ${n}`, approved(`2026-01-0${n}T09:00:00Z`, []));
+    cr(4, 'CR đang thực hiện', approved('2026-01-04T09:00:00Z', [3]));
+    approve('CR-04');
+    put(repo, '.sdlc/stages/S3/ghi-chu-cr-04.md', 'Ghi chú làm việc theo CR-04.\n');
+    git(repo, ['add', '-A']);
+    git(repo, ['commit', '-q', '-m', 'Dữ liệu SIT: làm việc theo CR-04']);
+    cr(3, 'CR đã duyệt', approved('2026-01-03T09:00:00Z', [3]));
+    approve('CR-03');
+  },
   'brd-sai-cau-truc': (repo) => {
     edit(repo, BRD, (t) => t.replace('version: "0.2"\n---\n', 'version: "0.2"\n'));
   },

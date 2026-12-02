@@ -320,6 +320,8 @@ function SettingsForm({
             required
             min={1}
             max={3650}
+            // Không tự kẹp giá trị ngoài khoảng: giữ giá trị người dùng nhập để báo lỗi, không lưu âm thầm
+            clampBehavior="none"
             allowDecimal={false}
             value={values.maxDataAgeDays}
             onChange={(v) => set('maxDataAgeDays', v)}

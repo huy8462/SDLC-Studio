@@ -143,6 +143,25 @@ describe('SCR-05 Cấu hình dự án trên màn hình', () => {
     expect(server.calls.some((c) => c.method !== 'GET')).toBe(false);
   });
 
+  it('số ngày tối đa ngoài 1..3.650 giữ nguyên giá trị nhập, báo lỗi, không gửi (TC-PRJ-046, 049)', async () => {
+    const { server } = renderScreen(<ProjectSettings />, {
+      path: '/p/SDLC-STUDIO/settings',
+      route: '/p/:projectId/settings',
+      handlers: {
+        'GET /session': SESSION,
+        'GET /projects/SDLC-STUDIO': { status: 200, body: PROJECT },
+        'GET /projects/SDLC-STUDIO/audit': { status: 200, body: [] },
+      },
+    });
+    const days = (await screen.findByLabelText(/Số ngày tối đa/)) as HTMLInputElement;
+    fireEvent.change(days, { target: { value: '0' } });
+    fireEvent.blur(days);
+    expect(days.value).toBe('0');
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu cấu hình' }));
+    expect(days.getAttribute('aria-invalid')).toBe('true');
+    expect(server.calls.some((c) => c.method !== 'GET')).toBe(false);
+  });
+
   it('lưu vai trò ký của cổng gửi saveGateConfig đủ 8 cổng', async () => {
     const { server } = renderScreen(<ProjectSettings />, {
       path: '/p/SDLC-STUDIO/settings',

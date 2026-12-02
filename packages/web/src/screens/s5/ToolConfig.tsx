@@ -349,6 +349,8 @@ function ToolCard({
               required
               min={TIMEOUT_MIN.min}
               max={TIMEOUT_MIN.max}
+              // Không tự kẹp giá trị ngoài khoảng: giữ giá trị người dùng nhập để báo lỗi, không lưu âm thầm
+              clampBehavior="none"
               allowDecimal={false}
               readOnly={!canEdit}
               value={draft.minutes}
