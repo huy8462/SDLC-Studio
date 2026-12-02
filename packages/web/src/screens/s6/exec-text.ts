@@ -223,7 +223,10 @@ export function defectTitle(reproSteps: string): string {
   const chars = [...line];
   return chars.length <= DEFECT_TITLE_MAX
     ? line
-    : `${chars.slice(0, DEFECT_TITLE_MAX - 1).join('').trimEnd()}…`;
+    : `${chars
+        .slice(0, DEFECT_TITLE_MAX - 1)
+        .join('')
+        .trimEnd()}…`;
 }
 
 /** Trạng thái kết thúc của DEF. */
