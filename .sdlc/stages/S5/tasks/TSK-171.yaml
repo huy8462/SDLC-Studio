@@ -39,5 +39,5 @@ steps:
   verify: 'Test: bản xuất en dùng ảnh thư mục `en`'
 doneCriteria: Tác tử `compose-ug` soạn một tệp hướng dẫn cho mỗi vai trò, mục UG theo UC có SCR, FR, bước đánh số và bảng `UGERR`; `getUgCoverage` trả SCR chưa có mục UG, ERR thiếu dòng hoặc có hai dòng, mục UG thiếu SCR, FR, UC; xuất HTML một tệp nhúng ảnh và DOCX nhúng PNG theo ngôn ngữ của bản xuất. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

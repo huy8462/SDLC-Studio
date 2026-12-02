@@ -33,5 +33,5 @@ steps:
   verify: CHK-S6-07 không còn UC trong phạm vi thiếu kết quả
 doneCriteria: Kịch bản UAT và kế hoạch kiểm thử ghi đúng phạm vi đã chọn (bảng ghi nhận thay đổi có lý do); môi trường UAT trên máy Windows dựng sẵn DA-MAU đúng trạng thái của từng UC; chủ sản phẩm ghi kết quả mọi bước trên bản build cuối (SCR-63); bước Không đạt có DEF; số lỗi lọt (BR-S6-22) có trong thống kê. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

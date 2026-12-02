@@ -42,5 +42,5 @@ steps:
   verify: 'Test: thiếu biên bản diễn tập thì gói vẫn lập, thành phần `rollback_drill` có `present = false`'
 doneCriteria: Checklist 8 mục cố định cộng mục của dự án, `ops_docs` không sửa được và Hoàn thành khi cổng 8 Đã ký; diễn tập trên môi trường production bị từ chối (SYS-02, trường `environment`); gói bằng chứng là một tệp nén ở `exports/` với 9 thành phần, thành phần thiếu ghi `present = false`, có commit nội dung của cổng 7 và mã băm tệp; tải về đúng tệp. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

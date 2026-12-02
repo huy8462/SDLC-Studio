@@ -28,5 +28,5 @@ steps:
   verify: 'Test: thiếu ảnh ngôn ngữ en của một bước chặn; kết quả chạy thử lệch mã băm chặn'
 doneCriteria: 10 CHK-S8 theo mục 8 của DDD-08; StagePack của cổng 8 với hai nhóm ký; tác tử review của cổng 8 chạy trên tài liệu và ảnh tại commit lần nộp. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

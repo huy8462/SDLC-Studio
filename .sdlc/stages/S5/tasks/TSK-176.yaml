@@ -28,5 +28,5 @@ steps:
   verify: e2e đạt 3 lần liên tiếp trên máy đám mây
 doneCriteria: e2e đi hết giai đoạn 8 rồi 7 trên dự án thử với công cụ giả (k6, ZAP), cổng 8 rồi cổng 7 ký; ảnh chụp và axe của SCR-65 đến SCR-80 ở `.sdlc/stages/S4`; CI xanh. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

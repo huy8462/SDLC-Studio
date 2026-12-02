@@ -1,6 +1,6 @@
 # Kế hoạch triển khai chi tiết SDLC Studio (giai đoạn 5)
 
-Trạng thái: bản 0.1, lập và được chủ sản phẩm ký ngày 29/11/2026. Kế hoạch đợt P0 ở Đã duyệt, 33 TSK ở Sẵn sàng. Kế hoạch đợt P1, P2 được duyệt riêng khi mở đợt (đã duyệt 30/11/2026 và 01/12/2026). Kế hoạch đợt P3 lập khi mở Pha 3 và được chủ sản phẩm duyệt ngày 02/12/2026. Kế hoạch đợt P4 lập khi mở Pha 4 (02/12/2026), chờ chủ sản phẩm duyệt.
+Trạng thái: bản 0.1, lập và được chủ sản phẩm ký ngày 29/11/2026. Kế hoạch đợt P0 ở Đã duyệt, 33 TSK ở Sẵn sàng. Kế hoạch đợt P1, P2 được duyệt riêng khi mở đợt (đã duyệt 30/11/2026 và 01/12/2026). Kế hoạch đợt P3 lập khi mở Pha 3 và được chủ sản phẩm duyệt ngày 02/12/2026. Kế hoạch đợt P4 lập khi mở Pha 4 và được chủ sản phẩm duyệt ngày 02/12/2026 (cổng 6 theo phương án B).
 
 | Tài liệu | Nội dung |
 |---|---|

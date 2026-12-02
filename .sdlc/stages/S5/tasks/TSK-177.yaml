@@ -32,5 +32,5 @@ steps:
   verify: Cổng 7, 8 Đã ký trên bản sao Windows; REL-0.1.0 ở `deployed`
 doneCriteria: 'Trên máy Windows: môi trường SIT và production khai báo; k6 đo mọi NFR hiệu năng; văn bản cho phép do chủ sản phẩm lập cho 127.0.0.1 và quét ZAP bản cài SIT; diễn tập rollback đạt; REL-0.1.0 có release notes, tài liệu vận hành, hướng dẫn sử dụng có ảnh hai ngôn ngữ; cổng 8 ký đủ hai nhóm rồi cổng 7 ký; chủ sản phẩm ghi kết quả triển khai; ít nhất một TSK hoặc bản sửa DEF giao qua sản phẩm; CR số 16, biên bản `tools/dev/p4-acceptance.md`, báo cáo `tools/dev/p4-windows-ketqua.md`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

@@ -29,5 +29,5 @@ steps:
   verify: 20 lần liên tiếp đạt; job CI có giới hạn thời gian
 doneCriteria: Tìm được nguyên nhân treo (ghi vào báo cáo của mốc kèm nhật ký); `s4.spec.ts` chạy 20 lần liên tiếp trên máy đám mây và 3 lần trên CI không treo; mỗi bước có thời gian chờ riêng, hết giờ thì test lỗi với thông báo rõ thay vì treo cả job. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

@@ -39,5 +39,5 @@ steps:
   verify: 'Test: tệp mô tả có `password: abc123` báo ERR-S7-09 không lộ giá trị; thiếu một CMP báo đúng một khác biệt'
 doneCriteria: Tác tử `compose` với skill `infra-release` soạn `docs/RELEASE` cho SDLC-STUDIO từ TSD và `environments.yaml`; template `infra@1`, `cicd@1`, `perf-report@1`, `sec-report@1`, `rollback@1` trong gói miền; `checkInfra` chạy Gitleaks trên `docs/RELEASE` (ERR-S7-09 kèm tệp, dòng, không kèm giá trị) và báo khác biệt CMP, công nghệ, phiên bản chính với TSD; đơn vị commit có bí mật bị loại. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

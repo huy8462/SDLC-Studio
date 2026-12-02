@@ -30,5 +30,5 @@ steps:
   verify: '`sdlc gate status`: cổng 6 Đã ký; giai đoạn 7, 8 Đang soạn'
 doneCriteria: Biên bản nghiệm thu ghi bản build cuối, đủ 5 mục, mục giới hạn nêu phạm vi UAT đã chọn và DEF Hoãn; xuất DOCX hai ngôn ngữ; cổng 6 qua mọi CHK Chặn, review, chủ sản phẩm ký các vai trò của cổng 6; giai đoạn 7 và 8 của dự án mẫu mở. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

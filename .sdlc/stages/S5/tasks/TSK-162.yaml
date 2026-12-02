@@ -33,5 +33,5 @@ steps:
   verify: Test giao diện đạt; axe 0 vi phạm
 doneCriteria: Ba màn hình theo prototype, chuỗi hai ngôn ngữ, axe 0 vi phạm; SCR-66 hiện các bước CI/CD và kết quả `checkInfra`; SCR-67 hiện bảng NFR, ngưỡng, giá trị, đạt hoặc không, nút tạo DEF hoặc CR. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

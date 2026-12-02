@@ -51,5 +51,5 @@ steps:
   verify: Test hợp đồng đạt; người không giữ vai trò nhận 403
 doneCriteria: '`addPermit` đòi tệp đính kèm, địa chỉ hợp lệ, `endsAt` sau `startsAt` (ERR-S7-05); `requestScan` chạy đúng 5 bước theo thứ tự, mỗi lần gọi tạo `ScanRun` và commit trước khi trả kết quả; tên miền con không thuộc phạm vi; production chỉ khi `includesProduction`; `tools.runActiveScan` từ chối lời gọi không có `permitId` và dừng cả cây tiến trình tại `endsAt`; một unit test quét cây phụ thuộc xác nhận `runActiveScan` chỉ được nhập từ `requestScan`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

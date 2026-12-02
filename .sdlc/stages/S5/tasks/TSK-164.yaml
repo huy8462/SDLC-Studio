@@ -39,5 +39,5 @@ steps:
   verify: Test hợp đồng đạt; TSD có 10 dòng `THREAT`, tệp có 9 thì báo đúng 1
 doneCriteria: SARIF thành phát hiện, trùng quy tắc và vị trí thì cập nhật; phát hiện `in_progress` không còn ở lần quét trên bản build mới thì `resolved`; nhập SARIF 2.1.0 và CSV theo ánh xạ cột của `tools.yaml`, dòng thiếu cột đếm vào số dòng không đọc được, tệp sai định dạng ERR-S7-07; `risk_accepted` đòi lý do và vai trò An toàn thông tin; từ phát hiện tạo được DEF; đối chiếu biện pháp báo dòng `THREAT` chưa có kết quả. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

@@ -28,5 +28,5 @@ steps:
   verify: Cổng 1 đến 5 Đã ký; cổng 6 báo đúng CHK-S6-03, CHK-S6-07 như cuối buổi test Pha 3
 doneCriteria: Nhánh của đợt có `docs/TEST` (16 tài liệu và bản tiếng Anh, 76 kịch bản), `.sdlc/stages/S1` đến `S6`, `.sdlc/signoffs` của bản sao; `sdlc gate status` trên nhánh báo cổng 1 đến 5 Đã ký với hồ sơ còn hiệu lực (không bị FR-GAT-16 đánh mất hiệu lực vì khác commit); `sdlc trace` 0 vi phạm mới so với bản sao. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

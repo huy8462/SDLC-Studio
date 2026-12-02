@@ -37,5 +37,5 @@ steps:
   verify: Mọi TC Không đạt có phân loại; TC không ổn định được đánh dấu
 doneCriteria: 'Một đợt SIT trên bản build `0.1.0-p4.<commit>` có kết quả Đạt hoặc Không đạt cho mọi TC tự động; mỗi TC Không đạt có một dòng phân loại: kịch bản sai, dữ liệu hoặc điều kiện trước thiếu, lỗi sản phẩm (kèm mức), hoặc không ổn định; bảng phân loại ở báo cáo của mốc. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

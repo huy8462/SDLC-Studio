@@ -50,5 +50,5 @@ steps:
   verify: Test giao diện đạt; axe 0 vi phạm trên 6 màn hình
 doneCriteria: Sáu màn hình theo prototype, chuỗi hai ngôn ngữ, axe 0 vi phạm; SCR-69 hiện lý do từ chối của từng lần quét; SCR-72 hiện 9 thành phần với dấu có hoặc thiếu; SCR-73 ghi kết quả triển khai. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

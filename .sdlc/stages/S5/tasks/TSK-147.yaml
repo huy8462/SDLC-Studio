@@ -32,5 +32,5 @@ steps:
   verify: 'Chạy trên máy đám mây: dựng S6 xong, `GET /projects/DA-MAU` trả giai đoạn 6 mở, cổng 1 đến 5 Đã ký'
 doneCriteria: '`node tools/dev/sit-seed.mjs --env sit-studio --stage <1..6>` dựng trên hệ thống được kiểm thử: ba người dùng với vai trò như bộ TC, dự án DA-MAU có tài liệu và cổng đã ký tới giai đoạn yêu cầu, bằng thao tác qua API của chính hệ thống (không ghi thẳng tệp); chạy lại được (xóa thư mục dữ liệu tạm rồi dựng lại) trong dưới 5 phút; không gọi Claude (nội dung tài liệu lấy từ bộ mẫu trong repo). Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

@@ -40,5 +40,5 @@ steps:
   verify: 'Test: REL thứ hai đổi một SCR thì mục UG có bước dẫn tới SCR đó ở `pending`'
 doneCriteria: '`composeReleaseNotes` trả ERR-S8-07 khi chưa có REL; tác tử viết 4 phần hai ngôn ngữ, đơn vị bị loại khi thiếu mã FR hoặc DEF của REL; `createRelease` lập `updates/<REL>.yaml` theo 4 bước của DDD-08 mục 5.6, REL đầu tiên thì danh sách rỗng; `no_change` đòi lý do 5 đến 500 ký tự, `updated` chỉ nhận khi mã băm mục đã đổi. Ví dụ của SRS: REL có 5 FR, 3 DEF, release notes nêu 5 FR, 2 DEF thì không đạt, thiếu 1 DEF. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

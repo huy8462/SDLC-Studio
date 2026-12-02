@@ -30,5 +30,5 @@ steps:
   verify: 'Test: dự án mới có allowlist; Gitleaks trên dự án mẫu không báo `tokens-approval.yaml`'
 doneCriteria: Nộp cổng 6 khi chưa có đợt SIT nào chỉ chạy CHK-S6-01, 02, 08, 10 và phần thiết kế của 11; có đợt SIT thì chạy đủ; dự án mới tạo có `.gitleaks.toml` mặc định bỏ qua `.sdlc/stages/S4/tokens-approval.yaml`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

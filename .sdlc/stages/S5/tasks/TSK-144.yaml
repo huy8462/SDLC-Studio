@@ -37,5 +37,5 @@ steps:
   verify: Test hợp đồng đạt với openapi.yaml
 doneCriteria: '`listEnvironments`, `saveEnvironments` theo openapi.yaml: tên duy nhất, tối đa một môi trường production, `isProduction` bằng `kind = production`, địa chỉ có nguồn gốc hợp lệ, không có thông tin xác thực trong tệp (chỉ `secretRef`); `sit-env.mjs` dùng cùng hàm lưu. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

@@ -27,5 +27,5 @@ steps:
   verify: Test giao diện đạt; axe 0 vi phạm trên SCR-65
 doneCriteria: SCR-65 thêm, sửa, xem môi trường theo prototype (phần mô tả hạ tầng làm ở TSK-162); SCR-60, SCR-62 chọn môi trường từ danh sách; `sit-env.mjs` ghi môi trường qua `saveEnvironments` khi máy chủ của dự án đang chạy; axe 0 vi phạm. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

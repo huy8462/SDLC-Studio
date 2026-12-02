@@ -45,5 +45,5 @@ steps:
   verify: 'Test: một vai trò ký thì cổng 8 vẫn Chờ ký; đủ hai vai trò thì Đã ký'
 doneCriteria: 6 thực thể đúng lược đồ DDD-08; loại mã OPS, UG và bảng `UGERR` vào chỉ mục truy vết; template `ops@1` (8 mục cố định), `ug@1`, `release-notes@1` (4 phần) hai ngôn ngữ; `documentTypes[].signRole` để SCR-11 chỉ hiện cho người ký tài liệu của nhóm mình; cổng 8 Đã ký khi đủ hai vai trò trên cùng lần nộp. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

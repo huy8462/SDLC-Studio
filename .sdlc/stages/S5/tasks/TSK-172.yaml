@@ -39,5 +39,5 @@ steps:
   verify: 'Test: ảnh có khung tại tọa độ hộp; bước lỗi ghi ERR-S8-05'
 doneCriteria: 'Môi trường production hoặc không dùng dữ liệu mẫu bị từ chối ERR-S8-03, không có tham số bỏ qua; phiên bản đang chạy khác bản build của REL thì ERR-S8-04; mỗi bước `capture: true` cho một ảnh 1440 x 900 mỗi ngôn ngữ giao diện, khung và số bước vẽ lên bản sao; bước quá 30 giây gọi lại 1 lần rồi ghi `CaptureStepFailure` (ERR-S8-05) và bỏ các bước còn lại của mục; một commit cho ảnh, chỉ mục và bước lỗi. Ví dụ của SRS: 2 ngôn ngữ, UG-03 có 4 bước có ảnh thì cần 8 ảnh. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

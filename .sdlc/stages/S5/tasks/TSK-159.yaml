@@ -42,5 +42,5 @@ steps:
   verify: Đọc ghi khứ hồi giữ nguyên nội dung
 doneCriteria: Đọc, ghi 9 thực thể đúng lược đồ DDD-07 với thứ tự khóa cố định; chuyển trạng thái theo mục 4 của DDD-07; tệp sai lược đồ báo ERR-TRC-01 kèm tên tệp; văn bản cho phép và lần quét không sửa, không xóa được. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

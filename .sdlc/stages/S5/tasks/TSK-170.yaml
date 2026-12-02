@@ -49,5 +49,5 @@ steps:
   verify: 'Ví dụ: chạy thử đạt rồi sửa mục OPS thì kết quả mất hiệu lực, có cờ ''đã lệch mã băm'''
 doneCriteria: 'Tác tử `compose-ops` soạn 8 mục của tài liệu vận hành (điều kiện trước: cổng 6 Đã ký); `checkOpsDocs` báo mục thao tác thiếu bước hoặc thiếu bước quay lui (ERR-S8-08), bước không có lệnh hoặc tên màn hình, nút (FR-S8-14), chuỗi khớp mẫu bí mật (ERR-S8-06) và `saveSection` từ chối lưu khi có hai lỗi đó; cảnh báo tên duy nhất sau chuẩn hóa (ERR-S8-01); kết quả chạy thử ghi mã băm của mục, chạy trên production bị từ chối (ERR-S8-02), hiệu lực theo BR-S8-21. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

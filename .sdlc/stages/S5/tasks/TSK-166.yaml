@@ -36,5 +36,5 @@ steps:
   verify: 'Test: cổng 7 chưa ký thì ERR-S7-08; `rolledBack` đúng thì REL ở `rolled_back`'
 doneCriteria: '`createRelease` cấp `REL-<phiên bản>` duy nhất, FR mặc định là FR có TSK Đã nhận kể từ REL trước, DEF mặc định là DEF Đã đóng kể từ REL trước; ma trận truy vết hiện tầng REL nối lên FR, DEF; `recordDeployment` đòi vai trò Vận hành và cổng 7 Đã ký (ERR-S7-08), không tự triển khai. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

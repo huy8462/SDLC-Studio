@@ -39,5 +39,5 @@ steps:
   verify: Test hợp đồng đạt; môi trường production bị từ chối trước khi chạy công cụ
 doneCriteria: '`runPerfTest` từ chối môi trường production với ERR-S7-06 trước khi gọi công cụ; mỗi kịch bản ghi đúng một mã NFR; `PerfResult` ghi bản build, môi trường, cỡ máy, giá trị đo, đạt theo BR-S7-23; kết quả thô ở `.sdlc/stages/S7/perf/raw/`; từ NFR không đạt tạo được DEF `source = performance`. Ví dụ của SRS: P95 1,8 giây, ngưỡng nhỏ hơn hoặc bằng 2 giây là đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

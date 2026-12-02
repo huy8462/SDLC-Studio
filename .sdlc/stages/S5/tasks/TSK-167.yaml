@@ -30,5 +30,5 @@ steps:
   verify: 'Test: NFR không đạt chặn CHK-S7-02; phát hiện mức cao đang mở chặn CHK-S7-04; cổng 8 chưa ký thì ERR-S7-10'
 doneCriteria: 12 CHK-S7 theo mục 8 của DDD-07 với 'bản build nộp vào cổng' là bản build của REL `planned` có phiên bản lớn nhất; `submitToGate(7)` từ chối với ERR-S7-10 khi cổng 8 chưa Đã ký; tác tử review của cổng 7 chấm CHK-S7-09 đến 11; dữ liệu thu thập `secrets-release` cho CHK-S7-08. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

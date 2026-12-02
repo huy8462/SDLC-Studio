@@ -33,5 +33,5 @@ steps:
   verify: CHK-S6-03, 04, 05, 06 đạt trên bản build cuối
 doneCriteria: 'Mọi DEF mức Nghiêm trọng, Cao ở Đã đóng hoặc Không phải lỗi sau kiểm thử lại trên bản build mới (CHK-S6-05); DEF Hoãn có lý do và người quyết định giữ vai trò ký cổng 6 (CHK-S6-06); mỗi bản sửa có commit ghi `Refs: DEF-nnn` và test ghi mã DEF. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
 needsReview: false
-status: new
+status: ready
 returnCount: 0

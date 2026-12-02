@@ -44,5 +44,5 @@ steps:
   verify: 'Test giao diện: chọn tệp, thấy tên tệp và nút tải về; axe 0 vi phạm'
 doneCriteria: Người dùng chọn tệp (PNG, JPEG, PDF, TXT, tối đa 10 MB) ở SCR-61 (bước TC thủ công), SCR-62 (DEF), SCR-63 (bước UAT); tệp lưu ở `.sdlc/stages/S6/evidence/` theo mã băm, một commit; tải về đúng tệp; loại hoặc cỡ sai báo SYS-02; tên tệp không thoát khỏi thư mục bằng chứng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0

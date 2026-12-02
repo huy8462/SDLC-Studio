@@ -53,5 +53,5 @@ steps:
   verify: Test giao diện đạt; axe 0 vi phạm trên 7 màn hình
 doneCriteria: Bảy màn hình theo prototype, chuỗi hai ngôn ngữ, axe 0 vi phạm; SCR-76 hiện cờ 'đã lệch mã băm'; SCR-77 hiện độ phủ SCR, ERR; SCR-78 lọc theo REL, ngôn ngữ, hiện bước lỗi; SCR-80 xử lý từng mục. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: new
+status: ready
 returnCount: 0
