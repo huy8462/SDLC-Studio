@@ -5,6 +5,75 @@ model: claude-opus-5-5
 connectionMode: subscription
 startedBy: huy
 startedAt: 2026-12-02T03:32:19Z
-outcome: running
+outcome: completed
 target: TEST-UAT@en
-units: []
+units:
+- name: "1"
+  status: committed
+  commit: 700f418e69abd528c89e1045cf4f9f7406f004b1
+  files:
+  - docs/TEST/kich-ban-uat.en.md
+- name: "2"
+  status: committed
+  commit: a7320048e6e7cb2643ab4ca107d5a7a43ea137bc
+  files:
+  - docs/TEST/kich-ban-uat.en.md
+- name: "3"
+  status: committed
+  commit: 2e660fb6f7887955e2f5a74bce8fc366dc94fefd
+  files:
+  - docs/TEST/kich-ban-uat.en.md
+- name: "4"
+  status: committed
+  commit: 4acf5cfddfeda1a1e367501f5601c552bb99b382
+  files:
+  - docs/TEST/kich-ban-uat.en.md
+- name: "5"
+  status: committed
+  commit: 0b46978c98537abb00b10c79b69d1cf441b8dda4
+  files:
+  - docs/TEST/kich-ban-uat.en.md
+- name: "6"
+  status: committed
+  commit: bc4726045bf7c0b2fdad9351e9dd91d750753d2d
+  files:
+  - docs/TEST/kich-ban-uat.en.md
+- name: "7"
+  status: committed
+  commit: 573aba656051cce07fc20e97f6ad179e41e71be4
+  files:
+  - docs/TEST/kich-ban-uat.en.md
+- name: "8"
+  status: committed
+  commit: 436e469760aacc47b529a07daad792838fa194ac
+  files:
+  - docs/TEST/kich-ban-uat.en.md
+- name: "9"
+  status: committed
+  commit: 9655cd931ba20459b7fa4a2f29ef0384205da967
+  files:
+  - docs/TEST/kich-ban-uat.en.md
+- name: "10"
+  status: committed
+  commit: 3f1b164e3e6841bd7f8b2ecca4a2aa7e0f7056d8
+  files:
+  - docs/TEST/kich-ban-uat.en.md
+- name: "11"
+  status: committed
+  commit: b18e63918b03d56b5ac4eab69bdfc291ed81f666
+  files:
+  - docs/TEST/kich-ban-uat.en.md
+- name: "13"
+  status: committed
+  commit: 58c80b992febce56af0426d1b2d6a25bf98e5a63
+  files:
+  - docs/TEST/kich-ban-uat.en.md
+- name: "14"
+  status: committed
+  commit: d90a2deaf59e529650a1a5f1abde41c3738523c3
+  files:
+  - docs/TEST/kich-ban-uat.en.md
+endedAt: 2026-12-02T03:35:13Z
+inputTokens: 817685
+outputTokens: 18082
+costNote: subscription
