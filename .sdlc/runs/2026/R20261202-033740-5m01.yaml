@@ -5,6 +5,15 @@ model: claude-opus-5-5
 connectionMode: subscription
 startedBy: huy
 startedAt: 2026-12-02T03:37:43Z
-outcome: running
+outcome: completed
 target: TEST-TC-CHG@en
-units: []
+units:
+- name: bang-ghi-nhan-thay-doi
+  status: committed
+  commit: 93b85a9035917416641eac60c9b1d70e2d75d74e
+  files:
+  - docs/TEST/test-case-chg.en.md
+endedAt: 2026-12-02T03:39:19Z
+inputTokens: 207061
+outputTokens: 8262
+costNote: subscription
