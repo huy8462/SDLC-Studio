@@ -114,6 +114,10 @@ Phần bổ sung từ thread "Hoàn thành mốc M4.2 Pha 4" (02/12/2026). Chi t
 | 62 | 175, 177 | DDD-08 mục 6; openapi; `_data/endpoints.yaml` | Thêm `downloadGuideScreenshot` (`GET .../s8/screenshots/file?path=`, trả PNG; chỉ nhận đường dẫn dưới `docs/UG/images/` hoặc `.sdlc/stages/S8/screenshots/`, sai đường dẫn là SYS-02, không có tệp là SYS-03); SCR-78 hiện ảnh thu nhỏ, bấm mở ảnh gốc. 117 thực thể, 187 điểm cuối. Đóng điểm 60 | SCR-78 cần hiện ảnh như prototype |
 | 63 | 177 | DDD tổng quan mục 6.2 (bước thu thập); DDD-07, DDD-08 mục 8 | Hàm thu thập nhận thêm `head` (đầu nhánh lúc thu thập). `s7-golive` và `s8-docs` đọc trạng thái (`.sdlc/stages/S7`, `S8`, môi trường, dự án, hồ sơ ký cổng 8, DEF) ở `head`, đọc tài liệu ở commit nội dung. Trước đây đọc hết ở commit nội dung (commit cuối sửa `docs/RELEASE` hoặc `docs/OPS`, `docs/UG`), nên REL, kết quả đo, diễn tập, chữ ký cổng 8 ghi sau lần sửa tài liệu cuối không được thấy (trên dự án mẫu: "chưa có REL ở trạng thái Dự kiến" dù đã có REL) | Lỗi tìm được khi chạy `p4-close.mjs` trên dự án mẫu |
 | 64 | 177 | DDD-07 mục 8 (CHK-S7-01); điểm 44 | Bảng NFR không có cột Loại hoặc Nhóm (SRS của SDLC-STUDIO): NFR có lời mô tả về phân vị P90, P95, P99, thời gian phản hồi hoặc thông lượng là NFR hiệu năng. Trên dự án mẫu ra NFR-09; CHK-S7-01 đòi kịch bản tải cho NFR-09 | Không có quy tắc này thì CHK-S7-01 đạt mà không đo NFR nào; điều kiện TSK-177 "k6 đo mọi NFR hiệu năng" |
+| 70 | 176 | DDD-00 mục 5 (bộ chạy trình duyệt, `validateBrowserJob`); DDD-08 mục 5.4 | `accountRef` của việc chạy trình duyệt nay được nhận (chuỗi 1 đến 100 ký tự); trước đây mọi `accountRef` bị từ chối SYS-02, nên mục UG có vai trò áp dụng không chụp được ảnh nào (ERR-S8-05) | Lỗi tìm được khi chạy e2e chụp ảnh thật bằng Chromium |
+| 71 | 176, 177 | DDD-00 mục 5.15 (máy chủ); DDD-08 mục 5.4 | Mọi phản hồi API (kể cả 401) có tiêu đề `X-Sdlc-Version` mang phiên bản bản build; `fetchRunningVersion` đọc trường `version` của thân, không có thì đọc tiêu đề này. Môi trường SIT là bản cài SDLC Studio (cần phiên) nay đối chiếu được bản build | `getSession` cần cookie phiên nên chụp ảnh trên SIT của dự án mẫu luôn báo ERR-S8-04. Có thể bị quét ZAP ghi là lộ phiên bản (mức Thấp) |
+| 72 | 176 | Kỹ năng tác tử `user-guide` (gói 8) | Cột Ảnh ghi dạng `![Bước n](images/<REL>/<ngôn ngữ>/<UG>-<bước>.png)`, không ghi đường dẫn trần | Đường dẫn trần như `images/REL-0.1.0/vi/UG-01-1.png` bị bộ đọc truy vết hiểu thành mã `REL-0.1`, `UG-01-1` (CHK-COR-03 không đạt) |
+| 73 | 176 | Kế hoạch TSK-176 ("ảnh chụp ... ở `.sdlc/stages/S4`") | Ảnh prototype của SCR-65 đến SCR-80 đã có từ hồ sơ cổng 4 (77 SCR), không chụp lại; e2e kiểm axe trên cả 16 màn hình thật | Hồ sơ cổng 4 đã ký |
 
 ## 7. Điểm còn mở
 
@@ -124,6 +128,7 @@ Phần bổ sung từ thread "Hoàn thành mốc M4.2 Pha 4" (02/12/2026). Chi t
 | 67 | Hiệu lực hồ sơ ký so theo mã commit nên gộp nhánh có cùng nội dung vẫn làm cổng về Đang soạn (điểm 2) | Đề xuất cho sau: so hiệu lực theo nội dung (cây của thư mục giai đoạn) thay cho mã commit |
 | 68 | `saveEnvironments` cần quyền Người soạn, chưa xét vai trò Vận hành như ghi chú quyền của prototype SCR-65 (điểm 11) | Ghi lại để xét cùng vai trò Vận hành của giai đoạn 8 (điểm 54) |
 | 69 | Phép đo thật NFR-09 bằng k6 trên dự án mẫu chưa chạy được trên máy đám mây (điểm 33) | Chạy ở phiên test Windows cuối Pha 4 |
+| 74 | Nộp cổng 7 lần đầu tăng phiên bản tài liệu `docs/RELEASE`, làm commit nội dung đổi nên gói bằng chứng lập trước đó lệch (CHK-S7-07) | Hiện tại: nộp, lập lại gói, nộp lại (lần nộp thứ hai không tăng phiên bản; e2e `s8.spec.ts` làm như vậy). Đề xuất cho sau: CHK-S7-07 bỏ qua commit chỉ tăng phiên bản (`gate.bump`) |
 
 ## 8. Thư viện mới
 

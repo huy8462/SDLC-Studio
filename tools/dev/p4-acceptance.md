@@ -91,7 +91,8 @@ Chạy trên `C:\SDLC Studio` sau khi đồng bộ nhánh của pha, đăng nh�
 9. **Cổng 8.** Nộp, review; Vận hành ký phần tài liệu vận hành, Ca ca (Đơn vị nghiệp vụ) ký hướng dẫn sử
    dụng. Kiểm SCR-70: mục "tài liệu vận hành" chuyển Hoàn thành.
 10. **Go-live và cổng 7.** Checklist SCR-70, diễn tập rollback SCR-71, gói bằng chứng SCR-72;
-    `node tools/dev/p4-close.mjs <repo> --gates 7`; nộp, review (tác tử rà soát cổng 7), ký cổng 7.
+    `node tools/dev/p4-close.mjs <repo> --gates 7`; nộp. Lần nộp đầu tăng phiên bản tài liệu nên CHK-S7-07
+    báo gói bằng chứng lệch: lập lại gói rồi nộp lại (CR-016 mục 74). Review (tác tử rà soát cổng 7), ký cổng 7.
 11. **Triển khai.** Ghi kết quả triển khai REL-0.1.0 (SCR-73, trạng thái Đã triển khai); ít nhất một TSK hoặc
     bản sửa DEF giao qua sản phẩm.
 12. **Phép thử khóa API**: chỉ khi Ca ca đã đặt `ANTHROPIC_API_KEY`; chưa đặt thì chuyển tiếp.

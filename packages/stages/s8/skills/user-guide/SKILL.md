@@ -22,7 +22,8 @@ bảng thuộc tính hai cột: UC; Vai trò áp dụng; Mục đích; Điều k
 nhất một UC, một SCR và một FR còn trong SRS.
 
 Sau đó là bảng bước: STT; Thao tác; SCR; Ảnh. Mỗi SCR dành cho người dùng cuối phải có ít nhất một bước
-dẫn tới (CHK-S8-01). Cột Ảnh ghi đường dẫn tương đối `images/<REL>/<ngôn ngữ>/<UG>-<bước>.png`.
+dẫn tới (CHK-S8-01). Cột Ảnh ghi ảnh dạng Markdown `![Bước <n>](images/<REL>/<ngôn ngữ>/<UG>-<bước>.png)`; không ghi đường dẫn trần, vì
+bộ đọc truy vết hiểu các đoạn như `REL-0.1` trong đường dẫn trần là mã tham chiếu (CHK-COR-03).
 
 ## 3. Xử lý lỗi
 

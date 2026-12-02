@@ -6,7 +6,9 @@
  * lập lần đầu. Màn hình của Pha 2 (SCR-39 đến 52, 57 đến 59; TSK-110) kiểm trên bản sao repo
  * SDLC-Studio có thêm phương án kiến trúc và test case mẫu để các màn hình ở trạng thái có dữ liệu.
  * SCR-54, SCR-55 (`s5.spec.ts`), SCR-60 đến SCR-64 (`s6-exec.spec.ts`) và SCR-17 có dữ liệu
- * (`usage.spec.ts`) được kiểm axe trong luồng của chúng (TSK-140).
+ * (`usage.spec.ts`) được kiểm axe trong luồng của chúng (TSK-140). Màn hình của Pha 4 SCR-65 đến SCR-80
+ * được kiểm axe ở trạng thái có dữ liệu trong luồng giai đoạn 8 rồi 7 (`s8.spec.ts`, TSK-176), SCR-68 đến
+ * SCR-73 thêm một lần trong `s7.spec.ts`.
  */
 import { readdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';

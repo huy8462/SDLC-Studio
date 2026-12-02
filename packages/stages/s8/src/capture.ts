@@ -150,9 +150,13 @@ export async function fetchRunningVersion(address: string): Promise<Result<strin
   if (!url.ok) return url;
   try {
     const res = await fetch(url.value, { signal: AbortSignal.timeout(10_000), redirect: 'error' });
-    const body = (await res.json()) as { version?: unknown };
-    return typeof body.version === 'string'
-      ? ok(body.version)
+    // Bản cài SDLC Studio trả phiên bản ở tiêu đề `X-Sdlc-Version` cả khi chưa có phiên (401, CR-016);
+    // hệ thống khác trả trường `version` của thân JSON.
+    const header = res.headers.get('x-sdlc-version');
+    const body = (await res.json().catch(() => ({}))) as { version?: unknown };
+    if (typeof body.version === 'string') return ok(body.version);
+    return header !== null && header !== ''
+      ? ok(header)
       : err('ERR-S8-04', { address, running: '(không đọc được)' });
   } catch (e) {
     return err('ERR-S8-04', { address, running: '(không kết nối được)', reason: String(e) }, e);

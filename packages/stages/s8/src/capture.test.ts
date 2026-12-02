@@ -16,6 +16,7 @@ import {
 } from './__fixtures__/repo.js';
 import {
   captureGuideScreens,
+  fetchRunningVersion,
   listGuideScreenshots,
   sampleAccountKey,
   secretAccounts,
@@ -209,5 +210,28 @@ describe('đánh dấu vùng (BR-S8-26)', () => {
     ]);
     expect(pixelAt(out, box.x + 5, box.y + 5).slice(0, 3)).toEqual([255, 255, 255]);
     expect(pixelAt(png, box.x - 1, box.y + 5).slice(0, 3)).toEqual([255, 255, 255]);
+  });
+});
+
+describe('fetchRunningVersion (CR-016)', () => {
+  it('đọc trường version của thân; bản cài SDLC Studio chưa có phiên (401) thì đọc tiêu đề X-Sdlc-Version', async () => {
+    const { createServer } = await import('node:http');
+    const srv = createServer((req, res) => {
+      if (req.url === '/a/api/v1/session') {
+        res.writeHead(200, { 'content-type': 'application/json' });
+        res.end('{"version":"b7"}');
+      } else {
+        res.writeHead(401, { 'content-type': 'application/json', 'x-sdlc-version': '0.4.0' });
+        res.end('{"code":"SYS-04"}');
+      }
+    });
+    await new Promise<void>((r) => srv.listen(0, '127.0.0.1', r));
+    try {
+      const port = (srv.address() as { port: number }).port;
+      expect(await fetchRunningVersion(`http://127.0.0.1:${port}/a`)).toEqual(ok('b7'));
+      expect(await fetchRunningVersion(`http://127.0.0.1:${port}`)).toEqual(ok('0.4.0'));
+    } finally {
+      srv.close();
+    }
   });
 });

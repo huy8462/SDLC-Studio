@@ -225,8 +225,16 @@ export function validateBrowserJob(job: BrowserJob, allowOrigins: readonly strin
       return err('SYS-02', { field: `viewport.${k}`, reason: 'out_of_range' });
     }
   }
-  if (job.accountRef !== undefined) {
-    return err('SYS-02', { field: 'accountRef', reason: 'unsupported' });
+  // Tài khoản mẫu theo vai trò (chụp ảnh của giai đoạn 8, TSK-172): bên gọi đã đọc kho bí mật và truyền
+  // `RunBrowserOptions.account`; ở đây chỉ kiểm tên mục. Trước TSK-176 mọi `accountRef` bị từ chối nên
+  // mục UG có vai trò áp dụng không chụp được ảnh nào.
+  if (
+    job.accountRef !== undefined &&
+    (typeof job.accountRef !== 'string' ||
+      job.accountRef.trim() === '' ||
+      job.accountRef.length > 100)
+  ) {
+    return err('SYS-02', { field: 'accountRef', reason: 'invalid' });
   }
   if (originOf(job.url) === undefined) {
     return err('SYS-02', { field: 'url', reason: 'invalid', url: job.url });
