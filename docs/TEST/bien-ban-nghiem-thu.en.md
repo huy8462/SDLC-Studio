@@ -12,6 +12,9 @@ translationOf: TEST-NGHIEM-THU
 sourceHashes:
   "1": a4c36baa0fc5414fa7710ed1873ff9c28d8fa5e91b6ae436e123bbe347a7bf7c
   "2": 3620cda7ecb418f1fab4f644493824d8b20ad6c254a27e4e482edb6486bdfab0
+  "3": 941a3ee4edf821c56acf337a9db9894ab64fd4334a058cfa6e8a32c75982b86e
+  "4": 9da6a8b88be9a58c5f6a841f499d8145a11286dbe83d55b6fa76969873259c8c
+  "5": 43670a8fd878a6babebe83b140910b3c0e1a914771b3b2b08af648ee159da153
   bang-ghi-nhan-thay-doi: 19b2ba97708003afe7db3f29831ff1981b5057852c803939bd1014cb5ad79c6d
 ---
 # Acceptance Report
@@ -43,3 +46,73 @@ Build under acceptance: `0.1.0-p3.ea1f78b`.
 | SIT-001 | sit-studio | huy | 2026-12-02T04:34:17Z | 2026-12-02T04:43:13Z | 650 |
 | SIT-002 | sit-studio | huy | 2026-12-02T04:47:31Z | 2026-12-02T04:47:31Z | 3 |
 | SIT-003 | sit-studio | huy | 2026-12-02T04:48:10Z | 2026-12-02T04:48:10Z | 3 |
+
+## 3. Results by UC
+
+| UC | Scenario | Steps | Passed | Failed | Not recorded | Recorded by |
+|---|---|---|---|---|---|---|
+| UC-1.1 | UC-1.1 Create a project | 5 | 0 | 0 | 5 |  |
+| UC-1.2 | UC-1.2 View the project list and overview | 2 | 0 | 0 | 2 |  |
+| UC-1.3 | UC-1.3 Assign roles | 3 | 0 | 0 | 3 |  |
+| UC-1.4 | UC-1.4 Configure a project | 3 | 0 | 0 | 3 |  |
+| UC-2.1 | UC-2.1 View a document | 2 | 0 | 0 | 2 |  |
+| UC-2.2 | UC-2.2 Edit a document | 4 | 0 | 0 | 4 |  |
+| UC-2.3 | UC-2.3 Compare two versions | 2 | 0 | 0 | 2 |  |
+| UC-2.4 | UC-2.4 Drop an item that has a code | 2 | 0 | 0 | 2 |  |
+| UC-3.1 | UC-3.1 Run the traceability check | 3 | 0 | 0 | 3 |  |
+| UC-3.2 | UC-3.2 View the traceability matrix | 2 | 0 | 0 | 2 |  |
+| UC-3.3 | UC-3.3 Look up by code | 1 | 0 | 0 | 1 |  |
+| UC-4.1 | UC-4.1 Submit to a gate | 4 | 0 | 0 | 4 |  |
+| UC-4.2 | UC-4.2 Sign off or return | 6 | 0 | 0 | 6 |  |
+| UC-4.3 | UC-4.3 View the sign-off record history | 2 | 0 | 0 | 2 |  |
+| UC-4.4 | UC-4.4 Run a gate in CI | 3 | 0 | 0 | 3 |  |
+| UC-5.1 | UC-5.1 Publish a document | 4 | 0 | 0 | 4 |  |
+| UC-5.2 | UC-5.2 Translate and synchronize translations | 3 | 0 | 0 | 3 |  |
+| UC-5.3 | UC-5.3 Select the domain pack and UI language | 2 | 0 | 0 | 2 |  |
+| UC-6.1 | UC-6.1 Create a change request | 4 | 0 | 0 | 4 |  |
+| UC-6.2 | UC-6.2 Review a change request | 3 | 0 | 0 | 3 |  |
+| UC-6.3 | UC-6.3 Track and close a change request | 3 | 0 | 0 | 3 |  |
+| UC-7.1 | UC-7.1 Configure the Claude connection | 4 | 0 | 0 | 4 |  |
+| UC-7.2 | UC-7.2 Run an agent | 3 | 0 | 0 | 3 |  |
+| UC-7.3 | UC-7.3 Monitor and stop an agent | 2 | 0 | 0 | 2 |  |
+| UC-7.4 | UC-7.4 View the time and cost report | 3 | 0 | 0 | 3 |  |
+| UC-8.1 | UC-8.1 Run the evaluation suite | 3 | 0 | 0 | 3 |  |
+| UC-11.1 | UC-11.1 Enter the idea brief and answer clarifying questions | 3 | 0 | 0 | 3 |  |
+| UC-11.2 | UC-11.2 Prepare and review the market report | 5 | 0 | 0 | 5 |  |
+| UC-11.3 | UC-11.3 Draft the BRD and business case | 4 | 0 | 0 | 4 |  |
+| UC-11.4 | UC-11.4 Decide open items | 3 | 0 | 0 | 3 |  |
+| UC-11.5 | UC-11.5 Split the BRD into overview BRD and detailed BRD | 1 | 0 | 0 | 1 |  |
+| UC-12.1 | UC-12.1 Assess the BRD and Q&A | 2 | 0 | 0 | 2 |  |
+| UC-12.2 | UC-12.2 Prepare and approve the scope and feature list | 3 | 0 | 0 | 3 |  |
+| UC-12.3 | UC-12.3 Draft the SRS section by section | 4 | 0 | 0 | 4 |  |
+| UC-12.4 | UC-12.4 Rewrite a section | 2 | 0 | 0 | 2 |  |
+| UC-12.5 | UC-12.5 Scan for vague terms and recompute numeric examples | 3 | 0 | 0 | 3 |  |
+| UC-13.1 | UC-13.1 Enter technical constraints | 2 | 0 | 0 | 2 |  |
+| UC-13.2 | UC-13.2 Compare and select an architecture option | 4 | 0 | 0 | 4 |  |
+| UC-13.3 | UC-13.3 Draft the TSD and assign requirements to components | 2 | 0 | 0 | 2 |  |
+| UC-13.4 | UC-13.4 Draft the DDD and reconcile APIs with the SRS | 3 | 0 | 0 | 3 |  |
+| UC-13.5 | UC-13.5 Create a CR on the SRS from stage 3 | 1 | 0 | 0 | 1 |  |
+| UC-14.1 | UC-14.1 Draft and approve the UI standards set | 3 | 0 | 0 | 3 |  |
+| UC-14.2 | UC-14.2 Design screens and build the prototype | 3 | 0 | 0 | 3 |  |
+| UC-14.3 | UC-14.3 Capture screenshots and check accessibility | 2 | 0 | 0 | 2 |  |
+| UC-14.4 | UC-14.4 Try out the prototype and record feedback | 6 | 0 | 0 | 6 |  |
+| UC-14.5 | UC-14.5 Request a fix to a screen | 1 | 0 | 0 | 1 |  |
+| UC-15.1 | UC-15.1 Prepare, approve and track the detailed implementation plan | 5 | 0 | 0 | 5 |  |
+| UC-15.2 | UC-15.2 Assign a TSK to the coding agent | 5 | 0 | 0 | 5 |  |
+| UC-15.3 | UC-15.3 Accept or return a TSK | 4 | 0 | 0 | 4 |  |
+| UC-15.4 | UC-15.4 Trace FRs to source code and create a CR from a TSK | 2 | 0 | 0 | 2 |  |
+| UC-15.5 | UC-15.5 Amend the plan after approval and re-review affected TSKs | 4 | 0 | 0 | 4 |  |
+| UC-16.1 | UC-16.1 Generate and approve test cases | 6 | 0 | 0 | 6 |  |
+| UC-16.2 | UC-16.2 Write automated scripts | 1 | 1 | 0 | 0 | huy |
+| UC-16.3 | UC-16.3 Run a SIT round and enter manual results | 4 | 0 | 0 | 4 |  |
+| UC-16.4 | UC-16.4 Manage defects | 5 | 0 | 0 | 5 |  |
+| UC-16.5 | UC-16.5 Perform UAT | 4 | 0 | 0 | 4 |  |
+| UC-16.6 | UC-16.6 Prepare the acceptance report | 2 | 0 | 0 | 2 |  |
+
+## 4. Open DEFs and decisions
+
+There are no open DEFs.
+
+## 5. Conclusion
+
+Not accepted. The Phase 3 Windows test session (02/12/2026) ran UAT only for UC-16.2 (1 step, Passed); the remaining 56 UCs have no UAT results. SIT-001 round on build 0.1.0-p3.ea1f78b: 76 automated TCs Failed because the scripts called the SIT environment sit-studio without being logged in (401, 403, first-time setup screen), 2 manual TCs were entered on SCR-61, and the remaining TCs were not run. DEF-001 (TC-S6-003, Medium severity) was closed after the retest Passed on build 0.1.0-p3.fix1. This report is a trial run of the process and is not to be used to sign off product acceptance.
