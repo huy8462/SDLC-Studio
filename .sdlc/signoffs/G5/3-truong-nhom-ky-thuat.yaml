@@ -1,0 +1,502 @@
+gate: 5
+submissionSeq: 3
+signer: huy
+signRole: Trưởng nhóm kỹ thuật
+signedAt: 2026-12-02T03:11:56Z
+commit: ab9d33a4c814726e4ae03fa6303de64d33abeab2
+documents: []
+checks:
+- check: CHK-COR-01
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-02
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-03
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-04
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-05
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-06
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-07
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-08
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-09
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-COR-10
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-COR-11
+  kind: stat
+  outcome: stat
+  value: "0"
+  violations: []
+- check: CHK-S5-01
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S5-02
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S5-03
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S5-04
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S5-05
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S5-06
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S5-07
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S5-08
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S5-09
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S5-10
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-S5-11
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-S5-12
+  kind: stat
+  outcome: stat
+  value: "Đợt: P3; TSK: 31 (Đã nhận 31); Lần trả lại: 0; Commit: 186; Tệp test: 255; Phát hiện: warning 69; Bản sửa đổi của kế hoạch: 1; Mục thiết kế để lại: 0"
+  violations: []
+- check: CHK-S5-13
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S5-14
+  kind: flag
+  outcome: fail
+  violations:
+  - kind: rule
+    code: TSK-112
+    message: "TSK-112: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-112
+    message: "TSK-112: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-112
+    message: "TSK-112: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-113
+    message: "TSK-113: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-113
+    message: "TSK-113: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-113
+    message: "TSK-113: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-114
+    message: "TSK-114: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-114
+    message: "TSK-114: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-114
+    message: "TSK-114: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-115
+    message: "TSK-115: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-115
+    message: "TSK-115: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-115
+    message: "TSK-115: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-116
+    message: "TSK-116: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-116
+    message: "TSK-116: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-116
+    message: "TSK-116: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-117
+    message: "TSK-117: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-117
+    message: "TSK-117: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-117
+    message: "TSK-117: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-118
+    message: "TSK-118: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-118
+    message: "TSK-118: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-118
+    message: "TSK-118: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-119
+    message: "TSK-119: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-119
+    message: "TSK-119: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-119
+    message: "TSK-119: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-120
+    message: "TSK-120: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-120
+    message: "TSK-120: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-120
+    message: "TSK-120: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-121
+    message: "TSK-121: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-121
+    message: "TSK-121: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-121
+    message: "TSK-121: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-122
+    message: "TSK-122: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-122
+    message: "TSK-122: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-122
+    message: "TSK-122: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-123
+    message: "TSK-123: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-123
+    message: "TSK-123: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-123
+    message: "TSK-123: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-124
+    message: "TSK-124: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-124
+    message: "TSK-124: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-124
+    message: "TSK-124: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-125
+    message: "TSK-125: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-125
+    message: "TSK-125: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-125
+    message: "TSK-125: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-126
+    message: "TSK-126: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-126
+    message: "TSK-126: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-126
+    message: "TSK-126: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-127
+    message: "TSK-127: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-127
+    message: "TSK-127: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-127
+    message: "TSK-127: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-128
+    message: "TSK-128: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-128
+    message: "TSK-128: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-128
+    message: "TSK-128: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-129
+    message: "TSK-129: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-129
+    message: "TSK-129: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-129
+    message: "TSK-129: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-130
+    message: "TSK-130: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-131
+    message: "TSK-131: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-131
+    message: "TSK-131: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-131
+    message: "TSK-131: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-132
+    message: "TSK-132: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-132
+    message: "TSK-132: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-132
+    message: "TSK-132: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-133
+    message: "TSK-133: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-133
+    message: "TSK-133: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-133
+    message: "TSK-133: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-134
+    message: "TSK-134: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-134
+    message: "TSK-134: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-134
+    message: "TSK-134: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-135
+    message: "TSK-135: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-135
+    message: "TSK-135: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-135
+    message: "TSK-135: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-136
+    message: "TSK-136: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-136
+    message: "TSK-136: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-136
+    message: "TSK-136: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-137
+    message: "TSK-137: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-137
+    message: "TSK-137: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-137
+    message: "TSK-137: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-138
+    message: "TSK-138: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-138
+    message: "TSK-138: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-138
+    message: "TSK-138: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-139
+    message: "TSK-139: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-139
+    message: "TSK-139: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-139
+    message: "TSK-139: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-140
+    message: "TSK-140: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-140
+    message: "TSK-140: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-140
+    message: "TSK-140: tools/dev/p3-acceptance.md không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-141
+    message: "TSK-141: packages/stages/s5/src/checks.test.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+  - kind: rule
+    code: TSK-141
+    message: "TSK-141: packages/stages/s5/src/checks.ts không nằm trong tệp dự kiến của các bước"
+    check: CHK-S5-14
+flags:
+- id: 1
+  check: CHK-S5-14
+  docId: PLAN-P3
+  line: 633
+  content: 'Commit ab9d33a ghi mã TSK-141 ("Unit test của giai đoạn 5 ghi mã BR và không lệ thuộc thư mục tạm chung") sửa unit test của giai đoạn 5: packages/stages/s5/src/checks.test.ts (dòng 332-344, 348) và packages/stages/s5/src/assign.test.ts (dòng 87, 98, 166). Các bước của TSK-141 (.sdlc/stages/S5/tasks/TSK-141.yaml) chỉ dự kiến tools/plan/design.py, tools/tsd-ddd/README.md, tools/dev/p3-acceptance.md, tools/dev/sit-env.mjs. Hai tệp test nằm ngoài danh sách tệp dự kiến. Vì TSK-141 còn ở Sẵn sàng và không có bản TaskReview, CHK-S5-14 của lần nộp này có thể không xét commit đó. Người ký nên quyết định: bổ sung bước hoặc tệp cho TSK-141 qua bản sửa đổi kế hoạch, hay tách việc sửa test sang một TSK riêng.'
+  resolution: accepted
+  resolvedBy: huy
+- id: 2
+  check: CHK-S5-11
+  docId: PLAN-P3
+  line: 633
+  content: "Phạm vi của TSK-141 là đóng Pha 3: tools/plan đọc _data, bỏ tools/tsd-ddd cũ, chạy giai đoạn 5, 6 trên sản phẩm và ghi biên bản. Việc sửa unit test của giai đoạn 5 để CHK-S5-04 và CHK-S5-09 đạt không thuộc mô tả, bước hay điều kiện hoàn thành của TSK này. Commit được ghi thẳng lên nhánh chạy, không qua nhánh tsk/TSK-141, nên tác tử review chưa đánh giá: không có .sdlc/stages/S5/reviews/TSK-141.yaml. Cần người ký xác nhận thay đổi này được chấp nhận ngoài quy trình giao TSK (BR-S5-05) hoặc yêu cầu làm lại qua một TSK."
+  resolution: accepted
+  resolvedBy: huy
+- id: 3
+  check: CHK-S5-10
+  docId: PLAN-P3
+  content: 'Lần nộp 1 không đạt CHK-S5-04 vì test "CHK-S5-02, 09, 13 đạt khi FR, BR, mục thiết kế được phủ..." trong packages/stages/s5/src/checks.test.ts thất bại. Commit ab9d33a sửa chính test đó: phép so ở dòng 344 nay chỉ xét các thư mục sdlc-s5-main- do lần chạy tạo ra (lọc theo tập before), không còn đòi thư mục tạm chung phải trống. Đây là nới điều kiện của một test đang chặn cổng. Lý do ghi ở chú thích dòng 332-334 (bước thu thập của cổng 5 đang giữ thư mục đó) nghe hợp lý, nhưng BR-S5-06 yêu cầu con người phán đoán khi test bị vô hiệu hóa hay làm yếu đi để vượt kiểm tra. CHK-S5-10 tự động chỉ bắt .skip hoặc xóa tệp nên không báo trường hợp này. Đề nghị người ký xác nhận test vẫn phát hiện được việc cây làm việc tạm không được gỡ.'
+  resolution: accepted
+  resolvedBy: huy
+- id: 4
+  check: CHK-S5-10
+  docId: BRD-05
+  line: 117
+  content: 'Lần nộp 1 không đạt CHK-S5-09 vì BR-S5-02, BR-S5-07, BR-S5-08, BR-S5-09, BR-S5-22 chưa có unit test ghi mã. Commit ab9d33a chỉ thêm chú thích mã BR vào các test đã có (assign.test.ts dòng 87, 98, 166; checks.test.ts dòng 348); không thấy assertion mới. Phần lớn test đó có kiểm đúng nội dung quy tắc: ERR-S5-02 cho BR-S5-22; ERR-S5-01, ERR-S5-09 cho BR-S5-08; CHK-S5-13 cho BR-S5-09. Riêng test BR-S5-07 ("TSK có DEF cần tệp test đổi chứa mã DEF") chỉ kiểm hàm missingDefTests, chưa kiểm luồng chặn nhận TSK khi thiếu test tái hiện. Người ký nên xem việc gắn mã BR bằng chú thích có đủ làm căn cứ cho CHK-S5-09 không.'
+  resolution: accepted
+  resolvedBy: huy
+- id: 5
+  check: CHK-COR-09
+  docId: PLAN-P3
+  line: 129
+  content: 'Điều kiện hoàn thành của TSK-114 dùng từ mơ hồ "nhanh hơn": "lần mở SRS-00 đầu tiên trên máy đám mây đo được và nhanh hơn số đo trước khi sửa". Câu này chưa nêu ngưỡng hay điều kiện đo, nên mức cải thiện nào cũng đạt. Câu cũng lệch với căn cứ ghi ở mô tả TSK-114 (dòng 120; P3.md dòng 37): NFR-09 đặt P95 2 giây trên máy tham chiếu là máy Windows của chủ sản phẩm, không phải máy đám mây. Gợi ý viết lại: "lần mở SRS-00 đầu tiên đạt P95 không quá 2 giây trên máy tham chiếu của NFR-09" hoặc ghi rõ số đo trước và mức giảm tối thiểu. Mô tả "lần mở tài liệu đầu tiên nhanh hơn" (dòng 47, 120) cũng mơ hồ như vậy.'
+  resolution: accepted
+  resolvedBy: huy
+- id: 6
+  check: CHK-S5-11
+  docId: PLAN-P3
+  line: 9
+  content: PLAN-P3 (bản đọc của kế hoạch) ghi "Đợt P3, số bản 1", "mọi TSK ở Sẵn sàng" và tổng 30 TSK theo lớp (dòng 37), không có TSK-142. Trong khi đó .sdlc/stages/S5/plans/P3.md ghi số bản 2, 31 TSK, và TSK-142 đã Đã nhận (mergeCommit 42d4839). Người ký đối chiếu phạm vi TSK-142 (cột Tiêu đề của bảng DEF trên SCR-62, FR-S6-10) với PLAN-P3 sẽ không tìm thấy TSK này. PLAN-P3 dòng 13 ghi "không sửa tay", nên cần sinh lại từ bản 2 hoặc ghi rõ PLAN-P3 chỉ phản ánh bản 1, để căn cứ phạm vi của các TSK được nhận ở cổng 5 thống nhất.
+  resolution: accepted
+  resolvedBy: huy
+authorIsSigner: false
+note: Test Windows Pha 3 trên bản sao, chủ sản phẩm xem lại trong gói duyệt
