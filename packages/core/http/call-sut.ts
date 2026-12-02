@@ -112,7 +112,12 @@ export function sutUrl(address: string, path: string): Result<URL> {
   return ok(url);
 }
 
-async function credentialHeaders(
+/**
+ * Tiêu đề xác thực của môi trường từ kho bí mật theo `secretRef` (tên tiêu đề viết thường); không có
+ * `secretRef` thì rỗng. Dùng cho lời gọi API-10 và kịch bản giao diện của đợt SIT (L14 của test
+ * Windows Pha 3).
+ */
+export async function credentialHeaders(
   environment: Environment,
   secrets: SecretStore | undefined,
 ): Promise<Result<Record<string, string>>> {

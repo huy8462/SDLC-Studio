@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -85,9 +85,11 @@ describe.skipIf(playwrightCli(REPO) === undefined)('chạy kịch bản giao di�
   let base: string;
   let dir: string;
   beforeAll(async () => {
-    server = createServer((_req, res) => {
+    server = createServer((req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end('<!doctype html><title>SIT</title><h1>Xin chào</h1>');
+      // `/phien` trả lại cookie nhận được (kiểm tiêu đề xác thực của môi trường).
+      const text = req.url === '/phien' ? (req.headers.cookie ?? 'không có') : 'Xin chào';
+      res.end(`<!doctype html><title>SIT</title><h1>${text}</h1>`);
     });
     await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
     base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
@@ -96,14 +98,18 @@ describe.skipIf(playwrightCli(REPO) === undefined)('chạy kịch bản giao di�
     symlinkSync(join(REPO, 'node_modules'), join(dir, 'node_modules'), 'junction');
     writeFileSync(join(dir, 'package.json'), '{"name":"demo","private":true,"type":"module"}\n');
     mkdirSync(join(dir, 'ui'));
-    const spec = (title: string, text: string) =>
+    const spec = (title: string, text: string, at = '/') =>
       `import { test, expect } from '@playwright/test';\n` +
       `test('${title}', async ({ page }) => {\n` +
-      `  await page.goto(process.env.BASE_URL + '/');\n` +
+      `  await page.goto(process.env.BASE_URL + '${at}');\n` +
       `  await expect(page.getByRole('heading')).toHaveText('${text}', { timeout: 2000 });\n` +
       `});\n`;
     writeFileSync(join(dir, 'ui', 'TC-UI-001.spec.ts'), spec('đạt', 'Xin chào'));
     writeFileSync(join(dir, 'ui', 'TC-UI-002.spec.ts'), spec('không đạt', 'Tạm biệt'));
+    writeFileSync(
+      join(dir, 'ui', 'TC-UI-003.spec.ts'),
+      spec('phiên', 'sdlc_session=phien-sit', '/phien'),
+    );
   });
   afterAll(async () => {
     server.closeAllConnections();
@@ -129,5 +135,17 @@ describe.skipIf(playwrightCli(REPO) === undefined)('chạy kịch bản giao di�
     expect(fail.outcome).toBe('fail');
     expect(fail.message).toContain('Tạm biệt');
     expect(fail.screenshots.length).toBeGreaterThan(0);
-  }, 120_000);
+    // Tiêu đề xác thực đi qua biến môi trường tới mọi yêu cầu; tệp cấu hình không chứa giá trị.
+    const session = await runUiScript({
+      root: dir,
+      spec: 'ui/TC-UI-003.spec.ts',
+      baseUrl: base,
+      workDir: join(dir, 'w3'),
+      headers: { cookie: 'sdlc_session=phien-sit' },
+    });
+    expect(session.outcome, session.message).toBe('pass');
+    expect(readFileSync(join(dir, 'w3', 'playwright.config.mjs'), 'utf8')).not.toContain(
+      'phien-sit',
+    );
+  }, 180_000);
 });

@@ -18,17 +18,28 @@ import { formatTask, planPath, readS5Data, taskPath } from './store.js';
 // ---------------------------------------------------------------------------------------------
 // Hàm thuần
 
-/** TSK còn sống của đợt chuyển `accepted` với `mergeCommit`; TSK đã đúng thì không trả. */
+/**
+ * TSK còn sống của đợt chuyển `accepted` với `mergeCommit`; TSK đã đúng thì không trả. TSK đã nhận
+ * trên sản phẩm (có commit gộp riêng) giữ commit gộp và nhánh, chỉ gỡ dấu cần rà lại (L12 của test
+ * Windows Pha 3).
+ */
 export function acceptBatch(tasks: readonly Task[], batch: string, mergeCommit: string): Task[] {
+  const own = (t: Task) => t.status === 'accepted' && t.mergeCommit !== undefined;
   return tasks
     .filter((t) => t.batch === batch && t.status !== 'not_applicable')
-    .filter((t) => t.status !== 'accepted' || t.mergeCommit !== mergeCommit || t.needsReview)
-    .map((t) => ({
-      ...without(t, ['reviewCauses', 'branch']),
-      status: 'accepted' as const,
-      needsReview: false,
-      mergeCommit,
-    }))
+    .filter((t) =>
+      own(t) ? t.needsReview === true : t.mergeCommit !== mergeCommit || t.needsReview,
+    )
+    .map((t) =>
+      own(t)
+        ? { ...without(t, ['reviewCauses']), needsReview: false }
+        : {
+            ...without(t, ['reviewCauses', 'branch']),
+            status: 'accepted' as const,
+            needsReview: false,
+            mergeCommit,
+          },
+    )
     .sort((a, b) => numberOf(a.code) - numberOf(b.code));
 }
 

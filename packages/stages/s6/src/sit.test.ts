@@ -179,11 +179,17 @@ async function fixture(address = base, gate5Required = false) {
   const shot = join(root, 'shot.png');
   writeFileSync(shot, Buffer.from([0x89, 0x50, 0x4e, 0x47]));
   const uiCalls: string[] = [];
+  const uiHeaders: (Readonly<Record<string, string>> | undefined)[] = [];
   const deps = {
     secrets,
     timeoutMs: 2000,
-    runUi: async (o: { spec: string; baseUrl: string }) => {
+    runUi: async (o: {
+      spec: string;
+      baseUrl: string;
+      headers?: Readonly<Record<string, string>>;
+    }) => {
       uiCalls.push(`${o.spec} ${o.baseUrl}`);
+      uiHeaders.push(o.headers);
       return {
         outcome: 'fail' as const,
         message: 'Không thấy tiêu đề',
@@ -192,7 +198,7 @@ async function fixture(address = base, gate5Required = false) {
       };
     },
   };
-  return { t, ctx, opened, deps, uiCalls };
+  return { t, ctx, opened, deps, uiCalls, uiHeaders };
 }
 
 const code = (r: { ok: boolean; error?: { code: string } }) => (r.ok ? 'ok' : r.error?.code);
@@ -231,6 +237,8 @@ describe('đợt chạy SIT (TSK-135)', () => {
       evidence: ['.sdlc/stages/S6/evidence/SIT-001/TC-AB-003/screenshot-1.png'],
     });
     expect(f.uiCalls).toEqual([`docs/TEST/scripts/ui/TC-AB-003.spec.ts ${base}`]);
+    // Kịch bản giao diện nhận thông tin xác thực của môi trường (L14 của test Windows Pha 3).
+    expect(f.uiHeaders).toEqual([{ authorization: TOKEN }]);
     expect(by['TC-AB-004']).toMatchObject({ outcome: 'not_run', manual: true });
     expect(by['TC-AB-005']).toMatchObject({ outcome: 'not_run', manual: false });
     expect(r.value.results.every((x) => x.build === BUILD)).toBe(true);

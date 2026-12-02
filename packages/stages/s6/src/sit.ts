@@ -30,7 +30,7 @@ import path from 'node:path';
 import { runUiScript, type UiScriptOptions, type UiScriptRun } from '@sdlc-studio/core/browser';
 import { commit, headCommit, listFiles, readBlobs, type CommitFile } from '@sdlc-studio/core/git';
 import { gateView, stageOpen } from '@sdlc-studio/core/gate';
-import { callSut } from '@sdlc-studio/core/http';
+import { callSut, credentialHeaders } from '@sdlc-studio/core/http';
 import type { SecretStore } from '@sdlc-studio/core/install';
 import { err, ok, timestamp, type Result } from '@sdlc-studio/core/kernel';
 import {
@@ -206,11 +206,29 @@ async function runUiTc(
   deps: SitDeps,
   signal: AbortSignal | undefined,
 ): Promise<Executed> {
+  // Thông tin xác thực của môi trường (cookie phiên...) gửi kèm mọi yêu cầu của trình duyệt; `Origin`
+  // do trình duyệt tự đặt (L14 của test Windows Pha 3).
+  const cred = await credentialHeaders(env, deps.secrets);
+  if (!cred.ok) {
+    const message = `Không lấy được thông tin xác thực của môi trường ${env.name} (${cred.error.code})`;
+    return {
+      result: {
+        tc,
+        build,
+        outcome: 'fail',
+        steps: [{ step: 1, outcome: 'fail', message }],
+        manual: false,
+      },
+      files: [],
+    };
+  }
+  const headers = Object.fromEntries(Object.entries(cred.value).filter(([k]) => k !== 'origin'));
   const ran = await (deps.runUi ?? runUiScript)({
     root: opened.repo.root,
     spec: uiScriptPath(tc),
     baseUrl: env.address,
     workDir: path.join(work, tc),
+    ...(Object.keys(headers).length > 0 ? { headers } : {}),
     ...(signal ? { signal } : {}),
   });
   const dir = evidenceDir(seq, tc);

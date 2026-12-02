@@ -1,9 +1,9 @@
 // Môi trường SIT là phiên `sdlc serve` thứ hai (TSK-141): ghi hoặc cập nhật môi trường trong
-// `environments.yaml` mà không đổi các môi trường khác.
+// `environments.yaml` mà không đổi các môi trường khác; đăng nhập hệ thống được kiểm thử (L14).
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 
-import { withSitEnvironment } from './sit-env.mjs';
+import { bootTokenOf, signIn, withSitEnvironment } from './sit-env.mjs';
 
 describe('withSitEnvironment', () => {
   it('tệp mới có một môi trường SIT', () => {
@@ -38,5 +38,44 @@ describe('withSitEnvironment', () => {
       ['dev', undefined, undefined],
       ['sit-studio', 'http://127.0.0.1:4690', 'sit'],
     ]);
+  });
+});
+
+describe('đăng nhập hệ thống được kiểm thử (L14 của test Windows Pha 3)', () => {
+  it('môi trường có secretRef; mã khởi động lấy từ dòng địa chỉ đủ', () => {
+    const env = parse(withSitEnvironment('', 'sit-studio', 'http://127.0.0.1:4690', 'sit-studio'));
+    expect(env.environments[0].secretRef).toBe('sit-studio');
+    expect(bootTokenOf('  http://127.0.0.1:4690/#token=Ab_c-9\n')).toBe('Ab_c-9');
+    // Dòng chưa xuống hàng có thể còn thiếu phần cuối của mã.
+    expect(bootTokenOf('  http://127.0.0.1:4690/#token=Ab_c')).toBeUndefined();
+  });
+
+  it('đổi mã lấy cookie, hoàn tất thiết lập lần đầu; đã thiết lập thì bỏ qua', async () => {
+    for (const setupDone of [false, true]) {
+      const calls = [];
+      const fake = async (url, init) => {
+        calls.push([init.method, url, init.headers, init.body]);
+        const json = (body, extra = {}) =>
+          new Response(JSON.stringify(body), { status: 200, headers: extra });
+        if (url.endsWith('/session/exchange'))
+          return json({}, { 'set-cookie': 'sdlc_session=abc123; HttpOnly; Path=/' });
+        if (url.endsWith('/session')) return json({ setupDone, uiLanguage: 'vi', version: '0' });
+        return new Response('{}', { status: 201 });
+      };
+      const headers = await signIn('http://127.0.0.1:4690', 'tok', fake);
+      expect(headers).toEqual({ Cookie: 'sdlc_session=abc123', Origin: 'http://127.0.0.1:4690' });
+      expect(calls.map(([m, u]) => `${m} ${u.replace('http://127.0.0.1:4690', '')}`)).toEqual([
+        'POST /api/v1/session/exchange',
+        'GET /api/v1/session',
+        ...(setupDone ? [] : ['POST /api/v1/setup']),
+      ]);
+      expect(calls[0][2].origin).toBe('http://127.0.0.1:4690');
+      expect(JSON.parse(calls[0][3])).toEqual({ token: 'tok' });
+    }
+  });
+
+  it('máy chủ từ chối thì báo lỗi kèm mã phản hồi', async () => {
+    const fake = async () => new Response('{"code":"SYS-05"}', { status: 403 });
+    await expect(signIn('http://127.0.0.1:4690', 'tok', fake)).rejects.toThrow(/403/);
   });
 });

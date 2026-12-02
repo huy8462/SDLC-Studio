@@ -35,7 +35,9 @@ export async function registerStatic(app: FastifyInstance, dir?: string): Promis
   await app.register(fastifyStatic, { root, index: ['index.html'], wildcard: true });
   app.setNotFoundHandler(async (request, reply) => {
     const path = request.url.split('?')[0] ?? '/';
-    if (request.method === 'GET' && !path.startsWith('/api/') && !/\.[a-z0-9]+$/i.test(path)) {
+    // Đuôi tệp bắt đầu bằng chữ cái; mã có dấu chấm và số như `UC-16.2` là đường dẫn của giao diện
+    // (L18 của test Windows Pha 3).
+    if (request.method === 'GET' && !path.startsWith('/api/') && !/\.[a-z][a-z0-9]*$/i.test(path)) {
       return reply.type('text/html; charset=utf-8').sendFile('index.html', root);
     }
     return reply.code(404).send(errorBody(appError('SYS-03', {}), 'vi'));

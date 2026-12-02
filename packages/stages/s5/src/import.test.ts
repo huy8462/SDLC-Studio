@@ -26,10 +26,23 @@ describe('nạp kế hoạch: hàm thuần (TSK-123)', () => {
       task({ code: 'TSK-002', status: 'not_applicable' }),
       task({ code: 'TSK-003', batch: 'P2', status: 'ready' }),
       task({ code: 'TSK-004', status: 'accepted', mergeCommit: 'abc1234' }),
+      // Đã nhận trên sản phẩm: giữ commit gộp và nhánh (L12 của test Windows Pha 3).
+      task({ code: 'TSK-005', status: 'accepted', mergeCommit: 'def5678', branch: 'tsk/TSK-005' }),
+      task({
+        code: 'TSK-006',
+        status: 'accepted',
+        mergeCommit: 'fed8765',
+        branch: 'tsk/TSK-006',
+        needsReview: true,
+        reviewCauses: ['CR-01: FR-A-01'],
+      }),
     ];
     const r = acceptBatch(tasks, 'P1', 'abc1234');
-    expect(r.map((t) => [t.code, t.status, t.mergeCommit, t.needsReview, t.reviewCauses])).toEqual([
-      ['TSK-001', 'accepted', 'abc1234', false, undefined],
+    expect(
+      r.map((t) => [t.code, t.status, t.mergeCommit, t.branch, t.needsReview, t.reviewCauses]),
+    ).toEqual([
+      ['TSK-001', 'accepted', 'abc1234', undefined, false, undefined],
+      ['TSK-006', 'accepted', 'fed8765', 'tsk/TSK-006', false, undefined],
     ]);
   });
 

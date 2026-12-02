@@ -37,7 +37,15 @@ export interface UiScriptOptions {
   readonly timeoutMs?: number;
   readonly signal?: AbortSignal;
   readonly env?: NodeJS.ProcessEnv;
+  /**
+   * Tiêu đề gửi kèm mọi yêu cầu của trình duyệt (`extraHTTPHeaders`), ví dụ cookie phiên của hệ thống
+   * được kiểm thử. Truyền qua biến môi trường `SDLC_SUT_HEADERS`, không ghi vào tệp cấu hình.
+   */
+  readonly headers?: Readonly<Record<string, string>>;
 }
+
+/** Biến môi trường mang tiêu đề xác thực cho kịch bản giao diện. */
+export const SUT_HEADERS_ENV = 'SDLC_SUT_HEADERS';
 
 export interface UiScriptRun {
   readonly outcome: 'pass' | 'fail' | 'not_run';
@@ -139,10 +147,22 @@ export async function runUiScript(options: UiScriptOptions): Promise<UiScriptRun
     reporter: [['json', { outputFile: reportFile }]],
     use: { baseURL: options.baseUrl, screenshot: 'on', trace: 'off', video: 'off' },
   };
-  await writeFile(config, `export default ${JSON.stringify(settings, null, 2)};\n`, 'utf8');
+  await writeFile(
+    config,
+    [
+      `const settings = ${JSON.stringify(settings, null, 2)};`,
+      `const headers = process.env.${SUT_HEADERS_ENV};`,
+      'if (headers) settings.use.extraHTTPHeaders = JSON.parse(headers);',
+      'export default settings;',
+      '',
+    ].join('\n'),
+    'utf8',
+  );
+  const headers = Object.keys(options.headers ?? {}).length > 0 ? options.headers : undefined;
   const env = {
     ...toolEnv(options.env ?? process.env, [path.join(options.root, 'node_modules', '.bin')]),
     BASE_URL: options.baseUrl,
+    ...(headers ? { [SUT_HEADERS_ENV]: JSON.stringify(headers) } : {}),
   };
   const sub = execa(process.execPath, [cli, 'test', '--config', config], {
     cwd: options.root,
