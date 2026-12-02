@@ -5,6 +5,16 @@ model: claude-opus-5-5
 connectionMode: subscription
 startedBy: huy
 startedAt: 2026-12-02T03:29:36Z
-outcome: running
+outcome: error
 target: TEST-KH@en
-units: []
+units:
+- name: bang-ghi-nhan-thay-doi
+  status: committed
+  commit: d60751eb471a5facba08b29902f51c773663863f
+  files:
+  - docs/TEST/ke-hoach-kiem-thu.en.md
+endedAt: 2026-12-02T03:31:55Z
+inputTokens: 200684
+outputTokens: 8577
+costNote: subscription
+errorCode: ERR-PRJ-05
