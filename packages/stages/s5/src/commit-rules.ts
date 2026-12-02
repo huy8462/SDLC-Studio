@@ -4,7 +4,7 @@
  * - Dòng đầu `<TSK>: <tóm tắt>`.
  * - Đoạn cuối của thông điệp (khối trailer) có dòng `Refs: <FR hoặc DEF>[, <BR>...]`, với ít nhất một
  *   FR hoặc DEF của TSK. Dòng `Refs` không buộc là dòng cuối cùng: Claude Code và git thêm trailer khác
- *   (`Co-Authored-By`) sau nó.
+ *   (`Co-Authored-By`) sau nó, cùng đoạn hoặc ở đoạn riêng.
  * - Commit không chạm `docs/` và `.sdlc/` (BR-S5-05: tài liệu và hồ sơ chỉ đổi qua lõi). Chỉ tệp còn khác
  *   nhánh chính ở đầu nhánh TSK mới bị báo: tác tử sửa được bằng một commit trả tệp về như cũ, không cần
  *   viết lại lịch sử (tác tử không được đổi lịch sử).
@@ -46,11 +46,16 @@ export const isTestFile = (path: string): boolean => TEST_FILE.test(path);
 /** Mã trong dòng `Refs:` của đoạn cuối thông điệp; không có dòng thì `undefined`. */
 export function refsOf(message: string): string[] | undefined {
   const paragraphs = message.trim().split(/\n\s*\n/);
-  const last = paragraphs.length > 1 ? (paragraphs.at(-1) ?? '') : '';
-  const line = last
-    .split('\n')
-    .map((l) => l.trim())
-    .find((l) => /^Refs:/i.test(l));
+  // Khối trailer: các đoạn cuối chỉ gồm dòng "Khóa: giá trị" (không tính đoạn đầu là dòng tiêu đề).
+  // Claude Code tách `Co-Authored-By` thành một đoạn riêng sau `Refs` (test Windows Pha 3), nên xét
+  // mọi đoạn trailer liền nhau ở cuối, không chỉ đoạn cuối cùng.
+  const trailer: string[] = [];
+  for (let i = paragraphs.length - 1; i >= 1; i -= 1) {
+    const lines = (paragraphs[i] ?? '').split('\n').map((l) => l.trim());
+    if (!lines.every((l) => /^[A-Za-z][A-Za-z0-9-]*:\s?\S/.test(l))) break;
+    trailer.unshift(...lines);
+  }
+  const line = trailer.find((l) => /^Refs:/i.test(l));
   if (line === undefined) return undefined;
   return line.slice(5).match(CODE) ?? [];
 }
