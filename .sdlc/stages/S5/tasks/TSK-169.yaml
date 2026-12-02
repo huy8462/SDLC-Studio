@@ -1,0 +1,49 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-169
+batch: P4
+description: 'Giai đoạn 8: mô hình dữ liệu, loại tài liệu OPS, UG, release notes, mã OPS và UG, hai nhóm ký của cổng 8. DDD-08 mục 2.1, 2.2, 3, 4; BR-COR-26 (đủ hồ sơ hai nhóm trên cùng lần nộp)'
+layer: database
+milestone: 'M4.5. Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng'
+cmp: CMP-28
+frCodes:
+- FR-S8-02
+- FR-S8-15
+- FR-S8-17
+defCodes: []
+designRefs:
+- Alert
+- TrialRun
+- ErrorHelp
+- ReleaseNotes
+- UpdateItem
+- CaptureStepFailure
+dependsOn:
+- TSK-166
+steps:
+- order: 1
+  action: Kiểu, lược đồ, kho đọc ghi của 6 thực thể; loại mã OPS, UG
+  files:
+  - packages/stages/s8/src/model.ts
+  - packages/stages/s8/src/model.test.ts
+  - packages/stages/s8/src/store.ts
+  - packages/stages/s8/src/store.test.ts
+  - packages/stages/s8/src/index.ts
+  - packages/core/docstore/code-kinds.ts
+  brCodes: []
+  verify: 'Test: mục OPS có mã OPS-01 vào chỉ mục'
+- order: 2
+  action: Template của gói miền; nhóm ký theo loại tài liệu trên SCR-11
+  files:
+  - packs/default/templates/OPS/ops@1.vi.md
+  - packs/default/templates/OPS/release-notes@1.vi.md
+  - packs/default/templates/UG/ug@1.vi.md
+  - packages/core/gate/sign.ts
+  - packages/core/gate/sign.test.ts
+  - packages/web/src/screens/GateSign.tsx
+  brCodes:
+  - BR-COR-26
+  verify: 'Test: một vai trò ký thì cổng 8 vẫn Chờ ký; đủ hai vai trò thì Đã ký'
+doneCriteria: 6 thực thể đúng lược đồ DDD-08; loại mã OPS, UG và bảng `UGERR` vào chỉ mục truy vết; template `ops@1` (8 mục cố định), `ug@1`, `release-notes@1` (4 phần) hai ngôn ngữ; `documentTypes[].signRole` để SCR-11 chỉ hiện cho người ký tài liệu của nhóm mình; cổng 8 Đã ký khi đủ hai vai trò trên cùng lần nộp. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

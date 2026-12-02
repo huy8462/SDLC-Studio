@@ -205,7 +205,7 @@ const walk = (dir: string): string[] =>
     return statSync(root + p).isDirectory() ? walk(p) : [p];
   });
 
-describe('bảng phủ của kế hoạch P0 đến P3 của SDLC-Studio', () => {
+describe('bảng phủ của kế hoạch P0 đến P4 của SDLC-Studio', () => {
   it('cùng số mục, cùng tỷ lệ phủ như `python3 tools/plan/gen.py --check`', async () => {
     const t = await createTempRepo();
     try {
@@ -233,7 +233,13 @@ describe('bảng phủ của kế hoạch P0 đến P3 của SDLC-Studio', () =>
           return [plan.batch, `${c.total} ${c.coveragePercent}`];
         }),
       );
-      expect(result).toEqual({ P0: '63 100', P1: '133 100', P2: '64 100', P3: '66 100' });
+      expect(result).toEqual({
+        P0: '63 100',
+        P1: '133 100',
+        P2: '64 100',
+        P3: '66 100',
+        P4: '74 100',
+      });
       expect(sizeWarnings(all)).toEqual([]);
     } finally {
       t.dispose();

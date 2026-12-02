@@ -1,0 +1,46 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-159
+batch: P4
+description: 'Giai đoạn 7: mô hình dữ liệu (kết quả đo, văn bản cho phép, lần quét, phát hiện, checklist, rollback, gói bằng chứng, REL). DDD-07 mục 2.1 (hồ sơ ở `.sdlc/stages/S7/`), 3.2, 4'
+layer: database
+milestone: 'M4.3. Giai đoạn 7: hạ tầng, CI/CD, hiệu năng; mức rủi ro'
+cmp: CMP-27
+frCodes:
+- FR-S7-13
+- FR-S7-18
+defCodes: []
+designRefs:
+- PerfResult
+- PentestPermit
+- ScanRun
+- SecurityFinding
+- ChecklistItem
+- RollbackDrill
+- EvidencePack
+- EvidenceComponent
+- Release
+dependsOn:
+- TSK-144
+steps:
+- order: 1
+  action: Kiểu, lược đồ và máy trạng thái của 9 thực thể
+  files:
+  - packages/stages/s7/src/model.ts
+  - packages/stages/s7/src/model.test.ts
+  - packages/stages/s7/src/states.ts
+  - packages/stages/s7/src/states.test.ts
+  brCodes:
+  - BR-S7-24
+  verify: 'Test: REL chuyển `planned` sang `deployed` chỉ qua `recordDeployment`'
+- order: 2
+  action: '`readS7Data` tại một commit, ghi theo đơn vị commit của lõi'
+  files:
+  - packages/stages/s7/src/store.ts
+  - packages/stages/s7/src/store.test.ts
+  - packages/stages/s7/src/index.ts
+  brCodes: []
+  verify: Đọc ghi khứ hồi giữ nguyên nội dung
+doneCriteria: Đọc, ghi 9 thực thể đúng lược đồ DDD-07 với thứ tự khóa cố định; chuyển trạng thái theo mục 4 của DDD-07; tệp sai lược đồ báo ERR-TRC-01 kèm tên tệp; văn bản cho phép và lần quét không sửa, không xóa được. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

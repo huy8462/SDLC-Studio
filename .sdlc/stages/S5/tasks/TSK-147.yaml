@@ -1,0 +1,36 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-147
+batch: P4
+description: Bộ dựng dữ liệu mẫu DA-MAU cho môi trường SIT và UAT. Điều kiện trước của bộ TC (người dùng A, B, C; dự án DA-MAU ở từng giai đoạn) và kịch bản UAT; dữ liệu giả theo FR-S6-05
+layer: other
+milestone: M4.1. Tồn đọng Pha 3 và chuẩn bị cổng 6
+cmp: CMP-26
+frCodes:
+- FR-S6-05
+- FR-S6-08
+- FR-S6-20
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-144
+steps:
+- order: 1
+  action: Đọc điều kiện trước của 650 TC và 56 UC, gom thành các trạng thái chuẩn (S0 chưa có dự án; S1 đến S6 dự án ở giai đoạn n với cổng 1 đến n-1 Đã ký); ghi bảng ánh xạ TC, UC sang trạng thái
+  files:
+  - tools/dev/sit-seed-states.yaml
+  - tools/dev/sit-seed.md
+  brCodes: []
+  verify: Mỗi TC Bắt buộc và mỗi UC trong phạm vi UAT có trạng thái chuẩn
+- order: 2
+  action: 'Tập lệnh dựng: tạo người dùng, dự án, nạp tài liệu mẫu (`packages/web/e2e/sample`, bộ mẫu DA-MAU), nộp và ký cổng bằng các vai trò; lưu cookie của từng người dùng vào kho bí mật của môi trường cho kịch bản SIT'
+  files:
+  - tools/dev/sit-seed.mjs
+  - tools/dev/sit-seed.test.mjs
+  - packages/web/e2e/sample/da-mau/README.md
+  brCodes:
+  - BR-S6-03
+  verify: 'Chạy trên máy đám mây: dựng S6 xong, `GET /projects/DA-MAU` trả giai đoạn 6 mở, cổng 1 đến 5 Đã ký'
+doneCriteria: '`node tools/dev/sit-seed.mjs --env sit-studio --stage <1..6>` dựng trên hệ thống được kiểm thử: ba người dùng với vai trò như bộ TC, dự án DA-MAU có tài liệu và cổng đã ký tới giai đoạn yêu cầu, bằng thao tác qua API của chính hệ thống (không ghi thẳng tệp); chạy lại được (xóa thư mục dữ liệu tạm rồi dựng lại) trong dưới 5 phút; không gọi Claude (nội dung tài liệu lấy từ bộ mẫu trong repo). Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: new
+returnCount: 0

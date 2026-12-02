@@ -1,0 +1,32 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-176
+batch: P4
+description: Test giao diện đầu cuối của giai đoạn 7, 8; chụp ảnh và axe cho 16 SCR mới
+layer: other
+milestone: M4.6. Đóng Pha 4
+cmp: CMP-16
+frCodes:
+- FR-S7-21
+- FR-S8-17
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-162
+- TSK-168
+- TSK-175
+- TSK-167
+- TSK-174
+steps:
+- order: 1
+  action: '`s7.spec.ts`, `s8.spec.ts`, cập nhật `a11y.spec.ts`; chụp lại ảnh SCR'
+  files:
+  - packages/web/e2e/s7.spec.ts
+  - packages/web/e2e/s8.spec.ts
+  - packages/web/e2e/a11y.spec.ts
+  - packages/web/e2e/fixtures.ts
+  brCodes: []
+  verify: e2e đạt 3 lần liên tiếp trên máy đám mây
+doneCriteria: e2e đi hết giai đoạn 8 rồi 7 trên dự án thử với công cụ giả (k6, ZAP), cổng 8 rồi cổng 7 ký; ảnh chụp và axe của SCR-65 đến SCR-80 ở `.sdlc/stages/S4`; CI xanh. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

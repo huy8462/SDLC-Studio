@@ -1,0 +1,43 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-161
+batch: P4
+description: Đo hiệu năng theo NFR qua công cụ tải (API-11), kết quả theo bản build, tạo DEF từ NFR không đạt. DDD-07 mục 5.2, 9 (k6 qua `tools.runLoad`, thời gian chờ bằng thời gian chạy cộng 10 phút); BR-S7-23 so trên số thập phân
+layer: integration
+milestone: 'M4.3. Giai đoạn 7: hạ tầng, CI/CD, hiệu năng; mức rủi ro'
+cmp: CMP-27
+frCodes:
+- FR-S7-04
+- FR-S7-05
+- FR-S7-17
+- FR-S7-18
+defCodes: []
+designRefs:
+- runPerfTest
+- listPerfResults
+- API-11
+dependsOn:
+- TSK-159
+steps:
+- order: 1
+  action: '`tools.runLoad` trong CMP-18: chạy công cụ tải theo `tools.yaml` (mặc định k6) với kịch bản, `BASE_URL`, số người dùng ảo, thời gian; đọc tệp tóm tắt; công cụ giả cho test'
+  files:
+  - packages/core/tools/load.ts
+  - packages/core/tools/load.test.ts
+  - packages/core/tools/__fixtures__/k6-summary.json
+  - packages/core/tools/index.ts
+  brCodes:
+  - BR-S7-23
+  verify: 'Test: tóm tắt có `p(95)=1800` ms, ngưỡng 2000 ms thì đạt; 2001 ms thì không đạt'
+- order: 2
+  action: '`runPerfTest` chạy nền có runId, `listPerfResults` lọc theo bản build; DEF từ NFR không đạt'
+  files:
+  - packages/stages/s7/src/perf.ts
+  - packages/stages/s7/src/perf.test.ts
+  - packages/stages/s7/src/routes.ts
+  - packages/stages/s6/src/defects.ts
+  brCodes: []
+  verify: Test hợp đồng đạt; môi trường production bị từ chối trước khi chạy công cụ
+doneCriteria: '`runPerfTest` từ chối môi trường production với ERR-S7-06 trước khi gọi công cụ; mỗi kịch bản ghi đúng một mã NFR; `PerfResult` ghi bản build, môi trường, cỡ máy, giá trị đo, đạt theo BR-S7-23; kết quả thô ở `.sdlc/stages/S7/perf/raw/`; từ NFR không đạt tạo được DEF `source = performance`. Ví dụ của SRS: P95 1,8 giây, ngưỡng nhỏ hơn hoặc bằng 2 giây là đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: new
+returnCount: 0

@@ -1,0 +1,34 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-157
+batch: P4
+description: Lập biên bản nghiệm thu, nộp và ký cổng 6 của SDLC-STUDIO
+layer: other
+milestone: M4.2. SIT đầy đủ, UAT và ký cổng 6
+cmp: CMP-26
+frCodes:
+- FR-GAT-13
+- FR-S6-15
+- FR-S6-21
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-156
+steps:
+- order: 1
+  action: Lập biên bản trên SCR-64, ghi mục 5 kết luận do chủ sản phẩm quyết; `sdlc collect 6`, nộp cổng 6, xử lý điểm gắn cờ của review
+  files:
+  - tools/dev/p4-gate6.md
+  brCodes:
+  - BR-COR-26
+  verify: Cổng 6 ở Chờ ký, CHK Chặn 0 vi phạm
+- order: 2
+  action: Chủ sản phẩm ký; kiểm tra BR-COR-25 mở giai đoạn 7 và 8; đẩy hồ sơ ký vào nhánh của đợt
+  files:
+  - tools/dev/p4-gate6.md
+  brCodes:
+  - BR-COR-25
+  verify: '`sdlc gate status`: cổng 6 Đã ký; giai đoạn 7, 8 Đang soạn'
+doneCriteria: Biên bản nghiệm thu ghi bản build cuối, đủ 5 mục, mục giới hạn nêu phạm vi UAT đã chọn và DEF Hoãn; xuất DOCX hai ngôn ngữ; cổng 6 qua mọi CHK Chặn, review, chủ sản phẩm ký các vai trò của cổng 6; giai đoạn 7 và 8 của dự án mẫu mở. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

@@ -1,0 +1,43 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-172
+batch: P4
+description: 'Chụp ảnh hướng dẫn từ bản build qua API-07: kiểm môi trường và phiên bản, đánh dấu vùng, bước lỗi. DDD-08 mục 5.4, 9; BR-S8-23, BR-S8-26; `sharp` thêm vào phụ thuộc (kiểm giấy phép Apache-2.0 tương thích)'
+layer: integration
+milestone: 'M4.5. Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng'
+cmp: CMP-28
+frCodes:
+- FR-S8-08
+- FR-S8-09
+- FR-S8-13
+defCodes: []
+designRefs:
+- captureGuideScreens
+- listGuideScreenshots
+dependsOn:
+- TSK-171
+- TSK-166
+steps:
+- order: 1
+  action: Kiểm môi trường và phiên bản (`GET <address>/api/v1/session`), chạy kịch bản chụp qua `browser.run` với `accountRef` theo vai trò
+  files:
+  - packages/stages/s8/src/capture.ts
+  - packages/stages/s8/src/capture.test.ts
+  - packages/core/browser/run.ts
+  brCodes:
+  - BR-S8-23
+  - BR-S8-26
+  verify: 'Test: môi trường production bị từ chối trước khi mở trình duyệt'
+- order: 2
+  action: Đánh dấu vùng bằng `sharp`, ghi ảnh, chỉ mục, bước lỗi; điểm cuối chụp (chạy nền có runId) và liệt kê ảnh
+  files:
+  - packages/stages/s8/src/highlight.ts
+  - packages/stages/s8/src/highlight.test.ts
+  - packages/stages/s8/src/routes.ts
+  - packages/stages/s8/package.json
+  - THIRD-PARTY.md
+  brCodes: []
+  verify: 'Test: ảnh có khung tại tọa độ hộp; bước lỗi ghi ERR-S8-05'
+doneCriteria: 'Môi trường production hoặc không dùng dữ liệu mẫu bị từ chối ERR-S8-03, không có tham số bỏ qua; phiên bản đang chạy khác bản build của REL thì ERR-S8-04; mỗi bước `capture: true` cho một ảnh 1440 x 900 mỗi ngôn ngữ giao diện, khung và số bước vẽ lên bản sao; bước quá 30 giây gọi lại 1 lần rồi ghi `CaptureStepFailure` (ERR-S8-05) và bỏ các bước còn lại của mục; một commit cho ảnh, chỉ mục và bước lỗi. Ví dụ của SRS: 2 ngôn ngữ, UG-03 có 4 bước có ảnh thì cần 8 ảnh. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: new
+returnCount: 0

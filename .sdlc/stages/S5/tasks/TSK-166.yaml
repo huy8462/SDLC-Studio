@@ -1,0 +1,40 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-166
+batch: P4
+description: 'Bản phát hành REL: tạo, liệt kê, ghi kết quả triển khai; REL là một tầng của truy vết. DDD-07 mục 2.1 (bộ nạp REL cho chỉ mục), 5.6; BR-S7-24'
+layer: backend
+milestone: 'M4.4. Giai đoạn 7: bảo mật, go-live, bản phát hành, cổng 7'
+cmp: CMP-27
+frCodes:
+- FR-S7-13
+- FR-S7-19
+defCodes: []
+designRefs:
+- listReleases
+- createRelease
+- recordDeployment
+dependsOn:
+- TSK-159
+steps:
+- order: 1
+  action: Bộ nạp `releases/REL-*.yaml` vào chỉ mục truy vết; tạo và liệt kê REL
+  files:
+  - packages/stages/s7/src/releases.ts
+  - packages/stages/s7/src/releases.test.ts
+  - packages/core/trace/loaders.ts
+  - packages/core/trace/loaders.test.ts
+  brCodes:
+  - BR-S7-24
+  verify: 'Test: REL mới nhận đúng FR của TSK Đã nhận sau REL trước; SCR-12 lọc được tầng REL'
+- order: 2
+  action: '`recordDeployment` và điểm cuối của nhóm REL'
+  files:
+  - packages/stages/s7/src/routes.ts
+  - packages/stages/s7/src/routes.test.ts
+  brCodes:
+  - BR-S7-24
+  verify: 'Test: cổng 7 chưa ký thì ERR-S7-08; `rolledBack` đúng thì REL ở `rolled_back`'
+doneCriteria: '`createRelease` cấp `REL-<phiên bản>` duy nhất, FR mặc định là FR có TSK Đã nhận kể từ REL trước, DEF mặc định là DEF Đã đóng kể từ REL trước; ma trận truy vết hiện tầng REL nối lên FR, DEF; `recordDeployment` đòi vai trò Vận hành và cổng 7 Đã ký (ERR-S7-08), không tự triển khai. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: new
+returnCount: 0

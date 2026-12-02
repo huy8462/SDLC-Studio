@@ -1,0 +1,39 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-158
+batch: P4
+description: 'Mức rủi ro của dự án quyết định cổng bắt buộc và vai trò ký (FR-PRJ-10, Open item 22). SRS-00 FR-PRJ-10, SCR-05; Open item 22 (bảng mức rủi ro sang cổng): đề xuất Cao là 8 cổng đủ vai trò như hiện tại, Trung bình bỏ cổng 4 khi dự án không có giao diện và gộp vai trò ký cổng 7, Thấp chỉ bắt buộc cổng 2, 5, 6; chủ sản phẩm duyệt bảng này trong CR gộp'
+layer: backend
+milestone: 'M4.3. Giai đoạn 7: hạ tầng, CI/CD, hiệu năng; mức rủi ro'
+cmp: CMP-05
+frCodes:
+- FR-PRJ-10
+defCodes: []
+designRefs: []
+dependsOn: []
+steps:
+- order: 1
+  action: Bảng mức rủi ro sang cấu hình cổng trong gói miền; lõi tính cổng bắt buộc theo mức
+  files:
+  - packages/core/project/model.ts
+  - packages/core/project/update.ts
+  - packages/core/project/update.test.ts
+  - packages/core/gate/state.ts
+  - packages/core/gate/state.test.ts
+  - packs/default/pack.yaml
+  brCodes:
+  - BR-COR-01
+  verify: 'Test: dự án mức Thấp mở giai đoạn 3 khi cổng 2 Đã ký và cổng 3 không bắt buộc'
+- order: 2
+  action: Điểm cuối nhận trường `riskLevel`; SCR-03, SCR-05 có ô chọn mức và bảng xem trước cổng bắt buộc
+  files:
+  - packages/server/src/routes/projects.ts
+  - packages/server/src/routes/projects.test.ts
+  - packages/web/src/screens/ProjectCreate.tsx
+  - packages/web/src/screens/ProjectSettings.tsx
+  - packages/web/src/screens/ProjectSettings.test.tsx
+  brCodes: []
+  verify: Test hợp đồng và giao diện đạt
+doneCriteria: '`createProject`, `updateProject`, `saveGateConfig` nhận mức rủi ro; đổi mức áp cấu hình cổng mặc định của mức đó, cổng đã Đã ký không bị ảnh hưởng; cổng không bắt buộc hiện ''Không bắt buộc'' và điều kiện mở giai đoạn coi như đạt; SCR-03, SCR-05 có ô chọn mức. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: new
+returnCount: 0

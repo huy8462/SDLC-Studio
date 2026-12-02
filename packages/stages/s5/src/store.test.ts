@@ -36,7 +36,7 @@ describe('kho dữ liệu giai đoạn 5 (TSK-119)', () => {
     const data = s5DataFrom(texts);
     if (!data.ok) throw new Error(JSON.stringify(data.error));
     expect(data.value.tasks.size).toBe(dirFiles('.sdlc/stages/S5/tasks').length);
-    expect([...data.value.plans.keys()]).toEqual(['P0', 'P1', 'P2', 'P3']);
+    expect([...data.value.plans.keys()]).toEqual(['P0', 'P1', 'P2', 'P3', 'P4']);
     expect([...data.value.tasks.keys()][0]).toBe('TSK-001');
     for (const [code, t] of data.value.tasks) {
       const original = value(texts.get(`.sdlc/stages/S5/tasks/${code}.yaml`) ?? '');

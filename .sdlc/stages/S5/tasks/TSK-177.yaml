@@ -1,0 +1,36 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-177
+batch: P4
+description: 'Đóng Pha 4: dự án mẫu qua giai đoạn 7, 8, ký cổng 8 rồi cổng 7, REL-0.1.0, CR gộp, gói duyệt và test Windows. Theo quy tắc làm trọn pha: một CR gộp (CR số 16), báo cáo ngắn mỗi mốc, một gói duyệt và một buổi test Windows cuối pha; chỉ đẩy GitHub sau khi chủ sản phẩm duyệt'
+layer: other
+milestone: M4.6. Đóng Pha 4
+cmp: CMP-27
+frCodes:
+- FR-S7-19
+- FR-S7-21
+- FR-S8-17
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-176
+- TSK-157
+steps:
+- order: 1
+  action: Chạy giai đoạn 7, 8 của SDLC-STUDIO trên máy đám mây với công cụ giả để tìm lỗi trước; soạn CR gộp và biên bản; nạp kế hoạch P4 Đã nhận bằng `sdlc plan import --accept P4=#<PR>` sau khi gộp
+  files:
+  - tools/dev/p4-acceptance.md
+  - tools/dev/p4-close.mjs
+  brCodes:
+  - BR-COR-25
+  - BR-COR-26
+  verify: Cổng 8 và 7 qua CHK Chặn trên máy đám mây (trừ CHK cần công cụ thật)
+- order: 2
+  action: 'Buổi test Windows: cài k6, ZAP, chạy thật, ký cổng 8 rồi 7, ghi triển khai; gói duyệt cho chủ sản phẩm'
+  files:
+  - tools/dev/p4-windows-ketqua.md
+  brCodes: []
+  verify: Cổng 7, 8 Đã ký trên bản sao Windows; REL-0.1.0 ở `deployed`
+doneCriteria: 'Trên máy Windows: môi trường SIT và production khai báo; k6 đo mọi NFR hiệu năng; văn bản cho phép do chủ sản phẩm lập cho 127.0.0.1 và quét ZAP bản cài SIT; diễn tập rollback đạt; REL-0.1.0 có release notes, tài liệu vận hành, hướng dẫn sử dụng có ảnh hai ngôn ngữ; cổng 8 ký đủ hai nhóm rồi cổng 7 ký; chủ sản phẩm ghi kết quả triển khai; ít nhất một TSK hoặc bản sửa DEF giao qua sản phẩm; CR số 16, biên bản `tools/dev/p4-acceptance.md`, báo cáo `tools/dev/p4-windows-ketqua.md`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: new
+returnCount: 0

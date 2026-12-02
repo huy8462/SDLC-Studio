@@ -1,0 +1,54 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-168
+batch: P4
+description: SCR-68 văn bản cho phép, SCR-69 phát hiện bảo mật, SCR-70 checklist, SCR-71 rollback, SCR-72 gói bằng chứng, SCR-73 bản phát hành. Prototype giai đoạn 4; nút quét chỉ hiện cho vai trò An toàn thông tin
+layer: frontend
+milestone: 'M4.4. Giai đoạn 7: bảo mật, go-live, bản phát hành, cổng 7'
+cmp: CMP-27
+frCodes:
+- FR-S7-06
+- FR-S7-08
+- FR-S7-10
+- FR-S7-11
+- FR-S7-12
+- FR-S7-13
+- FR-S7-19
+defCodes: []
+designRefs:
+- SCR-68
+- SCR-69
+- SCR-70
+- SCR-71
+- SCR-72
+- SCR-73
+dependsOn:
+- TSK-163
+- TSK-164
+- TSK-165
+- TSK-166
+steps:
+- order: 1
+  action: SCR-68, SCR-69 (văn bản, lần quét, phát hiện, nhập báo cáo)
+  files:
+  - packages/web/src/screens/s7/Permits.tsx
+  - packages/web/src/screens/s7/Findings.tsx
+  - packages/web/src/screens/s7/s7b.test.tsx
+  brCodes: []
+  verify: Test giao diện đạt
+- order: 2
+  action: SCR-70 đến SCR-73 và đường dẫn
+  files:
+  - packages/web/src/screens/s7/Checklist.tsx
+  - packages/web/src/screens/s7/Rollback.tsx
+  - packages/web/src/screens/s7/EvidencePack.tsx
+  - packages/web/src/screens/s7/Releases.tsx
+  - packages/web/src/screens/s7/s7c.test.tsx
+  - packages/web/src/routes.tsx
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  brCodes: []
+  verify: Test giao diện đạt; axe 0 vi phạm trên 6 màn hình
+doneCriteria: Sáu màn hình theo prototype, chuỗi hai ngôn ngữ, axe 0 vi phạm; SCR-69 hiện lý do từ chối của từng lần quét; SCR-72 hiện 9 thành phần với dấu có hoặc thiếu; SCR-73 ghi kết quả triển khai. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

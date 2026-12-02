@@ -1,0 +1,31 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-145
+batch: P4
+description: SCR-65 phần môi trường; SCR-60, SCR-62 chọn môi trường từ danh sách. Prototype giai đoạn 4; CR số 15 điểm 94 (Pha 3 dùng ô nhập có gợi ý)
+layer: frontend
+milestone: M4.1. Tồn đọng Pha 3 và chuẩn bị cổng 6
+cmp: CMP-27
+frCodes:
+- FR-S7-01
+defCodes: []
+designRefs:
+- SCR-65
+dependsOn:
+- TSK-144
+steps:
+- order: 1
+  action: SCR-65 phần môi trường theo prototype; SCR-60, SCR-62 đổi ô Môi trường sang danh sách chọn; `tools/dev/sit-env.mjs` gọi `saveEnvironments` khi máy chủ của dự án đang chạy
+  files:
+  - packages/web/src/screens/s7/Environments.tsx
+  - packages/web/src/screens/s7/s7.test.tsx
+  - packages/web/src/screens/s6/TestRun.tsx
+  - packages/web/src/routes.tsx
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  - tools/dev/sit-env.mjs
+  brCodes: []
+  verify: Test giao diện đạt; axe 0 vi phạm trên SCR-65
+doneCriteria: SCR-65 thêm, sửa, xem môi trường theo prototype (phần mô tả hạ tầng làm ở TSK-162); SCR-60, SCR-62 chọn môi trường từ danh sách; `sit-env.mjs` ghi môi trường qua `saveEnvironments` khi máy chủ của dự án đang chạy; axe 0 vi phạm. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0

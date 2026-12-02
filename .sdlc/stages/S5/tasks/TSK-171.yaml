@@ -1,0 +1,43 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-171
+batch: P4
+description: 'Hướng dẫn sử dụng: tác tử compose-ug theo vai trò, độ phủ SCR và ERR, xuất HTML, DOCX có ảnh. DDD-08 mục 5.3, 5.7; BR-S8-24 (khi SRS chưa có cột đánh dấu, mọi SCR coi là dành cho người dùng cuối)'
+layer: backend
+milestone: 'M4.5. Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng'
+cmp: CMP-28
+frCodes:
+- FR-S8-05
+- FR-S8-06
+- FR-S8-07
+- FR-S8-12
+- FR-S8-16
+defCodes: []
+designRefs:
+- getUgCoverage
+dependsOn:
+- TSK-169
+steps:
+- order: 1
+  action: Tác tử `compose-ug`, skill `user-guide`, `getUgCoverage`
+  files:
+  - packages/stages/s8/src/ug.ts
+  - packages/stages/s8/src/ug.test.ts
+  - packages/stages/s8/skills/user-guide/SKILL.md
+  - packages/stages/s8/src/routes.ts
+  brCodes:
+  - BR-S8-24
+  verify: 'Test: SRS có 3 SCR, UG dẫn 2 SCR thì `missingScreens` có 1'
+- order: 2
+  action: Xuất bản hướng dẫn có ảnh (HTML nội tuyến, DOCX theo chiều rộng vùng in)
+  files:
+  - packages/core/publish/html.ts
+  - packages/core/publish/docx.ts
+  - packages/core/publish/images.test.ts
+  - packs/default/templates/UG/template.docx.json
+  - packs/default/templates/UG/template.html.hbs
+  brCodes: []
+  verify: 'Test: bản xuất en dùng ảnh thư mục `en`'
+doneCriteria: Tác tử `compose-ug` soạn một tệp hướng dẫn cho mỗi vai trò, mục UG theo UC có SCR, FR, bước đánh số và bảng `UGERR`; `getUgCoverage` trả SCR chưa có mục UG, ERR thiếu dòng hoặc có hai dòng, mục UG thiếu SCR, FR, UC; xuất HTML một tệp nhúng ảnh và DOCX nhúng PNG theo ngôn ngữ của bản xuất. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: new
+returnCount: 0
