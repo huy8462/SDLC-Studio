@@ -1,0 +1,20 @@
+kind: s6-exec
+commit: 4f24d1c27f14cd3b86f920bf7b456d9ad923bf0e
+at: 2026-12-02T04:12:24Z
+result:
+  runs: []
+  defects: []
+  uat: []
+  crs: []
+  signers:
+  - userId: huy
+    signRoles:
+    - Chủ sản phẩm
+    - Đơn vị nghiệp vụ
+    - Trưởng nhóm BA
+    - Kiến trúc sư trưởng
+    - Trưởng thiết kế
+    - Trưởng nhóm kỹ thuật
+    - Trưởng nhóm kiểm thử
+    - Vận hành
+    - An toàn thông tin
