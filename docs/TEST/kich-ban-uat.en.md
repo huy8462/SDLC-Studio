@@ -13,6 +13,7 @@ sourceHashes:
   "2": d9f197e3fb2234290c7c316e87d869540b97e56ed2b518cbe7ff29ebe1ae132e
   "3": ccdbc1f627df3a4c5aba0192e581474bda98e2860be08898e3d2527e6dee4384
   "4": a3f822036dee5fee84bc650387778c1a946a5af447fd945bf32663ac60964f91
+  "5": 9a4acfa746918f40a43683aed17362168b9fca2de7765d34bc2edab05468685d
 ---
 # SDLC Studio UAT scripts, Phase 3
 
@@ -144,3 +145,29 @@ Performed by: a person holding the Business unit role, on the build that passed 
 | 1 | Run the gate 1 command on a sample project that passes the machine check | Results of the Blocking and Statistics checks are shown, exit code 0, review does not run | FR-GAT-15 |
 | 2 | Run the gate 1 command when an objective lacks a metric | Exit code 1; the violation names the objective code | FR-GAT-15 |
 | 3 | View the gate report | Sees the first-pass gate rate by gate and for the whole project | FR-GAT-17 |
+
+## 5. Core: publishing and bilingual documents
+
+### UC-5.1 Publish a document
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Export the signed BRD to DOCX and HTML in both languages | There are 4 files; the first page shows the version, state, language, source version code | FR-PUB-01, FR-PUB-03 |
+| 2 | Export an unsigned SRS | Every page carries the "Draft" label | FR-PUB-04 |
+| 3 | Export the functional requirement table to a spreadsheet | The spreadsheet file contains all rows | FR-PUB-02 |
+| 4 | Manually edit an exported file and then export again | There is no function to import a manually edited file; the re-exported file is generated from the source | FR-PUB-05 |
+
+### UC-5.2 Translate and synchronize translations
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Choose Vietnamese as the source and run translation | An English version marked as a translation exists; codes, figures, proper names are kept unchanged; terms follow the glossary | FR-PUB-06, FR-PUB-10 |
+| 2 | Edit a section in the source | The corresponding section of the translation carries the "outdated" mark | FR-PUB-07 |
+| 3 | Confirm that the section needs no change | The "outdated" mark is removed | FR-PUB-07 |
+
+### UC-5.3 Choose the domain pack and interface language
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | View the project's domain pack | Sees the templates, glossary, list of ambiguous words, additional checks of the banking pack | FR-PUB-08 |
+| 2 | Switch the interface to English, log out and log in again | The interface is still in English | FR-PUB-09 |
