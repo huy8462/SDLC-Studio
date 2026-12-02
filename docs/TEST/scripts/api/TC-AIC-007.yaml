@@ -1,0 +1,20 @@
+tc: TC-AIC-007
+steps:
+  # Bước 2: bấm chạy tác tử soạn giai đoạn 1 của DA-MOI (chưa cấu hình kết nối Claude)
+  - method: POST
+    path: /api/v1/projects/DA-MOI/runs
+    headers: {Accept: application/json, Content-Type: application/json}
+    body: {stage: 1, agentType: compose}
+    expect:
+      status: 422
+      body:
+        - {path: $.code, equals: ERR-AIC-01}
+        - {path: $.message, contains: Chưa cấu hình kết nối Claude}
+  # Kết quả mong đợi: không có lần chạy mới
+  - method: GET
+    path: /api/v1/projects/DA-MOI/runs?stage=1
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: '$[0]', exists: false}

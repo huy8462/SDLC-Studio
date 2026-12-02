@@ -1,0 +1,20 @@
+tc: TC-AIC-008
+steps:
+  # Bước 1: bấm chạy tác tử soạn giai đoạn 1 khi mô hình cấu hình là claude-opus-5-5 (ngoài danh sách)
+  - method: POST
+    path: /api/v1/projects/DA-MAU/runs
+    headers: {Accept: application/json, Content-Type: application/json}
+    body: {stage: 1, agentType: compose}
+    expect:
+      status: 422
+      body:
+        - {path: $.code, equals: ERR-AIC-04}
+        - {path: $.message, contains: Mô hình chưa được cho phép}
+  # Kết quả mong đợi: không chạy; không có lần chạy nào dùng claude-opus-5-5
+  - method: GET
+    path: /api/v1/projects/DA-MAU/runs?stage=1&outcome=running
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: '$[0]', exists: false}
