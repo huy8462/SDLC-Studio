@@ -8,7 +8,7 @@ test('TC-PRJ-050 Giá trị mặc định của SCR-05 khi dự án vừa tạo'
 
   // Bước 2: đọc giá trị mặc định
   await expect(screen.getByLabel('Mức rủi ro')).toHaveValue('Trung bình');
-  const roles = (n: number) => screen.getByLabel(`Vai trò ký của cổng ${n}`, { exact: true });
+  const roles = (n: number) => screen.getByLabel(`Vai trò ký của cổng ${n}`);
   await expect(roles(1)).toHaveValue('Chủ sản phẩm');
   await expect(roles(2)).toHaveValue('Đơn vị nghiệp vụ, Trưởng nhóm BA');
   await expect(roles(3)).toHaveValue('Kiến trúc sư trưởng');
