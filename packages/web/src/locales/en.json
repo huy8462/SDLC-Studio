@@ -67,7 +67,8 @@
     "testRuns": "SIT runs",
     "defects": "Defect log and DEF detail",
     "uat": "UAT session",
-    "acceptance": "Acceptance report"
+    "acceptance": "Acceptance report",
+    "environments": "Environments and infrastructure description"
   },
   "state": {
     "loading": "Loading data",
@@ -2439,7 +2440,7 @@
       "build": "Build",
       "buildError": "A build uses letters, digits, dots, hyphens and underscores; at most 64 characters.",
       "environment": "Environment",
-      "environmentHint": "Environment name in environments.yaml.",
+      "environmentHint": "Environments declared on SCR-65.",
       "emptyTitle": "No SIT run yet",
       "emptyBody": "Choose a build and an environment, then start the run. Automated test cases run at once; manual test cases wait for you to enter results.",
       "notFound": "There is no run #{{seq}}",
@@ -2467,7 +2468,8 @@
       "awaitingInput": "Awaiting input",
       "history": "{{n}} runs: {{list}}",
       "enterResult": "Enter result",
-      "logDefect": "Log DEF"
+      "logDefect": "Log DEF",
+      "noEnvironment": "No environment yet; add one on SCR-65."
     },
     "manual": {
       "title": "Enter manual result: {{tc}}",
@@ -2572,6 +2574,44 @@
       "toUat": "Open the UAT session",
       "versionBuild": "Version {{version}} · build {{build}}",
       "edit": "Edit the conclusion"
+    }
+  },
+  "s7": {
+    "env": {
+      "title": "Environments and infrastructure description",
+      "sub": "Project environments used for SIT runs, performance tests, rehearsals and production. Do not enter credentials here: record only the secret store entry name.",
+      "needs": "Author",
+      "add": "Add environment",
+      "list": "Environment list",
+      "caption": "{{n}} environments",
+      "name": "Environment",
+      "kind": "Purpose",
+      "usesSampleData": "Uses sample data",
+      "production": "Production",
+      "address": "Address",
+      "actions": "Actions",
+      "addressHint": "An http or https base address without user name, password or query.",
+      "sizing": "Sizing (machines, CPU, memory)",
+      "secretRef": "Secret store entry",
+      "secretRefHint": "Letters, digits, dots, hyphens, underscores and slashes.",
+      "form": "Environment form",
+      "save": "Save",
+      "cancel": "Cancel",
+      "remove": "Remove environment",
+      "edit": "Edit",
+      "editNamed": "Edit environment {{name}}",
+      "yes": "Yes",
+      "no": "No",
+      "emptyTitle": "No environment yet",
+      "emptyBody": "Add a SIT environment to run SIT; mark the production environment at go-live.",
+      "saved": "Environment list saved."
+    },
+    "kind": {
+      "dev": "Development",
+      "sit": "SIT",
+      "performance": "Performance",
+      "rehearsal": "Rehearsal",
+      "production": "Production"
     }
   }
 }

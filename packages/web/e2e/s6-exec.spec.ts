@@ -3,7 +3,7 @@
  * án mẫu: cổng 5 đặt không bắt buộc để phần thực hiện của giai đoạn 6 mở; môi trường SIT là chính máy
  * chủ `sdlc serve` của luồng. Chạy một đợt SIT trên SCR-60 (một TC thủ công), nhập kết quả Không đạt
  * trên SCR-61, ghi DEF trên SCR-62 rồi chuyển Không phải lỗi, ghi UAT một UC trên SCR-63, lập biên
- * bản nghiệm thu trên SCR-64. Mỗi màn hình được kiểm axe ở trạng thái có dữ liệu; không có vi phạm
+ * bản nghiệm thu trên SCR-64; môi trường SIT khai báo trên SCR-65 (TSK-145). Mỗi màn hình được kiểm axe ở trạng thái có dữ liệu; không có vi phạm
  * CSP.
  */
 import {
@@ -54,14 +54,6 @@ const UAT = `${front('TEST-UAT', 'Kịch bản UAT')}
 | 1 | Người dùng mở danh sách mục | Thấy danh sách | FR-COR-01 |
 `;
 
-const environments = (address: string) => `environments:
-  - name: sit-local
-    kind: sit
-    address: ${address}
-    isProduction: false
-    usesSampleData: true
-`;
-
 test('UC-16.3 đến UC-16.5: đợt SIT, DEF, UAT, biên bản nghiệm thu', async ({
   page,
   studio,
@@ -76,7 +68,6 @@ test('UC-16.3 đến UC-16.5: đợt SIT, DEF, UAT, biên bản nghiệm thu', a
     dir,
     {
       ...optionalGatesBefore(dir, 6),
-      '.sdlc/project/environments.yaml': environments(studio.origin),
       'docs/TEST/test-case-e2e.vi.md': TESTS,
       'docs/TEST/kich-ban-uat.vi.md': UAT,
     },
@@ -84,12 +75,24 @@ test('UC-16.3 đến UC-16.5: đợt SIT, DEF, UAT, biên bản nghiệm thu', a
   );
   const base = `${studio.origin}/p/SIT/stage/6`;
 
+  // SCR-65 (TSK-145): khai báo môi trường SIT là chính máy chủ của luồng.
+  await page.goto(`${studio.origin}/p/SIT/stage/7/environments`);
+  const envs = page.locator('main[data-scr="SCR-65"]');
+  await expect(envs).toHaveAttribute('data-state', 'empty');
+  await envs.getByRole('button', { name: 'Thêm môi trường' }).click();
+  await envs.getByRole('textbox', { name: 'Môi trường' }).fill('sit-local');
+  await envs.getByRole('textbox', { name: 'Địa chỉ' }).fill(studio.origin);
+  await envs.getByLabel('Dùng dữ liệu mẫu').check();
+  await envs.getByRole('button', { name: 'Lưu' }).click();
+  await expect(envs.locator('tr[data-env="sit-local"]')).toBeVisible();
+  expect(await axeSerious(page, 'SCR-65')).toEqual([]);
+
   // SCR-60: chạy một đợt SIT trên bản build 1.0.0-rc.1.
   await page.goto(`${base}/runs`);
   const runs = page.locator('main[data-scr="SCR-60"]');
   await expect(runs).toHaveAttribute('data-state', 'empty');
   await runs.getByLabel('Bản build').fill('1.0.0-rc.1');
-  await runs.getByLabel('Môi trường').fill('sit-local');
+  await expect(runs.getByLabel('Môi trường')).toHaveValue('sit-local');
   await runs.getByRole('button', { name: 'Bắt đầu đợt chạy' }).click();
   await expect(page).toHaveURL(/\/stage\/6\/runs\/1$/, { timeout: 60_000 });
   await expect(runs).toHaveAttribute('data-state', 'default');

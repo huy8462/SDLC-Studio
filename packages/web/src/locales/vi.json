@@ -67,7 +67,8 @@
     "testRuns": "Đợt chạy SIT",
     "defects": "Sổ lỗi và chi tiết DEF",
     "uat": "Phiên UAT",
-    "acceptance": "Biên bản nghiệm thu"
+    "acceptance": "Biên bản nghiệm thu",
+    "environments": "Môi trường và mô tả hạ tầng"
   },
   "state": {
     "loading": "Đang tải dữ liệu",
@@ -2439,7 +2440,7 @@
       "build": "Bản build",
       "buildError": "Bản build gồm chữ, số, dấu chấm, gạch ngang, gạch dưới; tối đa 64 ký tự.",
       "environment": "Môi trường",
-      "environmentHint": "Tên môi trường trong environments.yaml.",
+      "environmentHint": "Môi trường khai báo trên SCR-65.",
       "emptyTitle": "Chưa có đợt chạy SIT nào",
       "emptyBody": "Chọn bản build và môi trường rồi bắt đầu đợt chạy. Test case tự động chạy ngay; test case thủ công chờ bạn nhập kết quả.",
       "notFound": "Không có đợt chạy #{{seq}}",
@@ -2467,7 +2468,8 @@
       "awaitingInput": "Chờ nhập",
       "history": "{{n}} lần: {{list}}",
       "enterResult": "Nhập kết quả",
-      "logDefect": "Ghi DEF"
+      "logDefect": "Ghi DEF",
+      "noEnvironment": "Chưa có môi trường; thêm trên SCR-65."
     },
     "manual": {
       "title": "Nhập kết quả thủ công: {{tc}}",
@@ -2572,6 +2574,44 @@
       "toUat": "Mở phiên UAT",
       "versionBuild": "Phiên bản {{version}} · bản build {{build}}",
       "edit": "Sửa kết luận"
+    }
+  },
+  "s7": {
+    "env": {
+      "title": "Môi trường và mô tả hạ tầng",
+      "sub": "Môi trường của dự án dùng cho đợt SIT, đo hiệu năng, diễn tập và production. Không nhập thông tin xác thực ở đây: chỉ ghi tên mục trong kho bí mật.",
+      "needs": "Người soạn",
+      "add": "Thêm môi trường",
+      "list": "Danh sách môi trường",
+      "caption": "{{n}} môi trường",
+      "name": "Môi trường",
+      "kind": "Mục đích",
+      "usesSampleData": "Dùng dữ liệu mẫu",
+      "production": "Production",
+      "address": "Địa chỉ",
+      "actions": "Thao tác",
+      "addressHint": "Địa chỉ gốc http hoặc https, không có tên đăng nhập, mật khẩu, truy vấn.",
+      "sizing": "Cấu hình (số máy, bộ xử lý, bộ nhớ)",
+      "secretRef": "Tên mục trong kho bí mật",
+      "secretRefHint": "Chữ, số, dấu chấm, gạch ngang, gạch dưới, dấu gạch chéo.",
+      "form": "Biểu mẫu môi trường",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "remove": "Xóa môi trường",
+      "edit": "Sửa",
+      "editNamed": "Sửa môi trường {{name}}",
+      "yes": "Có",
+      "no": "Không",
+      "emptyTitle": "Chưa có môi trường nào",
+      "emptyBody": "Thêm môi trường SIT để chạy đợt SIT; môi trường production đánh dấu khi go-live.",
+      "saved": "Đã lưu danh sách môi trường."
+    },
+    "kind": {
+      "dev": "Phát triển",
+      "sit": "SIT",
+      "performance": "Hiệu năng",
+      "rehearsal": "Diễn tập",
+      "production": "Production"
     }
   }
 }

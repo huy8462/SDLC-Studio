@@ -102,6 +102,7 @@ describe('khung trang', () => {
       '/p/SDLC-STUDIO/stage/6/defects',
       '/p/SDLC-STUDIO/stage/6/uat',
       '/p/SDLC-STUDIO/stage/6/acceptance',
+      '/p/SDLC-STUDIO/stage/7/environments',
       '/p/SDLC-STUDIO/trace/matrix',
       '/p/SDLC-STUDIO/trace/codes',
       '/p/SDLC-STUDIO/runs',

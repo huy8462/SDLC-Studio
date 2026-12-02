@@ -176,6 +176,12 @@ export const S6_PATHS: Readonly<Record<(typeof S6_SCREENS)[number], string>> = {
   acceptance: 'acceptance',
 };
 
+/** Màn hình của gói giai đoạn 7 và đoạn đường dẫn sau `/stage/7/`: SCR-65 (TSK-145). */
+export const S7_SCREENS = ['environments'] as const;
+export const S7_PATHS: Readonly<Record<(typeof S7_SCREENS)[number], string>> = {
+  environments: 'environments',
+};
+
 function ProjectNav({ project }: { readonly project: ShellProject }) {
   const { t } = useTranslation();
   const location = useLocation();
@@ -186,6 +192,7 @@ function ProjectNav({ project }: { readonly project: ShellProject }) {
   const stageFour = location.pathname.startsWith(`${base}/stage/4/`);
   const stageFive = location.pathname.startsWith(`${base}/stage/5/`);
   const stageSix = location.pathname.startsWith(`${base}/stage/6/`);
+  const stageSeven = location.pathname.startsWith(`${base}/stage/7/`);
   return (
     <nav className="nav" aria-label={t('nav.label')}>
       <h2>{t('nav.project')}</h2>
@@ -291,6 +298,21 @@ function ProjectNav({ project }: { readonly project: ShellProject }) {
           {S6_SCREENS.map((s) => (
             <li key={s}>
               <NavLink to={`${base}/stage/6/${S6_PATHS[s]}`}>
+                <span>{t(`nav.${s}`)}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <details open={stageSeven}>
+        <summary>
+          <span className="n">7</span>
+          <span className="lbl">{t('stage.7')}</span>
+        </summary>
+        <ul>
+          {S7_SCREENS.map((s) => (
+            <li key={s}>
+              <NavLink to={`${base}/stage/7/${S7_PATHS[s]}`}>
                 <span>{t(`nav.${s}`)}</span>
               </NavLink>
             </li>

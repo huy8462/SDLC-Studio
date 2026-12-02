@@ -2,22 +2,22 @@
  * SCR-60 Đợt chạy SIT (FR-S6-08, FR-S6-15, BR-S6-24; mục 5.4 của DDD-06; TSK-139). Chạy: Người soạn.
  *
  * Chọn bản build và môi trường rồi "Bắt đầu đợt chạy" (`startTestRun`, việc nền: TC tự động chạy
- * ngay, TC thủ công chờ nhập). Chưa có điểm cuối liệt kê môi trường (`listEnvironments` thuộc Pha 4)
- * nên ô môi trường là ô nhập có gợi ý từ các đợt trước; máy chủ kiểm môi trường có trong
- * `environments.yaml`. Đường dẫn `/stage/6/runs/:seq` mở một đợt; không có số thì mở đợt mới nhất.
+ * ngay, TC thủ công chờ nhập). Môi trường chọn từ danh sách `listEnvironments` (môi trường có địa chỉ,
+ * khai báo trên SCR-65; TSK-145); máy chủ kiểm môi trường có trong `environments.yaml`. Đường dẫn `/stage/6/runs/:seq` mở một đợt; không có số thì mở đợt mới nhất.
  *
  * Tóm tắt đợt: tỷ lệ đạt (cắt một chữ số), Không đạt, Chờ nhập thủ công, Không ổn định. Bảng theo TC
  * có liên kết "Nhập kết quả" (SCR-61) cho TC thủ công và "Ghi DEF" (SCR-62) cho TC không đạt; bảng
  * theo mã yêu cầu lấy cột Yêu cầu nguồn của bảng TC. Bằng chứng hiện đường dẫn tệp trong repo (chưa có
  * điểm cuối tải tệp bằng chứng).
  */
-import { Button, TextInput } from '@mantine/core';
+import { Button, NativeSelect, TextInput } from '@mantine/core';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 
 import { useSession } from '../../api/endpoints.js';
 import { useStartTestRun, useTestRuns, type TestRun as Run } from '../../api/s6.js';
+import { useEnvironments } from '../../api/s7.js';
 import { AppShell, PageHeader, Screen } from '../../components/AppShell.js';
 import { EmptyState, ErrorAlert, LoadingBlock } from '../../components/DataState.js';
 import { Badge, type Tone } from '../../components/StatusBadge.js';
@@ -60,9 +60,16 @@ function StartForm({
   const [progress, setProgress] = useState('');
   const start = useStartTestRun(projectId, setProgress);
   const builds = usedValues(runs, (r) => r.build);
-  const envs = usedValues(runs, (r) => r.environment);
   const [build, setBuild] = useState(builds[0] ?? '');
-  const [environment, setEnvironment] = useState(envs[0] ?? '');
+  const declared = useEnvironments(projectId);
+  // Môi trường gọi được: có địa chỉ; môi trường của đợt gần nhất lên đầu.
+  const last = usedValues(runs, (r) => r.environment);
+  const envs = (declared.data ?? [])
+    .filter((e) => e.address !== undefined)
+    .map((e) => e.name)
+    .sort((a, b) => Number(last.includes(b)) - Number(last.includes(a)));
+  const [chosen, setEnvironment] = useState<string | undefined>(undefined);
+  const environment = chosen ?? envs[0] ?? '';
   const buildBad = build.trim() !== '' && !BUILD.test(build.trim());
   const ready = BUILD.test(build.trim()) && environment.trim() !== '';
   return (
@@ -95,21 +102,19 @@ function StartForm({
               <option key={b} value={b} />
             ))}
           </datalist>
-          <TextInput
+          <NativeSelect
             className="field"
             label={t('s6x.run.environment')}
             required
-            placeholder="sit-local"
-            description={t('s6x.run.environmentHint')}
-            list="s6-envs"
+            description={
+              declared.isSuccess && envs.length === 0
+                ? t('s6x.run.noEnvironment')
+                : t('s6x.run.environmentHint')
+            }
+            data={envs}
             value={environment}
             onChange={(e) => setEnvironment(e.currentTarget.value)}
           />
-          <datalist id="s6-envs">
-            {envs.map((v) => (
-              <option key={v} value={v} />
-            ))}
-          </datalist>
           <Button type="submit" disabled={!ready || canRun === false} loading={start.isPending}>
             {t('s6x.run.start')}
           </Button>

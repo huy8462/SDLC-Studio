@@ -57,6 +57,24 @@ const run = (seq: number, results: TcResult[], build = B): Run => ({
   results: results.map((r) => ({ ...r, build })),
 });
 
+const ENVS = [
+  {
+    name: 'sit-cu',
+    kind: 'sit',
+    address: 'http://127.0.0.1:4300',
+    isProduction: false,
+    usesSampleData: true,
+  },
+  {
+    name: 'sit-local',
+    kind: 'sit',
+    address: 'http://127.0.0.1:4318',
+    isProduction: false,
+    usesSampleData: true,
+  },
+  { name: 'Production', kind: 'production', isProduction: true, usesSampleData: false },
+];
+
 const RUNS: Run[] = [
   run(1, [res('TC-AB-001', 'pass'), res('TC-AB-002', 'fail')]),
   run(2, [
@@ -236,6 +254,7 @@ function open(
         body: viewOf(ACC_DOC, ACC_SOURCE),
       },
       [`GET ${S6}/runs`]: { status: 200, body: RUNS },
+      [`GET ${API}/s7/environments`]: { status: 200, body: ENVS },
       ...handlers,
     },
   });
@@ -410,6 +429,15 @@ describe('SCR-60 Đợt chạy SIT', () => {
       build: '1.0.0-rc.3',
       environment: 'sit-local',
     });
+  });
+
+  it('ô môi trường chọn từ danh sách SCR-65: chỉ môi trường có địa chỉ, môi trường vừa dùng lên đầu', async () => {
+    open(<TestRun />, `${P}/runs`, '/p/:projectId/stage/6/runs/:seq?', {});
+    await stateIs('default');
+    const select = (await screen.findByLabelText(/Môi trường/)) as HTMLSelectElement;
+    await waitFor(() => expect(select.options.length).toBe(2));
+    expect([...select.options].map((o) => o.value)).toEqual(['sit-local', 'sit-cu']);
+    expect(select.value).toBe('sit-local');
   });
 
   it('chưa có đợt nào: trạng thái rỗng; không phải Người soạn thì khóa nút', async () => {
