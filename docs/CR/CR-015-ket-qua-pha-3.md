@@ -5,7 +5,7 @@
 | Mã | CR số 15 |
 | Ngày | 02/12/2026 |
 | Người đề xuất | Claude, khi làm trọn Pha 3 theo quy tắc "làm trọn một lần, duyệt một lần cho mỗi pha" |
-| Trạng thái | Chờ chủ sản phẩm duyệt trong gói duyệt cuối Pha 3. Đã áp dụng trên nhánh của pha: khối GEN của DDD-00, DDD-03 đến DDD-06 (hai ngôn ngữ) và `openapi.yaml` sinh lại từ `docs/DDD/_data`; SRS tổng quan mục 8. Phiên bản của các tài liệu tăng khi duyệt |
+| Trạng thái | Chờ chủ sản phẩm duyệt trong gói duyệt cuối Pha 3; mục 8 ghi buổi test Windows ngày 02/12/2026 và quyết định dời cổng 6 sang Pha 4. Đã áp dụng trên nhánh của pha: khối GEN của DDD-00, DDD-03 đến DDD-06 (hai ngôn ngữ) và `openapi.yaml` sinh lại từ `docs/DDD/_data`; SRS tổng quan mục 8. Phiên bản của các tài liệu tăng khi duyệt |
 | Người soạn | Claude |
 | Căn cứ | Kế hoạch đợt P3 (`docs/PLAN/PLAN-P3.md`, TSK-112 đến TSK-141, duyệt 02/12/2026 với lựa chọn "Duyệt, sửa bước khi làm"); TSD; DDD-00, DDD-05, DDD-06, DDD-07; SRS-05, SRS-06; prototype giai đoạn 4 |
 
@@ -138,10 +138,10 @@ Các điểm dưới đây là chỗ mã phải đi khác tài liệu đã ký, 
 
 | STT | Điểm | Đề xuất |
 |---|---|---|
-| 99 | Điều kiện kết thúc mốc M3.5: cổng 5 và cổng 6 của SDLC-Studio ký trên sản phẩm; ít nhất một TSK của đợt giao qua sản phẩm và được nhận. Cần Claude thật, Semgrep, Gitleaks, OSV-Scanner và Edge | Làm trong buổi test Windows theo mục 3 của `tools/dev/p3-acceptance.md`; kết quả ghi vào mục 8 của CR này |
+| 99 | Điều kiện kết thúc mốc M3.5. Buổi test Windows ngày 02/12/2026 (mục 8): TSK-142 giao qua sản phẩm và được nhận; cổng 1 đến 5 Đã ký trên bản sao; cổng 6 không đạt CHK Chặn (CHK-S6-03: 355 TC Bắt buộc chưa chạy; CHK-S6-07: 56 UC chưa có kết quả UAT) | Chủ sản phẩm chọn "Đóng Pha 3, dời cổng 6 sang Pha 4" (02/12/2026). Pha 4 chạy đủ đợt SIT với kịch bản đã đăng nhập được (L14 đã sửa), làm UAT các UC và ký cổng 6 |
 | 100 | Phép thử khóa API (TSK-117, tiêu chí 7 của SRS-00) chưa chạy vì chủ sản phẩm chưa đặt `ANTHROPIC_API_KEY` (để sau theo yêu cầu ngày 02/12/2026) | Chuyển tiếp sang Pha 4; chạy `tools/dev/apikey-check.mjs` khi có khóa |
 | 101 | Commit của Pha 0 đến Pha 2 chưa có dòng `Refs` (quy ước BR-S5-01 áp dụng từ Pha 3). Bản sao chưa tạo dự án thì `sdlc gate 5` báo 159 vi phạm CHK-S5-01 | Giữ nguyên lịch sử (không viết lại commit đã gộp vào main). Dự án tạo trong sản phẩm lấy commit `project.create` làm mốc nên lịch sử cũ không bị tính |
-| 102 | Phần của Pha 4 mà Pha 3 tạm thay: liệt kê môi trường và SCR-65 (CMP-27; SCR-60 dùng ô nhập có gợi ý), tải lên và tải về tệp bằng chứng (màn hình chỉ hiện đường dẫn), trường Tiêu đề của DEF (prototype SCR-62) | Đưa vào kế hoạch P4. Trường Tiêu đề của DEF đề xuất làm TSK thử qua sản phẩm ở buổi test Windows |
+| 102 | Phần của Pha 4 mà Pha 3 tạm thay: liệt kê môi trường và SCR-65 (CMP-27; SCR-60 dùng ô nhập có gợi ý), tải lên và tải về tệp bằng chứng (màn hình chỉ hiện đường dẫn). Cột Tiêu đề của DEF đã làm qua sản phẩm (TSK-142, điểm 116) | Đưa vào kế hoạch P4 |
 | 103 | Rủi ro còn lại của mô hình một người dùng, một máy (điểm 6): commit của dòng lệnh `sdlc` chạy cùng lúc với tác tử chỉ được báo, không tự khôi phục; tác tử đọc được bộ nhớ của tiến trình cùng người dùng | Ghi vào mục rủi ro (mục 10) của TSD khi duyệt CR này |
 
 ## 7. Thư viện mới
@@ -150,4 +150,20 @@ Pha 3 không thêm thư viện bên thứ ba. Công cụ ngoài dùng qua `tools
 
 ## 8. Kết quả test trên máy chủ sản phẩm
 
-Chờ buổi test Windows cuối pha (mục 3 của `tools/dev/p3-acceptance.md`).
+Buổi test trên máy Windows của chủ sản phẩm ngày 02/12/2026, 06:58 đến 12:10 giờ Việt Nam, bản sao tại commit 0dbd1e0. Chi tiết ở `tools/dev/p3-windows-ketqua.md`. Tóm tắt: build, lint, giấy phép đạt; Chromium và Edge chạy được; 8/8 loại kiểm tra chạy thử đạt trên SCR-56; TSK-142 (cột Tiêu đề của DEF) thêm bằng bản sửa đổi 2 của P3, giao cho tác tử code 2 lần, 8/8 kiểm tra Chặn đạt, nhận; cổng 1 đến 5 Đã ký; tác tử `test-design` sinh 650 TC phủ 332/332 mã, `test-script` viết 47 kịch bản; đợt SIT-001, DEF-001 đóng sau kiểm thử lại, UAT UC-16.2, biên bản nghiệm thu xuất DOCX hai ngôn ngữ; cổng 6 chưa ký (điểm 99). 28 lần chạy tác tử, token vào 47,5 triệu, ra 0,62 triệu.
+
+| STT | Điểm | Xử lý |
+|---|---|---|
+| 104 | L7: Claude Code tách `Co-Authored-By` thành đoạn riêng sau dòng `Refs`, mọi TSK giao cho tác tử thật bị loại | `refsOf` xét mọi đoạn trailer ở cuối thông điệp |
+| 105 | L1, L5, L9, L10: test viết theo Linux, test lệ thuộc thư mục tạm chung và trạng thái TSK-118, BR chưa ghi trong test | Sửa test; 3 test quá giờ khi máy bận ghi nhận |
+| 106 | L3: tên trường API-08, 09, 10 trong `integrations.yaml` chưa khớp SRS (lộ khi dự án ở pha 3) | Sửa `x-srs-field` |
+| 107 | L4, L6: Semgrep lỗi bảng mã cp1252; Gitleaks báo nhầm dấu băm bộ quy chuẩn và khóa giả của test | `toolEnv` đặt `PYTHONUTF8=1`; allowlist trong `.gitleaks.toml`. Dự án khác dùng Gitleaks cũng gặp `tokens-approval.yaml`: đề nghị Pha 4 thêm allowlist mặc định |
+| 108 | L13: `sit-env.mjs` hết giờ chờ sau 30 giây, tiến trình con mồ côi | Chờ 180 giây, dừng tiến trình con khi hết giờ |
+| 109 | L14: kịch bản SIT không đăng nhập được hệ thống được kiểm thử (401, 403) | `sit-env.mjs` đăng nhập và ghi tiêu đề xác thực vào kho bí mật của môi trường (`secretRef`); kịch bản giao diện nhận tiêu đề qua `SDLC_SUT_HEADERS`. Đề nghị thêm vào DDD-06 mục 9 khi duyệt |
+| 110 | L15, L16, L17: bộ TC sinh ra có mã của dự án mẫu ngoài dấu mã, thiếu bảng ghi nhận thay đổi; gói miền thiếu template `test-plan@1`, `test-cases@1`, `uat@1`, `acceptance@1` và kiểu DOCX, HTML cho TEST; CHK-COR-05 so bản dịch với template của bản gốc | Sửa skill `test-design`; thêm template vào gói miền mặc định; CHK-COR-05 bỏ qua bản dịch (bản dịch kiểm ở CHK-COR-06) |
+| 111 | L12: `sdlc plan import --accept` ghi đè commit gộp của TSK đã nhận trên sản phẩm | Giữ commit gộp và nhánh của TSK đó |
+| 112 | L18: đường dẫn có mã chứa dấu chấm (`UC-16.2`) trả SYS-03 | Đuôi tệp phải bắt đầu bằng chữ cái |
+| 113 | L2, L19 (và L4 của Pha 2): SCR-53 tải quá 15 giây trên máy chủ mới khởi động; nộp cổng 4, 5 mất 12 đến 20 phút | Chuyển Pha 4: đo NFR-09 cho SCR-53 với 141 TSK |
+| 114 | L8: SCR-53 chưa có nút thêm TSK mới trong bản sửa đổi; tác tử code không chạy được test, lint trong cây làm việc chưa có `node_modules`; `returnTask` chỉ dùng ở Chờ nhận | Chuyển Pha 4 |
+| 115 | L11: tiêu chí 3 của SRS-05 (đúng 3 vi phạm) gặp thêm CHK-S5-04 vì test hợp đồng API cũng bắt điểm cuối lệch | Đề nghị ghi rõ trong SRS-05 khi duyệt CR này |
+| 116 | Mã của TSK-142 (2 commit của tác tử code, commit gộp 42d4839 trên bản sao); bộ TC `docs/TEST` (16 tài liệu và bản tiếng Anh), hồ sơ nộp, ký cổng 1 đến 5 nằm ở bản sao | Mã TSK-142 đưa vào nhánh (2 commit giữ nguyên, có dòng `Refs: FR-S6-10`); tiêu đề DEF là dòng đầu của Bước tái hiện, không thêm trường vào thực thể DEF. Bản sao lưu nguyên trong `du-an-p3.bundle` (thư mục `pha3` của dự án và `C:\SDLC Studio\git\pha3`); bộ TC và hồ sơ cổng đưa vào nhánh khi làm cổng 6 ở Pha 4 |

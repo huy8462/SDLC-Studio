@@ -95,3 +95,17 @@ Chạy trên bản sao mới trong `%TEMP%` của nhánh, đăng nhập Claude t
    chưa đặt thì chuyển tiếp như Pha 2.
 
 Sau buổi test: `sdlc plan import --accept P3=#<số PR>` để P3 Đã nhận.
+
+## 4. Kết quả buổi test Windows (02/12/2026)
+
+Chi tiết ở [`p3-windows-ketqua.md`](p3-windows-ketqua.md) và mục 8 của CR-015.
+
+| Điều kiện kết thúc của M3.5 | Kết quả |
+|---|---|
+| Ít nhất một TSK của đợt giao qua sản phẩm và được nhận | Đạt: TSK-142 (trường Tiêu đề của DEF), 2 lần giao, 8/8 kiểm tra Chặn, nhận và gộp |
+| Cổng 5 ký trên sản phẩm | Đạt: Đã ký ở lần nộp 4 |
+| Cổng 6 ký trên sản phẩm | Chưa: CHK-S6-03 (355 TC Bắt buộc chưa chạy), CHK-S6-07 (56 UC chưa có UAT). Chủ sản phẩm chọn đóng Pha 3 và dời cổng 6 sang Pha 4 |
+
+Tiêu chí còn "Chờ mục 3" ở mục 2: SRS-05 tiêu chí 3 đạt (CHK-S5-01, 05, 08 mỗi kiểm tra 1 vi phạm, kèm
+CHK-S5-04, điểm 115 của CR-015); SRS-06 tiêu chí 5 đạt (biên bản xuất DOCX vi và en); SRS-06 tiêu chí 2, 3
+chuyển Pha 4 cùng cổng 6 (kịch bản chạy được sau khi sửa đăng nhập, L14).
