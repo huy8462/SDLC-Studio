@@ -59,6 +59,16 @@ ERR-S6-04: No passing retest result yet
 ERR-S6-05: A requirement code is required, or create a CR
 ERR-S6-06: A comment is required for a failed step
 ERR-S6-07: Cannot connect to the test environment
+ERR-S7-01: No pentest permit has been recorded
+ERR-S7-02: The address is outside the permitted scope
+ERR-S7-03: Outside the permitted time window
+ERR-S7-04: The permit does not allow scanning production
+ERR-S7-05: The permit details are not valid
+ERR-S7-06: The tool could not run
+ERR-S7-07: Could not read the report file
+ERR-S7-08: Gate 7 has not been signed
+ERR-S7-09: The infrastructure description may contain a secret
+ERR-S7-10: Gate 8 has not been signed
 ERR-TRC-01: Could not read the source file
 ERR-AIC-01: Claude connection not configured
 ERR-AIC-02: Could not authenticate with Claude

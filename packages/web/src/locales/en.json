@@ -330,6 +330,46 @@
     "ERR-S6-07": {
       "message": "Cannot connect to the test environment",
       "action": "Check the environment, run again"
+    },
+    "ERR-S7-01": {
+      "message": "No pentest permit has been recorded",
+      "action": "Record a permit on SCR-68"
+    },
+    "ERR-S7-02": {
+      "message": "The address is outside the permitted scope",
+      "action": "Choose an address in scope or obtain a new permit"
+    },
+    "ERR-S7-03": {
+      "message": "Outside the permitted time window",
+      "action": "Wait for the permitted window or obtain a new permit"
+    },
+    "ERR-S7-04": {
+      "message": "The permit does not allow scanning production",
+      "action": "Choose another environment or obtain a permit that names production"
+    },
+    "ERR-S7-05": {
+      "message": "The permit details are not valid",
+      "action": "Correct the reported field"
+    },
+    "ERR-S7-06": {
+      "message": "The tool could not run",
+      "action": "Check the tool configuration"
+    },
+    "ERR-S7-07": {
+      "message": "Could not read the report file",
+      "action": "Fix the file or change the format"
+    },
+    "ERR-S7-08": {
+      "message": "Gate 7 has not been signed",
+      "action": "Complete gate 7"
+    },
+    "ERR-S7-09": {
+      "message": "The infrastructure description may contain a secret",
+      "action": "Replace it with a reference to the secret store"
+    },
+    "ERR-S7-10": {
+      "message": "Gate 8 has not been signed",
+      "action": "Complete gate 8"
     }
   },
   "errorDetails": {

@@ -1,2 +1,5 @@
-/** Gói giai đoạn 7: môi trường (TSK-144); các phần khác thêm ở TSK-158 trở đi. */
+/** Gói giai đoạn 7: hạ tầng, hiệu năng, pentest, go-live (CMP-27; DDD-07). Phần còn lại thêm ở M4.4. */
 export * from './environments.js';
+export * from './model.js';
+export * from './states.js';
+export * from './store.js';

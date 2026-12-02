@@ -330,6 +330,46 @@
     "ERR-S6-07": {
       "message": "Không kết nối được môi trường kiểm thử",
       "action": "Kiểm tra môi trường, chạy lại"
+    },
+    "ERR-S7-01": {
+      "message": "Chưa có văn bản cho phép pentest",
+      "action": "Ghi nhận văn bản trên SCR-68"
+    },
+    "ERR-S7-02": {
+      "message": "Địa chỉ không nằm trong phạm vi được phép",
+      "action": "Chọn địa chỉ trong phạm vi hoặc xin văn bản mới"
+    },
+    "ERR-S7-03": {
+      "message": "Ngoài thời gian được phép",
+      "action": "Chờ tới thời gian được phép hoặc xin văn bản mới"
+    },
+    "ERR-S7-04": {
+      "message": "Văn bản không cho phép quét production",
+      "action": "Chọn môi trường khác hoặc xin văn bản ghi rõ production"
+    },
+    "ERR-S7-05": {
+      "message": "Thông tin văn bản cho phép chưa hợp lệ",
+      "action": "Sửa trường được báo"
+    },
+    "ERR-S7-06": {
+      "message": "Công cụ không chạy được",
+      "action": "Kiểm tra cấu hình công cụ"
+    },
+    "ERR-S7-07": {
+      "message": "Không đọc được tệp báo cáo",
+      "action": "Sửa tệp hoặc đổi định dạng"
+    },
+    "ERR-S7-08": {
+      "message": "Cổng 7 chưa được ký",
+      "action": "Hoàn tất cổng 7"
+    },
+    "ERR-S7-09": {
+      "message": "Mô tả hạ tầng có thể chứa thông tin bí mật",
+      "action": "Thay bằng tham chiếu tới nơi lưu bí mật"
+    },
+    "ERR-S7-10": {
+      "message": "Cổng 8 chưa được ký",
+      "action": "Hoàn tất cổng 8"
     }
   },
   "errorDetails": {

@@ -62,6 +62,16 @@ ERR-S6-04: Chưa có kết quả kiểm thử lại đạt
 ERR-S6-05: Cần ghi mã yêu cầu hoặc tạo CR
 ERR-S6-06: Cần nhập nhận xét cho bước không đạt
 ERR-S6-07: Không kết nối được môi trường kiểm thử
+ERR-S7-01: Chưa có văn bản cho phép pentest
+ERR-S7-02: Địa chỉ không nằm trong phạm vi được phép
+ERR-S7-03: Ngoài thời gian được phép
+ERR-S7-04: Văn bản không cho phép quét production
+ERR-S7-05: Thông tin văn bản cho phép chưa hợp lệ
+ERR-S7-06: Công cụ không chạy được
+ERR-S7-07: Không đọc được tệp báo cáo
+ERR-S7-08: Cổng 7 chưa được ký
+ERR-S7-09: Mô tả hạ tầng có thể chứa thông tin bí mật
+ERR-S7-10: Cổng 8 chưa được ký
 ERR-TRC-01: Không đọc được tệp nguồn
 ERR-AIC-01: Chưa cấu hình kết nối Claude
 ERR-AIC-02: Không xác thực được với Claude
