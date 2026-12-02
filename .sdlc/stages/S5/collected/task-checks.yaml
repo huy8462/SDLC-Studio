@@ -1,6 +1,6 @@
 kind: task-checks
-commit: 42d483902e2cba118e697c2912b10a5f1daca2de
-at: 2026-12-02T02:29:38Z
+commit: ab9d33a4c814726e4ae03fa6303de64d33abeab2
+at: 2026-12-02T02:54:52Z
 result:
   results:
   - checkType: build
@@ -12,8 +12,20 @@ result:
     outcome: fail
     findings:
     - level: error
-      location: packages/stages/s5/src/checks.test.ts
-      description: "cổng 5 trên repo tạm > CHK-S5-02, 09, 13 đạt khi FR, BR, mục thiết kế được phủ; 03 đến 08 theo task-checks: expected true to be false // Object.is equality"
+      location: packages/core/change/flow.test.ts
+      description: |-
+        luồng CR đầy đủ (TSK-070; FR-CHG-04 đến 09; mục 4.5 của DDD-00) > tạo, duyệt: cổng Mở lại, tài liệu Cần cập nhật; sửa: Đang thực hiện; ký lại: CR Đã đóng: Test timed out in 120000ms.
+        If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+    - level: error
+      location: packages/core/gate/sign.test.ts
+      description: |-
+        ký duyệt và trả lại (TSK-046) > sửa tệp nguồn sau khi ký làm hồ sơ hết hiệu lực; lần nộp mới đủ chữ ký làm hồ sơ cũ bị thay thế (BR-COR-04): Test timed out in 120000ms.
+        If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+    - level: error
+      location: packages/server/src/routes/crs.test.ts
+      description: |-
+        điểm cuối nhóm thay đổi (TSK-071) > xem trước, tạo, sửa, từ chối, duyệt CR; cổng Mở lại; lưu mục có Sdlc-Cr: Test timed out in 240000ms.
+        If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
   - checkType: lint
     tool: npm
     outcome: pass
@@ -172,6 +184,12 @@ result:
       location: packages\stages\s5\src\task-codes.ts:67
       description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `text` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
     - level: warning
+      location: packages\stages\s5\src\task-codes.ts:71
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `path` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
+      location: packages\stages\s5\src\task-codes.ts:71
+      description: "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp: RegExp() called with a `text` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS."
+    - level: warning
       location: packages\stages\s6\src\api-script.ts:138
       description: "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop: Possibility of prototype polluting function detected. By adding or modifying attributes of an object prototype, it is possible to create attributes that exist on every object, or replace critical attributes with malicious ones. This can be problematic if the software depends on existence or non-existence of certain attributes, or uses pre-defined attributes of object prototype (such as hasOwnProperty, toString or valueOf). Possible mitigations might be: freezing the object prototype, using an object without prototypes (via Object.create(null) ), blocking modifications of attributes that resolve to object prototype, using Map instead of object."
     - level: warning
@@ -255,5 +273,5 @@ result:
     outcome: pass
     findings:
     - level: warning
-      location: C:/Users/Administrator/AppData/Local/Temp/sdlc-s5-main-WTf5pp/package-lock.json
+      location: C:/Users/Administrator/AppData/Local/Temp/sdlc-s5-main-YpkKnU/package-lock.json
       description: "CVE-2026-103923: Package 'katex@0.16.47' is vulnerable to 'CVE-2026-103923' (also known as 'GHSA-238p-pmpm-9mq7')."

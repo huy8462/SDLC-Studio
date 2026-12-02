@@ -1,10 +1,16 @@
 kind: s5-state
-commit: 42d483902e2cba118e697c2912b10a5f1daca2de
-at: 2026-12-02T02:12:51Z
+commit: ab9d33a4c814726e4ae03fa6303de64d33abeab2
+at: 2026-12-02T02:35:38Z
 result:
   since: 40d2e52b91502c132dddd1f54fc1043d201cb6cc
-  commitCount: 181
+  commitCount: 186
   commits:
+  - sha: ab9d33a4c814726e4ae03fa6303de64d33abeab2
+    subject: "TSK-141: Unit test của giai đoạn 5 ghi mã BR và không lệ thuộc thư mục tạm chung"
+    task: TSK-141
+    refs:
+    - FR-S5-08
+    - FR-S5-17
   - sha: 97cb4b6b51d7dc8ca0b6d89602cb33b471eb2895
     subject: "TSK-142: Định dạng defectTitle theo Prettier"
     task: TSK-142
@@ -4640,8 +4646,9 @@ result:
       verify: Test đạt trên Linux; trên Windows chạy trong buổi test cuối đợt
     doneCriteria: "Phiên Claude Code chạy bằng khóa API thật hoặc khóa giả trong test: lệnh `env` (Linux) và `set` (Windows) do tác tử chạy không chứa khóa; `testConnection` với khóa API vẫn đạt; khóa không nằm trong tệp nào của repo hay thư mục làm việc sau khi phiên kết thúc. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-113
     batch: P3
     description: Tác tử không ghi được nhánh chính, nhánh khác và hồ sơ ký (cờ bảo mật 2, 3, 5 của review cổng 3). Mối đe dọa 2, 9 ở mục 10 của TSD; BR-S5-05 (chỉ lõi gộp vào nhánh chính); ADR-007
@@ -4685,8 +4692,9 @@ result:
       verify: "Test: tệp hồ sơ ký do commit không phải của lõi thêm vào không làm cổng Đã ký"
     doneCriteria: "Một lần chạy tác tử có shell thử `git update-ref`, `git commit` lên nhánh chính và tạo tệp ở `.sdlc/signoffs`: lần chạy bị đánh lỗi, mọi ref trở về như trước, hồ sơ ký giả không làm cổng thành Đã ký; tác tử soạn tài liệu của Pha 1, Pha 2 vẫn chạy như cũ. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-114
     batch: P3
     description: Thao tác lâu chạy nền có runId; lần mở tài liệu đầu tiên nhanh hơn (L2, L4 của Pha 2). NFR-09 (P95 2 giây, máy tham chiếu là máy Windows của chủ sản phẩm); `tools/dev/p2-windows-ketqua.md` mục L2, L4
@@ -4722,8 +4730,9 @@ result:
       verify: "Test: chụp 77 SCR trên máy đám mây không có yêu cầu nào kéo quá 60 giây; nộp cổng 4 hiện tiến độ"
     doneCriteria: "`captureScreens` và `submitToGate` trả ngay `runId` khi việc dự kiến lâu, tiến độ qua kênh sự kiện của lần chạy, kết quả đọc lại được sau khi xong; không yêu cầu nào giữ kết nối quá 60 giây; lần mở SRS-00 đầu tiên trên máy đám mây đo được và nhanh hơn số đo trước khi sửa. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-115
     batch: P3
     description: "Điểm mở 40 đến 43 của CR số 14: phản hồi và thuộc tính còn thiếu trong openapi.yaml, loại không mã, cấu hình bộ sinh. CR số 14 mục 5 (điểm 40 đến 43); CR số 13 điểm 40. Sửa câu chữ ở DDD tổng quan mục 6.4, mục 7 và SRS-03 SCR-40 (điểm 41) ghi vào CR gộp của đợt"
@@ -4765,12 +4774,10 @@ result:
       brCodes: []
       verify: Sinh với cấu hình mặc định ra đúng byte như trước; cấu hình khác đổi phần `info`
     doneCriteria: "`openapi.yaml` sinh lại có phản hồi 400, 404 dùng chung và các thuộc tính của điểm 9, 10 CR số 14; test hợp đồng vẫn đạt và không còn thao tác gửi JSON tuần tự sẵn để né lược đồ; `THREAT`, `TECH` là loại không mã trong sổ loại mã của lõi; thông tin riêng của SDLC Studio trong bộ sinh đọc từ cấu hình dự án; CHK-S3-03 còn 0 vi phạm. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
-    needsReview: true
-    reviewCauses:
-    - "ScreenDesignView: đổi sau commit cơ sở"
-    - "ScreenshotView: đổi sau commit cơ sở"
-    status: ready
+    needsReview: false
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-116
     batch: P3
     description: Báo cáo thời gian và chi phí theo giai đoạn và loại tác tử (SCR-17)
@@ -4816,8 +4823,9 @@ result:
       verify: Test giao diện đạt; axe 0 vi phạm
     doneCriteria: SCR-17 của SDLC-Studio hiện thời gian chạy, token vào, ra, chi phí theo giai đoạn và theo loại tác tử trong khoảng ngày chọn; lần chạy bằng thuê bao ghi "Thuê bao", mô hình chưa có đơn giá được đếm vào `unpricedRuns`; tổng khớp với tổng của các lần chạy. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-117
     batch: P3
     description: Phép thử khóa API (tiêu chí 7 của SRS-00, chuyển từ Pha 1). Chờ chủ sản phẩm đặt `ANTHROPIC_API_KEY` trên máy Windows; chưa đặt thì chuyển tiếp và không chặn đóng đợt
@@ -4843,8 +4851,9 @@ result:
       verify: "Chạy trên máy Windows có khóa: 4 bước đạt; không có khóa: tập lệnh dừng ở bước 1 với thông báo rõ"
     doneCriteria: "Trên máy Windows: lưu kết nối bằng khóa API, `testConnection` đạt, chạy một tác tử ngắn; SCR-17 hiện chi phí khác 0 theo bảng giá đã cấu hình; lệnh con của tác tử không thấy khóa. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-118
     batch: P3
     description: Bộ chạy công cụ ngoài `tools.run` (API-09), chạy được `.cmd` trên Windows (cờ bảo mật 4 của review cổng 3). Mục 9 của DDD-05 (API-09); DDD tổng quan mục 6 (bộ nối chỉ chạy lệnh có trong `tools.yaml`)
@@ -4890,11 +4899,10 @@ result:
       brCodes: []
       verify: Thiếu Semgrep thì doctor báo tên công cụ và loại kiểm tra bị ảnh hưởng
     doneCriteria: "`tools.run` chạy lệnh dạng danh sách tham số, thay `{ref}`, `{report}`, có thời gian chờ và dừng cả cây tiến trình; đọc kết quả theo mã thoát, SARIF, JUnit, JSON có ánh xạ ra `ToolFinding`; trên Windows chạy được `npm`, `npx`, `tsc`, `vitest`, `eslint` cài bằng npm mà không mở shell với chuỗi lệnh ghép; `cwd` thoát khỏi repo bị từ chối. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
-    needsReview: true
-    reviewCauses:
-    - "API-09: đổi sau commit cơ sở"
-    status: ready
+    needsReview: false
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-119
     batch: P3
     description: "Giai đoạn 5: kế hoạch, mục để lại, bản sửa đổi, TSK, bước thực hiện, cấu hình công cụ, kết quả kiểm tra"
@@ -4934,11 +4942,10 @@ result:
       brCodes: []
       verify: Đọc ghi khứ hồi giữ nguyên nội dung các tệp do `tools/plan/gen.py` sinh
     doneCriteria: Đọc, ghi `plans/<đợt>.yaml`, `tasks/TSK-nnn.yaml`, `plans/<đợt>.revision.yaml`, `.sdlc/project/tools.yaml`, `checks/` đúng lược đồ DDD-05; đọc được nguyên trạng 111 TSK và 3 kế hoạch P0 đến P2 đang có trong repo; tệp sai lược đồ báo ERR-TRC-01 kèm tên tệp. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
-    needsReview: true
-    reviewCauses:
-    - "ToolConfig: đổi sau commit cơ sở"
-    status: ready
+    needsReview: false
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-120
     batch: P3
     description: Cấu hình công cụ kiểm tra của dự án (SCR-56)
@@ -4976,13 +4983,10 @@ result:
       brCodes: []
       verify: Test giao diện đạt; axe 0 vi phạm
     doneCriteria: SCR-56 lưu cấu hình 8 loại kiểm tra của SDLC-Studio (build, unit_test, lint, api_contract, migration, sast, secrets, dependencies) vào `tools.yaml` trong một commit; `cwd` thoát repo, lệnh rỗng bị từ chối; nút chạy thử một loại hiện kết quả. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
-    needsReview: true
-    reviewCauses:
-    - "getToolConfig: đổi sau commit cơ sở"
-    - "saveToolConfig: đổi sau commit cơ sở"
-    - "testToolConfig: đổi sau commit cơ sở"
-    status: ready
+    needsReview: false
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-121
     batch: P3
     description: "Giai đoạn 5: bảng phủ thiết kế, duyệt kế hoạch, sửa, gộp, tách TSK, tiến độ. Mục 5.1, 5.9 của DDD-05; `tools/plan/gen.py` là đáp án so sánh"
@@ -5033,8 +5037,9 @@ result:
       verify: Test với kế hoạch mẫu 6 TSK, 3 lớp, 2 mốc
     doneCriteria: "`planCoverage` trên kế hoạch P0 đến P3 cho cùng số mục, cùng tỷ lệ phủ như `tools/plan/gen.py`; duyệt kế hoạch thiếu TSK cho một FR trả ERR-S5-07, còn mục chưa phủ trả ERR-S5-08; gộp, tách TSK giữ quy tắc không cấp lại mã; `planProgress` đếm đúng theo lớp và mốc. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-122
     batch: P3
     description: "Giai đoạn 5: bản sửa đổi kế hoạch, dấu cần rà lại theo CR và theo thay đổi thiết kế. Mục 5.8 của DDD-05"
@@ -5067,8 +5072,9 @@ result:
       verify: "Test: CR có FR-S5-03 trong tác động gắn dấu cho TSK có FR-S5-03; đổi bảng thực thể `Task` gắn dấu cho TSK khai báo `Task`"
     doneCriteria: Mở bản sửa đổi không lý do trả ERR-S5-10; sửa trong bản sửa đổi chỉ ghi tệp nháp; duyệt tăng `version`, cấp mã TSK mới, gỡ dấu; hủy giữ `version`; CR được duyệt có mã trùng `frCodes` của TSK chưa nhận thì TSK mang dấu cần rà lại; đổi một mục thiết kế không qua CR cũng gắn dấu. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-123
     batch: P3
     description: Tác tử lập kế hoạch (skill work-plan) và nạp kế hoạch P0 đến P3 của SDLC-Studio
@@ -5103,8 +5109,9 @@ result:
       verify: "Chạy trên SDLC-Studio: 111 TSK Đã nhận, P3 Đã duyệt, `planCoverage` cả 4 đợt 100,0 %"
     doneCriteria: Skill `work-plan` không chứa tên mô hình; tác tử ghi `plan.json`, CMP-25 kiểm lược đồ và mã rồi tạo kế hoạch Chưa duyệt; `sdlc plan import` đưa P0 đến P2 về trạng thái Đã nhận theo commit gộp của PR số 4, 5, 6 và P3 giữ trạng thái đã duyệt; SCR-53 mở được cả 4 đợt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-124
     batch: P3
     description: Điểm cuối kế hoạch triển khai của giai đoạn 5
@@ -5143,12 +5150,10 @@ result:
       brCodes: []
       verify: Test hợp đồng và test quyền đạt
     doneCriteria: 8 điểm cuối đúng `openapi.yaml`, quyền theo mục 5.7 của DDD-05 (duyệt cần vai trò ký Trưởng nhóm kỹ thuật của cổng 5); test hợp đồng đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
-    needsReview: true
-    reviewCauses:
-    - "getWorkPlan: đổi sau commit cơ sở"
-    - "saveTasks: đổi sau commit cơ sở"
-    status: ready
+    needsReview: false
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-125
     batch: P3
     description: "SCR-53: kế hoạch triển khai chi tiết và bảng TSK"
@@ -5185,8 +5190,9 @@ result:
       verify: "Test: gộp 2 TSK thì TSK bị gộp hiện Không áp dụng"
     doneCriteria: "SCR-53 theo prototype: phần tổng quan, mốc, bảng TSK theo thứ tự tô-pô, sửa, gộp, tách khi Chưa duyệt, bảng phủ, tiến độ theo lớp và mốc, mở và duyệt bản sửa đổi; mở được kế hoạch P0 đến P3 của SDLC-Studio. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-126
     batch: P3
     description: "Giai đoạn 5: gói ngữ cảnh của TSK. Mục 5.2 của DDD-05"
@@ -5212,8 +5218,9 @@ result:
       verify: "Test trên TSK mẫu có FR, CMP, SCR: đủ 5 nhóm mục"
     doneCriteria: Gói ngữ cảnh của một TSK SDLC-Studio có mục SRS của từng FR, BR, SCR, API, ERR liên kết, mục DDD của CMP, thực thể, điểm cuối, ADR; TSK có SCR có `tokens.json`, dòng `screens.yaml`, ảnh mặc định; không mục nào chứa bí mật; gói đóng băng khi giao. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-127
     batch: P3
     description: "Giai đoạn 5: giao TSK cho tác tử code (API-08), nhánh và cây làm việc riêng, quy ước commit. Mục 5.3, 9 của DDD-05; skill `code-task` làm lần lượt từng bước và ghi bước làm khác kế hoạch"
@@ -5274,11 +5281,10 @@ result:
       - BR-S5-21
       verify: "Test: commit thiếu `Refs` bị báo kèm mã commit"
     doneCriteria: Giao TSK kiểm đủ 5 điều kiện (ERR-S5-01, 02, 09, 05, ERR-AIC-01, 04); tạo `tsk/<mã>` và cây làm việc phụ; tác tử commit trên nhánh đó; commit sai quy ước hoặc chạm `docs/`, `.sdlc/` bị báo và TSK không sang Chờ nhận; nhiều TSK không phụ thuộc nhau chạy song song; lần giao lại đưa lý do trả lại vào đầu vào. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
-    needsReview: true
-    reviewCauses:
-    - "API-08: đổi sau commit cơ sở"
-    status: ready
+    needsReview: false
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-128
     batch: P3
     description: "Giai đoạn 5: 8 loại kiểm tra của TSK, kiểm thử hợp đồng API và đối chiếu mô hình dữ liệu. Mục 5.4 của DDD-05; ADR-016 (công cụ mặc định của dự án mẫu)"
@@ -5316,8 +5322,9 @@ result:
       verify: Trên SDLC-Studio cả hai ra 0 khác biệt; thêm một điểm cuối không có trong `openapi.yaml` thì ra 1
     doneCriteria: "`runTaskChecks` ghi một `TaskCheckResult` cho mỗi loại trên commit đầu nhánh TSK; trên SDLC-Studio: build, unit_test, lint, secrets đạt; api_contract so điểm cuối đăng ký với `openapi.yaml`; migration so lược đồ tệp YAML với `entities.yaml`; công cụ thiếu thì `not_run` và ERR-S5-05. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-129
     batch: P3
     description: "Giai đoạn 5: tác tử review TSK, nhận và gộp, trả lại, truy vết FR tới mã nguồn. Mục 5.5, 5.6 của DDD-05"
@@ -5364,12 +5371,10 @@ result:
       brCodes: []
       verify: "Repo thử có 2 TSK đã nhận: mỗi FR có đúng tệp và test"
     doneCriteria: "Nhận khi mọi loại Chặn `pass` trên đúng commit đầu nhánh, gộp bằng `git.mergeTask` với thông điệp `<TSK>: merge` và dòng `Refs` gom lại; xung đột thì hủy gộp và ERR-S5-04; trả lại không lý do là ERR-S5-03; `getCodeTrace` liệt kê TSK, tệp, test của mỗi FR từ lịch sử git. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
-    needsReview: true
-    reviewCauses:
-    - "TaskReview: đổi sau commit cơ sở"
-    - "TaskFlag: đổi sau commit cơ sở"
-    status: ready
+    needsReview: false
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-130
     batch: P3
     description: "Giai đoạn 5: 14 kiểm tra CHK-S5 và StagePack của cổng 5. Mục 8 của DDD-05"
@@ -5401,8 +5406,9 @@ result:
       verify: "Test: commit không có mã TSK bị CHK-S5-01 báo; test có `.skip(` bị CHK-S5-10 gắn cờ"
     doneCriteria: 14 CHK-S5 đăng ký vào cổng 5 (máy chủ và dòng lệnh); bước thu thập chạy lại 8 loại kiểm tra trên commit đầu nhánh chính; tầng TSK trong CHK-COR-04. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-131
     batch: P3
     description: Điểm cuối TSK và truy vết mã nguồn của giai đoạn 5
@@ -5446,15 +5452,10 @@ result:
       brCodes: []
       verify: Test hợp đồng và test quyền đạt
     doneCriteria: 7 điểm cuối đúng `openapi.yaml`; giao và chạy kiểm tra là việc nền trả `runId`; quyền nhận, trả lại theo vai trò ký Lập trình viên hoặc Trưởng nhóm kỹ thuật của cổng 5. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
-    needsReview: true
-    reviewCauses:
-    - "getTask: đổi sau commit cơ sở"
-    - "editContextPack: đổi sau commit cơ sở"
-    - "assignTask: đổi sau commit cơ sở"
-    - "runTaskChecks: đổi sau commit cơ sở"
-    - "acceptTask: đổi sau commit cơ sở"
-    status: ready
+    needsReview: false
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-132
     batch: P3
     description: SCR-54 chi tiết TSK và SCR-55 truy vết FR tới mã nguồn
@@ -5492,8 +5493,9 @@ result:
       verify: Test giao diện; mở từ FR-S5-01 hiện đúng TSK
     doneCriteria: SCR-54 hiện trạng thái, bước, gói ngữ cảnh (thêm, bớt mục), tiến độ tác tử, thay đổi theo tệp, kết quả 8 kiểm tra, review, nút giao, nhận, trả lại, xác nhận đã rà, mở CR điền sẵn mã; SCR-55 mở được từ một FR và từ ma trận truy vết. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-133
     batch: P3
     description: "Bộ gọi hệ thống được kiểm thử `http.callSut` (API-10) và đọc môi trường kiểm thử. Mục 9 của DDD-06; `environments.yaml` thuộc CMP-27 (Pha 4): đợt này chỉ đọc tệp viết tay, không có điểm cuối và SCR-65"
@@ -5525,11 +5527,10 @@ result:
       brCodes: []
       verify: Tệp sai lược đồ báo ERR-TRC-01
     doneCriteria: "`http.callSut` chỉ gọi địa chỉ gốc của môi trường đã chọn, thời gian chờ 30 giây, không gọi lại, lấy thông tin xác thực từ kho bí mật theo `secretRef` lúc gọi và che tiêu đề xác thực trong bằng chứng; đọc `environments.yaml` đúng lược đồ `Environment` của DDD-07. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
-    needsReview: true
-    reviewCauses:
-    - "API-10: đổi sau commit cơ sở"
-    status: ready
+    needsReview: false
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-134
     batch: P3
     description: "Giai đoạn 6 phần thực thi: đợt SIT, kết quả TC, kết quả bước, DEF, lịch sử trạng thái, kết quả UAT"
@@ -5563,8 +5564,9 @@ result:
       verify: Đọc ghi khứ hồi; DEF thiếu `requirement` và không `outOfScope` bị lược đồ từ chối
     doneCriteria: Đọc, ghi `runs/`, `defects/DEF-nnn.yaml`, `uat/`, `evidence/` đúng lược đồ DDD-06; DEF là một tầng của chỉ mục truy vết (liên kết lên TC và yêu cầu). Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-135
     batch: P3
     description: "Giai đoạn 6: chạy đợt SIT, nhập kết quả thủ công, TC không ổn định, tỷ lệ đạt. Mục 5.3, 5.4 của DDD-06"
@@ -5604,8 +5606,9 @@ result:
       verify: "Ví dụ: truncate1(188, 200) = 94,0; pass, fail, pass, pass, pass trên cùng build thì pass"
     doneCriteria: "`startTestRun` kiểm bản build, môi trường (ERR-S6-01), kết nối 30 giây (ERR-S6-07), chạy nền: TC API diễn giải `scripts/api`, TC giao diện chạy Playwright qua CMP-19, TC thủ công `not_run`; `tcOutcome`, cờ không ổn định, tỷ lệ đạt đúng ví dụ của SRS-06. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-136
     batch: P3
     description: "Giai đoạn 6: tác tử viết kịch bản tự động (skill test-script)"
@@ -5630,8 +5633,9 @@ result:
       verify: "Test với bộ nối giả: tệp nhập `fs` bị loại"
     doneCriteria: Tác tử `test-script` viết `scripts/ui/<TC>.spec.ts` và `scripts/api/<TC>.yaml` cho TC tự động của bộ đã duyệt, mỗi tệp ghi mã TC, commit theo TC; tệp giao diện nhập module khác `@playwright/test` bị loại. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-137
     batch: P3
     description: "Giai đoạn 6: sổ lỗi, kiểm thử lại, UAT, biên bản nghiệm thu, lỗi lọt, CHK-S6 phần thực thi. Mục 5.5, 5.6, 8 của DDD-06"
@@ -5685,8 +5689,9 @@ result:
       verify: "Test: TC Bắt buộc `not_run` trên bản build nộp cổng bị CHK-S6-03 báo"
     doneCriteria: DEF theo sơ đồ trạng thái (ERR-DOC-01, ERR-S6-03, 04, 05); sang Chờ kiểm thử lại thì tự chạy đợt SIT trên `fixBuild`; UAT chặn khi còn DEF Nghiêm trọng, Cao (ERR-S6-02); biên bản 5 mục sinh không qua tác tử; CHK-S6-03 đến 07, 09, 11 chạy trên dữ liệu thật. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-138
     batch: P3
     description: Điểm cuối thực thi của giai đoạn 6
@@ -5731,14 +5736,10 @@ result:
       brCodes: []
       verify: Test hợp đồng và test quyền đạt
     doneCriteria: 11 điểm cuối đúng `openapi.yaml`; quyền theo mục 5.7 DDD-06 (Hoãn cần vai trò ký Trưởng nhóm kiểm thử, ghi UAT cần vai trò Người dùng nghiệp vụ); test hợp đồng đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
-    needsReview: true
-    reviewCauses:
-    - "startTestRun: đổi sau commit cơ sở"
-    - "createDefect: đổi sau commit cơ sở"
-    - "changeDefectStatus: đổi sau commit cơ sở"
-    - "listUatResults: đổi sau commit cơ sở"
-    status: ready
+    needsReview: false
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-139
     batch: P3
     description: "SCR-60 đến SCR-64: đợt SIT, nhập kết quả thủ công, sổ lỗi, phiên UAT, biên bản nghiệm thu"
@@ -5784,8 +5785,9 @@ result:
       verify: Test giao diện; axe 0 vi phạm
     doneCriteria: 5 màn hình theo prototype; từ bước UAT Không đạt mở biểu mẫu DEF đã điền `uatStep`; SCR-59 thêm lại liên kết "Mở đợt chạy SIT" (CR số 14 điểm 32). Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-140
     batch: P3
     description: Test giao diện đầu cuối của giai đoạn 5, 6 và báo cáo chi phí; chụp lại prototype của màn hình mới
@@ -5815,8 +5817,9 @@ result:
       verify: Chromium và Edge đạt trên máy đám mây và máy Windows
     doneCriteria: Playwright (Chromium, Edge) có luồng UC-15.1 đến 15.5, UC-16.2 đến 16.5 và SCR-17 trên dự án thử; Edge đạt với thời gian chờ mặc định. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-141
     batch: P3
     description: "Đóng Pha 3: dự án mẫu chạy giai đoạn 5, 6 trên sản phẩm, cổng 5 và 6, dọn tập lệnh cũ. CR số 14 điểm 44 (bỏ `tools/tsd-ddd/gen.py`, `spec/*.txt`); `tools/plan/design.py` chuyển sang đọc `docs/DDD/_data`"
@@ -5850,8 +5853,9 @@ result:
       verify: Cổng 5 và cổng 6 ở Đã ký trên bản sao; biên bản đủ số liệu
     doneCriteria: "Trên SDLC-Studio: ít nhất một TSK của P3 giao qua sản phẩm, qua 8 kiểm tra và được nhận; một đợt SIT trên bản build của Studio (môi trường SIT là phiên `sdlc serve` thứ hai), UAT một UC, biên bản nghiệm thu; cổng 5 và cổng 6 nộp, review, ký trên sản phẩm; `tools/plan` đọc `_data` và `tools/tsd-ddd` cũ được bỏ; biên bản `tools/dev/p3-acceptance.md`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
     needsReview: false
-    status: ready
+    status: accepted
     returnCount: 0
+    mergeCommit: 0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39
   - code: TSK-142
     batch: P3
     description: "SCR-62: cột Tiêu đề của bảng DEF như prototype (dòng đầu của Bước tái hiện, tối đa 80 ký tự); không đổi API và lược đồ"
@@ -5878,8 +5882,8 @@ result:
     doneCriteria: Bảng DEF trên SCR-62 có cột Tiêu đề ngay sau cột Mã như prototype SCR-62; tiêu đề là dòng đầu của Bước tái hiện, quá 80 ký tự thì cắt kèm dấu ba chấm; unit test của màn hình đạt; không đổi openapi.yaml và lược đồ DEF
     needsReview: false
     status: accepted
-    branch: tsk/TSK-142
     returnCount: 0
+    branch: tsk/TSK-142
     mergeCommit: 42d483902e2cba118e697c2912b10a5f1daca2de
   reviews:
   - task: TSK-142
@@ -6069,6 +6073,8 @@ result:
     BR-S5-01:
     - packages/stages/s5/src/checks.test.ts
     - packages/stages/s6/src/rules.test.ts
+    BR-S5-02:
+    - packages/stages/s5/src/checks.test.ts
     BR-S5-03:
     - tools/checks/checks.test.ts
     BR-S5-04:
@@ -6079,8 +6085,16 @@ result:
     - packages/web/src/screens/s5/s5b.test.tsx
     BR-S5-06:
     - packages/stages/s5/src/checks.test.ts
+    BR-S5-07:
+    - packages/stages/s5/src/assign.test.ts
+    BR-S5-08:
+    - packages/stages/s5/src/assign.test.ts
+    BR-S5-09:
+    - packages/stages/s5/src/checks.test.ts
     BR-S5-21:
     - packages/stages/s5/src/checks.test.ts
+    BR-S5-22:
+    - packages/stages/s5/src/assign.test.ts
     BR-S5-23:
     - packages/stages/s5/src/checks-run.test.ts
     BR-S5-24:
@@ -6974,6 +6988,10 @@ result:
     - tools/plan/spec/P2.yaml
     - tools/tsd-ddd/to-data.mjs
     - tools/uiux/screens/core_a.py
+    0dbd1e0c1ad85fcb8cd6ee6a898fe2cd85100c39:
+    - packages/stages/s5/src/checks.test.ts
+    - packages/stages/s5/src/checks.ts
+    - tools/dev/p3-acceptance.md
     42d483902e2cba118e697c2912b10a5f1daca2de:
     - packages/web/src/locales/en.json
     - packages/web/src/locales/vi.json
