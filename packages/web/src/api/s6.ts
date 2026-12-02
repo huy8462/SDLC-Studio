@@ -11,7 +11,7 @@ import {
   type UseQueryResult,
 } from '@tanstack/react-query';
 
-import type { ApiError, Body, Schemas } from './client.js';
+import { API_BASE, type ApiError, type Body, type Schemas } from './client.js';
 import { runEventsUrl, useApi, type DocumentMeta } from './endpoints.js';
 
 export type TestRun = Schemas['TestRun'];
@@ -98,14 +98,14 @@ export function useSaveManualResult(
   id: string,
   seq: number,
   tc: string,
-): UseMutationResult<TcResult, ApiError, StepResult[]> {
+): UseMutationResult<TcResult, ApiError, { steps: StepResult[]; evidence?: string[] }> {
   const api = useApi();
   const refresh = useRefresh(id);
   return useMutation({
-    mutationFn: (steps) =>
+    mutationFn: (body) =>
       api.call('saveManualResult', `${s6(id)}/runs/${seq}/results/${enc(tc)}`, {
         method: 'PUT',
-        body: { steps },
+        body,
       }),
     onSuccess: refresh,
   });
@@ -177,15 +177,16 @@ export function useStartUat(
 
 export function useSaveUatResult(
   id: string,
-): UseMutationResult<UatResult, ApiError, { uc: string; build: string; steps: StepResult[] }> {
+): UseMutationResult<
+  UatResult,
+  ApiError,
+  { uc: string; build: string; steps: StepResult[]; evidence?: string[] }
+> {
   const api = useApi();
   const refresh = useRefresh(id);
   return useMutation({
-    mutationFn: ({ uc, build, steps }) =>
-      api.call('saveUatResult', `${s6(id)}/uat/${enc(uc)}`, {
-        method: 'PUT',
-        body: { build, steps },
-      }),
+    mutationFn: ({ uc, ...body }) =>
+      api.call('saveUatResult', `${s6(id)}/uat/${enc(uc)}`, { method: 'PUT', body }),
     onSuccess: refresh,
   });
 }
@@ -203,5 +204,28 @@ export function useComposeAcceptance(
         body: { build },
       }),
     onSuccess: refresh,
+  });
+}
+
+/** Thư mục bằng chứng trong repo (mục 5 của DDD-06). */
+export const EVIDENCE_DIR = '.sdlc/stages/S6/evidence';
+
+/** Địa chỉ tải về một tệp bằng chứng (`downloadEvidence`); đường dẫn ngoài thư mục bằng chứng: `undefined`. */
+export function evidenceUrl(id: string, path: string): string | undefined {
+  if (!path.startsWith(`${EVIDENCE_DIR}/`)) return undefined;
+  return `${API_BASE}${s6(id)}/evidence/${enc(path.slice(EVIDENCE_DIR.length + 1))}`;
+}
+
+/** Tải tệp bằng chứng lên (`uploadEvidence`); trả đường dẫn lưu theo mã băm. */
+export function useUploadEvidence(
+  id: string,
+): UseMutationResult<{ path: string; sha256: string }, ApiError, File> {
+  const api = useApi();
+  return useMutation({
+    mutationFn: (file) => {
+      const form = new FormData();
+      form.append('file', file, file.name);
+      return api.call('uploadEvidence', `${s6(id)}/evidence`, { method: 'POST', body: form });
+    },
   });
 }

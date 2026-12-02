@@ -7,8 +7,8 @@
  *
  * Tóm tắt đợt: tỷ lệ đạt (cắt một chữ số), Không đạt, Chờ nhập thủ công, Không ổn định. Bảng theo TC
  * có liên kết "Nhập kết quả" (SCR-61) cho TC thủ công và "Ghi DEF" (SCR-62) cho TC không đạt; bảng
- * theo mã yêu cầu lấy cột Yêu cầu nguồn của bảng TC. Bằng chứng hiện đường dẫn tệp trong repo (chưa có
- * điểm cuối tải tệp bằng chứng).
+ * theo mã yêu cầu lấy cột Yêu cầu nguồn của bảng TC. Bằng chứng là liên kết tải về (`downloadEvidence`,
+ * TSK-146).
  */
 import { Button, NativeSelect, TextInput } from '@mantine/core';
 import { useState } from 'react';
@@ -29,6 +29,7 @@ import {
   usedValues,
   type TcBuildOutcome,
 } from './exec-text.js';
+import { EvidenceLinks } from './Evidence.js';
 import { allTestCases } from './s6-text.js';
 import { RoleNotice, s6Link, useS6Roles, useTestViews } from './TestPlan.js';
 
@@ -311,11 +312,7 @@ export function TestRun() {
                             ) : null}
                           </td>
                           <td>
-                            {r.evidence.map((e) => (
-                              <code key={e} className="mono">
-                                {e}
-                              </code>
-                            ))}
+                            <EvidenceLinks projectId={projectId} paths={r.evidence} />
                           </td>
                           <td>
                             <div className="row">

@@ -2574,6 +2574,13 @@
       "toUat": "Open the UAT session",
       "versionBuild": "Version {{version}} · build {{build}}",
       "edit": "Edit the conclusion"
+    },
+    "evidence": {
+      "label": "Evidence files",
+      "choose": "Choose files",
+      "remove": "Remove",
+      "removeNamed": "Remove file {{name}}",
+      "hint": "PNG, JPEG, PDF or TXT, at most 10 MB per file. Files are stored in the project repo by hash."
     }
   },
   "s7": {

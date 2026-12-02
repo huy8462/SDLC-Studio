@@ -2096,6 +2096,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{projectId}/s6/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Tải lên tệp bằng chứng (PNG, JPEG, PDF, TXT, tối đa 10 MB), lưu theo mã băm */
+        post: operations["uploadEvidence"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{projectId}/s6/evidence/{evidenceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tải về tệp bằng chứng */
+        get: operations["downloadEvidence"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{projectId}/s7/environments": {
         parameters: {
             query?: never;
@@ -4168,6 +4202,8 @@ export interface components {
             build: string;
             /** @description Kết quả từng bước Ràng buộc: Bước fail bắt buộc có message (ERR-S6-06) */
             steps: components["schemas"]["StepResult"][];
+            /** @description Bằng chứng Ràng buộc: Ở `.sdlc/stages/S6/evidence/`; không chứa thông tin xác thực */
+            evidence?: string[];
             /** @description Người ghi */
             recordedBy: string;
             /**
@@ -9293,6 +9329,7 @@ export interface operations {
             content: {
                 "application/json": {
                     steps: components["schemas"]["StepResult"][];
+                    evidence?: string[];
                 };
             };
         };
@@ -9371,6 +9408,7 @@ export interface operations {
                     reproSteps: string;
                     /** @enum {string} */
                     source: "sit" | "uat" | "performance" | "security";
+                    evidence?: string[];
                 };
             };
         };
@@ -9540,6 +9578,7 @@ export interface operations {
                 "application/json": {
                     build: string;
                     steps: components["schemas"]["StepResult"][];
+                    evidence?: string[];
                 };
             };
         };
@@ -9605,6 +9644,69 @@ export interface operations {
                     "application/json": components["schemas"]["Error"];
                 };
             };
+        };
+    };
+    uploadEvidence: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                    /** @description JSON mô tả tệp */
+                    meta?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Thành công */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        path: string;
+                        sha256: string;
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    downloadEvidence: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: string;
+                evidenceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Tệp */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     listEnvironments: {

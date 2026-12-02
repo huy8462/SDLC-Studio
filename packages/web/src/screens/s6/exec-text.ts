@@ -288,6 +288,7 @@ export interface DefectPrefill {
   readonly build: string;
   readonly reproSteps: string;
   readonly source: Defect['source'];
+  readonly evidence: readonly string[];
 }
 
 export function defectPrefill(params: URLSearchParams): DefectPrefill {
@@ -305,6 +306,7 @@ export function defectPrefill(params: URLSearchParams): DefectPrefill {
         : get('uatStep') !== ''
           ? 'uat'
           : 'sit',
+    evidence: params.getAll('evidence').filter((e) => e.trim() !== ''),
   };
 }
 
@@ -320,6 +322,7 @@ export function newDefectQuery(p: Partial<DefectPrefill>): string {
   set('build', p.build);
   set('repro', p.reproSteps);
   set('source', p.source);
+  for (const e of p.evidence ?? []) q.append('evidence', e);
   return `?${q.toString()}`;
 }
 

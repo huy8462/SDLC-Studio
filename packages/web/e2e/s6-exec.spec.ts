@@ -109,6 +109,19 @@ test('UC-16.3 đến UC-16.5: đợt SIT, DEF, UAT, biên bản nghiệm thu', a
   await step1.getByLabel('Đạt', { exact: true }).check();
   await step2.getByLabel('Không đạt').check();
   await step2.getByLabel('Nhận xét').fill('Mục mới không hiện trong danh sách');
+  // Tệp bằng chứng (TSK-146): tải lên ngay khi chọn, có liên kết tải về.
+  await manual.locator('input[type="file"]').setInputFiles({
+    name: 'man-hinh.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]),
+  });
+  const evidenceLink = manual.locator('[data-field="evidence"] a');
+  await expect(evidenceLink).toHaveCount(1);
+  const download = await page.request.get(
+    `${studio.origin}${(await evidenceLink.getAttribute('href')) ?? ''}`,
+  );
+  expect(download.status()).toBe(200);
+  expect(download.headers()['content-type']).toContain('image/png');
   expect(await axeSerious(page, 'SCR-61')).toEqual([]);
   await manual.getByRole('button', { name: 'Lưu kết quả' }).click();
   await expect(manual).toContainText('Kết quả TC: Không đạt');

@@ -44,6 +44,7 @@ import {
   SEVERITIES,
   type DefectFilter,
 } from './exec-text.js';
+import { EvidenceField, EvidenceLinks } from './Evidence.js';
 import { allTestCases } from './s6-text.js';
 import { RoleNotice, s6Link, useS6Roles, useTestViews } from './TestPlan.js';
 
@@ -80,6 +81,7 @@ function NewDefect({ projectId }: { readonly projectId: string }) {
   const [severity, setSeverity] = useState<Severity | ''>('');
   const [reproSteps, setReproSteps] = useState(pre.reproSteps);
   const [source, setSource] = useState<Defect['source']>(pre.source);
+  const [evidence, setEvidence] = useState<string[]>([...pre.evidence]);
   const ready =
     BUILD.test(build.trim()) &&
     reproSteps.trim() !== '' &&
@@ -105,6 +107,7 @@ function NewDefect({ projectId }: { readonly projectId: string }) {
               ...(requirement.trim() ? { requirement: requirement.trim() } : {}),
               ...(outOfScope && crCode.trim() ? { crCode: crCode.trim() } : {}),
               ...(severity ? { severity } : {}),
+              ...(evidence.length > 0 ? { evidence } : {}),
             };
             create.mutate(body, {
               onSuccess: (d) =>
@@ -194,6 +197,7 @@ function NewDefect({ projectId }: { readonly projectId: string }) {
             value={reproSteps}
             onChange={(e) => setReproSteps(e.currentTarget.value)}
           />
+          <EvidenceField projectId={projectId} value={evidence} onChange={setEvidence} />
           {create.isError ? <ErrorAlert error={create.error} /> : null}
           <div className="row">
             <Button type="submit" disabled={!ready} loading={create.isPending}>
@@ -276,11 +280,7 @@ function DefectDetail({
             <>
               <dt>{t('s6x.run.colEvidence')}</dt>
               <dd>
-                {def.evidence.map((e) => (
-                  <code key={e} className="mono">
-                    {e}
-                  </code>
-                ))}
+                <EvidenceLinks projectId={projectId} paths={def.evidence} />
               </dd>
             </>
           ) : null}

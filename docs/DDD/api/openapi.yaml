@@ -6760,6 +6760,10 @@ paths:
                   type: array
                   items:
                     $ref: "#/components/schemas/StepResult"
+                evidence:
+                  type: array
+                  items:
+                    type: string
               additionalProperties: false
               required:
               - steps
@@ -6892,6 +6896,10 @@ paths:
                   - uat
                   - performance
                   - security
+                evidence:
+                  type: array
+                  items:
+                    type: string
               additionalProperties: false
               required:
               - build
@@ -7124,6 +7132,10 @@ paths:
                   type: array
                   items:
                     $ref: "#/components/schemas/StepResult"
+                evidence:
+                  type: array
+                  items:
+                    type: string
               additionalProperties: false
               required:
               - build
@@ -7212,6 +7224,107 @@ paths:
                 $ref: "#/components/schemas/Error"
       x-errors:
       - ERR-S6-02
+  /api/v1/projects/{projectId}/s6/evidence:
+    post:
+      operationId: uploadEvidence
+      summary: Tải lên tệp bằng chứng (PNG, JPEG, PDF, TXT, tối đa 10 MB), lưu theo mã băm
+      tags:
+      - Giai đoạn 6
+      x-ddd: DDD-06
+      x-cmp: CMP-26
+      x-scr:
+      - SCR-61
+      - SCR-62
+      - SCR-63
+      x-fr:
+      - FR-S6-09
+      - FR-S6-10
+      - FR-S6-14
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                meta:
+                  type: string
+                  description: JSON mô tả tệp
+              required:
+              - file
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "201":
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  path:
+                    type: string
+                  sha256:
+                    type: string
+                additionalProperties: false
+                required:
+                - path
+                - sha256
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/projects/{projectId}/s6/evidence/{evidenceId}:
+    get:
+      operationId: downloadEvidence
+      summary: Tải về tệp bằng chứng
+      tags:
+      - Giai đoạn 6
+      x-ddd: DDD-06
+      x-cmp: CMP-26
+      x-scr:
+      - SCR-60
+      - SCR-61
+      - SCR-62
+      - SCR-63
+      x-fr:
+      - FR-S6-09
+      - FR-S6-10
+      - FR-S6-14
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: evidenceId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Tệp
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s7/environments:
     get:
       operationId: listEnvironments
@@ -12247,6 +12360,11 @@ components:
           items:
             $ref: "#/components/schemas/StepResult"
           description: "Kết quả từng bước Ràng buộc: Bước fail bắt buộc có message (ERR-S6-06)"
+        evidence:
+          type: array
+          items:
+            type: string
+          description: "Bằng chứng Ràng buộc: Ở `.sdlc/stages/S6/evidence/`; không chứa thông tin xác thực"
         recordedBy:
           type: string
           description: Người ghi

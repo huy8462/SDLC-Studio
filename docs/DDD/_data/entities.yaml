@@ -3179,6 +3179,11 @@ entities:
     required: true
     constraint: Bước fail bắt buộc có message (ERR-S6-06)
     description: Kết quả từng bước
+  - name: evidence
+    type: list:path
+    required: false
+    constraint: Ở `.sdlc/stages/S6/evidence/`; không chứa thông tin xác thực
+    description: Bằng chứng
   - name: recordedBy
     type: ref:User
     required: true

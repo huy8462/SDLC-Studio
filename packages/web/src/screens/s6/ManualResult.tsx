@@ -4,7 +4,8 @@
  * Bảng bước lấy từ cột Các bước và Kết quả mong đợi của TC (như SCR-58). Mỗi bước chọn Đạt hoặc Không
  * đạt; bước Không đạt cần nhận xét 5 đến 2.000 ký tự. "Lưu kết quả" gọi `saveManualResult` với các
  * bước đã chọn. Có bước Không đạt thì "Ghi DEF từ bước không đạt" mở biểu mẫu DEF của SCR-62 đã điền
- * TC, bản build, mã yêu cầu và bước tái hiện. Bằng chứng tải lên chưa có điểm cuối (ghi CR-015).
+ * TC, bản build, mã yêu cầu, bước tái hiện và tệp bằng chứng. Tệp bằng chứng tải lên ngay khi chọn và
+ * gửi cùng lần lưu (TSK-146).
  */
 import { Button } from '@mantine/core';
 import { useEffect, useState } from 'react';
@@ -25,6 +26,7 @@ import {
 } from './exec-text.js';
 import { allTestCases, stepsOf } from './s6-text.js';
 import { StepForm } from './StepForm.js';
+import { EvidenceField } from './Evidence.js';
 import { RoleNotice, s6Link, useS6Roles, useTestViews } from './TestPlan.js';
 import { runLink } from './TestRun.js';
 
@@ -42,12 +44,14 @@ export function ManualResult() {
   const testCase = views.views ? allTestCases(views.views).find((c) => c.code === tc) : undefined;
   const steps = testCase ? stepsOf(testCase) : [];
   const [drafts, setDrafts] = useState<Map<number, StepDraft>>(new Map());
+  const [evidence, setEvidence] = useState<string[]>([]);
   const [loadedFor, setLoadedFor] = useState('');
   const [tried, setTried] = useState(false);
   const key = `${seq}/${tc}/${result?.steps.length ?? 0}`;
   useEffect(() => {
     if (result && loadedFor !== key) {
       setDrafts(draftsOf(result.steps));
+      setEvidence([...(result.evidence ?? [])]);
       setLoadedFor(key);
     }
   }, [result, key, loadedFor]);
@@ -118,7 +122,7 @@ export function ManualResult() {
               e.preventDefault();
               setTried(true);
               if (problems.length > 0) return;
-              save.mutate(stepResultsOf(drafts));
+              save.mutate({ steps: stepResultsOf(drafts), evidence });
             }}
           >
             <StepForm
@@ -128,6 +132,16 @@ export function ManualResult() {
               showErrors={tried}
               onChange={(n, d) => setDrafts((m) => new Map(m).set(n, d))}
             />
+            <section className="card" aria-label={t('s6x.evidence.label')}>
+              <div className="card-b">
+                <EvidenceField
+                  projectId={projectId}
+                  value={evidence}
+                  onChange={setEvidence}
+                  disabled={roles.canEdit === false}
+                />
+              </div>
+            </section>
             {save.isError ? <ErrorAlert error={save.error} /> : null}
             {save.isSuccess ? (
               <div className="alert t-green" role="status">
@@ -147,6 +161,7 @@ export function ManualResult() {
                     ...(testCase?.sources[0] ? { requirement: testCase.sources[0] } : {}),
                     reproSteps: reproOf(steps, saved),
                     source: 'sit',
+                    evidence: save.data?.evidence ?? result?.evidence ?? [],
                   })}`}
                 >
                   {t('s6x.manual.logDefect')}

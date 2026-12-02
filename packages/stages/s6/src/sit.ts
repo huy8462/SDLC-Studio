@@ -59,6 +59,7 @@ import {
   runCode,
   runPath,
 } from './exec-store.js';
+import { evidenceListOf } from './evidence.js';
 import { manualSteps, withManualResult } from './outcome.js';
 import type { TestCase } from './rules.js';
 import { testCasesAt } from './routes.js';
@@ -397,6 +398,20 @@ export async function getTestRun(
   return run ? ok(run) : err('SYS-03', { sitRunId: seq });
 }
 
+/** Kết quả TC mang danh sách bằng chứng mới (rỗng thì bỏ trường). Hàm thuần. */
+function withEvidence(
+  v: { run: TestRun; result: TcResult },
+  evidence: readonly string[],
+): { run: TestRun; result: TcResult } {
+  const rest: TcResult = { ...v.result };
+  delete (rest as { evidence?: readonly string[] }).evidence;
+  const result: TcResult = evidence.length === 0 ? rest : { ...rest, evidence: [...evidence] };
+  return {
+    run: { ...v.run, results: v.run.results.map((r) => (r.tc === result.tc ? result : r)) },
+    result,
+  };
+}
+
 /** `saveManualResult` (FR-S6-09, ERR-S6-06): ghi kết quả từng bước của một TC trong đợt. */
 export async function saveManualResult(
   ctx: Ctx,
@@ -405,6 +420,7 @@ export async function saveManualResult(
   seq: number,
   tc: string,
   stepsInput: unknown,
+  evidenceInput?: unknown,
 ): Promise<Result<TcResult>> {
   const allowed = authorize(actor, 'document.edit');
   if (!allowed.ok) return allowed;
@@ -418,8 +434,11 @@ export async function saveManualResult(
   if (!exec.ok) return exec;
   const run = exec.value.data.runs.find((r) => r.seq === seq);
   if (run === undefined) return err('SYS-03', { sitRunId: seq });
-  const next = withManualResult(run, tc, steps.value);
-  if (!next.ok) return next;
+  const ev = await evidenceListOf(opened.repo, head.value, evidenceInput);
+  if (!ev.ok) return ev;
+  const manual = withManualResult(run, tc, steps.value);
+  if (!manual.ok) return manual;
+  const next = ev.value === undefined ? manual : ok(withEvidence(manual.value, ev.value));
   const file = runPath(seq);
   const base = exec.value.blobs.get(file);
   const done = await commit(

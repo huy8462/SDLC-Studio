@@ -1655,7 +1655,7 @@ endpoints:
   scr: SCR-61
   fr: FR-S6-09
   cmp: CMP-26
-  input: "{steps:list:StepResult!}"
+  input: "{steps:list:StepResult!, evidence:list:path}"
   output: TcResult
   errors: ERR-S6-06
 - doc: DDD-06
@@ -1678,7 +1678,7 @@ endpoints:
   scr: SCR-62
   fr: FR-S6-10
   cmp: CMP-26
-  input: "{tc:code, uatStep:string, requirement:code, outOfScope:boolean, crCode:string, build:string!, severity:enum[critical, high, medium, low], reproSteps:text!, source:enum[sit, uat, performance, security]!}"
+  input: "{tc:code, uatStep:string, requirement:code, outOfScope:boolean, crCode:string, build:string!, severity:enum[critical, high, medium, low], reproSteps:text!, source:enum[sit, uat, performance, security]!, evidence:list:path}"
   output: Defect
   errors: ERR-S6-05
 - doc: DDD-06
@@ -1726,7 +1726,7 @@ endpoints:
   scr: SCR-63
   fr: FR-S6-14, FR-S6-21
   cmp: CMP-26
-  input: "{build:string!, steps:list:StepResult!}"
+  input: "{build:string!, steps:list:StepResult!, evidence:list:path}"
   output: UatResult
   errors: ERR-S6-06
 - doc: DDD-06
@@ -1741,6 +1741,27 @@ endpoints:
   input: "{build:string!}"
   output: Document
   errors: ERR-S6-02
+- doc: DDD-06
+  group: Giai đoạn 6
+  method: POST
+  path: /projects/{projectId}/s6/evidence
+  operation: uploadEvidence
+  summary: Tải lên tệp bằng chứng (PNG, JPEG, PDF, TXT, tối đa 10 MB), lưu theo mã băm
+  scr: SCR-61, SCR-62, SCR-63
+  fr: FR-S6-09, FR-S6-10, FR-S6-14
+  cmp: CMP-26
+  input: file
+  output: "{path:path!, sha256:string!}"
+- doc: DDD-06
+  group: Giai đoạn 6
+  method: GET
+  path: /projects/{projectId}/s6/evidence/{evidenceId}
+  operation: downloadEvidence
+  summary: Tải về tệp bằng chứng
+  scr: SCR-60, SCR-61, SCR-62, SCR-63
+  fr: FR-S6-09, FR-S6-10, FR-S6-14
+  cmp: CMP-26
+  output: file
 - doc: DDD-07
   group: Giai đoạn 7
   method: GET

@@ -158,6 +158,7 @@ Nơi lưu: `.sdlc/stages/S6/uat/<mã UC>-<bản build>.yaml`. Thành phần qu�
 | `uc` | code | M |  | Kịch bản theo UC |
 | `build` | string | M |  | Bản build |
 | `steps` | list:StepResult | M | Bước fail bắt buộc có message (ERR-S6-06) | Kết quả từng bước |
+| `evidence` | list:path | O | Ở `.sdlc/stages/S6/evidence/`; không chứa thông tin xác thực | Bằng chứng |
 | `recordedBy` | ref:User | M |  | Người ghi |
 | `recordedAt` | datetime | M |  | Thời điểm |
 
@@ -253,6 +254,8 @@ Dữ liệu kiểm thử là dữ liệu giả: tệp `test-data` có `sample: t
 
 Mỗi `TcResult` ghi `build`. Bằng chứng lưu ở `.sdlc/stages/S6/evidence/SIT-<nnn>/<TC>/`. Bản build là chuỗi do dự án đặt; với dự án mẫu là mã commit 12 ký tự của nhánh chính.
 
+Tệp bằng chứng người dùng tải lên (`uploadEvidence`, cho bước TC thủ công, DEF, bước UAT): PNG, JPEG, PDF hoặc TXT, tối đa 10 MB, loại kiểm bằng chữ ký đầu tệp (TXT là UTF-8 không có byte 0); sai loại hoặc cỡ: SYS-02. Tệp lưu ở `.sdlc/stages/S6/evidence/files/<sha256>.<đuôi>` bằng một commit; cùng nội dung tải lần hai không ghi thêm. Tên tệp gốc chỉ dùng để lấy đuôi, không thành đường dẫn. `saveManualResult`, `createDefect`, `saveUatResult` nhận `evidence` là danh sách đường dẫn đó (phải có trong repo). `downloadEvidence` nhận đường dẫn dưới `evidence/` (một đoạn đã mã hóa URL), không nhận `..`, trả tệp tại đầu nhánh.
+
 `saveManualResult`: bước `fail` phải có `message` (ERR-S6-06); kết quả TC là `fail` khi có ít nhất một bước `fail`.
 
 ### 5.4. Kết quả theo bản build, TC không ổn định, tỷ lệ đạt (BR-S6-23, BR-S6-24, FR-S6-17)
@@ -301,14 +304,16 @@ Lỗi lọt theo BR-S6-22: DEF có `source = uat` mà `requirement` có ít nh�
 | `GET /projects/{projectId}/s6/runs` | `listTestRuns` | Các đợt chạy SIT | SCR-60 | FR-S6-08, FR-S6-17 | CMP-26 |  | `TestRun[]` |  |
 | `POST /projects/{projectId}/s6/runs` | `startTestRun` | Chạy một đợt SIT trên một bản build | SCR-60 | FR-S6-08, FR-S6-21 | CMP-26 | `{build:string!, environment:string!, testCases:list:string}` | `TestRun` | ERR-S6-01, ERR-S6-07 |
 | `GET /projects/{projectId}/s6/runs/{sitRunId}` | `getTestRun` | Kết quả từng TC của một đợt | SCR-60 | FR-S6-08 | CMP-26 |  | `TestRun` |  |
-| `PUT /projects/{projectId}/s6/runs/{sitRunId}/results/{tc}` | `saveManualResult` | Nhập kết quả thủ công theo từng bước | SCR-61 | FR-S6-09 | CMP-26 | `{steps:list:StepResult!}` | `TcResult` | ERR-S6-06 |
+| `PUT /projects/{projectId}/s6/runs/{sitRunId}/results/{tc}` | `saveManualResult` | Nhập kết quả thủ công theo từng bước | SCR-61 | FR-S6-09 | CMP-26 | `{steps:list:StepResult!, evidence:list:path}` | `TcResult` | ERR-S6-06 |
 | `GET /projects/{projectId}/s6/defects` | `listDefects` | Sổ lỗi | SCR-62 | FR-S6-10, FR-S6-16 | CMP-26 | `{status:string, severity:string}` | `Defect[]` |  |
-| `POST /projects/{projectId}/s6/defects` | `createDefect` | Tạo DEF | SCR-62 | FR-S6-10 | CMP-26 | `{tc:code, uatStep:string, requirement:code, outOfScope:boolean, crCode:string, build:string!, severity:enum[critical, high, medium, low], reproSteps:text!, source:enum[sit, uat, performance, security]!}` | `Defect` | ERR-S6-05 |
+| `POST /projects/{projectId}/s6/defects` | `createDefect` | Tạo DEF | SCR-62 | FR-S6-10 | CMP-26 | `{tc:code, uatStep:string, requirement:code, outOfScope:boolean, crCode:string, build:string!, severity:enum[critical, high, medium, low], reproSteps:text!, source:enum[sit, uat, performance, security]!, evidence:list:path}` | `Defect` | ERR-S6-05 |
 | `POST /projects/{projectId}/s6/defects/{def}/status` | `changeDefectStatus` | Chuyển trạng thái DEF | SCR-62 | FR-S6-11, FR-S6-12 | CMP-26 | `{to:enum[fixing, awaiting_retest, closed, not_a_defect, deferred]!, decisionReason:text, fixBuild:string}` | `Defect` | ERR-S6-03, ERR-S6-04 |
 | `GET /projects/{projectId}/s6/uat` | `listUatResults` | Kịch bản UAT và kết quả theo UC | SCR-63 | FR-S6-13 | CMP-26 | `{build:string}` | `{scripts:list:object!, results:list:UatResult!}` |  |
 | `POST /projects/{projectId}/s6/uat/{uc}/start` | `startUat` | Bắt đầu phiên UAT của một UC | SCR-63 | FR-S6-20 | CMP-26 | `{build:string!}` | `UatResult` | ERR-S6-02 |
-| `PUT /projects/{projectId}/s6/uat/{uc}` | `saveUatResult` | Ghi kết quả từng bước UAT | SCR-63 | FR-S6-14, FR-S6-21 | CMP-26 | `{build:string!, steps:list:StepResult!}` | `UatResult` | ERR-S6-06 |
+| `PUT /projects/{projectId}/s6/uat/{uc}` | `saveUatResult` | Ghi kết quả từng bước UAT | SCR-63 | FR-S6-14, FR-S6-21 | CMP-26 | `{build:string!, steps:list:StepResult!, evidence:list:path}` | `UatResult` | ERR-S6-06 |
 | `POST /projects/{projectId}/s6/acceptance` | `composeAcceptanceReport` | Lập biên bản nghiệm thu từ kết quả SIT, UAT | SCR-64 | FR-S6-15, FR-S6-16 | CMP-26 | `{build:string!}` | `Document` | ERR-S6-02 |
+| `POST /projects/{projectId}/s6/evidence` | `uploadEvidence` | Tải lên tệp bằng chứng (PNG, JPEG, PDF, TXT, tối đa 10 MB), lưu theo mã băm | SCR-61, SCR-62, SCR-63 | FR-S6-09, FR-S6-10, FR-S6-14 | CMP-26 | `file` | `{path:path!, sha256:string!}` |  |
+| `GET /projects/{projectId}/s6/evidence/{evidenceId}` | `downloadEvidence` | Tải về tệp bằng chứng | SCR-60, SCR-61, SCR-62, SCR-63 | FR-S6-09, FR-S6-10, FR-S6-14 | CMP-26 |  | `file` |  |
 <!-- GEN:ENDPOINTS:END -->
 
 ## 7. Sơ đồ tuần tự

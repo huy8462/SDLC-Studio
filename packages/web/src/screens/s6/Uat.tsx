@@ -6,7 +6,8 @@
  * mỗi UC với số bước và kết quả trên bản build. `/stage/6/uat/:uc` mở một kịch bản: "Bắt đầu phiên UAT"
  * gọi `startUat` (còn DEF mức Nghiêm trọng hoặc Cao chưa đóng thì ERR-S6-02 kèm danh sách mã), rồi
  * từng bước chọn Đạt hoặc Không đạt; "Lưu kết quả" gọi `saveUatResult`. Bước Không đạt có liên kết
- * "Ghi DEF" mở biểu mẫu DEF điền sẵn bước UAT (`UC-x#n`), FR của bước và bản build.
+ * "Ghi DEF" mở biểu mẫu DEF điền sẵn bước UAT (`UC-x#n`), FR của bước, bản build và tệp bằng chứng.
+ * Tệp bằng chứng của phiên tải lên khi chọn và gửi cùng lần lưu (TSK-146).
  */
 import { Button, TextInput } from '@mantine/core';
 import { useState } from 'react';
@@ -36,6 +37,7 @@ import {
   type StepDraft,
   type UatState,
 } from './exec-text.js';
+import { EvidenceField } from './Evidence.js';
 import { StepForm } from './StepForm.js';
 import { RoleNotice, s6Link, useS6Roles } from './TestPlan.js';
 
@@ -68,6 +70,7 @@ function Session({
   const [drafts, setDrafts] = useState<Map<number, StepDraft>>(() =>
     draftsOf(recorded?.steps ?? []),
   );
+  const [evidence, setEvidence] = useState<string[]>(() => [...(recorded?.evidence ?? [])]);
   const [tried, setTried] = useState(false);
   const started = start.isSuccess || recorded !== undefined;
   const saved = save.data?.steps ?? recorded?.steps ?? [];
@@ -114,7 +117,7 @@ function Session({
               setTried(true);
               const steps = stepResultsOf(drafts);
               if (problems.length > 0 || steps.length === 0) return;
-              save.mutate({ uc: script.uc, build, steps });
+              save.mutate({ uc: script.uc, build, steps, evidence });
             }}
           >
             <StepForm
@@ -128,6 +131,12 @@ function Session({
               disabled={canUat === false}
               showErrors={tried}
               onChange={(n, d) => setDrafts((m) => new Map(m).set(n, d))}
+            />
+            <EvidenceField
+              projectId={projectId}
+              value={evidence}
+              onChange={setEvidence}
+              disabled={canUat === false}
             />
             {save.isError ? <ErrorAlert error={save.error} /> : null}
             {save.isSuccess ? (
@@ -151,6 +160,7 @@ function Session({
                       ...(spec?.frs[0] ? { requirement: spec.frs[0] } : {}),
                       reproSteps: `${f.step}. ${spec?.description ?? ''}${f.message ? ` (${f.message})` : ''}`,
                       source: 'uat',
+                      evidence: save.data?.evidence ?? recorded?.evidence ?? [],
                     })}`}
                   >
                     {t('s6x.uat.logDefect', { n: f.step })}

@@ -340,7 +340,10 @@ describe('quy tắc của SCR-60 đến SCR-64', () => {
       build: B,
       reproSteps: '',
       source: 'uat',
+      evidence: [],
     });
+    const withFiles = newDefectQuery({ tc: 'TC-AB-001', evidence: ['a.png', 'b.pdf'] });
+    expect(defectPrefill(new URLSearchParams(withFiles)).evidence).toEqual(['a.png', 'b.pdf']);
   });
 
   it('tiêu đề DEF (FR-S6-10): dòng đầu không rỗng của Bước tái hiện, tối đa 80 ký tự', () => {
@@ -408,7 +411,9 @@ describe('SCR-60 Đợt chạy SIT', () => {
     );
     const flaky = main().querySelector('tr[data-tc="TC-AB-002"]') as HTMLElement;
     expect(within(flaky).getByText('2 lần: Không đạt, Đạt')).toBeTruthy();
-    expect(screen.getByText('.sdlc/stages/S6/evidence/SIT-002/TC-AB-001.log')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'TC-AB-001.log' }).getAttribute('href')).toBe(
+      '/api/v1/projects/SDLC-STUDIO/s6/evidence/SIT-002%2FTC-AB-001.log',
+    );
     // Bảng theo FR.
     fireEvent.click(screen.getByRole('tab', { name: 'Theo FR' }));
     const fr = await waitFor(() => main().querySelector('tr[data-code="FR-AB-02"]') as HTMLElement);
@@ -458,6 +463,49 @@ describe('SCR-60 Đợt chạy SIT', () => {
 });
 
 describe('SCR-61 Nhập kết quả thủ công', () => {
+  it('chọn tệp bằng chứng: tải lên, thấy tên tệp và liên kết tải về, gửi cùng lần lưu (TSK-146)', async () => {
+    const path = `.sdlc/stages/S6/evidence/files/${'a'.repeat(64)}.png`;
+    const r = open(
+      <ManualResult />,
+      `${P}/runs/2/results/TC-AB-003`,
+      '/p/:projectId/stage/6/runs/:seq/results/:tc',
+      {
+        [`POST ${S6}/evidence`]: { status: 201, body: { path, sha256: 'a'.repeat(64) } },
+        [`PUT ${S6}/runs/2/results/TC-AB-003`]: (body: unknown) => ({
+          status: 200,
+          body: res('TC-AB-003', 'pass', {
+            manual: true,
+            steps: (body as { steps: TcResult['steps'] }).steps,
+            evidence: (body as { evidence: string[] }).evidence,
+          }),
+        }),
+      },
+    );
+    await stateIs('default');
+    const input = main().querySelector('input[type="file"]') as HTMLInputElement;
+    // Loại không nhận: báo lỗi, không gọi máy chủ.
+    fireEvent.change(input, { target: { files: [new File(['MZ'], 'chay.exe')] } });
+    await screen.findByRole('alert');
+    expect(r.server.calls.some((c) => c.method === 'POST')).toBe(false);
+    fireEvent.change(input, {
+      target: { files: [new File([new Uint8Array([0x89, 0x50])], 'man-hinh.png')] },
+    });
+    const link = await screen.findByRole('link', { name: `${'a'.repeat(64)}.png` });
+    expect(link.getAttribute('href')).toBe(
+      `/api/v1/projects/SDLC-STUDIO/s6/evidence/files%2F${'a'.repeat(64)}.png`,
+    );
+    const steps = main().querySelectorAll('[data-step]');
+    for (const st of steps) fireEvent.click(within(st as HTMLElement).getByLabelText('Đạt'));
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu kết quả' }));
+    await screen.findByText('Đã lưu kết quả. Kết quả TC: Đạt.');
+    expect(r.server.calls.find((c) => c.method === 'PUT')?.body).toMatchObject({
+      evidence: [path],
+    });
+    // Bỏ tệp khỏi danh sách.
+    fireEvent.click(screen.getByRole('button', { name: `Bỏ tệp ${'a'.repeat(64)}.png` }));
+    expect(screen.queryByRole('link', { name: `${'a'.repeat(64)}.png` })).toBeNull();
+  });
+
   it('bước Không đạt cần nhận xét; lưu gửi từng bước; mở Ghi DEF điền sẵn', async () => {
     const r = open(
       <ManualResult />,
@@ -492,6 +540,7 @@ describe('SCR-61 Nhập kết quả thủ công', () => {
         { step: 1, outcome: 'pass' },
         { step: 2, outcome: 'fail', message: 'Không báo cần lý do' },
       ],
+      evidence: [],
     });
     const link = screen.getByRole('link', { name: 'Ghi DEF từ bước không đạt' });
     const q = new URLSearchParams(link.getAttribute('href')?.split('?')[1]);
@@ -644,6 +693,7 @@ describe('SCR-63 Phiên UAT', () => {
     expect(r.server.calls.find((c) => c.method === 'PUT')?.body).toEqual({
       build: B,
       steps: [{ step: 2, outcome: 'fail', message: 'Nhận xét không hiện' }],
+      evidence: [],
     });
     const link = within(session).getByRole('link', { name: 'Ghi DEF từ bước 2' });
     const q = new URLSearchParams(link.getAttribute('href')?.split('?')[1]);

@@ -90,6 +90,7 @@ import {
   changeDefectStatus,
   composeAcceptanceReport,
   createDefect,
+  downloadEvidence,
   editExpectedValue,
   getCoverageMatrix,
   getTcApproval,
@@ -101,6 +102,7 @@ import {
   saveUatResult,
   startTestRun,
   startUat,
+  uploadEvidence,
   type SitDeps,
 } from '@sdlc-studio/stage-s6';
 import { listEnvironments, saveEnvironments } from '@sdlc-studio/stage-s7';
@@ -533,6 +535,7 @@ export const s6Routes: RouteTable = {
         seq.value,
         call.params['tc'] ?? '',
         call.body['steps'],
+        call.body['evidence'],
       ),
     );
   },
@@ -619,8 +622,40 @@ export const s6Routes: RouteTable = {
         call.params['uc'] ?? '',
         call.body['build'],
         call.body['steps'],
+        call.body['evidence'],
       ),
     );
+  },
+
+  // Tệp bằng chứng (TSK-146).
+  uploadEvidence: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const file = uploadedFile(call.request);
+    if (file === undefined) return err('SYS-02', { field: 'file' });
+    return reply(
+      await uploadEvidence(call.ctx, p.value.opened, p.value.actor, file.fileName, file.data),
+      201,
+    );
+  },
+
+  downloadEvidence: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const r = await downloadEvidence(
+      p.value.opened,
+      p.value.actor,
+      call.params['evidenceId'] ?? '',
+    );
+    return r.ok
+      ? ok({
+          file: {
+            data: r.value.data,
+            contentType: r.value.mime,
+            fileName: r.value.path.split('/').pop() ?? 'evidence',
+          },
+        })
+      : r;
   },
 
   composeAcceptanceReport: async (call) => {

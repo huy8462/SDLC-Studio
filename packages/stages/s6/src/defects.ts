@@ -17,6 +17,7 @@
  *
  * Bước UAT được ghi `<mã UC>#<số bước>`, ví dụ `UC-16.1#3`.
  */
+import { evidenceListOf } from './evidence.js';
 import { formatCounters, readCounters } from '@sdlc-studio/core/docstore';
 import { readCrs } from '@sdlc-studio/core/change';
 import { commit, headCommit, type CommitFile } from '@sdlc-studio/core/git';
@@ -236,10 +237,9 @@ export async function createDefect(
     return err('SYS-02', { field: 'uatStep' });
   const requirement = optionalText(input.requirement);
   const crCode = optionalText(input.crCode);
-  const evidence = input.evidence;
   if (
-    evidence !== undefined &&
-    (!Array.isArray(evidence) || evidence.some((e) => typeof e !== 'string'))
+    input.evidence !== undefined &&
+    (!Array.isArray(input.evidence) || input.evidence.some((e) => typeof e !== 'string'))
   )
     return err('SYS-02', { field: 'evidence' });
 
@@ -252,6 +252,10 @@ export async function createDefect(
     if (!tcs.ok) return tcs;
     if (tc !== undefined && !tcs.value.some((t) => t.code === tc))
       return err('SYS-02', { field: 'tc', value: tc });
+    // Bằng chứng là tệp đã có dưới thư mục bằng chứng (TSK-146).
+    const ev = await evidenceListOf(opened.repo, head.value, input.evidence);
+    if (!ev.ok) return ev;
+    const evidence = ev.value;
     // BR-S6-02, ERR-S6-05: mã yêu cầu đang có, hoặc "ngoài yêu cầu" kèm CR đang có.
     if (outOfScope) {
       const crs = await readCrs(opened.repo, head.value);
@@ -285,9 +289,7 @@ export async function createDefect(
       build,
       severity,
       reproSteps,
-      ...(evidence === undefined || evidence.length === 0
-        ? {}
-        : { evidence: evidence as string[] }),
+      ...(evidence === undefined || evidence.length === 0 ? {} : { evidence }),
       status: 'new',
       source: source as DefectSource,
       history: [{ at, by: actor.userId, from: '', to: 'new' }],

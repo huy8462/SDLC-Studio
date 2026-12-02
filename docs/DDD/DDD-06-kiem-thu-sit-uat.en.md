@@ -170,6 +170,7 @@ Stored in: `.sdlc/stages/S6/uat/<mã UC>-<bản build>.yaml`. Managing component
 | `uc` | code | M |  | Scenario by UC |
 | `build` | string | M |  | Build |
 | `steps` | list:StepResult | M | A failed step must have a message (ERR-S6-06) | Result of each step |
+| `evidence` | list:path | O | In `.sdlc/stages/S6/evidence/`; contains no credentials | Evidence |
 | `recordedBy` | ref:User | M |  | Recorded by |
 | `recordedAt` | datetime | M |  | Time |
 
@@ -265,6 +266,8 @@ Test data is fake data: `test-data` files have `sample: true`, and `commitUnit` 
 
 Each `TcResult` records `build`. Evidence is stored in `.sdlc/stages/S6/evidence/SIT-<nnn>/<TC>/`. A build is a string set by the project; for the sample project it is the 12-character commit hash of the main branch.
 
+Evidence files uploaded by users (`uploadEvidence`, for manual TC steps, DEFs and UAT steps): PNG, JPEG, PDF or TXT, at most 10 MB, with the type checked by the file signature (TXT is UTF-8 without a 0 byte); a wrong type or size: SYS-02. The file is stored at `.sdlc/stages/S6/evidence/files/<sha256>.<extension>` in one commit; uploading the same content again writes nothing. The original file name only supplies the extension and never becomes a path. `saveManualResult`, `createDefect` and `saveUatResult` accept `evidence` as a list of those paths (which must exist in the repo). `downloadEvidence` takes a path under `evidence/` (one URL-encoded segment), rejects `..`, and returns the file at the branch head.
+
 `saveManualResult`: a `fail` step must have a `message` (ERR-S6-06); the TC result is `fail` when at least one step is `fail`.
 
 ### 5.4. Results per build, flaky TCs, pass rate (BR-S6-23, BR-S6-24, FR-S6-17)
@@ -313,14 +316,16 @@ Escaped defects per BR-S6-22: a DEF with `source = uat` whose `requirement` has 
 | `GET /projects/{projectId}/s6/runs` | `listTestRuns` | SIT runs | SCR-60 | FR-S6-08, FR-S6-17 | CMP-26 |  | `TestRun[]` |  |
 | `POST /projects/{projectId}/s6/runs` | `startTestRun` | Run a SIT run on a build | SCR-60 | FR-S6-08, FR-S6-21 | CMP-26 | `{build:string!, environment:string!, testCases:list:string}` | `TestRun` | ERR-S6-01, ERR-S6-07 |
 | `GET /projects/{projectId}/s6/runs/{sitRunId}` | `getTestRun` | Result of each TC in a run | SCR-60 | FR-S6-08 | CMP-26 |  | `TestRun` |  |
-| `PUT /projects/{projectId}/s6/runs/{sitRunId}/results/{tc}` | `saveManualResult` | Enter a manual result step by step | SCR-61 | FR-S6-09 | CMP-26 | `{steps:list:StepResult!}` | `TcResult` | ERR-S6-06 |
+| `PUT /projects/{projectId}/s6/runs/{sitRunId}/results/{tc}` | `saveManualResult` | Enter a manual result step by step | SCR-61 | FR-S6-09 | CMP-26 | `{steps:list:StepResult!, evidence:list:path}` | `TcResult` | ERR-S6-06 |
 | `GET /projects/{projectId}/s6/defects` | `listDefects` | Defect log | SCR-62 | FR-S6-10, FR-S6-16 | CMP-26 | `{status:string, severity:string}` | `Defect[]` |  |
-| `POST /projects/{projectId}/s6/defects` | `createDefect` | Create a DEF | SCR-62 | FR-S6-10 | CMP-26 | `{tc:code, uatStep:string, requirement:code, outOfScope:boolean, crCode:string, build:string!, severity:enum[critical, high, medium, low], reproSteps:text!, source:enum[sit, uat, performance, security]!}` | `Defect` | ERR-S6-05 |
+| `POST /projects/{projectId}/s6/defects` | `createDefect` | Create a DEF | SCR-62 | FR-S6-10 | CMP-26 | `{tc:code, uatStep:string, requirement:code, outOfScope:boolean, crCode:string, build:string!, severity:enum[critical, high, medium, low], reproSteps:text!, source:enum[sit, uat, performance, security]!, evidence:list:path}` | `Defect` | ERR-S6-05 |
 | `POST /projects/{projectId}/s6/defects/{def}/status` | `changeDefectStatus` | Change the status of a DEF | SCR-62 | FR-S6-11, FR-S6-12 | CMP-26 | `{to:enum[fixing, awaiting_retest, closed, not_a_defect, deferred]!, decisionReason:text, fixBuild:string}` | `Defect` | ERR-S6-03, ERR-S6-04 |
 | `GET /projects/{projectId}/s6/uat` | `listUatResults` | UAT scenarios and results by UC | SCR-63 | FR-S6-13 | CMP-26 | `{build:string}` | `{scripts:list:object!, results:list:UatResult!}` |  |
 | `POST /projects/{projectId}/s6/uat/{uc}/start` | `startUat` | Start the UAT session of a UC | SCR-63 | FR-S6-20 | CMP-26 | `{build:string!}` | `UatResult` | ERR-S6-02 |
-| `PUT /projects/{projectId}/s6/uat/{uc}` | `saveUatResult` | Record the result of each UAT step | SCR-63 | FR-S6-14, FR-S6-21 | CMP-26 | `{build:string!, steps:list:StepResult!}` | `UatResult` | ERR-S6-06 |
+| `PUT /projects/{projectId}/s6/uat/{uc}` | `saveUatResult` | Record the result of each UAT step | SCR-63 | FR-S6-14, FR-S6-21 | CMP-26 | `{build:string!, steps:list:StepResult!, evidence:list:path}` | `UatResult` | ERR-S6-06 |
 | `POST /projects/{projectId}/s6/acceptance` | `composeAcceptanceReport` | Compose the acceptance record from the SIT and UAT results | SCR-64 | FR-S6-15, FR-S6-16 | CMP-26 | `{build:string!}` | `Document` | ERR-S6-02 |
+| `POST /projects/{projectId}/s6/evidence` | `uploadEvidence` | Upload an evidence file (PNG, JPEG, PDF, TXT, at most 10 MB), stored by hash | SCR-61, SCR-62, SCR-63 | FR-S6-09, FR-S6-10, FR-S6-14 | CMP-26 | `file` | `{path:path!, sha256:string!}` |  |
+| `GET /projects/{projectId}/s6/evidence/{evidenceId}` | `downloadEvidence` | Download an evidence file | SCR-60, SCR-61, SCR-62, SCR-63 | FR-S6-09, FR-S6-10, FR-S6-14 | CMP-26 |  | `file` |  |
 <!-- GEN:ENDPOINTS:END -->
 
 ## 7. Sequence diagrams

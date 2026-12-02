@@ -2574,6 +2574,13 @@
       "toUat": "Mở phiên UAT",
       "versionBuild": "Phiên bản {{version}} · bản build {{build}}",
       "edit": "Sửa kết luận"
+    },
+    "evidence": {
+      "label": "Tệp bằng chứng",
+      "choose": "Chọn tệp",
+      "remove": "Bỏ",
+      "removeNamed": "Bỏ tệp {{name}}",
+      "hint": "PNG, JPEG, PDF hoặc TXT, tối đa 10 MB mỗi tệp. Tệp được lưu trong repo của dự án theo mã băm."
     }
   },
   "s7": {

@@ -103,6 +103,8 @@ export interface UatResult {
   readonly uc: string;
   readonly build: string;
   readonly steps: readonly StepResult[];
+  /** Đường dẫn dưới `.sdlc/stages/S6/evidence/` (TSK-146). */
+  readonly evidence?: readonly string[];
   readonly recordedBy: string;
   readonly recordedAt: string;
 }
@@ -131,7 +133,7 @@ export const EXEC_FIELDS = {
     'history',
   ],
   StatusChange: ['at', 'by', 'from', 'to'],
-  UatResult: ['uc', 'build', 'steps', 'recordedBy', 'recordedAt'],
+  UatResult: ['uc', 'build', 'steps', 'evidence', 'recordedBy', 'recordedAt'],
 } as const;
 
 const text = { type: 'string', minLength: 1 } as const;
@@ -256,6 +258,7 @@ export const UAT_RESULT_SCHEMA = {
     uc: { type: 'string', pattern: UC_CODE },
     build,
     steps: { type: 'array', items: FAIL_STEP_SCHEMA },
+    evidence,
     recordedBy: text,
     recordedAt: datetime,
   },

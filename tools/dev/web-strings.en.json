@@ -1115,5 +1115,10 @@
   "s7.kind.dev": "Development",
   "s7.kind.sit": "SIT",
   "s7.kind.performance": "Performance",
-  "s7.kind.rehearsal": "Rehearsal"
+  "s7.kind.rehearsal": "Rehearsal",
+  "s6x.evidence.label": "Evidence files",
+  "s6x.evidence.choose": "Choose files",
+  "s6x.evidence.remove": "Remove",
+  "s6x.evidence.removeNamed": "Remove file {{name}}",
+  "s6x.evidence.hint": "PNG, JPEG, PDF or TXT, at most 10 MB per file. Files are stored in the project repo by hash."
 }
