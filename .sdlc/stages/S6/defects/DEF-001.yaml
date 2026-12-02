@@ -5,7 +5,7 @@ outOfScope: false
 build: 0.1.0-p3.ea1f78b
 severity: medium
 reproSteps: 2. Lọc theo BR-MAU-22. (Không thấy cột như kết quả mong đợi (test Windows Pha 3))
-status: fixing
+status: awaiting_retest
 source: sit
 fixBuild: 0.1.0-p3.ea1f78b
 history:
@@ -25,3 +25,7 @@ history:
   by: huy
   from: awaiting_retest
   to: fixing
+- at: 2026-12-02T04:48:07Z
+  by: huy
+  from: fixing
+  to: awaiting_retest
