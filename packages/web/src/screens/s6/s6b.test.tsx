@@ -13,6 +13,7 @@ import {
   businessRoles,
   byRequirement,
   defectPrefill,
+  defectTitle,
   filterDefects,
   leakedDefects,
   newDefectQuery,
@@ -323,6 +324,19 @@ describe('quy tắc của SCR-60 đến SCR-64', () => {
     });
   });
 
+  it('tiêu đề DEF (FR-S6-10): dòng đầu không rỗng của Bước tái hiện, tối đa 80 ký tự', () => {
+    expect(defectTitle('\n  \r\n  1. Mở danh sách  \n2. Lưu')).toBe('1. Mở danh sách');
+    expect(defectTitle('')).toBe('');
+    expect(defectTitle(' \n\t\n')).toBe('');
+    const exact = 'ệ'.repeat(80);
+    expect(defectTitle(exact)).toBe(exact);
+    const title = defectTitle('ệ'.repeat(81));
+    expect([...title]).toHaveLength(80);
+    expect(title).toBe(`${'ệ'.repeat(79)}…`);
+    // Chỗ cắt rơi vào dấu cách thì bỏ dấu cách trước dấu ba chấm.
+    expect(defectTitle(`${'a'.repeat(78)} bcd`)).toBe(`${'a'.repeat(78)}…`);
+  });
+
   it('UAT, biên bản: trạng thái UC, vai trò nghiệp vụ, bản build và 5 mục', () => {
     const script = SCRIPTS[0] as UatScript;
     const r = (steps: { step: number; outcome: 'pass' | 'fail' }[]) => ({
@@ -489,6 +503,11 @@ describe('SCR-62 Sổ lỗi và chi tiết DEF', () => {
     );
     await stateIs('default');
     expect(screen.getByText('Hiện 2 trên 3 DEF')).toBeTruthy();
+    // Cột Tiêu đề ngay sau cột Mã như prototype SCR-62 (FR-S6-10).
+    const heads = [...main().querySelectorAll('table.tbl thead th')].map((th) => th.textContent);
+    expect(heads.slice(0, 2)).toEqual(['Mã', 'Tiêu đề']);
+    const row = main().querySelector('tr[data-def="DEF-001"]') as HTMLElement;
+    expect(row.querySelectorAll('td')[1]?.textContent).toBe('1. Mở danh sách');
     await screen.findByText('Lỗi lọt sau SIT: 1');
     const detail = screen.getByTestId('defect-detail');
     fireEvent.change(within(detail).getByLabelText('Chuyển sang'), {

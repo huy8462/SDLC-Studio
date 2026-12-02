@@ -2499,6 +2499,7 @@
       "filterEmpty": "No DEF matches the filter.",
       "notFound": "{{code}} is not in the defect log",
       "colCode": "Code",
+      "colTitle": "Title",
       "colStatus": "Status",
       "found": "Detecting TC or UAT step",
       "tc": "Detecting TC",
