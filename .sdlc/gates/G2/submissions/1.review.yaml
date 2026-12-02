@@ -1,0 +1,502 @@
+runId: R20261202-002138-yk8p
+flags:
+- id: 1
+  check: CHK-S2-09
+  docId: SRS-02
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 148
+  content: "FR-S2-01: “danh sách BRQ thiếu thông tin để viết FR” không nêu tiêu chí xác định một BRQ là thiếu thông tin, nên không viết được ca kiểm thử đạt hay không đạt (cùng một BRD, hai lần chạy có thể ra hai danh sách khác nhau mà đều “đúng”). Đề xuất nêu tiêu chí kiểm được, ví dụ BRQ thiếu chủ thể, thiếu ngưỡng hoặc đơn vị, thiếu BO; hoặc ghi rõ danh sách do tác tử đánh giá và tiêu chí chấp nhận chỉ kiểm cấu trúc (mỗi dòng có loại, mã BRQ, nội dung)."
+- id: 2
+  check: CHK-S2-09
+  docId: SRS-02
+  sectionId: 7-man-hinh
+  line: 202
+  content: "FR-S2-01, FR-S2-02 (SCR-31): bảng tác nhân dòng 52 giao Đơn vị nghiệp vụ (quyền Người ký) việc “trả lời câu hỏi nghiệp vụ”, nhưng SCR-31 chỉ cho “Sửa: Người soạn” và bước 2 của bảng quy trình ghi tác nhân là BA. Theo ma trận quyền SRS-00 mục 4.9, Người ký không sửa được tài liệu, nên Đơn vị nghiệp vụ không có đường nào để ghi câu trả lời. Đề xuất chọn một: thêm quyền trả lời trên SCR-31 cho Người ký, hoặc sửa bảng tác nhân thành “BA ghi lại câu trả lời của Đơn vị nghiệp vụ”."
+- id: 3
+  check: CHK-S2-09
+  docId: SRS-02
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 150
+  content: "FR-S2-03 gộp bốn ý: SRS có bảng phạm vi theo pha; SRS có danh sách chức năng; mỗi FR ghi một pha có trong bảng phạm vi; mỗi UC thuộc đúng một chức năng. Ý 3 đã trùng CHK-S2-02, ý 4 là ràng buộc dữ liệu (mục 6). Đề xuất tách thành FR về nội dung tài liệu (hai bảng) và FR về ràng buộc kiểm (pha của FR, chức năng của UC) để mỗi FR có một ca kiểm thử riêng."
+- id: 4
+  check: CHK-S2-09
+  docId: SRS-02
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 156
+  content: "FR-S2-09 gộp hai ý: cấu trúc bắt buộc của mỗi API và chức năng xuất tệp đặc tả API ra XLSX. Chức năng xuất là hành vi của hệ thống, đã có FR-PUB-02 ở SRS-00. Đề xuất tách câu “Hệ thống xuất tệp đặc tả API ra XLSX” thành FR riêng hoặc thay bằng tham chiếu FR-PUB-02."
+- id: 5
+  check: CHK-S2-09
+  docId: SRS-02
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 158
+  content: "FR-S2-11 gộp ba hành vi: vẽ bốn loại sơ đồ từ mô tả văn bản, hiển thị trên web, chèn thành hình vào bản xuất DOCX và HTML. Ba hành vi có ca lỗi khác nhau (ERR-S2-04 chỉ nói về hiển thị trên web; chưa nêu bản xuất làm gì khi mô tả sơ đồ sai cú pháp). Đề xuất tách FR hoặc bổ sung hành vi của bản xuất khi sơ đồ lỗi."
+- id: 6
+  check: CHK-S2-09
+  docId: SRS-02
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 163
+  content: "FR-S2-16: chưa nêu điều gì xảy ra khi người dùng sửa danh sách chức năng sau khi đã duyệt (thêm, bỏ chức năng trên SCR-32). Không rõ trạng thái duyệt có bị gỡ và các mục đã soạn có bị đánh dấu không. SRS-04 xử lý trường hợp tương tự bằng FR-S4-12 (“sửa bộ quy chuẩn sau khi duyệt đưa nó về trạng thái chờ duyệt”). Đề xuất bổ sung quy tắc tương ứng hoặc đưa vào điểm mở."
+- id: 7
+  check: CHK-S2-09
+  docId: SRS-02
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 161
+  content: "FR-S2-14 (Pha 0) còn ghi “(chờ xác nhận, Open item 30)” trong khi điểm mở 30 có hạn “chốt trước: Pha 0” (SRS tổng quan dòng 493, open-items.yaml) và dự án đã qua Pha 0. FR của một pha đã xong vẫn phụ thuộc một quyết định chưa chốt. Đề xuất chủ sản phẩm chốt điểm mở 30 (hoặc ghi nhận thực tế đã làm) rồi bỏ chuỗi chờ xác nhận."
+- id: 8
+  check: CHK-S2-09
+  docId: SRS-02
+  sectionId: 2-quy-trinh-nghiep-vu
+  line: 74
+  content: "FR-S2-02 (lưu đồ mục 2): nút E “Tạo CR trên BRD” không có cạnh đi ra, luồng dừng ở đó. Không nêu SRS làm gì trong lúc CR trên BRD chờ duyệt (chờ, hay tiếp tục soạn các chức năng không bị ảnh hưởng), và khi CR được duyệt thì BRD và cổng 1 về Cần cập nhật, Mở lại nên theo FR-CHG-06 lần nộp vào cổng 2 bị chặn. Đề xuất thêm nhánh từ E (quay về B sau khi BRD được ký lại, hoặc đi tiếp tới D với ghi chú) và nêu hành vi khi cổng 1 ở Mở lại."
+- id: 9
+  check: CHK-S2-10
+  docId: SRS-02
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 172
+  content: "BR-S2-21 (loại tính toán) thiếu các trường hợp biên: (1) “làm tròn tới k chữ số” không nêu kiểu làm tròn (nửa lên, nửa về số chẵn), với kết quả như 2,45 cho k = 1 hai kiểu cho 2,5 và 2,4; (2) chiều cắt bỏ với số âm; (3) biểu thức chia cho 0 thì báo gì (khác ERR-S2-02); (4) bộ tính dùng số thập phân chính xác hay dấu phẩy động (chênh lệch cho phép là 0 nên ảnh hưởng trực tiếp); (5) dấu thập phân: bản vi ghi 95,1, bản en ghi gì và bộ tính đọc cả hai thế nào. Ngoài ra quy tắc chỉ cho hai giá trị làm tròn (cắt bỏ hoặc làm tròn tới k chữ số) nhưng khối ví dụ của BR-S6-21 (SRS-06 dòng 207) dùng “rounding: none”. Đề xuất bổ sung các trường hợp trên, liệt kê đủ giá trị hợp lệ của rounding, hoặc đưa vào điểm mở."
+- id: 10
+  check: CHK-S2-10
+  docId: SRS-02
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 173
+  content: "BR-S2-22: chữ “mục” dùng hai nghĩa. Ví dụ coi mỗi dòng mã (FR-BAL-03, BR-BAL-02, SCR-04) là một mục, còn UC-12.3 và FR-S2-15 dùng “mục” là mục của template (mục 4, mục 5). Nếu “mục” là mục template thì viết lại một FR cho phép sửa cả mục 4 và mọi mục có tham chiếu, phạm vi rất khác. Thiếu các trường hợp: tác tử thêm mã mới hoặc bỏ, đổi mã trong mục được chọn; tham chiếu gián tiếp (A tham chiếu B, B tham chiếu mã được chọn); mục tương ứng ở bản ngôn ngữ kia (FR-PUB-07). Đề xuất định nghĩa “mục” trong quy tắc và bổ sung các trường hợp này."
+- id: 11
+  check: CHK-S2-10
+  docId: SRS-02
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 174
+  content: "BR-S2-23 không nêu cách so khớp từ: khớp chuỗi con hay khớp nguyên từ, có phân biệt hoa thường không, bản en dùng danh mục en hay cả hai. Thiếu cách so khớp đã gây báo sai thật: bảng thay đổi của SRS-07 (dòng 31) ghi máy kiểm đọc “thời gian thực tế” thành từ mơ hồ “thời gian thực”, và cách xử lý là đổi chữ trong tài liệu thay vì sửa quy tắc. Chưa nêu ngoại lệ cho từ nằm trong mã định danh, trong dấu huyền hoặc trong tên riêng. Vì CHK-COR-09 là loại Chặn ở cổng 2, đề xuất nêu rõ quy tắc so khớp (nguyên từ, không phân biệt hoa thường, theo ngôn ngữ của tệp) và các ngoại lệ này."
+- id: 12
+  check: CHK-S2-09
+  docId: SRS-00
+  line: 15
+  content: "FR-DOC-07, CHK-COR-08: SRS-00 ghi phiên bản 0.8 ở phần đầu tệp (dòng 8) và bảng thay đổi có dòng lên 0.8 (dòng 34), nhưng bảng thuộc tính ghi “Phiên bản | 0.7” và README ghi 0.7; dòng Trạng thái chỉ kể tới bản 0.6. Bản en lệch giống hệt. Người ký không biết đang ký bản nào. Đề xuất thống nhất 0.8 ở bảng thuộc tính, dòng Trạng thái và README."
+- id: 13
+  check: CHK-S2-09
+  docId: SRS-00
+  line: 36
+  content: "FR-DOC-09: câu “Toàn bộ nội dung ở trạng thái (đề xuất), trừ các điểm thuộc quyết định của chủ sản phẩm...” là ghi chú soạn thảo từ bản nháp đầu, mâu thuẫn với dòng Trạng thái (Đã ký 28/11/2026) và với quy ước ba trạng thái thông tin mà FR-DOC-09 đặc tả (nội dung đề xuất phải ghi “(đề xuất)” tại chỗ). Đề xuất bỏ câu này hoặc viết lại theo quy ước của SRS tổng quan dòng 45 đến 49."
+- id: 14
+  check: CHK-S2-09
+  docId: SRS-00
+  sectionId: 2-quy-trinh-nghiep-vu
+  line: 120
+  content: "FR-GAT-08, FR-GAT-01: bảng chuyển trạng thái mục 2.3 mâu thuẫn với UC-4.2. Hậu điều kiện UC-4.2 (dòng 216) ghi trả lại đưa tài liệu về “Nháp hoặc Cần cập nhật như trước lần nộp” và cổng về “Đang soạn hoặc Mở lại”, nhưng bảng chỉ có Chờ ký sang Nháp (dòng 120) và cổng Chờ ký sang Đang soạn (dòng 129). Thêm nữa, dòng 127 cho sang Máy kiểm không đạt chỉ từ Đang soạn, Máy kiểm không đạt, thiếu Mở lại, trong khi UC-4.1 cho nộp khi cổng ở Mở lại. Vì “mọi chuyển trạng thái ngoài bảng bị từ chối với ERR-DOC-01”, các luồng này sẽ bị chặn. Đề xuất bổ sung các dòng chuyển trạng thái còn thiếu."
+- id: 15
+  check: CHK-S2-09
+  docId: SRS-00
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 268
+  content: "FR-DOC-07: chỉ nêu “bị trả lại rồi nộp lại thì không tăng thêm”, chưa nêu trường hợp lần nộp có CHK Chặn không đạt rồi nộp lại (có tăng phiên bản lần nữa không). Cũng chưa nêu mã commit ghi vào lần nộp là commit trước hay sau commit tăng phiên bản; điều này quyết định FR-GAT-16 và ERR-GAT-07 có coi commit tăng phiên bản là thay đổi sau lần nộp hay không. Đề xuất bổ sung hai trường hợp này."
+- id: 16
+  check: CHK-S2-09
+  docId: SRS-00
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 302
+  content: "FR-GAT-12: “người đã tạo commit nội dung gần nhất” không xác định được khi commit gần nhất là của tác tử soạn (tác giả commit là ai) hoặc là commit tăng phiên bản do hệ thống tạo lúc nộp (FR-DOC-07). Nếu tính commit tăng phiên bản thì người nộp luôn là “người soạn”, kể cả khi họ không sửa nội dung. Đề xuất định nghĩa “commit nội dung” (loại trừ commit tăng phiên bản, hồ sơ ký, kết quả lần nộp như BR-COR-04) và nêu cách xác định người soạn với commit của tác tử."
+- id: 17
+  check: CHK-S2-09
+  docId: SRS-00
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 317
+  content: "FR-PUB-04: điều kiện “tài liệu chưa ở Đã ký” gồm cả Cần cập nhật và Hết hiệu lực, nên bản xuất của tài liệu đã hết hiệu lực hoặc đang chờ cập nhật theo CR sẽ mang nhãn “Bản nháp”, không phản ánh đúng trạng thái. Đề xuất liệt kê nhãn cho từng trạng thái (ví dụ Hết hiệu lực mang nhãn riêng) hoặc đưa vào điểm mở."
+- id: 18
+  check: CHK-S2-09
+  docId: SRS-00
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 333
+  content: "FR-CHG-04: (1) Khi CR chọn mã thuộc nhiều tài liệu có người ký khác nhau, không nêu cần một người hay tất cả người ký duyệt. (2) Ma trận quyền dòng 373 cho Người ký tạo CR, nên một người có thể tạo rồi tự duyệt CR của mình; quy tắc người tạo tự duyệt chưa được nêu (FR-GAT-12 xử lý điều tương tự ở cổng bằng cách ghi cờ). UC-6.1 lại chỉ ghi tác nhân là Người soạn, lệch với ma trận. Đề xuất nêu quy tắc duyệt CR nhiều tài liệu và quy tắc tự duyệt, hoặc đưa vào điểm mở."
+- id: 19
+  check: CHK-S2-09
+  docId: SRS-00
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 334
+  content: FR-CHG-05 chỉ xử lý tài liệu Đã ký trong danh sách tác động. Chưa nêu tài liệu ở Nháp, Chờ ký hoặc đã Cần cập nhật do CR khác thì sao (ví dụ tài liệu đang Chờ ký có nên bị trả về không). Đề xuất bổ sung hành vi cho từng trạng thái còn lại.
+- id: 20
+  check: CHK-S2-09
+  docId: SRS-00
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 338
+  content: "FR-CHG-09 và bảng 2.3 (dòng 133 đến 135): vòng đời CR không có đường hủy hay rút lại. CR ở Mới không rút được nếu người tạo nhận ra sai; CR Đã duyệt mà quyết định không làm nữa thì các cổng đã Mở lại không có cách đóng, và theo FR-CHG-06 mọi cổng phía sau bị chặn vô thời hạn. Đề xuất thêm trạng thái Đã hủy với điều kiện chuyển (ai được hủy, từ trạng thái nào, cổng Mở lại trở về đâu) hoặc đưa vào điểm mở."
+- id: 21
+  check: CHK-S2-09
+  docId: SRS-00
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 330
+  content: "FR-CHG-01 gộp hai pha trong câu chữ (“pha 1 cho BRD, SRS, pha 4 đủ 8 giai đoạn”) trong khi cột Pha ghi 1. Ca kiểm thử ở Pha 1 không biết tạo CR trên mã của TSD có phải bị từ chối không và với mã lỗi nào. Đề xuất tách thành hai FR (Pha 1: CR trên mã của giai đoạn 1, 2; Pha 4: mọi giai đoạn) và nêu hành vi ở Pha 1 khi chọn mã của giai đoạn khác."
+- id: 22
+  check: CHK-S2-09
+  docId: SRS-00
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 255
+  content: "FR-PRJ-10 (Pha 4) gộp ba ý và mô tả cả hành vi trước Pha 4. Giá trị mặc định của mức rủi ro mâu thuẫn: SCR-05 và SCR-03 ghi mặc định “Trung bình” (dòng 513, 564), SRS tổng quan mục 11.2 dòng 459 ghi mặc định “Một mức với đủ 8 cổng (Pha 0 đến 3)”. Đề xuất tách phần hành vi trước Pha 4 thành FR riêng ở pha thấp hơn và thống nhất giá trị mặc định."
+- id: 23
+  check: CHK-S2-09
+  docId: SRS-00
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 350
+  content: "FR-AIC-06: “sau khi dừng, repo không còn tệp dở chưa commit” không nêu hệ thống làm gì với phần dở: bỏ đi hay commit lại. Hai cách cho kết quả kiểm thử khác nhau (NFR-12 đo số tệp dở, không đo nội dung còn lại). UC-12.3 luồng 4a chỉ nói các mục đã commit được giữ. Đề xuất nêu rõ: tệp chưa commit bị bỏ, hoặc được commit kèm đánh dấu dở dang."
+- id: 24
+  check: CHK-S2-09
+  docId: SRS-00
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 362
+  content: "FR-EVL-01 (Pha 0) liệt kê lỗi cài sẵn “yêu cầu thiếu test case”, nhưng tầng TC chỉ có từ giai đoạn 6 (Pha 2 trở đi theo SRS tổng quan mục 2.3). Ở Pha 0 bộ kiểm tra không có dữ liệu TC để phát hiện lỗi này, trái với nguyên tắc “hạng mục của một pha không phụ thuộc vào hạng mục chỉ có ở pha sau” (SRS tổng quan dòng 181). Đề xuất ghi loại lỗi này thuộc Pha 2 trở đi, giống cách FR-EVL-02 ghi “Pha 0: phần lỗi truy vết”."
+- id: 25
+  check: CHK-S2-10
+  docId: SRS-00
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 392
+  content: "BR-COR-21 thiếu trường hợp biên: (1) liên kết tới một mã ở tầng dưới đang “Không áp dụng” có được tính vào A không; (2) “phạm vi đang xét” chưa định nghĩa (theo tài liệu, giai đoạn, pha hay cả dự án), trong khi SCR-04, SCR-13 và CHK-S2-01 dùng các phạm vi khác nhau; (3) mã tầng trên thuộc pha sau có nằm trong B không (BR-S3-24 chỉ giới hạn cho giai đoạn 3). Đề xuất bổ sung ba điểm này."
+- id: 26
+  check: CHK-S2-10
+  docId: SRS-00
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 393
+  content: "BR-COR-22 (tính toán) thiếu: quy tắc làm tròn và số chữ số thập phân của chi phí; khối ví dụ số sdlc-example (dòng 400 chỉ có cho BR-COR-21, 23, 24 dù tiêu chí chấp nhận 10 kiểm cả 0,81); “đơn giá tại thời điểm chạy” khi bảng giá đổi giữa lúc bắt đầu và kết thúc một lần chạy; lần chạy lỗi không có số token; đơn vị tiền bị đổi trên SCR-20 sau khi đã có chi phí. Đề xuất bổ sung và thêm khối ví dụ số có trường rounding, decimals."
+- id: 27
+  check: CHK-S2-10
+  docId: SRS-00
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 394
+  content: "BR-COR-23 thiếu trường hợp biên: tài liệu mà lần nộp đầu đang Chờ ký (chưa biết có bị trả lại không) được tính vào C, chỉ vào D, hay loại khỏi D; lần nộp sau khi CR mở lại tài liệu (Cần cập nhật) có được tính là “lần nộp đầu” mới không; lần nộp mà phiên review lỗi (UC-4.1 luồng 5b) tính thế nào. Đề xuất bổ sung."
+- id: 28
+  check: CHK-S2-10
+  docId: SRS-00
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 395
+  content: BR-COR-24 không nêu tiêu chí để một dòng do hệ thống liệt kê “trùng” một dòng đáp án (so theo tài liệu, mục, mã, cổng, hay chỉ mã), và không nêu trường hợp F = 0 (đề có CR nhưng đáp án không có dòng tác động nào). Đề xuất nêu khóa so khớp và cách hiển thị khi F = 0 (như BR-COR-21 ghi “Không áp dụng”).
+- id: 29
+  check: CHK-S2-10
+  docId: SRS-00
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 396
+  content: "BR-COR-25 (vòng đời): chưa nêu điều gì xảy ra với phần thiết kế test của giai đoạn 6 (đã mở khi cổng 2 Đã ký) khi cổng 2 về Mở lại do CR. FR-CHG-06 chỉ chặn lần nộp; FR-GAT-02 nói giai đoạn chưa mở không chạy được tác tử soạn, nhưng không rõ giai đoạn đã mở có bị coi là đóng lại không. Tương tự với giai đoạn 7, 8 khi cổng 6 Mở lại. Đề xuất nêu rõ giai đoạn đã mở giữ nguyên hay bị khóa khi cổng điều kiện về Mở lại."
+- id: 30
+  check: CHK-S2-10
+  docId: SRS-00
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 397
+  content: "BR-COR-26 (phê duyệt): thiếu trường hợp đổi tham số giữa chu kỳ. Vai trò ký của cổng là văn bản tự do trên SCR-05 (dòng 514 đến 521). Chưa nêu: Quản trị dự án thêm, bỏ hay đổi tên vai trò ký khi cổng đang Chờ ký và đã có một số hồ sơ ký; người ký bị gỡ vai trò sau khi đã ký trên lần nộp. Đề xuất nêu cấu hình vai trò ký được chốt tại thời điểm nộp hay đọc lại tại thời điểm ký."
+- id: 31
+  check: CHK-S2-10
+  docId: SRS-00
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 398
+  content: "BR-COR-27 thiếu: (1) khởi động lại máy chủ hoặc tiến trình tác tử chết khi đang chạy: cờ “đang chạy” được giải phóng thế nào, nếu không giai đoạn bị khóa với ERR-AIC-06; (2) tác tử dịch (FR-PUB-06) và tác tử review cũng ghi tệp hoặc đọc tệp của giai đoạn nhưng quy tắc chỉ khóa tác tử soạn, trong khi UC-4.1 lại đòi “không có tác tử đang chạy trên giai đoạn”. Đề xuất bổ sung cách giải phóng khóa khi khởi động lại và phạm vi loại tác tử bị khóa."
+- id: 32
+  check: CHK-S2-09
+  docId: SRS-00
+  sectionId: 8-tich-hop
+  line: 610
+  content: "FR-AIC-05 (API-01): “gọi lại tối đa 3 lần” không nêu áp dụng cho phiên tác tử đang chạy dở như thế nào: chạy lại cả phiên từ đầu (có thể ghi trùng các mục đã commit) hay tiếp tục từ bước dở. Mục thời gian chờ chỉ báo “không phản hồi” sau 10 phút rồi chờ người soạn quyết định, không có mốc dừng tự động khi không ai thao tác. Đề xuất nêu rõ phạm vi gọi lại với phiên tác tử và một ngưỡng dừng tự động (đề xuất) hoặc điểm mở."
+- id: 33
+  check: CHK-S2-09
+  docId: SRS-SDLC-STUDIO
+  line: 18
+  content: "Trạng thái tài liệu: dòng Trạng thái của SRS tổng quan (và tương tự ở SRS-00 đến SRS-08) ghi “Đã ký” và chỉ kể tới bản 0.8, trong khi README ghi bản 0.9 “chờ chủ sản phẩm duyệt cùng gói cuối Pha 1” và bộ tài liệu đang được nộp vào cổng 2. Người ký không biết đang ký nội dung mới hay xác nhận lại nội dung đã ký. Đề xuất ghi trạng thái hiện tại (Chờ ký) và thêm bản 0.9 vào dòng Trạng thái."
+- id: 34
+  check: CHK-S2-09
+  docId: SRS-SDLC-STUDIO
+  line: 24
+  content: "“Tài liệu kế tiếp: TSD và DDD của SDLC Studio (chưa lập...)” là ghi chú cũ: chính tài liệu dẫn ADR-006 của TSD (dòng 487) và FR-AIC-01 của SRS-00 cũng dẫn TSD. Tương tự, SRS-03 dòng 258 ghi “TSD... sẽ quyết định Open item 21, 24, 26, 36, 37, 42” trong khi điểm mở 24 đã đóng. Đề xuất cập nhật hai câu này theo hiện trạng."
+- id: 35
+  check: CHK-S2-09
+  docId: SRS-SDLC-STUDIO
+  sectionId: 7-yeu-cau-phi-chuc-nang
+  line: 341
+  content: "NFR-09, NFR-10, NFR-18: câu dẫn “Mọi con số ở trạng thái (đề xuất)” mâu thuẫn với chính bảng: NFR-09, NFR-10 ghi “Open item 25 đã đóng”, NFR-18 ghi “chủ sản phẩm chốt ngày 29/11/2026”. Đề xuất bỏ câu dẫn chung và ghi “(đề xuất)” tại từng con số chưa chốt."
+- id: 36
+  check: CHK-S2-09
+  docId: SRS-SDLC-STUDIO
+  sectionId: 11-danh-sach-kiem-tra-san-sang-van-hanh-va-quan-tri
+  line: 451
+  content: "FR-PRJ-07: câu “Ma trận quyền ở mục 4.1 của SRS-00” trỏ sai mục; mục 4.1 của SRS-00 là “Chức năng 1: quản lý dự án và người dùng”, ma trận quyền ở mục 4.9. Bản en dòng 470 sai giống vậy. Đề xuất sửa thành mục 4.9."
+- id: 37
+  check: CHK-S2-09
+  docId: SRS-SDLC-STUDIO
+  sectionId: 11-danh-sach-kiem-tra-san-sang-van-hanh-va-quan-tri
+  line: 463
+  content: "FR-S1-16: tham số “Số ngày tối đa của tuổi số liệu” được ghi dẫn tới BR-S1-05, trong khi SCR-05 trường 12 (SRS-00 dòng 522) ghi “dùng cho BR-S1-21” và chính BR-S1-21 là nơi định nghĩa tham số N. Đề xuất thống nhất mã BR (BR-S1-21, có thể kèm BR-S1-05) ở cả hai bản ngôn ngữ."
+- id: 38
+  check: CHK-S2-09
+  docId: SRS-SDLC-STUDIO
+  sectionId: 12-open-item
+  line: 486
+  content: "FR-PRJ-08, FR-S2-14: một số điểm mở còn để mở dù đã quá mốc “chốt trước”: điểm mở 23 (chốt trước Pha 0), 30 (Pha 0), 15 (Lập kế hoạch Pha 1), trong khi dự án đã làm tới giai đoạn 5 (TSK-121). Các FR phụ thuộc vẫn ghi “(chờ xác nhận)”. Đề xuất đưa các điểm này ra cho chủ sản phẩm quyết định, hoặc ghi lại mốc chốt mới kèm lý do."
+- id: 39
+  check: CHK-COR-10
+  docId: SRS-SDLC-STUDIO
+  sectionId: 12-open-item
+  line: 476
+  content: "Thuật ngữ “điểm mở”: bảng thuật ngữ của gói miền ghép “open item” với “điểm mở”, nhưng các bản tiếng Việt dùng song song “Open item” (106 lần ở 10 tệp vi, gồm tiêu đề “## 12. Open item”, “## 13. Open item liên quan” của mọi SRS chi tiết và chuỗi “(chờ xác nhận, Open item n)”) và “điểm mở” (ví dụ SRS-02 dòng 88, FR-S2-07). “Open item” không nằm trong danh sách avoid nên máy kiểm không bắt, nhưng một khái niệm đang có hai tên trong cùng tài liệu. CR-013 đã nêu điểm giống vậy cho BRD tổng quan. Đề xuất chủ sản phẩm chọn: dùng “điểm mở” ở bản vi (riêng chuỗi máy đọc “(chờ xác nhận, Open item n)” có thể giữ làm ngoại lệ), hoặc ghi nhận “Open item” là thuật ngữ được phép trong bảng thuật ngữ."
+- id: 40
+  check: CHK-S2-10
+  docId: SRS-01
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 173
+  content: "BR-S1-21: phần diễn giải của ví dụ sai dù kết quả đúng. Từ 28/11/2026 tới 26/02/2027 là 2 + 31 + 31 + 26 = 90 ngày; chuỗi “30 + 31 + 29 = 90” không ứng với tháng nào (tháng 2/2027 có 28 ngày). Bản en dòng 189 sai giống vậy. Thiếu trường hợp biên: ngày nộp tính theo múi giờ nào; FR-S1-16 hiển thị tuổi trên SCR-27 trước khi nộp nên cần nêu ngày mốc khi chưa nộp (ngày hiện tại?); ngày lấy số liệu trùng ngày nộp (tuổi 0). Đề xuất sửa phép cộng và bổ sung các điểm trên."
+- id: 41
+  check: CHK-S2-09
+  docId: SRS-01
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 160
+  content: FR-S1-12 mâu thuẫn với FR-DOC-07 của SRS-00. FR-S1-12, UC-11.4 bước 5 (dòng 138) và tiêu chí chấp nhận 4 (dòng 293) đòi tăng phiên bản BRD mỗi lần chọn phương án cho một điểm mở. FR-DOC-07 (sửa ở SRS-00 bản 0.3) quy định phiên bản chỉ tăng khi nộp vào cổng, có hiệu lực khi đủ chữ ký. Quyết định ba điểm mở rồi nộp sẽ tăng 3 hay 4 lần tùy FR được áp dụng. Đề xuất sửa FR-S1-12, UC-11.4 và tiêu chí 4 theo FR-DOC-07 (chỉ thêm dòng ghi nhận thay đổi, không tăng phiên bản).
+- id: 42
+  check: CHK-S2-10
+  docId: SRS-01
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 175
+  content: "BR-S1-23 (tích hợp) thiếu trường hợp mất kết nối: CHK-S1-02 là loại Chặn và cần gọi mạng qua API-06, trong khi GD-08 của SRS tổng quan ghi “chạy CHK tất định... không cần internet” và API-04 ở SRS-00 ghi “Như API-03... không cần internet”. Chạy cổng 1 khi không có mạng (hoặc trong CI không ra được internet) thì mọi nguồn đường dẫn không đạt. Cũng chưa nêu trang trả 403, 429 cho máy gọi tự động. Đề xuất chủ sản phẩm chọn cách xử lý (CHK-S1-02 trả “không chạy được” và chặn, hay chuyển thành Gắn cờ khi không có mạng) và ghi thành điểm mở."
+- id: 43
+  check: CHK-S2-09
+  docId: SRS-01
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 163
+  content: "FR-S1-15: vế “tác tử chỉ ghi số liệu mà nó đã đọc được trong nguồn” là ràng buộc lên hành vi của mô hình, hệ thống không kiểm được, nên không viết được ca kiểm thử. Đề xuất viết lại thành điều kiện kiểm được, ví dụ “mỗi số liệu có đoạn trích của nguồn chứa đúng giá trị đó” (đối chiếu FR-S1-04, CHK-S1-09), hoặc chuyển vế này thành tiêu chí cho tác tử review."
+- id: 44
+  check: CHK-S2-09
+  docId: SRS-01
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 155
+  content: "FR-S1-07 thiếu luồng ngược: chưa nêu người dùng có bỏ được dấu “không dùng” của một nguồn không, và dấu “cần sửa” trên số liệu, nhận định được gỡ khi nào (sửa nội dung, đổi nguồn, hay người dùng xác nhận). Không có điều kiện gỡ thì số mục cần sửa trên SCR-27 chỉ tăng. Đề xuất bổ sung điều kiện gỡ dấu."
+- id: 45
+  check: CHK-S2-09
+  docId: SRS-01
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 150
+  content: "FR-S1-02 gộp ba hành vi của ba chủ thể: hệ thống chạy tác tử nêu câu hỏi; người dùng trả lời hoặc đánh dấu “chưa quyết định”; hệ thống ghi mỗi câu chưa quyết định thành điểm mở. Đề xuất tách FR để mỗi hành vi có một ca kiểm thử (đặc biệt hành vi tạo điểm mở cần kiểm số điểm mở được tạo)."
+- id: 46
+  check: CHK-S2-10
+  docId: SRS-03
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 159
+  content: BR-S3-24 dùng “pha hiện tại của dự án” nhưng mô hình dữ liệu Dự án (SRS-00 mục 6.1) không có thuộc tính pha, và không màn hình nào cho đặt giá trị này. Cùng khái niệm được dùng ở BR-S4-21, CHK-S4-01, CHK-S3-08 và SCR-53 trường 7. Chưa nêu ai đặt pha hiện tại, khi nào đổi, và đổi pha giữa chu kỳ (cổng đang Chờ ký) thì kết quả CHK-S3-01 tính lại thế nào. Đề xuất thêm thuộc tính pha hiện tại vào Dự án kèm quy tắc đổi, hoặc đưa vào điểm mở.
+- id: 47
+  check: CHK-S2-10
+  docId: SRS-03
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 156
+  content: "BR-S3-21 thiếu: (1) cách so kiểu giữa SRS và DDD, khi SRS ghi kiểu ở mức nghiệp vụ (“Văn bản”, “Số nguyên”, “Chọn nhiều”) còn DDD ghi kiểu máy đọc; không có bảng ánh xạ thì mọi trường đều “khác kiểu”; (2) cách so tên trường khi SRS đặt tên bằng tiếng Việt, tiếng Anh, còn DDD dùng tên định danh; (3) API của SRS không có điểm cuối nào ghi mã của nó có tính là khác biệt không (chỉ FR-S3-08 nhắc, BR không nêu). Đề xuất bổ sung quy tắc ánh xạ kiểu và tên, và trường hợp (3)."
+- id: 48
+  check: CHK-S2-10
+  docId: SRS-03
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 157
+  content: "BR-S3-22 (vòng đời) thiếu: ADR ở Đề xuất mà không được chọn (bị bác) thì sang trạng thái nào; ADR mới thay ADR cũ khi ADR mới mới ở Đề xuất thì ADR cũ đã Bị thay thế chưa; Bị thay thế có phải trạng thái cuối không (không quay lại được). UC-13.2 lại tạo ADR thẳng ở Đã chọn, bỏ qua Đề xuất. Đề xuất bổ sung bảng chuyển trạng thái đủ và trạng thái bị bác."
+- id: 49
+  check: CHK-S2-09
+  docId: SRS-03
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 144
+  content: "FR-S3-11 (Pha 2) phụ thuộc thứ chỉ có ở pha sau: giá trị đề xuất của điểm mở 32 là “Nên có; Bắt buộc với mức rủi ro Cao”, nhưng mức rủi ro chỉ có hiệu lực từ Pha 4 (FR-PRJ-10, điểm mở 22). Ở Pha 2 và 3 không xác định được FR-S3-11 là bắt buộc hay không. Đề xuất nêu hành vi trước Pha 4 (ví dụ Nên có với mọi dự án) trong FR hoặc điểm mở 32."
+- id: 50
+  check: CHK-S2-09
+  docId: SRS-03
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 134
+  content: "FR-S3-01 (ERR-S3-02, CHK-S3-07): kiểm tra mâu thuẫn và kiểm “trùng tên” với dòng “không được dùng” không nêu cách so tên: có phân biệt hoa thường, khoảng trắng không; có tính phiên bản không (cấm “X 2.x” có chặn “X 3.1” không). Đề xuất nêu quy tắc so tên."
+- id: 51
+  check: CHK-S2-09
+  docId: SRS-03
+  sectionId: 1-mo-ta-chung
+  line: 47
+  content: "BR-COR-01: SRS-03 ghi “Giai đoạn 3 và giai đoạn 4 cùng mở khi cổng 2 Đã ký (chờ xác nhận, Open item 31)”, trong khi BR-COR-01 ở SRS-00 dòng 384 nêu cùng nội dung như quy tắc đã chốt, không có chuỗi chờ xác nhận, và giai đoạn 3, 4 thực tế đã chạy song song. Đề xuất thống nhất: chốt điểm mở 31 rồi bỏ chuỗi chờ xác nhận, hoặc ghi chuỗi chờ xác nhận ở BR-COR-01."
+- id: 52
+  check: CHK-S2-09
+  docId: SRS-03
+  sectionId: 2-quy-trinh-nghiep-vu
+  line: 82
+  content: "FR-S3-13 (lưu đồ mục 2): nút I “Tạo CR trên SRS” không có cạnh đi ra. Bước 7 ghi bước tiếp “6, 8 hoặc tạo CR” nhưng không nêu giai đoạn 3 làm gì sau khi tạo CR (chờ CR được duyệt và SRS ký lại rồi quay về G, hay tiếp tục với phần không bị ảnh hưởng). Đề xuất thêm cạnh từ I và điều kiện quay lại."
+- id: 53
+  check: CHK-S2-10
+  docId: SRS-04
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 158
+  content: "BR-S4-21: “mức phân quyền của SCR trong SRS” không có định nghĩa đếm được. Cột Quyền của các SCR có nhiều dạng: “Mọi quyền” (1 mức hay 4 mức?), “Sửa: Người soạn; duyệt: Trưởng thiết kế” (SCR-47), “Nhận xét: Người ký, Người soạn; xử lý: Người soạn” (SCR-50). Cùng một SCR có thể ra 5, 6 hay 8 trạng thái bắt buộc, kéo theo CHK-S4-01 và số ảnh của BR-S4-22. Đề xuất nêu cách đếm (theo số quyền hệ thống được nêu, hay theo số thao tác phân biệt), kèm ví dụ cho SCR-47."
+- id: 54
+  check: CHK-S2-10
+  docId: SRS-04
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 159
+  content: "BR-S4-22: ảnh chỉ mất hiệu lực khi mã commit gần nhất chạm tới “tệp của màn hình đó”. Chưa nêu trường hợp đổi tệp dùng chung (bộ quy chuẩn, tệp kiểu, khung bố cục): giao diện mọi màn hình đổi nhưng ảnh vẫn được tính là hiện tại. Đề xuất nêu tập tệp được xét cho một màn hình (gồm tệp dùng chung), hoặc ghi rõ giới hạn này."
+- id: 55
+  check: CHK-S2-10
+  docId: SRS-04
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 161
+  content: "BR-S4-24 (ngưỡng) thiếu: công cụ chỉ có hai mức (mọi vi phạm đều “nghiêm trọng”) hoặc một mức; dự án cấu hình hơn một công cụ với thang khác nhau; công cụ không xếp mức cho một vi phạm. Đề xuất bổ sung cách xử lý hoặc cho cấu hình tên mức “nghiêm trọng” theo công cụ như BR-S5-24."
+- id: 56
+  check: CHK-S2-09
+  docId: SRS-04
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 147
+  content: "FR-S4-11: cột Pha ghi 2 nhưng nội dung ghi “không làm ở Pha 2, chủ sản phẩm chốt ngày 29/11/2026”. Không viết được ca kiểm thử cho Pha 2, và FR này đang được tính vào số FR của Pha 2. Đề xuất ghi “Không áp dụng” kèm lý do theo FR-DOC-06, hoặc chuyển sang pha sau với điểm mở."
+- id: 57
+  check: CHK-S2-09
+  docId: SRS-04
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 143
+  content: "FR-S4-07 gộp nhiều ý trong một câu dài: chụp ảnh theo trạng thái và kích thước; ghi bốn thuộc tính cho mỗi ảnh; chính sách lưu repo (chỉ ảnh mặc định); chụp lại khi xem và khi nộp; giá trị kích thước mặc định. Phần chính sách lưu đã có ở BR-S4-22, phần kích thước mặc định là tham số ở SRS tổng quan mục 11.2. Đề xuất tách thành FR chụp ảnh và FR chụp lại, phần còn lại dẫn về BR-S4-22."
+- id: 58
+  check: CHK-S2-09
+  docId: SRS-04
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 145
+  content: "FR-S4-09 (vòng đời nhận xét) thiếu chuyển trạng thái: người soạn không nhận kết quả sửa của tác tử (UC-14.4 luồng 5a chỉ nêu trường hợp nhận); CR tạo từ nhận xét bị Từ chối thì nhận xét vẫn ở “Chuyển thành CR”; nhận xét Đã sửa hoặc Không sửa có mở lại được không khi nghiệp vụ không đồng ý. CHK-S4-07 chỉ chặn trạng thái Mới nên các trường hợp này qua cổng mà không được xử lý. Đề xuất bổ sung bảng chuyển trạng thái của nhận xét."
+- id: 59
+  check: CHK-S2-10
+  docId: SRS-05
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 177
+  content: BR-S5-26 dùng “làm tròn 1 chữ số thập phân” trong khi các tỷ lệ khác (BR-COR-21, 23, 24, BR-S6-24) dùng cắt bỏ. Với làm tròn nửa lên, 1.999 mục phủ trên 2.000 cho 99,95 thành 100,0 %, điều kiện “nhỏ hơn 100,0 %” không còn đúng và kế hoạch được duyệt dù còn một mục chưa phủ. Thiếu trường hợp tổng số mục bằng 0 (đợt chỉ có FR không liên kết mục thiết kế nào). Đề xuất đổi sang cắt bỏ hoặc so sánh trực tiếp “số mục chưa phủ bằng 0”, và nêu cách xử lý khi tổng bằng 0.
+- id: 60
+  check: CHK-S2-10
+  docId: SRS-05
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 178
+  content: BR-S5-27 không nêu “số tệp dự kiến” của TSK được đếm thế nào khi cùng một tệp xuất hiện ở nhiều bước (đếm tệp khác nhau hay cộng theo bước). Ví dụ hiện có không phân biệt hai cách. Đề xuất nêu cách đếm và thêm một ví dụ có tệp lặp giữa các bước.
+- id: 61
+  check: CHK-S2-10
+  docId: SRS-05
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 173
+  content: "BR-S5-22 thiếu trường hợp TSK phụ thuộc bị gộp hoặc bỏ (sang Không áp dụng) trong bản sửa đổi: TSK phụ thuộc vào nó không bao giờ có điều kiện “phụ thuộc ở Đã nhận”, nên không giao được mãi. Đề xuất nêu: khi duyệt bản sửa đổi, phụ thuộc tới TSK Không áp dụng phải được chuyển sang TSK thay thế, hoặc kế hoạch không duyệt được (kèm mã lỗi)."
+- id: 62
+  check: CHK-S2-09
+  docId: SRS-05
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 155
+  content: "FR-S5-15 (sơ đồ trạng thái TSK mục 6.2) thiếu chuyển trạng thái: tác tử bị dừng (UC-15.2 luồng 5a) hoặc lỗi thì TSK ở Đang làm nhưng không có đường giao lại (Đang làm sang Đang làm hoặc về Sẵn sàng); FR-S5-21 cho sửa TSK ở Đang làm và Chờ nhận nhưng không có chuyển sang Không áp dụng từ hai trạng thái này. Kế hoạch: mục 6.2 dòng 212 và ERR-S5-10 nói bản sửa đổi “bị hủy”, nhưng FR-S5-21 không có thao tác hủy bản sửa đổi. Đề xuất bổ sung các chuyển trạng thái và thao tác hủy."
+- id: 63
+  check: CHK-S2-09
+  docId: SRS-05
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 162
+  content: "FR-S5-22: vế “khi nội dung của mục thiết kế đó khác với nội dung tại mã commit cơ sở” không nêu hệ thống đối chiếu vào lúc nào (mỗi commit, mỗi lần mở SCR-53, trước mỗi lần giao việc). Câu cuối cập nhật mã commit cơ sở sau mỗi lần đối chiếu, nên kết quả phụ thuộc thời điểm chạy và không kiểm thử lặp lại được. Đề xuất nêu thời điểm đối chiếu và tách vế CR, vế lệch nội dung thành hai FR."
+- id: 64
+  check: CHK-S2-09
+  docId: SRS-05
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 158
+  content: "FR-S5-18 gộp nhiều ý: định nghĩa kế hoạch, danh sách thuộc tính lưu, ai soạn, ai sửa, và chức năng xuất Markdown sinh lại sau mỗi lần duyệt. Đề xuất tách phần xuất Markdown thành FR riêng (có ca kiểm thử riêng: tệp được sinh lại sau duyệt), phần thuộc tính đưa về mục 6."
+- id: 65
+  check: CHK-S2-09
+  docId: SRS-05
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 154
+  content: FR-S5-14 gộp hai ý; vế sau “giao diện của sản phẩm dùng các giá trị của bộ quy chuẩn đó” không có kiểm tra nào ở giai đoạn 5 (CHK-S5-01 đến 14 không có), nên không viết được ca không đạt. Đề xuất tách vế sau thành FR có cách kiểm cụ thể (ví dụ quét giá trị màu, cỡ chữ trong mã giao diện so với bộ quy chuẩn như CHK-S4-05) hoặc ghi là tiêu chí cho tác tử review.
+- id: 66
+  check: CHK-S2-10
+  docId: SRS-06
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 195
+  content: "BR-S6-21 thiếu: (1) cách đếm G khi điều kiện là một khoảng (hai ngưỡng), khi ngưỡng không phải số (ngày, trạng thái), hoặc khi KHI có nhiều điều kiện nối “hoặc”; (2) “giá trị kề ngưỡng” với số thập phân, phần trăm, ngày giờ (kề 95,1 % là 95,0 hay 95,09; kề 18:00 là 18:01 hay 18:00:01). Đề xuất nêu bước kề theo kiểu dữ liệu (theo số chữ số thập phân của ngưỡng, đơn vị nhỏ nhất của định dạng) và cách đếm G cho các dạng điều kiện trên."
+- id: 67
+  check: CHK-S2-10
+  docId: SRS-06
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 198
+  content: "BR-S6-24 thiếu: số TC đã chạy bằng 0 (chia cho 0); một TC chạy nhiều lần trên cùng bản build thì lấy kết quả nào (lần gần nhất?); TC đang “không ổn định” (BR-S6-23 nói “không được tính là Đạt”) có tính vào mẫu số không. Đề xuất bổ sung ba trường hợp, ví dụ hiển thị “Không áp dụng” khi mẫu số bằng 0 như BR-COR-21."
+- id: 68
+  check: CHK-S2-10
+  docId: SRS-06
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 197
+  content: "BR-S6-23: chưa nêu kết quả “Chưa chạy” có làm đứt chuỗi 3 lần Đạt liên tiếp không. Quan hệ với CHK-S6-03 cũng chưa rõ: TC không ổn định có kết quả Đạt hoặc Không đạt trên bản build (nên qua CHK-S6-03) nhưng “không được tính là Đạt”, vậy CHK-S6-03 và tỷ lệ đạt dùng giá trị nào. Đề xuất nêu kết quả hiệu lực của một TC không ổn định."
+- id: 69
+  check: CHK-S2-10
+  docId: SRS-06
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 199
+  content: "BR-S6-25: bốn mức đều định nghĩa theo “một FR ưu tiên ...”, nhưng mã yêu cầu của DEF có thể là BR, SCR, API (FR-S6-01), NFR (DEF từ hiệu năng ở giai đoạn 7) hoặc “ngoài yêu cầu”. Chưa nêu cách chọn mức mặc định cho các DEF này, và DEF nhiều mã yêu cầu có ưu tiên khác nhau. Đề xuất bổ sung cách suy ra ưu tiên (ví dụ lấy ưu tiên cao nhất của FR liên kết) hoặc để mức trống buộc người dùng chọn."
+- id: 70
+  check: CHK-S2-10
+  docId: SRS-06
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 196
+  content: BR-S6-22 chỉ tính lỗi lọt khi TC Đạt trong SIT “trên cùng bản build” với bước UAT. Thường UAT chạy trên bản build sau các bản sửa của SIT, nên điều kiện này gần như không bao giờ thỏa và số lỗi lọt luôn bằng 0. Chưa nêu DEF “ngoài yêu cầu” (không có mã yêu cầu) có tính không. Đề xuất nêu rõ ý định (cùng bản build hay bản build trước đó) và trường hợp DEF ngoài yêu cầu.
+- id: 71
+  check: CHK-S2-09
+  docId: SRS-06
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 176
+  content: "FR-S6-11 (sơ đồ trạng thái DEF mục 6.2): thiếu Đang sửa sang Không phải lỗi, Chờ kiểm thử lại sang Hoãn, và mở lại DEF Đã đóng khi lỗi tái phát hoặc DEF Không phải lỗi khi bị bác. SCR-62 trường 10 chỉ nêu người quyết định cho Hoãn (vai trò ký cổng 6), chưa nêu ai được quyết định Không phải lỗi; người tạo DEF có tự quyết được không. Đề xuất bổ sung các chuyển trạng thái và vai trò quyết định Không phải lỗi."
+- id: 72
+  check: CHK-S2-09
+  docId: SRS-06
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 171
+  content: "FR-S6-06 (Pha 2) hiển thị “kết quả lần chạy gần nhất trên bản build đang chọn”, nhưng đợt chạy SIT và bản build chỉ có ở phần SIT, UAT (Pha 3). Ở Pha 2 phần này của FR không kiểm được. Đề xuất tách: ma trận số TC theo mã (Pha 2) và cột kết quả theo bản build (Pha 3)."
+- id: 73
+  check: CHK-S2-09
+  docId: SRS-06
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 177
+  content: "FR-S6-12: “hệ thống chạy lại... mọi TC cùng mã yêu cầu” không áp dụng được cho TC có cách chạy thủ công, vì hệ thống không tự chạy được. Đề xuất nêu hành vi với TC thủ công (ví dụ đưa vào danh sách cần chạy lại trên SCR-61) để ca kiểm thử có kết quả mong đợi."
+- id: 74
+  check: CHK-S2-09
+  docId: SRS-06
+  sectionId: 2-quy-trinh-nghiep-vu
+  line: 93
+  content: "FR-S6-20 (lưu đồ mục 2): nút quyết định G hỏi “Có TC không đạt?” nhưng nhánh còn lại ghi “Không còn DEF Nghiêm trọng, Cao”, là điều kiện khác (BR-S6-03). TC không đạt chỉ tạo DEF mức Thấp vẫn được đi tiếp UAT theo BR-S6-03, nhưng theo câu hỏi của nút G thì phải quay về H. Đề xuất đổi câu hỏi của nút G thành điều kiện của BR-S6-03 hoặc tách thành hai nút quyết định."
+- id: 75
+  check: CHK-S2-10
+  docId: SRS-07
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 182
+  content: "BR-S7-21 (thời gian) thiếu: múi giờ của thời điểm bắt đầu, kết thúc và của đồng hồ hệ thống (văn bản do đơn vị khác cấp có thể theo múi giờ khác); độ phân giải giây: SCR-68 nhập tới phút, yêu cầu lúc 18:00:30 ngày 05/12/2026 có còn trong khoảng “nhỏ hơn hoặc bằng 18:00” không. Đề xuất nêu múi giờ chuẩn và quy tắc so ở mức phút hoặc giây, kèm ví dụ 18:00:30."
+- id: 76
+  check: CHK-S2-10
+  docId: SRS-07
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 183
+  content: "BR-S7-22 (dữ liệu vào) thiếu: địa chỉ đích dạng URL có giao thức, cổng, đường dẫn (https://app.vidu.test:8443/x) so với tên miền thế nào; chữ hoa thường, dấu chấm cuối tên miền; tên miền trong danh sách nhưng phân giải ra IP ngoài dải, hoặc ngược lại; IPv6. Đây là kiểm soát pháp lý nên sai lệch nhỏ có hậu quả lớn. Đề xuất nêu quy tắc chuẩn hóa địa chỉ trước khi so và ví dụ cho từng dạng."
+- id: 77
+  check: CHK-S2-10
+  docId: SRS-07
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 184
+  content: "BR-S7-23: chưa nêu khi một NFR có nhiều kết quả đo trên cùng bản build (chạy lại kịch bản tải) thì lấy kết quả nào (gần nhất, xấu nhất); chưa nêu quy đổi đơn vị khi công cụ báo mili giây còn NFR ghi giây. Đề xuất bổ sung hai trường hợp này."
+- id: 78
+  check: CHK-S2-10
+  docId: SRS-07
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 185
+  content: "BR-S7-24 (vòng đời) chỉ nêu điều kiện rời Dự kiến. Thiếu: chuyển giữa Đã triển khai, Triển khai thất bại, Đã rollback (ví dụ Đã triển khai rồi rollback; thất bại rồi triển khai lại); trạng thái nào là cuối; REL cho bản phát hành kế tiếp được tạo khi nào nếu giai đoạn 7 đã mở (khi cổng 6 Mở lại rồi ký lại có tạo REL mới không). Đề xuất bổ sung bảng chuyển trạng thái REL."
+- id: 79
+  check: CHK-S2-09
+  docId: SRS-07
+  sectionId: 6-du-lieu
+  line: 198
+  content: "FR-S7-08 (phát hiện bảo mật): trạng thái “Chấp nhận rủi ro” làm phát hiện mức cao qua CHK-S7-04, nhưng không nêu ai được quyết định (vai trò ký cổng 7? Hội đồng thay đổi?) và người chạy quét có tự chấp nhận rủi ro cho phát hiện của mình được không. Đề xuất nêu vai trò được quyết định, tương tự CHK-S6-06 cho DEF Hoãn, hoặc đưa vào điểm mở."
+- id: 80
+  check: CHK-S2-09
+  docId: SRS-07
+  sectionId: 7-man-hinh
+  line: 253
+  content: "FR-S7-11: bảng trường SCR-71 trường 4 vẫn ghi “Thời gian thực tế” (bản en “Actual time”), trong khi FR-S7-11, mục 6 và bảng thay đổi bản 0.5 (dòng 31) đã đổi thành “thời lượng thực tế”. Tên trường lệch giữa màn hình và dữ liệu. Đề xuất đổi tên trường cho khớp."
+- id: 81
+  check: CHK-S2-10
+  docId: SRS-08
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 168
+  content: "BR-S8-22: ví dụ ghi sai định dạng “`REL-1.1`.0” (dấu huyền đặt giữa mã), không rõ mã là REL-1.1 hay REL-1.1.0. Ví dụ dùng SCR-12, SCR-14 là mã màn hình thật của SDLC Studio (Lịch sử hồ sơ ký, Tra cứu theo mã) cùng FR-ORD-03 giả định nên dễ bị máy kiểm và người đọc hiểu là tham chiếu thật. Quy tắc chưa nêu cách xác định “SCR có đặc tả đổi từ REL trước” (so SRS giữa hai mã commit của hai REL?). Đề xuất sửa mã ví dụ, đặt các mã giả định trong dấu huyền, và nêu cách xác định SCR đã đổi."
+- id: 82
+  check: CHK-S2-10
+  docId: SRS-08
+  sectionId: 5-quy-tac-nghiep-vu
+  line: 167
+  content: "BR-S8-21: chưa nêu mã băm tính trên bản ngôn ngữ nào. Mục OPS có hai bản vi, en; sửa câu chữ ở bản dịch có làm kết quả chạy thử hết hiệu lực không; đổi khoảng trắng, định dạng có làm đổi mã băm không. Đề xuất nêu phạm vi nội dung được băm (bản gốc, phần các bước và bước quay lui) và cách chuẩn hóa trước khi băm."
+- id: 83
+  check: CHK-S2-09
+  docId: SRS-08
+  sectionId: 4-yeu-cau-chuc-nang
+  line: 158
+  content: "FR-S8-17 mâu thuẫn với BR-COR-26: FR-S8-17 cho nhóm ký hướng dẫn sử dụng là “Đào tạo hoặc Đơn vị nghiệp vụ” (một trong hai), còn BR-COR-26 đòi mọi vai trò ký cấu hình cho cổng đều ký, và SCR-05 trường 11 mặc định cổng 8 là “Vận hành, Đơn vị nghiệp vụ”. FR-S8-17 còn chia việc ký theo tài liệu (Vận hành ký tài liệu vận hành), trong khi hồ sơ ký ở SRS-00 ghi theo cổng, không theo tài liệu. Đề xuất chọn một: thêm khái niệm “nhóm vai trò, chỉ cần một” vào BR-COR-26, hoặc sửa FR-S8-17 theo BR-COR-26."
+- id: 84
+  check: CHK-S2-09
+  docId: SRS-08
+  sectionId: 7-man-hinh
+  line: 233
+  content: "FR-S8-11: trạng thái của mục cần cập nhật lệch giữa màn hình và dữ liệu. SCR-80 ghi “Cần cập nhật, Đã cập nhật, Không cần”, mục 6 dòng 185 ghi “Chưa cập nhật, Đã cập nhật, Không cần đổi kèm lý do”. Bảng trường SCR-80 cũng không có trường lý do cho “Không cần”. Đề xuất thống nhất tên trạng thái và thêm trường lý do (bắt buộc khi chọn “Không cần đổi”)."
