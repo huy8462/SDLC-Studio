@@ -27,8 +27,11 @@ import { acceptancePath, composeAcceptanceReport, sectionFilled } from './accept
 import { apiScriptPath } from './api-script.js';
 import {
   changeDefectStatus,
+  closeProblem,
   createDefect,
   isLeak,
+  perfPassedAt,
+  perfResultsPath,
   listDefects,
   parseUatStep,
   retestScope,
@@ -467,5 +470,25 @@ describe('UAT và biên bản nghiệm thu (TSK-137)', () => {
     expect(all.ok && all.value.results.map((r) => r.steps)).toEqual([
       [{ step: 2, outcome: 'pass' }],
     ]);
+  });
+});
+
+describe('DEF từ NFR hiệu năng không đạt (TSK-161, FR-S7-17)', () => {
+  it('đóng khi kết quả đo gần nhất của NFR trên bản build sửa đạt', async () => {
+    const t = await createTempRepo();
+    cleanup.push(() => t.dispose());
+    const row = (at: string, passed: boolean) =>
+      `  - nfr: NFR-09\n    scenario: docs/RELEASE/perf/NFR-09.js\n    build: b2\n    environment: Hiệu năng\n    sizing: ''\n    metric: http_req_duration.p(95)\n    comparator: lte\n    threshold: '2000'\n    measured: '1800'\n    passed: ${passed}\n    at: ${at}\n`;
+    const head = await t.write({
+      [perfResultsPath('b2')]:
+        `results:\n${row('2026-12-02T10:00:00Z', false)}${row('2026-12-02T11:00:00Z', true)}`,
+    });
+    expect(await perfPassedAt(t.repo, head, 'b2', 'NFR-09')).toBe(true);
+    expect(await perfPassedAt(t.repo, head, 'b2', 'NFR-10')).toBe(false);
+    expect(await perfPassedAt(t.repo, head, 'b3', 'NFR-09')).toBe(false);
+    const def = { code: 'DEF-009', source: 'performance' as const };
+    expect(closeProblem(def, 'b2', [], [], true).ok).toBe(true);
+    expect(closeProblem(def, 'b2', [], [], false).ok).toBe(false);
+    expect(closeProblem({ code: 'DEF-010' }, 'b2', [], [], true).ok).toBe(false);
   });
 });

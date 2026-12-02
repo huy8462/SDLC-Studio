@@ -7764,7 +7764,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PerfResult"
+                type: array
+                items:
+                  $ref: "#/components/schemas/PerfResult"
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":
@@ -7779,6 +7781,40 @@ paths:
                 $ref: "#/components/schemas/Error"
       x-errors:
       - ERR-S7-06
+  /api/v1/projects/{projectId}/s7/perf/scenarios:
+    get:
+      operationId: listPerfScenarios
+      summary: Kịch bản tải theo NFR (ngưỡng, chỉ số, tải)
+      tags:
+      - Giai đoạn 7
+      x-ddd: DDD-07
+      x-cmp: CMP-27
+      x-scr:
+      - SCR-67
+      x-fr:
+      - FR-S7-04
+      - FR-S7-05
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PerfScenario"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s7/permits:
     get:
       operationId: listPermits
@@ -12773,6 +12809,53 @@ components:
       - measured
       - passed
       - at
+    PerfScenario:
+      type: object
+      title: Kịch bản tải
+      x-ddd: DDD-07
+      x-cmp: CMP-27
+      x-store: "`docs/RELEASE/perf/scenarios.yaml`"
+      properties:
+        nfr:
+          type: string
+          pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
+          description: "NFR Ràng buộc: Đúng một mã NFR"
+        script:
+          type: string
+          description: "Tệp kịch bản Ràng buộc: Tệp `.js` dưới `docs/RELEASE/perf/`"
+        targetLoad:
+          type: integer
+          description: "Số người dùng ảo Ràng buộc: Lớn hơn 0"
+        durationSeconds:
+          type: integer
+          description: "Thời gian chạy (giây) Ràng buộc: Lớn hơn 0"
+        metric:
+          type: string
+          description: Chỉ số, dạng `<tên>.<thống kê>`
+        comparator:
+          type: string
+          enum:
+          - lte
+          - lt
+          - gte
+          - gt
+          description: Phép so sánh
+        threshold:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+          description: Ngưỡng
+        unit:
+          type: string
+          description: Đơn vị
+      required:
+      - nfr
+      - script
+      - targetLoad
+      - durationSeconds
+      - metric
+      - comparator
+      - threshold
+      - unit
     PentestPermit:
       type: object
       title: Văn bản cho phép

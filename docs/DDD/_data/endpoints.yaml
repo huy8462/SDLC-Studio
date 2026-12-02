@@ -2007,8 +2007,18 @@ endpoints:
   fr: FR-S7-04, FR-S7-05
   cmp: CMP-27
   input: "{build:string!, environment:string!, nfrs:list:string}"
-  output: PerfResult
+  output: PerfResult[]
   errors: ERR-S7-06
+- doc: DDD-07
+  group: Giai đoạn 7
+  method: GET
+  path: /projects/{projectId}/s7/perf/scenarios
+  operation: listPerfScenarios
+  summary: Kịch bản tải theo NFR (ngưỡng, chỉ số, tải)
+  scr: SCR-67
+  fr: FR-S7-04, FR-S7-05
+  cmp: CMP-27
+  output: PerfScenario[]
 - doc: DDD-07
   group: Giai đoạn 7
   method: GET

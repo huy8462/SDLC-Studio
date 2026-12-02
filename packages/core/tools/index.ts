@@ -3,3 +3,4 @@ export * from './model.js';
 export * from './results.js';
 export * from './run.js';
 export * from './win-shim.js';
+export * from './load.js';

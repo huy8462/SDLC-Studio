@@ -9,6 +9,7 @@
  * Kịch bản tải là một dòng của `docs/RELEASE/perf/scenarios.yaml` (`PerfScenario`, cuối mục 3.2).
  */
 import { compileSchema } from '@sdlc-studio/core/kernel';
+import type { Comparator } from '@sdlc-studio/core/tools';
 
 /** Mẫu mã chung (FR, NFR, DEF...) như openapi.yaml. */
 export const CODE = '^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\\.[0-9]+)?$';
@@ -21,8 +22,8 @@ export const BUILD = '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$';
 const COMMIT = '^[0-9a-f]{40}$';
 const SHA256 = '^[0-9a-f]{64}$';
 
-export const COMPARATORS = ['lte', 'lt', 'gte', 'gt'] as const;
-export type Comparator = (typeof COMPARATORS)[number];
+export const COMPARATORS = ['lte', 'lt', 'gte', 'gt'] as const satisfies readonly Comparator[];
+export type { Comparator };
 export const SCAN_OUTCOMES = ['completed', 'stopped_at_deadline', 'failed', 'refused'] as const;
 export type ScanOutcome = (typeof SCAN_OUTCOMES)[number];
 export const FINDING_LEVELS = ['low', 'medium', 'high', 'critical'] as const;
@@ -426,47 +427,5 @@ export const validateScenarios = compileSchema<{ scenarios: PerfScenario[] }>({
   properties: { scenarios: { type: 'array', items: PERF_SCENARIO_SCHEMA } },
 });
 
-/**
- * So giá trị đo với ngưỡng theo BR-S7-23 bằng phép so trên số thập phân (không qua số thực): hai
- * chuỗi được đưa về cùng số chữ số sau dấu chấm rồi so như số nguyên lớn. Hàm thuần.
- */
-export function compareDecimal(a: string, b: string): -1 | 0 | 1 {
-  const parse = (s: string) => {
-    const neg = s.startsWith('-');
-    const [int = '0', frac = ''] = (neg ? s.slice(1) : s).split('.');
-    return { neg, int, frac };
-  };
-  const x = parse(a);
-  const y = parse(b);
-  const scale = Math.max(x.frac.length, y.frac.length);
-  const big = (p: { neg: boolean; int: string; frac: string }) =>
-    (p.neg ? -1n : 1n) * BigInt(p.int + p.frac.padEnd(scale, '0'));
-  const d = big(x) - big(y);
-  return d < 0n ? -1 : d > 0n ? 1 : 0;
-}
-
-/** `passed` của BR-S7-23: giá trị đo thỏa phép so sánh với ngưỡng. */
-export function meetsThreshold(
-  measured: string,
-  comparator: Comparator,
-  threshold: string,
-): boolean {
-  const c = compareDecimal(measured, threshold);
-  switch (comparator) {
-    case 'lte':
-      return c <= 0;
-    case 'lt':
-      return c < 0;
-    case 'gte':
-      return c >= 0;
-    case 'gt':
-      return c > 0;
-  }
-}
-
-/** Số đo dạng số thực thành chuỗi thập phân (tối đa 6 chữ số sau dấu chấm, bỏ số 0 thừa). */
-export function decimalOf(n: number): string {
-  if (!Number.isFinite(n)) throw new RangeError(`Giá trị đo không hữu hạn: ${n}`);
-  const s = n.toFixed(6).replace(/0+$/, '').replace(/\.$/, '');
-  return s === '-0' ? '0' : s;
-}
+/** Phép so BR-S7-23 trên số thập phân dùng chung với `tools.runLoad` (CMP-18). */
+export { compareDecimal, decimalOf, meetsThreshold } from '@sdlc-studio/core/tools';

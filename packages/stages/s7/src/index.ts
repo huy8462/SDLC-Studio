@@ -3,3 +3,4 @@ export * from './environments.js';
 export * from './model.js';
 export * from './states.js';
 export * from './store.js';
+export * from './perf.js';

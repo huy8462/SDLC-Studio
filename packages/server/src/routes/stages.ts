@@ -107,7 +107,13 @@ import {
   uploadEvidence,
   type SitDeps,
 } from '@sdlc-studio/stage-s6';
-import { listEnvironments, saveEnvironments } from '@sdlc-studio/stage-s7';
+import {
+  listEnvironments,
+  listPerfResults,
+  listPerfScenarios,
+  runPerfTest,
+  saveEnvironments,
+} from '@sdlc-studio/stage-s7';
 
 import { projectAndActor } from '../actor.js';
 import { maybeJob } from '../jobs.js';
@@ -1153,5 +1159,43 @@ export const s7Routes: RouteTable = {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
     return reply(await saveEnvironments(call.ctx, p.value.opened, p.value.actor, call.body));
+  },
+
+  // Hiệu năng (TSK-161; mục 5.2 của DDD-07).
+  listPerfResults: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await listPerfResults(p.value.opened, p.value.actor, queryText(call.query['build'])),
+    );
+  },
+
+  listPerfScenarios: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await listPerfScenarios(p.value.opened, p.value.actor));
+  },
+
+  runPerfTest: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    // Mỗi kịch bản chạy hết thời gian của nó: chạy nền có mã lần chạy khi trình duyệt yêu cầu.
+    return maybeJob(
+      call,
+      { projectCode: opened.project.value.code, stage: 7, type: 's7.perf-run' },
+      async (progress, signal) =>
+        reply(
+          await runPerfTest(
+            call.ctx,
+            opened,
+            actor,
+            call.body,
+            { ...(await sitDeps(call)), ...call.deps.s7 },
+            progress,
+            signal,
+          ),
+        ),
+    );
   },
 };

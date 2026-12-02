@@ -48,6 +48,7 @@ import { createCrEvents, type CrEvents } from '@sdlc-studio/core/change';
 import { userEmail, type ProjectContext } from '@sdlc-studio/core/project';
 import type { CreateExportOptions } from '@sdlc-studio/core/publish';
 import { registerS5Events } from '@sdlc-studio/stage-s5';
+import type { PerfDeps } from '@sdlc-studio/stage-s7';
 import Fastify, {
   type FastifyError,
   type FastifyInstance,
@@ -110,6 +111,8 @@ export interface ServerDeps {
    * `sdlc serve` bật, kiểm thử để tắt.
    */
   readonly warmCache?: boolean;
+  /** Phụ thuộc của gói giai đoạn 7 mà kiểm thử thay (công cụ tải giả; TSK-161). */
+  readonly s7?: PerfDeps;
 }
 
 export interface AgentsDeps {
@@ -156,7 +159,7 @@ export function attachmentHeader(fileName: string): string {
 export interface Call {
   readonly request: FastifyRequest;
   readonly deps: Required<Pick<ServerDeps, 'paths' | 'version' | 'doctorDeps'>> &
-    Pick<ServerDeps, 'claude' | 'renderDiagrams' | 'warmCache'> & {
+    Pick<ServerDeps, 'claude' | 'renderDiagrams' | 'warmCache' | 's7'> & {
       readonly agents: AgentsDeps;
       readonly clock: Clock;
       readonly sessions: SessionStore;

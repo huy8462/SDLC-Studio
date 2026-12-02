@@ -106,3 +106,74 @@ describe('điểm cuối môi trường (TSK-144)', () => {
     expect(await call('listEnvironments', 'GET')).toEqual([]);
   });
 });
+
+describe('điểm cuối hiệu năng (TSK-161; API-11)', () => {
+  const P = '/api/v1/projects/SDLC-STUDIO/s7/perf';
+  const FILES = {
+    [ENVIRONMENTS_FILE]: `environments:
+  - name: Hiệu năng
+    kind: performance
+    address: http://127.0.0.1:4700
+    isProduction: false
+    usesSampleData: true
+  - name: Production
+    kind: production
+    isProduction: true
+    usesSampleData: false
+`,
+    '.sdlc/project/tools.yaml': `tools:
+  - checkType: load_test
+    command: [k6, run, --summary-export, '{report}', '{script}']
+    cwd: .
+    timeoutSeconds: 600
+    resultMode: exit_code
+`,
+    'docs/RELEASE/perf/scenarios.yaml': `scenarios:
+  - nfr: NFR-09
+    script: NFR-09.js
+    targetLoad: 20
+    durationSeconds: 60
+    metric: http_req_duration.p(95)
+    comparator: lte
+    threshold: '2000'
+    unit: ms
+`,
+  };
+
+  it('chạy, liệt kê theo bản build, kịch bản; production nhận 422 ERR-S7-06', async () => {
+    server = await createTestServer(
+      {
+        s7: {
+          runLoad: async () => ({
+            tool: 'k6',
+            outcome: 'measured',
+            measured: '1800',
+            summary: '{}',
+            durationMs: 1,
+          }),
+        },
+      },
+      ROUTES,
+    );
+    repos.push(await setupProject(server, FILES));
+    const req = async (op: string, method: 'GET' | 'POST', url: string, payload?: object) => {
+      const r = await server.call({ method, url, ...(payload ? { payload } : {}) });
+      const body: unknown = r.json();
+      expect(matchesContract(op, r.statusCode, body).errors, `${op}: ${r.body}`).toBe('');
+      return { status: r.statusCode, body: body as Record<string, unknown>[] };
+    };
+    const ran = await req('runPerfTest', 'POST', P, { build: 'd114372', environment: 'Hiệu năng' });
+    expect(ran.status).toBe(200);
+    expect(ran.body.map((x) => [x['nfr'], x['passed']])).toEqual([['NFR-09', true]]);
+    const listed = await req('listPerfResults', 'GET', `${P}?build=d114372`);
+    expect(listed.body).toHaveLength(1);
+    const scenarios = await req('listPerfScenarios', 'GET', `${P}/scenarios`);
+    expect(scenarios.body.map((s) => s['nfr'])).toEqual(['NFR-09']);
+    const prod = await req('runPerfTest', 'POST', P, {
+      build: 'd114372',
+      environment: 'Production',
+    });
+    expect(prod.status).toBe(422);
+    expect((prod.body as unknown as { code: string }).code).toBe('ERR-S7-06');
+  });
+});

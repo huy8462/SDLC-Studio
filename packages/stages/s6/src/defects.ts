@@ -20,8 +20,8 @@
 import { evidenceListOf } from './evidence.js';
 import { formatCounters, readCounters } from '@sdlc-studio/core/docstore';
 import { readCrs } from '@sdlc-studio/core/change';
-import { commit, headCommit, type CommitFile } from '@sdlc-studio/core/git';
-import { err, ok, timestamp, type Result } from '@sdlc-studio/core/kernel';
+import { commit, headCommit, readFileAt, type CommitFile, type Repo } from '@sdlc-studio/core/git';
+import { err, ok, parseYamlValue, timestamp, type Result } from '@sdlc-studio/core/kernel';
 import {
   authorize,
   projectCache,
@@ -149,18 +149,23 @@ export function leakedDefects(
 
 /**
  * Điều kiện đóng DEF (BR-S6-07, ERR-S6-04): TC phát hiện lỗi Đạt trên `fixBuild`; DEF không có TC
- * (từ UAT) cần bước UAT đó Đạt trên `fixBuild`. Hàm thuần.
+ * (từ UAT) cần bước UAT đó Đạt trên `fixBuild`; DEF từ NFR hiệu năng không đạt (`source =
+ * performance`, không có TC, TSK-161) cần kết quả đo gần nhất của NFR trên `fixBuild` đạt
+ * (`perfPassed`). Hàm thuần.
  */
 export function closeProblem(
-  def: Pick<Defect, 'code' | 'tc' | 'uatStep'>,
+  def: Pick<Defect, 'code' | 'tc' | 'uatStep'> & Partial<Pick<Defect, 'source'>>,
   fixBuild: string | undefined,
   runs: readonly TestRun[],
   uat: readonly UatResult[],
+  perfPassed = false,
 ): Result<void> {
   const fail = err('ERR-S6-04', { def: def.code, build: fixBuild ?? '' });
   if (fixBuild === undefined) return fail;
   if (def.tc !== undefined)
     return tcOutcome(runs, def.tc, fixBuild) === 'pass' ? ok(undefined) : fail;
+  if (def.source === 'performance' && def.uatStep === undefined)
+    return perfPassed ? ok(undefined) : fail;
   const at = def.uatStep === undefined ? undefined : parseUatStep(def.uatStep);
   if (at === undefined) return fail;
   const result = uat.find((u) => u.uc === at.uc && u.build === fixBuild);
@@ -371,13 +376,43 @@ export interface ChangeStatusInput {
 
 const DEF_PATTERN = new RegExp(DEF_CODE);
 
+/** Hồ sơ kết quả đo của một bản build ở giai đoạn 7 (`.sdlc/stages/S7/perf/<bản build>.yaml`). */
+export const perfResultsPath = (build: string): string => `.sdlc/stages/S7/perf/${build}.yaml`;
+
+/**
+ * Kết quả đo gần nhất của `nfr` trên `build` có đạt không (đọc tệp hồ sơ của giai đoạn 7 tại `commit`,
+ * không nhập gói giai đoạn 7). Tệp chưa có hoặc sai dạng: không đạt.
+ */
+export async function perfPassedAt(
+  repo: Repo,
+  commitRef: string,
+  build: string,
+  nfr: string | undefined,
+): Promise<boolean> {
+  if (nfr === undefined || !BUILD.test(build)) return false;
+  const file = await readFileAt(repo, commitRef, perfResultsPath(build));
+  if (!file.ok) return false;
+  const parsed = parseYamlValue(file.value.content, perfResultsPath(build));
+  const results = parsed.ok ? (parsed.value as { results?: unknown } | null)?.results : undefined;
+  if (!Array.isArray(results)) return false;
+  const mine = (results as { nfr?: unknown; at?: unknown; passed?: unknown }[])
+    .filter((r) => r.nfr === nfr && typeof r.at === 'string')
+    .sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  return mine.at(-1)?.passed === true;
+}
+
 /** Một lần chuyển, đã kiểm. Hàm thuần trên DEF và dữ liệu thực thi. */
 export function nextDefect(
   def: Defect,
   input: ChangeStatusInput,
   actor: Pick<Actor, 'userId'>,
   at: string,
-  exec: { readonly runs: readonly TestRun[]; readonly uat: readonly UatResult[] },
+  exec: {
+    readonly runs: readonly TestRun[];
+    readonly uat: readonly UatResult[];
+    /** Với DEF nguồn hiệu năng: kết quả đo của NFR trên bản build sửa đạt (TSK-161). */
+    readonly perfPassed?: boolean;
+  },
 ): Result<Defect> {
   const to = input.to as DefectStatus;
   if (!DEFECT_STATUSES.includes(to) || !DEFECT_TRANSITIONS[def.status].includes(to))
@@ -399,7 +434,7 @@ export function nextDefect(
   }
   if (to === 'closed') {
     const fix = optionalText(input.fixBuild) ?? def.fixBuild;
-    const closing = closeProblem(def, fix, exec.runs, exec.uat);
+    const closing = closeProblem(def, fix, exec.runs, exec.uat, exec.perfPassed);
     if (!closing.ok) return closing;
     next = { ...next, ...(fix === undefined ? {} : { fixBuild: fix }) };
   }
@@ -475,7 +510,15 @@ export async function changeDefectStatus(
   if (!exec.ok) return exec;
   const def = exec.value.data.defects.find((d) => d.code === code);
   if (def === undefined) return err('SYS-03', { def: code });
-  const next = nextDefect(def, input, actor, timestamp(ctx.clock), exec.value.data);
+  const fix = optionalText(input.fixBuild) ?? def.fixBuild;
+  const perfPassed =
+    input.to === 'closed' && def.source === 'performance' && fix !== undefined
+      ? await perfPassedAt(opened.repo, head.value, fix, def.requirement)
+      : false;
+  const next = nextDefect(def, input, actor, timestamp(ctx.clock), {
+    ...exec.value.data,
+    perfPassed,
+  });
   if (!next.ok) return next;
   const written = await writeDefect(
     ctx,

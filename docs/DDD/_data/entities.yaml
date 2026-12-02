@@ -3377,6 +3377,49 @@ entities:
     type: datetime
     required: true
     description: Thời điểm
+- name: PerfScenario
+  title: Kịch bản tải
+  doc: DDD-07
+  store: "`docs/RELEASE/perf/scenarios.yaml`"
+  cmp: CMP-27
+  note: Một dòng của `scenarios.yaml`; giá trị được chép vào `PerfResult` lúc đo.
+  fields:
+  - name: nfr
+    type: code
+    required: true
+    constraint: Đúng một mã NFR
+    description: NFR
+  - name: script
+    type: path
+    required: true
+    constraint: Tệp `.js` dưới `docs/RELEASE/perf/`
+    description: Tệp kịch bản
+  - name: targetLoad
+    type: integer
+    required: true
+    constraint: Lớn hơn 0
+    description: Số người dùng ảo
+  - name: durationSeconds
+    type: integer
+    required: true
+    constraint: Lớn hơn 0
+    description: Thời gian chạy (giây)
+  - name: metric
+    type: string
+    required: true
+    description: Chỉ số, dạng `<tên>.<thống kê>`
+  - name: comparator
+    type: enum[lte, lt, gte, gt]
+    required: true
+    description: Phép so sánh
+  - name: threshold
+    type: decimal
+    required: true
+    description: Ngưỡng
+  - name: unit
+    type: string
+    required: true
+    description: Đơn vị
 - name: PentestPermit
   title: Văn bản cho phép
   doc: DDD-07

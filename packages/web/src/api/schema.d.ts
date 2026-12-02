@@ -2234,6 +2234,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{projectId}/s7/perf/scenarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Kịch bản tải theo NFR (ngưỡng, chỉ số, tải) */
+        get: operations["listPerfScenarios"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{projectId}/s7/permits": {
         parameters: {
             query?: never;
@@ -4358,6 +4375,28 @@ export interface components {
              * @description Thời điểm
              */
             at: string;
+        };
+        /** Kịch bản tải */
+        PerfScenario: {
+            /** @description NFR Ràng buộc: Đúng một mã NFR */
+            nfr: string;
+            /** @description Tệp kịch bản Ràng buộc: Tệp `.js` dưới `docs/RELEASE/perf/` */
+            script: string;
+            /** @description Số người dùng ảo Ràng buộc: Lớn hơn 0 */
+            targetLoad: number;
+            /** @description Thời gian chạy (giây) Ràng buộc: Lớn hơn 0 */
+            durationSeconds: number;
+            /** @description Chỉ số, dạng `<tên>.<thống kê>` */
+            metric: string;
+            /**
+             * @description Phép so sánh
+             * @enum {string}
+             */
+            comparator: "lte" | "lt" | "gte" | "gt";
+            /** @description Ngưỡng */
+            threshold: string;
+            /** @description Đơn vị */
+            unit: string;
         };
         /** Văn bản cho phép */
         PentestPermit: {
@@ -10064,7 +10103,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PerfResult"];
+                    "application/json": components["schemas"]["PerfResult"][];
                 };
             };
             400: components["responses"]["BadRequest"];
@@ -10079,6 +10118,31 @@ export interface operations {
                     "application/json": components["schemas"]["Error"];
                 };
             };
+        };
+    };
+    listPerfScenarios: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Thành công */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerfScenario"][];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     listPermits: {

@@ -85,3 +85,16 @@ tools:
     timeoutSeconds: 900
     resultMode: sarif
     highLevel: error
+  # Kiểm thử tải (API-11; TSK-161): k6 cài riêng trên máy đo (https://k6.io), kịch bản ở docs/RELEASE/perf/.
+  - checkType: load_test
+    tool: k6
+    command:
+      - k6
+      - run
+      - --quiet
+      - --summary-export
+      - '{report}'
+      - '{script}'
+    cwd: .
+    timeoutSeconds: 600
+    resultMode: exit_code

@@ -86,6 +86,8 @@ export interface ToolRun {
   readonly via?: ResolvedCommand['via'];
   /** Tỷ lệ phủ dòng đọc từ `coverageReport` (nếu cấu hình có và tệp đọc được). */
   readonly coveragePercent?: number;
+  /** Nội dung tệp báo cáo khi gọi với `returnReport` (kể cả báo cáo ở thư mục tạm). */
+  readonly reportText?: string;
 }
 
 export interface RunToolOptions {
@@ -98,6 +100,13 @@ export interface RunToolOptions {
   readonly platform?: NodeJS.Platform;
   /** Dừng từ bên ngoài (nút Dừng): như quá thời gian chờ. */
   readonly signal?: AbortSignal;
+  /**
+   * Biến môi trường thêm cho lần chạy này (ví dụ `BASE_URL` của kịch bản tải, API-11), đặt sau danh
+   * sách cho phép. Không dùng cho bí mật.
+   */
+  readonly extraEnv?: Readonly<Record<string, string>>;
+  /** Trả nội dung tệp báo cáo trong `reportText` (TSK-161: lưu kết quả thô của công cụ tải). */
+  readonly returnReport?: boolean;
 }
 
 /** Môi trường của công cụ: biến trong danh sách cho phép, thêm `node_modules/.bin` vào đầu `PATH`. */
@@ -212,7 +221,7 @@ export async function runTool(config: ToolConfig, options: RunToolOptions): Prom
       path.join(options.root, 'node_modules', '.bin'),
     ]),
   ];
-  const env = toolEnv(options.env ?? process.env, binDirs, platform);
+  const env = { ...toolEnv(options.env ?? process.env, binDirs, platform), ...options.extraEnv };
   const pathValue = Object.entries(env).find(([k]) => k.toUpperCase() === 'PATH')?.[1] ?? '';
   const resolved = resolveCommand(command, {
     platform,
@@ -310,6 +319,7 @@ export async function runTool(config: ToolConfig, options: RunToolOptions): Prom
       output,
       via: resolved.via,
       ...(coveragePercent !== undefined ? { coveragePercent } : {}),
+      ...(options.returnReport && report !== undefined ? { reportText: report } : {}),
     };
   } finally {
     if (tempDir) await rm(tempDir, { recursive: true, force: true });
