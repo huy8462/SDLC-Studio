@@ -5,6 +5,10 @@ model: claude-opus-5-5
 connectionMode: subscription
 startedBy: huy
 startedAt: 2026-12-02T00:51:45Z
-outcome: running
+outcome: completed
 target: G3#2
 units: []
+endedAt: 2026-12-02T00:55:43Z
+inputTokens: 1750832
+outputTokens: 23197
+costNote: subscription
