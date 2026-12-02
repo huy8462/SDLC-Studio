@@ -1,0 +1,584 @@
+gate: 5
+seq: 1
+commit: 42d483902e2cba118e697c2912b10a5f1daca2de
+submittedBy: huy
+submittedAt: 2026-12-02T02:29:56Z
+documents: []
+result: fail
+checks:
+- check: CHK-COR-01
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-02
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-03
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-04
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-05
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-06
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-07
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-08
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-09
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-COR-10
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-COR-11
+  kind: stat
+  outcome: stat
+  value: "0"
+  violations: []
+- check: CHK-S5-01
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S5-02
+  kind: block
+  outcome: fail
+  violations:
+  - kind: rule
+    docId: SRS-00
+    line: 352
+    code: FR-AIC-08
+    message: FR-AIC-08 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-00
+    line: 353
+    code: FR-AIC-09
+    message: FR-AIC-09 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 141
+    code: FR-S5-01
+    message: FR-S5-01 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 142
+    code: FR-S5-02
+    message: FR-S5-02 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 143
+    code: FR-S5-03
+    message: FR-S5-03 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 144
+    code: FR-S5-04
+    message: FR-S5-04 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 145
+    code: FR-S5-05
+    message: FR-S5-05 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 146
+    code: FR-S5-06
+    message: FR-S5-06 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 147
+    code: FR-S5-07
+    message: FR-S5-07 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 148
+    code: FR-S5-08
+    message: FR-S5-08 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 149
+    code: FR-S5-09
+    message: FR-S5-09 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 150
+    code: FR-S5-10
+    message: FR-S5-10 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 151
+    code: FR-S5-11
+    message: FR-S5-11 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 152
+    code: FR-S5-12
+    message: FR-S5-12 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 153
+    code: FR-S5-13
+    message: FR-S5-13 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 154
+    code: FR-S5-14
+    message: FR-S5-14 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 155
+    code: FR-S5-15
+    message: FR-S5-15 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 156
+    code: FR-S5-16
+    message: FR-S5-16 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 157
+    code: FR-S5-17
+    message: FR-S5-17 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 158
+    code: FR-S5-18
+    message: FR-S5-18 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 159
+    code: FR-S5-19
+    message: FR-S5-19 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 160
+    code: FR-S5-20
+    message: FR-S5-20 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 161
+    code: FR-S5-21
+    message: FR-S5-21 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 162
+    code: FR-S5-22
+    message: FR-S5-22 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-05
+    line: 163
+    code: FR-S5-23
+    message: FR-S5-23 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-06
+    line: 172
+    code: FR-S6-07
+    message: FR-S6-07 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-06
+    line: 173
+    code: FR-S6-08
+    message: FR-S6-08 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-06
+    line: 174
+    code: FR-S6-09
+    message: FR-S6-09 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-06
+    line: 176
+    code: FR-S6-11
+    message: FR-S6-11 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-06
+    line: 177
+    code: FR-S6-12
+    message: FR-S6-12 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-06
+    line: 178
+    code: FR-S6-13
+    message: FR-S6-13 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-06
+    line: 179
+    code: FR-S6-14
+    message: FR-S6-14 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-06
+    line: 180
+    code: FR-S6-15
+    message: FR-S6-15 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-06
+    line: 181
+    code: FR-S6-16
+    message: FR-S6-16 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-06
+    line: 182
+    code: FR-S6-17
+    message: FR-S6-17 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-06
+    line: 185
+    code: FR-S6-20
+    message: FR-S6-20 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+  - kind: rule
+    docId: SRS-06
+    line: 186
+    code: FR-S6-21
+    message: FR-S6-21 chưa có TSK nào ở Đã nhận (BR-S5-02)
+    check: CHK-S5-02
+- check: CHK-S5-03
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S5-04
+  kind: block
+  outcome: fail
+  violations:
+  - kind: rule
+    message: "unit_test (vitest): error packages/stages/s5/src/checks.test.ts: cổng 5 trên repo tạm > CHK-S5-02, 09, 13 đạt khi FR, BR, mục thiết kế được phủ; 03 đến 08 theo task-checks: expected true to be false // Object.is equality"
+    check: CHK-S5-04
+- check: CHK-S5-05
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S5-06
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S5-07
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S5-08
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S5-09
+  kind: block
+  outcome: fail
+  violations:
+  - kind: rule
+    docId: BRD-05
+    line: 112
+    code: BR-S5-02
+    message: BR-S5-02 chưa có unit test nào ghi mã BR
+    check: CHK-S5-09
+  - kind: rule
+    docId: BRD-05
+    line: 117
+    code: BR-S5-07
+    message: BR-S5-07 chưa có unit test nào ghi mã BR
+    check: CHK-S5-09
+  - kind: rule
+    docId: BRD-05
+    line: 118
+    code: BR-S5-08
+    message: BR-S5-08 chưa có unit test nào ghi mã BR
+    check: CHK-S5-09
+  - kind: rule
+    docId: BRD-05
+    line: 119
+    code: BR-S5-09
+    message: BR-S5-09 chưa có unit test nào ghi mã BR
+    check: CHK-S5-09
+  - kind: rule
+    docId: SRS-05
+    line: 173
+    code: BR-S5-22
+    message: BR-S5-22 chưa có unit test nào ghi mã BR
+    check: CHK-S5-09
+- check: CHK-S5-10
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-S5-11
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-S5-12
+  kind: stat
+  outcome: stat
+  value: "Đợt: P3; TSK: 31 (Sẵn sàng 30, Đã nhận 1); Lần trả lại: 0; Commit: 181; Tệp test: 255; Phát hiện: error 1, warning 67; Bản sửa đổi của kế hoạch: 1; Mục thiết kế để lại: 0"
+  violations: []
+- check: CHK-S5-13
+  kind: block
+  outcome: fail
+  violations:
+  - kind: rule
+    message: Thực thể ContextItem chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Thực thể ContextPack chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Thực thể Defect chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Thực thể DeferredItem chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Thực thể PlanRevision chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Thực thể StatusChange chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Thực thể StepResult chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Thực thể Task chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Thực thể TaskCheckResult chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Thực thể TaskFlag chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Thực thể TaskReview chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Thực thể TaskStep chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Thực thể TcResult chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Thực thể TestRun chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Thực thể ToolConfig chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Thực thể ToolFinding chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Thực thể UatResult chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Thực thể WorkPlan chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối acceptTask chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối approveWorkPlan chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối assignTask chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối cancelPlanRevision chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối changeDefectStatus chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối composeAcceptanceReport chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối confirmTaskReview chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối createDefect chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối editContextPack chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối getCodeTrace chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối getTask chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối getTestRun chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối getToolConfig chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối getUsageReport chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối getWorkPlan chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối listDefects chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối listTasks chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối listTestRuns chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối listUatResults chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối listWorkPlans chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối openPlanRevision chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối returnTask chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối runTaskChecks chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối saveManualResult chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối saveTasks chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối saveToolConfig chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối saveUatResult chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối saveWorkPlan chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối startTestRun chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối startUat chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    message: Điểm cuối testToolConfig chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    docId: SRS-00
+    line: 489
+    code: SCR-17
+    message: Màn hình SCR-17 chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    docId: SRS-05
+    line: 223
+    code: SCR-53
+    message: Màn hình SCR-53 chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    docId: SRS-05
+    line: 224
+    code: SCR-54
+    message: Màn hình SCR-54 chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    docId: SRS-05
+    line: 225
+    code: SCR-55
+    message: Màn hình SCR-55 chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    docId: SRS-05
+    line: 226
+    code: SCR-56
+    message: Màn hình SCR-56 chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    docId: SRS-06
+    line: 256
+    code: SCR-60
+    message: Màn hình SCR-60 chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    docId: SRS-06
+    line: 257
+    code: SCR-61
+    message: Màn hình SCR-61 chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    docId: SRS-06
+    line: 259
+    code: SCR-63
+    message: Màn hình SCR-63 chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    docId: SRS-06
+    line: 260
+    code: SCR-64
+    message: Màn hình SCR-64 chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    docId: SRS-SDLC-STUDIO
+    line: 406
+    code: API-08
+    message: Tích hợp API-08 chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    docId: SRS-SDLC-STUDIO
+    line: 407
+    code: API-09
+    message: Tích hợp API-09 chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+  - kind: rule
+    docId: SRS-SDLC-STUDIO
+    line: 408
+    code: API-10
+    message: Tích hợp API-10 chưa có TSK Đã nhận khai báo và không được ghi để lại (BR-S5-09, BR-S5-26)
+    check: CHK-S5-13
+- check: CHK-S5-14
+  kind: flag
+  outcome: pass
+  violations: []
