@@ -107,4 +107,4 @@ Không có DEF còn mở.
 
 ## 5. Kết luận
 
-<!-- Người ký cổng 6 điền kết luận nghiệm thu ở đây. -->
+Chưa nghiệm thu. Buổi test Windows Pha 3 (02/12/2026) chỉ chạy UAT UC-16.2 (1 bước, Đạt); 56 UC còn lại chưa có kết quả UAT. Đợt SIT-001 trên bản build 0.1.0-p3.ea1f78b: 76 TC tự động Không đạt do kịch bản gọi môi trường SIT sit-studio khi chưa đăng nhập (401, 403, màn hình thiết lập lần đầu), 2 TC thủ công nhập trên SCR-61, các TC còn lại chưa chạy. DEF-001 (TC-S6-003, mức Trung bình) đã đóng sau khi kiểm thử lại Đạt trên bản build 0.1.0-p3.fix1. Biên bản này là bản thử của quy trình, không dùng để ký nghiệm thu sản phẩm.
