@@ -13,6 +13,7 @@ defCodes: []
 designRefs:
 - captureGuideScreens
 - listGuideScreenshots
+- downloadGuideScreenshot
 dependsOn:
 - TSK-171
 - TSK-166

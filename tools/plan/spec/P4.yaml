@@ -463,7 +463,7 @@ tasks:
     ms: M4.5
     cmp: CMP-28
     fr: [FR-S8-08, FR-S8-09, FR-S8-13]
-    ops: [captureGuideScreens, listGuideScreenshots]
+    ops: [captureGuideScreens, listGuideScreenshots, downloadGuideScreenshot]
     deps: [p4-ug, p4-release]
     est: 3
     effort: high

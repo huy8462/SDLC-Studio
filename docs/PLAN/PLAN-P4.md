@@ -16,7 +16,7 @@
 
 39 FR có cột Pha bằng 4 trong bảng gán yêu cầu của TSD: FR-PRJ-10, FR-S7-01 đến 21, FR-S8-01 đến 17.
 
-Đợt có 35 TSK, tổng 92,5 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 9 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 84 mục; tỷ lệ phủ 100,0 %.
+Đợt có 35 TSK, tổng 92,5 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 9 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 85 mục; tỷ lệ phủ 100,0 %.
 
 ## 2. Cách tiếp cận
 
@@ -668,7 +668,7 @@ Cột "Effort" là mức effort đề xuất khi giao TSK cho Claude Code (Opus 
 |---|---|
 | Lớp, mốc, thành phần | Tích hợp; M4.5. Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng; CMP-28 Gói giai đoạn 8 |
 | FR | FR-S8-08, FR-S8-09, FR-S8-13 |
-| Mục thiết kế phải hiện thực | Điểm cuối: `captureGuideScreens`, `listGuideScreenshots` |
+| Mục thiết kế phải hiện thực | Điểm cuối: `captureGuideScreens`, `listGuideScreenshots`, `downloadGuideScreenshot` |
 | Phụ thuộc | TSK-171, TSK-166 |
 | Effort đề xuất | high |
 | Căn cứ thiết kế | DDD-08 mục 5.4, 9; BR-S8-23, BR-S8-26; `sharp` thêm vào phụ thuộc (kiểm giấy phép Apache-2.0 tương thích) |
@@ -779,12 +779,12 @@ Cột "Effort" là mức effort đề xuất khi giao TSK cho Claude Code (Opus 
 
 ## 6. Bảng phủ thiết kế
 
-Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 84 mục, được phủ 84 mục, tỷ lệ phủ 100,0 %.
+Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 85 mục, được phủ 85 mục, tỷ lệ phủ 100,0 %.
 
 | Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại | Có TSK ở đợt sau |
 |---|---|---|---|---|---|
 | Thực thể | 27 | 22 | 5 | 0 | 0 |
-| Điểm cuối | 38 | 38 | 0 | 0 | 0 |
+| Điểm cuối | 39 | 39 | 0 | 0 | 0 |
 | Màn hình | 16 | 16 | 0 | 0 | 0 |
 | Tích hợp | 3 | 3 | 0 | 0 | 0 |
 
@@ -851,6 +851,7 @@ Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 84 mụ
 | Điểm cuối | `getUgCoverage` | TSK-171 |  |
 | Điểm cuối | `captureGuideScreens` | TSK-172 |  |
 | Điểm cuối | `listGuideScreenshots` | TSK-172 |  |
+| Điểm cuối | `downloadGuideScreenshot` | TSK-172 |  |
 | Điểm cuối | `composeReleaseNotes` | TSK-173 |  |
 | Điểm cuối | `getReleaseNotes` | TSK-173 |  |
 | Điểm cuối | `listUpdateItems` | TSK-173 |  |
