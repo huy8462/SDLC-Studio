@@ -18,6 +18,7 @@ sourceHashes:
   "7": 1e87ada3776f92824d43474a99e02facbc9399d99c71977dc9e25acb555ef523
   "8": 8b3c70e3083a453e873a99b9f9ebff4d51c3f20e367904360ecaeca11eff87bf
   "9": 5c828e33876b6bcc23998aeaa30e06857a9b0be43ca296151c2988816c9ba8a7
+  "10": 57fec3de11c990c0b577d997f94003978a2a211c91084d13010a520ecf15535b
 ---
 # SDLC Studio UAT scripts, Phase 3
 
@@ -289,3 +290,44 @@ Performed by: a person holding the Business unit role, on the build that passed 
 | No. | Description | Expected result | FR |
 |---|---|---|---|
 | 1 | Split the BRD into one summary BRD and two detailed BRDs | Each detailed requirement records its parent requirement in the summary BRD | FR-S1-14 |
+
+## 10. Stage 2: business analysis and SRS
+
+### UC-12.1 Assess the BRD and Q&A
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Run the assessment of the signed BRD | Has a list of requirements missing information, contradictions, questions; each row records the business requirement code | FR-S2-01 |
+| 2 | From a question that points out a BRD error, click create change request | The change request form is prefilled with the code and the question content | FR-S2-02 |
+
+### UC-12.2 Prepare and approve the scope and function list
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Prepare the scope and function list | Has a scope table by phase and a function list | FR-S2-03 |
+| 2 | Author the SRS before the function list is approved | The system reports that the list must be approved first | FR-S2-16 |
+| 3 | Approve the function list | The list is in the approved state; SRS authoring can run | FR-S2-16 |
+
+### UC-12.3 Author the SRS section by section
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Author the SRS | The SRS has all functional requirements, business rules, non-functional requirements, screens, integrations, error codes, diagrams; each section has a code | FR-S2-04, FR-S2-05, FR-S2-07, FR-S2-08, FR-S2-09, FR-S2-10, FR-S2-11 |
+| 2 | Stop after 3 sections have been authored, then author again | The 3 earlier sections are not re-authored; the agent continues from section 4 | FR-S2-15 |
+| 3 | Export the integration specification file | An integration specification spreadsheet file exists | FR-S2-09 |
+| 4 | View the SRS document template of the stage 2 pack | The template keeps the section structure of the SRS skill set and no old internal template remains | FR-S2-14 |
+
+### UC-12.4 Rewrite a section
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Request a rewrite of a functional requirement | Only that section and the sections directly referencing it change; the code does not change | FR-S2-12 |
+| 2 | The agent also edits a section outside the scope | The out-of-scope edits are discarded, with a list of discarded sections | FR-S2-12 |
+
+### UC-12.5 Scan for ambiguous words and recompute numeric examples
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | View the ambiguous word scan results | Each ambiguous word in a requirement statement has a location and a rewrite suggestion | FR-S2-13 |
+| 2 | View the example 39 divided by 41 times 100, truncated to 1 digit, declared 95.1 | The recomputed result is 95.1, reported as a match | FR-S2-06 |
+| 3 | Change the declared result to 95.2 | Reported as a mismatch | FR-S2-06 |
