@@ -1,0 +1,28 @@
+tc: TC-S2-002
+steps:
+  # Điều kiện trước: cổng 1 Đang soạn
+  - method: GET
+    path: /api/v1/projects/DA-MAU/gates
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: '$[0].gate', equals: 1}
+        - {path: '$[0].status', equals: drafting}
+  # Bước 1: bấm đánh giá BRD trên SCR-06 (chạy tác tử đánh giá BRD của giai đoạn 2)
+  - method: POST
+    path: /api/v1/projects/DA-MAU/runs
+    headers: {Accept: application/json, Content-Type: application/json}
+    body: {stage: 2, agentType: brd-review}
+    expect:
+      status: 422
+      body:
+        - {path: $.code, equals: ERR-GAT-01}
+  # Kết quả mong đợi: không chạy tác tử
+  - method: GET
+    path: /api/v1/projects/DA-MAU/runs?stage=2&outcome=running
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: '$[0]', exists: false}
