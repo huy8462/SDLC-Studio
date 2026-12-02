@@ -178,10 +178,15 @@ export const S6_PATHS: Readonly<Record<(typeof S6_SCREENS)[number], string>> = {
   acceptance: 'acceptance',
 };
 
-/** Màn hình của gói giai đoạn 7 và đoạn đường dẫn sau `/stage/7/`: SCR-65 (TSK-145). */
-export const S7_SCREENS = ['environments'] as const;
+/**
+ * Màn hình của gói giai đoạn 7 và đoạn đường dẫn sau `/stage/7/`: SCR-65 (TSK-145, TSK-162), SCR-66,
+ * SCR-67 (TSK-162).
+ */
+export const S7_SCREENS = ['environments', 'pipeline', 'performance'] as const;
 export const S7_PATHS: Readonly<Record<(typeof S7_SCREENS)[number], string>> = {
   environments: 'environments',
+  pipeline: 'pipeline',
+  performance: 'performance',
 };
 
 function ProjectNav({ project }: { readonly project: ShellProject }) {

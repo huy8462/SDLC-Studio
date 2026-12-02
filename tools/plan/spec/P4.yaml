@@ -291,7 +291,8 @@ tasks:
     ms: M4.3
     cmp: CMP-27
     fr: [FR-S7-04, FR-S7-05, FR-S7-17, FR-S7-18]
-    ops: [runPerfTest, listPerfResults]
+    ent: [PerfScenario]
+    ops: [runPerfTest, listPerfResults, listPerfScenarios]
     api: [API-11]
     deps: [p4-s7data]
     est: 3

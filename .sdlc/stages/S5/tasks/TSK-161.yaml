@@ -12,8 +12,10 @@ frCodes:
 - FR-S7-18
 defCodes: []
 designRefs:
+- PerfScenario
 - runPerfTest
 - listPerfResults
+- listPerfScenarios
 - API-11
 dependsOn:
 - TSK-159

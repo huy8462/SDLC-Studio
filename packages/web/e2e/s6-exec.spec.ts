@@ -3,7 +3,7 @@
  * án mẫu: cổng 5 đặt không bắt buộc để phần thực hiện của giai đoạn 6 mở; môi trường SIT là chính máy
  * chủ `sdlc serve` của luồng. Chạy một đợt SIT trên SCR-60 (một TC thủ công), nhập kết quả Không đạt
  * trên SCR-61, ghi DEF trên SCR-62 rồi chuyển Không phải lỗi, ghi UAT một UC trên SCR-63, lập biên
- * bản nghiệm thu trên SCR-64; môi trường SIT khai báo trên SCR-65 (TSK-145). Mỗi màn hình được kiểm axe ở trạng thái có dữ liệu; không có vi phạm
+ * bản nghiệm thu trên SCR-64; môi trường SIT khai báo trên SCR-65 (TSK-145); SCR-66, SCR-67 kiểm axe (TSK-162). Mỗi màn hình được kiểm axe ở trạng thái có dữ liệu; không có vi phạm
  * CSP.
  */
 import {
@@ -17,6 +17,47 @@ import {
 } from './fixtures.js';
 
 test.use({ studioName: 's6-exec' });
+
+const CICD = `---
+sdlc: 1
+id: REL-CICD
+type: RELEASE
+stage: 7
+title: Quy trình CI/CD
+language: vi
+version: "0.1"
+---
+# Quy trình CI/CD
+
+## 1. Các bước
+
+| Thứ tự | Bước | Lệnh hoặc công việc | Điều kiện chạy | Kết quả khi lỗi |
+|---|---|---|---|---|
+| 1 | Build và unit test | \`npm run build && npm test\` | Mọi commit | Dừng |
+`;
+const PERF_SCENARIOS = `scenarios:
+  - nfr: NFR-09
+    script: NFR-09.js
+    targetLoad: 1
+    durationSeconds: 120
+    metric: http_req_duration.p(95)
+    comparator: lte
+    threshold: '2000'
+    unit: ms
+`;
+const PERF_RESULTS = `results:
+  - nfr: NFR-09
+    scenario: docs/RELEASE/perf/NFR-09.js
+    build: 1.0.0-rc.1
+    environment: sit-local
+    sizing: ''
+    metric: http_req_duration.p(95)
+    comparator: lte
+    threshold: '2000'
+    measured: '2400.5'
+    passed: false
+    at: '2026-12-02T10:00:00Z'
+`;
 
 const front = (id: string, title: string) => `---
 sdlc: 1
@@ -87,6 +128,28 @@ test('UC-16.3 đến UC-16.5: đợt SIT, DEF, UAT, biên bản nghiệm thu', a
   await expect(envs.locator('tr[data-env="sit-local"]')).toBeVisible();
   expect(await axeSerious(page, 'SCR-65')).toEqual([]);
 
+  // SCR-66, SCR-67 (TSK-162): quy trình triển khai có bảng các bước của tài liệu CI/CD; hiệu năng có
+  // một kịch bản và một lần đo không đạt (nút Tạo DEF, Tạo CR).
+  commitFiles(
+    dir,
+    {
+      'docs/RELEASE/ci-cd.vi.md': CICD,
+      'docs/RELEASE/perf/scenarios.yaml': PERF_SCENARIOS,
+      '.sdlc/stages/S7/perf/1.0.0-rc.1.yaml': PERF_RESULTS,
+    },
+    'TSK-162: tài liệu CI/CD, kịch bản tải và kết quả đo mẫu',
+  );
+  await page.goto(`${studio.origin}/p/SIT/stage/7/pipeline`);
+  const pipeline = page.locator('main[data-scr="SCR-66"]');
+  await expect(pipeline).toHaveAttribute('data-state', 'default');
+  await expect(pipeline.getByTestId('pipeline-steps')).toContainText('npm test');
+  expect(await axeSerious(page, 'SCR-66')).toEqual([]);
+  await page.goto(`${studio.origin}/p/SIT/stage/7/performance`);
+  const perf = page.locator('main[data-scr="SCR-67"]');
+  await expect(perf).toHaveAttribute('data-state', 'default');
+  await expect(perf.getByRole('link', { name: 'Tạo DEF cho NFR-09' })).toBeVisible();
+  expect(await axeSerious(page, 'SCR-67')).toEqual([]);
+
   // SCR-60: chạy một đợt SIT trên bản build 1.0.0-rc.1.
   await page.goto(`${base}/runs`);
   const runs = page.locator('main[data-scr="SCR-60"]');
@@ -130,6 +193,10 @@ test('UC-16.3 đến UC-16.5: đợt SIT, DEF, UAT, biên bản nghiệm thu', a
   await manual.getByRole('link', { name: 'Ghi DEF từ bước không đạt' }).click();
   const defects = page.locator('main[data-scr="SCR-62"]');
   await expect(defects.getByLabel('Mã yêu cầu').first()).toHaveValue('FR-COR-01');
+  // Tiêu đề bắt buộc từ DEF-P4-056 (TSK-154).
+  await defects
+    .getByRole('textbox', { name: 'Tiêu đề' })
+    .fill('Mục mới không hiện trong danh sách');
   await defects.getByLabel('Mức nghiêm trọng').selectOption('low');
   await defects.getByRole('button', { name: 'Lưu DEF' }).click();
   await expect(page).toHaveURL(/\/stage\/6\/defects\/DEF-001$/, { timeout: 30_000 });

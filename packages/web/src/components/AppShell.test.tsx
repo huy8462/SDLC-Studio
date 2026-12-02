@@ -61,7 +61,7 @@ describe('khung trang', () => {
     expect(main?.getAttribute('data-state')).toBe('default');
   });
 
-  it('thanh điều hướng của dự án trỏ tới SCR-04, SCR-09, SCR-25 đến SCR-29, SCR-31 đến SCR-37, SCR-39 đến SCR-46, SCR-47 đến SCR-52, SCR-57 đến SCR-60, SCR-62 đến SCR-64, SCR-13, SCR-14, SCR-22, SCR-17, SCR-18, SCR-05, SCR-19, SCR-20, SCR-21', () => {
+  it('thanh điều hướng của dự án trỏ tới SCR-04, SCR-09, SCR-25 đến SCR-29, SCR-31 đến SCR-37, SCR-39 đến SCR-46, SCR-47 đến SCR-52, SCR-57 đến SCR-60, SCR-62 đến SCR-67, SCR-13, SCR-14, SCR-22, SCR-17, SCR-18, SCR-05, SCR-19, SCR-20, SCR-21', () => {
     renderScreen(<Shell />, { path: '/p/SDLC-STUDIO' });
     const hrefs = [...document.querySelectorAll('nav a')].map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual([
@@ -105,6 +105,8 @@ describe('khung trang', () => {
       '/p/SDLC-STUDIO/stage/6/uat',
       '/p/SDLC-STUDIO/stage/6/acceptance',
       '/p/SDLC-STUDIO/stage/7/environments',
+      '/p/SDLC-STUDIO/stage/7/pipeline',
+      '/p/SDLC-STUDIO/stage/7/performance',
       '/p/SDLC-STUDIO/trace/matrix',
       '/p/SDLC-STUDIO/trace/codes',
       '/p/SDLC-STUDIO/runs',

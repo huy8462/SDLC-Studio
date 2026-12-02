@@ -1,6 +1,6 @@
 /**
  * SCR-65 Môi trường và mô tả hạ tầng, phần môi trường (FR-S7-01; mục 5.1 của DDD-07; TSK-145). Sửa:
- * Người soạn; mọi quyền xem. Phần mô tả hạ tầng của từng môi trường làm ở TSK-162.
+ * Người soạn; mọi quyền xem. Phần mô tả hạ tầng và khác biệt với TSD ở `Infra.tsx` (TSK-162).
  *
  * Bảng môi trường (tên, mục đích, dùng dữ liệu mẫu, production, địa chỉ) theo prototype; "Thêm môi
  * trường" và "Sửa" mở biểu mẫu dưới bảng; "Lưu" gửi cả danh sách qua `saveEnvironments` (một commit).
@@ -24,6 +24,7 @@ import { AppShell, PageHeader, Screen } from '../../components/AppShell.js';
 import { EmptyState, ErrorAlert, LoadingBlock } from '../../components/DataState.js';
 import { Badge } from '../../components/StatusBadge.js';
 import { RoleNotice } from '../s6/TestPlan.js';
+import { InfraSection } from './Infra.js';
 
 /** Bản nháp của biểu mẫu: chuỗi cho ô nhập, chuỗi rỗng là bỏ trường. */
 interface Draft {
@@ -280,6 +281,9 @@ export function Environments() {
           <div className="alert t-green" role="status">
             {t('s7.env.saved')}
           </div>
+        ) : null}
+        {state === 'default' || state === 'empty' ? (
+          <InfraSection projectId={projectId} canEdit={canEdit} hasEnvironments={list.length > 0} />
         ) : null}
       </Screen>
     </AppShell>

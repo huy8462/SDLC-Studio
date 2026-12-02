@@ -45,6 +45,8 @@ import { TestPlan } from './screens/s6/TestPlan.js';
 import { TestRun } from './screens/s6/TestRun.js';
 import { Uat } from './screens/s6/Uat.js';
 import { Environments } from './screens/s7/Environments.js';
+import { Performance } from './screens/s7/Performance.js';
+import { Pipeline } from './screens/s7/Pipeline.js';
 import { ClaudeConnection } from './screens/ClaudeConnection.js';
 import { CodeLookup } from './screens/CodeLookup.js';
 import { CrDetail } from './screens/CrDetail.js';
@@ -124,6 +126,8 @@ export const ROUTE_TABLE = [
   { path: '/p/:projectId/stage/6/uat/:uc?', scr: 'SCR-63', element: <Uat /> },
   { path: '/p/:projectId/stage/6/acceptance', scr: 'SCR-64', element: <Acceptance /> },
   { path: '/p/:projectId/stage/7/environments', scr: 'SCR-65', element: <Environments /> },
+  { path: '/p/:projectId/stage/7/pipeline', scr: 'SCR-66', element: <Pipeline /> },
+  { path: '/p/:projectId/stage/7/performance', scr: 'SCR-67', element: <Performance /> },
   { path: '/p/:projectId/doc/:docId', scr: 'SCR-07', element: <DocumentView /> },
   { path: '/p/:projectId/doc/:docId/diff', scr: 'SCR-08', element: <VersionDiff /> },
   { path: '/p/:projectId/export', scr: 'SCR-09', element: <Export /> },

@@ -23,6 +23,11 @@ describe('11 CHK-COR trên repo SDLC-Studio (TSK-044)', () => {
       'test-cases@1',
       'uat@1',
       'acceptance@1',
+      'infra@1',
+      'cicd@1',
+      'rollback@1',
+      'perf-report@1',
+      'sec-report@1',
     ]);
     expect(domain.value.vagueWords?.vi?.length).toBeGreaterThan(5);
     expect(domain.value.avoidWords?.length).toBeGreaterThan(0);

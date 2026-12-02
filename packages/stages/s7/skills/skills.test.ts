@@ -86,5 +86,6 @@ describe('nội dung skill giai đoạn 7 (TSK-160)', () => {
     expect(skill).toContain('ERR-S7-09');
     expect(skill).toContain('__ENV.SUT_HEADERS');
     expect(skill).toContain('comparator: lte');
+    for (const id of ['`REL-HT`', '`REL-CICD`', '`REL-RB`']) expect(skill).toContain(id);
   });
 });

@@ -16,7 +16,7 @@
 
 39 FR có cột Pha bằng 4 trong bảng gán yêu cầu của TSD: FR-PRJ-10, FR-S7-01 đến 21, FR-S8-01 đến 17.
 
-Đợt có 35 TSK, tổng 92,5 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 9 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 74 mục; tỷ lệ phủ 100,0 %.
+Đợt có 35 TSK, tổng 92,5 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 9 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 76 mục; tỷ lệ phủ 100,0 %.
 
 ## 2. Cách tiếp cận
 
@@ -449,7 +449,7 @@ Cột "Effort" là mức effort đề xuất khi giao TSK cho Claude Code (Opus 
 |---|---|
 | Lớp, mốc, thành phần | Tích hợp; M4.3. Giai đoạn 7: hạ tầng, CI/CD, hiệu năng; mức rủi ro; CMP-27 Gói giai đoạn 7 |
 | FR | FR-S7-04, FR-S7-05, FR-S7-17, FR-S7-18 |
-| Mục thiết kế phải hiện thực | Điểm cuối: `runPerfTest`, `listPerfResults`; Tích hợp: API-11 |
+| Mục thiết kế phải hiện thực | Thực thể: `PerfScenario`; Điểm cuối: `runPerfTest`, `listPerfResults`, `listPerfScenarios`; Tích hợp: API-11 |
 | Phụ thuộc | TSK-159 |
 | Effort đề xuất | high |
 | Căn cứ thiết kế | DDD-07 mục 5.2, 9 (k6 qua `tools.runLoad`, thời gian chờ bằng thời gian chạy cộng 10 phút); BR-S7-23 so trên số thập phân |
@@ -779,12 +779,12 @@ Cột "Effort" là mức effort đề xuất khi giao TSK cho Claude Code (Opus 
 
 ## 6. Bảng phủ thiết kế
 
-Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 74 mục, được phủ 74 mục, tỷ lệ phủ 100,0 %.
+Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 76 mục, được phủ 76 mục, tỷ lệ phủ 100,0 %.
 
 | Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại | Có TSK ở đợt sau |
 |---|---|---|---|---|---|
-| Thực thể | 21 | 16 | 5 | 0 | 0 |
-| Điểm cuối | 34 | 34 | 0 | 0 | 0 |
+| Thực thể | 22 | 17 | 5 | 0 | 0 |
+| Điểm cuối | 35 | 35 | 0 | 0 | 0 |
 | Màn hình | 16 | 16 | 0 | 0 | 0 |
 | Tích hợp | 3 | 3 | 0 | 0 | 0 |
 
@@ -800,6 +800,7 @@ Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 74 mụ
 | Thực thể | `EvidencePack` (Gói bằng chứng) | TSK-159 |  |
 | Thực thể | `PentestPermit` (Văn bản cho phép) | TSK-159 |  |
 | Thực thể | `PerfResult` (Kết quả đo hiệu năng) | TSK-159 |  |
+| Thực thể | `PerfScenario` (Kịch bản tải) | TSK-161 |  |
 | Thực thể | `Release` (REL) | TSK-159 |  |
 | Thực thể | `ReleaseNotes` (Release notes) | TSK-169 |  |
 | Thực thể | `RollbackDrill` (Biên bản diễn tập rollback) | TSK-159 |  |
@@ -816,6 +817,7 @@ Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 74 mụ
 | Điểm cuối | `checkInfra` | TSK-160 |  |
 | Điểm cuối | `listPerfResults` | TSK-161 |  |
 | Điểm cuối | `runPerfTest` | TSK-161 |  |
+| Điểm cuối | `listPerfScenarios` | TSK-161 |  |
 | Điểm cuối | `listPermits` | TSK-163 |  |
 | Điểm cuối | `addPermit` | TSK-163 |  |
 | Điểm cuối | `listScans` | TSK-163 |  |

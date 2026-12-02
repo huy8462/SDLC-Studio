@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-/** SCR-65 phần môi trường (TSK-145). */
+/** SCR-65 phần môi trường (TSK-145); phần mô tả hạ tầng, SCR-66, SCR-67 ở `s7b.test.tsx` (TSK-162). */
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -41,6 +41,8 @@ function open(handlers: Handlers, permissions = ['author']) {
       'GET /session': SESSION,
       [`GET ${API}/users`]: USERS(permissions),
       [`GET ${URL}`]: { status: 200, body: [SIT, PROD] },
+      [`GET ${API}/documents`]: { status: 200, body: [] },
+      [`GET ${API}/s7/infra-check`]: { status: 200, body: { violations: [] } },
       ...handlers,
     },
   });

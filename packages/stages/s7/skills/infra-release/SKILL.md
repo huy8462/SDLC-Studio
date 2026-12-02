@@ -16,12 +16,15 @@ bản phát hành chỉ từ tài liệu bạn viết, và mỗi dòng truy về
   trong `docs/RELEASE/`.
 - Ghi, chỉ trong `docs/RELEASE`, đúng bốn tài liệu sau, mỗi tài liệu là một đơn vị:
 
-| Đơn vị | Tệp | Template |
-|---|---|---|
-| `ha-tang` | `ha-tang.<ngôn ngữ>.md` và tệp mô tả dạng mã trong `infra/<môi trường>/` | `infra@1` |
-| `ci-cd` | `ci-cd.<ngôn ngữ>.md` và tệp quy trình trong `infra/ci/` | `cicd@1` |
-| `perf` | `perf/<NFR>.js` cho từng NFR hiệu năng và `perf/scenarios.yaml` | (lược đồ) |
-| `rollback` | `rollback.<ngôn ngữ>.md` | `rollback@1` |
+| Đơn vị | Tệp | Template | Mã tài liệu (`id`) |
+|---|---|---|---|
+| `ha-tang` | `ha-tang.<ngôn ngữ>.md` và tệp mô tả dạng mã trong `infra/<môi trường>/` | `infra@1` | `REL-HT` |
+| `ci-cd` | `ci-cd.<ngôn ngữ>.md` và tệp quy trình trong `infra/ci/` | `cicd@1` | `REL-CICD` |
+| `perf` | `perf/<NFR>.js` cho từng NFR hiệu năng và `perf/scenarios.yaml` | (lược đồ) | |
+| `rollback` | `rollback.<ngôn ngữ>.md` | `rollback@1` | `REL-RB` |
+
+- Tài liệu `.md` bắt đầu bằng phần đầu YAML của template, với `id` đúng như cột "Mã tài liệu" (màn hình
+  tìm tài liệu theo mã này), `type: RELEASE`, `stage: 7` và `template` của dòng.
 
 - Không ghi: báo cáo hiệu năng, báo cáo bảo mật (sinh từ kết quả đo và phát hiện), hồ sơ trong `.sdlc`,
   TSD, SRS hay thư mục khác. Không xóa tài liệu, không tạo liên kết tượng trưng.
@@ -55,7 +58,9 @@ Theo template `infra@1`, đủ các mục, và hai bảng mà phần mềm đố
 
 ## 4. Quy trình CI/CD (`ci-cd`)
 
-Theo template `cicd@1`: đủ các bước của FR-S7-02 theo thứ tự, kích hoạt, triển khai theo môi trường
+Theo template `cicd@1`: đủ các bước của FR-S7-02 theo thứ tự trong **bảng "Các bước"** đầu tiên của
+mục 1 (cột Thứ tự, Bước, Lệnh hoặc công việc, Điều kiện chạy, Kết quả khi lỗi; màn hình quy trình
+triển khai hiện đúng bảng này), kích hoạt, triển khai theo môi trường
 (production luôn cần duyệt), tên bí mật của quy trình. Tệp quy trình đặt trong `infra/ci/`.
 
 ## 5. Kịch bản tải (`perf`)

@@ -244,7 +244,7 @@ describe('bảng phủ của kế hoạch P0 đến P4 của SDLC-Studio', () =>
         P1: '133 100',
         P2: '66 100', // CR-016: listIntegrationApis (DEF-P4-044), saveFrAssignment (DEF-P4-043)
         P3: '68 100',
-        P4: '74 100',
+        P4: '76 100', // CR-016: PerfScenario, listPerfScenarios (TSK-161)
       });
       expect(sizeWarnings(all)).toEqual([]);
     } finally {
