@@ -45,10 +45,6 @@ tools:
   jsonPath: differences
 - checkType: sast
   command:
-  - python
-  - -X
-  - utf8
-  - -m
   - semgrep
   - scan
   - --config
