@@ -103,6 +103,7 @@ import {
   startUat,
   type SitDeps,
 } from '@sdlc-studio/stage-s6';
+import { listEnvironments, saveEnvironments } from '@sdlc-studio/stage-s7';
 
 import { projectAndActor } from '../actor.js';
 import { maybeJob } from '../jobs.js';
@@ -1044,5 +1045,20 @@ export const s4Routes: RouteTable = {
     if (file === undefined) return err('SYS-02', { fields: 'body.file' });
     const done = await importDesign(call.ctx, p.value.opened, p.value.actor, file.data);
     return done.ok ? ok({ status: 201, body: done.value.screens }) : done;
+  },
+};
+
+/** Điểm cuối giai đoạn 7, phần môi trường (TSK-144; mục 5.1 của DDD-07). */
+export const s7Routes: RouteTable = {
+  listEnvironments: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await listEnvironments(p.value.opened, p.value.actor));
+  },
+
+  saveEnvironments: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await saveEnvironments(call.ctx, p.value.opened, p.value.actor, call.body));
   },
 };

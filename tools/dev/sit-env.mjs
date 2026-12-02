@@ -92,10 +92,15 @@ async function secretStore() {
   return createKeyringStore();
 }
 
-function writeEnvironment(repo, name, address, secretRef) {
+async function writeEnvironment(repo, name, address, secretRef) {
   const path = join(repo, ENVIRONMENTS);
   const before = existsSync(path) ? readFileSync(path, 'utf8') : '';
-  const after = withSitEnvironment(before, name, address, secretRef);
+  // Kiểm và ghi bằng cùng hàm của lõi mà `saveEnvironments` dùng (TSK-144).
+  const { formatEnvironmentsFile, parseEnvironmentsFile } =
+    await import('@sdlc-studio/core/project');
+  const parsed = parseEnvironmentsFile(withSitEnvironment(before, name, address, secretRef));
+  if (!parsed.ok) throw new Error(`Môi trường không hợp lệ: ${JSON.stringify(parsed.error)}`);
+  const after = formatEnvironmentsFile(parsed.value.environments);
   if (after === before) return false;
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, after);
@@ -165,7 +170,7 @@ async function main() {
   secretKey = key;
   console.log(`Đã đăng nhập hệ thống được kiểm thử; phiên ghi vào kho bí mật (${key}).`);
   if (repo) {
-    const changed = writeEnvironment(resolve(repo), name, url, name);
+    const changed = await writeEnvironment(resolve(repo), name, url, name);
     console.log(
       changed
         ? `Đã ghi môi trường ${name} vào ${ENVIRONMENTS} và commit.`
