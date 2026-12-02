@@ -5,5 +5,119 @@ model: claude-opus-5-5
 connectionMode: subscription
 startedBy: huy
 startedAt: 2026-12-02T01:00:54Z
-outcome: running
-units: []
+outcome: completed
+units:
+- name: ke-hoach-kiem-thu
+  status: committed
+  commit: ca8e04cfa810bfa419dc563300d220b3a768c490
+  files:
+  - docs/TEST/ke-hoach-kiem-thu.vi.md
+- name: du-lieu-kiem-thu
+  status: rejected
+  files:
+  - docs/TEST/_data/test-data/du-an-mau.yaml
+  - docs/TEST/_data/test-data/giai-doan-1.yaml
+  - docs/TEST/_data/test-data/giai-doan-2-3-4.yaml
+  - docs/TEST/_data/test-data/giai-doan-5.yaml
+  - docs/TEST/_data/test-data/giai-doan-6.yaml
+  - docs/TEST/_data/test-data/ket-noi-claude.yaml
+  - docs/TEST/_data/test-data/vi-du-so.yaml
+  - docs/TEST/test-case-prj.vi.md
+  rejectReason: SYS-02
+  rejectDetail: "files: docs/TEST/_data/test-data/giai-doan-2-3-4.yaml, docs/TEST/_data/test-data/giai-doan-5.yaml; reason: dữ liệu kiểm thử phải là dữ liệu giả: docs/TEST/_data/test-data/giai-doan-2-3-4.yaml không đọc được dạng YAML: BAD_INDENT; docs/TEST/_data/test-data/giai-doan-5.yaml không đọc được dạng YAML: BAD_INDENT"
+- name: test-case-doc
+  status: committed
+  commit: e74b96709dc3717230dd716b56d1d7663bc4b3d6
+  files:
+  - docs/TEST/test-case-doc.vi.md
+- name: test-case-trc
+  status: committed
+  commit: 08886acfd34d349f4d46821a2c4c7d360d479e05
+  files:
+  - docs/TEST/test-case-trc.vi.md
+- name: test-case-gat
+  status: committed
+  commit: 8ea80d7ce7223b68947dcdf5db11d5299b72984f
+  files:
+  - docs/TEST/test-case-gat.vi.md
+- name: test-case-pub
+  status: committed
+  commit: d4993a45c59c530c6d94a8864735b8a78a755c1f
+  files:
+  - docs/TEST/test-case-pub.vi.md
+- name: test-case-chg
+  status: committed
+  commit: 21e20de4c04ccf176d07af8315ba0e22cb4a6340
+  files:
+  - docs/TEST/test-case-chg.vi.md
+- name: test-case-aic
+  status: committed
+  commit: 5a0cce7560ea725fcca17215a1f073cde1df26dc
+  files:
+  - docs/TEST/test-case-aic.vi.md
+- name: test-case-evl
+  status: committed
+  commit: 461f04fb0ef7632091f7b4b1a5b08ca033655368
+  files:
+  - docs/TEST/test-case-evl.vi.md
+- name: test-case-s1
+  status: committed
+  commit: 6b18c0595ab77c3af9780cbe6c273858d4a81d1d
+  files:
+  - docs/TEST/test-case-s1.vi.md
+- name: test-case-s2
+  status: committed
+  commit: 4ae2aa54e7c1f2d978518b3afad42e0297454e0b
+  files:
+  - docs/TEST/test-case-s2.vi.md
+- name: test-case-s3
+  status: committed
+  commit: 5e78481977faa7928cbc3fbdd026355c54444675
+  files:
+  - docs/TEST/test-case-s3.vi.md
+- name: test-case-s4
+  status: committed
+  commit: 99fe68fce5ed88efdbfeb5778834ae067d5d06be
+  files:
+  - docs/TEST/test-case-s4.vi.md
+- name: test-case-s5
+  status: committed
+  commit: cab4a470c82def84ee59152b7f0931cec4a73e24
+  files:
+  - docs/TEST/test-case-s5.vi.md
+- name: test-case-s6
+  status: committed
+  commit: b08f842d798788cf2d7d38398d18da212b1c828c
+  files:
+  - docs/TEST/test-case-doc.vi.md
+  - docs/TEST/test-case-gat.vi.md
+  - docs/TEST/test-case-s1.vi.md
+  - docs/TEST/test-case-s3.vi.md
+  - docs/TEST/test-case-s4.vi.md
+  - docs/TEST/test-case-s5.vi.md
+  - docs/TEST/test-case-s6.vi.md
+- name: kich-ban-uat
+  status: committed
+  commit: b2ea82507cec3694c35fa0827eecabb59c8091c6
+  files:
+  - docs/TEST/kich-ban-uat.vi.md
+- name: test-case-prj
+  status: committed
+  commit: e410474030e671dc8b6a208a647589f55f6727ad
+  files:
+  - docs/TEST/test-case-prj.vi.md
+- name: du-lieu-kiem-thu
+  status: committed
+  commit: 1414e477741d5060f984ad4a23a2aa79fd805a4b
+  files:
+  - docs/TEST/_data/test-data/du-an-mau.yaml
+  - docs/TEST/_data/test-data/giai-doan-1.yaml
+  - docs/TEST/_data/test-data/giai-doan-2-3-4.yaml
+  - docs/TEST/_data/test-data/giai-doan-5.yaml
+  - docs/TEST/_data/test-data/giai-doan-6.yaml
+  - docs/TEST/_data/test-data/ket-noi-claude.yaml
+  - docs/TEST/_data/test-data/vi-du-so.yaml
+endedAt: 2026-12-02T01:30:01Z
+inputTokens: 11757700
+outputTokens: 230612
+costNote: subscription
