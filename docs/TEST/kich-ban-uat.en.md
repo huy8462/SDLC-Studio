@@ -17,6 +17,7 @@ sourceHashes:
   "6": 6ecfae303b63b7123378f8ba99029441feaf416da345f660123c5466b0a2a59e
   "7": 1e87ada3776f92824d43474a99e02facbc9399d99c71977dc9e25acb555ef523
   "8": 8b3c70e3083a453e873a99b9f9ebff4d51c3f20e367904360ecaeca11eff87bf
+  "9": 5c828e33876b6bcc23998aeaa30e06857a9b0be43ca296151c2988816c9ba8a7
 ---
 # SDLC Studio UAT scripts, Phase 3
 
@@ -245,3 +246,46 @@ Performed by: a person holding the Business unit role, on the build that passed 
 | 1 | View the suite | Each sample project has inputs, an answer key, a list of seeded errors, and contains only sample data | FR-EVL-01, FR-EVL-04 |
 | 2 | Run the suite | Shows the rate of seeded errors detected, the change request impact rate and the number of extra rows by stage | FR-EVL-02 |
 | 3 | Compare two runs | Sees the skill version, model and rates of each run side by side | FR-EVL-03 |
+
+## 9. Stage 1: market research and BRD
+
+### UC-11.1 Enter the idea form and answer clarifying questions
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | The Product owner fills in all 4 fields of the idea form and attaches a reference document | The form is saved | FR-S1-01 |
+| 2 | Save the form with the problem field missing | The system reports that all 4 fields are required | FR-S1-01 |
+| 3 | Answer one clarifying question and mark another as undecided | The undecided question becomes an open item | FR-S1-02 |
+
+### UC-11.2 Prepare and review the market report
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Run the research | The report has all 7 sections; each data point has a source, retrieval date, excerpt; the content is split into data, assessments, unverified parts | FR-S1-03, FR-S1-04, FR-S1-05, FR-S1-15 |
+| 2 | Mark a source as not used | The data points and assessments based on that source move to needs fixing; the screen shows the number of sections needing fixes | FR-S1-07 |
+| 3 | Send a request to search further | The research agent runs again; old sources that were not excluded remain | FR-S1-15 |
+| 4 | Submit a BRD with a data point retrieved 91 days ago | The data point is flagged for the Signer | FR-S1-16 |
+| 5 | Submit a BRD with a URL source that returns error 404 | The URL check of the submission fails | FR-S1-06 |
+
+### UC-11.3 Author the BRD and business case
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Author the BRD while the market report review is not complete | The system reports that the review is not complete | FR-S1-08 |
+| 2 | Complete the review and then author the BRD | The BRD has all 14 sections; each objective has a metric and a threshold or a way to set the threshold; each requirement has an objective, priority, phase | FR-S1-08, FR-S1-09, FR-S1-10 |
+| 3 | View the business case | Each figure records a source or "user's estimate" | FR-S1-13 |
+| 4 | View the pending confirmation content | Each pending confirmation item points to an open item in the BRD | FR-S1-11 |
+
+### UC-11.4 Decide an open item
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Choose an option for an open item | The BRD is updated, its version increases, and a new row appears in the change log | FR-S1-12 |
+| 2 | Choose a different option for the same open item | The later decision takes effect; the change log records the old and new values | FR-S1-12 |
+| 3 | Choose an option when the BRD is already signed | The system reports that a change request is needed and leads to creating a change request | FR-S1-12 |
+
+### UC-11.5 Split into a summary BRD and detailed BRDs
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Split the BRD into one summary BRD and two detailed BRDs | Each detailed requirement records its parent requirement in the summary BRD | FR-S1-14 |
