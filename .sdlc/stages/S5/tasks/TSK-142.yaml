@@ -24,5 +24,6 @@ steps:
   verify: vitest run packages/web/src/screens/s6 đạt; bảng DEF có cột Tiêu đề
 doneCriteria: Bảng DEF trên SCR-62 có cột Tiêu đề ngay sau cột Mã như prototype SCR-62; tiêu đề là dòng đầu của Bước tái hiện, quá 80 ký tự thì cắt kèm dấu ba chấm; unit test của màn hình đạt; không đổi openapi.yaml và lược đồ DEF
 needsReview: false
-status: ready
+status: in_progress
+branch: tsk/TSK-142
 returnCount: 0
