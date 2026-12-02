@@ -4459,6 +4459,8 @@ export interface components {
             endedAt?: string;
             /** @description Bản build */
             build?: string;
+            /** @description Địa chỉ đã phân giải Ràng buộc: Mọi địa chỉ IP nhận được khi phân giải tên miền đích */
+            resolvedAddresses?: string[];
         };
         /** Phát hiện bảo mật */
         SecurityFinding: {
@@ -4497,6 +4499,15 @@ export interface components {
             source: "tool" | "external_report";
             /** @description Lần quét */
             scan?: number;
+            /** @description Quy tắc Ràng buộc: Mã quy tắc của công cụ; cùng vị trí để nhận ra phát hiện trùng */
+            rule?: string;
+        };
+        /** Kết quả nhập báo cáo pentest */
+        PentestImport: {
+            /** @description Phát hiện đã tạo */
+            findings: components["schemas"]["SecurityFinding"][];
+            /** @description Số dòng không đọc được Ràng buộc: Dòng thiếu cột bắt buộc hoặc mức không đổi được */
+            skippedRows: number;
         };
         /** Mục checklist go-live */
         ChecklistItem: {
@@ -4529,7 +4540,7 @@ export interface components {
         };
         /** Gói bằng chứng */
         EvidencePack: {
-            /** @description REL */
+            /** @description REL Ràng buộc: `^REL-[0-9]+\.[0-9]+\.[0-9]+$` */
             rel: string;
             /** @description Thành phần Ràng buộc: Đủ 9 thành phần của FR-S7-12 */
             components: components["schemas"]["EvidenceComponent"][];
@@ -10306,7 +10317,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SecurityFinding"][];
+                    "application/json": components["schemas"]["PentestImport"];
                 };
             };
             400: components["responses"]["BadRequest"];

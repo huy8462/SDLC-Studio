@@ -8036,9 +8036,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/SecurityFinding"
+                $ref: "#/components/schemas/PentestImport"
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":
@@ -12948,6 +12946,11 @@ components:
         build:
           type: string
           description: Bản build
+        resolvedAddresses:
+          type: array
+          items:
+            type: string
+          description: "Địa chỉ đã phân giải Ràng buộc: Mọi địa chỉ IP nhận được khi phân giải tên miền đích"
       required:
       - id
       - address
@@ -13015,6 +13018,9 @@ components:
         scan:
           type: integer
           description: Lần quét
+        rule:
+          type: string
+          description: "Quy tắc Ràng buộc: Mã quy tắc của công cụ; cùng vị trí để nhận ra phát hiện trùng"
       required:
       - id
       - description
@@ -13023,6 +13029,24 @@ components:
       - status
       - build
       - source
+    PentestImport:
+      type: object
+      title: Kết quả nhập báo cáo pentest
+      x-ddd: DDD-07
+      x-cmp: CMP-27
+      x-store: Không lưu (kết quả của `importPentestReport`)
+      properties:
+        findings:
+          type: array
+          items:
+            $ref: "#/components/schemas/SecurityFinding"
+          description: Phát hiện đã tạo
+        skippedRows:
+          type: integer
+          description: "Số dòng không đọc được Ràng buộc: Dòng thiếu cột bắt buộc hoặc mức không đổi được"
+      required:
+      - findings
+      - skippedRows
     ChecklistItem:
       type: object
       title: Mục checklist go-live
@@ -13088,8 +13112,7 @@ components:
       properties:
         rel:
           type: string
-          pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
-          description: REL
+          description: "REL Ràng buộc: `^REL-[0-9]+\\.[0-9]+\\.[0-9]+$`"
         components:
           type: array
           items:

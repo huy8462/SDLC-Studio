@@ -3513,6 +3513,11 @@ entities:
     type: string
     required: false
     description: Bản build
+  - name: resolvedAddresses
+    type: list:string
+    required: false
+    constraint: Mọi địa chỉ IP nhận được khi phân giải tên miền đích
+    description: Địa chỉ đã phân giải
 - name: SecurityFinding
   title: Phát hiện bảo mật
   doc: DDD-07
@@ -3573,6 +3578,26 @@ entities:
     type: integer
     required: false
     description: Lần quét
+  - name: rule
+    type: string
+    required: false
+    constraint: Mã quy tắc của công cụ; cùng vị trí để nhận ra phát hiện trùng
+    description: Quy tắc
+- name: PentestImport
+  title: Kết quả nhập báo cáo pentest
+  doc: DDD-07
+  store: Không lưu (kết quả của `importPentestReport`)
+  cmp: CMP-27
+  fields:
+  - name: findings
+    type: list:SecurityFinding
+    required: true
+    description: Phát hiện đã tạo
+  - name: skippedRows
+    type: integer
+    required: true
+    constraint: Dòng thiếu cột bắt buộc hoặc mức không đổi được
+    description: Số dòng không đọc được
 - name: ChecklistItem
   title: Mục checklist go-live
   doc: DDD-07
@@ -3636,8 +3661,9 @@ entities:
   cmp: CMP-27
   fields:
   - name: rel
-    type: code
+    type: string
     required: true
+    constraint: "`^REL-[0-9]+\\.[0-9]+\\.[0-9]+$`"
     description: REL
   - name: components
     type: list:EvidenceComponent

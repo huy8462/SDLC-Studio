@@ -740,7 +740,7 @@ describe('cổng 3 trên bộ TSD, DDD của SDLC-Studio ở cây làm việc (m
       'CHK-S3-10': 'pass 0 (16)',
       'CHK-S3-11': 'pass 0 (20)',
       'CHK-S3-12':
-        'stat 0 (ADR: Đề xuất 23, Đã chọn 0, Bị thay thế 0; CMP 28; công nghệ 39; thực thể 112; ' +
+        'stat 0 (ADR: Đề xuất 23, Đã chọn 0, Bị thay thế 0; CMP 28; công nghệ 39; thực thể 113; ' +
         'điểm cuối 183; sơ đồ: component 2, container 1, context 1, er 9, sequence 68, state 23)', // CR-016: getTraceReport (DEF-P4-012), listIntegrationApis (DEF-P4-044), saveFrAssignment (DEF-P4-043)
     });
     expect(gateResult(rs)).toBe('pass');

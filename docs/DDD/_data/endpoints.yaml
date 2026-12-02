@@ -2073,7 +2073,7 @@ endpoints:
   fr: FR-S7-20
   cmp: CMP-27
   input: file
-  output: SecurityFinding[]
+  output: PentestImport
   errors: ERR-S7-07
 - doc: DDD-07
   group: Giai đoạn 7

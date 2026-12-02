@@ -98,6 +98,8 @@ export interface ScanRun {
   readonly startedAt?: string;
   readonly endedAt?: string;
   readonly build?: string;
+  /** Mọi địa chỉ IP nhận được khi phân giải tên miền đích (mục 5.3 của DDD-07, bước 2). */
+  readonly resolvedAddresses?: readonly string[];
 }
 
 export interface SecurityFinding {
@@ -114,6 +116,15 @@ export interface SecurityFinding {
   readonly build: string;
   readonly source: FindingSource;
   readonly scan?: number;
+  /** Mã quy tắc của công cụ; cùng (quy tắc, vị trí) là cùng một phát hiện (mục 5.4 của DDD-07). */
+  readonly rule?: string;
+}
+
+/** Kết quả nhập báo cáo pentest (`importPentestReport`, API-13). */
+export interface PentestImport {
+  readonly findings: readonly SecurityFinding[];
+  /** Số dòng không đọc được (thiếu cột bắt buộc, mức không đổi được). */
+  readonly skippedRows: number;
 }
 
 export interface ChecklistItem {
@@ -206,6 +217,7 @@ export const S7_FIELDS = {
     'startedAt',
     'endedAt',
     'build',
+    'resolvedAddresses',
   ],
   SecurityFinding: [
     'id',
@@ -221,6 +233,7 @@ export const S7_FIELDS = {
     'build',
     'source',
     'scan',
+    'rule',
   ],
   ChecklistItem: ['key', 'owner', 'done', 'note'],
   RollbackDrill: ['build', 'environment', 'performedBy', 'date', 'actualMinutes', 'passed'],
@@ -297,6 +310,7 @@ export const SCAN_RUN_SCHEMA = {
     startedAt: at,
     endedAt: at,
     build,
+    resolvedAddresses: { type: 'array', items: text },
   },
 } as const;
 
@@ -318,6 +332,7 @@ export const SECURITY_FINDING_SCHEMA = {
     build,
     source: { enum: [...FINDING_SOURCES] },
     scan: id,
+    rule: text,
   },
 } as const;
 
