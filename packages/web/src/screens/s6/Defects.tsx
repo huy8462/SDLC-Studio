@@ -8,7 +8,9 @@
  * build (BR-S6-22). `/stage/6/defects/:def` mở chi tiết với lịch sử trạng thái và các chuyển hợp lệ
  * theo sơ đồ DEF; Hoãn và Không phải lỗi cần lý do 10 đến 2.000 ký tự; Chờ kiểm thử lại cần bản build
  * chứa bản sửa và chạy lại TC trong việc nền. `?new=1` mở biểu mẫu Ghi DEF, điền sẵn từ SCR-60, SCR-61,
- * SCR-63. Thực thể DEF không có trường Tiêu đề như prototype: bảng hiện TC hoặc bước UAT phát hiện.
+ * SCR-63. Bảng có cột Tiêu đề ngay sau cột Mã như prototype; thực thể DEF không có trường tiêu đề nên
+ * tiêu đề là dòng đầu không rỗng của Bước tái hiện, quá 80 ký tự thì cắt kèm "…" (`defectTitle`,
+ * TSK-142). Cột TC hoặc bước UAT phát hiện vẫn giữ.
  */
 import { Button, Checkbox, NativeSelect, Textarea, TextInput } from '@mantine/core';
 import { useState } from 'react';
@@ -34,6 +36,7 @@ import {
   DECISION_REASON,
   DEFECT_TRANSITIONS,
   defectPrefill,
+  defectTitle,
   filterDefects,
   isClosed,
   leakedDefects,
@@ -504,6 +507,7 @@ export function Defects() {
                 <thead>
                   <tr>
                     <th scope="col">{t('s6x.def.colCode')}</th>
+                    <th scope="col">{t('s6x.def.colTitle')}</th>
                     <th scope="col">{t('s6x.def.found')}</th>
                     <th scope="col">{t('s6x.def.requirement')}</th>
                     <th scope="col">{t('s6x.def.severity')}</th>
@@ -521,6 +525,9 @@ export function Defects() {
                     >
                       <td>
                         <Link to={`${s6Link(projectId, 'defects')}/${enc(d.code)}`}>{d.code}</Link>
+                      </td>
+                      <td data-col="title" title={d.reproSteps}>
+                        {defectTitle(d.reproSteps)}
                       </td>
                       <td>{d.tc ?? d.uatStep ?? ''}</td>
                       <td>{d.outOfScope ? (d.crCode ?? '') : (d.requirement ?? '')}</td>

@@ -2499,6 +2499,7 @@
       "filterEmpty": "Không có DEF nào khớp bộ lọc.",
       "notFound": "Không có {{code}} trong sổ lỗi",
       "colCode": "Mã",
+      "colTitle": "Tiêu đề",
       "colStatus": "Trạng thái",
       "found": "TC phát hiện hoặc bước UAT",
       "tc": "TC phát hiện",

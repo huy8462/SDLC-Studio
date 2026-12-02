@@ -206,6 +206,29 @@ export const DEFECT_STATUSES: readonly DefectStatus[] = [
 ];
 export const DECISION_REASON = { min: 10, max: 2000 } as const;
 
+/** Độ dài tối đa (điểm mã) của tiêu đề DEF trên bảng SCR-62, kể cả dấu ba chấm. */
+export const DEFECT_TITLE_MAX = 80;
+
+/**
+ * Tiêu đề của DEF trên bảng SCR-62: dòng đầu không rỗng của Bước tái hiện; dài quá
+ * `DEFECT_TITLE_MAX` ký tự thì cắt và thêm "…" (tổng không quá `DEFECT_TITLE_MAX`). Thực thể DEF
+ * không có trường tiêu đề riêng, nên tiêu đề được tính, không lưu.
+ */
+export function defectTitle(reproSteps: string): string {
+  const line = reproSteps
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .find((l) => l !== '');
+  if (line === undefined) return '';
+  const chars = [...line];
+  return chars.length <= DEFECT_TITLE_MAX
+    ? line
+    : `${chars
+        .slice(0, DEFECT_TITLE_MAX - 1)
+        .join('')
+        .trimEnd()}…`;
+}
+
 /** Trạng thái kết thúc của DEF. */
 export const isClosed = (s: DefectStatus) => s === 'closed' || s === 'not_a_defect';
 
