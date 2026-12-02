@@ -71,6 +71,15 @@ describe('CHK-COR-01 đến 05 (TSK-044)', () => {
       'docs/SRS/srs-01.vi.md': srs().replace('srs-mini@1', 'khong-co@1'),
     });
     expect(nth(missing.get('CHK-COR-05')?.violations ?? [], 0).message).toContain('khong-co@1');
+    // Bản dịch (có translationOf) không bị so với template của bản gốc.
+    const en = srs({ language: 'en' })
+      .replace('language: en', 'language: en\ntranslationOf: SRS-01')
+      .replace('## 1. Yêu cầu chức năng', '## 1. Functional requirements');
+    const translated = await runCor({
+      'docs/SRS/srs-01.vi.md': srs(),
+      'docs/SRS/srs-01.en.md': en,
+    });
+    expect(translated.get('CHK-COR-05')?.violations).toEqual([]);
   });
 
   it('đọc template: mục cấp 2 bỏ số thứ tự, dòng hướng dẫn, bỏ qua khối mã', () => {
