@@ -21,6 +21,7 @@ sourceHashes:
   "10": 57fec3de11c990c0b577d997f94003978a2a211c91084d13010a520ecf15535b
   "11": 408acd2176551eb213829cab73a6a6827f43dc0026fcf0cb7966c304c111daaf
   "12": e6d4a202de873c7a0973755c6eb8a4d201a2243ea3acd2d79a5787f60b6d5367
+  "13": a88ae2e51b5bd7819da4f191b45f1b5f20130cb35cd5a7005410ae5bed5e94a8
 ---
 # SDLC Studio UAT scripts, Phase 3
 
@@ -414,3 +415,50 @@ Performed by: a person holding the Business unit role, on the build that passed 
 | No. | Description | Expected result | FR |
 |---|---|---|---|
 | 1 | Request changes to a screen in plain words | Only that screen changes; the design system and the other screens stay unchanged | FR-S4-10 |
+
+## 13. Stage 5: programming
+
+### UC-15.1 Prepare, approve and track the detailed implementation plan
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | The Tech lead chooses the requirements of the iteration and prepares the plan | Has an overview and a task list with layer, implementation steps, dependencies, definition of done | FR-S5-01, FR-S5-18, FR-S5-19 |
+| 2 | Merge two tasks and split one task | The code of the merged task is not reassigned | FR-S5-02 |
+| 3 | Approve while one endpoint and one screen still have no task | Cannot be approved; reports exactly 2 uncovered items | FR-S5-20 |
+| 4 | Add a task and record one deferred item with a reason, then approve | The plan is approved; the tasks move to Ready | FR-S5-17, FR-S5-20 |
+| 5 | View the iteration progress | Sees the number of tasks by state, by layer, by milestone, and the number of tasks needing re-review | FR-S5-23 |
+
+### UC-15.2 Assign a TSK to the code agent
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | The Developer opens a Ready task | Sees the implementation steps and the related document package, including the design system if the task has a UI | FR-S5-03, FR-S5-14 |
+| 2 | Assign the task to the code agent | The task is worked on a separate branch; progress is visible; it can be stopped | FR-S5-04, FR-S5-05 |
+| 3 | Assign a task that still has dependencies not yet accepted | The system reports that dependent tasks are not yet done | FR-S5-04 |
+| 4 | Assign a defect-fix task | The definition of done includes a test reproducing the defect that records the defect code | FR-S5-16 |
+| 5 | View the agent's changes | Each commit has the task code and requirement code; there are unit tests recording the business rule code | FR-S5-06, FR-S5-07 |
+
+### UC-15.3 Accept or return a TSK
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | View the task's check results | Sees the results of build, unit tests, integration contract, data structure, security scan, flagged items | FR-S5-08, FR-S5-09, FR-S5-10, FR-S5-11 |
+| 2 | Accept the task while a unit test fails | Cannot be accepted; the main branch is unchanged | FR-S5-15 |
+| 3 | Return the task with a reason | The task returns to In progress; the next run receives the reason | FR-S5-15 |
+| 4 | Accept the task when all checks pass | The changes are merged into the main branch; the task moves to Accepted | FR-S5-15 |
+
+### UC-15.4 Trace an FR to source code and create a CR from a TSK
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | From a functional requirement, open the list of source files and unit tests | Opens within at most 2 clicks | FR-S5-12 |
+| 2 | From a task, create a change request on the DDD | The form is prefilled with the related code | FR-S5-13 |
+
+### UC-15.5 Revise the plan after approval and re-review affected TSKs
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Open a revision with a reason, add a task, approve | The plan version number increases by 1; the new task is Ready; accepted tasks are unchanged | FR-S5-21 |
+| 2 | Open a revision while an unapproved revision already exists | The system refuses | FR-S5-21 |
+| 3 | Approve a change request on a requirement of the iteration | Related tasks not yet accepted carry the needs re-review mark and cannot be assigned | FR-S5-22 |
+| 4 | Confirm the re-review | The mark is removed; the task can be assigned | FR-S5-22 |
