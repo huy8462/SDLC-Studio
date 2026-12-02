@@ -5,5 +5,258 @@ model: claude-opus-5-5
 connectionMode: subscription
 startedBy: huy
 startedAt: 2026-12-02T03:12:12Z
-outcome: running
-units: []
+outcome: completed
+units:
+- name: TC-PRJ-006
+  status: committed
+  commit: a0b67a7cca4710f856c0e11ff1709976fa2abff7
+  files:
+  - docs/TEST/scripts/ui/TC-PRJ-006.spec.ts
+- name: TC-PRJ-007
+  status: committed
+  commit: 86171bfdb6f7f392e8401edb506d271fdea2bfd1
+  files:
+  - docs/TEST/scripts/ui/TC-PRJ-007.spec.ts
+- name: TC-PRJ-010
+  status: committed
+  commit: bc6907e4279728d3f6ee1f4afe738acf2c67c042
+  files:
+  - docs/TEST/scripts/ui/TC-PRJ-010.spec.ts
+- name: TC-PRJ-011
+  status: committed
+  commit: 01ee836781147fc054bb6f517b8f03f92d6d8988
+  files:
+  - docs/TEST/scripts/ui/TC-PRJ-011.spec.ts
+- name: TC-PRJ-012
+  status: committed
+  commit: 8a68c783ba6ae7d6f0e6149afa85792455c34eed
+  files:
+  - docs/TEST/scripts/ui/TC-PRJ-012.spec.ts
+- name: TC-PRJ-014
+  status: committed
+  commit: 2e7118406743dfba0ee23eeede99c1751b99b36a
+  files:
+  - docs/TEST/scripts/ui/TC-PRJ-014.spec.ts
+- name: TC-PRJ-016
+  status: committed
+  commit: d9fb7954435861a783b34f05ff9e1cbe8a495142
+  files:
+  - docs/TEST/scripts/ui/TC-PRJ-016.spec.ts
+- name: TC-PRJ-017
+  status: committed
+  commit: c285156dfdcae54f15521477188ad6c96658901a
+  files:
+  - docs/TEST/scripts/ui/TC-PRJ-017.spec.ts
+- name: TC-PRJ-022
+  status: committed
+  commit: 7c7d0adcadf7a53ed3df14ffcfb67045d1289500
+  files:
+  - docs/TEST/scripts/api/TC-PRJ-022.yaml
+- name: TC-PRJ-039
+  status: committed
+  commit: 5d9e72604ce73c45054680ec3d6d6a5a1b327837
+  files:
+  - docs/TEST/scripts/ui/TC-PRJ-039.spec.ts
+- name: TC-PRJ-040
+  status: committed
+  commit: da34aff1c1e2ebdc17d1c2f7428b55f418a9df17
+  files:
+  - docs/TEST/scripts/api/TC-PRJ-040.yaml
+- name: TC-PRJ-041
+  status: committed
+  commit: a5d8309b3b825ccd89a8bba5a8eebaddcc8c042c
+  files:
+  - docs/TEST/scripts/ui/TC-PRJ-041.spec.ts
+- name: TC-PRJ-042
+  status: committed
+  commit: 1c4143dabe0d510f4b85dac6493620c73e4baa7a
+  files:
+  - docs/TEST/scripts/ui/TC-PRJ-042.spec.ts
+- name: TC-PRJ-025
+  status: committed
+  commit: b2aeda565c8a27ee452e2cdb6b76c2bd651faf79
+  files:
+  - docs/TEST/scripts/ui/TC-PRJ-025.spec.ts
+  - docs/TEST/scripts/ui/TC-PRJ-043.spec.ts
+- name: TC-PRJ-026
+  status: committed
+  commit: 54d074769d9eca30656c362c4439273a84adc7b5
+  files:
+  - docs/TEST/scripts/ui/TC-PRJ-026.spec.ts
+- name: TC-PRJ-044
+  status: committed
+  commit: c7345f6bb2752689b9fcb897fe14a87de12a6fae
+  files:
+  - docs/TEST/scripts/ui/TC-PRJ-044.spec.ts
+  - docs/TEST/scripts/ui/TC-PRJ-045.spec.ts
+- name: TC-PRJ-046
+  status: committed
+  commit: a2463383757478fc8760bb53646bb46b66c997e0
+  files:
+  - docs/TEST/scripts/ui/TC-PRJ-046.spec.ts
+  - docs/TEST/scripts/ui/TC-PRJ-047.spec.ts
+  - docs/TEST/scripts/ui/TC-PRJ-048.spec.ts
+  - docs/TEST/scripts/ui/TC-PRJ-049.spec.ts
+- name: TC-PRJ-047
+  status: committed
+  commit: e5207a61c6a72168fb3a3abdb49739e611a58c7f
+  files:
+  - docs/TEST/scripts/ui/TC-PRJ-050.spec.ts
+- name: TC-PRJ-048
+  status: committed
+  commit: ea83bcdec51157db7a95af864556e31695875125
+  files:
+  - docs/TEST/scripts/ui/TC-PRJ-050.spec.ts
+- name: TC-AIC-007
+  status: committed
+  commit: 071f6ba57f6a415082f0bb3b2a8faa89d39efc58
+  files:
+  - docs/TEST/scripts/api/TC-AIC-007.yaml
+  - docs/TEST/scripts/api/TC-AIC-008.yaml
+- name: TC-AIC-025
+  status: committed
+  commit: 3bffc7ab421de824a142c4a0841215c11c33d6dc
+  files:
+  - docs/TEST/scripts/api/TC-AIC-025.yaml
+  - docs/TEST/scripts/api/TC-AIC-026.yaml
+- name: TC-AIC-014
+  status: committed
+  commit: 247a6639aec3ef4a33db427decd5a59fa796253d
+  files:
+  - docs/TEST/scripts/ui/TC-AIC-014.spec.ts
+- name: TC-AIC-015
+  status: committed
+  commit: 8a547c88a73da269aad8364c89ce1c8b7eab4273
+  files:
+  - docs/TEST/scripts/ui/TC-AIC-015.spec.ts
+- name: TC-AIC-016
+  status: committed
+  commit: 926a2fb85a64951dd3f02cc6fe5acac2ae37df07
+  files:
+  - docs/TEST/scripts/ui/TC-AIC-016.spec.ts
+- name: TC-AIC-017
+  status: committed
+  commit: a8f0d7d21162400e94af8abc3cc94dafdcd7b25f
+  files:
+  - docs/TEST/scripts/ui/TC-AIC-017.spec.ts
+  - docs/TEST/scripts/ui/TC-AIC-018.spec.ts
+  - docs/TEST/scripts/ui/TC-AIC-019.spec.ts
+  - docs/TEST/scripts/ui/TC-AIC-020.spec.ts
+  - docs/TEST/scripts/ui/TC-AIC-021.spec.ts
+- name: TC-AIC-018
+  status: committed
+  commit: 39daac8cd830b998d3173af44631eb3859b384ab
+  files:
+  - docs/TEST/scripts/ui/TC-AIC-033.spec.ts
+- name: TC-TRC-001
+  status: committed
+  commit: 44ca69960010c7a6b90635d93b6ecfdf4e08ce92
+  files:
+  - docs/TEST/scripts/ui/TC-TRC-001.spec.ts
+- name: TC-TRC-009
+  status: committed
+  commit: db0b40b8ad10119b4495a2d0c6168f28700313fd
+  files:
+  - docs/TEST/scripts/ui/TC-TRC-009.spec.ts
+- name: TC-GAT-001
+  status: committed
+  commit: 9705a9d44d8af271fc02ef047cbb9c39d74bd431
+  files:
+  - docs/TEST/scripts/api/TC-GAT-001.yaml
+  - docs/TEST/scripts/api/TC-GAT-004.yaml
+- name: TC-GAT-004
+  status: committed
+  commit: 4ed71dcda8e168a55df05a9183de9dc6d59efa74
+  files:
+  - docs/TEST/scripts/ui/TC-GAT-016.spec.ts
+  - docs/TEST/scripts/ui/TC-GAT-017.spec.ts
+- name: TC-GAT-016
+  status: committed
+  commit: 0bc17df0605a32f3ff0660f880920251310a594e
+  files:
+  - docs/TEST/scripts/ui/TC-GAT-018.spec.ts
+  - docs/TEST/scripts/ui/TC-GAT-019.spec.ts
+- name: TC-GAT-019
+  status: committed
+  commit: b1d22c1ffa8e40fc5c474f0d5fa67f030d2ca9a7
+  files:
+  - docs/TEST/scripts/ui/TC-GAT-020.spec.ts
+  - docs/TEST/scripts/ui/TC-GAT-021.spec.ts
+- name: TC-GAT-020
+  status: committed
+  commit: acaed7db2f2e1391793bda4ede62a767230bda84
+  files:
+  - docs/TEST/scripts/ui/TC-PUB-011.spec.ts
+- name: TC-PUB-020
+  status: committed
+  commit: 8cfa2ab92c65b12d25cc0dbc428adb64161456cc
+  files:
+  - docs/TEST/scripts/ui/TC-PUB-020.spec.ts
+- name: TC-CHG-002
+  status: committed
+  commit: cfa5c965820b8d170fefb2e18fa71fa98f6d6642
+  files:
+  - docs/TEST/scripts/api/TC-CHG-002.yaml
+  - docs/TEST/scripts/api/TC-CHG-003.yaml
+  - docs/TEST/scripts/api/TC-CHG-010.yaml
+  - docs/TEST/scripts/api/TC-CHG-011.yaml
+- name: TC-CHG-003
+  status: committed
+  commit: 3b4299a0f0c643fae6976b584ac12d46e7762fd5
+  files:
+  - docs/TEST/scripts/api/TC-CHG-019.yaml
+- name: TC-CHG-010
+  status: committed
+  commit: 355fe237fa6a17d6f3d45ee017c9117702bffb8b
+  files:
+  - docs/TEST/scripts/api/TC-CHG-021.yaml
+  - docs/TEST/scripts/api/TC-CHG-027.yaml
+- name: TC-CHG-001
+  status: committed
+  commit: 103a7c6243960c552dd641a26b1c5e4bc525b92c
+  files:
+  - docs/TEST/scripts/ui/TC-CHG-001.spec.ts
+- name: TC-CHG-004
+  status: committed
+  commit: 3e01bfa27939f9a8adc068ae5fa67fc758f5dff5
+  files:
+  - docs/TEST/scripts/ui/TC-CHG-004.spec.ts
+  - docs/TEST/scripts/ui/TC-CHG-005.spec.ts
+  - docs/TEST/scripts/ui/TC-CHG-006.spec.ts
+  - docs/TEST/scripts/ui/TC-CHG-007.spec.ts
+  - docs/TEST/scripts/ui/TC-CHG-008.spec.ts
+  - docs/TEST/scripts/ui/TC-CHG-009.spec.ts
+- name: TC-CHG-007
+  status: committed
+  commit: 985ff14ea926d476c0033bee6a19c19f03809dee
+  files:
+  - docs/TEST/scripts/ui/TC-CHG-020.spec.ts
+- name: TC-S1-041
+  status: committed
+  commit: 3512f78f8f27c443b37fd05cf1f36d62cf5d9a76
+  files:
+  - docs/TEST/scripts/ui/TC-S1-002.spec.ts
+  - docs/TEST/scripts/ui/TC-S1-003.spec.ts
+  - docs/TEST/scripts/ui/TC-S1-004.spec.ts
+  - docs/TEST/scripts/ui/TC-S1-005.spec.ts
+  - docs/TEST/scripts/ui/TC-S1-006.spec.ts
+  - docs/TEST/scripts/ui/TC-S1-041.spec.ts
+  - docs/TEST/scripts/ui/TC-S1-042.spec.ts
+  - docs/TEST/scripts/ui/TC-S1-043.spec.ts
+  - docs/TEST/scripts/ui/TC-S1-044.spec.ts
+- name: TC-S2-002
+  status: committed
+  commit: 29b45719f541ec42f30f4e7dac78cd6fa6d32e34
+  files:
+  - docs/TEST/scripts/api/TC-S2-002.yaml
+- name: TC-S6-036
+  status: committed
+  commit: f040ad1cfaaa13d0991f583437c33c927ce8a363
+  files:
+  - docs/TEST/scripts/ui/TC-S6-036.spec.ts
+  - docs/TEST/scripts/ui/TC-S6-038.spec.ts
+  - docs/TEST/scripts/ui/TC-S6-040.spec.ts
+endedAt: 2026-12-02T03:25:18Z
+inputTokens: 20216811
+outputTokens: 87168
+costNote: subscription
