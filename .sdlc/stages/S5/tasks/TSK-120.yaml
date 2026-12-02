@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-120
 batch: P3
 description: Cấu hình công cụ kiểm tra của dự án (SCR-56)
@@ -28,7 +28,7 @@ steps:
   - BR-S5-23
   verify: Test hợp đồng đạt; lưu cấu hình thiếu loại Chặn thì cảnh báo
 - order: 2
-  action: 'SCR-56: bảng loại kiểm tra, lệnh dạng danh sách tham số, cách đọc kết quả, tệp báo cáo, ngưỡng; chạy thử một loại'
+  action: "SCR-56: bảng loại kiểm tra, lệnh dạng danh sách tham số, cách đọc kết quả, tệp báo cáo, ngưỡng; chạy thử một loại"
   files:
   - packages/web/src/screens/s5/ToolConfig.tsx
   - packages/web/src/screens/s5/s5.test.tsx
@@ -36,6 +36,10 @@ steps:
   brCodes: []
   verify: Test giao diện đạt; axe 0 vi phạm
 doneCriteria: SCR-56 lưu cấu hình 8 loại kiểm tra của SDLC-Studio (build, unit_test, lint, api_contract, migration, sast, secrets, dependencies) vào `tools.yaml` trong một commit; `cwd` thoát repo, lệnh rỗng bị từ chối; nút chạy thử một loại hiện kết quả. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
-needsReview: false
+needsReview: true
+reviewCauses:
+- "getToolConfig: đổi sau commit cơ sở"
+- "saveToolConfig: đổi sau commit cơ sở"
+- "testToolConfig: đổi sau commit cơ sở"
 status: ready
 returnCount: 0

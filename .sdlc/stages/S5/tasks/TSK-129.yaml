@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-129
 batch: P3
-description: 'Giai đoạn 5: tác tử review TSK, nhận và gộp, trả lại, truy vết FR tới mã nguồn. Mục 5.5, 5.6 của DDD-05'
+description: "Giai đoạn 5: tác tử review TSK, nhận và gộp, trả lại, truy vết FR tới mã nguồn. Mục 5.5, 5.6 của DDD-05"
 layer: backend
 milestone: M3.3. Giao TSK cho tác tử code, kiểm tra và nhận
 cmp: CMP-25
@@ -25,9 +25,9 @@ steps:
   - packages/stages/s5/src/agents.ts
   brCodes:
   - BR-S5-06
-  verify: 'Test với bộ nối giả: điểm gắn cờ ghi vào kết quả của TSK'
+  verify: "Test với bộ nối giả: điểm gắn cờ ghi vào kết quả của TSK"
 - order: 2
-  action: '`git.mergeTask` (không chuyển nhánh của cây làm việc chính, hủy khi xung đột); `acceptTask`, `returnTask`; gỡ cây làm việc phụ và xóa nhánh khi nhận'
+  action: "`git.mergeTask` (không chuyển nhánh của cây làm việc chính, hủy khi xung đột); `acceptTask`, `returnTask`; gỡ cây làm việc phụ và xóa nhánh khi nhận"
   files:
   - packages/core/git/merge.ts
   - packages/core/git/merge.test.ts
@@ -36,15 +36,18 @@ steps:
   brCodes:
   - BR-S5-05
   - BR-S5-23
-  verify: 'Ví dụ SRS-05: nhận khi còn kiểm tra Chặn không đạt thì ERR-S5-06; xung đột thì ERR-S5-04 và nhánh chính không đổi'
+  verify: "Ví dụ SRS-05: nhận khi còn kiểm tra Chặn không đạt thì ERR-S5-06; xung đột thì ERR-S5-04 và nhánh chính không đổi"
 - order: 3
-  action: '`getCodeTrace(phase)` theo dòng `Sdlc-Task`, `Refs` và mã trong tệp test'
+  action: "`getCodeTrace(phase)` theo dòng `Sdlc-Task`, `Refs` và mã trong tệp test"
   files:
   - packages/stages/s5/src/code-trace.ts
   - packages/stages/s5/src/code-trace.test.ts
   brCodes: []
-  verify: 'Repo thử có 2 TSK đã nhận: mỗi FR có đúng tệp và test'
-doneCriteria: 'Nhận khi mọi loại Chặn `pass` trên đúng commit đầu nhánh, gộp bằng `git.mergeTask` với thông điệp `<TSK>: merge` và dòng `Refs` gom lại; xung đột thì hủy gộp và ERR-S5-04; trả lại không lý do là ERR-S5-03; `getCodeTrace` liệt kê TSK, tệp, test của mỗi FR từ lịch sử git. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
-needsReview: false
+  verify: "Repo thử có 2 TSK đã nhận: mỗi FR có đúng tệp và test"
+doneCriteria: "Nhận khi mọi loại Chặn `pass` trên đúng commit đầu nhánh, gộp bằng `git.mergeTask` với thông điệp `<TSK>: merge` và dòng `Refs` gom lại; xung đột thì hủy gộp và ERR-S5-04; trả lại không lý do là ERR-S5-03; `getCodeTrace` liệt kê TSK, tệp, test của mỗi FR từ lịch sử git. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
+needsReview: true
+reviewCauses:
+- "TaskReview: đổi sau commit cơ sở"
+- "TaskFlag: đổi sau commit cơ sở"
 status: ready
 returnCount: 0
