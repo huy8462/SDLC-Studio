@@ -31,12 +31,13 @@ const PLACE: Record<string, string> = {
   'test-plan@1': 'docs/TEST/ke-hoach-kiem-thu.vi.md',
   'test-cases@1': 'docs/TEST/test-case-mau.vi.md',
   'uat@1': 'docs/TEST/kich-ban-uat.vi.md',
+  'acceptance@1': 'docs/TEST/bien-ban-nghiem-thu.vi.md',
 };
 
 const read = (t: PackTemplate): string => readFileSync(`${PACK}${t.file}`, 'utf8');
 
 describe('gói miền mặc định (TSK-030)', () => {
-  it('pack.yaml liệt kê BRD 14 mục, hai template SRS và ba template TEST', () => {
+  it('pack.yaml liệt kê BRD 14 mục, hai template SRS và bốn template TEST', () => {
     expect(pack.name).toBe('default');
     expect(pack.templates.map((t) => t.id)).toEqual([
       'brd@1',
@@ -45,6 +46,7 @@ describe('gói miền mặc định (TSK-030)', () => {
       'test-plan@1',
       'test-cases@1',
       'uat@1',
+      'acceptance@1',
     ]);
   });
 
