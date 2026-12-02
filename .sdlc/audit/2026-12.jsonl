@@ -1,1 +1,2 @@
 {"at":"2026-12-02T00:18:30Z","userId":"huy","action":"project_config","target":"currentPhase","result":"ok","baseCommit":"40d2e52b91502c132dddd1f54fc1043d201cb6cc","oldValue":"{\"currentPhase\":0}","newValue":"{\"currentPhase\":3}"}
+{"at":"2026-12-02T00:21:13Z","userId":"huy","action":"sign","target":"G1/1/Chủ sản phẩm","result":"ok","baseCommit":"247db23e277fe8ba5431cfd38b87fa5f39f7be16"}
