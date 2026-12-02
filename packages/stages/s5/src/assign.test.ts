@@ -84,6 +84,7 @@ function data(over: { tasks?: Task[]; plan?: typeof APPROVED; tools?: boolean } 
 
 describe('điều kiện giao TSK (mục 5.3)', () => {
   it('Ví dụ SRS-05: giao khi phụ thuộc chưa nhận thì ERR-S5-02 kèm mã TSK', () => {
+    // BR-S5-22: TSK có phụ thuộc chưa Đã nhận thì không giao được.
     const r = assignProblem(data(), 'TSK-002');
     expect(code(r)).toBe('ERR-S5-02');
     expect(params(r)).toMatchObject({ tasks: 'TSK-001' });
@@ -94,6 +95,7 @@ describe('điều kiện giao TSK (mục 5.3)', () => {
   });
 
   it('theo thứ tự: kế hoạch chưa duyệt ERR-S5-01; thiếu bước, dấu cần rà lại ERR-S5-09; thiếu công cụ ERR-S5-05', () => {
+    // BR-S5-08: TSK chưa có bước, hoặc kế hoạch chưa duyệt, thì không giao được.
     const draft = without(APPROVED, ['approvedAt', 'approvedBy']);
     expect(code(assignProblem(data({ plan: { ...draft, status: 'draft' } }), 'TSK-001'))).toBe(
       'ERR-S5-01',
@@ -161,6 +163,7 @@ describe('quy ước commit (FR-S5-06, FR-S5-16)', () => {
   });
 
   it('TSK có DEF cần tệp test đổi chứa mã DEF', () => {
+    // BR-S5-07: TSK sửa DEF phải kèm test tái hiện lỗi (test ghi mã DEF).
     const d = task({ code: 'TSK-003', frCodes: [], defCodes: ['DEF-0001'] });
     const commits = [C('TSK-003: sửa\n\nRefs: DEF-0001', ['src/a.ts', 'src/a.test.ts'])];
     expect(missingDefTests(d, commits, () => 'it("x", () => {})')).toEqual(['DEF-0001']);

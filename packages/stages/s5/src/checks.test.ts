@@ -329,6 +329,11 @@ describe('cổng 5 trên repo tạm', () => {
       { 'src/a.test.ts': 'it("BR-A-01", () => {});\n' },
       'TSK-001: test\n\nRefs: FR-A-01',
     );
+    // Chỉ xét thư mục tạm do lần chạy này tạo: khi bộ test này chạy bên trong bước thu thập của cổng 5
+    // (CHK-S5-04 trên chính SDLC-Studio), thư mục `sdlc-s5-main-` của bước đó đang tồn tại (test
+    // Windows Pha 3).
+    const mainDirs = () => readdirSync(tmpdir()).filter((d) => d.startsWith('sdlc-s5-main-'));
+    const before = new Set(mainDirs());
     const rs = await g.run();
     expect(of(rs, 'CHK-S5-02')?.violations).toEqual([]);
     expect(of(rs, 'CHK-S5-13')?.violations).toEqual([]);
@@ -336,10 +341,11 @@ describe('cổng 5 trên repo tạm', () => {
     expect(of(rs, 'CHK-S5-04')?.violations[0]?.message).toContain('lint');
     expect(of(rs, 'CHK-S5-12')?.value).toContain('TSK: 2 (Đã nhận 2)');
     // Cây làm việc tạm của bước thu thập đã gỡ.
-    expect(readdirSync(tmpdir()).some((d) => d.startsWith('sdlc-s5-main-'))).toBe(false);
+    expect(mainDirs().filter((d) => !before.has(d))).toEqual([]);
   });
 
   it('FR chưa có TSK Đã nhận bị CHK-S5-02 và CHK-S5-13 báo', async () => {
+    // BR-S5-02 (FR của đợt chưa có TSK Đã nhận), BR-S5-09 (mục thiết kế chưa có TSK hiện thực).
     const g = await gate5(
       [],
       [
