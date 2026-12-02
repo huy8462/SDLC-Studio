@@ -1,6 +1,6 @@
 kind: task-checks
 commit: ab9d33a4c814726e4ae03fa6303de64d33abeab2
-at: 2026-12-02T02:54:52Z
+at: 2026-12-02T03:09:29Z
 result:
   results:
   - checkType: build
@@ -9,23 +9,8 @@ result:
     findings: []
   - checkType: unit_test
     tool: vitest
-    outcome: fail
-    findings:
-    - level: error
-      location: packages/core/change/flow.test.ts
-      description: |-
-        luồng CR đầy đủ (TSK-070; FR-CHG-04 đến 09; mục 4.5 của DDD-00) > tạo, duyệt: cổng Mở lại, tài liệu Cần cập nhật; sửa: Đang thực hiện; ký lại: CR Đã đóng: Test timed out in 120000ms.
-        If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
-    - level: error
-      location: packages/core/gate/sign.test.ts
-      description: |-
-        ký duyệt và trả lại (TSK-046) > sửa tệp nguồn sau khi ký làm hồ sơ hết hiệu lực; lần nộp mới đủ chữ ký làm hồ sơ cũ bị thay thế (BR-COR-04): Test timed out in 120000ms.
-        If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
-    - level: error
-      location: packages/server/src/routes/crs.test.ts
-      description: |-
-        điểm cuối nhóm thay đổi (TSK-071) > xem trước, tạo, sửa, từ chối, duyệt CR; cổng Mở lại; lưu mục có Sdlc-Cr: Test timed out in 240000ms.
-        If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+    outcome: pass
+    findings: []
   - checkType: lint
     tool: npm
     outcome: pass
@@ -273,5 +258,5 @@ result:
     outcome: pass
     findings:
     - level: warning
-      location: C:/Users/Administrator/AppData/Local/Temp/sdlc-s5-main-YpkKnU/package-lock.json
+      location: C:/Users/Administrator/AppData/Local/Temp/sdlc-s5-main-YDFrJh/package-lock.json
       description: "CVE-2026-103923: Package 'katex@0.16.47' is vulnerable to 'CVE-2026-103923' (also known as 'GHSA-238p-pmpm-9mq7')."
