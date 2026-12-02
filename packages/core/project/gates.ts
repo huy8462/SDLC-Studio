@@ -20,6 +20,7 @@ import {
   type GateState,
   type ResolveInput,
   type ReturnInput,
+  type SignOptions,
   type Review,
   type SignoffView,
   type StageWorkspace,
@@ -162,8 +163,12 @@ export function approveProjectSubmission(
   opened: OpenedProject,
   actor: Actor,
   input: ApproveInput,
+  extra: Pick<SignOptions, 'flagApplies'> = {},
 ) {
-  return approveSubmission(opened.repo, opened.project.value, actor, input, options(ctx));
+  return approveSubmission(opened.repo, opened.project.value, actor, input, {
+    ...options(ctx),
+    ...extra,
+  });
 }
 
 export function returnProjectSubmission(

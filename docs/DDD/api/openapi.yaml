@@ -9188,6 +9188,43 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+  /api/v1/projects/{projectId}/s8/screenshots/file:
+    get:
+      operationId: downloadGuideScreenshot
+      summary: Tải về một ảnh của thư viện ảnh hướng dẫn sử dụng (PNG) để hiện trên màn hình
+      tags:
+      - Giai đoạn 8
+      x-ddd: DDD-08
+      x-cmp: CMP-28
+      x-scr:
+      - SCR-78
+      x-fr:
+      - FR-S8-08
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: path
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Tệp
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s8/release-notes/{rel}:
     post:
       operationId: composeReleaseNotes

@@ -62,3 +62,19 @@ export function signGroupOfDoc(pathOrId: string): S8SignGroup | undefined {
 /** Người gọi là người ký giữ vai trò Vận hành của cổng 8. Không: ERR-PRJ-05. */
 export const authorizeOps8 = (actor: Actor, project: Pick<Project, 'gates'>): Result<void> =>
   authorize(actor, 'gate.approve', { signRoles: opsSignRoles8(project) });
+
+/**
+ * Điểm gắn cờ của tài liệu `docId` có chặn vai trò `signRole` ký cổng 8 không: chỉ cờ của tài liệu
+ * thuộc nhóm ký của vai trò (hoặc tài liệu ngoài hai nhóm) chặn (ERR-GAT-04); cờ của nhóm kia do vai
+ * trò của nhóm đó xử lý. Vai trò không thuộc nhóm nào thì mọi cờ chặn. Cùng quy tắc lọc của SCR-11
+ * (CR-016). Hàm thuần.
+ */
+export function flagBlocks8(
+  project: Pick<Project, 'gates'>,
+): (flag: { readonly docId: string }, signRole: string) => boolean {
+  return (flag, signRole) => {
+    const groups = signGroupsOf(project, signRole);
+    const group = signGroupOfDoc(flag.docId);
+    return groups.length === 0 || group === undefined || groups.includes(group);
+  };
+}

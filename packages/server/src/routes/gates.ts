@@ -27,6 +27,8 @@ import {
   submitProjectGate,
 } from '@sdlc-studio/core/project';
 
+import { flagBlocks8 } from '@sdlc-studio/stage-s8';
+
 import { projectAndActor } from '../actor.js';
 import type { Call, Outcome, RouteTable } from '../app.js';
 import { gateEngine } from '../gate-engine.js';
@@ -191,12 +193,18 @@ export const gateRoutes: RouteTable = {
     const g = await gateCall(call, true);
     if (!g.ok) return g;
     const note = call.body['note'];
-    const r = await approveProjectSubmission(call.ctx, g.value.opened, g.value.actor, {
-      gate: g.value.gate,
-      seq: g.value.seq,
-      signRole: text(call.body['signRole']),
-      ...(typeof note === 'string' ? { note } : {}),
-    });
+    const r = await approveProjectSubmission(
+      call.ctx,
+      g.value.opened,
+      g.value.actor,
+      {
+        gate: g.value.gate,
+        seq: g.value.seq,
+        signRole: text(call.body['signRole']),
+        ...(typeof note === 'string' ? { note } : {}),
+      },
+      g.value.gate === 8 ? { flagApplies: flagBlocks8(g.value.opened.project.value) } : {},
+    );
     if (!r.ok) return r;
     return ok({ status: r.value.created ? 201 : 200, body: r.value.signoff });
   },

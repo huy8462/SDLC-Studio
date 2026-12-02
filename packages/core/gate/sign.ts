@@ -26,6 +26,12 @@ import type { GateCallOptions } from './submit.js';
 export interface SignOptions extends GateCallOptions {
   /** Hàng chờ dòng lưu vết của thao tác bị từ chối; được ghi cùng commit. */
   readonly buffer?: AuditBuffer;
+  /**
+   * Điểm gắn cờ có thuộc phần việc của vai trò ký `signRole` không (cổng có nhóm ký, ví dụ cổng 8:
+   * Vận hành ký tài liệu vận hành, nhóm nghiệp vụ ký hướng dẫn sử dụng). Không có thì mọi cờ đều thuộc.
+   * Cờ chưa xử lý ngoài phần việc của vai trò không chặn vai trò đó ký (CR-016); hồ sơ ký vẫn ghi đủ cờ.
+   */
+  readonly flagApplies?: (flag: Flag, signRole: string) => boolean;
 }
 
 const author = (a: Actor) => ({ name: a.displayName, email: a.email });
@@ -134,7 +140,8 @@ export async function approveSubmission(
   }
   if (inputs.records.returns.has(seq)) return err('ERR-DOC-01', { gate, seq, status: 'draft' });
   const flags = flagsOf(inputs.records, seq);
-  const open = flags.filter((f) => f.resolution === undefined);
+  const applies = options.flagApplies ?? (() => true);
+  const open = flags.filter((f) => f.resolution === undefined && applies(f, signRole));
   if (open.length > 0) return err('ERR-GAT-04', { gate, seq, count: open.length });
   const existing = inputs.records.signoffs.find(
     (x) => x.submissionSeq === seq && x.signRole === signRole && x.commit === sub.commit,

@@ -14,7 +14,12 @@ import { Link, useParams, useSearchParams } from 'react-router';
 
 import { useSession } from '../../api/endpoints.js';
 import { useEnvironments } from '../../api/s7.js';
-import { useCaptureGuideScreens, useGuideScreenshots, type UiLanguage } from '../../api/s8.js';
+import {
+  guideShotUrl,
+  useCaptureGuideScreens,
+  useGuideScreenshots,
+  type UiLanguage,
+} from '../../api/s8.js';
 import { AppShell, PageHeader, Screen } from '../../components/AppShell.js';
 import { EmptyState, ErrorAlert, LoadingBlock } from '../../components/DataState.js';
 import { Badge } from '../../components/StatusBadge.js';
@@ -282,6 +287,18 @@ export function Gallery() {
                             </Badge>
                           ) : null}
                         </div>
+                        <a
+                          className="shot-img"
+                          href={guideShotUrl(projectId, s.file)}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <img
+                            src={guideShotUrl(projectId, s.file)}
+                            alt={t('s8.gallery.imgAlt', { scr: g.scr, step: s.step ?? '—' })}
+                            loading="lazy"
+                          />
+                        </a>
                         <span className="mono dim">{s.file}</span>
                         <span className="dim">
                           {t('s8.gallery.takenAt', { at: when(s.takenAt) })}

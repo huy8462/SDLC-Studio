@@ -3457,6 +3457,7 @@
       "emptyTitle": "Chưa có ảnh hướng dẫn nào",
       "emptyBody": "Ảnh được chụp từ bản build đang chạy trên môi trường dùng dữ liệu mẫu, theo các bước của từng mục UG.",
       "stepOf": "{{ug}} · bước {{step}}",
+      "imgAlt": "Ảnh {{scr}}, bước {{step}}",
       "takenAt": "Chụp lúc {{at}}",
       "noShots": "Không có ảnh nào ở ngôn ngữ này.",
       "failures": "Bước không chụp được",

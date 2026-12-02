@@ -12,6 +12,7 @@ import {
   getReleaseNotes,
   getUgCoverage,
   listAlerts,
+  downloadGuideScreenshot,
   listGuideScreenshots,
   listOpsItems,
   listTrialRuns,
@@ -128,6 +129,25 @@ export const s8Routes: RouteTable = {
     return reply(
       await listGuideScreenshots(p.value.opened, p.value.actor, queryText(call.query['rel'])),
     );
+  },
+
+  downloadGuideScreenshot: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const r = await downloadGuideScreenshot(
+      p.value.opened,
+      p.value.actor,
+      queryText(call.query['path']) ?? '',
+    );
+    return r.ok
+      ? ok({
+          file: {
+            data: r.value.data,
+            contentType: 'image/png',
+            fileName: r.value.path.split('/').pop() ?? 'screenshot.png',
+          },
+        })
+      : r;
   },
 
   // Release notes (TSK-173; mục 5.5 của DDD-08).

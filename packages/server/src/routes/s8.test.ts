@@ -232,6 +232,20 @@ describe('điểm cuối giai đoạn 8', () => {
     ]);
     const listed = await call('listGuideScreenshots', 'GET', '/s8/screenshots?rel=REL-0.1.0');
     expect(listed['screenshots']).toHaveLength(1);
+    // CR-016: SCR-78 hiện ảnh qua downloadGuideScreenshot; đường dẫn ngoài thư viện ảnh: SYS-02 (400).
+    const file = (listed['screenshots'] as { file: string }[])[0]?.file ?? '';
+    const img = await server.call({
+      method: 'GET',
+      url: `${P}/s8/screenshots/file?path=${encodeURIComponent(file)}`,
+    });
+    expect(img.statusCode).toBe(200);
+    expect(img.headers['content-type']).toBe('image/png');
+    expect(img.rawPayload.subarray(1, 4).toString()).toBe('PNG');
+    const bad = await server.call({
+      method: 'GET',
+      url: `${P}/s8/screenshots/file?path=${encodeURIComponent('docs/SRS/SRS-01.vi.md')}`,
+    });
+    expect(bad.statusCode).toBe(400);
     expect(await call('listUpdateItems', 'GET', '/s8/updates/REL-0.1.0')).toEqual([]);
     // Tạo REL ở giai đoạn 7 lập luôn danh sách mục cần cập nhật (FR-S8-11): UG-01 dẫn tới SCR-01 của FR-01.
     await t.write({

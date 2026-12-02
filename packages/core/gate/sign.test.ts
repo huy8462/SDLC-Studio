@@ -145,6 +145,23 @@ describe('ký duyệt và trả lại (TSK-046)', () => {
     ).toMatchObject({ ok: false, error: { code: 'ERR-DOC-01' } });
   });
 
+  it('flagApplies: cờ chưa xử lý ngoài phần việc của vai trò không chặn vai trò đó; hồ sơ vẫn ghi cờ (CR-016)', async () => {
+    const seq = await submitted();
+    const onlyLead = { ...opts, flagApplies: (_f: unknown, role: string) => role === LEAD };
+    const r = await approveSubmission(
+      t.repo,
+      PROJECT,
+      AN,
+      { gate: 2, seq, signRole: BUSINESS },
+      onlyLead,
+    );
+    if (!r.ok) throw new Error(r.error.code);
+    expect(r.value.signoff.flags).toEqual([expect.objectContaining({ id: 1 })]);
+    expect(
+      await approveSubmission(t.repo, PROJECT, BINH, { gate: 2, seq, signRole: LEAD }, onlyLead),
+    ).toMatchObject({ ok: false, error: { code: 'ERR-GAT-04' } });
+  });
+
   it('điều kiện trước của ký: lần nộp cũ, nội dung đổi, chưa có review', async () => {
     const s = await submitToGate(
       t.repo,

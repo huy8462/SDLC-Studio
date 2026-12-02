@@ -13,6 +13,7 @@ import {
   opsSignRoles8,
   signGroupOfDoc,
   signGroupsOf,
+  flagBlocks8,
 } from './roles.js';
 import { ALERTS_FILE, formatS8, nextTrialSeq, s8DataFrom, s8Path, s8Writes } from './store.js';
 
@@ -122,5 +123,15 @@ describe('hai nhóm ký của cổng 8 (FR-S8-17)', () => {
       gates: defaultGates().map((g) => (g.gate === 8 ? { ...g, signRoles: ['Vận hành'] } : g)),
     };
     expect(signGroupsOf(one, 'Vận hành')).toEqual(['ops', 'business']);
+    expect(flagBlocks8(one)({ docId: 'UG-HD' }, 'Vận hành')).toBe(true);
+  });
+
+  it('cờ chưa xử lý chỉ chặn vai trò thuộc nhóm của tài liệu (CR-016)', () => {
+    const blocks = flagBlocks8(project);
+    expect(blocks({ docId: 'UG-HD' }, 'Vận hành')).toBe(false);
+    expect(blocks({ docId: 'UG-HD' }, 'Đơn vị nghiệp vụ')).toBe(true);
+    expect(blocks({ docId: 'OPS-VH' }, 'Đơn vị nghiệp vụ')).toBe(false);
+    expect(blocks({ docId: 'OPS-VH' }, 'Vận hành')).toBe(true);
+    expect(blocks({ docId: 'SRS-01' }, 'Vận hành')).toBe(true);
   });
 });

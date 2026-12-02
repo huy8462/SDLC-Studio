@@ -340,6 +340,11 @@ describe('SCR-78 Thư viện ảnh chụp', () => {
     const g50 = document.querySelector('[data-scr-group="SCR-50"]') as HTMLElement;
     expect(within(g50).getAllByText('UG-31 · bước 1')).toHaveLength(2);
     expect(within(g50).getByText('docs/UG/images/REL-1.0.0/en/UG-31-1.png')).toBeTruthy();
+    // CR-016: ảnh hiện qua downloadGuideScreenshot.
+    expect(within(g50).getAllByRole('img', { name: 'Ảnh SCR-50, bước 1' })).toHaveLength(2);
+    expect([...g50.querySelectorAll('img')].map((i) => i.getAttribute('src'))).toContain(
+      `/api/v1/projects/SDLC-STUDIO/s8/screenshots/file?path=${encodeURIComponent('docs/UG/images/REL-1.0.0/en/UG-31-1.png')}`,
+    );
     const failures = screen.getByTestId('failures');
     expect(within(failures).getAllByRole('row')).toHaveLength(3);
     expect(

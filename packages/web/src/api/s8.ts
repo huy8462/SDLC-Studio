@@ -12,7 +12,7 @@ import {
   type UseQueryResult,
 } from '@tanstack/react-query';
 
-import type { ApiError, Schemas } from './client.js';
+import { API_BASE, type ApiError, type Schemas } from './client.js';
 import { runEventsUrl, useApi, type AgentRun } from './endpoints.js';
 
 export type OpsItem = Schemas['OpsItem'];
@@ -288,3 +288,7 @@ export function useResolveUpdateItem(
     onSuccess: () => qc.invalidateQueries({ queryKey: s8Keys.updates(id, rel) }),
   });
 }
+
+/** Địa chỉ ảnh của thư viện ảnh hướng dẫn sử dụng (`downloadGuideScreenshot`, CR-016). */
+export const guideShotUrl = (id: string, path: string) =>
+  `${API_BASE}${s8(id)}/screenshots/file?path=${enc(path)}`;

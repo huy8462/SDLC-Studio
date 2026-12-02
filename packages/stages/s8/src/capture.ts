@@ -425,3 +425,36 @@ export async function listGuideScreenshots(
     failures: read.value.data.failures.filter((f) => !rel || f.build === build),
   });
 }
+
+/** Thư mục được phép tải ảnh của hướng dẫn sử dụng (ảnh đã đánh dấu và ảnh gốc). */
+const SHOT_DIRS = ['docs/UG/images/', '.sdlc/stages/S8/screenshots/'] as const;
+
+/**
+ * `downloadGuideScreenshot`: trả byte của một ảnh PNG trong thư viện ảnh ở commit đầu, để SCR-78 hiện
+ * ảnh (CR-016). Chỉ nhận đường dẫn dưới `docs/UG/images/` hoặc `.sdlc/stages/S8/screenshots/`, đuôi
+ * `.png`, không có `..`: sai thì SYS-02; không có tệp thì SYS-03. Quyền đọc dự án.
+ */
+export async function downloadGuideScreenshot(
+  opened: OpenedProject,
+  actor: Actor,
+  path: string,
+): Promise<Result<{ path: string; data: Buffer }>> {
+  const allowed = authorize(actor, 'project.read');
+  if (!allowed.ok) return allowed;
+  const p = path.replace(/\\/g, '/');
+  if (
+    !SHOT_DIRS.some((d) => p.startsWith(d)) ||
+    !p.toLowerCase().endsWith('.png') ||
+    p.split('/').some((s) => s === '..' || s === '.' || s === '')
+  )
+    return err('SYS-02', { path });
+  const head = await headCommit(opened.repo);
+  if (!head.ok) return head;
+  const files = await listFiles(opened.repo, head.value, [p]);
+  if (!files.ok) return files;
+  const entry = files.value.find((f) => f.path === p);
+  if (entry === undefined) return err('SYS-03', { path });
+  const blobs = await readBlobs(opened.repo, [entry.blobHash]);
+  if (!blobs.ok) return blobs;
+  return ok({ path: p, data: Buffer.from(blobs.value[0] ?? []) });
+}

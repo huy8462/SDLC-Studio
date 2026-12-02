@@ -3457,6 +3457,7 @@
       "emptyTitle": "No guide screenshots yet",
       "emptyBody": "Screenshots are taken from the build running on a sample-data environment, following the steps of each UG item.",
       "stepOf": "{{ug}} · step {{step}}",
+      "imgAlt": "{{scr}} screenshot, step {{step}}",
       "takenAt": "Taken at {{at}}",
       "noShots": "No screenshots in this language.",
       "failures": "Steps that could not be captured",

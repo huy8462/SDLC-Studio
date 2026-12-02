@@ -15,7 +15,7 @@ describe('hợp đồng API', () => {
   it('mọi operationId đã đăng ký có trong openapi.yaml', () => {
     const all = operationIds(spec);
     // DEF-P4-012: thêm getTraceReport; DEF-P4-044: listIntegrationApis; DEF-P4-043: saveFrAssignment.
-    expect(all).toHaveLength(186); // CR-016: thêm getEvidencePack (TSK-165), listOpsItems, listUgItems (TSK-170, 171)
+    expect(all).toHaveLength(187); // CR-016: thêm downloadGuideScreenshot (M4.6), thêm getEvidencePack (TSK-165), listOpsItems, listUgItems (TSK-170, 171)
     const missing = Object.keys(ROUTES).filter((id) => !all.includes(id));
     expect(missing).toEqual([]);
 

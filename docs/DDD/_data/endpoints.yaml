@@ -2326,6 +2326,17 @@ endpoints:
   output: "{screenshots:list:Screenshot!, failures:list:CaptureStepFailure!}"
 - doc: DDD-08
   group: Giai đoạn 8
+  method: GET
+  path: /projects/{projectId}/s8/screenshots/file
+  operation: downloadGuideScreenshot
+  summary: Tải về một ảnh của thư viện ảnh hướng dẫn sử dụng (PNG) để hiện trên màn hình
+  scr: SCR-78
+  fr: FR-S8-08
+  cmp: CMP-28
+  input: "{path:path!}"
+  output: file
+- doc: DDD-08
+  group: Giai đoạn 8
   method: POST
   path: /projects/{projectId}/s8/release-notes/{rel}
   operation: composeReleaseNotes
