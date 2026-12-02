@@ -1,5 +1,32 @@
 # Bản sửa đổi kế hoạch đang soạn theo DDD-05 mục 3.2. Ghi bằng SDLC Studio.
 batch: P3
 number: 2
-tasks: []
+tasks:
+- code: TSK-142
+  batch: P3
+  description: "SCR-62: cột Tiêu đề của bảng DEF như prototype (dòng đầu của Bước tái hiện, tối đa 80 ký tự); không đổi API và lược đồ"
+  layer: frontend
+  milestone: M3.4. Đợt SIT, sổ lỗi, UAT và biên bản nghiệm thu
+  cmp: CMP-26
+  frCodes:
+  - FR-S6-10
+  defCodes: []
+  designRefs:
+  - SCR-62
+  dependsOn: []
+  steps:
+  - order: 1
+    action: Thêm hàm defectTitle (dòng đầu không rỗng của reproSteps, dài quá 80 ký tự thì cắt và thêm …) và cột Tiêu đề ngay sau cột Mã của bảng DEF trong Defects.tsx (chuỗi s6x.def.colTitle vi, en); sửa chú thích đầu tệp; thêm unit test
+    files:
+    - packages/web/src/screens/s6/Defects.tsx
+    - packages/web/src/screens/s6/exec-text.ts
+    - packages/web/src/screens/s6/s6b.test.tsx
+    - packages/web/src/locales/vi.json
+    - packages/web/src/locales/en.json
+    brCodes: []
+    verify: vitest run packages/web/src/screens/s6 đạt; bảng DEF có cột Tiêu đề
+  doneCriteria: Bảng DEF trên SCR-62 có cột Tiêu đề ngay sau cột Mã như prototype SCR-62; tiêu đề là dòng đầu của Bước tái hiện, quá 80 ký tự thì cắt kèm dấu ba chấm; unit test của màn hình đạt; không đổi openapi.yaml và lược đồ DEF
+  needsReview: false
+  status: new
+  returnCount: 0
 removed: []
