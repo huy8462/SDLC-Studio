@@ -1,0 +1,18 @@
+tc: TC-CHG-002
+steps:
+  # Bước 1-2: nhập tiêu đề, mô tả, không chọn mã bị thay đổi rồi gửi duyệt
+  # Kết quả mong đợi: báo ERR-CHG-01, không tạo CR (phản hồi lỗi, không có mã CR mới)
+  - method: POST
+    path: /api/v1/projects/DA-MAU/crs
+    headers: {Accept: application/json, Content-Type: application/json}
+    body:
+      title: CR không có mã
+      description: Mô tả đủ dài để lưu
+      changedCodes: []
+      impact: []
+    expect:
+      status: 422
+      body:
+        - {path: $.code, equals: ERR-CHG-01}
+        - {path: $.message, contains: Cần chọn ít nhất một mã hợp lệ}
+        - {path: $.status, exists: false}

@@ -1,0 +1,23 @@
+tc: TC-CHG-010
+steps:
+  # Bước 1-2: tạo CR với mã BRQ-01 và xem danh sách tác động do hệ thống lập
+  - method: POST
+    path: /api/v1/projects/DA-MAU/crs/impact-preview
+    headers: {Accept: application/json, Content-Type: application/json}
+    body: {changedCodes: [BRQ-01]}
+    expect:
+      status: 200
+      body:
+        # BO-01 ở tầng trên, FR-S1-01 và SCR-25 ở tầng dưới
+        - {path: $.impact, contains: '"code":"BO-01"'}
+        - {path: $.impact, contains: '"code":"FR-S1-01"'}
+        - {path: $.impact, contains: '"code":"SCR-25"'}
+        # kèm cổng 1 và cổng 2, giai đoạn 1 và giai đoạn 2
+        - {path: $.impact, contains: '"gate":1'}
+        - {path: $.impact, contains: '"gate":2'}
+        - {path: $.impact, contains: '"stage":1'}
+        - {path: $.impact, contains: '"stage":2'}
+        # mọi dòng có nguồn "hệ thống"
+        - {path: '$.impact[0].source', equals: system}
+        - {path: '$.impact[0].docId', exists: true}
+        - {path: '$.impact[0].sectionId', exists: true}

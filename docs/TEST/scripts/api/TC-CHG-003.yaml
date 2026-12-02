@@ -1,0 +1,17 @@
+tc: TC-CHG-003
+steps:
+  # Bước 1-2: nhập mã BRQ-99 không tồn tại rồi gửi duyệt
+  # Kết quả mong đợi: báo ERR-CHG-01, không tạo CR
+  - method: POST
+    path: /api/v1/projects/DA-MAU/crs
+    headers: {Accept: application/json, Content-Type: application/json}
+    body:
+      title: CR mã lạ
+      description: Mô tả đủ dài để lưu
+      changedCodes: [BRQ-99]
+      impact: []
+    expect:
+      status: 422
+      body:
+        - {path: $.code, equals: ERR-CHG-01}
+        - {path: $.status, exists: false}
