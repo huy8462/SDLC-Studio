@@ -34,3 +34,16 @@ describe('compactDirs: số --add-dir có giới hạn (test Windows Pha 2)', ()
     expect(args).toContain('/cache/c1');
   });
 });
+
+describe('quy tắc lệnh shell được phép (TSK-113)', () => {
+  it('--tools nhận tên công cụ gốc, --allowedTools nhận nguyên quy tắc', () => {
+    const args =
+      CLI_FLAG_TABLES[0]?.build({
+        model: 'm',
+        allowedTools: ['Read', 'Edit', 'Bash(npm run build)', 'Bash(git diff:*)'],
+      }) ?? [];
+    const at = (flag: string) => args[args.indexOf(flag) + 1];
+    expect(at('--tools')).toBe('Read,Edit,Bash');
+    expect(at('--allowedTools')).toBe('Read,Edit,Bash(npm run build),Bash(git diff:*)');
+  });
+});

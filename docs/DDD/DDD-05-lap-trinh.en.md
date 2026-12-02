@@ -10,10 +10,10 @@ translationOf: DDD-05
 sourceHashes:
   "1": 16d412948b732977abae4fd0c245243e5a2ae111e6b3c2bcd2d926c178c69eab
   "2": d11d8d5b8b45414cee64a729b1f9be0b256d5528a2ea569e529bbcdfe653f5cd
-  "3": ca76ee8b159160d48982e740788e38bda6ea867b194513afe69d947812f69ae9
+  "3": 651e6ef1ca7d553af8f254a90b08772be5e5549dd2e497b56c0cc7881b203c9c
   "4": b443a2ae4f831e8eace7764e7f39aea494ffa0467ddd32082dbaedf6b5340101
   "5": 6f433417752bbfdce1c006c67b5e5abcb15c76e1bcf5e726de00ff0302e4fd9b
-  "6": b57783cf26d5e81daf4542d28b6e5eeeb8fe5c7f5adb7ee832cf1f29f33f3ce7
+  "6": 8485bf79e01bd689c7dec144f2e1fafef295a6e036373101677daf9caaecccb2
   "7": 16c9496f07a09d1f5775e790ca5227caa82cecfeed8d0243f6427ceea8816f4a
   "8": 469adb56afbfb63e98495bf62554e76dfa50274a187a515ce9355bb0ed712c07
   "9": 0de615e788c3f34864d28f7f12e55d521d7cd5041e36219c80e8926bdf650f76
@@ -77,6 +77,7 @@ erDiagram
     Task }o--o{ TaskStep : steps
     ContextPack }o--o{ ContextItem : items
     TaskCheckResult }o--o{ ToolFinding : findings
+    TaskReview }o--o{ TaskFlag : flags
     ToolConfig
 ```
 <!-- GEN:ER:END -->
@@ -199,6 +200,28 @@ Stored in: `.sdlc/stages/S5/checks/TSK-<nnn>/<số>.yaml`. Managing component: C
 | `outcome` | enum[pass, fail, not_run] | M |  | Outcome |
 | `findings` | list:ToolFinding | M |  | Findings |
 
+#### TSK review result (`TaskReview`)
+
+Stored in: `.sdlc/stages/S5/reviews/TSK-<nnn>.yaml`. Managing component: CMP-25. The latest review by the review agent on the TSK branch; overwritten on each review.
+
+| Attribute | Type | Required | Constraint | Description |
+|---|---|---|---|---|
+| `task` | code | M |  | TSK |
+| `commit` | commit | M |  | Head commit of the TSK branch that was reviewed |
+| `runId` | string | M |  | Run of the review agent |
+| `flags` | list:TaskFlag | M |  | Flags |
+
+#### TSK review flag (`TaskFlag`)
+
+Stored in: Inside TaskReview. Managing component: CMP-25.
+
+| Attribute | Type | Required | Constraint | Description |
+|---|---|---|---|---|
+| `check` | code | M | Code of a stage 5 Flag-type CHK | Check |
+| `file` | path | O |  | File |
+| `line` | integer | O | From 1 | Line |
+| `content` | text | M |  | Content |
+
 #### Tool finding (`ToolFinding`)
 
 Stored in: Inside TaskCheckResult and ScanRun. Managing component: CMP-18.
@@ -216,12 +239,14 @@ Stored in: `.sdlc/project/tools.yaml`. Managing component: CMP-25. Shared by API
 | Attribute | Type | Required | Constraint | Description |
 |---|---|---|---|---|
 | `checkType` | string | M | Same as TaskCheckResult.checkType, or load_test, active_scan | Check type |
+| `tool` | string | O | Defaults to the file name of the command's first argument | Tool name |
 | `command` | list:string | M | Argument list, not passed through a command interpreter | Run command |
 | `cwd` | path | M | Relative to the repo root | Working folder |
 | `timeoutSeconds` | integer | M | 1..86,400 | Timeout |
-| `resultMode` | enum[exit_code, sarif, json_map] | M |  | Result reading method |
-| `reportPath` | path | O | Required when resultMode is not exit_code | Report file |
-| `highLevel` | string | O | Default error | Level regarded as "high" |
+| `resultMode` | enum[exit_code, sarif, junit, json_map] | M |  | Result reading method |
+| `reportPath` | path | O | Required when resultMode is not exit_code and the command has no {report} (report in a temporary folder) | Report file |
+| `highLevel` | enum[note, warning, error] | O | Default error; required for sast, secrets, dependencies | Level regarded as "high" |
+| `jsonPath` | string | O | For json_map; dot-separated keys, empty means the root is the array | Location of the difference array |
 <!-- GEN:ENTITIES:END -->
 
 The "code change" of SRS-05 is not stored as a file: it is read from the git history of the main branch (commits, changed files, codes recorded in messages and in test files) through the function `codeChanges(task)`.
@@ -376,22 +401,24 @@ The re-review marker is set at two points in time:
 |---|---|---|---|---|---|---|---|---|
 | **Stage 5** | | | | | | | | |
 | `GET /projects/{projectId}/s5/plans` | `listWorkPlans` | Work plans by iteration | SCR-53 | FR-S5-01 | CMP-25 |  | `WorkPlan[]` |  |
-| `GET /projects/{projectId}/s5/plans/{planId}` | `getWorkPlan` | Detailed implementation plan of the iteration with the design coverage table and progress | SCR-53 | FR-S5-18, FR-S5-20, FR-S5-23 | CMP-25 |  | `{plan:WorkPlan!, coverage:list:object!, coveragePercent:decimal!, progress:list:object!, warnings:list:object!}` |  |
+| `GET /projects/{projectId}/s5/plans/{planId}` | `getWorkPlan` | Detailed implementation plan of the iteration with the design coverage table and progress | SCR-53 | FR-S5-18, FR-S5-20, FR-S5-23 | CMP-25 |  | `{plan:WorkPlan!, tasks:list:Task!, coverage:list:object!, coveragePercent:decimal!, progress:list:object!, warnings:list:object!, revision:object}` |  |
 | `PUT /projects/{projectId}/s5/plans/{planId}` | `saveWorkPlan` | Edit the overview and the deferred design items of the plan | SCR-53 | FR-S5-18, FR-S5-20, FR-S5-21 | CMP-25 | `{approach:text!, buildOrder:list:string!, milestones:list:string, risks:text, deferred:list:DeferredItem}` | `WorkPlan` | ERR-S5-08, ERR-S5-10 |
 | `POST /projects/{projectId}/s5/plans/{planId}/approve` | `approveWorkPlan` | Approve the work plan or the open revision | SCR-53 | FR-S5-17, FR-S5-20, FR-S5-21 | CMP-25 |  | `WorkPlan` | ERR-S5-07, ERR-S5-08, ERR-PRJ-05 |
 | `POST /projects/{projectId}/s5/plans/{planId}/revisions` | `openPlanRevision` | Open a revision of an approved plan | SCR-53 | FR-S5-21 | CMP-25 | `{reason:text!}` | `WorkPlan` | ERR-S5-10 |
 | `DELETE /projects/{projectId}/s5/plans/{planId}/revisions/current` | `cancelPlanRevision` | Cancel the unapproved revision | SCR-53 | FR-S5-21 | CMP-25 |  | `WorkPlan` | ERR-S5-10 |
 | `GET /projects/{projectId}/s5/tasks` | `listTasks` | TSK table | SCR-53 | FR-S5-01, FR-S5-15 | CMP-25 | `{planId:string, status:string}` | `Task[]` |  |
-| `PUT /projects/{projectId}/s5/tasks` | `saveTasks` | Edit, merge, split, reorder TSKs and implementation steps, before approval or in a revision | SCR-53 | FR-S5-02, FR-S5-19, FR-S5-21 | CMP-25 | `{planId:string!, tasks:list:Task!}` | `{tasks:list:Task!}` | ERR-S5-07, ERR-S5-10 |
-| `GET /projects/{projectId}/s5/tasks/{tsk}` | `getTask` | TSK detail, implementation steps, context pack, check results | SCR-54 | FR-S5-03, FR-S5-11, FR-S5-14, FR-S5-19 | CMP-25 |  | `{task:Task!, context:ContextPack!, checks:list:TaskCheckResult!}` |  |
-| `POST /projects/{projectId}/s5/tasks/{tsk}/assign` | `assignTask` | Assign the TSK to the code agent through API-08 | SCR-54 | FR-S5-04, FR-S5-05, FR-S5-07, FR-S5-16, FR-S5-19, FR-S5-22 | CMP-25 |  | `AgentRun` | ERR-S5-01, ERR-S5-02, ERR-S5-09, ERR-AIC-01, ERR-AIC-04 |
-| `POST /projects/{projectId}/s5/tasks/{tsk}/checks` | `runTaskChecks` | Run the TSK checks through API-09 | SCR-54 | FR-S5-08, FR-S5-09, FR-S5-10 | CMP-25 |  | `TaskCheckResult` | ERR-S5-05 |
-| `POST /projects/{projectId}/s5/tasks/{tsk}/accept` | `acceptTask` | Accept the TSK: merge the branch into the main branch | SCR-54 | FR-S5-05, FR-S5-06, FR-S5-15 | CMP-25 |  | `Task` | ERR-S5-04, ERR-S5-06 |
+| `PUT /projects/{projectId}/s5/tasks` | `saveTasks` | Edit, merge, split, reorder TSKs and implementation steps, before approval or in a revision | SCR-53 | FR-S5-02, FR-S5-19, FR-S5-21 | CMP-25 | `{planId:string!, tasks:list:object!}` | `{tasks:list:Task!, created:list:string!}` | ERR-S5-07, ERR-S5-10 |
+| `GET /projects/{projectId}/s5/tasks/{tsk}` | `getTask` | TSK detail, implementation steps, context pack, check results | SCR-54 | FR-S5-03, FR-S5-11, FR-S5-14, FR-S5-19 | CMP-25 |  | `{task:Task!, context:ContextPack!, checks:list:TaskCheckResult!, review:TaskReview, changes:list:object!}` |  |
+| `PUT /projects/{projectId}/s5/tasks/{tsk}/context` | `editContextPack` | Add or remove context pack items before assignment | SCR-54 | FR-S5-03, FR-S5-14 | CMP-25 | `{add:list:object, remove:list:object}` | `ContextPack` |  |
+| `POST /projects/{projectId}/s5/tasks/{tsk}/assign` | `assignTask` | Assign the TSK to the code agent through API-08 | SCR-54 | FR-S5-04, FR-S5-05, FR-S5-07, FR-S5-16, FR-S5-19, FR-S5-22 | CMP-25 |  | `AgentRun` | ERR-S5-01, ERR-S5-02, ERR-S5-09, ERR-AIC-01, ERR-AIC-04, ERR-AIC-06 |
+| `POST /projects/{projectId}/s5/tasks/{tsk}/checks` | `runTaskChecks` | Run the TSK checks through API-09 | SCR-54 | FR-S5-08, FR-S5-09, FR-S5-10 | CMP-25 |  | `{results:list:TaskCheckResult!}` | ERR-S5-05, ERR-AIC-06 |
+| `POST /projects/{projectId}/s5/tasks/{tsk}/accept` | `acceptTask` | Accept the TSK: merge the branch into the main branch | SCR-54 | FR-S5-05, FR-S5-06, FR-S5-15 | CMP-25 |  | `Task` | ERR-S5-04, ERR-S5-06, ERR-AIC-06 |
 | `POST /projects/{projectId}/s5/tasks/{tsk}/return` | `returnTask` | Return the TSK with a reason | SCR-54 | FR-S5-15 | CMP-25 | `{reason:text!}` | `Task` | ERR-S5-03 |
 | `POST /projects/{projectId}/s5/tasks/{tsk}/confirm-review` | `confirmTaskReview` | Confirm that a TSK carrying the re-review marker has been re-reviewed | SCR-54 | FR-S5-22 | CMP-25 |  | `Task` |  |
 | `GET /projects/{projectId}/s5/trace` | `getCodeTrace` | For each FR: the TSKs, source files, unit tests | SCR-55 | FR-S5-12 | CMP-25 | `{phase:integer}` | `{rows:list:object!}` |  |
-| `GET /projects/{projectId}/s5/tools` | `getToolConfig` | Check tool configuration | SCR-56 | FR-S5-10 | CMP-25 |  | `ToolConfig[]` |  |
-| `PUT /projects/{projectId}/s5/tools` | `saveToolConfig` | Save the check tool configuration | SCR-56 | FR-S5-10 | CMP-25 | `{tools:list:ToolConfig!}` | `{tools:list:ToolConfig!}` | ERR-S5-05 |
+| `GET /projects/{projectId}/s5/tools` | `getToolConfig` | Check tool configuration | SCR-56 | FR-S5-10 | CMP-25 |  | `{tools:list:ToolConfig!, isDefault:boolean!, missingBlocking:list:string!}` |  |
+| `PUT /projects/{projectId}/s5/tools` | `saveToolConfig` | Save the check tool configuration | SCR-56 | FR-S5-10 | CMP-25 | `{tools:list:ToolConfig!}` | `{tools:list:ToolConfig!, missingBlocking:list:string!}` |  |
+| `POST /projects/{projectId}/s5/tools/test` | `testToolConfig` | Try one check tool configuration | SCR-56 | FR-S5-10 | CMP-25 | `{tool:ToolConfig!}` | `{tool:string!, outcome:enum[pass, fail, not_run]!, exitCode:integer, findings:list:ToolFinding!, durationMs:integer!, reason:string, output:text!, via:enum[direct, node, cmd]}` | ERR-AIC-06 |
 <!-- GEN:ENDPOINTS:END -->
 
 ## 7. Sequence diagrams

@@ -37,13 +37,17 @@ import {
   findUp,
   isAppError,
   parseYamlValue,
+  serverTimingHeader,
   systemClock,
+  withTimings,
   type AppError,
   type Clock,
   type Result,
 } from '@sdlc-studio/core/kernel';
+import { createCrEvents, type CrEvents } from '@sdlc-studio/core/change';
 import { userEmail, type ProjectContext } from '@sdlc-studio/core/project';
 import type { CreateExportOptions } from '@sdlc-studio/core/publish';
+import { registerS5Events } from '@sdlc-studio/stage-s5';
 import Fastify, {
   type FastifyError,
   type FastifyInstance,
@@ -61,12 +65,13 @@ import { registerPrototype } from './prototype.js';
 import { registerScreenshotFiles } from './routes/s4-files.js';
 import { checkRequestOrigin, securityHeadersFor } from './security.js';
 import { SESSION_COOKIE, SessionStore } from './session.js';
+import { warmProjects } from './warm.js';
 import { registerStatic } from './static.js';
 
 /** Đường dẫn gốc của API. */
 export const API_PREFIX = '/api/v1';
 
-/** Đặc tả của giao diện giữa trình duyệt và máy chủ, sinh từ tools/tsd-ddd. */
+/** Đặc tả của giao diện giữa trình duyệt và máy chủ, sinh từ docs/DDD/_data. */
 export const OPENAPI_PATH =
   findUp(import.meta.url, 'docs/DDD/api/openapi.yaml') ??
   fileURLToPath(new URL('../../../docs/DDD/api/openapi.yaml', import.meta.url));
@@ -100,6 +105,11 @@ export interface ServerDeps {
   readonly agents?: Partial<AgentsDeps>;
   /** Vẽ sơ đồ khi xuất bản (CMP-19); kiểm thử thay bằng bản giả. */
   readonly renderDiagrams?: CreateExportOptions['render'];
+  /**
+   * Làm nóng bộ đệm phân tích tài liệu của các dự án khi khởi động và khi tạo dự án (TSK-114);
+   * `sdlc serve` bật, kiểm thử để tắt.
+   */
+  readonly warmCache?: boolean;
 }
 
 export interface AgentsDeps {
@@ -146,7 +156,7 @@ export function attachmentHeader(fileName: string): string {
 export interface Call {
   readonly request: FastifyRequest;
   readonly deps: Required<Pick<ServerDeps, 'paths' | 'version' | 'doctorDeps'>> &
-    Pick<ServerDeps, 'claude' | 'renderDiagrams'> & {
+    Pick<ServerDeps, 'claude' | 'renderDiagrams' | 'warmCache'> & {
       readonly agents: AgentsDeps;
       readonly clock: Clock;
       readonly sessions: SessionStore;
@@ -241,6 +251,13 @@ function validationError(error: FastifyError): AppError {
   return appError('SYS-02', { fields: [...new Set(fields)].join(', ') });
 }
 
+/** Bộ phát sự kiện của CMP-10 với bộ nghe của các giai đoạn. */
+export function stageEvents(): CrEvents {
+  const events = createCrEvents();
+  registerS5Events(events);
+  return events;
+}
+
 /** Dựng máy chủ (chưa nghe cổng). */
 export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<FastifyInstance> {
   const clock = deps.clock ?? systemClock;
@@ -251,7 +268,10 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
     registry: deps.agents?.registry ?? agentRegistry(deps.paths),
     manager: deps.agents?.manager ?? new RunManager({ clock }),
   };
-  const full = { ...deps, clock, sessions, buffer, agents };
+  // Sự kiện `cr.approved` của CMP-10: giai đoạn 5 gắn dấu cần rà lại cho TSK (TSK-122).
+  const events = deps.projectContext?.events ?? stageEvents();
+  const projectContext: Partial<ProjectContext> = { ...deps.projectContext, events };
+  const full = { ...deps, projectContext, clock, sessions, buffer, agents };
 
   const app = Fastify({
     logger: false,
@@ -328,7 +348,7 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
             paths: deps.paths,
             clock,
             buffer,
-            ...deps.projectContext,
+            ...projectContext,
           };
           const call: Call = {
             request,
@@ -342,7 +362,11 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
           };
           let result: Result<Outcome>;
           try {
-            result = await handler(call);
+            const run = await withTimings(() => handler(call));
+            result = run.value;
+            // Thời gian theo phần (TSK-114; NFR-09), xem trong công cụ phát triển của trình duyệt.
+            if (run.timings.size > 0)
+              reply.header('Server-Timing', serverTimingHeader(run.timings));
           } catch (e) {
             if (isAppError(e)) throw new AppErrorResponse(e);
             throw e;
@@ -396,19 +420,22 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
     paths: deps.paths,
     sessions,
     clock,
-    ...(deps.projectContext ? { projectContext: deps.projectContext } : {}),
+    projectContext,
   });
   // Tệp ảnh chụp của giai đoạn 4 dưới `/api` (TSK-102).
   await registerScreenshotFiles(app, {
     paths: deps.paths,
     clock,
-    ...(deps.projectContext ? { projectContext: deps.projectContext } : {}),
+    projectContext,
   });
   await registerStatic(app, deps.staticDir);
 
   // Lần chạy tác tử còn `running` từ lần chạy máy chủ trước là mồ côi: đóng với SYS-01 (TSK-052).
   app.addHook('onReady', async () => {
     await closeOrphans(full);
+    if (deps.warmCache === true) {
+      void warmProjects({ paths: deps.paths, ...projectContext });
+    }
   });
 
   if (deps.auditFlushTimer !== false) {

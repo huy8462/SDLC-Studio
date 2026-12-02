@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-050
 batch: P1
 description: SCR-06 Không gian làm việc của giai đoạn
@@ -15,7 +15,7 @@ dependsOn:
 - TSK-048
 steps:
 - order: 1
-  action: 'SCR-06 ở `/p/:projectId/stage/:n`: trạng thái cổng, tài liệu đầu vào Đã ký, tài liệu của giai đoạn kèm trạng thái tính, nút nộp vào cổng, lần chạy đang chạy'
+  action: "SCR-06 ở `/p/:projectId/stage/:n`: trạng thái cổng, tài liệu đầu vào Đã ký, tài liệu của giai đoạn kèm trạng thái tính, nút nộp vào cổng, lần chạy đang chạy"
   files:
   - packages/web/src/screens/StageWorkspace.tsx
   - packages/web/src/screens/StageWorkspace.test.tsx
@@ -25,5 +25,6 @@ steps:
   verify: Test giao diện đạt; giai đoạn Chưa mở hiện lý do
 doneCriteria: SCR-06 khớp prototype, đủ bốn trạng thái; nút nộp bật tắt theo trạng thái cổng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

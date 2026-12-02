@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="3" failures="1" errors="0" time="0.12">
+    <testsuite name="src/a.test.ts" timestamp="2026-12-02T00:00:00.000Z" hostname="h" tests="3" failures="1" errors="0" skipped="0" time="0.01">
+        <testcase classname="src/a.test.ts" name="cộng &amp; trừ" time="0.001">
+        </testcase>
+        <testcase classname="src/a.test.ts" name="chia cho 0" time="0.002">
+            <failure message="expected 1 to be 2 // Object.is equality" type="AssertionError">
+AssertionError: expected 1 to be 2 // Object.is equality
+ ❯ src/a.test.ts:9:15
+            </failure>
+        </testcase>
+        <testcase classname="src/a.test.ts" name="bỏ qua" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+</testsuites>

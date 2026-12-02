@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import { parseYamlValue } from '../kernel/index.js';
+import { isUncodedKind } from './code-kinds.js';
 import { parseDirective } from './directives.js';
 import { DOC_TYPES } from './doc-types.js';
 import { DOCUMENT_FIELDS, DOCUMENT_STATUSES, SECTION_FIELDS } from './model.js';
@@ -283,5 +284,36 @@ describe('kiểu Document, Section khớp lược đồ trong openapi.yaml (đi�
   it('loại tài liệu và trạng thái trùng enum của lược đồ', () => {
     expect([...DOC_TYPES]).toEqual(schemas?.['Document']?.properties['type']?.enum);
     expect([...DOCUMENT_STATUSES]).toEqual(schemas?.['Document']?.properties['status']?.enum);
+  });
+});
+
+describe('loại không mã THREAT, TECH (CR số 14 điểm 17; TSK-115)', () => {
+  it('bảng declares=THREAT không khai báo mã; tham chiếu trong ô vẫn được đọc', () => {
+    const text = `${HEAD}# SRS-09. Tài liệu mẫu
+
+## 1. Mối đe dọa
+
+<!-- sdlc:table declares=THREAT -->
+| Số | Mối đe dọa | Biện pháp |
+|---|---|---|
+| 1 | Lộ khóa API | Ống số 3, xem NFR-09 |
+
+<!-- sdlc:table declares=TECH -->
+| Tên | Phiên bản | Giấy phép | ADR |
+|---|---|---|---|
+| Node.js | 24 | MIT | ADR-001 |
+`;
+    const r = parseDocument('docs/SRS/srs-09.vi.md', enc(text));
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.value.declarations).toEqual([]);
+    expect(r.value.references.map((x) => x.code).sort()).toEqual(['ADR-001', 'NFR-09']);
+    expect(r.value.references.every((x) => x.from === undefined)).toBe(true);
+  });
+
+  it('isUncodedKind: THREAT, TECH là loại không mã; FR không', () => {
+    expect(isUncodedKind('THREAT')).toBe(true);
+    expect(isUncodedKind('TECH')).toBe(true);
+    expect(isUncodedKind('FR')).toBe(false);
   });
 });

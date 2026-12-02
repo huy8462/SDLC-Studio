@@ -76,8 +76,9 @@ describe('saveConnection, getConnection (FR-AIC-01, FR-AIC-03)', () => {
       claudeCodeVersion: '2.1.332',
       lastTest: { at: '2026-11-29T10:00:00Z', outcome: 'ok' },
     });
-    // Phiên kiểm tra nhận khóa qua biến môi trường của riêng tiến trình con.
-    expect(spawn.calls[0]?.env['ANTHROPIC_API_KEY']).toBe(KEY);
+    // Phiên kiểm tra nhận khóa qua ống số 3, không qua biến môi trường (TSK-112).
+    expect(spawn.calls[0]?.secret).toBe(KEY);
+    expect(spawn.calls[0]?.env).not.toHaveProperty('ANTHROPIC_API_KEY');
     const text = await allText();
     expect(text).not.toContain(KEY);
     expect(text).not.toContain('0123456789');
@@ -101,6 +102,7 @@ describe('saveConnection, getConnection (FR-AIC-01, FR-AIC-03)', () => {
     expect(r.ok && 'secretRef' in r.value).toBe(false);
     expect(await store.get(API_KEY_SECRET)).toEqual({ ok: true, value: undefined });
     expect(spawn.calls[1]?.env).not.toHaveProperty('ANTHROPIC_API_KEY');
+    expect(spawn.calls[1]?.secret).toBeUndefined();
     const audit = (await readFile(paths.auditLog, 'utf8')).trim().split('\n');
     expect(audit).toHaveLength(2);
     expect(JSON.parse(audit[1] ?? '{}')).toMatchObject({
@@ -126,7 +128,7 @@ describe('saveConnection, getConnection (FR-AIC-01, FR-AIC-03)', () => {
       actor,
     );
     expect(r.ok && [r.value.last4, r.value.models.length]).toEqual(['abcd', 2]);
-    expect(spawn.calls[1]?.env['ANTHROPIC_API_KEY']).toBe(KEY);
+    expect(spawn.calls[1]?.secret).toBe(KEY);
   });
 
   it('kiểm tra không đạt: trả mã lỗi, không ghi kho bí mật, config.yaml, lưu vết', async () => {

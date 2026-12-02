@@ -4,7 +4,9 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { removeDir, tempDir } from '../git/temp-repo.js';
+import type { ToolConfig } from '../tools/index.js';
 import {
+  checkProjectTools,
   CLAUDE_CODE_MIN_VERSION,
   doctorPassed,
   parseVersion,
@@ -149,5 +151,68 @@ describe('runDoctor (mục 5.13 của DDD-00)', () => {
       deps({ extraChecks: async () => [{ name: 'audit:SDLC', mandatory: false, ok: true }] }),
     );
     expect(report.checks.at(-1)?.name).toBe('audit:SDLC');
+  });
+});
+
+describe('checkProjectTools: công cụ trong tools.yaml của dự án (TSK-118)', () => {
+  const tool = (checkType: ToolConfig['checkType'], command: string[]): ToolConfig => ({
+    checkType,
+    command,
+    cwd: '.',
+    timeoutSeconds: 60,
+    resultMode: 'exit_code',
+  });
+
+  it('thiếu Semgrep thì báo tên công cụ và loại kiểm tra bị ảnh hưởng; có lệnh thì đọc phiên bản', async () => {
+    const calls: string[][] = [];
+    const checks = await checkProjectTools(
+      'SDLC',
+      '/repo',
+      [
+        tool('build', ['npm', 'run', 'build']),
+        tool('api_contract', ['npm', 'run', 'test:contract']),
+        tool('sast', ['semgrep', 'scan', '--sarif']),
+      ],
+      {
+        platform: 'linux',
+        env: { PATH: '/usr/bin' },
+        exists: (f) => f === '/usr/bin/npm',
+        runCommand: async (file, args) => {
+          calls.push([file, ...args]);
+          return { code: 0, stdout: '10.9.2\n' };
+        },
+      },
+    );
+    expect(checks).toEqual([
+      {
+        name: 'tool:SDLC:npm',
+        mandatory: false,
+        ok: true,
+        found: '10.9.2',
+        detail: 'Dùng cho: build, api_contract',
+      },
+      {
+        name: 'tool:SDLC:semgrep',
+        mandatory: false,
+        ok: false,
+        detail: 'Không tìm thấy lệnh semgrep; loại kiểm tra không chạy được: sast',
+      },
+    ]);
+    expect(calls).toEqual([['/usr/bin/npm', '--version']]);
+  });
+
+  it('công cụ cài trong node_modules/.bin của repo được tìm trước PATH', async () => {
+    const [vitest] = await checkProjectTools(
+      'SDLC',
+      '/repo',
+      [tool('unit_test', ['vitest', 'run'])],
+      {
+        platform: 'linux',
+        env: { PATH: '/usr/bin' },
+        exists: (f) => f.replaceAll('\\', '/') === '/repo/node_modules/.bin/vitest',
+        runCommand: async () => ({ code: 0, stdout: 'vitest/5.1.2 linux-x64 node-v24.2.0' }),
+      },
+    );
+    expect(vitest).toMatchObject({ name: 'tool:SDLC:vitest', ok: true, found: '5.1.2' });
   });
 });

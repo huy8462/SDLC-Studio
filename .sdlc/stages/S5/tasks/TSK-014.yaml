@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-014
 batch: P0
 description: Lưu vết thao tác, nhật ký vận hành, che bí mật. Mục 9 của DDD tổng quan; mục 5.14 của DDD-00; NFR-13, NFR-15.
@@ -21,7 +21,7 @@ steps:
   - packages/core/audit/audit.ts
   - packages/core/audit/audit.test.ts
   brCodes: []
-  verify: 'Test: commit của một thao tác chứa cả tệp thay đổi và dòng lưu vết'
+  verify: "Test: commit của một thao tác chứa cả tệp thay đổi và dòng lưu vết"
 - order: 2
   action: Viết bộ che bí mật theo tên khóa và theo mẫu khóa API của Anthropic; cấu hình pino ghi `logs/app.log` xoay vòng
   files:
@@ -29,7 +29,7 @@ steps:
   - packages/core/audit/logger.ts
   - packages/core/audit/redact.test.ts
   brCodes: []
-  verify: 'Test: đối tượng có `apiKey`, `authorization`, và chuỗi dạng khóa API đều thành `***`'
+  verify: "Test: đối tượng có `apiKey`, `authorization`, và chuỗi dạng khóa API đều thành `***`"
 - order: 3
   action: Viết `logModelCall` ghi `logs/model-calls.jsonl` và `listAudit(from, to, action)`
   files:
@@ -40,5 +40,6 @@ steps:
   verify: Test lọc theo khoảng thời gian trả đúng số dòng
 doneCriteria: Mỗi thao tác ghi của Pha 0 thêm một dòng vào `.sdlc/audit/<năm>-<tháng>.jsonl` trong chính commit của thao tác; không dòng nhật ký nào chứa giá trị bí mật. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-051
 batch: P1
 description: SCR-10 Kết quả CHK, SCR-11 Ký duyệt, SCR-12 Lịch sử hồ sơ ký, SCR-18 Báo cáo cổng
@@ -29,7 +29,7 @@ steps:
   brCodes: []
   verify: Test giao diện đạt
 - order: 2
-  action: 'SCR-11 Ký duyệt: điểm gắn cờ và chọn cách xử lý, chọn vai trò ký, ghi chú, duyệt hoặc trả lại kèm lý do; SCR-18 Báo cáo cổng'
+  action: "SCR-11 Ký duyệt: điểm gắn cờ và chọn cách xử lý, chọn vai trò ký, ghi chú, duyệt hoặc trả lại kèm lý do; SCR-18 Báo cáo cổng"
   files:
   - packages/web/src/screens/GateSign.tsx
   - packages/web/src/screens/GateReport.tsx
@@ -41,5 +41,6 @@ steps:
   verify: Nút duyệt tắt khi còn điểm gắn cờ chưa xử lý; trả lại đòi lý do 10 ký tự
 doneCriteria: Bốn màn hình cổng khớp prototype, đủ bốn trạng thái, 0 vi phạm axe mức nghiêm trọng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

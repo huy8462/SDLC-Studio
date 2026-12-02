@@ -1,0 +1,42 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-112
+batch: P3
+description: Khóa API không lộ cho lệnh con của tác tử (cờ bảo mật 1 của review cổng 3). Mục 5.7 của DDD-00 (biến môi trường được truyền); mối đe dọa 2 ở mục 10 của TSD
+layer: integration
+milestone: M3.1. Nền an toàn, tồn đọng Pha 2 và báo cáo chi phí
+cmp: CMP-07
+frCodes:
+- FR-AIC-01
+- FR-AIC-03
+defCodes: []
+designRefs: []
+dependsOn: []
+steps:
+- order: 1
+  action: 'Phép thử hai cách giấu khóa với Claude Code đang cài: (a) biến tẩy môi trường của lệnh con nếu phiên bản hỗ trợ; (b) `apiKeyHelper` trong tệp cấu hình tạm ngoài repo, quyền chỉ chủ sở hữu, xóa khi phiên kết thúc. Ghi kết quả từng cách'
+  files:
+  - tools/spikes/claude/apikey-env.mjs
+  - tools/spikes/claude/REPORT.md
+  brCodes: []
+  verify: Báo cáo ghi rõ cách nào làm `env` của lệnh con không còn khóa, trên Linux và trên Windows
+- order: 2
+  action: 'Sửa `sessionEnv` và cách khởi chạy phiên theo cách đạt: khóa không còn trong `env` của tiến trình `claude` khi cách (b) được chọn; dọn tệp tạm cả khi phiên lỗi hoặc bị dừng'
+  files:
+  - packages/core/claude/session.ts
+  - packages/core/claude/cli-flags.ts
+  - packages/core/claude/connection.ts
+  - packages/core/claude/guard.ts
+  brCodes:
+  - BR-COR-22
+  verify: 'Unit test: môi trường truyền cho `claude` không có `ANTHROPIC_API_KEY` khi kết nối là khóa API; tệp tạm bị xóa sau khi phiên kết thúc hoặc bị dừng'
+- order: 3
+  action: 'Test tích hợp với bộ nối giả: tác tử chạy lệnh in môi trường, kết quả không chứa khóa'
+  files:
+  - packages/core/claude/session.test.ts
+  - packages/core/claude/fake.ts
+  brCodes: []
+  verify: Test đạt trên Linux; trên Windows chạy trong buổi test cuối đợt
+doneCriteria: 'Phiên Claude Code chạy bằng khóa API thật hoặc khóa giả trong test: lệnh `env` (Linux) và `set` (Windows) do tác tử chạy không chứa khóa; `testConnection` với khóa API vẫn đạt; khóa không nằm trong tệp nào của repo hay thư mục làm việc sau khi phiên kết thúc. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: ready
+returnCount: 0

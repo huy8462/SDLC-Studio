@@ -80,6 +80,64 @@ export interface RequestInit {
   readonly signal?: AbortSignal;
   /** Thời gian chờ riêng của lời gọi (kiểm tra kết nối Claude cần tới 30 giây ở máy chủ). */
   readonly timeoutMs?: number;
+  /**
+   * Thao tác lâu chạy nền (TSK-114): gửi `Prefer: respond-async`; máy chủ trả 202 kèm `runId` thì
+   * đợi sự kiện `ended` trên luồng `events(runId)` rồi trả kết quả (hoặc ném lỗi) như lời gọi thường.
+   * Không giữ kết nối HTTP trong lúc chờ, nên không chạm thời gian chờ của trình duyệt và proxy.
+   */
+  readonly job?: {
+    readonly events: (runId: string) => string;
+    /** Sự kiện `step` của việc nền (ví dụ `12/154`). */
+    readonly onProgress?: (message: string) => void;
+  };
+}
+
+/** Kết quả mang trong sự kiện `ended` của việc nền (máy chủ: `jobs.ts`). */
+interface JobResult {
+  readonly status: number;
+  readonly body?: unknown;
+  readonly error?: unknown;
+}
+
+/** Đợi sự kiện `ended` của việc nền qua EventSource. */
+function waitJob(
+  url: string,
+  onProgress: ((message: string) => void) | undefined,
+  signal: AbortSignal | undefined,
+): Promise<JobResult> {
+  return new Promise((resolve, reject) => {
+    const Source = (globalThis as { EventSource?: typeof EventSource }).EventSource;
+    if (Source === undefined) {
+      reject(new ApiError(LOAD_ERROR, 0));
+      return;
+    }
+    const source = new Source(url, { withCredentials: true });
+    const stop = () => {
+      source.close();
+      reject(new DOMException('Aborted', 'AbortError'));
+    };
+    signal?.addEventListener('abort', stop, { once: true });
+    const data = (m: MessageEvent<string>): { message?: string } => {
+      try {
+        return JSON.parse(m.data) as { message?: string };
+      } catch {
+        return {};
+      }
+    };
+    source.addEventListener('step', ((m: MessageEvent<string>) => {
+      const message = data(m).message;
+      if (message !== undefined) onProgress?.(message);
+    }) as EventListener);
+    source.addEventListener('ended', ((m: MessageEvent<string>) => {
+      source.close();
+      signal?.removeEventListener('abort', stop);
+      try {
+        resolve(JSON.parse(data(m).message ?? '') as JobResult);
+      } catch {
+        reject(new ApiError(LOAD_ERROR, 0));
+      }
+    }) as EventListener);
+  });
 }
 
 function errorFrom(status: number, body: unknown): ApiError {
@@ -121,6 +179,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
           headers: {
             Accept: 'application/json',
             ...(init.body === undefined || form ? {} : { 'Content-Type': 'application/json' }),
+            ...(init.job ? { Prefer: 'respond-async' } : {}),
           },
           credentials: 'same-origin',
           ...(init.body === undefined
@@ -137,6 +196,14 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       }
       if (response.status === 204) return undefined as never;
       const body: unknown = await response.json().catch(() => undefined);
+      if (response.status === 202 && init.job) {
+        const runId = (body as { runId?: unknown } | undefined)?.runId;
+        if (typeof runId !== 'string') throw new ApiError(LOAD_ERROR, 202);
+        const done = await waitJob(init.job.events(runId), init.job.onProgress, init.signal);
+        if (done.status >= 200 && done.status < 300) return (done.body ?? undefined) as never;
+        if (done.status === 401) options.onUnauthorized?.();
+        throw errorFrom(done.status, done.error);
+      }
       if (response.ok) {
         if (body === undefined) throw new ApiError(LOAD_ERROR, response.status);
         return body as never;

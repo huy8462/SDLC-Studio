@@ -1,0 +1,45 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-115
+batch: P3
+description: 'Điểm mở 40 đến 43 của CR số 14: phản hồi và thuộc tính còn thiếu trong openapi.yaml, loại không mã, cấu hình bộ sinh. CR số 14 mục 5 (điểm 40 đến 43); CR số 13 điểm 40. Sửa câu chữ ở DDD tổng quan mục 6.4, mục 7 và SRS-03 SCR-40 (điểm 41) ghi vào CR gộp của đợt'
+layer: backend
+milestone: M3.1. Nền an toàn, tồn đọng Pha 2 và báo cáo chi phí
+cmp: CMP-23
+frCodes:
+- FR-S3-09
+- FR-S3-10
+defCodes: []
+designRefs:
+- ExampleResult
+- SignoffView
+- ScreenDesignView
+- ScreenshotView
+dependsOn: []
+steps:
+- order: 1
+  action: Thêm `BadRequest`, `NotFound` dùng chung và các phản hồi, tham số, thuộc tính còn thiếu (điểm 9, 10, 11 của CR số 14) vào nguồn sinh `_data`, sinh lại `openapi.yaml`, bỏ đường né tuần tự hóa của `listScreenDesigns`, `listScreenshots`
+  files:
+  - packages/stages/s3/src/generate.ts
+  - packages/server/src/contract.test.ts
+  - packages/stages/s4/src/routes.ts
+  brCodes: []
+  verify: '`sdlc gate 3` trên SDLC-Studio: CHK-S3-03 0 vi phạm; test hợp đồng đạt'
+- order: 2
+  action: 'Loại không mã (`THREAT`, `TECH`) trong sổ loại mã của lõi: chỉ thị `declares` nhận loại này, không cấp mã, không vào chỉ mục truy vết'
+  files:
+  - packages/core/docstore/code-kinds.ts
+  - packages/core/docstore/code-kinds.test.ts
+  - packages/stages/s3/src/tsd.ts
+  brCodes: []
+  verify: 'Test: TSD có chỉ thị `declares=THREAT` không báo lỗi'
+- order: 3
+  action: Bộ sinh đọc phần `info`, địa chỉ máy chủ, tên cookie, CMP của `Error` từ cấu hình dự án (`.sdlc/project/generator.yaml`), mặc định bằng giá trị hiện tại của SDLC Studio
+  files:
+  - packages/stages/s3/src/generate.ts
+  - packages/stages/s3/src/generate.test.ts
+  brCodes: []
+  verify: Sinh với cấu hình mặc định ra đúng byte như trước; cấu hình khác đổi phần `info`
+doneCriteria: '`openapi.yaml` sinh lại có phản hồi 400, 404 dùng chung và các thuộc tính của điểm 9, 10 CR số 14; test hợp đồng vẫn đạt và không còn thao tác gửi JSON tuần tự sẵn để né lược đồ; `THREAT`, `TECH` là loại không mã trong sổ loại mã của lõi; thông tin riêng của SDLC Studio trong bộ sinh đọc từ cấu hình dự án; CHK-S3-03 còn 0 vi phạm. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: ready
+returnCount: 0

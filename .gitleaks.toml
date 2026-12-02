@@ -11,3 +11,16 @@ description = "Dữ liệu mẫu của bộ đề đánh giá"
 paths = [
   '''^evals/.*/fixtures/''',
 ]
+
+[[allowlists]]
+description = "Dấu băm SHA-256 của bộ quy chuẩn đã duyệt, do sản phẩm ghi khi Trưởng thiết kế duyệt trên SCR-47 (không phải bí mật)"
+paths = [
+  '''^\.sdlc/stages/S4/tokens-approval\.yaml$''',
+]
+
+[[allowlists]]
+description = "Khóa giả trong test gọi hệ thống được kiểm thử"
+regexTarget = "match"
+regexes = [
+  '''k-1234567890''',
+]

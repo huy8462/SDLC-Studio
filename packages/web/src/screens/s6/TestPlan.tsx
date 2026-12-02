@@ -32,6 +32,7 @@ import { EmptyState, ErrorAlert, LoadingBlock } from '../../components/DataState
 import { Markdown } from '../../components/Markdown.js';
 import { Badge, type Tone } from '../../components/StatusBadge.js';
 import { anchorOf } from '../../lib/doc-source.js';
+import { businessRoles } from './exec-text.js';
 import { planContentOf, planViewOf, testLeadRoles, type PlanBlock } from './s6-text.js';
 
 const enc = encodeURIComponent;
@@ -95,12 +96,14 @@ export interface S6Roles {
   readonly canEdit: boolean | undefined;
   /** Là người ký giữ vai trò Trưởng nhóm kiểm thử của cổng 6. */
   readonly canApprove: boolean | undefined;
+  /** Là người ký giữ vai trò Người dùng nghiệp vụ của cổng 6 (ghi kết quả UAT, SCR-63). */
+  readonly canUat: boolean | undefined;
   /** Quyền và vai trò ký người dùng đang giữ, để hiện trong hộp báo quyền. */
   readonly held: readonly string[];
 }
 
 /**
- * Quyền của người dùng trên SCR-57, SCR-58 (mục 5.7 của DDD-06). Không đọc được danh sách người dùng
+ * Quyền của người dùng trên SCR-57 đến SCR-64 (mục 5.7 của DDD-06). Không đọc được danh sách người dùng
  * (không phải quản trị) thì không khóa nút nào, máy chủ vẫn kiểm lại (ERR-PRJ-05).
  */
 export function useS6Roles(projectId: string): S6Roles {
@@ -111,16 +114,21 @@ export function useS6Roles(projectId: string): S6Roles {
   const me = session.data?.user?.id;
   const mine = users.isSuccess ? users.data.roles.find((r) => r.userId === me) : undefined;
   if (!users.isSuccess || me === undefined)
-    return { canEdit: undefined, canApprove: undefined, held: [] };
+    return { canEdit: undefined, canApprove: undefined, canUat: undefined, held: [] };
   const permissions = mine?.permissions ?? [];
   const signRoles = mine?.signRoles ?? [];
   const leads = testLeadRoles(project.data?.gates ?? []);
+  const business = businessRoles(project.data?.gates ?? []);
   return {
     canEdit: permissions.includes('author'),
     canApprove:
       project.data === undefined
         ? undefined
         : permissions.includes('signer') && signRoles.some((r) => leads.includes(r)),
+    canUat:
+      project.data === undefined
+        ? undefined
+        : permissions.includes('signer') && signRoles.some((r) => business.includes(r)),
     held: [...permissions.map((p) => t(`permission.${p}`)), ...signRoles],
   };
 }

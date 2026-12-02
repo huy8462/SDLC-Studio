@@ -69,6 +69,11 @@ Tệp `test-case-<nhóm>.<ngôn ngữ>.md`, một tệp cho một nhóm chức n
 - **Ưu tiên**: `Bắt buộc` (TC của FR ưu tiên Bắt buộc, TC biên và ngoại lệ của BR), `Nên có`,
   `Có thể có`.
 - Ô bảng không chứa dấu `|`; xuống dòng trong ô viết thành "1. ... 2. ...".
+- Mã thuộc dữ liệu mẫu của bước test (dự án giả, ví dụ `FR-MAU-01`, `BRQ-01`, `CR-01`, chuỗi
+  `Open item 1` của tài liệu mẫu) viết trong dấu `` ` ``: mã ngoài dấu này là tham chiếu tới mã thật
+  của dự án và phải tồn tại (CHK-COR-03, CHK-COR-07). Cột "Yêu cầu nguồn" chỉ ghi mã thật.
+- Mọi tệp TEST có mục `## Bảng ghi nhận thay đổi` với chỉ thị `<!-- sdlc:changelog -->` và một dòng cho
+  phiên bản 0.1 (CHK-COR-08), đặt sau bảng thuộc tính, trước bảng TC đầu tiên hoặc ở cuối tệp.
 
 ## 4. TC từ BR (FR-S6-02, BR-S6-21)
 

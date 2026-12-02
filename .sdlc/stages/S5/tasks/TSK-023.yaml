@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-023
 batch: P0
-description: 'SCR-07 Xem tài liệu: mục lục, mục, mã, sơ đồ. Prototype SCR-07; mục 5.16 của DDD-00 (mermaid với `securityLevel: ''strict''`); NFR-09.'
+description: "SCR-07 Xem tài liệu: mục lục, mục, mã, sơ đồ. Prototype SCR-07; mục 5.16 của DDD-00 (mermaid với `securityLevel: 'strict'`); NFR-09."
 layer: frontend
 milestone: M0.4. Tài liệu trên web và kết nối Claude
 cmp: CMP-16
@@ -15,7 +15,7 @@ dependsOn:
 - TSK-022
 steps:
 - order: 1
-  action: 'Làm danh sách tài liệu theo giai đoạn mở từ SCR-04 và khung SCR-07: mục lục bên trái, nội dung theo mục, mã định danh của từng mục'
+  action: "Làm danh sách tài liệu theo giai đoạn mở từ SCR-04 và khung SCR-07: mục lục bên trái, nội dung theo mục, mã định danh của từng mục"
   files:
   - packages/web/src/screens/DocumentList.tsx
   - packages/web/src/screens/DocumentView.tsx
@@ -23,13 +23,13 @@ steps:
   brCodes: []
   verify: Bấm một mục trong mục lục cuộn tới đúng mục; địa chỉ trang có mỏ neo của mục
 - order: 2
-  action: 'Hiển thị Markdown bằng cùng bộ unified, remark với lõi: bảng, khối mã, sơ đồ mermaid vẽ phía trình duyệt'
+  action: "Hiển thị Markdown bằng cùng bộ unified, remark với lõi: bảng, khối mã, sơ đồ mermaid vẽ phía trình duyệt"
   files:
   - packages/web/src/components/Markdown.tsx
   - packages/web/src/components/Mermaid.tsx
   - packages/web/src/components/Markdown.test.tsx
   brCodes: []
-  verify: 'Test: khối mermaid có thẻ script không chạy mã; bảng 6 cột hiển thị đủ cột ở 390 × 844 bằng cuộn ngang'
+  verify: "Test: khối mermaid có thẻ script không chạy mã; bảng 6 cột hiển thị đủ cột ở 390 × 844 bằng cuộn ngang"
 - order: 3
   action: Đo thời gian mở SRS-00 và DDD-00 trên máy chủ sản phẩm, ghi vào báo cáo hiệu năng của Pha 0
   files:
@@ -38,5 +38,6 @@ steps:
   verify: P95 của 20 lần mở mỗi tài liệu tối đa 2 giây, hoặc ghi rõ con số và việc cần tối ưu
 doneCriteria: Mở SRS-00 (khoảng 300 mục) trên web trong tối đa 2 giây ở máy chủ sản phẩm; bảng, sơ đồ, mã định danh hiển thị đúng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

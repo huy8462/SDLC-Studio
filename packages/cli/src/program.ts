@@ -8,6 +8,8 @@ import { registerEval } from './commands/eval.js';
 import { registerGate } from './commands/gate.js';
 import { registerDoctor } from './commands/doctor.js';
 import { registerMigrate } from './commands/migrate.js';
+import { registerPlan } from './commands/plan.js';
+import { registerReport } from './commands/report.js';
 import { registerServe } from './commands/serve.js';
 import { registerSetup } from './commands/setup.js';
 import { processIo, type CliIo } from './output.js';
@@ -47,6 +49,8 @@ export function createProgram(options: ProgramOptions = {}): Command {
   registerCheck(program, io, exit);
   registerGate(program, io, exit);
   registerMigrate(program, io, exit);
+  registerReport(program, io, exit);
+  registerPlan(program, io, exit);
   registerEval(program, io, exit, version);
   registerDoctor(program, io, exit, options.doctorDeps);
   registerServe(program, io, exit, version);

@@ -76,6 +76,8 @@ export interface FrontMatter {
   readonly translationOf?: string | null;
   readonly sourceHashes?: Readonly<Record<string, string>>;
   readonly template?: string;
+  /** Bản build mà tài liệu nói tới (biên bản nghiệm thu, template `acceptance@1`; mục 8 của DDD-06). */
+  readonly build?: string;
 }
 
 /** Một mã được khai báo trong tệp nguồn (mục 3.4 của DDD tổng quan). */

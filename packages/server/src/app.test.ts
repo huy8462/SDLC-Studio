@@ -100,6 +100,11 @@ describe('khung Fastify từ openapi.yaml (mục 5.15 của DDD-00)', () => {
     const spa = await server.call({ method: 'GET', url: '/p/SDLC-STUDIO' });
     expect(spa.statusCode).toBe(200);
     expect(spa.headers['content-type']).toContain('text/html');
+    // Mã UC có dấu chấm vẫn là đường dẫn của giao diện; tệp thiếu thì SYS-03.
+    const uat = await server.call({ method: 'GET', url: '/p/SDLC-STUDIO/stage/6/uat/UC-16.2' });
+    expect(uat.headers['content-type']).toContain('text/html');
+    const missing = await server.call({ method: 'GET', url: '/khong-co.js' });
+    expect(missing.statusCode).toBe(404);
   });
 
   it('mã HTTP theo mục 7 của DDD tổng quan', () => {

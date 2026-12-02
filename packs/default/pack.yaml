@@ -19,6 +19,22 @@ templates:
     type: SRS
     language: vi
     file: templates/SRS/srs-detail@1.vi.md
+  - id: test-plan@1
+    type: TEST
+    language: vi
+    file: templates/TEST/test-plan@1.vi.md
+  - id: test-cases@1
+    type: TEST
+    language: vi
+    file: templates/TEST/test-cases@1.vi.md
+  - id: uat@1
+    type: TEST
+    language: vi
+    file: templates/TEST/uat@1.vi.md
+  - id: acceptance@1
+    type: TEST
+    language: vi
+    file: templates/TEST/acceptance@1.vi.md
 # Định dạng xuất có khung (templates/<loại>/template.html.hbs, template.docx.json); TSK-059, TSK-060.
 formats: [html, docx]
 # Bảng mức rủi ro: trước Pha 4 chỉ có một mức với đủ 8 cổng (FR-PRJ-10, Open item 22).

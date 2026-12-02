@@ -84,7 +84,7 @@ describe('lược đồ dữ liệu giai đoạn 6 khớp openapi.yaml (TSK-105)
     );
   });
 
-  it('ExpectedEdit: bốn thuộc tính của hợp đồng đứng đầu, phần thêm không bắt buộc', () => {
+  it('ExpectedEdit: đủ thuộc tính của hợp đồng, ba thuộc tính sau không bắt buộc', () => {
     const theirs = schemas.components.schemas['ExpectedEdit'];
     const props = Object.keys(theirs?.properties ?? {});
     expect([...EXPECTED_EDIT_CONTRACT_FIELDS]).toEqual(props);

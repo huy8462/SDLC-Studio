@@ -3,6 +3,7 @@
  * một dự án đã đăng ký (sổ đăng ký ở `config.yaml`, cấu hình ở `.sdlc/project` của repo).
  */
 import type { AuditBuffer } from '../audit/index.js';
+import type { CrEvents } from '../change/events.js';
 import { openRepoCached, type CommitOptions, type Repo } from '../git/index.js';
 import {
   readInstallConfig,
@@ -29,6 +30,8 @@ export interface ProjectContext {
   readonly configOptions?: UpdateConfigOptions;
   /** Phiên bản của gói miền theo tên; `undefined` khi bản cài đặt không có gói đó. */
   readonly domainPackVersion?: (name: string) => string | undefined;
+  /** Bộ phát sự kiện của CMP-10 (`cr.approved`); không có thì không phát. */
+  readonly events?: CrEvents;
 }
 
 export function domainPackVersionOf(ctx: ProjectContext, name: string): string | undefined {

@@ -1,9 +1,9 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-102
 batch: P2
 description: Điểm cuối giai đoạn 4
 layer: api
-milestone: 'M2.3. Giai đoạn 4: quy chuẩn, luồng, prototype, ảnh chụp, khả năng truy cập'
+milestone: "M2.3. Giai đoạn 4: quy chuẩn, luồng, prototype, ảnh chụp, khả năng truy cập"
 cmp: CMP-24
 frCodes:
 - FR-S4-01
@@ -46,5 +46,6 @@ steps:
   verify: Test hợp đồng đạt
 doneCriteria: 12 điểm cuối giai đoạn 4 đạt test hợp đồng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 78a9e1a7352a73232274b3ef605e3ca375d83065

@@ -36,8 +36,11 @@ const V2_1: CliFlagTable = {
       // `--tools` giới hạn bộ công cụ có sẵn (phiên không thấy Bash, PowerShell); `--allowedTools`
       // cho phép dùng các công cụ đó không cần hỏi. Chỉ có `--allowedTools` thì phiên vẫn thử lệnh
       // shell và bị từ chối (test Windows cuối Pha 1).
-      const list = f.allowedTools.join(',');
-      args.push('--tools', list, '--allowedTools', list);
+      // Mục dạng `Bash(npm run build)` là quy tắc quyền: `--tools` nhận tên công cụ gốc (`Bash`),
+      // `--allowedTools` nhận nguyên quy tắc, nên lệnh shell ngoài danh sách bị Claude Code từ chối
+      // (TSK-113; phép thử `tools/spikes/claude/apikey-env.mjs --allowed`).
+      const tools = [...new Set(f.allowedTools.map(toolName))].join(',');
+      args.push('--tools', tools, '--allowedTools', f.allowedTools.join(','));
     }
     for (const dir of compactDirs(f.addDirs ?? [])) args.push('--add-dir', dir);
     if (f.permissionMode !== undefined) args.push('--permission-mode', f.permissionMode);
@@ -47,6 +50,12 @@ const V2_1: CliFlagTable = {
     return args;
   },
 };
+
+/** Tên công cụ gốc của một mục: `Bash(git status)` → `Bash`. */
+export function toolName(entry: string): string {
+  const at = entry.indexOf('(');
+  return at > 0 ? entry.slice(0, at) : entry;
+}
 
 /** Số `--add-dir` tối đa trên một dòng lệnh (giới hạn 8.191 ký tự của `cmd.exe`, test Windows Pha 2). */
 export const MAX_ADD_DIRS = 8;

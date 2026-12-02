@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-078
 batch: P1
-description: 'Giai đoạn 1: skill hỏi làm rõ, nghiên cứu thị trường, soạn BRD, business case'
+description: "Giai đoạn 1: skill hỏi làm rõ, nghiên cứu thị trường, soạn BRD, business case"
 layer: other
 milestone: M1.6. Giai đoạn 1 trên web
 cmp: CMP-21
@@ -30,5 +30,6 @@ steps:
   verify: Test quét chuỗi `claude-` và `api key` đạt; ghi lượng sử dụng lần chạy đầu
 doneCriteria: Ba skill giai đoạn 1 không chứa tên mô hình; chạy thử bằng thuê bao trên dự án mẫu cho ra BRD qua CHK. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

@@ -13,7 +13,9 @@ import type { DocumentFile } from '@sdlc-studio/core/docstore';
 import type { GateSnapshot } from '@sdlc-studio/core/gate';
 import { ok, type Result } from '@sdlc-studio/core/kernel';
 
+import type { TestRun } from './exec-model.js';
 import type { BrThreshold } from './model.js';
+import { tcOutcome } from './outcome.js';
 import {
   apiCases,
   brMinimum,
@@ -211,7 +213,7 @@ export interface TestCoverageRow {
   readonly missing: boolean;
   /** Dưới số TC tối thiểu. */
   readonly belowMinimum: boolean;
-  /** Kết quả lần chạy gần nhất trên bản build đang chọn (phần SIT, Pha 3). */
+  /** Kết quả lần chạy gần nhất (`withLastResults`): `pass`, `fail`, `not_run`. */
   readonly lastResult?: string;
   readonly lastRunAt?: string;
 }
@@ -245,6 +247,29 @@ export function coverageMatrix(input: CoverageInput): TestCoverageRow[] {
         belowMinimum: tcs.length < (minimum ?? 1),
       };
     });
+}
+
+/**
+ * Kết quả lần chạy gần nhất của từng dòng (SCR-59): đợt SIT mới nhất có TC của mã, trên bản build của
+ * đợt đó; có TC Không đạt hoặc không ổn định thì `fail`, mọi TC Đạt thì `pass`, còn lại `not_run`.
+ * Hàm thuần.
+ */
+export function withLastResults(
+  rows: readonly TestCoverageRow[],
+  runs: readonly TestRun[],
+): TestCoverageRow[] {
+  const latest = [...runs].sort((a, b) => b.seq - a.seq);
+  return rows.map((r) => {
+    const run = latest.find((x) => x.results.some((y) => r.tcs.includes(y.tc)));
+    if (run === undefined) return r;
+    const outcomes = r.tcs.map((tc) => tcOutcome(runs, tc, run.build));
+    const lastResult = outcomes.some((o) => o === 'fail' || o === 'flaky')
+      ? 'fail'
+      : outcomes.every((o) => o === 'pass')
+        ? 'pass'
+        : 'not_run';
+    return { ...r, lastResult, lastRunAt: run.endedAt ?? run.startedAt };
+  });
 }
 
 /** Ma trận độ phủ của ảnh chụp cổng 6 cho đợt `phase`. Bảng ngưỡng sai lược đồ thì ERR-TRC-01. */

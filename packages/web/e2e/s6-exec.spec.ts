@@ -1,0 +1,155 @@
+/**
+ * Luồng SIT, UAT của Pha 3 (TSK-140; UC-16.3 đến UC-16.5; FR-S6-08 đến FR-S6-14, FR-S6-17) trên dự
+ * án mẫu: cổng 5 đặt không bắt buộc để phần thực hiện của giai đoạn 6 mở; môi trường SIT là chính máy
+ * chủ `sdlc serve` của luồng. Chạy một đợt SIT trên SCR-60 (một TC thủ công), nhập kết quả Không đạt
+ * trên SCR-61, ghi DEF trên SCR-62 rồi chuyển Không phải lỗi, ghi UAT một UC trên SCR-63, lập biên
+ * bản nghiệm thu trên SCR-64. Mỗi màn hình được kiểm axe ở trạng thái có dữ liệu; không có vi phạm
+ * CSP.
+ */
+import {
+  api,
+  axeSerious,
+  commitFiles,
+  ensureProject,
+  expect,
+  optionalGatesBefore,
+  test,
+} from './fixtures.js';
+
+test.use({ studioName: 's6-exec' });
+
+const front = (id: string, title: string) => `---
+sdlc: 1
+id: ${id}
+type: TEST
+stage: 6
+title: ${title}
+language: vi
+version: "0.1"
+---
+# ${title}
+
+## Bảng ghi nhận thay đổi
+
+<!-- sdlc:changelog -->
+| Phiên bản cũ | Ngày thay đổi | Vị trí thay đổi | Mô tả thay đổi | Lý do thay đổi | Phiên bản mới |
+|---|---|---|---|---|---|
+| (chưa có) | 02/12/2026 | Toàn bộ | Lập | Khởi tạo | 0.1 |
+`;
+
+const TESTS = `${front('TEST-E2E', 'Test case kiểm thử giao diện')}
+## 1. Test case
+
+<!-- sdlc:table declares=TC -->
+| Mã | Yêu cầu nguồn | Điều kiện trước | Dữ liệu | Các bước | Kết quả mong đợi | Loại | Cách chạy | Ưu tiên |
+|---|---|---|---|---|---|---|---|---|
+| TC-COR-001 | FR-COR-01 | Đã có dự án | Mã mẫu | 1. Mở danh sách. 2. Tạo mục | 1. Thấy danh sách. 2. Mục mới có trong danh sách | Thuận | Thủ công | Nên có |
+`;
+
+const UAT = `${front('TEST-UAT', 'Kịch bản UAT')}
+## 1. UC-01 Tạo mục
+
+| STT | Mô tả | Kết quả mong đợi | FR |
+|---|---|---|---|
+| 1 | Người dùng mở danh sách mục | Thấy danh sách | FR-COR-01 |
+`;
+
+const environments = (address: string) => `environments:
+  - name: sit-local
+    kind: sit
+    address: ${address}
+    isProduction: false
+    usesSampleData: true
+`;
+
+test('UC-16.3 đến UC-16.5: đợt SIT, DEF, UAT, biên bản nghiệm thu', async ({
+  page,
+  studio,
+  csp,
+}) => {
+  test.setTimeout(300_000);
+  const dir = studio.repo('sample');
+  await page.goto(`${studio.origin}/projects`);
+  await ensureProject(page, studio, 'SIT', dir);
+  // Cổng 1 đến 5 không bắt buộc (dự án mẫu chưa có giai đoạn 5) để phần thực hiện của giai đoạn 6 mở.
+  commitFiles(
+    dir,
+    {
+      ...optionalGatesBefore(dir, 6),
+      '.sdlc/project/environments.yaml': environments(studio.origin),
+      'docs/TEST/test-case-e2e.vi.md': TESTS,
+      'docs/TEST/kich-ban-uat.vi.md': UAT,
+    },
+    'TSK-140: dữ liệu mẫu cho SIT, UAT',
+  );
+  const base = `${studio.origin}/p/SIT/stage/6`;
+
+  // SCR-60: chạy một đợt SIT trên bản build 1.0.0-rc.1.
+  await page.goto(`${base}/runs`);
+  const runs = page.locator('main[data-scr="SCR-60"]');
+  await expect(runs).toHaveAttribute('data-state', 'empty');
+  await runs.getByLabel('Bản build').fill('1.0.0-rc.1');
+  await runs.getByLabel('Môi trường').fill('sit-local');
+  await runs.getByRole('button', { name: 'Bắt đầu đợt chạy' }).click();
+  await expect(page).toHaveURL(/\/stage\/6\/runs\/1$/, { timeout: 60_000 });
+  await expect(runs).toHaveAttribute('data-state', 'default');
+  const row = runs.locator('tr[data-tc="TC-COR-001"]');
+  await expect(row).toContainText('Chờ nhập');
+  expect(await axeSerious(page, 'SCR-60')).toEqual([]);
+
+  // SCR-61: bước 2 Không đạt, kèm nhận xét.
+  await row.getByRole('link', { name: 'Nhập kết quả' }).click();
+  const manual = page.locator('main[data-scr="SCR-61"]');
+  await expect(manual).toHaveAttribute('data-state', 'default');
+  const step1 = manual.locator('[data-step="1"]');
+  const step2 = manual.locator('[data-step="2"]');
+  await step1.getByLabel('Đạt', { exact: true }).check();
+  await step2.getByLabel('Không đạt').check();
+  await step2.getByLabel('Nhận xét').fill('Mục mới không hiện trong danh sách');
+  expect(await axeSerious(page, 'SCR-61')).toEqual([]);
+  await manual.getByRole('button', { name: 'Lưu kết quả' }).click();
+  await expect(manual).toContainText('Kết quả TC: Không đạt');
+
+  // SCR-62: Ghi DEF điền sẵn từ bước không đạt, rồi chuyển Không phải lỗi.
+  await manual.getByRole('link', { name: 'Ghi DEF từ bước không đạt' }).click();
+  const defects = page.locator('main[data-scr="SCR-62"]');
+  await expect(defects.getByLabel('Mã yêu cầu').first()).toHaveValue('FR-COR-01');
+  await defects.getByLabel('Mức nghiêm trọng').selectOption('low');
+  await defects.getByRole('button', { name: 'Lưu DEF' }).click();
+  await expect(page).toHaveURL(/\/stage\/6\/defects\/DEF-001$/, { timeout: 30_000 });
+  const detail = defects.getByTestId('defect-detail');
+  await expect(detail).toContainText('Mới');
+  expect(await axeSerious(page, 'SCR-62')).toEqual([]);
+  await detail.getByLabel('Chuyển sang').selectOption('not_a_defect');
+  await detail.getByLabel('Lý do').fill('Danh sách cần tải lại, đúng thiết kế hiện tại');
+  await detail.getByRole('button', { name: 'Áp dụng' }).click();
+  await expect(defects.locator('tr[data-def="DEF-001"]')).toContainText('Không phải lỗi');
+
+  // SCR-63: UAT UC-01 trên bản build.
+  await page.goto(`${base}/uat/UC-01?build=1.0.0-rc.1`);
+  const uat = page.locator('main[data-scr="SCR-63"]');
+  await expect(uat).toHaveAttribute('data-state', 'default');
+  await uat.getByRole('button', { name: 'Bắt đầu phiên UAT' }).click();
+  const session = uat.getByTestId('uat-session');
+  await session.locator('[data-step="1"]').getByLabel('Đạt', { exact: true }).check();
+  expect(await axeSerious(page, 'SCR-63')).toEqual([]);
+  await session.getByRole('button', { name: 'Lưu kết quả' }).click();
+  await expect(uat.locator('tr[data-uc="UC-01"]')).toContainText('Đạt');
+
+  // SCR-64: lập biên bản nghiệm thu cho bản build.
+  await uat.getByRole('link', { name: 'Lập biên bản nghiệm thu' }).click();
+  const acc = page.locator('main[data-scr="SCR-64"]');
+  await expect(acc).toHaveAttribute('data-state', 'empty');
+  await acc.getByRole('button', { name: 'Lập biên bản' }).click();
+  await expect(acc).toHaveAttribute('data-state', 'default', { timeout: 30_000 });
+  await expect(acc).toContainText('UC-01');
+  await expect(acc).toContainText('bản build 1.0.0-rc.1');
+  expect(await axeSerious(page, 'SCR-64')).toEqual([]);
+
+  // Ma trận độ phủ có kết quả lần chạy gần nhất.
+  const cov = (await api(page, studio, 'GET', '/projects/SIT/s6/coverage')) as {
+    rows: { code: string; lastResult?: string }[];
+  };
+  expect(cov.rows.find((r) => r.code === 'FR-COR-01')?.lastResult).toBe('fail');
+  expect(csp).toEqual([]);
+});

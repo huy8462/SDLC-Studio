@@ -18,6 +18,7 @@ import { s1Pack, type StagePack } from '@sdlc-studio/stage-s1';
 import { s2Pack } from '@sdlc-studio/stage-s2';
 import { s3Pack } from '@sdlc-studio/stage-s3';
 import { s4Pack } from '@sdlc-studio/stage-s4';
+import { s5Pack } from '@sdlc-studio/stage-s5';
 import { s6Pack } from '@sdlc-studio/stage-s6';
 
 import { CODE_LOADERS } from './routes/projects.js';
@@ -28,6 +29,7 @@ export const STAGE_PACKS: readonly StagePack[] = [
   s2Pack(),
   s3Pack(),
   s4Pack({ clock: systemClock }),
+  s5Pack(),
   s6Pack(),
 ];
 

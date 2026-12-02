@@ -1,0 +1,39 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-125
+batch: P3
+description: 'SCR-53: kế hoạch triển khai chi tiết và bảng TSK'
+layer: frontend
+milestone: M3.2. Bộ chạy công cụ và kế hoạch triển khai trên sản phẩm
+cmp: CMP-25
+frCodes:
+- FR-S5-02
+- FR-S5-23
+defCodes: []
+designRefs:
+- SCR-53
+dependsOn:
+- TSK-124
+steps:
+- order: 1
+  action: Phần tổng quan, mốc, bảng TSK (lọc theo trạng thái, lớp, mốc), bảng phủ và cảnh báo cỡ
+  files:
+  - packages/web/src/screens/s5/WorkPlan.tsx
+  - packages/web/src/screens/s5/s5.css
+  - packages/web/src/api/s5.ts
+  - packages/web/src/routes.tsx
+  brCodes: []
+  verify: Test giao diện với kế hoạch mẫu; axe 0 vi phạm
+- order: 2
+  action: Sửa, gộp, tách, sắp lại TSK; bản sửa đổi (mở kèm lý do, hủy, duyệt); tiến độ theo lớp và mốc
+  files:
+  - packages/web/src/screens/s5/TaskEditor.tsx
+  - packages/web/src/screens/s5/PlanRevision.tsx
+  - packages/web/src/screens/s5/s5.test.tsx
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  brCodes: []
+  verify: 'Test: gộp 2 TSK thì TSK bị gộp hiện Không áp dụng'
+doneCriteria: 'SCR-53 theo prototype: phần tổng quan, mốc, bảng TSK theo thứ tự tô-pô, sửa, gộp, tách khi Chưa duyệt, bảng phủ, tiến độ theo lớp và mốc, mở và duyệt bản sửa đổi; mở được kế hoạch P0 đến P3 của SDLC-Studio. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: ready
+returnCount: 0

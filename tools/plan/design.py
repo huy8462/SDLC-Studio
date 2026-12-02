@@ -32,28 +32,23 @@ def load_cmps():
     return cmps
 
 def load_endpoints():
-    eps, ddd, group = [], None, None
-    for line in rd('tools/tsd-ddd/spec/endpoints.txt').splitlines():
-        if line.startswith('#!') or not line.strip(): continue
-        if line.startswith('== '): ddd = line[3:].strip(); continue
-        if line.startswith('## '): group = line[3:].strip(); continue
-        p = [x.strip() for x in line.split(' | ')]
-        method, path = p[0].split(' ', 1)
-        eps.append(dict(method=method, path=path, op=p[1], desc=p[2], scr=expand(p[3]), fr=expand(p[4]),
-                        cmp=p[5], inp=p[6], out=p[7], err=expand(p[8]) if len(p) > 8 else [], ddd=ddd, group=group))
+    """Điểm cuối từ docs/DDD/_data/endpoints.yaml (nguồn hiện hành của openapi.yaml; TSK-121)."""
+    import yaml
+    eps = []
+    for e in yaml.safe_load(rd('docs/DDD/_data/endpoints.yaml'))['endpoints']:
+        eps.append(dict(method=e['method'], path=e['path'], op=e['operation'], desc=e.get('summary', ''),
+                        scr=expand(str(e.get('scr', '') or '')), fr=expand(str(e.get('fr', '') or '')),
+                        cmp=e.get('cmp', ''), inp=str(e.get('input', '') or ''), out=str(e.get('output', '') or ''),
+                        err=expand(str(e.get('errors', '') or '')), ddd=e.get('doc'), group=e.get('group')))
     return eps
 
 def load_entities():
-    ents, ddd, cur = {}, None, None
-    for line in rd('tools/tsd-ddd/spec/entities.txt').splitlines():
-        if line.startswith('#!') or not line.strip(): continue
-        if line.startswith('== '): ddd = line[3:].strip(); continue
-        if line.startswith('## '):
-            p = [x.strip() for x in line[3:].split(' | ')]
-            cur = dict(name=p[0], vi=p[1], store=p[2], cmp=p[3], ddd=ddd, fields=[])
-            ents[p[0]] = cur; continue
-        p = [x.strip() for x in line.split(' | ')]
-        if cur and len(p) >= 2: cur['fields'].append((p[0], p[1]))
+    """Thực thể từ docs/DDD/_data/entities.yaml (TSK-121)."""
+    import yaml
+    ents = {}
+    for e in yaml.safe_load(rd('docs/DDD/_data/entities.yaml'))['entities']:
+        ents[e['name']] = dict(name=e['name'], vi=e.get('title', ''), store=e.get('store', ''), cmp=e.get('cmp', ''),
+                               ddd=e.get('doc'), fields=[(f['name'], str(f.get('type', ''))) for f in e.get('fields', [])])
     return ents
 
 def fr_list(text):

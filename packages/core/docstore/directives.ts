@@ -4,6 +4,7 @@
  * Bốn chỉ thị: `sdlc:table declares=<LOẠI>`, `sdlc:item code=<MÃ> [status=na reason="..."]`,
  * `sdlc:diagram type=<loại> ref=<mã hoặc tên>`, `sdlc:changelog`.
  */
+import { isUncodedKind } from './code-kinds.js';
 import { DIAGRAM_TYPES, type DiagramType } from './model.js';
 
 export type Directive =
@@ -59,7 +60,8 @@ export function parseDirective(html: string): DirectiveParse {
     case 'table': {
       const declares = need('declares');
       if (!declares) return fail('sdlc:table thiếu tham số declares');
-      if (!/^[A-Z]{2,5}$/.test(declares)) return fail(`sdlc:table có loại mã sai: ${declares}`);
+      if (!/^[A-Z]{2,5}$/.test(declares) && !isUncodedKind(declares))
+        return fail(`sdlc:table có loại mã sai: ${declares}`);
       return { ok: true, directive: { name, declares } };
     }
     case 'item': {

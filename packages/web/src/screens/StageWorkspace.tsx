@@ -7,6 +7,7 @@
  * của CMP-04); nút nộp bị khóa.
  */
 import { Button, Table } from '@mantine/core';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 
@@ -68,6 +69,12 @@ export function groupDocs(docs: readonly DocumentMeta[]): DocRow[] {
   }
   return [...rows.values()];
 }
+
+/**
+ * Giai đoạn không có loại tài liệu nào: cổng nộp không kèm tài liệu (cổng 5, nội dung là mã nguồn;
+ * TSK-141).
+ */
+export const NO_DOC_STAGES: readonly number[] = [5];
 
 /** Tài liệu được nộp: mọi tài liệu của giai đoạn trừ tài liệu đã ngừng dùng. */
 export function submittable(ws: Workspace): string[] {
@@ -308,11 +315,15 @@ export function StageWorkspace() {
   const stage = Number(n);
   const session = useSession();
   const ws = useStageWorkspace(projectId, stage);
-  const submit = useSubmitToGate(projectId, stage);
+  const [progress, setProgress] = useState<string | undefined>();
+  const submit = useSubmitToGate(projectId, stage, setProgress);
   const base = `/p/${encodeURIComponent(projectId)}`;
   const data = ws.data;
   const docIds = data ? submittable(data) : [];
-  const canSubmit = data !== undefined && data.gate.status !== 'not_open' && docIds.length > 0;
+  const canSubmit =
+    data !== undefined &&
+    data.gate.status !== 'not_open' &&
+    (docIds.length > 0 || NO_DOC_STAGES.includes(stage));
   const onSubmit = () =>
     submit.mutate(
       { documents: docIds },
@@ -337,6 +348,11 @@ export function StageWorkspace() {
             </Button>
           }
         />
+        {submit.isPending && (progress === 'checks' || progress === 'review') ? (
+          <p className="dim" role="status" data-testid="job-progress">
+            {t(`workspace.progress.${progress}`)}
+          </p>
+        ) : null}
         {submit.isError ? <ErrorAlert error={submit.error} /> : null}
         <DataState query={ws}>{(w) => <WorkspaceBody ws={w} base={base} />}</DataState>
       </Screen>

@@ -62,16 +62,54 @@ import {
   reviseScreen,
 } from '@sdlc-studio/stage-s4';
 import {
+  acceptTask,
+  approveWorkPlan,
+  assignTask,
+  cancelPlanRevision,
+  checkDesignDrift,
+  CODE_AGENT,
+  confirmTaskReview,
+  editContextPack,
+  getCodeTrace,
+  getTask,
+  getToolConfig,
+  getWorkPlan,
+  listTasks,
+  listWorkPlans,
+  openPlanRevision,
+  putToolConfig,
+  returnTask,
+  runTaskChecks,
+  saveTasks,
+  saveWorkPlan,
+  TASK_REVIEW_AGENT,
+  testToolConfig,
+} from '@sdlc-studio/stage-s5';
+import {
   approveTcSet,
+  changeDefectStatus,
+  composeAcceptanceReport,
+  createDefect,
   editExpectedValue,
   getCoverageMatrix,
   getTcApproval,
+  getTestRun,
+  listDefects,
+  listTestRuns,
+  listUatResults,
+  saveManualResult,
+  saveUatResult,
+  startTestRun,
+  startUat,
+  type SitDeps,
 } from '@sdlc-studio/stage-s6';
 
 import { projectAndActor } from '../actor.js';
-import type { Outcome, RouteTable } from '../app.js';
+import { maybeJob } from '../jobs.js';
+import type { Call, Outcome, RouteTable } from '../app.js';
 import { gateEngine } from '../gate-engine.js';
 import { uploadedFile } from '../multipart.js';
+import { CODE_LOADERS } from './projects.js';
 import { agentDeps } from './runs.js';
 
 const reply = <T>(r: Result<T>, status = 200): Result<Outcome> =>
@@ -451,18 +489,421 @@ export const s6Routes: RouteTable = {
     if (!phase.ok) return phase;
     return reply(await getCoverageMatrix(call.ctx, p.value.opened, p.value.actor, phase.value));
   },
+
+  // Phần SIT, UAT (TSK-138; mục 5.3 đến 5.7 của DDD-06).
+  listTestRuns: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await listTestRuns(p.value.opened, p.value.actor));
+  },
+
+  startTestRun: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    const deps = await sitDeps(call);
+    // Một đợt gọi môi trường SIT cho từng TC: chạy nền khi trình duyệt yêu cầu (mục 5.3).
+    return maybeJob(
+      call,
+      { projectCode: opened.project.value.code, stage: 6, type: 's6.sit-run' },
+      async (progress, signal) =>
+        reply(await startTestRun(call.ctx, opened, actor, call.body, deps, progress, signal), 201),
+    );
+  },
+
+  getTestRun: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const seq = sitRunOf(call.params['sitRunId']);
+    if (!seq.ok) return seq;
+    return reply(await getTestRun(p.value.opened, p.value.actor, seq.value));
+  },
+
+  saveManualResult: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const seq = sitRunOf(call.params['sitRunId']);
+    if (!seq.ok) return seq;
+    return reply(
+      await saveManualResult(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        seq.value,
+        call.params['tc'] ?? '',
+        call.body['steps'],
+      ),
+    );
+  },
+
+  listDefects: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await listDefects(p.value.opened, p.value.actor, {
+        status: queryText(call.query['status']),
+        severity: queryText(call.query['severity']),
+      }),
+    );
+  },
+
+  createDefect: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await createDefect(call.ctx, p.value.opened, p.value.actor, call.body, {
+        loaders: CODE_LOADERS,
+      }),
+      201,
+    );
+  },
+
+  changeDefectStatus: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    const def = call.params['def'] ?? '';
+    const deps = await sitDeps(call);
+    // Sang Chờ kiểm thử lại thì chạy một đợt SIT (FR-S6-12): chạy nền khi trình duyệt yêu cầu.
+    return maybeJob(
+      call,
+      { projectCode: opened.project.value.code, stage: 6, type: `s6.defect:${def}` },
+      async (progress, signal) => {
+        const r = await changeDefectStatus(
+          call.ctx,
+          opened,
+          actor,
+          def,
+          call.body,
+          deps,
+          progress,
+          signal,
+        );
+        return r.ok ? ok({ status: 201, body: r.value.defect }) : r;
+      },
+    );
+  },
+
+  listUatResults: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await listUatResults(call.ctx, p.value.opened, p.value.actor, queryText(call.query['build'])),
+    );
+  },
+
+  startUat: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await startUat(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['uc'] ?? '',
+        call.body['build'],
+      ),
+      201,
+    );
+  },
+
+  saveUatResult: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await saveUatResult(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['uc'] ?? '',
+        call.body['build'],
+        call.body['steps'],
+      ),
+    );
+  },
+
+  composeAcceptanceReport: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await composeAcceptanceReport(call.ctx, p.value.opened, p.value.actor, call.body['build']),
+      201,
+    );
+  },
 };
+
+/** Số thứ tự đợt SIT từ tham số đường dẫn (`SIT-001` hoặc `1`); sai dạng thì SYS-02. */
+function sitRunOf(value: string | undefined): Result<number> {
+  const m = /^(?:SIT-)?0*([1-9][0-9]*)$/.exec(value ?? '');
+  return m?.[1] ? ok(Number(m[1])) : err('SYS-02', { field: 'sitRunId' });
+}
+
+/** Kho bí mật cho thông tin xác thực của môi trường SIT (API-10). */
+async function sitDeps(call: Pick<Call, 'deps'>): Promise<SitDeps> {
+  const secrets = call.deps.claude?.secretStore ?? (await call.deps.doctorDeps()).secretStore;
+  return { secrets };
+}
 
 /** Tham số truy vấn dạng chuỗi; vắng hoặc rỗng thì `undefined`. */
 const queryText = (v: unknown): string | undefined =>
   typeof v === 'string' && v !== '' ? v : undefined;
 
+/** Loại việc nền chạy kiểm tra của một TSK (mỗi TSK một việc). */
+const taskChecksJob = (tsk: string) => `s5.task-checks:${tsk}`;
+
 /**
- * Thân JSON tuần tự hóa sẵn: bộ tuần tự hóa theo lược đồ của Fastify bỏ thuộc tính ngoài lược đồ, còn
- * dòng của giai đoạn 4 mang thêm phần tính được (trạng thái thiết kế, địa chỉ ảnh, tên UC).
+ * Lần chạy đang làm trên TSK: tác tử `code`, tác tử review của TSK hoặc việc nền chạy kiểm tra
+ * (ERR-AIC-06 cho chạy kiểm tra và nhận TSK).
  */
-const replyJson = <T>(r: Result<T>, status = 200): Result<Outcome> =>
-  r.ok ? ok({ status, json: JSON.stringify(r.value) }) : r;
+const taskBusy =
+  (call: Pick<Call, 'deps'>, projectCode: string, jobs = true) =>
+  (tsk: string): string | undefined => {
+    const m = call.deps.agents.manager;
+    return (
+      m.activeTarget(projectCode, CODE_AGENT, tsk) ??
+      m.activeTarget(projectCode, TASK_REVIEW_AGENT, tsk) ??
+      (jobs ? m.activeJob(projectCode, taskChecksJob(tsk)) : undefined)
+    );
+  };
+
+/** Điểm cuối giai đoạn 5 (mục 6 của DDD-05). */
+export const s5Routes: RouteTable = {
+  getToolConfig: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await getToolConfig(p.value.opened, p.value.actor));
+  },
+
+  saveToolConfig: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await putToolConfig(call.ctx, p.value.opened, p.value.actor, call.body['tools']));
+  },
+
+  testToolConfig: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    // Build, unit test có thể chạy nhiều phút: chạy nền khi trình duyệt yêu cầu (TSK-120).
+    return maybeJob(
+      call,
+      { projectCode: opened.project.value.code, stage: 5, type: 's5.tool-try' },
+      async (_progress, signal) =>
+        reply(await testToolConfig(opened, actor, call.body['tool'], signal ? { signal } : {})),
+    );
+  },
+
+  // Kế hoạch triển khai (TSK-124; mục 5.1, 5.8 của DDD-05).
+  listWorkPlans: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await listWorkPlans(p.value.opened, p.value.actor));
+  },
+
+  getWorkPlan: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    const batch = call.params['planId'] ?? '';
+    // Mở SCR-53 thì đối chiếu thiết kế với commit cơ sở trước (mục 5.8 điểm 2).
+    const drift = await checkDesignDrift(call.ctx, opened, actor, batch);
+    if (!drift.ok) return drift;
+    return reply(await getWorkPlan(call.ctx, opened, actor, batch));
+  },
+
+  saveWorkPlan: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await saveWorkPlan(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['planId'] ?? '',
+        call.body,
+      ),
+    );
+  },
+
+  approveWorkPlan: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await approveWorkPlan(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['planId'] ?? '',
+        call.ctx.clock,
+      ),
+      201,
+    );
+  },
+
+  openPlanRevision: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await openPlanRevision(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['planId'] ?? '',
+        call.body['reason'],
+        call.ctx.clock,
+      ),
+      201,
+    );
+  },
+
+  cancelPlanRevision: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await cancelPlanRevision(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['planId'] ?? '',
+      ),
+    );
+  },
+
+  listTasks: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const batch = queryText(call.query['planId']);
+    const status = queryText(call.query['status']);
+    return reply(
+      await listTasks(p.value.opened, p.value.actor, {
+        ...(batch ? { batch } : {}),
+        ...(status ? { status } : {}),
+      }),
+    );
+  },
+
+  // TSK: giao, kiểm tra, nhận, trả lại, truy vết (TSK-131; mục 5.3 đến 5.6 của DDD-05).
+  getTask: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await getTask(p.value.opened, p.value.actor, call.params['tsk'] ?? ''));
+  },
+
+  editContextPack: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await editContextPack(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['tsk'] ?? '',
+        call.body,
+      ),
+    );
+  },
+
+  assignTask: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    const started = await assignTask(
+      call.ctx,
+      opened,
+      await agentDeps(call),
+      actor,
+      call.params['tsk'] ?? '',
+    );
+    return started.ok ? ok({ status: 201, body: started.value.run }) : started;
+  },
+
+  runTaskChecks: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    const tsk = call.params['tsk'] ?? '';
+    // Việc nền của chính lần gọi này không tính là bận; hai lần chạy cùng TSK do `maybeJob` chặn.
+    const busy = taskBusy(call, opened.project.value.code, false);
+    // Tám loại kiểm tra (kể cả `npm ci` lần đầu) mất nhiều phút: chạy nền khi trình duyệt yêu cầu.
+    return maybeJob(
+      call,
+      { projectCode: opened.project.value.code, stage: 5, type: taskChecksJob(tsk) },
+      async (_progress, signal) => {
+        const results = await runTaskChecks(call.ctx, opened, actor, tsk, {
+          busy,
+          ...(signal ? { signal } : {}),
+        });
+        return results.ok ? ok({ body: { results: results.value } }) : results;
+      },
+    );
+  },
+
+  acceptTask: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    return reply(
+      await acceptTask(call.ctx, opened, actor, call.params['tsk'] ?? '', {
+        busy: taskBusy(call, opened.project.value.code),
+      }),
+      201,
+    );
+  },
+
+  returnTask: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await returnTask(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['tsk'] ?? '',
+        call.body['reason'],
+      ),
+      201,
+    );
+  },
+
+  confirmTaskReview: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await confirmTaskReview(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['tsk'] ?? '',
+        call.ctx.clock,
+      ),
+      201,
+    );
+  },
+
+  getCodeTrace: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const raw: unknown = call.query['phase'];
+    const phase =
+      raw === undefined || raw === '' ? p.value.opened.project.value.currentPhase : Number(raw);
+    if (!Number.isInteger(phase) || phase < 0) return err('SYS-02', { phase: String(raw) });
+    return reply(await getCodeTrace(call.ctx, p.value.opened, p.value.actor, phase));
+  },
+
+  saveTasks: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await saveTasks(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        typeof call.body['planId'] === 'string' ? call.body['planId'] : '',
+        call.body['tasks'],
+      ),
+    );
+  },
+};
 
 /** Điểm cuối giai đoạn 4 (TSK-102; mục 6 của DDD-04). */
 export const s4Routes: RouteTable = {
@@ -481,13 +922,13 @@ export const s4Routes: RouteTable = {
   listScreenFlows: async (call) => {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
-    return replyJson(await getFlows(p.value.opened, p.value.actor));
+    return reply(await getFlows(p.value.opened, p.value.actor));
   },
 
   listScreenDesigns: async (call) => {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
-    return replyJson(await getScreenDesigns(call.ctx, p.value.opened, p.value.actor));
+    return reply(await getScreenDesigns(call.ctx, p.value.opened, p.value.actor));
   },
 
   reviseScreen: async (call) => {
@@ -506,15 +947,35 @@ export const s4Routes: RouteTable = {
   captureScreens: async (call) => {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
-    return reply(await capture(call.ctx, p.value.opened, p.value.actor, call.body['screens']), 201);
+    const { opened, actor } = p.value;
+    // Chụp mọi SCR mất vài phút: chạy nền khi trình duyệt yêu cầu (TSK-114).
+    return maybeJob(
+      call,
+      { projectCode: opened.project.value.code, stage: 4, type: 's4.capture' },
+      async (progress) => {
+        let last = 0;
+        const onProgress = (done: number, total: number): void => {
+          // Báo khoảng mỗi 5% để luồng sự kiện không quá dày.
+          if (done === total || done - last >= Math.max(1, Math.floor(total / 20))) {
+            last = done;
+            progress(`${done}/${total}`);
+          }
+        };
+        return reply(
+          await capture(call.ctx, opened, actor, call.body['screens'], { capture: { onProgress } }),
+          201,
+        );
+      },
+    );
   },
 
   listScreenshots: async (call) => {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
     // `capture=false` (SCR-49): không chụp lại, chỉ ảnh đã có (BR-S4-22).
-    const capture = queryText(call.query['capture']) !== 'false';
-    return replyJson(
+    const flag = call.query['capture'];
+    const capture = flag !== false && queryText(flag) !== 'false';
+    return reply(
       await getScreenshots(
         call.ctx,
         p.value.opened,

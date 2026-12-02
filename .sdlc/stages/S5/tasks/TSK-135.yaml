@@ -1,0 +1,42 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-135
+batch: P3
+description: 'Giai đoạn 6: chạy đợt SIT, nhập kết quả thủ công, TC không ổn định, tỷ lệ đạt. Mục 5.3, 5.4 của DDD-06'
+layer: backend
+milestone: M3.4. Đợt SIT, sổ lỗi, UAT và biên bản nghiệm thu
+cmp: CMP-26
+frCodes:
+- FR-S6-08
+- FR-S6-09
+- FR-S6-17
+- FR-S6-21
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-134
+- TSK-133
+steps:
+- order: 1
+  action: '`startTestRun` chạy nền qua `RunManager`, bằng chứng ở `evidence/SIT-nnn/<TC>/`; trình diễn giải `scripts/api/<TC>.yaml`; chạy `scripts/ui/<TC>.spec.ts` với `BASE_URL`'
+  files:
+  - packages/stages/s6/src/sit.ts
+  - packages/stages/s6/src/sit.test.ts
+  - packages/stages/s6/src/api-script.ts
+  - packages/core/browser/run.ts
+  brCodes:
+  - BR-S6-04
+  - BR-S6-24
+  verify: 'Test với máy chủ thử cục bộ: 1 TC API đạt, 1 TC API không đạt có bằng chứng'
+- order: 2
+  action: '`tcOutcome`, TC không ổn định, `truncate1` cho tỷ lệ đạt; `saveManualResult` (ERR-S6-06)'
+  files:
+  - packages/stages/s6/src/outcome.ts
+  - packages/stages/s6/src/outcome.test.ts
+  brCodes:
+  - BR-S6-23
+  - BR-S6-24
+  verify: 'Ví dụ: truncate1(188, 200) = 94,0; pass, fail, pass, pass, pass trên cùng build thì pass'
+doneCriteria: '`startTestRun` kiểm bản build, môi trường (ERR-S6-01), kết nối 30 giây (ERR-S6-07), chạy nền: TC API diễn giải `scripts/api`, TC giao diện chạy Playwright qua CMP-19, TC thủ công `not_run`; `tcOutcome`, cờ không ổn định, tỷ lệ đạt đúng ví dụ của SRS-06. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: ready
+returnCount: 0

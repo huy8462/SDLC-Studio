@@ -10,10 +10,10 @@ translationOf: DDD-04
 sourceHashes:
   "1": 39e2e469a1b070126331685132f15aabf46e0ab9066be3d567e5a070a783eff5
   "2": c3ae16219e6c6c5978db615a61b62640b49a06b399546747174933c260f666d4
-  "3": ed0b40305c55bcb66a2dfe44b2b78596b4a48219b9e333e04c356ca8b7f70540
+  "3": d9b62f2ece82f583f508745b253709d75ac2604ef1a0094b37ac1d835ccc8fe1
   "4": d5fae71e79a880da4ef88bec382121a62cf865c8c18b887a8c96a37031e75481
   "5": 2df034b3534ed4fa0a2c4f79b9927a4efc1b5d31b162857cd287d83c51de1325
-  "6": 31d5bda37ccd9821f9d5561b924727f2f9feda27535812669b11a7093b861529
+  "6": e7c54f050124a821cacfc74b8d3bb97dda947cb6841e103bc23d988b904da553
   "7": 9c0dd342f9c8d6a90651bdc9d0388545dc00d893d0ac0053b60a21d4f2e8de3b
   "8": 21c3ba6981265dde088a0e1f53f5051b4b828346b582bcc0a288084d1bfcbc3c
   "9": cc68063ce4fcfecf29eba66ee19774f51272dc2d4b1eaf4d697b263d7939c6c9
@@ -100,6 +100,8 @@ erDiagram
     DesignTokens
     ScreenDesign
     Screenshot
+    ScreenDesignView
+    ScreenshotView
     A11yViolation
 ```
 <!-- GEN:ER:END -->
@@ -135,6 +137,7 @@ Stored in: `docs/UIUX/flows.yaml`. Managing component: CMP-24.
 | Attribute | Type | Required | Constraint | Description |
 |---|---|---|---|---|
 | `uc` | code | M | UC exists | UC code |
+| `name` | string | O |  | UC name |
 | `nodes` | list:code | M | Each node is an existing SCR | Nodes |
 | `edges` | list:FlowEdge | M |  | Edges |
 
@@ -179,6 +182,46 @@ Stored in: `.sdlc/stages/S4/screenshots/index.yaml`; image files in the same fol
 | `highlight` | object | O | x, y, width, height in pixels | Highlighted area |
 | `takenAt` | datetime | M |  | Capture time |
 | `environment` | string | O |  | Environment |
+
+#### Screen design row (`ScreenDesignView`)
+
+Stored in: Not stored; computed on read from `screens.yaml`, the prototype and the SRS. Managing component: CMP-24. One row of `listScreenDesigns`, made of `ScreenDesign` plus the parts computed at SCR level (change request no. 14, item 11).
+
+| Attribute | Type | Required | Constraint | Description |
+|---|---|---|---|---|
+| `scr` | code | M |  | SCR code |
+| `state` | string | M |  | State |
+| `file` | path | M |  | Design file in the prototype |
+| `fields` | list:string | M |  | Set of displayed fields |
+| `noDataLoad` | boolean | M |  | "No data load" marker |
+| `noDataLoadReason` | string | O |  | Reason |
+| `designed` | boolean | M |  | The row exists in `screens.yaml` |
+| `fileExists` | boolean | M |  | The design file exists in the prototype |
+| `name` | string | O | Absent for an SCR outside the SRS | Screen name per the SRS |
+| `frCodes` | list:code | O |  | FRs of the screen per the SRS |
+| `srsDocId` | string | O |  | SRS document that specifies the screen |
+| `phase` | integer | O |  | Phase of the screen per the SRS |
+| `designStatus` | enum[not_designed, missing_states, complete, field_mismatch] | M |  | Design status of the SCR |
+| `requiredStates` | list:string | M | BR-S4-21; empty for an SCR outside the SRS | Required states |
+| `missingStates` | list:string | M |  | Required states still missing |
+| `missingFields` | list:string | M | BR-S4-03, for the default state | SRS fields not yet in the design |
+| `extraFields` | list:string | M |  | Fields in the design that the SRS does not have |
+
+#### Screenshot gallery row (`ScreenshotView`)
+
+Stored in: Not stored; computed on read from the screenshot index and the cache folder. Managing component: CMP-24. One row of `listScreenshots`, made of a stage 4 `Screenshot` plus its source, whether it is current, and the file address (change request no. 14, item 11).
+
+| Attribute | Type | Required | Constraint | Description |
+|---|---|---|---|---|
+| `scr` | code | M |  | SCR code |
+| `state` | string | O |  | State |
+| `viewport` | string | M |  | Viewport |
+| `commit` | commit | O |  | Prototype commit |
+| `file` | path | M |  | Image file |
+| `takenAt` | datetime | M |  | Time taken |
+| `source` | enum[repo, cache] | M |  | Screenshot in the repo (default state) or in the cache folder |
+| `current` | boolean | M | BR-S4-22 | The screenshot is still current |
+| `url` | string | O | Relative path under /api/v1; absent when the index has no file | Image file address |
 
 #### Accessibility violation (`A11yViolation`)
 
@@ -301,10 +344,10 @@ Parse each HTML file of the prototype and the inline CSS (library `postcss`): ev
 | `GET /projects/{projectId}/s4/tokens` | `getDesignTokens` | Design token set and approval status | SCR-47 | FR-S4-01 | CMP-24 |  | `{tokens:DesignTokens!, approval:TokensApproval}` |  |
 | `POST /projects/{projectId}/s4/tokens/approve` | `approveDesignTokens` | Approve the design token set | SCR-47 | FR-S4-12 | CMP-24 |  | `TokensApproval` | ERR-PRJ-05 |
 | `GET /projects/{projectId}/s4/flows` | `listScreenFlows` | Screen flows by UC | SCR-48 | FR-S4-02 | CMP-24 |  | `ScreenFlow[]` |  |
-| `GET /projects/{projectId}/s4/screens` | `listScreenDesigns` | SCRs, design states and field differences from the SRS | SCR-49 | FR-S4-03, FR-S4-04, FR-S4-06 | CMP-24 |  | `ScreenDesign[]` |  |
+| `GET /projects/{projectId}/s4/screens` | `listScreenDesigns` | SCRs, design states and field differences from the SRS | SCR-49 | FR-S4-03, FR-S4-04, FR-S4-06 | CMP-24 |  | `ScreenDesignView[]` |  |
 | `POST /projects/{projectId}/s4/screens/{scr}/revise` | `reviseScreen` | Ask the agent to revise one screen | SCR-50 | FR-S4-10 | CMP-24 | `{instruction:text!}` | `AgentRun` | ERR-S4-01, ERR-S4-05, ERR-AIC-01, ERR-AIC-06 |
-| `POST /projects/{projectId}/s4/capture` | `captureScreens` | Capture screenshots and run accessibility checks for all SCRs | SCR-51, SCR-52 | FR-S4-07, FR-S4-08 | CMP-24 | `{screens:list:string}` | `{screenshots:list:Screenshot!, violations:list:A11yViolation!}` | ERR-S4-04 |
-| `GET /projects/{projectId}/s4/screenshots` | `listScreenshots` | Screenshot gallery | SCR-51 | FR-S4-07 | CMP-24 | `{scr:string}` | `Screenshot[]` |  |
+| `POST /projects/{projectId}/s4/capture` | `captureScreens` | Capture screenshots and run accessibility checks for all SCRs | SCR-51, SCR-52 | FR-S4-07, FR-S4-08 | CMP-24 | `{screens:list:string}` | `{screenshots:list:Screenshot!, violations:list:A11yViolation!}` | ERR-S4-04, ERR-AIC-06 |
+| `GET /projects/{projectId}/s4/screenshots` | `listScreenshots` | Screenshot gallery | SCR-51 | FR-S4-07 | CMP-24 | `{scr:string, capture:boolean}` | `ScreenshotView[]` |  |
 | `GET /projects/{projectId}/s4/a11y` | `listA11yViolations` | Latest accessibility check results | SCR-52 | FR-S4-08 | CMP-24 |  | `A11yViolation[]` |  |
 | `GET /projects/{projectId}/s4/comments` | `listDesignComments` | Comments on the prototype | SCR-50 | FR-S4-09 | CMP-24 | `{scr:string, status:string}` | `DesignComment[]` |  |
 | `POST /projects/{projectId}/s4/comments` | `addDesignComment` | Write a comment on one screen | SCR-50 | FR-S4-09 | CMP-24 | `{scr:code!, content:text!}` | `DesignComment` | ERR-S4-02 |

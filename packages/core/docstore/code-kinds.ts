@@ -76,6 +76,18 @@ export const CODE_KINDS: readonly CodeKind[] = [
 
 const BY_PREFIX: ReadonlyMap<string, CodeKind> = new Map(CODE_KINDS.map((k) => [k.prefix, k]));
 
+/**
+ * Loại không mã (CR số 14 điểm 17; TSK-115): bảng `sdlc:table declares=<LOẠI>` của loại này là bảng
+ * có cấu trúc mà gói giai đoạn đọc theo tên cột (mối đe dọa, công nghệ của TSD). Cột đầu không phải
+ * mã: không khai báo mã, không cấp mã, không vào chỉ mục truy vết; tham chiếu mã trong ô vẫn được đọc.
+ */
+export const UNCODED_KINDS: readonly string[] = ['THREAT', 'TECH'];
+
+/** Loại `prefix` là loại không mã. */
+export function isUncodedKind(prefix: string): boolean {
+  return UNCODED_KINDS.includes(prefix);
+}
+
 /** Loại mã theo tiền tố; không có trong sổ thì `undefined`. */
 export function codeKind(prefix: string): CodeKind | undefined {
   return BY_PREFIX.get(prefix);

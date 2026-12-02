@@ -10,6 +10,8 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams, useSearchParams } from 'react-router';
 
+import { codeTraceLink } from './s5/task-text.js';
+
 import {
   exportFileUrl,
   useCreateExport,
@@ -149,6 +151,18 @@ function MatrixBody({ projectId, matrix, columns, status, q }: BodyProps) {
               >
                 <Table.Td>
                   <CodeLink projectId={projectId} code={r.code} />
+                  {/^FR-/.test(r.code) ? (
+                    <>
+                      {' '}
+                      <Link
+                        className="dim"
+                        to={codeTraceLink(projectId, r.code)}
+                        aria-label={t('matrix.toCodeOf', { code: r.code })}
+                      >
+                        {t('matrix.toCode')}
+                      </Link>
+                    </>
+                  ) : null}
                 </Table.Td>
                 {rest.map((c, i) => {
                   const cell = r.cells[i] ?? [];

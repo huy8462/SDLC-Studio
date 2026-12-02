@@ -1,0 +1,87 @@
+# Cấu hình công cụ kiểm tra của chính SDLC Studio (TSK-120). Áp dụng: mở SCR-56 của dự án SDLC-STUDIO
+# và lưu, hoặc chép thành .sdlc/project/tools.yaml của repo dự án rồi commit.
+tools:
+  - checkType: build
+    command:
+      - npm
+      - run
+      - build
+    cwd: .
+    timeoutSeconds: 1800
+    resultMode: exit_code
+  - checkType: unit_test
+    command:
+      - vitest
+      - run
+      - --reporter=junit
+      - --outputFile={report}
+    cwd: .
+    timeoutSeconds: 3600
+    resultMode: junit
+  - checkType: lint
+    command:
+      - npm
+      - run
+      - lint
+    cwd: .
+    timeoutSeconds: 1200
+    resultMode: exit_code
+  - checkType: api_contract
+    command:
+      - node
+      - tools/checks/api-contract.mjs
+      - '{report}'
+    cwd: .
+    timeoutSeconds: 600
+    resultMode: json_map
+    jsonPath: differences
+  - checkType: migration
+    command:
+      - node
+      - tools/checks/data-model.mjs
+      - '{report}'
+    cwd: .
+    timeoutSeconds: 600
+    resultMode: json_map
+    jsonPath: differences
+  - checkType: sast
+    command:
+      - semgrep
+      - scan
+      - --config
+      - p/default
+      - --sarif
+      - --output
+      - '{report}'
+    cwd: .
+    timeoutSeconds: 1800
+    resultMode: sarif
+    highLevel: error
+  - checkType: secrets
+    command:
+      - gitleaks
+      - detect
+      - --no-banner
+      - --report-format
+      - sarif
+      - --report-path
+      - '{report}'
+    cwd: .
+    timeoutSeconds: 900
+    resultMode: sarif
+    highLevel: note
+  - checkType: dependencies
+    command:
+      - osv-scanner
+      - scan
+      - source
+      - --recursive
+      - --format
+      - sarif
+      - --output
+      - '{report}'
+      - .
+    cwd: .
+    timeoutSeconds: 900
+    resultMode: sarif
+    highLevel: error

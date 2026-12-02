@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-022
 batch: P0
 description: Điểm cuối nhóm tài liệu và truy vết. Bảng điểm cuối mục 6 của DDD-00; sơ đồ tuần tự UC-2.1, UC-2.2, UC-2.4, UC-3.1. `saveSection` chạy kiểm tra truy vết sau khi lưu (FR-TRC-05).
@@ -32,7 +32,7 @@ dependsOn:
 - TSK-011
 steps:
 - order: 1
-  action: 'Nối `listDocuments`, `getDocument` (trả `DocumentView`: mục lục, mục, mã, sơ đồ, mã băm mục) tới kho tài liệu'
+  action: "Nối `listDocuments`, `getDocument` (trả `DocumentView`: mục lục, mục, mã, sơ đồ, mã băm mục) tới kho tài liệu"
   files:
   - packages/server/src/routes/documents.ts
   - packages/core/docstore/view.ts
@@ -45,7 +45,7 @@ steps:
   - packages/server/src/routes/documents-write.ts
   - packages/server/src/routes/documents-write.test.ts
   brCodes: []
-  verify: 'Test: lưu một mục có tham chiếu tới mã không tồn tại trả về 1 vi phạm loại đó; 409 ERR-DOC-02 khi `baseHash` lệch'
+  verify: "Test: lưu một mục có tham chiếu tới mã không tồn tại trả về 1 vi phạm loại đó; 409 ERR-DOC-02 khi `baseHash` lệch"
 - order: 3
   action: Nối `checkTrace`; viết test so từng byte với đầu ra của `sdlc check --format json`
   files:
@@ -55,5 +55,6 @@ steps:
   verify: Test so byte đạt trên dự án mẫu cài 3 lỗi
 doneCriteria: Phản hồi của `checkTrace` giống từng byte với `sdlc check --format json` trên cùng commit (tiêu chí chấp nhận 2). Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

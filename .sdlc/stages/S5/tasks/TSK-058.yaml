@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-058
 batch: P1
-description: 'Tự động hóa trình duyệt: vẽ sơ đồ thành hình, `sdlc setup browsers`'
+description: "Tự động hóa trình duyệt: vẽ sơ đồ thành hình, `sdlc setup browsers`"
 layer: integration
 milestone: M1.4. Xuất bản, song ngữ, gói miền
 cmp: CMP-19
@@ -12,14 +12,15 @@ designRefs: []
 dependsOn: []
 steps:
 - order: 1
-  action: 'CMP-19: mở Chromium của Playwright, nạp trang cục bộ có `mermaid`, vẽ SVG và PNG; lỗi cú pháp trả ERR-PUB-02 kèm vị trí; lệnh `sdlc setup browsers`'
+  action: "CMP-19: mở Chromium của Playwright, nạp trang cục bộ có `mermaid`, vẽ SVG và PNG; lỗi cú pháp trả ERR-PUB-02 kèm vị trí; lệnh `sdlc setup browsers`"
   files:
   - packages/core/browser/render.ts
   - packages/core/browser/render.test.ts
   - packages/cli/src/commands/setup.ts
   brCodes: []
   verify: Sơ đồ của DDD-00 vẽ thành PNG; máy không có Chromium thì báo hướng dẫn
-doneCriteria: '`sdlc setup browsers` cài Chromium của Playwright; vẽ một sơ đồ Mermaid thành SVG và PNG từ dòng lệnh. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+doneCriteria: "`sdlc setup browsers` cài Chromium của Playwright; vẽ một sơ đồ Mermaid thành SVG và PNG từ dòng lệnh. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

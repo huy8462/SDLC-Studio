@@ -1,0 +1,40 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-132
+batch: P3
+description: SCR-54 chi tiết TSK và SCR-55 truy vết FR tới mã nguồn
+layer: frontend
+milestone: M3.3. Giao TSK cho tác tử code, kiểm tra và nhận
+cmp: CMP-25
+frCodes:
+- FR-S5-11
+- FR-S5-12
+- FR-S5-13
+defCodes: []
+designRefs:
+- SCR-54
+- SCR-55
+dependsOn:
+- TSK-131
+steps:
+- order: 1
+  action: 'SCR-54: phần đầu, bước, gói ngữ cảnh, tiến độ qua SSE, khác biệt theo tệp, kiểm tra, review, các nút theo trạng thái và quyền; mở SCR-16 với mã của TSK'
+  files:
+  - packages/web/src/screens/s5/TaskDetail.tsx
+  - packages/web/src/screens/s5/s5b.test.tsx
+  - packages/web/src/api/s5.ts
+  brCodes: []
+  verify: Test giao diện; axe 0 vi phạm
+- order: 2
+  action: SCR-55 và liên kết từ SCR-11 (ma trận truy vết)
+  files:
+  - packages/web/src/screens/s5/CodeTrace.tsx
+  - packages/web/src/screens/TraceMatrix.tsx
+  - packages/web/src/routes.tsx
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  brCodes: []
+  verify: Test giao diện; mở từ FR-S5-01 hiện đúng TSK
+doneCriteria: SCR-54 hiện trạng thái, bước, gói ngữ cảnh (thêm, bớt mục), tiến độ tác tử, thay đổi theo tệp, kết quả 8 kiểm tra, review, nút giao, nhận, trả lại, xác nhận đã rà, mở CR điền sẵn mã; SCR-55 mở được từ một FR và từ ma trận truy vết. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

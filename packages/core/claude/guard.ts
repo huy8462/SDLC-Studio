@@ -25,6 +25,11 @@ export interface ClaudeCommand {
   readonly env: Readonly<Record<string, string>>;
   /** Chỉ dẫn của lần chạy, đưa qua đầu vào chuẩn. */
   readonly input: string;
+  /**
+   * Khóa API, đưa qua ống số 3 (`CLAUDE_CODE_API_KEY_FILE_DESCRIPTOR=3`), không qua biến môi
+   * trường, để lệnh con do tác tử chạy không đọc được (TSK-112, cờ bảo mật 1 của review cổng 3).
+   */
+  readonly secret?: string;
 }
 
 /** Kết cục tiến trình (không kể luồng). */
@@ -50,7 +55,7 @@ const STDERR_TAIL = 4_096;
 
 /** Bản thực hiện bằng execa. */
 const execaSpawn: SpawnClaude = (command) => {
-  const sub = execa(command.file, [...command.args], {
+  const common = {
     cwd: command.cwd,
     env: { ...command.env },
     extendEnv: false,
@@ -58,9 +63,14 @@ const execaSpawn: SpawnClaude = (command) => {
     reject: false,
     buffer: false,
     windowsHide: true,
-    stdout: 'pipe',
-    stderr: 'pipe',
-  });
+  } as const;
+  const sub =
+    command.secret === undefined
+      ? execa(command.file, [...command.args], { ...common, stdout: 'pipe', stderr: 'pipe' })
+      : execa(command.file, [...command.args], {
+          ...common,
+          stdio: ['pipe', 'pipe', 'pipe', new TextEncoder().encode(command.secret)],
+        });
   let stderr = '';
   sub.stderr?.setEncoding('utf8');
   sub.stderr?.on('data', (d: string) => {

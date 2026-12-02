@@ -28,14 +28,26 @@ const PLACE: Record<string, string> = {
   'brd@1': 'docs/BRD/brd-tong-quan.vi.md',
   'srs-overview@1': 'docs/SRS/srs-tong-quan.vi.md',
   'srs-detail@1': 'docs/SRS/srs-01-mau.vi.md',
+  'test-plan@1': 'docs/TEST/ke-hoach-kiem-thu.vi.md',
+  'test-cases@1': 'docs/TEST/test-case-mau.vi.md',
+  'uat@1': 'docs/TEST/kich-ban-uat.vi.md',
+  'acceptance@1': 'docs/TEST/bien-ban-nghiem-thu.vi.md',
 };
 
 const read = (t: PackTemplate): string => readFileSync(`${PACK}${t.file}`, 'utf8');
 
 describe('gói miền mặc định (TSK-030)', () => {
-  it('pack.yaml liệt kê BRD 14 mục và hai template SRS', () => {
+  it('pack.yaml liệt kê BRD 14 mục, hai template SRS và bốn template TEST', () => {
     expect(pack.name).toBe('default');
-    expect(pack.templates.map((t) => t.id)).toEqual(['brd@1', 'srs-overview@1', 'srs-detail@1']);
+    expect(pack.templates.map((t) => t.id)).toEqual([
+      'brd@1',
+      'srs-overview@1',
+      'srs-detail@1',
+      'test-plan@1',
+      'test-cases@1',
+      'uat@1',
+      'acceptance@1',
+    ]);
   });
 
   it.each(pack.templates)('parseDocument đọc được $id', (t) => {

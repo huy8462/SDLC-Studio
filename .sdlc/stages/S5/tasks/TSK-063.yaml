@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-063
 batch: P1
 description: SCR-09 Xuất bản
@@ -15,7 +15,7 @@ dependsOn:
 - TSK-062
 steps:
 - order: 1
-  action: 'SCR-09 Xuất bản: chọn loại, định dạng, ngôn ngữ; danh sách bản xuất và nút tải'
+  action: "SCR-09 Xuất bản: chọn loại, định dạng, ngôn ngữ; danh sách bản xuất và nút tải"
   files:
   - packages/web/src/screens/Export.tsx
   - packages/web/src/screens/Export.test.tsx
@@ -26,5 +26,6 @@ steps:
   verify: Test giao diện đạt
 doneCriteria: SCR-09 khớp prototype, đủ bốn trạng thái. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

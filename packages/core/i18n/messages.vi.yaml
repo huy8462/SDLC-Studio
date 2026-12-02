@@ -45,6 +45,7 @@ ERR-S4-02: Cần nhập nội dung nhận xét
 ERR-S4-03: Cần nhập lý do không sửa
 ERR-S4-04: Không mở được màn hình
 ERR-S4-05: Một số thay đổi ngoài phạm vi đã bị loại
+ERR-S5-05: Kiểm tra không chạy được
 ERR-TRC-01: Không đọc được tệp nguồn
 ERR-AIC-01: Chưa cấu hình kết nối Claude
 ERR-AIC-02: Không xác thực được với Claude

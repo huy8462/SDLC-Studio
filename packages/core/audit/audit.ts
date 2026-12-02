@@ -32,6 +32,7 @@ export const AUDIT_ACTIONS = [
   'project_config',
   'roles',
   'connection',
+  'task_review',
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
 

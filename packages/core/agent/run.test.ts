@@ -1,9 +1,12 @@
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { gitText } from '../git/index.js';
+import { ok } from '../kernel/index.js';
+import type { AgentDefinition } from './definition.js';
 import { runCost } from './cost.js';
 import type { RunEvent } from './model.js';
 import { RunManager } from './run.js';
@@ -128,6 +131,28 @@ describe('bộ điều phối tác tử (TSK-054)', () => {
     expect(existsSync(join(f.t.repo.root, 'docs/BRD/x.vi.md'))).toBe(false);
   });
 
+  it('tác tử tự commit lên nhánh chính qua .git dùng chung: lần chạy lỗi ERR-PRJ-05, nhánh trở về như cũ (TSK-113)', async () => {
+    const f = await fixture();
+    const before = await gitText(f.t.repo.root, ['rev-parse', 'main']);
+    const deps = f.deps((cwd) => {
+      // Tác tử có shell: commit trong cây phụ rồi đẩy nhánh chính tới commit đó.
+      const g = (...a: string[]) =>
+        execFileSync('git', ['-c', 'user.name=x', '-c', 'user.email=x@x', ...a], { cwd });
+      g('commit', '-q', '--allow-empty', '-m', 'giả hồ sơ ký');
+      g('update-ref', 'refs/heads/main', 'HEAD');
+      return { lines: [say('Xong.'), RESULT()] };
+    });
+    const started = await startRun(deps, f.project, actor, { stage: 1, agentType: 'compose' });
+    if (!started.ok) throw new Error(started.error.code);
+    const final = await started.value.done;
+    expect(final).toMatchObject({ outcome: 'error', errorCode: 'ERR-PRJ-05' });
+    const log = await gitText(f.t.repo.root, ['log', '--format=%s', 'main']);
+    expect(log.ok && log.value).not.toContain('giả hồ sơ ký');
+    const after = await gitText(f.t.repo.root, ['rev-parse', 'main~1']);
+    // Nhánh chính chỉ thêm commit agent.start, agent.end của lõi.
+    expect(before.ok && after.ok && after.value).not.toBe('');
+  });
+
   it('tác tử soạn thứ hai trên cùng giai đoạn trả ERR-AIC-06 (BR-COR-27); dừng giữa chừng không để tệp dở', async () => {
     const f = await fixture();
     const deps = f.deps((cwd) => {
@@ -204,5 +229,76 @@ describe('bộ điều phối tác tử (TSK-054)', () => {
     h.end('completed');
     expect(manager.isActive('R20261130-080000-aaaa')).toBe(false);
     expect(manager.subscribe('R20261130-080000-aaaa', 0, () => {})?.ended).toBe(true);
+  });
+});
+
+describe('tác tử tự commit trên nhánh riêng (TSK-127)', () => {
+  const OWN: AgentDefinition = {
+    agentType: 'code',
+    stages: [1],
+    compose: false,
+    skill: '# Skill code\n',
+    writeDirs: ['src'],
+    allowedTools: ['Read', 'Write', 'Bash(git commit:*)'],
+    inputs: () => Promise.resolve(ok([])),
+    ownBranch: (ctx) => `tsk/${ctx.target ?? ''}`,
+    finish: () =>
+      Promise.resolve(
+        ok([{ name: 'abc1234', status: 'rejected', files: [], rejectDetail: 'thiếu Refs' }]),
+      ),
+  };
+
+  it('commit của tác tử ở lại nhánh tsk/<mã> với tác giả là người giao; cây phụ được giữ và dùng lại', async () => {
+    const f = await fixture();
+    const mainBefore = await gitText(f.t.repo.root, ['rev-parse', 'main']);
+    const deps = f.deps(
+      (cwd, n, command) => {
+        writeIn(cwd, { [`src/a${n}.ts`]: `export const a = ${n};\n` });
+        execFileSync('git', ['add', '-A'], { cwd });
+        execFileSync('git', ['commit', '-q', '-m', `TSK-001: bước ${n}\n\nRefs: FR-AB-01`], {
+          cwd,
+          env: { ...process.env, ...command.env },
+        });
+        return { lines: [say('<<unit-done: bước>>'), RESULT()] };
+      },
+      { registry: [OWN] },
+    );
+    const first = await startRun(deps, f.project, actor, {
+      stage: 1,
+      agentType: 'code',
+      target: 'TSK-001',
+    });
+    if (!first.ok) throw new Error(first.error.code);
+    const again = await startRun(deps, f.project, actor, {
+      stage: 1,
+      agentType: 'code',
+      target: 'TSK-001',
+    });
+    expect(again).toMatchObject({ ok: false, error: { code: 'ERR-AIC-06' } });
+    const final = await first.value.done;
+    expect(final).toMatchObject({
+      outcome: 'completed',
+      units: [{ name: 'abc1234', status: 'rejected', rejectDetail: 'thiếu Refs' }],
+    });
+    const dir = join(f.paths.worktreesDir, 'SDLC-STUDIO', 'tsk-TSK-001');
+    expect(existsSync(dir)).toBe(true);
+    const second = await startRun(deps, f.project, actor, {
+      stage: 1,
+      agentType: 'code',
+      target: 'TSK-001',
+    });
+    if (!second.ok) throw new Error(second.error.code);
+    expect((await second.value.done).outcome).toBe('completed');
+    const log = await gitText(f.t.repo.root, ['log', '--format=%s|%an', 'main..tsk/TSK-001']);
+    expect(log.ok && log.value.split('\n')).toEqual([
+      `TSK-001: bước 1|${actor.displayName}`,
+      `TSK-001: bước 0|${actor.displayName}`,
+    ]);
+    const onMain = await gitText(f.t.repo.root, [
+      'log',
+      '--format=%s',
+      `${mainBefore.ok ? mainBefore.value : ''}..main`,
+    ]);
+    expect(onMain.ok && onMain.value).not.toContain('TSK-001: bước');
   });
 });

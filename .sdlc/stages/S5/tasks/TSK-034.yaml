@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-034
 batch: P1
 description: Trạng thái thông tin, phiên bản M.n, bảng ghi nhận thay đổi, điểm mở
@@ -22,7 +22,7 @@ steps:
   brCodes: []
   verify: Đọc đúng bảng của SRS-00 (dòng cuối 0.8 bằng `version`); tài liệu không có bảng trả danh sách rỗng
 - order: 2
-  action: '`bumpVersion(actor, docIds, kind, summary)`: tăng phần n hoặc M.0, thêm một dòng bảng, sửa `version` của bản gốc và bản dịch trong một commit `gate.bump`'
+  action: "`bumpVersion(actor, docIds, kind, summary)`: tăng phần n hoặc M.0, thêm một dòng bảng, sửa `version` của bản gốc và bản dịch trong một commit `gate.bump`"
   files:
   - packages/core/docstore/version.ts
   - packages/core/docstore/version.test.ts
@@ -31,5 +31,6 @@ steps:
   verify: 0.1 lên 0.2, 1.3 lên 2.0 khi chọn bản chính; một lời gọi là một commit; cả hai ngôn ngữ cùng số (BR-COR-08)
 doneCriteria: Đọc được phiên bản, bảng ghi nhận thay đổi, điểm mở và chuỗi trạng thái thông tin của mọi tài liệu SDLC-Studio; test đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

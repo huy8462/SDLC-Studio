@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import { unsafeTools } from '@sdlc-studio/core/agent';
+
+import { AGENT_REGISTRY } from './agents.js';
 import { MERMAID_FRAME_PATH, SECURITY_HEADERS, securityHeadersFor } from './security.js';
 
 describe('tiêu đề an toàn theo đường dẫn', () => {
@@ -14,5 +17,14 @@ describe('tiêu đề an toàn theo đường dẫn', () => {
     );
     expect(frame['X-Frame-Options']).toBe('SAMEORIGIN');
     expect(frame['Content-Security-Policy']).not.toContain('script-src');
+  });
+});
+
+describe('công cụ của tác tử (TSK-113)', () => {
+  it('không tác tử nào có shell tự do hoặc lệnh git đổi ref', () => {
+    const bad = AGENT_REGISTRY.flatMap((d) =>
+      unsafeTools(d.allowedTools).map((t) => `${d.agentType}: ${t}`),
+    );
+    expect(bad).toEqual([]);
   });
 });

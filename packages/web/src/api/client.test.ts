@@ -113,3 +113,96 @@ describe('lớp gọi API: lỗi tải dữ liệu thành ERR-PRJ-06 (SRS-00 m�
     ).resolves.toBeUndefined();
   });
 });
+
+describe('thao tác lâu chạy nền (TSK-114)', () => {
+  /** EventSource giả: phát lần lượt các sự kiện đã định sẵn sau khi được tạo. */
+  function fakeEventSource(events: [string, unknown][]) {
+    const urls: string[] = [];
+    class Fake {
+      readonly listeners = new Map<string, (m: MessageEvent<string>) => void>();
+      closed = false;
+      constructor(url: string) {
+        urls.push(url);
+        setTimeout(() => {
+          for (const [kind, data] of events) {
+            if (this.closed) return;
+            this.listeners.get(kind)?.({ data: JSON.stringify(data) } as MessageEvent<string>);
+          }
+        }, 0);
+      }
+      addEventListener(kind: string, f: (m: MessageEvent<string>) => void) {
+        this.listeners.set(kind, f);
+      }
+      close() {
+        this.closed = true;
+      }
+    }
+    vi.stubGlobal('EventSource', Fake);
+    return urls;
+  }
+
+  it('gửi Prefer: respond-async; 202 thì đợi ended, báo tiến độ, trả thân kết quả', async () => {
+    const urls = fakeEventSource([
+      ['step', { kind: 'step', seq: 1, message: '1/2' }],
+      ['step', { kind: 'step', seq: 2, message: '2/2' }],
+      [
+        'ended',
+        { kind: 'ended', seq: 3, message: JSON.stringify({ status: 201, body: { gate: 1 } }) },
+      ],
+    ]);
+    const seen: (string | null)[] = [];
+    const api = createApiClient({
+      fetch: (_url, init) => {
+        seen.push(new Headers(init?.headers).get('Prefer'));
+        return json(202, { runId: 'R1' });
+      },
+    });
+    const progress: string[] = [];
+    const out = await api.call('submitToGate', '/projects/X/gates/1/submissions', {
+      method: 'POST',
+      body: { documents: ['BRD-01'] },
+      job: { events: (id) => `/ev/${id}`, onProgress: (m) => progress.push(m) },
+    });
+    expect(out).toEqual({ gate: 1 });
+    expect(seen).toEqual(['respond-async']);
+    expect(urls).toEqual(['/ev/R1']);
+    expect(progress).toEqual(['1/2', '2/2']);
+    vi.unstubAllGlobals();
+  });
+
+  it('kết quả lỗi trong ended thành ApiError như phản hồi thường', async () => {
+    fakeEventSource([
+      [
+        'ended',
+        {
+          kind: 'ended',
+          seq: 1,
+          message: JSON.stringify({
+            status: 422,
+            error: { code: 'ERR-S4-04', message: 'x', details: { scr: 'SCR-07' } },
+          }),
+        },
+      ],
+    ]);
+    const api = createApiClient({ fetch: () => json(202, { runId: 'R2' }) });
+    const e = await failure(
+      api.call('captureScreens', '/projects/X/s4/capture', {
+        method: 'POST',
+        body: {},
+        job: { events: (id) => `/ev/${id}` },
+      }),
+    );
+    expect([e.code, e.status, e.details['scr']]).toEqual(['ERR-S4-04', 422, 'SCR-07']);
+    vi.unstubAllGlobals();
+  });
+
+  it('máy chủ trả 201 ngay (không chạy nền) thì dùng thân phản hồi', async () => {
+    const api = createApiClient({ fetch: () => json(201, { gate: 2 }) });
+    const out = await api.call('submitToGate', '/projects/X/gates/2/submissions', {
+      method: 'POST',
+      body: { documents: [] },
+      job: { events: (id) => `/ev/${id}` },
+    });
+    expect(out).toEqual({ gate: 2 });
+  });
+});

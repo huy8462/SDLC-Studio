@@ -17,8 +17,8 @@ export const EDIT_REASON_MAX = 2000;
 export const THRESHOLD_NOTE_MAX = 500;
 
 /**
- * Lần sửa kết quả mong đợi (`ExpectedEdit`). Bốn thuộc tính đầu theo openapi.yaml; `reason`,
- * `editedBy`, `editedAt` là phần thêm để SCR-58 hiện lý do, người sửa và thời điểm trong lịch sử.
+ * Lần sửa kết quả mong đợi (`ExpectedEdit`) theo openapi.yaml; `reason`, `editedBy`, `editedAt` để
+ * SCR-58 hiện lý do, người sửa và thời điểm trong lịch sử (CR số 14 điểm 10).
  */
 export interface ExpectedEdit {
   readonly tc: string;
@@ -54,8 +54,8 @@ export const FIELDS = {
   BrThreshold: ['br', 'G', 'N', 'note'],
 } as const;
 
-/** Thuộc tính của `ExpectedEdit` có trong openapi.yaml. */
-export const EXPECTED_EDIT_CONTRACT_FIELDS = ['tc', 'commit', 'oldValue', 'newValue'] as const;
+/** Thuộc tính của `ExpectedEdit` có trong openapi.yaml (đủ bảy từ CR-015, TSK-115). */
+export const EXPECTED_EDIT_CONTRACT_FIELDS = FIELDS.ExpectedEdit;
 
 const COMMIT = '^[0-9a-f]{40}$';
 /** Mã TC dạng `TC-<nhóm của FR>-<nnn>` (mục 3.3 của DDD-06), con của mẫu mã chung. */

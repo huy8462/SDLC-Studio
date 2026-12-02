@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-084
 batch: P1
-description: 'Giai đoạn 2: skill đánh giá BRD, soạn SRS theo mục, viết lại một mục'
+description: "Giai đoạn 2: skill đánh giá BRD, soạn SRS theo mục, viết lại một mục"
 layer: other
 milestone: M1.7. Giai đoạn 2 trên web, đóng Pha 1
 cmp: CMP-22
@@ -30,5 +30,6 @@ steps:
   verify: Tác tử viết lại sửa mục khác thì đơn vị bị loại
 doneCriteria: Skill đánh giá BRD, soạn SRS theo mục, viết lại một mục không chứa tên mô hình; viết lại một mục chỉ sửa đúng mục đó. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

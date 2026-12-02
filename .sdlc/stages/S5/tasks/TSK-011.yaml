@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-011
 batch: P0
 description: Lệnh `sdlc check` (API-03). Mục 5.17 của DDD-00; hợp đồng API-03 trong integrations.yaml; NFR-04, NFR-19.
@@ -19,7 +19,7 @@ steps:
   - packages/cli/src/commands/check.ts
   - packages/cli/src/commands/check.test.ts
   brCodes: []
-  verify: 'Test chạy tệp lệnh trên dự án mẫu cài 3 lỗi: mã thoát 1, đầu ra có 3 dòng vi phạm; dự án sạch: mã thoát 0'
+  verify: "Test chạy tệp lệnh trên dự án mẫu cài 3 lỗi: mã thoát 1, đầu ra có 3 dòng vi phạm; dự án sạch: mã thoát 0"
 - order: 2
   action: Viết bộ in bảng cho dòng lệnh và đầu ra JSON có khóa sắp theo thứ tự cố định
   files:
@@ -33,7 +33,8 @@ steps:
   - .github/workflows/ci.yml
   brCodes: []
   verify: CI xanh; nhật ký của bước có mã thoát 0 và 1 đúng tình huống
-doneCriteria: '`sdlc check <repo>` chạy khi không có máy chủ web và không có `config.yaml`; mã thoát 0 khi không có vi phạm, 1 khi có. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+doneCriteria: "`sdlc check <repo>` chạy khi không có máy chủ web và không có `config.yaml`; mã thoát 0 khi không có vi phạm, 1 khi có. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

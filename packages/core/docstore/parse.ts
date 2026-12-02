@@ -13,7 +13,7 @@ import remarkParse from 'remark-parse';
 import { unified } from 'unified';
 
 import { compileSchema, err, ok, parseYamlValue, type Result } from '../kernel/index.js';
-import { CODE_REF_SOURCE, kindPrefixOf } from './code-kinds.js';
+import { CODE_REF_SOURCE, isUncodedKind, kindPrefixOf } from './code-kinds.js';
 import { isDirectiveComment, parseDirective, type Directive } from './directives.js';
 import { DOC_LANGUAGES, DOC_TYPES } from './doc-types.js';
 import type {
@@ -55,6 +55,7 @@ const FRONT_MATTER_SCHEMA = {
     translationOf: { type: ['string', 'null'] },
     sourceHashes: { type: 'object', additionalProperties: { type: 'string' } },
     template: { type: 'string' },
+    build: { type: 'string', pattern: '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$' },
   },
 } as const;
 
@@ -343,7 +344,7 @@ function parse(path: string, bytes: Uint8Array, options: ParseOptions): ParsedDo
 
   nodes.forEach((node, i) => {
     const declares = declaringTables.get(i);
-    if (node.type === 'table' && declares !== undefined) {
+    if (node.type === 'table' && declares !== undefined && !isUncodedKind(declares)) {
       readDeclaringTable(node, declares, sectionAt, declarations, collect);
     } else {
       collect(node, regionAt(startLine(node)));

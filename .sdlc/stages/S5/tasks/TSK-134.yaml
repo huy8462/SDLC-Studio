@@ -1,0 +1,36 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-134
+batch: P3
+description: 'Giai đoạn 6 phần thực thi: đợt SIT, kết quả TC, kết quả bước, DEF, lịch sử trạng thái, kết quả UAT'
+layer: database
+milestone: M3.4. Đợt SIT, sổ lỗi, UAT và biên bản nghiệm thu
+cmp: CMP-26
+frCodes:
+- FR-S6-10
+- FR-S6-21
+defCodes: []
+designRefs:
+- TestRun
+- TcResult
+- StepResult
+- Defect
+- StatusChange
+- UatResult
+dependsOn: []
+steps:
+- order: 1
+  action: Kiểu và lược đồ 6 thực thể; ghi với thứ tự khóa cố định; bộ nạp mã DEF cho chỉ mục
+  files:
+  - packages/stages/s6/src/exec-model.ts
+  - packages/stages/s6/src/exec-store.ts
+  - packages/stages/s6/src/exec-store.test.ts
+  - packages/stages/s6/src/defect-codes.ts
+  - packages/stages/s6/src/index.ts
+  brCodes:
+  - BR-S6-02
+  - BR-S6-04
+  verify: Đọc ghi khứ hồi; DEF thiếu `requirement` và không `outOfScope` bị lược đồ từ chối
+doneCriteria: Đọc, ghi `runs/`, `defects/DEF-nnn.yaml`, `uat/`, `evidence/` đúng lược đồ DDD-06; DEF là một tầng của chỉ mục truy vết (liên kết lên TC và yêu cầu). Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

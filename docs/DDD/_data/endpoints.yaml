@@ -413,7 +413,8 @@ endpoints:
   cmp: CMP-04
   input: "{documents:list:string!, part:enum[whole, design, execution]}"
   output: Submission
-  errors: ERR-GAT-06, ERR-DOC-01, ERR-TRC-01, ERR-PRJ-04, ERR-S7-10
+  errors: ERR-GAT-06, ERR-DOC-01, ERR-TRC-01, ERR-PRJ-04, ERR-S7-10, ERR-AIC-06
+  async: true
 - doc: DDD-00
   group: Cổng
   method: GET
@@ -479,6 +480,7 @@ endpoints:
   input: "{signRole:string!, note:text}"
   output: Signoff
   errors: ERR-GAT-02, ERR-GAT-04, ERR-GAT-05, ERR-GAT-07, ERR-PRJ-04
+  successAlso: ["200"]
 - doc: DDD-00
   group: Cổng
   method: POST
@@ -1262,7 +1264,7 @@ endpoints:
   scr: SCR-49
   fr: FR-S4-03, FR-S4-04, FR-S4-06
   cmp: CMP-24
-  output: ScreenDesign[]
+  output: ScreenDesignView[]
 - doc: DDD-04
   group: Giai đoạn 4
   method: POST
@@ -1286,7 +1288,8 @@ endpoints:
   cmp: CMP-24
   input: "{screens:list:string}"
   output: "{screenshots:list:Screenshot!, violations:list:A11yViolation!}"
-  errors: ERR-S4-04
+  errors: ERR-S4-04, ERR-AIC-06
+  async: true
 - doc: DDD-04
   group: Giai đoạn 4
   method: GET
@@ -1296,8 +1299,8 @@ endpoints:
   scr: SCR-51
   fr: FR-S4-07
   cmp: CMP-24
-  input: "{scr:string}"
-  output: Screenshot[]
+  input: "{scr:string, capture:boolean}"
+  output: ScreenshotView[]
 - doc: DDD-04
   group: Giai đoạn 4
   method: GET
@@ -1374,7 +1377,7 @@ endpoints:
   scr: SCR-53
   fr: FR-S5-18, FR-S5-20, FR-S5-23
   cmp: CMP-25
-  output: "{plan:WorkPlan!, coverage:list:object!, coveragePercent:decimal!, progress:list:object!, warnings:list:object!}"
+  output: "{plan:WorkPlan!, tasks:list:Task!, coverage:list:object!, coveragePercent:decimal!, progress:list:object!, warnings:list:object!, revision:object}"
 - doc: DDD-05
   group: Giai đoạn 5
   method: PUT
@@ -1441,8 +1444,8 @@ endpoints:
   scr: SCR-53
   fr: FR-S5-02, FR-S5-19, FR-S5-21
   cmp: CMP-25
-  input: "{planId:string!, tasks:list:Task!}"
-  output: "{tasks:list:Task!}"
+  input: "{planId:string!, tasks:list:object!}"
+  output: "{tasks:list:Task!, created:list:string!}"
   errors: ERR-S5-07, ERR-S5-10
 - doc: DDD-05
   group: Giai đoạn 5
@@ -1453,7 +1456,18 @@ endpoints:
   scr: SCR-54
   fr: FR-S5-03, FR-S5-11, FR-S5-14, FR-S5-19
   cmp: CMP-25
-  output: "{task:Task!, context:ContextPack!, checks:list:TaskCheckResult!}"
+  output: "{task:Task!, context:ContextPack!, checks:list:TaskCheckResult!, review:TaskReview, changes:list:object!}"
+- doc: DDD-05
+  group: Giai đoạn 5
+  method: PUT
+  path: /projects/{projectId}/s5/tasks/{tsk}/context
+  operation: editContextPack
+  summary: Thêm, bớt mục của gói ngữ cảnh trước khi giao
+  scr: SCR-54
+  fr: FR-S5-03, FR-S5-14
+  cmp: CMP-25
+  input: "{add:list:object, remove:list:object}"
+  output: ContextPack
 - doc: DDD-05
   group: Giai đoạn 5
   method: POST
@@ -1464,7 +1478,7 @@ endpoints:
   fr: FR-S5-04, FR-S5-05, FR-S5-07, FR-S5-16, FR-S5-19, FR-S5-22
   cmp: CMP-25
   output: AgentRun
-  errors: ERR-S5-01, ERR-S5-02, ERR-S5-09, ERR-AIC-01, ERR-AIC-04
+  errors: ERR-S5-01, ERR-S5-02, ERR-S5-09, ERR-AIC-01, ERR-AIC-04, ERR-AIC-06
 - doc: DDD-05
   group: Giai đoạn 5
   method: POST
@@ -1474,8 +1488,9 @@ endpoints:
   scr: SCR-54
   fr: FR-S5-08, FR-S5-09, FR-S5-10
   cmp: CMP-25
-  output: TaskCheckResult
-  errors: ERR-S5-05
+  output: "{results:list:TaskCheckResult!}"
+  errors: ERR-S5-05, ERR-AIC-06
+  async: true
 - doc: DDD-05
   group: Giai đoạn 5
   method: POST
@@ -1486,7 +1501,7 @@ endpoints:
   fr: FR-S5-05, FR-S5-06, FR-S5-15
   cmp: CMP-25
   output: Task
-  errors: ERR-S5-04, ERR-S5-06
+  errors: ERR-S5-04, ERR-S5-06, ERR-AIC-06
 - doc: DDD-05
   group: Giai đoạn 5
   method: POST
@@ -1529,7 +1544,7 @@ endpoints:
   scr: SCR-56
   fr: FR-S5-10
   cmp: CMP-25
-  output: ToolConfig[]
+  output: "{tools:list:ToolConfig!, isDefault:boolean!, missingBlocking:list:string!}"
 - doc: DDD-05
   group: Giai đoạn 5
   method: PUT
@@ -1540,8 +1555,20 @@ endpoints:
   fr: FR-S5-10
   cmp: CMP-25
   input: "{tools:list:ToolConfig!}"
-  output: "{tools:list:ToolConfig!}"
-  errors: ERR-S5-05
+  output: "{tools:list:ToolConfig!, missingBlocking:list:string!}"
+- doc: DDD-05
+  group: Giai đoạn 5
+  method: POST
+  path: /projects/{projectId}/s5/tools/test
+  operation: testToolConfig
+  summary: Chạy thử một cấu hình công cụ kiểm tra
+  scr: SCR-56
+  fr: FR-S5-10
+  cmp: CMP-25
+  input: "{tool:ToolConfig!}"
+  output: "{tool:string!, outcome:enum[pass, fail, not_run]!, exitCode:integer, findings:list:ToolFinding!, durationMs:integer!, reason:string, output:text!, via:enum[direct, node, cmd]}"
+  errors: ERR-AIC-06
+  async: true
 - doc: DDD-06
   group: Giai đoạn 6
   method: GET
@@ -1608,6 +1635,7 @@ endpoints:
   input: "{build:string!, environment:string!, testCases:list:string}"
   output: TestRun
   errors: ERR-S6-01, ERR-S6-07
+  async: true
 - doc: DDD-06
   group: Giai đoạn 6
   method: GET
@@ -1650,7 +1678,7 @@ endpoints:
   scr: SCR-62
   fr: FR-S6-10
   cmp: CMP-26
-  input: "{tc:code, uatStep:string, requirement:code, outOfScope:boolean, crCode:string, build:string!, severity:enum[critical, high, medium, low]!, reproSteps:text!, source:enum[sit, uat, performance, security]!}"
+  input: "{tc:code, uatStep:string, requirement:code, outOfScope:boolean, crCode:string, build:string!, severity:enum[critical, high, medium, low], reproSteps:text!, source:enum[sit, uat, performance, security]!}"
   output: Defect
   errors: ERR-S6-05
 - doc: DDD-06
@@ -1665,6 +1693,7 @@ endpoints:
   input: "{to:enum[fixing, awaiting_retest, closed, not_a_defect, deferred]!, decisionReason:text, fixBuild:string}"
   output: Defect
   errors: ERR-S6-03, ERR-S6-04
+  async: true
 - doc: DDD-06
   group: Giai đoạn 6
   method: GET
@@ -1675,7 +1704,7 @@ endpoints:
   fr: FR-S6-13
   cmp: CMP-26
   input: "{build:string}"
-  output: UatResult[]
+  output: "{scripts:list:object!, results:list:UatResult!}"
 - doc: DDD-06
   group: Giai đoạn 6
   method: POST

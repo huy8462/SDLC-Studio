@@ -1,10 +1,12 @@
 /**
  * Kiểm axe-core trên 8 màn hình của Pha 0 (TSK-032 bước 2; NFR-17): SCR-01 đến 05, 07, 19, 20, cùng
- * các màn hình của Pha 1 (SCR-06, 08 đến 16, 18, 21 đến 23, 25 đến 29, 31 đến 37). Mỗi
+ * các màn hình của Pha 1 (SCR-06, 08 đến 16, 18, 21 đến 23, 25 đến 29, 31 đến 37) và SCR-17 (TSK-116), màn hình của Pha 3 (SCR-56, TSK-120; SCR-53 trên kế hoạch P0 đến P3 của repo SDLC-Studio, TSK-125). Mỗi
  * màn hình được tìm theo `data-scr` ở phần tử gốc, đợi hết trạng thái đang tải, rồi kiểm; không
  * được có vi phạm mức critical hoặc serious. Chạy trên máy chủ riêng để thấy SCR-01 trước khi thiết
  * lập lần đầu. Màn hình của Pha 2 (SCR-39 đến 52, 57 đến 59; TSK-110) kiểm trên bản sao repo
  * SDLC-Studio có thêm phương án kiến trúc và test case mẫu để các màn hình ở trạng thái có dữ liệu.
+ * SCR-54, SCR-55 (`s5.spec.ts`), SCR-60 đến SCR-64 (`s6-exec.spec.ts`) và SCR-17 có dữ liệu
+ * (`usage.spec.ts`) được kiểm axe trong luồng của chúng (TSK-140).
  */
 import { readdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -68,6 +70,7 @@ test('màn hình của Pha 0 và Pha 1 không có vi phạm axe mức critical, 
   await check(page, `${o}/p/A11Y/gate/1/checks`, 'SCR-10');
   await check(page, `${o}/p/A11Y/gate/1/sign/1`, 'SCR-11');
   await check(page, `${o}/p/A11Y/gate/1/signoffs`, 'SCR-12');
+  await check(page, `${o}/p/A11Y/reports/usage`, 'SCR-17'); // trạng thái rỗng (TSK-116)
   await check(page, `${o}/p/A11Y/reports/gates`, 'SCR-18');
   await check(page, `${o}/p/A11Y/runs`, 'SCR-22'); // trạng thái rỗng
   await check(page, `${o}/p/A11Y/settings/users`, 'SCR-19');
@@ -176,4 +179,19 @@ test('màn hình của Pha 2 không có vi phạm axe mức critical, serious', 
     ['6/coverage', 'SCR-59'],
   ];
   for (const [path, scr] of screens) await check(page, `${o}/${path}`, scr);
+});
+
+test('màn hình của Pha 3 không có vi phạm axe mức critical, serious', async ({ page, studio }) => {
+  test.setTimeout(300_000);
+  await page.goto(`${studio.origin}/projects`);
+  await ensureProject(page, studio, 'PHA3', studio.repo('clean'));
+  const o = `${studio.origin}/p/PHA3/stage`;
+  // SCR-56: cấu hình mặc định (chưa lưu) với tám thẻ loại kiểm tra (TSK-120).
+  await check(page, `${o}/5/tools`, 'SCR-56');
+  // SCR-53: kế hoạch P0 đến P3 của chính SDLC-Studio (TSK-125).
+  await ensureProject(page, studio, 'PHA3S', studio.repo('self'));
+  for (const p of ['P0', 'P1', 'P2', 'P3']) {
+    await check(page, `${studio.origin}/p/PHA3S/stage/5/plans/${p}`, 'SCR-53');
+    await expect(page.locator('tr[data-task]').first()).toBeVisible();
+  }
 });

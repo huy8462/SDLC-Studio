@@ -192,6 +192,22 @@ describe('nộp vào cổng (TSK-045)', () => {
     expect(await submit([])).toMatchObject({ ok: false, error: { code: 'SYS-02' } });
   });
 
+  it('cổng 5 (giai đoạn không có tài liệu) nộp không kèm tài liệu (TSK-141)', async () => {
+    // Cổng 1 đến 4 không bắt buộc nên giai đoạn 5 mở.
+    const open5 = sampleProject({
+      currentPhase: 4,
+      gates: gates((g) => (g.gate < 5 ? { required: false, signRoles: [] } : {})),
+    });
+    const r = await submitToGate(t.repo, open5, ACTOR, { gate: 5, docIds: [] }, ENGINE, opts);
+    if (!r.ok) throw new Error(`${r.error.code} ${JSON.stringify(r.error.params)}`);
+    expect(r.value.submission.documents).toEqual([]);
+    const rec = await readGateRecords(t.repo, 'HEAD', 5);
+    if (!rec.ok) throw new Error(rec.error.code);
+    expect(rec.value.submissions.map((s) => [s.seq, s.documents])).toEqual([[1, []]]);
+    // Cổng có tài liệu vẫn phải có ít nhất một tài liệu.
+    expect(await submit([])).toMatchObject({ ok: false, error: { code: 'SYS-02' } });
+  });
+
   it('cổng phía trước Mở lại chặn nộp với ERR-GAT-06', async () => {
     // Cổng 2 ký xong rồi bị CR mở lại; giai đoạn 3 vẫn mở nhưng nộp cổng 3 bị chặn.
     await submit();

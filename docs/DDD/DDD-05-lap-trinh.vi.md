@@ -65,6 +65,7 @@ erDiagram
     Task }o--o{ TaskStep : steps
     ContextPack }o--o{ ContextItem : items
     TaskCheckResult }o--o{ ToolFinding : findings
+    TaskReview }o--o{ TaskFlag : flags
     ToolConfig
 ```
 <!-- GEN:ER:END -->
@@ -187,6 +188,28 @@ Nơi lưu: `.sdlc/stages/S5/checks/TSK-<nnn>/<số>.yaml`. Thành phần quản 
 | `outcome` | enum[pass, fail, not_run] | M |  | Kết quả |
 | `findings` | list:ToolFinding | M |  | Phát hiện |
 
+#### Kết quả review của TSK (`TaskReview`)
+
+Nơi lưu: `.sdlc/stages/S5/reviews/TSK-<nnn>.yaml`. Thành phần quản lý: CMP-25. Lần review gần nhất của tác tử review trên nhánh TSK; ghi đè ở mỗi lần review.
+
+| Thuộc tính | Kiểu | Bắt buộc | Ràng buộc | Mô tả |
+|---|---|---|---|---|
+| `task` | code | M |  | TSK |
+| `commit` | commit | M |  | Commit đầu nhánh TSK được review |
+| `runId` | string | M |  | Lần chạy của tác tử review |
+| `flags` | list:TaskFlag | M |  | Điểm gắn cờ |
+
+#### Điểm gắn cờ của review TSK (`TaskFlag`)
+
+Nơi lưu: Trong TaskReview. Thành phần quản lý: CMP-25.
+
+| Thuộc tính | Kiểu | Bắt buộc | Ràng buộc | Mô tả |
+|---|---|---|---|---|
+| `check` | code | M | Mã CHK loại Gắn cờ của giai đoạn 5 | Kiểm tra |
+| `file` | path | O |  | Tệp |
+| `line` | integer | O | Từ 1 | Dòng |
+| `content` | text | M |  | Nội dung |
+
 #### Phát hiện của công cụ (`ToolFinding`)
 
 Nơi lưu: Trong TaskCheckResult và ScanRun. Thành phần quản lý: CMP-18.
@@ -204,12 +227,14 @@ Nơi lưu: `.sdlc/project/tools.yaml`. Thành phần quản lý: CMP-25. Dùng c
 | Thuộc tính | Kiểu | Bắt buộc | Ràng buộc | Mô tả |
 |---|---|---|---|---|
 | `checkType` | string | M | Như TaskCheckResult.checkType, hoặc load_test, active_scan | Loại kiểm tra |
+| `tool` | string | O | Mặc định tên tệp của tham số đầu của lệnh | Tên công cụ |
 | `command` | list:string | M | Danh sách tham số, không qua trình thông dịch lệnh | Lệnh chạy |
 | `cwd` | path | M | Tương đối so với gốc repo | Thư mục chạy |
 | `timeoutSeconds` | integer | M | 1..86.400 | Thời gian chờ |
-| `resultMode` | enum[exit_code, sarif, json_map] | M |  | Cách đọc kết quả |
-| `reportPath` | path | O | Bắt buộc khi resultMode khác exit_code | Tệp báo cáo |
-| `highLevel` | string | O | Mặc định error | Mức được coi là "cao" |
+| `resultMode` | enum[exit_code, sarif, junit, json_map] | M |  | Cách đọc kết quả |
+| `reportPath` | path | O | Bắt buộc khi resultMode khác exit_code và lệnh không có {report} (báo cáo ở thư mục tạm) | Tệp báo cáo |
+| `highLevel` | enum[note, warning, error] | O | Mặc định error; bắt buộc với sast, secrets, dependencies | Mức được coi là "cao" |
+| `jsonPath` | string | O | Với json_map; khóa cách nhau bằng dấu chấm, trống thì gốc là mảng | Vị trí mảng khác biệt |
 <!-- GEN:ENTITIES:END -->
 
 "Thay đổi mã" của SRS-05 không lưu thành tệp: nó được đọc từ lịch sử git của nhánh chính (commit, tệp đã đổi, mã ghi ở thông điệp và trong tệp test) qua hàm `codeChanges(task)`.
@@ -364,22 +389,24 @@ Dấu cần rà lại được gắn ở hai thời điểm:
 |---|---|---|---|---|---|---|---|---|
 | **Giai đoạn 5** | | | | | | | | |
 | `GET /projects/{projectId}/s5/plans` | `listWorkPlans` | Kế hoạch công việc theo đợt | SCR-53 | FR-S5-01 | CMP-25 |  | `WorkPlan[]` |  |
-| `GET /projects/{projectId}/s5/plans/{planId}` | `getWorkPlan` | Kế hoạch triển khai chi tiết của đợt kèm bảng phủ thiết kế và tiến độ | SCR-53 | FR-S5-18, FR-S5-20, FR-S5-23 | CMP-25 |  | `{plan:WorkPlan!, coverage:list:object!, coveragePercent:decimal!, progress:list:object!, warnings:list:object!}` |  |
+| `GET /projects/{projectId}/s5/plans/{planId}` | `getWorkPlan` | Kế hoạch triển khai chi tiết của đợt kèm bảng phủ thiết kế và tiến độ | SCR-53 | FR-S5-18, FR-S5-20, FR-S5-23 | CMP-25 |  | `{plan:WorkPlan!, tasks:list:Task!, coverage:list:object!, coveragePercent:decimal!, progress:list:object!, warnings:list:object!, revision:object}` |  |
 | `PUT /projects/{projectId}/s5/plans/{planId}` | `saveWorkPlan` | Sửa phần tổng quan và mục thiết kế để lại của kế hoạch | SCR-53 | FR-S5-18, FR-S5-20, FR-S5-21 | CMP-25 | `{approach:text!, buildOrder:list:string!, milestones:list:string, risks:text, deferred:list:DeferredItem}` | `WorkPlan` | ERR-S5-08, ERR-S5-10 |
 | `POST /projects/{projectId}/s5/plans/{planId}/approve` | `approveWorkPlan` | Duyệt kế hoạch công việc hoặc bản sửa đổi đang mở | SCR-53 | FR-S5-17, FR-S5-20, FR-S5-21 | CMP-25 |  | `WorkPlan` | ERR-S5-07, ERR-S5-08, ERR-PRJ-05 |
 | `POST /projects/{projectId}/s5/plans/{planId}/revisions` | `openPlanRevision` | Mở bản sửa đổi của kế hoạch đã duyệt | SCR-53 | FR-S5-21 | CMP-25 | `{reason:text!}` | `WorkPlan` | ERR-S5-10 |
 | `DELETE /projects/{projectId}/s5/plans/{planId}/revisions/current` | `cancelPlanRevision` | Hủy bản sửa đổi chưa duyệt | SCR-53 | FR-S5-21 | CMP-25 |  | `WorkPlan` | ERR-S5-10 |
 | `GET /projects/{projectId}/s5/tasks` | `listTasks` | Bảng TSK | SCR-53 | FR-S5-01, FR-S5-15 | CMP-25 | `{planId:string, status:string}` | `Task[]` |  |
-| `PUT /projects/{projectId}/s5/tasks` | `saveTasks` | Sửa, gộp, tách, sắp lại TSK và bước thực hiện, trước khi duyệt hoặc trong bản sửa đổi | SCR-53 | FR-S5-02, FR-S5-19, FR-S5-21 | CMP-25 | `{planId:string!, tasks:list:Task!}` | `{tasks:list:Task!}` | ERR-S5-07, ERR-S5-10 |
-| `GET /projects/{projectId}/s5/tasks/{tsk}` | `getTask` | Chi tiết TSK, bước thực hiện, gói ngữ cảnh, kết quả kiểm tra | SCR-54 | FR-S5-03, FR-S5-11, FR-S5-14, FR-S5-19 | CMP-25 |  | `{task:Task!, context:ContextPack!, checks:list:TaskCheckResult!}` |  |
-| `POST /projects/{projectId}/s5/tasks/{tsk}/assign` | `assignTask` | Giao TSK cho tác tử code qua API-08 | SCR-54 | FR-S5-04, FR-S5-05, FR-S5-07, FR-S5-16, FR-S5-19, FR-S5-22 | CMP-25 |  | `AgentRun` | ERR-S5-01, ERR-S5-02, ERR-S5-09, ERR-AIC-01, ERR-AIC-04 |
-| `POST /projects/{projectId}/s5/tasks/{tsk}/checks` | `runTaskChecks` | Chạy các kiểm tra của TSK qua API-09 | SCR-54 | FR-S5-08, FR-S5-09, FR-S5-10 | CMP-25 |  | `TaskCheckResult` | ERR-S5-05 |
-| `POST /projects/{projectId}/s5/tasks/{tsk}/accept` | `acceptTask` | Nhận TSK: gộp nhánh vào nhánh chính | SCR-54 | FR-S5-05, FR-S5-06, FR-S5-15 | CMP-25 |  | `Task` | ERR-S5-04, ERR-S5-06 |
+| `PUT /projects/{projectId}/s5/tasks` | `saveTasks` | Sửa, gộp, tách, sắp lại TSK và bước thực hiện, trước khi duyệt hoặc trong bản sửa đổi | SCR-53 | FR-S5-02, FR-S5-19, FR-S5-21 | CMP-25 | `{planId:string!, tasks:list:object!}` | `{tasks:list:Task!, created:list:string!}` | ERR-S5-07, ERR-S5-10 |
+| `GET /projects/{projectId}/s5/tasks/{tsk}` | `getTask` | Chi tiết TSK, bước thực hiện, gói ngữ cảnh, kết quả kiểm tra | SCR-54 | FR-S5-03, FR-S5-11, FR-S5-14, FR-S5-19 | CMP-25 |  | `{task:Task!, context:ContextPack!, checks:list:TaskCheckResult!, review:TaskReview, changes:list:object!}` |  |
+| `PUT /projects/{projectId}/s5/tasks/{tsk}/context` | `editContextPack` | Thêm, bớt mục của gói ngữ cảnh trước khi giao | SCR-54 | FR-S5-03, FR-S5-14 | CMP-25 | `{add:list:object, remove:list:object}` | `ContextPack` |  |
+| `POST /projects/{projectId}/s5/tasks/{tsk}/assign` | `assignTask` | Giao TSK cho tác tử code qua API-08 | SCR-54 | FR-S5-04, FR-S5-05, FR-S5-07, FR-S5-16, FR-S5-19, FR-S5-22 | CMP-25 |  | `AgentRun` | ERR-S5-01, ERR-S5-02, ERR-S5-09, ERR-AIC-01, ERR-AIC-04, ERR-AIC-06 |
+| `POST /projects/{projectId}/s5/tasks/{tsk}/checks` | `runTaskChecks` | Chạy các kiểm tra của TSK qua API-09 | SCR-54 | FR-S5-08, FR-S5-09, FR-S5-10 | CMP-25 |  | `{results:list:TaskCheckResult!}` | ERR-S5-05, ERR-AIC-06 |
+| `POST /projects/{projectId}/s5/tasks/{tsk}/accept` | `acceptTask` | Nhận TSK: gộp nhánh vào nhánh chính | SCR-54 | FR-S5-05, FR-S5-06, FR-S5-15 | CMP-25 |  | `Task` | ERR-S5-04, ERR-S5-06, ERR-AIC-06 |
 | `POST /projects/{projectId}/s5/tasks/{tsk}/return` | `returnTask` | Trả lại TSK kèm lý do | SCR-54 | FR-S5-15 | CMP-25 | `{reason:text!}` | `Task` | ERR-S5-03 |
 | `POST /projects/{projectId}/s5/tasks/{tsk}/confirm-review` | `confirmTaskReview` | Xác nhận đã rà TSK mang dấu cần rà lại | SCR-54 | FR-S5-22 | CMP-25 |  | `Task` |  |
 | `GET /projects/{projectId}/s5/trace` | `getCodeTrace` | Mỗi FR: các TSK, tệp mã nguồn, unit test | SCR-55 | FR-S5-12 | CMP-25 | `{phase:integer}` | `{rows:list:object!}` |  |
-| `GET /projects/{projectId}/s5/tools` | `getToolConfig` | Cấu hình công cụ kiểm tra | SCR-56 | FR-S5-10 | CMP-25 |  | `ToolConfig[]` |  |
-| `PUT /projects/{projectId}/s5/tools` | `saveToolConfig` | Lưu cấu hình công cụ kiểm tra | SCR-56 | FR-S5-10 | CMP-25 | `{tools:list:ToolConfig!}` | `{tools:list:ToolConfig!}` | ERR-S5-05 |
+| `GET /projects/{projectId}/s5/tools` | `getToolConfig` | Cấu hình công cụ kiểm tra | SCR-56 | FR-S5-10 | CMP-25 |  | `{tools:list:ToolConfig!, isDefault:boolean!, missingBlocking:list:string!}` |  |
+| `PUT /projects/{projectId}/s5/tools` | `saveToolConfig` | Lưu cấu hình công cụ kiểm tra | SCR-56 | FR-S5-10 | CMP-25 | `{tools:list:ToolConfig!}` | `{tools:list:ToolConfig!, missingBlocking:list:string!}` |  |
+| `POST /projects/{projectId}/s5/tools/test` | `testToolConfig` | Chạy thử một cấu hình công cụ kiểm tra | SCR-56 | FR-S5-10 | CMP-25 | `{tool:ToolConfig!}` | `{tool:string!, outcome:enum[pass, fail, not_run]!, exitCode:integer, findings:list:ToolFinding!, durationMs:integer!, reason:string, output:text!, via:enum[direct, node, cmd]}` | ERR-AIC-06 |
 <!-- GEN:ENDPOINTS:END -->
 
 ## 7. Sơ đồ tuần tự

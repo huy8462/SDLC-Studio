@@ -888,9 +888,6 @@ describe('bộ đặc tả API của SDLC-Studio (đầu vào của TSK-111)', (
   });
 
   const DIFFS_LATER = [
-    'API-08 field missing_in_ddd: lý do trả lại của lần trước nếu có',
-    'API-09 field missing_in_ddd: danh sách phát hiện (mức, vị trí, mô tả) khi đọc theo tệp báo cáo',
-    'API-10 field missing_in_ddd: thân yêu cầu lấy từ dữ liệu của TC',
     'API-12 field missing_in_ddd: thời điểm bắt đầu và kết thúc',
     'API-13 field missing_in_ddd: Tệp báo cáo ở định dạng có cấu trúc do dự án cấu hình',
   ];

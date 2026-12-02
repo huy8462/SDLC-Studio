@@ -98,6 +98,8 @@ Nơi lưu: `docs/TSD/_data/options.yaml`. Thành phần quản lý: CMP-23.
 | `cons` | text | M |  | Nhược điểm |
 | `ratings` | list:NfrRating | M | Đủ mọi NFR của pha hiện tại mới chọn được (ERR-S3-04) | Mức đáp ứng từng NFR |
 | `chosen` | boolean | M | Mỗi decisionKey tối đa 1 phương án chosen | Được chọn |
+| `id` | string | O | Dạng <khóa quyết định>.<số thứ tự từ 1>; có ở `listArchOptions` | Mã phương án trong đường dẫn |
+| `decisionTitle` | string | O | Có ở `listArchOptions` khi quyết định có tiêu đề | Tiêu đề của quyết định |
 
 #### Mức đáp ứng NFR (`NfrRating`)
 

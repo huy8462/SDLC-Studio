@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-005
 batch: P0
-description: 'Kiểu dùng chung của lõi: Result, AppError, Clock, Ids, bảng thông báo lỗi. Mục 4.2, 4.4 và 8 của DDD tổng quan.'
+description: "Kiểu dùng chung của lõi: Result, AppError, Clock, Ids, bảng thông báo lỗi. Mục 4.2, 4.4 và 8 của DDD tổng quan."
 layer: other
 milestone: M0.2. Lõi tài liệu và truy vết qua dòng lệnh
 cmp: CMP-01
@@ -40,5 +40,6 @@ steps:
   verify: Đọc rồi ghi lại một tệp mẫu cho kết quả giống từng byte
 doneCriteria: Mọi mã ERR của SRS-00 dùng ở Pha 0 và 8 mã SYS có thông báo ở hai ngôn ngữ; test so khóa hai tệp đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

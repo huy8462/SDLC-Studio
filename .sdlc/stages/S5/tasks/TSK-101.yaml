@@ -1,9 +1,9 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-101
 batch: P2
-description: 'Giai đoạn 4: skill thiết kế màn hình, sửa một màn hình bằng lời, nhập và xuất thiết kế'
+description: "Giai đoạn 4: skill thiết kế màn hình, sửa một màn hình bằng lời, nhập và xuất thiết kế"
 layer: other
-milestone: 'M2.3. Giai đoạn 4: quy chuẩn, luồng, prototype, ảnh chụp, khả năng truy cập'
+milestone: "M2.3. Giai đoạn 4: quy chuẩn, luồng, prototype, ảnh chụp, khả năng truy cập"
 cmp: CMP-24
 frCodes:
 - FR-S4-03
@@ -27,7 +27,7 @@ steps:
   brCodes: []
   verify: Test với bộ nối Claude giả
 - order: 2
-  action: '`reviseScreen` với phạm vi ghi một SCR (ERR-S4-05); `importDesign` từ tệp zip (fflate), kiểm quy ước tệp màn hình'
+  action: "`reviseScreen` với phạm vi ghi một SCR (ERR-S4-05); `importDesign` từ tệp zip (fflate), kiểm quy ước tệp màn hình"
   files:
   - packages/stages/s4/src/revise.ts
   - packages/stages/s4/src/import.ts
@@ -36,5 +36,6 @@ steps:
   verify: Tác tử sửa `tokens.json` hoặc SCR khác thì đơn vị bị loại
 doneCriteria: Bốn tác tử `tokens`, `compose`, `revise`, `review` của giai đoạn 4; `revise` sửa ngoài phạm vi một SCR bị loại với ERR-S4-05; `importDesign` nhận tệp nén đúng quy ước. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 78a9e1a7352a73232274b3ef605e3ca375d83065

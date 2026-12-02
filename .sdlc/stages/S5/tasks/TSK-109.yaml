@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-109
 batch: P2
 description: SCR-57 Kế hoạch kiểm thử, SCR-58 Bảng test case, SCR-59 Ma trận độ phủ
@@ -32,5 +32,6 @@ steps:
   verify: Test giao diện đạt
 doneCriteria: SCR-57, SCR-58, SCR-59 khớp prototype, đủ bốn trạng thái dữ liệu. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 78a9e1a7352a73232274b3ef605e3ca375d83065

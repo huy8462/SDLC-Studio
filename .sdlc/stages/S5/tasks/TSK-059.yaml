@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-059
 batch: P1
-description: 'Trình xuất bản: mô hình trung gian, HTML, trang đầu, nhãn Bản nháp'
+description: "Trình xuất bản: mô hình trung gian, HTML, trang đầu, nhãn Bản nháp"
 layer: backend
 milestone: M1.4. Xuất bản, song ngữ, gói miền
 cmp: CMP-08
@@ -28,5 +28,6 @@ steps:
   verify: Tài liệu Đã ký không có nhãn; chưa ký có nhãn ở mọi trang
 doneCriteria: HTML của SRS-00 có trang đầu đủ 6 thông tin, nhãn Bản nháp khi chưa ký, tên tệp `-draft`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

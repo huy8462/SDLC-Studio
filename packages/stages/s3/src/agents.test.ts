@@ -679,6 +679,19 @@ describe('kiểm đơn vị của options và compose-tsd', () => {
     );
   });
 
+  it('bộ sinh DDD dùng cấu hình dự án .sdlc/project/generator.yaml; cấu hình sai thì không ghi (TSK-115)', async () => {
+    const t = await repo({
+      [DDD_FILES.entities]: ENTITIES,
+      '.sdlc/project/generator.yaml': 'info:\n  title: Dự án thử\n',
+    });
+    expect(regenerateDdd(t.repo.root, new Set([DDD_FILES.entities])).ok).toBe(true);
+    expect(readFileSync(inRepo(t, DDD_FILES.openapi), 'utf8')).toContain('title: Dự án thử');
+    edit(t, { '.sdlc/project/generator.yaml': 'serverUrl: 1\n' });
+    expect(reason(regenerateDdd(t.repo.root, new Set([DDD_FILES.entities])))).toMatch(
+      /^ERR-TRC-01/,
+    );
+  });
+
   it('compose-ddd: bộ sinh không ghi qua liên kết tượng trưng ra ngoài cây phụ (ERR-PRJ-05)', async () => {
     const t = await repo({ [DDD_FILES.entities]: ENTITIES });
     const outside = join(mkdtempSync(join(tmpdir(), 'sdlc s3 ngoai ')), 'bi-mat.txt');

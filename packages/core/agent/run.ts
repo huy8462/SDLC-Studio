@@ -20,6 +20,14 @@ export interface LiveRunInfo {
   readonly stage: number;
   readonly agentType: string;
   readonly compose: boolean;
+  /** Đối tượng của lần chạy (mã TSK của tác tử `code`). */
+  readonly target?: string;
+  /**
+   * `job`: thao tác lâu của máy chủ chạy nền (chụp ảnh, nộp cổng; TSK-114), dùng chung bộ đệm sự
+   * kiện và SSE nhưng không phải lần chạy tác tử: không có bản ghi `AgentRun`, không tính vào lần
+   * chạy đang chạy của giai đoạn. Mặc định `agent`.
+   */
+  readonly kind?: 'agent' | 'job';
 }
 
 interface Live extends LiveRunInfo {
@@ -46,6 +54,8 @@ export interface Subscription {
   readonly ended: boolean;
   unsubscribe(): void;
 }
+
+const isAgent = (r: LiveRunInfo): boolean => r.kind !== 'job';
 
 export class RunManager {
   readonly #clock: Clock;
@@ -142,30 +152,57 @@ export class RunManager {
     return live !== undefined && !live.ended;
   }
 
-  /** Mã các lần chạy chưa kết thúc. */
+  /** Mã các lần chạy tác tử chưa kết thúc. */
   activeIds(): Set<string> {
-    return new Set([...this.#runs.values()].filter((r) => !r.ended).map((r) => r.runId));
+    return new Set(
+      [...this.#runs.values()].filter((r) => !r.ended && isAgent(r)).map((r) => r.runId),
+    );
+  }
+
+  /** Việc nền chưa kết thúc của loại `agentType` trên dự án (ví dụ một lần chụp ảnh đang chạy). */
+  activeJob(projectCode: string, agentType: string): string | undefined {
+    return [...this.#runs.values()].find(
+      (r) =>
+        !r.ended && r.kind === 'job' && r.projectCode === projectCode && r.agentType === agentType,
+    )?.runId;
   }
 
   /** Lần chạy loại soạn đang chạy trên giai đoạn của dự án. */
   activeCompose(projectCode: string, stage: number): string | undefined {
     return [...this.#runs.values()].find(
-      (r) => !r.ended && r.compose && r.projectCode === projectCode && r.stage === stage,
+      (r) =>
+        !r.ended && isAgent(r) && r.compose && r.projectCode === projectCode && r.stage === stage,
     )?.runId;
   }
 
   /** Lần chạy chưa kết thúc của dự án ở giai đoạn `stage` (`StageWorkspace.activeRun`). */
   activeOn(projectCode: string, stage: number): string | undefined {
     return [...this.#runs.values()].find(
-      (r) => !r.ended && r.projectCode === projectCode && r.stage === stage,
+      (r) => !r.ended && isAgent(r) && r.projectCode === projectCode && r.stage === stage,
     )?.runId;
   }
 
   /** Lần chạy chưa kết thúc của loại tác tử `agentType` trên giai đoạn (tác tử review của cổng). */
+  /** Lần chạy chưa kết thúc của loại tác tử `agentType` trên đối tượng `target` (một TSK). */
+  activeTarget(projectCode: string, agentType: string, target: string): string | undefined {
+    return [...this.#runs.values()].find(
+      (r) =>
+        !r.ended &&
+        isAgent(r) &&
+        r.projectCode === projectCode &&
+        r.agentType === agentType &&
+        r.target === target,
+    )?.runId;
+  }
+
   activeAgent(projectCode: string, stage: number, agentType: string): string | undefined {
     return [...this.#runs.values()].find(
       (r) =>
-        !r.ended && r.projectCode === projectCode && r.stage === stage && r.agentType === agentType,
+        !r.ended &&
+        isAgent(r) &&
+        r.projectCode === projectCode &&
+        r.stage === stage &&
+        r.agentType === agentType,
     )?.runId;
   }
 

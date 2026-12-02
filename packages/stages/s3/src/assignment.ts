@@ -3,7 +3,7 @@
  *
  * Bảng gán FR được sinh từ quy tắc gán (`assignment-rules.yaml`: CMP mặc định theo nhóm FR và ghi đè
  * theo từng FR) và bảng FR của SRS; bảng gán NFR đọc từ TSD (cột cách đáp ứng). Bộ sinh là hàm thuần,
- * đầu ra ổn định theo thứ tự khai báo, thay phần bảng của `tools/tsd-ddd/gen.py`.
+ * đầu ra ổn định theo thứ tự khai báo, thay phần bảng của `tools/tsd-ddd/gen.py` cũ (đã bỏ ở TSK-141).
  */
 import { allTables, columnOf, proseMask } from '@sdlc-studio/core/docstore';
 

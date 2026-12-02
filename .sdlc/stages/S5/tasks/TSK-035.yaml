@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-035
 batch: P1
 description: So sánh hai phiên bản theo mục
@@ -18,9 +18,9 @@ steps:
   - packages/core/docstore/versions.ts
   - packages/core/docstore/versions.test.ts
   brCodes: []
-  verify: 'Repo tạm có 3 phiên bản: danh sách phiên bản đúng thứ tự, có dòng bảng ghi nhận thay đổi'
+  verify: "Repo tạm có 3 phiên bản: danh sách phiên bản đúng thứ tự, có dòng bảng ghi nhận thay đổi"
 - order: 2
-  action: '`diffVersions(docId, from, to)`: ghép mục theo `sectionId`, khác biệt theo dòng bằng thư viện `diff`; phiên bản không có thì SYS-03'
+  action: "`diffVersions(docId, from, to)`: ghép mục theo `sectionId`, khác biệt theo dòng bằng thư viện `diff`; phiên bản không có thì SYS-03"
   files:
   - packages/core/docstore/diff.ts
   - packages/core/docstore/diff.test.ts
@@ -29,5 +29,6 @@ steps:
   verify: Mục thêm, bớt, đổi, giữ nguyên được gắn đúng trạng thái; khác biệt dòng có dấu + và -
 doneCriteria: So hai phiên bản của một tài liệu theo mục trả đúng added, removed, changed, same; test với lịch sử thật của repo tạm. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

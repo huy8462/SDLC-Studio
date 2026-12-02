@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-002
 batch: P0
-description: 'CI trên Windows, macOS, Ubuntu và quét bí mật. Phục vụ NFR-13 (tiêu chí chấp nhận 7: quét bí mật cho 0 phát hiện), NFR-16, ADR-018.'
+description: "CI trên Windows, macOS, Ubuntu và quét bí mật. Phục vụ NFR-13 (tiêu chí chấp nhận 7: quét bí mật cho 0 phát hiện), NFR-16, ADR-018."
 layer: other
 milestone: M0.1. Khung repo và phép thử rủi ro
 cmp: CMP-17
@@ -27,5 +27,6 @@ steps:
   verify: Commit thử có chuỗi dạng khóa API làm bước quét đỏ; gỡ commit thì xanh
 doneCriteria: Một pull request thử chạy đủ 3 hệ điều hành và đạt; cố ý thêm một khóa giả thì bước quét bí mật không đạt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

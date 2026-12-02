@@ -1,5 +1,6 @@
 /** Nhóm điểm cuối "Cổng" (TSK-048): 11 điểm cuối theo hợp đồng openapi.yaml. */
 import { gatePaths, recordReview, writeGateRecords } from '@sdlc-studio/core/gate';
+import { RunManager } from '@sdlc-studio/core/agent';
 import type { TempRepo } from '@sdlc-studio/core/testing';
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -71,6 +72,44 @@ async function call(op: string, method: 'GET' | 'POST' | 'PUT', url: string, pay
 }
 
 describe('điểm cuối cổng (TSK-048)', () => {
+  it('nộp cổng chạy nền với Prefer: respond-async: 202, tiến độ, lần nộp trong sự kiện ended (TSK-114)', async () => {
+    const manager = new RunManager({ clock: { now: () => new Date('2026-11-29T12:00:00Z') } });
+    server = await createTestServer({ agents: { manager } });
+    repos.push(
+      await setupProject(server, {
+        'docs/BRD/brd-01.vi.md': brd('vi'),
+        'docs/BRD/brd-01.en.md': brd('en'),
+      }),
+    );
+    const r = await server.call({
+      method: 'POST',
+      url: `${P}/gates/1/submissions`,
+      payload: { documents: ['BRD-01'] },
+      headers: { prefer: 'respond-async' },
+    });
+    expect(r.statusCode, r.body).toBe(202);
+    const { runId } = r.json() as { runId: string };
+    expect(matchesContract('submitToGate', 202, { runId }).errors).toBe('');
+    const ended = await new Promise<string>((resolve) => {
+      const sub = manager.subscribe(runId, 0, (e) => {
+        if (e.kind === 'ended') resolve(e.message ?? '');
+      });
+      const last = sub?.replay.find((e) => e.kind === 'ended');
+      if (last) resolve(last.message ?? '');
+    });
+    const steps = (manager.subscribe(runId, 0, () => {})?.replay ?? [])
+      .filter((e) => e.kind === 'step')
+      .map((e) => e.message);
+    expect(steps[0]).toBe('checks');
+    const result = JSON.parse(ended) as { status: number; body: Record<string, unknown> };
+    expect(result.status).toBe(201);
+    expect(result.body).toMatchObject({ gate: 1, seq: 1, result: 'pass' });
+    expect(matchesContract('submitToGate', 201, result.body).errors).toBe('');
+    // Lần nộp đọc lại được sau khi xong.
+    const subs = await call('listSubmissions', 'GET', `${P}/gates/1/submissions`);
+    expect((subs.body as { seq: number }[]).map((x) => x.seq)).toEqual([1]);
+  });
+
   it('nộp, review, xử lý điểm gắn cờ, ký, lịch sử, báo cáo theo hợp đồng', async () => {
     server = await createTestServer();
     const t = await setupProject(server, {

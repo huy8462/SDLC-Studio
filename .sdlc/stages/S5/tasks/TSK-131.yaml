@@ -1,0 +1,47 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-131
+batch: P3
+description: Điểm cuối TSK và truy vết mã nguồn của giai đoạn 5
+layer: api
+milestone: M3.3. Giao TSK cho tác tử code, kiểm tra và nhận
+cmp: CMP-25
+frCodes:
+- FR-S5-03
+- FR-S5-04
+- FR-S5-05
+- FR-S5-06
+- FR-S5-07
+- FR-S5-08
+- FR-S5-09
+- FR-S5-10
+- FR-S5-11
+- FR-S5-12
+- FR-S5-14
+- FR-S5-15
+- FR-S5-16
+- FR-S5-19
+- FR-S5-22
+defCodes: []
+designRefs:
+- getTask
+- editContextPack
+- assignTask
+- runTaskChecks
+- acceptTask
+- returnTask
+- confirmTaskReview
+- getCodeTrace
+dependsOn:
+- TSK-129
+steps:
+- order: 1
+  action: Đăng ký 7 thao tác, kiểm quyền, việc nền qua `RunManager`
+  files:
+  - packages/stages/s5/src/routes.ts
+  - packages/stages/s5/src/routes.test.ts
+  brCodes: []
+  verify: Test hợp đồng và test quyền đạt
+doneCriteria: 7 điểm cuối đúng `openapi.yaml`; giao và chạy kiểm tra là việc nền trả `runId`; quyền nhận, trả lại theo vai trò ký Lập trình viên hoặc Trưởng nhóm kỹ thuật của cổng 5. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

@@ -35,6 +35,43 @@ export async function worktreeAdd(
   return ok({ dir, branch });
 }
 
+/** Nhánh riêng của một TSK (mục 5.3 của DDD-05): `tsk/<mã TSK>`. */
+export const taskBranch = (task: string): string => `tsk/${task}`;
+
+/**
+ * Cây phụ ở `dir` cho nhánh `branch` có thể đã có (TSK-127; tác tử `code` làm trên nhánh riêng của
+ * TSK, ADR-007): cây đã có cho đúng nhánh thì dùng lại sau khi bỏ thay đổi chưa commit của lần chạy
+ * trước; nhánh đã có thì gắn cây mới vào nhánh; chưa có thì tạo nhánh từ `start`. Thư mục `dir` đang
+ * là cây của nhánh khác: SYS-01.
+ */
+export async function worktreeAttach(
+  repo: Repo,
+  dir: string,
+  branch: string,
+  start = 'HEAD',
+): Promise<Result<Worktree>> {
+  if (existsSync(dir)) {
+    const current = await git(dir, ['symbolic-ref', '-q', 'HEAD']);
+    if (!current.ok || current.value.toString('utf8').trim() !== `refs/heads/${branch}`) {
+      return err('SYS-01', { reason: 'worktree_exists', dir });
+    }
+    const clean = await discardChanges(dir);
+    return clean.ok ? ok({ dir, branch }) : clean;
+  }
+  await git(repo.root, ['worktree', 'prune']);
+  const exists = await git(repo.root, ['rev-parse', '--verify', '-q', `refs/heads/${branch}`]);
+  const added = await git(
+    repo.root,
+    exists.ok
+      ? ['worktree', 'add', '-q', dir, branch]
+      : ['worktree', 'add', '-q', '-b', branch, dir, start],
+  );
+  if (!added.ok) return added;
+  const cfg = await git(dir, ['config', 'core.longpaths', 'true']);
+  if (!cfg.ok) return cfg;
+  return ok({ dir, branch });
+}
+
 export type ChangeKind = 'added' | 'modified' | 'deleted';
 
 export interface WorktreeChange {

@@ -9,9 +9,10 @@ import { localeRoutes } from './locale.js';
 import { documentReadRoutes } from './documents.js';
 import { documentWriteRoutes } from './documents-write.js';
 import { projectRoutes } from './projects.js';
+import { reportRoutes } from './reports.js';
 import { runRoutes } from './runs.js';
 import { sessionRoutes } from './session.js';
-import { s1Routes, s2Routes, s3Routes, s4Routes, s6Routes } from './stages.js';
+import { s1Routes, s2Routes, s3Routes, s4Routes, s5Routes, s6Routes } from './stages.js';
 import { traceRoutes } from './trace.js';
 
 export const ROUTES: RouteTable = {
@@ -21,6 +22,7 @@ export const ROUTES: RouteTable = {
   ...documentWriteRoutes,
   ...traceRoutes,
   ...gateRoutes,
+  ...reportRoutes,
   ...runRoutes,
   ...connectionRoutes,
   ...evalRoutes,
@@ -31,5 +33,6 @@ export const ROUTES: RouteTable = {
   ...s2Routes,
   ...s3Routes,
   ...s4Routes,
+  ...s5Routes,
   ...s6Routes,
 };

@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-018
 batch: P0
 description: Điểm cuối nhóm dự án, người dùng, lưu vết, tổng quan. Bảng điểm cuối mục 6 của DDD-00. `getProjectOverview` (CMP-11) ở Pha 0 trả 8 giai đoạn với cổng Chưa mở, tỷ lệ truy vết từ `coverage`, số CR bằng 0.
@@ -40,14 +40,15 @@ steps:
   brCodes: []
   verify: Test hợp đồng cho 9 điểm cuối; tạo dự án trùng mã nhận 422 ERR-PRJ-01
 - order: 2
-  action: 'Viết `getProjectOverview` ở `packages/core/report`: 8 giai đoạn, trạng thái cổng, tỷ lệ truy vết theo tầng, số CR theo trạng thái'
+  action: "Viết `getProjectOverview` ở `packages/core/report`: 8 giai đoạn, trạng thái cổng, tỷ lệ truy vết theo tầng, số CR theo trạng thái"
   files:
   - packages/core/report/overview.ts
   - packages/core/report/overview.test.ts
   - packages/server/src/routes/overview.ts
   brCodes: []
-  verify: 'Test: dự án mẫu trả đủ 8 giai đoạn; tỷ lệ truy vết khớp `coverage` của CMP-03'
+  verify: "Test: dự án mẫu trả đủ 8 giai đoạn; tỷ lệ truy vết khớp `coverage` của CMP-03"
 doneCriteria: 10 điểm cuối qua test hợp đồng; tạo dự án qua HTTP cho cùng kết quả với gọi hàm lõi. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

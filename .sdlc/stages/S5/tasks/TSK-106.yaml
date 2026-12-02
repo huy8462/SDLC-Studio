@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-106
 batch: P2
-description: 'Giai đoạn 6 (thiết kế test): cấu trúc TC, số TC tối thiểu cho mỗi BR, TC từ ví dụ số và từ API, dữ liệu giả, ma trận độ phủ, kiểm tra CHK-S6 phần thiết kế'
+description: "Giai đoạn 6 (thiết kế test): cấu trúc TC, số TC tối thiểu cho mỗi BR, TC từ ví dụ số và từ API, dữ liệu giả, ma trận độ phủ, kiểm tra CHK-S6 phần thiết kế"
 layer: backend
 milestone: M2.4. Thiết kế test của giai đoạn 6
 cmp: CMP-26
@@ -19,7 +19,7 @@ dependsOn:
 - TSK-105
 steps:
 - order: 1
-  action: 'Đọc bảng TC (9 cột), đếm G và N của BR (BR-S6-21), số TC tối thiểu, TC từ ví dụ số và từ API, quét dữ liệu giả (`sample: true`, mẫu dữ liệu cá nhân của gói miền)'
+  action: "Đọc bảng TC (9 cột), đếm G và N của BR (BR-S6-21), số TC tối thiểu, TC từ ví dụ số và từ API, quét dữ liệu giả (`sample: true`, mẫu dữ liệu cá nhân của gói miền)"
   files:
   - packages/stages/s6/src/rules.ts
   - packages/stages/s6/src/rules.test.ts
@@ -36,8 +36,9 @@ steps:
   - packages/server/src/gate-engine.ts
   brCodes:
   - BR-S6-05
-  verify: '`sdlc gate 6` chạy CHK của phần thiết kế'
+  verify: "`sdlc gate 6` chạy CHK của phần thiết kế"
 doneCriteria: Đếm G, N và số TC tối thiểu cho mọi BR của SRS-00; ma trận độ phủ FR, BR, SCR, API; CHK-S6-01, 02, 08, 10, 11 đăng ký cho phần thiết kế của cổng 6. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 78a9e1a7352a73232274b3ef605e3ca375d83065

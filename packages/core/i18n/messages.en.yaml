@@ -42,6 +42,7 @@ ERR-S4-02: Comment content is required
 ERR-S4-03: "A won't fix reason is required"
 ERR-S4-04: Cannot open the screen
 ERR-S4-05: Some out-of-scope changes were discarded
+ERR-S5-05: The check could not run
 ERR-TRC-01: Could not read the source file
 ERR-AIC-01: Claude connection not configured
 ERR-AIC-02: Could not authenticate with Claude

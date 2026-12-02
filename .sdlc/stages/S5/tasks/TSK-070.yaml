@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-070
 batch: P1
 description: Duyệt, từ chối CR; mở lại cổng; ký lại; đóng CR
@@ -19,7 +19,7 @@ dependsOn:
 - TSK-046
 steps:
 - order: 1
-  action: '`crStatus` theo mục 4.5; `approveCr` (ERR-GAT-05) ghi `reopenedGates`; `rejectCr` (ERR-CHG-03); `openCrs(g)` nối vào trạng thái tài liệu, cổng'
+  action: "`crStatus` theo mục 4.5; `approveCr` (ERR-GAT-05) ghi `reopenedGates`; `rejectCr` (ERR-CHG-03); `openCrs(g)` nối vào trạng thái tài liệu, cổng"
   files:
   - packages/core/change/flow.ts
   - packages/core/change/flow.test.ts
@@ -27,14 +27,15 @@ steps:
   brCodes: []
   verify: Cổng Đã ký chuyển Mở lại khi CR duyệt; tài liệu thành Cần cập nhật
 - order: 2
-  action: '`saveSection` thêm `Sdlc-Cr` và ERR-DOC-03 kèm xác nhận; lần nộp ghi `crCodes`, dòng bảng ghi nhận thay đổi có mã CR; ERR-GAT-06 khi cổng phía trước Mở lại'
+  action: "`saveSection` thêm `Sdlc-Cr` và ERR-DOC-03 kèm xác nhận; lần nộp ghi `crCodes`, dòng bảng ghi nhận thay đổi có mã CR; ERR-GAT-06 khi cổng phía trước Mở lại"
   files:
   - packages/core/docstore/save.ts
   - packages/core/gate/submit.ts
   - packages/core/change/flow.test.ts
   brCodes: []
   verify: Ký lại đủ chữ ký làm CR Đã đóng
-doneCriteria: 'Luồng CR đầy đủ trên repo tạm: tạo, duyệt, cổng Mở lại, ký lại, CR Đã đóng; từ chối có lý do. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+doneCriteria: "Luồng CR đầy đủ trên repo tạm: tạo, duyệt, cổng Mở lại, ký lại, CR Đã đóng; từ chối có lý do. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37164757ab9cd4f9a002bfec422023b9fd47cb60

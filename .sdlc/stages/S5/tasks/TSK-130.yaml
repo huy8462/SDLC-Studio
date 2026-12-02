@@ -1,0 +1,34 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-130
+batch: P3
+description: 'Giai đoạn 5: 14 kiểm tra CHK-S5 và StagePack của cổng 5. Mục 8 của DDD-05'
+layer: backend
+milestone: M3.3. Giao TSK cho tác tử code, kiểm tra và nhận
+cmp: CMP-25
+frCodes:
+- FR-S5-06
+- FR-S5-07
+- FR-S5-17
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-129
+steps:
+- order: 1
+  action: CHK-S5-01 đến 14 (bỏ commit chỉ đổi `docs/`, `.sdlc/` theo BR-S5-21; CHK-S5-13 dùng `planCoverage` chặt; CHK-S5-14 so tệp đã đổi với `steps[].files`) và bộ thu thập `task-checks`
+  files:
+  - packages/stages/s5/src/checks.ts
+  - packages/stages/s5/src/checks.test.ts
+  - packages/stages/s5/src/pack.ts
+  - packages/server/src/gate-engine.ts
+  brCodes:
+  - BR-S5-01
+  - BR-S5-02
+  - BR-S5-06
+  - BR-S5-21
+  - BR-S5-26
+  verify: 'Test: commit không có mã TSK bị CHK-S5-01 báo; test có `.skip(` bị CHK-S5-10 gắn cờ'
+doneCriteria: 14 CHK-S5 đăng ký vào cổng 5 (máy chủ và dòng lệnh); bước thu thập chạy lại 8 loại kiểm tra trên commit đầu nhánh chính; tầng TSK trong CHK-COR-04. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

@@ -1,8 +1,8 @@
 /**
  * Gói giai đoạn 6 đăng ký với lõi (mục 2 của DDD-06, `StagePack` ở mục 5 của DDD tổng quan; TSK-106):
- * loại tài liệu TEST, tầng TC cho CHK-COR-04, CHK-S6 của phần thiết kế test và hàm thu thập
- * `tc-approval` cho CHK-S6-08. Tầng DEF và CHK của phần SIT, UAT thêm ở Pha 3. Lõi không nạp gói giai
- * đoạn (ADR-011): máy chủ và dòng lệnh lấy gói này rồi truyền vào bộ máy cổng.
+ * loại tài liệu TEST, tầng TC và DEF cho CHK-COR-04, các CHK-S6, hàm thu thập `tc-approval` cho
+ * CHK-S6-08 và `s6-exec` cho CHK của phần SIT, UAT (TSK-137). Lõi không nạp gói giai đoạn (ADR-011):
+ * máy chủ và dòng lệnh lấy gói này rồi truyền vào bộ máy cổng.
  */
 import { Buffer } from 'node:buffer';
 
@@ -18,6 +18,7 @@ import {
   type ApprovalCollected,
   type ExpectedValue,
 } from './checks.js';
+import { s6ExecCollector, S6_EXEC_KIND } from './exec-checks.js';
 import { readS6Data, TEST_DIR } from './store.js';
 
 /** Phần mà một gói giai đoạn đăng ký với bộ máy cổng (cùng dạng với gói giai đoạn 1, 2, 3). */
@@ -71,13 +72,13 @@ export const tcApprovalCollector: Collector = async ({ repo }) => {
   );
 };
 
-/** Gói giai đoạn 6 (phần thiết kế test). */
+/** Gói giai đoạn 6 (thiết kế test, SIT và UAT). */
 export function s6Pack(): StagePack {
   return {
     stage: 6,
     docTypes: ['TEST'],
-    layers: ['TC'],
+    layers: ['TC', 'DEF'],
     checks: S6_CHECKS,
-    collectors: { [TC_APPROVAL_KIND]: tcApprovalCollector },
+    collectors: { [TC_APPROVAL_KIND]: tcApprovalCollector, [S6_EXEC_KIND]: s6ExecCollector },
   };
 }

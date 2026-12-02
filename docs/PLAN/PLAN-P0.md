@@ -738,12 +738,12 @@ Thứ tự là một sắp xếp tô-pô của đồ thị phụ thuộc. Cột 
 
 Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 63 mục, được phủ 63 mục, tỷ lệ phủ 100,0 %.
 
-| Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại |
-|---|---|---|---|---|
-| Thực thể | 27 | 25 | 0 | 2 |
-| Điểm cuối | 24 | 24 | 0 | 0 |
-| Màn hình | 8 | 8 | 0 | 0 |
-| Tích hợp | 4 | 4 | 0 | 0 |
+| Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại | Có TSK ở đợt sau |
+|---|---|---|---|---|---|
+| Thực thể | 27 | 25 | 0 | 2 | 0 |
+| Điểm cuối | 24 | 24 | 0 | 0 | 0 |
+| Màn hình | 8 | 8 | 0 | 0 | 0 |
+| Tích hợp | 4 | 4 | 0 | 0 | 0 |
 
 | Loại | Mục thiết kế | TSK hiện thực | Ghi chú |
 |---|---|---|---|

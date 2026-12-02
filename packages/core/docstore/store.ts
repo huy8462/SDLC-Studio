@@ -4,7 +4,7 @@
  * chỉ phụ thuộc mã commit (NFR-11).
  */
 import { lastCommitTouching, listFiles, readBlobs, type Repo } from '../git/index.js';
-import { err, ok, type Result } from '../kernel/index.js';
+import { err, ok, timed, type Result } from '../kernel/index.js';
 import { DOCS_ROOT, isSourceFile, type DocLanguage } from './doc-types.js';
 import type { Document, DocumentStatus, FrontMatter, ParsedDocument, Section } from './model.js';
 import { parseDocument } from './parse.js';
@@ -55,32 +55,60 @@ export async function loadDocumentFiles(
   snap: Snapshot,
   options: LoadOptions = {},
 ): Promise<Result<DocumentFile[]>> {
-  const listed = await listFiles(snap.repo, snap.commit, [DOCS_ROOT]);
+  // Hai yêu cầu cùng lúc trên cùng commit (danh sách tài liệu và tài liệu đang mở khi bộ đệm còn
+  // trống) dùng chung một lần đọc thay vì cùng phân tích lại mọi tệp (TSK-114; NFR-09).
+  const key = FULL_COMMIT.test(snap.commit) ? `${snap.repo.root}\0${snap.commit}` : '';
+  const running = key !== '' ? LOADING.get(key) : undefined;
+  if (running !== undefined) return timed('wait', () => running);
+  const load = loadFiles(snap, options);
+  if (key === '') return load;
+  LOADING.set(key, load);
+  try {
+    return await load;
+  } finally {
+    LOADING.delete(key);
+  }
+}
+
+const FULL_COMMIT = /^[0-9a-f]{40}([0-9a-f]{24})?$/;
+const LOADING = new Map<string, Promise<Result<DocumentFile[]>>>();
+
+async function loadFiles(snap: Snapshot, options: LoadOptions): Promise<Result<DocumentFile[]>> {
+  const listed = await timed('git', () => listFiles(snap.repo, snap.commit, [DOCS_ROOT]));
   if (!listed.ok) return listed;
   const entries = listed.value.filter((e) => isSourceFile(e.path));
   const results = new Map<string, Omit<ParsedDocument, 'path'>>();
-  if (options.cache) {
-    for (const hash of new Set(entries.map((e) => e.blobHash))) {
-      const hit = await options.cache.get(hash);
-      if (hit) results.set(hash, hit);
-    }
+  const cache = options.cache;
+  if (cache) {
+    await timed('cache', async () => {
+      for (const hash of new Set(entries.map((e) => e.blobHash))) {
+        const hit = await cache.get(hash);
+        if (hit) results.set(hash, hit);
+      }
+    });
   }
   const missing = entries.filter((e) => !results.has(e.blobHash));
-  const blobs = await readBlobs(
-    snap.repo,
-    missing.map((e) => e.blobHash),
+  const blobs = await timed('git', () =>
+    readBlobs(
+      snap.repo,
+      missing.map((e) => e.blobHash),
+    ),
   );
   if (!blobs.ok) return blobs;
-  for (const [i, entry] of missing.entries()) {
-    if (results.has(entry.blobHash)) continue;
-    const parsed = parseDocument(entry.path, blobs.value[i] ?? new Uint8Array());
-    if (!parsed.ok) return parsed;
-    const rest: Omit<ParsedDocument, 'path'> & { path?: string } = { ...parsed.value };
-    delete rest.path;
-    results.set(entry.blobHash, rest);
-    if (options.stats) options.stats.parsed += 1;
-    await options.cache?.set(entry.blobHash, rest);
-  }
+  const failed = await timed('parse', async () => {
+    for (const [i, entry] of missing.entries()) {
+      if (results.has(entry.blobHash)) continue;
+      const parsed = parseDocument(entry.path, blobs.value[i] ?? new Uint8Array());
+      if (!parsed.ok) return parsed;
+      const rest: Omit<ParsedDocument, 'path'> & { path?: string } = { ...parsed.value };
+      delete rest.path;
+      results.set(entry.blobHash, rest);
+      if (options.stats) options.stats.parsed += 1;
+      await options.cache?.set(entry.blobHash, rest);
+    }
+    return undefined;
+  });
+  if (failed !== undefined) return failed;
   if (options.stats) options.stats.cached += entries.length - missing.length;
   const files: DocumentFile[] = [];
   for (const entry of entries) {

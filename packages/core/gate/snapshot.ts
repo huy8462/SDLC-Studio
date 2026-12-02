@@ -36,7 +36,10 @@ export interface GateSnapshot {
    * Tệp đặc tả không được đọc YAML ở đây: CHK tự đọc và báo lỗi định dạng (ERR-S3-03).
    */
   readonly texts: ReadonlyMap<string, string>;
-  /** Tệp `_data/*.yaml` của các loại tài liệu (mọi giai đoạn) đã đọc YAML, theo đường dẫn. */
+  /**
+   * Tệp `_data/*.yaml` của các loại tài liệu (mọi giai đoạn) và tệp cấu hình dự án `PROJECT_DATA_FILES`
+   * đã đọc YAML, theo đường dẫn.
+   */
   readonly data: ReadonlyMap<string, unknown>;
   /** Commit nội dung của `docs(g)` (mục 4.1 của DDD-00). */
   readonly contentCommit: string;
@@ -80,21 +83,41 @@ export function isSpecFile(path: string, dirs: readonly string[]): boolean {
   );
 }
 
+/**
+ * Tệp cấu hình dự án mà CHK cần đọc (ví dụ cấu hình bộ sinh DDD của CHK-S3-03; TSK-115). Chỉ liệt kê
+ * từng tệp, không đọc cả `.sdlc/project` (có `users.yaml`).
+ */
+export const PROJECT_DATA_FILES: readonly string[] = ['.sdlc/project/generator.yaml'];
+
 /** Tệp kết quả thu thập: `.sdlc/stages/S<n>/collected/<loại>.yaml`. */
 export const collectedPath = (stage: number, kind: string) =>
   `.sdlc/stages/S${stage}/collected/${kind}.yaml`;
 
-/** `contentCommit(g)`: commit gần nhất chạm tệp nguồn hoặc `_data` của giai đoạn, bỏ qua `.sdlc`. */
+/**
+ * Phạm vi tệp của giai đoạn không có loại tài liệu (giai đoạn 5): cây mã nguồn ngoài `docs/` và
+ * `.sdlc/` (mục 1 của DDD-05, "tài liệu của cổng 5" theo nghĩa của BR-COR-04).
+ */
+export const SOURCE_TREE_PATHSPEC: readonly string[] = ['.', ':(exclude)docs', ':(exclude).sdlc'];
+
+/**
+ * `contentCommit(g)`: commit gần nhất chạm tệp nguồn hoặc `_data` của giai đoạn, bỏ qua `.sdlc`. Giai
+ * đoạn không có loại tài liệu: commit gần nhất chạm cây mã nguồn (`SOURCE_TREE_PATHSPEC`); chưa có thì
+ * commit gốc của lịch sử, để bước thu thập và ảnh chụp sau nó cùng một commit nội dung.
+ */
 export async function contentCommitOf(
   repo: Repo,
   commit: string,
   gate: number,
 ): Promise<Result<string>> {
   const dirs = stageDirs(gate);
-  if (dirs.length === 0) return ok(commit);
-  const out = await gitText(repo.root, ['log', '-1', '--format=%H', commit, '--', ...dirs]);
+  const spec = dirs.length === 0 ? SOURCE_TREE_PATHSPEC : dirs;
+  const out = await gitText(repo.root, ['log', '-1', '--format=%H', commit, '--', ...spec]);
   if (!out.ok) return out;
-  return ok(out.value.trim() === '' ? commit : out.value.trim());
+  if (out.value.trim() !== '') return ok(out.value.trim());
+  if (dirs.length > 0) return ok(commit);
+  const root = await gitText(repo.root, ['rev-list', '--max-parents=0', commit]);
+  if (!root.ok) return root;
+  return ok(root.value.trim().split('\n').at(-1) ?? commit);
 }
 
 /** Dựng ảnh chụp của cổng `gate` tại `commit`. */
@@ -116,10 +139,16 @@ export async function buildGateSnapshot(
   const docs = files.value.filter((f) => dirs.some((d) => f.path.startsWith(`${d}/`)));
   const inputDirs = inputStages(gate).flatMap(stageDirs);
   const inputs = files.value.filter((f) => inputDirs.some((d) => f.path.startsWith(`${d}/`)));
-  const listed = await listFiles(repo, commit, ['docs', `.sdlc/stages/S${gate}/collected`]);
+  const listed = await listFiles(repo, commit, [
+    'docs',
+    `.sdlc/stages/S${gate}/collected`,
+    ...PROJECT_DATA_FILES,
+  ]);
   if (!listed.ok) return listed;
-  const dataFiles = listed.value.filter((e) => /^docs\/[^/]+\/_data\/[^/]+\.yaml$/.test(e.path));
-  const collectedFiles = listed.value.filter((e) => e.path.startsWith('.sdlc/'));
+  const dataFiles = listed.value.filter(
+    (e) => /^docs\/[^/]+\/_data\/[^/]+\.yaml$/.test(e.path) || PROJECT_DATA_FILES.includes(e.path),
+  );
+  const collectedFiles = listed.value.filter((e) => e.path.startsWith('.sdlc/stages/'));
   const specFiles = listed.value.filter((e) => isSpecFile(e.path, dirs));
   const blobs = await readBlobs(repo, [
     ...docs.map((d) => d.blobHash),

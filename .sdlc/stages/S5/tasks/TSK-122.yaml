@@ -1,0 +1,35 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-122
+batch: P3
+description: 'Giai đoạn 5: bản sửa đổi kế hoạch, dấu cần rà lại theo CR và theo thay đổi thiết kế. Mục 5.8 của DDD-05'
+layer: backend
+milestone: M3.2. Bộ chạy công cụ và kế hoạch triển khai trên sản phẩm
+cmp: CMP-25
+frCodes:
+- FR-S5-21
+- FR-S5-22
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-121
+steps:
+- order: 1
+  action: '`openPlanRevision`, `cancelPlanRevision`, ghi nháp theo bảng quyền theo trạng thái TSK, duyệt bản sửa đổi qua `approveWorkPlan`'
+  files:
+  - packages/stages/s5/src/revision.ts
+  - packages/stages/s5/src/revision.test.ts
+  brCodes:
+  - BR-S5-08
+  verify: TSK `accepted` sửa trong bản sửa đổi thì ERR-S5-10
+- order: 2
+  action: Lắng nghe `cr.approved` của CMP-10 để gắn `needsReview`; `checkDesignDrift` theo mã băm mục của CMP-03 và khối của `entities.yaml`, `openapi.yaml`; `confirmTaskReview`
+  files:
+  - packages/stages/s5/src/drift.ts
+  - packages/stages/s5/src/drift.test.ts
+  - packages/core/change/events.ts
+  brCodes: []
+  verify: 'Test: CR có FR-S5-03 trong tác động gắn dấu cho TSK có FR-S5-03; đổi bảng thực thể `Task` gắn dấu cho TSK khai báo `Task`'
+doneCriteria: Mở bản sửa đổi không lý do trả ERR-S5-10; sửa trong bản sửa đổi chỉ ghi tệp nháp; duyệt tăng `version`, cấp mã TSK mới, gỡ dấu; hủy giữ `version`; CR được duyệt có mã trùng `frCodes` của TSK chưa nhận thì TSK mang dấu cần rà lại; đổi một mục thiết kế không qua CR cũng gắn dấu. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

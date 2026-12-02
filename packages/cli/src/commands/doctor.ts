@@ -1,13 +1,18 @@
 /**
  * Lệnh `sdlc doctor [--format table|json]` (mục 5.17 và 5.13 của DDD-00): bảng kiểm Node.js, git,
- * Claude Code, Chromium của Playwright, quyền ghi thư mục dữ liệu, kho bí mật.
+ * Claude Code, Chromium của Playwright, quyền ghi thư mục dữ liệu, kho bí mật; với từng dự án đã đăng
+ * ký: lịch sử lưu vết và công cụ khai báo trong `tools.yaml` (TSK-118).
  *
  * Không cần máy chủ, không cần mạng. Mã thoát: 0 khi mọi mục bắt buộc đạt, 1 khi có mục bắt buộc
  * không đạt, 2 khi không chạy được.
  */
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
 import { checkAuditHistory } from '@sdlc-studio/core/audit';
 import { openRepo } from '@sdlc-studio/core/git';
 import {
+  checkProjectTools,
   createKeyringStore,
   doctorPassed,
   installPaths,
@@ -19,6 +24,7 @@ import {
   type DoctorReport,
   type ProjectRef,
 } from '@sdlc-studio/core/install';
+import { parseToolsFile, TOOLS_FILE } from '@sdlc-studio/core/tools';
 import type { Command } from 'commander';
 
 import { renderTable, stableJson, type CliIo } from '../output.js';
@@ -39,6 +45,11 @@ const LABEL: Readonly<Record<string, string>> = {
 /** Tên hiển thị của một mục; mục `audit:<mã dự án>` là lịch sử lưu vết của dự án đó. */
 export function checkLabel(name: string): string {
   if (name.startsWith('audit:')) return `Lưu vết của ${name.slice(6)}`;
+  if (name.startsWith('tools:')) return `Cấu hình công cụ của ${name.slice(6)}`;
+  if (name.startsWith('tool:')) {
+    const [, project = '', tool = ''] = name.split(':');
+    return `Công cụ ${tool} của ${project}`;
+  }
   return LABEL[name] ?? name;
 }
 
@@ -93,6 +104,31 @@ export async function auditChecks(projects: readonly ProjectRef[]): Promise<Doct
   return out;
 }
 
+/**
+ * Công cụ khai báo trong `.sdlc/project/tools.yaml` của từng dự án đã đăng ký (đọc ở cây làm việc).
+ * Tệp chưa có thì bỏ qua; tệp sai thì một dòng không đạt.
+ */
+export async function toolChecks(projects: readonly ProjectRef[]): Promise<DoctorCheck[]> {
+  const out: DoctorCheck[] = [];
+  for (const p of projects) {
+    const text = await readFile(join(p.repoPath, TOOLS_FILE), 'utf8').catch(() => undefined);
+    if (text === undefined) continue;
+    const tools = parseToolsFile(text);
+    if (!tools.ok) {
+      out.push({
+        name: `tools:${p.code}`,
+        mandatory: false,
+        ok: false,
+        detail:
+          `${tools.error.code}: ${TOOLS_FILE} ${String(tools.error.params['path'] ?? '')} ${String(tools.error.params['reason'] ?? '')}`.trim(),
+      });
+      continue;
+    }
+    out.push(...(await checkProjectTools(p.code, p.repoPath, tools.value.tools)));
+  }
+  return out;
+}
+
 /** Dựng phụ thuộc mặc định: thư mục dữ liệu, `claudePath` từ config.yaml, kho bí mật của máy. */
 export async function defaultDoctorDeps(): Promise<DoctorDeps> {
   const paths = installPaths(resolveDataDir());
@@ -114,6 +150,7 @@ export async function defaultDoctorDeps(): Promise<DoctorDeps> {
     extraChecks: async () => [
       ...extra,
       ...(config.ok ? await auditChecks(config.value.projects) : []),
+      ...(config.ok ? await toolChecks(config.value.projects) : []),
     ],
   };
 }

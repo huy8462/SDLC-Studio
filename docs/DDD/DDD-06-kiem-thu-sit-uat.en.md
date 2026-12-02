@@ -10,10 +10,10 @@ translationOf: DDD-06
 sourceHashes:
   "1": b27c2347e11c22a7e877ee147af3b974c59221645709b58c7040d1dd473cfd55
   "2": 88d525888079a5b34a4598d2f98a3ee8a76b4ea9d83e1ea6161912b8437aad72
-  "3": b0f81f87276173d55e311038c0a1af6fe28afd582d0e22607e8812e584613350
+  "3": 71108cea5c086d1c5c196c31f233b217e326f846cfb0e9e2854505dba25bafd4
   "4": 2bbe03c78a346999c4529cd057672aa71c1ef04079d03067bccbe69a11ed9442
   "5": 1b11da3efe57a8838efc051fc516abd5f24306f54888e1a55005c95143e34208
-  "6": 2096dbbbe651e92ba3540677854084e42f2a3bd378103953d6fab5f2711a6f4f
+  "6": 3aeea1fa38868931ffd9a8ba386f4dc1d08b9d16e8a89c671ef6870e10226401
   "7": 49095d4199bbc17c0fe35c98028ce029f705761a4a571874bd594ec0b6bf5849
   "8": 252e461a70865ce9bf177283c067b9551532f3a6ae4bc7706ce7abc7f56c8646
   "9": 183bb85bf4378d99e2881c721fb6021412edec42a88b101e351a758b580fccef
@@ -194,6 +194,9 @@ Stored in: Within TestCaseApproval. Managing component: CMP-26.
 | `commit` | commit | M |  | Edit commit |
 | `oldValue` | text | M |  | Old value |
 | `newValue` | text | M |  | New value |
+| `reason` | text | O | Required when editing after approval (DDD-06 section 5.2) | Reason for the edit |
+| `editedBy` | string | O |  | Edited by |
+| `editedAt` | datetime | O |  | Time of the edit |
 <!-- GEN:ENTITIES:END -->
 
 ### 3.3. Data held in the text
@@ -312,9 +315,9 @@ Escaped defects per BR-S6-22: a DEF with `source = uat` whose `requirement` has 
 | `GET /projects/{projectId}/s6/runs/{sitRunId}` | `getTestRun` | Result of each TC in a run | SCR-60 | FR-S6-08 | CMP-26 |  | `TestRun` |  |
 | `PUT /projects/{projectId}/s6/runs/{sitRunId}/results/{tc}` | `saveManualResult` | Enter a manual result step by step | SCR-61 | FR-S6-09 | CMP-26 | `{steps:list:StepResult!}` | `TcResult` | ERR-S6-06 |
 | `GET /projects/{projectId}/s6/defects` | `listDefects` | Defect log | SCR-62 | FR-S6-10, FR-S6-16 | CMP-26 | `{status:string, severity:string}` | `Defect[]` |  |
-| `POST /projects/{projectId}/s6/defects` | `createDefect` | Create a DEF | SCR-62 | FR-S6-10 | CMP-26 | `{tc:code, uatStep:string, requirement:code, outOfScope:boolean, crCode:string, build:string!, severity:enum[critical, high, medium, low]!, reproSteps:text!, source:enum[sit, uat, performance, security]!}` | `Defect` | ERR-S6-05 |
+| `POST /projects/{projectId}/s6/defects` | `createDefect` | Create a DEF | SCR-62 | FR-S6-10 | CMP-26 | `{tc:code, uatStep:string, requirement:code, outOfScope:boolean, crCode:string, build:string!, severity:enum[critical, high, medium, low], reproSteps:text!, source:enum[sit, uat, performance, security]!}` | `Defect` | ERR-S6-05 |
 | `POST /projects/{projectId}/s6/defects/{def}/status` | `changeDefectStatus` | Change the status of a DEF | SCR-62 | FR-S6-11, FR-S6-12 | CMP-26 | `{to:enum[fixing, awaiting_retest, closed, not_a_defect, deferred]!, decisionReason:text, fixBuild:string}` | `Defect` | ERR-S6-03, ERR-S6-04 |
-| `GET /projects/{projectId}/s6/uat` | `listUatResults` | UAT scenarios and results by UC | SCR-63 | FR-S6-13 | CMP-26 | `{build:string}` | `UatResult[]` |  |
+| `GET /projects/{projectId}/s6/uat` | `listUatResults` | UAT scenarios and results by UC | SCR-63 | FR-S6-13 | CMP-26 | `{build:string}` | `{scripts:list:object!, results:list:UatResult!}` |  |
 | `POST /projects/{projectId}/s6/uat/{uc}/start` | `startUat` | Start the UAT session of a UC | SCR-63 | FR-S6-20 | CMP-26 | `{build:string!}` | `UatResult` | ERR-S6-02 |
 | `PUT /projects/{projectId}/s6/uat/{uc}` | `saveUatResult` | Record the result of each UAT step | SCR-63 | FR-S6-14, FR-S6-21 | CMP-26 | `{build:string!, steps:list:StepResult!}` | `UatResult` | ERR-S6-06 |
 | `POST /projects/{projectId}/s6/acceptance` | `composeAcceptanceReport` | Compose the acceptance record from the SIT and UAT results | SCR-64 | FR-S6-15, FR-S6-16 | CMP-26 | `{build:string!}` | `Document` | ERR-S6-02 |

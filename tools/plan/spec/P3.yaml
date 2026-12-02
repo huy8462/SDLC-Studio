@@ -1,0 +1,422 @@
+# Nguồn của kế hoạch đợt P3 (Pha 3. Xây dựng và kiểm thử). Soạn khi mở đợt (02/12/2026), dựa trên mã nguồn thực tế sau Pha 2 (main 78a9e1a).
+# Kế hoạch tổng quan chỉ có lộ trình theo thành phần cho Pha 3; đợt này lập ngoài sản phẩm như P0 đến P2 vì SCR-53 được xây trong chính đợt này (TSK nạp kế hoạch ở mốc M3.2).
+batch: P3
+name: "Pha 3. Xây dựng và kiểm thử"
+weeks: 7
+date: "02/12/2026"
+approved: {by: "Huy", at: "2026-12-01T17:28:49Z", date: "02/12/2026"}
+baseline: {commit: "78a9e1a", note: "nhánh `main` sau PR số 6: SRS-00 0.8, DDD-00 0.10, kết quả Pha 2 và CR số 14"}
+approach: >-
+  Đầu đợt (mốc M3.1) xử lý các điểm mở mà Pha 2 chuyển sang, trước mọi chức năng mới, vì tác tử code của giai đoạn 5 sẽ chạy lệnh tùy ý trên máy người dùng:
+  ba cờ bảo mật của review cổng 3 (khóa API lộ cho lệnh con qua biến môi trường; tác tử có shell ghi được nhánh chính và hồ sơ ký qua `.git` dùng chung; tệp `.cmd` trên Windows),
+  thao tác lâu quá 300 giây và lần mở SRS-00 đầu tiên chậm trên Edge, phép thử khóa API (tiêu chí 7 của SRS-00, chờ chủ sản phẩm đặt khóa),
+  các điểm 40 đến 43 của CR số 14, và báo cáo thời gian, chi phí (SCR-17) vì số liệu chi phí cần cho chính Pha 3.
+  Sau đó làm bộ chạy công cụ ngoài (CMP-18) và cấu hình công cụ, rồi phần kế hoạch triển khai của giai đoạn 5; khi phần này chạy được thì nạp kế hoạch P0 đến P3 đang có ở `.sdlc/stages/S5` vào sản phẩm (P0 đến P2 nhận trạng thái Đã nhận theo commit gộp của PR số 4, 5, 6).
+  Tiếp theo là gói ngữ cảnh, giao TSK cho tác tử code, kiểm tra của TSK, nhận và trả lại. Từ mốc M3.4, ít nhất một TSK của đợt được giao qua chính sản phẩm (dự án mẫu là SDLC-Studio).
+  Cuối đợt là phần thực thi của giai đoạn 6 (đợt SIT, sổ lỗi, UAT, biên bản nghiệm thu) và đóng đợt: cổng 5, cổng 6 của dự án mẫu ký trên sản phẩm.
+  Môi trường kiểm thử của giai đoạn 6 (`environments.yaml`) thuộc CMP-27 ở Pha 4; đợt này chỉ đọc tệp do người dùng viết tay, chưa có SCR-65.
+buildOrder: [integration, database, backend, api, frontend, other]
+milestones:
+  - {id: M3.1, week: 27, name: "Nền an toàn, tồn đọng Pha 2 và báo cáo chi phí", demo: "Tác tử chạy `env` không thấy khóa API; tác tử không đổi được nhánh chính và hồ sơ ký; chụp ảnh 77 SCR chạy nền có tiến độ; SCR-17 hiện thời gian, token, chi phí theo giai đoạn"}
+  - {id: M3.2, week: 29, name: "Bộ chạy công cụ và kế hoạch triển khai trên sản phẩm", demo: "SCR-56 cấu hình 8 loại kiểm tra cho SDLC-Studio; SCR-53 mở kế hoạch P0 đến P3 đã nạp, bảng phủ 100,0 %, mở và duyệt một bản sửa đổi"}
+  - {id: M3.3, week: 30, name: "Giao TSK cho tác tử code, kiểm tra và nhận", demo: "Giao một TSK thử trên repo mẫu: tác tử commit trên nhánh `tsk/`, 8 kiểm tra chạy, nhận thì gộp vào nhánh chính; SCR-55 hiện FR tới tệp và test"}
+  - {id: M3.4, week: 31, name: "Đợt SIT, sổ lỗi, UAT và biên bản nghiệm thu", demo: "Chạy đợt SIT trên bản build của dự án mẫu, tạo DEF từ TC không đạt, kiểm thử lại, chạy UAT một UC, sinh biên bản nghiệm thu"}
+  - {id: M3.5, week: 32, name: "Đóng Pha 3", demo: "Cổng 5 và cổng 6 của SDLC-Studio ký trên sản phẩm; ít nhất một TSK của đợt giao qua sản phẩm và được nhận"}
+risks: >-
+  (1) Cách giấu khóa API khỏi lệnh con phụ thuộc tính năng của Claude Code (biến tẩy môi trường hoặc `apiKeyHelper`): chọn bằng phép thử, không theo tài liệu; không cách nào đạt thì chặn chạy tác tử code với khóa API và ghi vào CR.
+  (2) Công cụ mặc định của dự án mẫu (Semgrep, OSV-Scanner, Gitleaks) chưa có trên máy Windows của chủ sản phẩm: `sdlc doctor` báo thiếu, cấu hình mặc định cho phép tắt từng loại kèm lý do; kiểm tra loại Chặn bị tắt thì TSK không nhận được (BR-S5-23).
+  (3) Tác tử code chạy lâu và tốn token: giao TSK thử nhỏ trước; báo cáo chi phí (M3.1) có trước khi giao TSK thật.
+  (4) Phép thử khóa API phụ thuộc chủ sản phẩm đặt `ANTHROPIC_API_KEY`; chưa đặt thì chuyển tiếp như Pha 1, Pha 2 và không chặn đóng đợt.
+  Giả định: Pha 2 đã đóng (PR số 6 gộp ngày 01/12/2026); số điểm ước lượng theo cách của P0 đến P2.
+deferred: []
+tasks:
+  # ---------------- M3.1. Nền an toàn, tồn đọng Pha 2, báo cáo chi phí ----------------
+  - key: p3-sec-key
+    title: "Khóa API không lộ cho lệnh con của tác tử (cờ bảo mật 1 của review cổng 3)"
+    layer: integration
+    ms: M3.1
+    cmp: CMP-07
+    fr: [FR-AIC-01, FR-AIC-03]
+    est: 2
+    note: "Mục 5.7 của DDD-00 (biến môi trường được truyền); mối đe dọa 2 ở mục 10 của TSD"
+    done: "Phiên Claude Code chạy bằng khóa API thật hoặc khóa giả trong test: lệnh `env` (Linux) và `set` (Windows) do tác tử chạy không chứa khóa; `testConnection` với khóa API vẫn đạt; khóa không nằm trong tệp nào của repo hay thư mục làm việc sau khi phiên kết thúc."
+    steps:
+      - ["Phép thử hai cách giấu khóa với Claude Code đang cài: (a) biến tẩy môi trường của lệnh con nếu phiên bản hỗ trợ; (b) `apiKeyHelper` trong tệp cấu hình tạm ngoài repo, quyền chỉ chủ sở hữu, xóa khi phiên kết thúc. Ghi kết quả từng cách", ["tools/spikes/claude/apikey-env.mjs", "tools/spikes/claude/REPORT.md"], [], "Báo cáo ghi rõ cách nào làm `env` của lệnh con không còn khóa, trên Linux và trên Windows"]
+      - ["Sửa `sessionEnv` và cách khởi chạy phiên theo cách đạt: khóa không còn trong `env` của tiến trình `claude` khi cách (b) được chọn; dọn tệp tạm cả khi phiên lỗi hoặc bị dừng", ["packages/core/claude/session.ts", "packages/core/claude/cli-flags.ts", "packages/core/claude/connection.ts", "packages/core/claude/guard.ts"], ["BR-COR-22"], "Unit test: môi trường truyền cho `claude` không có `ANTHROPIC_API_KEY` khi kết nối là khóa API; tệp tạm bị xóa sau khi phiên kết thúc hoặc bị dừng"]
+      - ["Test tích hợp với bộ nối giả: tác tử chạy lệnh in môi trường, kết quả không chứa khóa", ["packages/core/claude/session.test.ts", "packages/core/claude/fake.ts"], [], "Test đạt trên Linux; trên Windows chạy trong buổi test cuối đợt"]
+  - key: p3-sec-git
+    title: "Tác tử không ghi được nhánh chính, nhánh khác và hồ sơ ký (cờ bảo mật 2, 3, 5 của review cổng 3)"
+    layer: backend
+    ms: M3.1
+    cmp: CMP-06
+    fr: [FR-AIC-05, FR-GAT-08]
+    est: 3
+    note: "Mối đe dọa 2, 9 ở mục 10 của TSD; BR-S5-05 (chỉ lõi gộp vào nhánh chính); ADR-007"
+    done: "Một lần chạy tác tử có shell thử `git update-ref`, `git commit` lên nhánh chính và tạo tệp ở `.sdlc/signoffs`: lần chạy bị đánh lỗi, mọi ref trở về như trước, hồ sơ ký giả không làm cổng thành Đã ký; tác tử soạn tài liệu của Pha 1, Pha 2 vẫn chạy như cũ."
+    steps:
+      - ["Chụp mọi ref (trừ nhánh của chính lần chạy hoặc `tsk/<mã>`) trước khi chạy tác tử; sau khi phiên kết thúc so lại, ref bị đổi hoặc thêm thì khôi phục, ghi sự kiện lưu vết và đánh lần chạy lỗi", ["packages/core/agent/start.ts", "packages/core/agent/ref-guard.ts", "packages/core/agent/ref-guard.test.ts", "packages/core/git/refs.ts"], ["BR-S5-05"], "Test: phiên giả đổi `refs/heads/main` thì lần chạy lỗi và ref trở về commit cũ"]
+      - ["Danh sách lệnh shell được phép của tác tử theo loại (quy tắc quyền của Claude Code): tác tử soạn tài liệu không có shell; tác tử code chỉ có lệnh build, test, lint của `tools.yaml` và `git status`, `git diff`, `git add`, `git commit` trong cây làm việc của TSK; cấm `git push`, `update-ref`, `checkout`, `reset` sang nhánh khác", ["packages/core/agent/definition.ts", "packages/core/claude/cli-flags.ts", "packages/core/claude/cli-flags.test.ts"], [], "Test: cờ dòng lệnh của tác tử code có danh sách cho phép, không có quyền shell tự do"]
+      - ["Hồ sơ ký chỉ có hiệu lực khi commit đưa tệp vào là commit của lõi (dòng `Sdlc-Signoff` và tác giả là danh tính của lõi), kiểm cả lịch sử của thư mục hồ sơ ký; `fullySigned` bỏ qua hồ sơ không đạt và báo CHK-COR tương ứng", ["packages/core/gate/sign.ts", "packages/core/gate/state.ts", "packages/core/gate/sign.test.ts", "packages/core/git/read.ts"], ["BR-COR-04"], "Test: tệp hồ sơ ký do commit không phải của lõi thêm vào không làm cổng Đã ký"]
+  - key: p3-longops
+    title: "Thao tác lâu chạy nền có runId; lần mở tài liệu đầu tiên nhanh hơn (L2, L4 của Pha 2)"
+    layer: backend
+    ms: M3.1
+    cmp: CMP-15
+    fr: [FR-GAT-04, FR-S4-07, FR-AIC-06]
+    est: 2.5
+    note: "NFR-09 (P95 2 giây, máy tham chiếu là máy Windows của chủ sản phẩm); `tools/dev/p2-windows-ketqua.md` mục L2, L4"
+    done: "`captureScreens` và `submitToGate` trả ngay `runId` khi việc dự kiến lâu, tiến độ qua kênh sự kiện của lần chạy, kết quả đọc lại được sau khi xong; không yêu cầu nào giữ kết nối quá 60 giây; lần mở SRS-00 đầu tiên trên máy đám mây đo được và nhanh hơn số đo trước khi sửa."
+    steps:
+      - ["Đo lần mở SRS-00 đầu tiên (chỉ mục nguội, bộ nhớ đệm trống): thêm tiêu đề `Server-Timing` theo từng phần (đọc git, dựng chỉ mục, dựng Markdown), tìm phần chậm và sửa (dựng chỉ mục trước khi trình duyệt cần, đệm theo commit)", ["packages/server/src/app.ts", "packages/server/src/routes/documents.ts", "packages/core/trace/cache.ts", "packages/web/e2e/perf.spec.ts"], [], "Số đo trước và sau ghi vào báo cáo của đợt; test hiệu năng của e2e đạt với thời gian chờ mặc định"]
+      - ["`captureScreens` và `submitToGate` chạy như việc nền của `RunManager`: trả 202 kèm `runId`, đẩy tiến độ qua SSE, ghi kết quả; giao diện SCR-51 và màn hình nộp cổng theo dõi bằng `runId`; dòng lệnh chờ bằng thăm dò", ["packages/core/agent/run.ts", "packages/stages/s4/src/routes.ts", "packages/server/src/routes/gates.ts", "packages/web/src/screens/s4/Screenshots.tsx", "packages/web/src/screens/GateChecks.tsx"], [], "Test: chụp 77 SCR trên máy đám mây không có yêu cầu nào kéo quá 60 giây; nộp cổng 4 hiện tiến độ"]
+  - key: p3-debt
+    title: "Điểm mở 40 đến 43 của CR số 14: phản hồi và thuộc tính còn thiếu trong openapi.yaml, loại không mã, cấu hình bộ sinh"
+    layer: backend
+    ms: M3.1
+    cmp: CMP-23
+    fr: [FR-S3-09, FR-S3-10]
+    ent: [ExampleResult, SignoffView, ScreenDesignView, ScreenshotView]
+    est: 2
+    note: "CR số 14 mục 5 (điểm 40 đến 43); CR số 13 điểm 40. Sửa câu chữ ở DDD tổng quan mục 6.4, mục 7 và SRS-03 SCR-40 (điểm 41) ghi vào CR gộp của đợt"
+    done: "`openapi.yaml` sinh lại có phản hồi 400, 404 dùng chung và các thuộc tính của điểm 9, 10 CR số 14; test hợp đồng vẫn đạt và không còn thao tác gửi JSON tuần tự sẵn để né lược đồ; `THREAT`, `TECH` là loại không mã trong sổ loại mã của lõi; thông tin riêng của SDLC Studio trong bộ sinh đọc từ cấu hình dự án; CHK-S3-03 còn 0 vi phạm."
+    steps:
+      - ["Thêm `BadRequest`, `NotFound` dùng chung và các phản hồi, tham số, thuộc tính còn thiếu (điểm 9, 10, 11 của CR số 14) vào nguồn sinh `_data`, sinh lại `openapi.yaml`, bỏ đường né tuần tự hóa của `listScreenDesigns`, `listScreenshots`", ["packages/stages/s3/src/generate.ts", "packages/server/src/contract.test.ts", "packages/stages/s4/src/routes.ts"], [], "`sdlc gate 3` trên SDLC-Studio: CHK-S3-03 0 vi phạm; test hợp đồng đạt"]
+      - ["Loại không mã (`THREAT`, `TECH`) trong sổ loại mã của lõi: chỉ thị `declares` nhận loại này, không cấp mã, không vào chỉ mục truy vết", ["packages/core/docstore/code-kinds.ts", "packages/core/docstore/code-kinds.test.ts", "packages/stages/s3/src/tsd.ts"], [], "Test: TSD có chỉ thị `declares=THREAT` không báo lỗi"]
+      - ["Bộ sinh đọc phần `info`, địa chỉ máy chủ, tên cookie, CMP của `Error` từ cấu hình dự án (`.sdlc/project/generator.yaml`), mặc định bằng giá trị hiện tại của SDLC Studio", ["packages/stages/s3/src/generate.ts", "packages/stages/s3/src/generate.test.ts"], [], "Sinh với cấu hình mặc định ra đúng byte như trước; cấu hình khác đổi phần `info`"]
+  - key: p3-usage
+    title: "Báo cáo thời gian và chi phí theo giai đoạn và loại tác tử (SCR-17)"
+    layer: backend
+    ms: M3.1
+    cmp: CMP-11
+    ops: [getUsageReport]
+    scr: [SCR-17]
+    est: 2.5
+    done: "SCR-17 của SDLC-Studio hiện thời gian chạy, token vào, ra, chi phí theo giai đoạn và theo loại tác tử trong khoảng ngày chọn; lần chạy bằng thuê bao ghi \"Thuê bao\", mô hình chưa có đơn giá được đếm vào `unpricedRuns`; tổng khớp với tổng của các lần chạy."
+    steps:
+      - ["`usageReport(project, from, to)`: gom các lần chạy tác tử (`AgentRun`, `RunUnit`) theo giai đoạn và loại tác tử; tổng thời gian, token, chi phí bằng số nguyên như `runCost`; đếm lần chạy chưa có đơn giá", ["packages/core/report/usage.ts", "packages/core/report/usage.test.ts", "packages/core/report/index.ts"], ["BR-COR-22"], "Ví dụ: 2 lần chạy 1.000.000 token vào, giá 3, thì chi phí 6.00; lần chạy thuê bao không cộng chi phí"]
+      - ["Điểm cuối `getUsageReport` (quyền `project.read`, SYS-02 khi `from` sau `to`) và dòng lệnh `sdlc report usage`", ["packages/server/src/routes/reports.ts", "packages/server/src/routes/reports.test.ts", "packages/server/src/routes/index.ts", "packages/cli/src/commands/report.ts"], [], "Test hợp đồng đạt với `openapi.yaml`"]
+      - ["SCR-17 theo prototype: bộ lọc khoảng ngày, bảng theo giai đoạn và loại tác tử, dòng tổng, ghi chú lần chạy chưa có đơn giá; chuỗi hai ngôn ngữ", ["packages/web/src/screens/UsageReport.tsx", "packages/web/src/screens/UsageReport.test.tsx", "packages/web/src/routes.tsx", "packages/web/src/locales/vi.json", "packages/web/src/locales/en.json"], [], "Test giao diện đạt; axe 0 vi phạm"]
+  - key: p3-apikey
+    title: "Phép thử khóa API (tiêu chí 7 của SRS-00, chuyển từ Pha 1)"
+    layer: integration
+    ms: M3.1
+    cmp: CMP-07
+    fr: [FR-AIC-01, FR-AIC-02, FR-AIC-08]
+    deps: [p3-sec-key, p3-usage]
+    est: 1
+    note: "Chờ chủ sản phẩm đặt `ANTHROPIC_API_KEY` trên máy Windows; chưa đặt thì chuyển tiếp và không chặn đóng đợt"
+    done: "Trên máy Windows: lưu kết nối bằng khóa API, `testConnection` đạt, chạy một tác tử ngắn; SCR-17 hiện chi phí khác 0 theo bảng giá đã cấu hình; lệnh con của tác tử không thấy khóa."
+    steps:
+      - ["Tập lệnh phép thử: đọc khóa từ biến môi trường của máy, lưu kết nối qua API, kiểm tra kết nối, chạy tác tử review của một tài liệu nhỏ, đọc `getUsageReport`, chạy lệnh in môi trường trong phiên tác tử; ghi kết quả", ["tools/dev/apikey-check.mjs", "tools/dev/apikey-check.md"], [], "Chạy trên máy Windows có khóa: 4 bước đạt; không có khóa: tập lệnh dừng ở bước 1 với thông báo rõ"]
+  # ---------------- M3.2. Bộ chạy công cụ, kế hoạch triển khai ----------------
+  - key: p3-tools
+    title: "Bộ chạy công cụ ngoài `tools.run` (API-09), chạy được `.cmd` trên Windows (cờ bảo mật 4 của review cổng 3)"
+    layer: integration
+    ms: M3.2
+    cmp: CMP-18
+    fr: [FR-S5-10]
+    api: [API-09]
+    ent: [ToolFinding]
+    deps: [p3-sec-git]
+    est: 3
+    note: "Mục 9 của DDD-05 (API-09); DDD tổng quan mục 6 (bộ nối chỉ chạy lệnh có trong `tools.yaml`)"
+    done: "`tools.run` chạy lệnh dạng danh sách tham số, thay `{ref}`, `{report}`, có thời gian chờ và dừng cả cây tiến trình; đọc kết quả theo mã thoát, SARIF, JUnit, JSON có ánh xạ ra `ToolFinding`; trên Windows chạy được `npm`, `npx`, `tsc`, `vitest`, `eslint` cài bằng npm mà không mở shell với chuỗi lệnh ghép; `cwd` thoát khỏi repo bị từ chối."
+    steps:
+      - ["Gói `packages/core/tools`: `runTool(config, ref, reportPath)` với execa, danh sách tham số, thời gian chờ, dừng cả cây (như `guard.ts`), biến môi trường theo danh sách cho phép; trên Windows phân giải tệp `.cmd` của npm thành `node <tệp js>` đọc từ lớp vỏ, không phân giải được thì chạy qua `cmd.exe /d /s /c` với từng tham số được thoát theo quy tắc của cmd", ["packages/core/tools/run.ts", "packages/core/tools/run.test.ts", "packages/core/tools/win-shim.ts", "packages/core/tools/win-shim.test.ts", "packages/core/tools/index.ts", "packages/core/package.json"], ["BR-S5-23"], "Test: tham số có dấu cách, dấu nháy, `&`, `|` truyền nguyên vẹn; quá thời gian chờ thì cả cây dừng và kết quả `not_run`"]
+      - ["Bộ đọc kết quả: mã thoát; SARIF 2.1 (mức, tệp, dòng, quy tắc) với ngưỡng `highLevel`; JUnit (số test không đạt); JSON có ánh xạ (số khác biệt)", ["packages/core/tools/results.ts", "packages/core/tools/results.test.ts", "packages/core/tools/__fixtures__/eslint.sarif", "packages/core/tools/__fixtures__/vitest.junit.xml"], ["BR-S5-24"], "Ví dụ SARIF có 1 phát hiện `warning`, `highLevel` = error thì đạt; đổi thành `error` thì không đạt"]
+      - ["`sdlc doctor` kiểm các công cụ khai báo trong `tools.yaml` của dự án (có lệnh, phiên bản)", ["packages/core/install/doctor.ts", "packages/core/install/doctor.test.ts"], [], "Thiếu Semgrep thì doctor báo tên công cụ và loại kiểm tra bị ảnh hưởng"]
+  - key: p3-s5data
+    title: "Giai đoạn 5: kế hoạch, mục để lại, bản sửa đổi, TSK, bước thực hiện, cấu hình công cụ, kết quả kiểm tra"
+    layer: database
+    ms: M3.2
+    cmp: CMP-25
+    fr: [FR-S5-18, FR-S5-19]
+    ent: [WorkPlan, DeferredItem, PlanRevision, Task, TaskStep, ToolConfig, TaskCheckResult]
+    est: 2
+    done: "Đọc, ghi `plans/<đợt>.yaml`, `tasks/TSK-nnn.yaml`, `plans/<đợt>.revision.yaml`, `.sdlc/project/tools.yaml`, `checks/` đúng lược đồ DDD-05; đọc được nguyên trạng 111 TSK và 3 kế hoạch P0 đến P2 đang có trong repo; tệp sai lược đồ báo ERR-TRC-01 kèm tên tệp."
+    steps:
+      - ["Kiểu và lược đồ của 7 thực thể theo mục 3.2 DDD-05 (độ dài, enum, `order` liên tục, `cwd` tương đối không thoát repo)", ["packages/stages/s5/src/model.ts", "packages/stages/s5/src/model.test.ts"], ["BR-S5-25"], "Lược đồ nhận 111 tệp TSK hiện có, từ chối lớp sai và bước thiếu cách kiểm tra"]
+      - ["`readS5Data` tại một commit, ghi với thứ tự khóa cố định; bộ nạp mã TSK hiện có (`task-codes.ts`) đọc thêm `frCodes`, `defCodes`, `cmp` từ lược đồ mới", ["packages/stages/s5/src/store.ts", "packages/stages/s5/src/store.test.ts", "packages/stages/s5/src/task-codes.ts", "packages/stages/s5/src/index.ts", "packages/stages/s5/package.json"], [], "Đọc ghi khứ hồi giữ nguyên nội dung các tệp do `tools/plan/gen.py` sinh"]
+  - key: p3-toolcfg
+    title: "Cấu hình công cụ kiểm tra của dự án (SCR-56)"
+    layer: frontend
+    ms: M3.2
+    cmp: CMP-25
+    fr: [FR-S5-10]
+    ops: [getToolConfig, saveToolConfig, testToolConfig]
+    scr: [SCR-56]
+    deps: [p3-tools, p3-s5data]
+    est: 2
+    done: "SCR-56 lưu cấu hình 8 loại kiểm tra của SDLC-Studio (build, unit_test, lint, api_contract, migration, sast, secrets, dependencies) vào `tools.yaml` trong một commit; `cwd` thoát repo, lệnh rỗng bị từ chối; nút chạy thử một loại hiện kết quả."
+    steps:
+      - ["Điểm cuối `getToolConfig`, `saveToolConfig` (quyền Người soạn, một commit, kiểm lược đồ); cấu hình mặc định cho dự án Node.js theo ADR-016", ["packages/stages/s5/src/tools-config.ts", "packages/stages/s5/src/tools-config.test.ts", "packages/stages/s5/src/routes.ts", "packages/server/src/routes/stages.ts"], ["BR-S5-23"], "Test hợp đồng đạt; lưu cấu hình thiếu loại Chặn thì cảnh báo"]
+      - ["SCR-56: bảng loại kiểm tra, lệnh dạng danh sách tham số, cách đọc kết quả, tệp báo cáo, ngưỡng; chạy thử một loại", ["packages/web/src/screens/s5/ToolConfig.tsx", "packages/web/src/screens/s5/s5.test.tsx", "packages/web/src/routes.tsx"], [], "Test giao diện đạt; axe 0 vi phạm"]
+  - key: p3-s5plan
+    title: "Giai đoạn 5: bảng phủ thiết kế, duyệt kế hoạch, sửa, gộp, tách TSK, tiến độ"
+    layer: backend
+    ms: M3.2
+    cmp: CMP-25
+    fr: [FR-S5-01, FR-S5-02, FR-S5-17, FR-S5-18, FR-S5-19, FR-S5-20, FR-S5-23]
+    deps: [p3-s5data]
+    est: 4
+    note: "Mục 5.1, 5.9 của DDD-05; `tools/plan/gen.py` là đáp án so sánh"
+    done: "`planCoverage` trên kế hoạch P0 đến P3 cho cùng số mục, cùng tỷ lệ phủ như `tools/plan/gen.py`; duyệt kế hoạch thiếu TSK cho một FR trả ERR-S5-07, còn mục chưa phủ trả ERR-S5-08; gộp, tách TSK giữ quy tắc không cấp lại mã; `planProgress` đếm đúng theo lớp và mốc."
+    steps:
+      - ["`planCoverage` theo BR-S5-26 dùng chỉ mục của CMP-03, `entities.yaml`, `openapi.yaml`; cảnh báo cỡ TSK theo BR-S5-27", ["packages/stages/s5/src/coverage.ts", "packages/stages/s5/src/coverage.test.ts"], ["BR-S5-09", "BR-S5-26", "BR-S5-27"], "Kết quả trên 4 đợt của SDLC-Studio bằng bảng phủ trong `docs/PLAN/PLAN-P*.md`"]
+      - ["`approveWorkPlan` (hai nhóm kiểm tra, Kahn, một commit: người duyệt, trạng thái, TSK `new` sang `ready`, sinh lại `plans/<đợt>.md`); `saveWorkPlan`, `saveTasks` với gộp, tách, bỏ, cấp mã qua `allocateCode`", ["packages/stages/s5/src/plan.ts", "packages/stages/s5/src/plan.test.ts", "packages/stages/s5/src/render.ts"], ["BR-S5-02", "BR-S5-08", "BR-S5-22", "BR-S5-25"], "Ví dụ của SRS-05: phụ thuộc vòng thì ERR-S5-07; mục chưa phủ thì ERR-S5-08"]
+      - ["`planProgress` theo lớp và theo mốc; TSK Sẵn sàng còn chờ phụ thuộc; số TSK cần rà lại", ["packages/stages/s5/src/progress.ts", "packages/stages/s5/src/progress.test.ts"], [], "Test với kế hoạch mẫu 6 TSK, 3 lớp, 2 mốc"]
+  - key: p3-s5rev
+    title: "Giai đoạn 5: bản sửa đổi kế hoạch, dấu cần rà lại theo CR và theo thay đổi thiết kế"
+    layer: backend
+    ms: M3.2
+    cmp: CMP-25
+    fr: [FR-S5-21, FR-S5-22]
+    deps: [p3-s5plan]
+    est: 3
+    note: "Mục 5.8 của DDD-05"
+    done: "Mở bản sửa đổi không lý do trả ERR-S5-10; sửa trong bản sửa đổi chỉ ghi tệp nháp; duyệt tăng `version`, cấp mã TSK mới, gỡ dấu; hủy giữ `version`; CR được duyệt có mã trùng `frCodes` của TSK chưa nhận thì TSK mang dấu cần rà lại; đổi một mục thiết kế không qua CR cũng gắn dấu."
+    steps:
+      - ["`openPlanRevision`, `cancelPlanRevision`, ghi nháp theo bảng quyền theo trạng thái TSK, duyệt bản sửa đổi qua `approveWorkPlan`", ["packages/stages/s5/src/revision.ts", "packages/stages/s5/src/revision.test.ts"], ["BR-S5-08"], "TSK `accepted` sửa trong bản sửa đổi thì ERR-S5-10"]
+      - ["Lắng nghe `cr.approved` của CMP-10 để gắn `needsReview`; `checkDesignDrift` theo mã băm mục của CMP-03 và khối của `entities.yaml`, `openapi.yaml`; `confirmTaskReview`", ["packages/stages/s5/src/drift.ts", "packages/stages/s5/src/drift.test.ts", "packages/core/change/events.ts"], [], "Test: CR có FR-S5-03 trong tác động gắn dấu cho TSK có FR-S5-03; đổi bảng thực thể `Task` gắn dấu cho TSK khai báo `Task`"]
+  - key: p3-s5agent-plan
+    title: "Tác tử lập kế hoạch (skill work-plan) và nạp kế hoạch P0 đến P3 của SDLC-Studio"
+    layer: other
+    ms: M3.2
+    cmp: CMP-25
+    fr: [FR-S5-01]
+    deps: [p3-s5plan]
+    est: 2.5
+    done: "Skill `work-plan` không chứa tên mô hình; tác tử ghi `plan.json`, CMP-25 kiểm lược đồ và mã rồi tạo kế hoạch Chưa duyệt; `sdlc plan import` đưa P0 đến P2 về trạng thái Đã nhận theo commit gộp của PR số 4, 5, 6 và P3 giữ trạng thái đã duyệt; SCR-53 mở được cả 4 đợt."
+    steps:
+      - ["Skill `work-plan` và `AgentDefinition` loại `plan` (đầu vào, điều kiện trước cổng 3, 4 Đã ký, chỉ ghi `plan.json`); bộ chuyển `plan.json` thành tệp kế hoạch, cấp mã qua `counters.yaml`", ["packages/stages/s5/skills/work-plan/SKILL.md", "packages/stages/s5/src/agents.ts", "packages/stages/s5/src/agents.test.ts", "packages/server/src/agents.ts"], ["BR-S5-08", "BR-S5-25"], "Test với bộ nối giả: `plan.json` sai lược đồ thì lần chạy lỗi và không tạo tệp"]
+      - ["Lệnh `sdlc plan import`: đặt `status = accepted`, `mergeCommit` cho TSK của P0, P1, P2 theo commit gộp của PR số 4, 5, 6 (đọc từ lịch sử git), sinh lại bản đọc; không đổi mã TSK", ["packages/cli/src/commands/plan.ts", "packages/stages/s5/src/import.ts", "packages/stages/s5/src/import.test.ts"], [], "Chạy trên SDLC-Studio: 111 TSK Đã nhận, P3 Đã duyệt, `planCoverage` cả 4 đợt 100,0 %"]
+  - key: p3-api-s5plan
+    title: "Điểm cuối kế hoạch triển khai của giai đoạn 5"
+    layer: api
+    ms: M3.2
+    cmp: CMP-25
+    ops: [listWorkPlans, getWorkPlan, saveWorkPlan, approveWorkPlan, openPlanRevision, cancelPlanRevision, listTasks, saveTasks]
+    deps: [p3-s5rev]
+    est: 1.5
+    done: "8 điểm cuối đúng `openapi.yaml`, quyền theo mục 5.7 của DDD-05 (duyệt cần vai trò ký Trưởng nhóm kỹ thuật của cổng 5); test hợp đồng đạt."
+    steps:
+      - ["Đăng ký 8 thao tác vào bảng đường của giai đoạn 5, kiểm quyền, trả mã lỗi theo mục 7 DDD tổng quan", ["packages/stages/s5/src/routes.ts", "packages/stages/s5/src/routes.test.ts", "packages/server/src/routes/stages.ts"], [], "Test hợp đồng và test quyền đạt"]
+  - key: p3-web-s53
+    title: "SCR-53: kế hoạch triển khai chi tiết và bảng TSK"
+    layer: frontend
+    ms: M3.2
+    cmp: CMP-25
+    fr: [FR-S5-02, FR-S5-23]
+    scr: [SCR-53]
+    deps: [p3-api-s5plan]
+    est: 3.5
+    done: "SCR-53 theo prototype: phần tổng quan, mốc, bảng TSK theo thứ tự tô-pô, sửa, gộp, tách khi Chưa duyệt, bảng phủ, tiến độ theo lớp và mốc, mở và duyệt bản sửa đổi; mở được kế hoạch P0 đến P3 của SDLC-Studio."
+    steps:
+      - ["Phần tổng quan, mốc, bảng TSK (lọc theo trạng thái, lớp, mốc), bảng phủ và cảnh báo cỡ", ["packages/web/src/screens/s5/WorkPlan.tsx", "packages/web/src/screens/s5/s5.css", "packages/web/src/api/s5.ts", "packages/web/src/routes.tsx"], [], "Test giao diện với kế hoạch mẫu; axe 0 vi phạm"]
+      - ["Sửa, gộp, tách, sắp lại TSK; bản sửa đổi (mở kèm lý do, hủy, duyệt); tiến độ theo lớp và mốc", ["packages/web/src/screens/s5/TaskEditor.tsx", "packages/web/src/screens/s5/PlanRevision.tsx", "packages/web/src/screens/s5/s5.test.tsx", "packages/web/src/locales/vi.json", "packages/web/src/locales/en.json"], [], "Test: gộp 2 TSK thì TSK bị gộp hiện Không áp dụng"]
+  # ---------------- M3.3. Giao TSK, kiểm tra, nhận ----------------
+  - key: p3-s5context
+    title: "Giai đoạn 5: gói ngữ cảnh của TSK"
+    layer: backend
+    ms: M3.3
+    cmp: CMP-25
+    fr: [FR-S5-03, FR-S5-14]
+    ent: [ContextPack, ContextItem]
+    deps: [p3-s5data]
+    est: 2
+    note: "Mục 5.2 của DDD-05"
+    done: "Gói ngữ cảnh của một TSK SDLC-Studio có mục SRS của từng FR, BR, SCR, API, ERR liên kết, mục DDD của CMP, thực thể, điểm cuối, ADR; TSK có SCR có `tokens.json`, dòng `screens.yaml`, ảnh mặc định; không mục nào chứa bí mật; gói đóng băng khi giao."
+    steps:
+      - ["`buildContextPack(task)` theo 5 bước của mục 5.2 qua chỉ mục CMP-03; thêm, bớt mục bằng tay ghi `source`; đóng băng khi giao, lập lại khi người dùng bấm", ["packages/stages/s5/src/context.ts", "packages/stages/s5/src/context.test.ts"], [], "Test trên TSK mẫu có FR, CMP, SCR: đủ 5 nhóm mục"]
+  - key: p3-s5assign
+    title: "Giai đoạn 5: giao TSK cho tác tử code (API-08), nhánh và cây làm việc riêng, quy ước commit"
+    layer: backend
+    ms: M3.3
+    cmp: CMP-25
+    fr: [FR-S5-04, FR-S5-05, FR-S5-06, FR-S5-07, FR-S5-16]
+    api: [API-08]
+    deps: [p3-s5context, p3-s5rev, p3-tools, p3-sec-key, p3-sec-git]
+    est: 4
+    note: "Mục 5.3, 9 của DDD-05; skill `code-task` làm lần lượt từng bước và ghi bước làm khác kế hoạch"
+    done: "Giao TSK kiểm đủ 5 điều kiện (ERR-S5-01, 02, 09, 05, ERR-AIC-01, 04); tạo `tsk/<mã>` và cây làm việc phụ; tác tử commit trên nhánh đó; commit sai quy ước hoặc chạm `docs/`, `.sdlc/` bị báo và TSK không sang Chờ nhận; nhiều TSK không phụ thuộc nhau chạy song song; lần giao lại đưa lý do trả lại vào đầu vào."
+    steps:
+      - ["Skill `code-task` (theo bước, unit test ghi mã BR, test ghi mã DEF, quy ước commit) và `AgentDefinition` loại `code`: phạm vi ghi là cây làm việc trừ `docs/`, `.sdlc/`; danh sách lệnh shell được phép của `p3-sec-git`", ["packages/stages/s5/skills/code-task/SKILL.md", "packages/stages/s5/src/agents.ts", "packages/stages/s5/src/agents.test.ts"], ["BR-S5-01", "BR-S5-03", "BR-S5-04", "BR-S5-06", "BR-S5-07"], "Skill không chứa tên mô hình; test với bộ nối giả đạt"]
+      - ["`assignTask`: điều kiện trước theo thứ tự, nhánh và cây làm việc (dùng lại khi giao lại), chạy qua bộ điều phối không khóa một tác tử soạn, chuyển `in_progress`", ["packages/stages/s5/src/assign.ts", "packages/stages/s5/src/assign.test.ts", "packages/core/agent/start.ts", "packages/core/git/worktree.ts"], ["BR-S5-02", "BR-S5-08", "BR-S5-22", "BR-S5-23"], "Ví dụ SRS-05: giao khi phụ thuộc chưa nhận thì ERR-S5-02"]
+      - ["Sau phiên: kiểm commit theo quy ước (dòng đầu `<TSK>: `, dòng `Refs`), không chạm `docs/`, `.sdlc/`; TSK có DEF phải có tệp test chứa mã DEF; chạy kiểm tra và review rồi chuyển `awaiting_accept`", ["packages/stages/s5/src/commit-rules.ts", "packages/stages/s5/src/commit-rules.test.ts", "packages/stages/s5/src/assign.ts"], ["BR-S5-01", "BR-S5-07", "BR-S5-21"], "Test: commit thiếu `Refs` bị báo kèm mã commit"]
+  - key: p3-s5checks
+    title: "Giai đoạn 5: 8 loại kiểm tra của TSK, kiểm thử hợp đồng API và đối chiếu mô hình dữ liệu"
+    layer: backend
+    ms: M3.3
+    cmp: CMP-25
+    fr: [FR-S5-08, FR-S5-09, FR-S5-10]
+    deps: [p3-tools, p3-s5data]
+    est: 3
+    note: "Mục 5.4 của DDD-05; ADR-016 (công cụ mặc định của dự án mẫu)"
+    done: "`runTaskChecks` ghi một `TaskCheckResult` cho mỗi loại trên commit đầu nhánh TSK; trên SDLC-Studio: build, unit_test, lint, secrets đạt; api_contract so điểm cuối đăng ký với `openapi.yaml`; migration so lược đồ tệp YAML với `entities.yaml`; công cụ thiếu thì `not_run` và ERR-S5-05."
+    steps:
+      - ["`runTaskChecks` qua `tools.run` trong cây làm việc của TSK, ghi `checks/<TSK>/<commit>.yaml`", ["packages/stages/s5/src/checks-run.ts", "packages/stages/s5/src/checks-run.test.ts"], ["BR-S5-23", "BR-S5-24"], "Ví dụ: lint có 1 phát hiện mức error thì `fail`; công cụ quá thời gian chờ thì `not_run`"]
+      - ["Kiểm thử hợp đồng của dự án mẫu (`tools/checks/api-contract.mjs`: điểm cuối đăng ký trong máy chủ so với `openapi.yaml`, ra JSON có ánh xạ) và đối chiếu lược đồ tệp (`tools/checks/data-model.mjs`: lược đồ kiểm của lõi so với `entities.yaml`)", ["tools/checks/api-contract.mjs", "tools/checks/data-model.mjs", "tools/checks/checks.test.ts"], ["BR-S5-03", "BR-S5-04"], "Trên SDLC-Studio cả hai ra 0 khác biệt; thêm một điểm cuối không có trong `openapi.yaml` thì ra 1"]
+  - key: p3-s5accept
+    title: "Giai đoạn 5: tác tử review TSK, nhận và gộp, trả lại, truy vết FR tới mã nguồn"
+    layer: backend
+    ms: M3.3
+    cmp: CMP-25
+    fr: [FR-S5-05, FR-S5-06, FR-S5-12, FR-S5-15]
+    ent: [TaskReview, TaskFlag]
+    deps: [p3-s5assign, p3-s5checks]
+    est: 3
+    note: "Mục 5.5, 5.6 của DDD-05"
+    done: "Nhận khi mọi loại Chặn `pass` trên đúng commit đầu nhánh, gộp bằng `git.mergeTask` với thông điệp `<TSK>: merge` và dòng `Refs` gom lại; xung đột thì hủy gộp và ERR-S5-04; trả lại không lý do là ERR-S5-03; `getCodeTrace` liệt kê TSK, tệp, test của mỗi FR từ lịch sử git."
+    steps:
+      - ["Skill `review-task` và tác tử `review` ghi `review.json` (điểm gắn cờ theo TSK, không commit)", ["packages/stages/s5/skills/review-task/SKILL.md", "packages/stages/s5/src/agents.ts"], ["BR-S5-06"], "Test với bộ nối giả: điểm gắn cờ ghi vào kết quả của TSK"]
+      - ["`git.mergeTask` (không chuyển nhánh của cây làm việc chính, hủy khi xung đột); `acceptTask`, `returnTask`; gỡ cây làm việc phụ và xóa nhánh khi nhận", ["packages/core/git/merge.ts", "packages/core/git/merge.test.ts", "packages/stages/s5/src/accept.ts", "packages/stages/s5/src/accept.test.ts"], ["BR-S5-05", "BR-S5-23"], "Ví dụ SRS-05: nhận khi còn kiểm tra Chặn không đạt thì ERR-S5-06; xung đột thì ERR-S5-04 và nhánh chính không đổi"]
+      - ["`getCodeTrace(phase)` theo dòng `Sdlc-Task`, `Refs` và mã trong tệp test", ["packages/stages/s5/src/code-trace.ts", "packages/stages/s5/src/code-trace.test.ts"], [], "Repo thử có 2 TSK đã nhận: mỗi FR có đúng tệp và test"]
+  - key: p3-s5gate
+    title: "Giai đoạn 5: 14 kiểm tra CHK-S5 và StagePack của cổng 5"
+    layer: backend
+    ms: M3.3
+    cmp: CMP-25
+    fr: [FR-S5-06, FR-S5-07, FR-S5-17]
+    deps: [p3-s5accept]
+    est: 2.5
+    note: "Mục 8 của DDD-05"
+    done: "14 CHK-S5 đăng ký vào cổng 5 (máy chủ và dòng lệnh); bước thu thập chạy lại 8 loại kiểm tra trên commit đầu nhánh chính; tầng TSK trong CHK-COR-04."
+    steps:
+      - ["CHK-S5-01 đến 14 (bỏ commit chỉ đổi `docs/`, `.sdlc/` theo BR-S5-21; CHK-S5-13 dùng `planCoverage` chặt; CHK-S5-14 so tệp đã đổi với `steps[].files`) và bộ thu thập `task-checks`", ["packages/stages/s5/src/checks.ts", "packages/stages/s5/src/checks.test.ts", "packages/stages/s5/src/pack.ts", "packages/server/src/gate-engine.ts"], ["BR-S5-01", "BR-S5-02", "BR-S5-06", "BR-S5-21", "BR-S5-26"], "Test: commit không có mã TSK bị CHK-S5-01 báo; test có `.skip(` bị CHK-S5-10 gắn cờ"]
+  - key: p3-api-s5task
+    title: "Điểm cuối TSK và truy vết mã nguồn của giai đoạn 5"
+    layer: api
+    ms: M3.3
+    cmp: CMP-25
+    ops: [getTask, editContextPack, assignTask, runTaskChecks, acceptTask, returnTask, confirmTaskReview, getCodeTrace]
+    deps: [p3-s5accept]
+    est: 1.5
+    done: "7 điểm cuối đúng `openapi.yaml`; giao và chạy kiểm tra là việc nền trả `runId`; quyền nhận, trả lại theo vai trò ký Lập trình viên hoặc Trưởng nhóm kỹ thuật của cổng 5."
+    steps:
+      - ["Đăng ký 7 thao tác, kiểm quyền, việc nền qua `RunManager`", ["packages/stages/s5/src/routes.ts", "packages/stages/s5/src/routes.test.ts"], [], "Test hợp đồng và test quyền đạt"]
+  - key: p3-web-s54
+    title: "SCR-54 chi tiết TSK và SCR-55 truy vết FR tới mã nguồn"
+    layer: frontend
+    ms: M3.3
+    cmp: CMP-25
+    fr: [FR-S5-11, FR-S5-12, FR-S5-13]
+    scr: [SCR-54, SCR-55]
+    deps: [p3-api-s5task]
+    est: 3.5
+    done: "SCR-54 hiện trạng thái, bước, gói ngữ cảnh (thêm, bớt mục), tiến độ tác tử, thay đổi theo tệp, kết quả 8 kiểm tra, review, nút giao, nhận, trả lại, xác nhận đã rà, mở CR điền sẵn mã; SCR-55 mở được từ một FR và từ ma trận truy vết."
+    steps:
+      - ["SCR-54: phần đầu, bước, gói ngữ cảnh, tiến độ qua SSE, khác biệt theo tệp, kiểm tra, review, các nút theo trạng thái và quyền; mở SCR-16 với mã của TSK", ["packages/web/src/screens/s5/TaskDetail.tsx", "packages/web/src/screens/s5/s5b.test.tsx", "packages/web/src/api/s5.ts"], [], "Test giao diện; axe 0 vi phạm"]
+      - ["SCR-55 và liên kết từ SCR-11 (ma trận truy vết)", ["packages/web/src/screens/s5/CodeTrace.tsx", "packages/web/src/screens/TraceMatrix.tsx", "packages/web/src/routes.tsx", "packages/web/src/locales/vi.json", "packages/web/src/locales/en.json"], [], "Test giao diện; mở từ FR-S5-01 hiện đúng TSK"]
+  # ---------------- M3.4. SIT, DEF, UAT, biên bản ----------------
+  - key: p3-callsut
+    title: "Bộ gọi hệ thống được kiểm thử `http.callSut` (API-10) và đọc môi trường kiểm thử"
+    layer: integration
+    ms: M3.4
+    cmp: CMP-20
+    fr: [FR-S6-08]
+    api: [API-10]
+    ent: [Environment]
+    est: 2
+    note: "Mục 9 của DDD-06; `environments.yaml` thuộc CMP-27 (Pha 4): đợt này chỉ đọc tệp viết tay, không có điểm cuối và SCR-65"
+    done: "`http.callSut` chỉ gọi địa chỉ gốc của môi trường đã chọn, thời gian chờ 30 giây, không gọi lại, lấy thông tin xác thực từ kho bí mật theo `secretRef` lúc gọi và che tiêu đề xác thực trong bằng chứng; đọc `environments.yaml` đúng lược đồ `Environment` của DDD-07."
+    steps:
+      - ["`callSut(environment, request)` trong `packages/core/http`: kiểm nguồn gốc, thời gian chờ, che tiêu đề, bằng chứng yêu cầu và phản hồi", ["packages/core/http/call-sut.ts", "packages/core/http/call-sut.test.ts", "packages/core/http/index.ts"], ["BR-S6-04"], "Test: địa chỉ tuyệt đối khác nguồn gốc bị từ chối; tiêu đề `Authorization` không có trong bằng chứng"]
+      - ["Bộ đọc `.sdlc/project/environments.yaml` (chỉ đọc) theo lược đồ `Environment`", ["packages/core/project/environments.ts", "packages/core/project/environments.test.ts"], [], "Tệp sai lược đồ báo ERR-TRC-01"]
+  - key: p3-s6data
+    title: "Giai đoạn 6 phần thực thi: đợt SIT, kết quả TC, kết quả bước, DEF, lịch sử trạng thái, kết quả UAT"
+    layer: database
+    ms: M3.4
+    cmp: CMP-26
+    fr: [FR-S6-10, FR-S6-21]
+    ent: [TestRun, TcResult, StepResult, Defect, StatusChange, UatResult]
+    est: 1.5
+    done: "Đọc, ghi `runs/`, `defects/DEF-nnn.yaml`, `uat/`, `evidence/` đúng lược đồ DDD-06; DEF là một tầng của chỉ mục truy vết (liên kết lên TC và yêu cầu)."
+    steps:
+      - ["Kiểu và lược đồ 6 thực thể; ghi với thứ tự khóa cố định; bộ nạp mã DEF cho chỉ mục", ["packages/stages/s6/src/exec-model.ts", "packages/stages/s6/src/exec-store.ts", "packages/stages/s6/src/exec-store.test.ts", "packages/stages/s6/src/defect-codes.ts", "packages/stages/s6/src/index.ts"], ["BR-S6-02", "BR-S6-04"], "Đọc ghi khứ hồi; DEF thiếu `requirement` và không `outOfScope` bị lược đồ từ chối"]
+  - key: p3-s6sit
+    title: "Giai đoạn 6: chạy đợt SIT, nhập kết quả thủ công, TC không ổn định, tỷ lệ đạt"
+    layer: backend
+    ms: M3.4
+    cmp: CMP-26
+    fr: [FR-S6-08, FR-S6-09, FR-S6-17, FR-S6-21]
+    deps: [p3-s6data, p3-callsut]
+    est: 3.5
+    note: "Mục 5.3, 5.4 của DDD-06"
+    done: "`startTestRun` kiểm bản build, môi trường (ERR-S6-01), kết nối 30 giây (ERR-S6-07), chạy nền: TC API diễn giải `scripts/api`, TC giao diện chạy Playwright qua CMP-19, TC thủ công `not_run`; `tcOutcome`, cờ không ổn định, tỷ lệ đạt đúng ví dụ của SRS-06."
+    steps:
+      - ["`startTestRun` chạy nền qua `RunManager`, bằng chứng ở `evidence/SIT-nnn/<TC>/`; trình diễn giải `scripts/api/<TC>.yaml`; chạy `scripts/ui/<TC>.spec.ts` với `BASE_URL`", ["packages/stages/s6/src/sit.ts", "packages/stages/s6/src/sit.test.ts", "packages/stages/s6/src/api-script.ts", "packages/core/browser/run.ts"], ["BR-S6-04", "BR-S6-24"], "Test với máy chủ thử cục bộ: 1 TC API đạt, 1 TC API không đạt có bằng chứng"]
+      - ["`tcOutcome`, TC không ổn định, `truncate1` cho tỷ lệ đạt; `saveManualResult` (ERR-S6-06)", ["packages/stages/s6/src/outcome.ts", "packages/stages/s6/src/outcome.test.ts"], ["BR-S6-23", "BR-S6-24"], "Ví dụ: truncate1(188, 200) = 94,0; pass, fail, pass, pass, pass trên cùng build thì pass"]
+  - key: p3-s6script
+    title: "Giai đoạn 6: tác tử viết kịch bản tự động (skill test-script)"
+    layer: other
+    ms: M3.4
+    cmp: CMP-26
+    fr: [FR-S6-07]
+    deps: [p3-s6sit]
+    est: 2
+    done: "Tác tử `test-script` viết `scripts/ui/<TC>.spec.ts` và `scripts/api/<TC>.yaml` cho TC tự động của bộ đã duyệt, mỗi tệp ghi mã TC, commit theo TC; tệp giao diện nhập module khác `@playwright/test` bị loại."
+    steps:
+      - ["Skill `test-script`, `AgentDefinition` (phạm vi ghi `docs/TEST/scripts`), quét câu lệnh `import`, `require` khi commit đơn vị", ["packages/stages/s6/skills/test-script/SKILL.md", "packages/stages/s6/src/agents.ts", "packages/stages/s6/src/agents.test.ts", "packages/stages/s6/src/script-scan.ts"], [], "Test với bộ nối giả: tệp nhập `fs` bị loại"]
+  - key: p3-s6def
+    title: "Giai đoạn 6: sổ lỗi, kiểm thử lại, UAT, biên bản nghiệm thu, lỗi lọt, CHK-S6 phần thực thi"
+    layer: backend
+    ms: M3.4
+    cmp: CMP-26
+    fr: [FR-S6-10, FR-S6-11, FR-S6-12, FR-S6-13, FR-S6-14, FR-S6-15, FR-S6-16, FR-S6-20]
+    deps: [p3-s6sit]
+    est: 3.5
+    note: "Mục 5.5, 5.6, 8 của DDD-06"
+    done: "DEF theo sơ đồ trạng thái (ERR-DOC-01, ERR-S6-03, 04, 05); sang Chờ kiểm thử lại thì tự chạy đợt SIT trên `fixBuild`; UAT chặn khi còn DEF Nghiêm trọng, Cao (ERR-S6-02); biên bản 5 mục sinh không qua tác tử; CHK-S6-03 đến 07, 09, 11 chạy trên dữ liệu thật."
+    steps:
+      - ["`createDefect` (mức gợi ý theo BR-S6-25), `changeDefectStatus`, kiểm thử lại tự động, lỗi lọt theo BR-S6-22", ["packages/stages/s6/src/defects.ts", "packages/stages/s6/src/defects.test.ts"], ["BR-S6-02", "BR-S6-06", "BR-S6-07", "BR-S6-22", "BR-S6-25"], "Ví dụ SRS-06: đóng DEF khi TC chưa đạt trên `fixBuild` thì ERR-S6-04"]
+      - ["Kịch bản UAT theo UC từ `kich-ban-uat`; `startUat`, `saveUatResult`; `composeAcceptanceReport` 5 mục, một commit, xuất DOCX qua trình xuất bản", ["packages/stages/s6/src/uat.ts", "packages/stages/s6/src/uat.test.ts", "packages/stages/s6/src/acceptance.ts", "packages/stages/s6/src/acceptance.test.ts"], ["BR-S6-03"], "Còn 1 DEF Cao chưa đóng thì ERR-S6-02"]
+      - ["Phần thực thi của CHK-S6 (03 đến 07, 09, 11) và bộ thu thập kết quả theo bản build ghi ở biên bản", ["packages/stages/s6/src/checks.ts", "packages/stages/s6/src/checks.test.ts"], ["BR-S6-03", "BR-S6-23"], "Test: TC Bắt buộc `not_run` trên bản build nộp cổng bị CHK-S6-03 báo"]
+  - key: p3-api-s6
+    title: "Điểm cuối thực thi của giai đoạn 6"
+    layer: api
+    ms: M3.4
+    cmp: CMP-26
+    ops: [listTestRuns, startTestRun, getTestRun, saveManualResult, listDefects, createDefect, changeDefectStatus, listUatResults, startUat, saveUatResult, composeAcceptanceReport]
+    deps: [p3-s6def]
+    est: 1.5
+    done: "11 điểm cuối đúng `openapi.yaml`; quyền theo mục 5.7 DDD-06 (Hoãn cần vai trò ký Trưởng nhóm kiểm thử, ghi UAT cần vai trò Người dùng nghiệp vụ); test hợp đồng đạt."
+    steps:
+      - ["Đăng ký 11 thao tác vào bảng đường của giai đoạn 6, kiểm quyền", ["packages/stages/s6/src/routes.ts", "packages/stages/s6/src/routes.test.ts", "packages/server/src/routes/stages.ts"], [], "Test hợp đồng và test quyền đạt"]
+  - key: p3-web-s6
+    title: "SCR-60 đến SCR-64: đợt SIT, nhập kết quả thủ công, sổ lỗi, phiên UAT, biên bản nghiệm thu"
+    layer: frontend
+    ms: M3.4
+    cmp: CMP-26
+    fr: [FR-S6-08, FR-S6-09, FR-S6-10, FR-S6-14, FR-S6-15]
+    scr: [SCR-60, SCR-61, SCR-62, SCR-63, SCR-64]
+    deps: [p3-api-s6]
+    est: 4
+    done: "5 màn hình theo prototype; từ bước UAT Không đạt mở biểu mẫu DEF đã điền `uatStep`; SCR-59 thêm lại liên kết \"Mở đợt chạy SIT\" (CR số 14 điểm 32)."
+    steps:
+      - ["SCR-60, SCR-61: chọn bản build, môi trường, tiến độ qua SSE, kết quả theo TC và FR, bằng chứng, TC không ổn định, tỷ lệ đạt; nhập kết quả từng bước", ["packages/web/src/screens/s6/TestRun.tsx", "packages/web/src/screens/s6/ManualResult.tsx", "packages/web/src/screens/s6/s6b.test.tsx", "packages/web/src/api/s6.ts"], [], "Test giao diện; axe 0 vi phạm"]
+      - ["SCR-62, SCR-63, SCR-64: sổ lỗi và chi tiết DEF, phiên UAT, biên bản; liên kết từ SCR-59", ["packages/web/src/screens/s6/Defects.tsx", "packages/web/src/screens/s6/Uat.tsx", "packages/web/src/screens/s6/Acceptance.tsx", "packages/web/src/screens/s6/Coverage.tsx", "packages/web/src/routes.tsx", "packages/web/src/locales/vi.json", "packages/web/src/locales/en.json"], [], "Test giao diện; axe 0 vi phạm"]
+  # ---------------- M3.5. Đóng Pha 3 ----------------
+  - key: p3-e2e
+    title: "Test giao diện đầu cuối của giai đoạn 5, 6 và báo cáo chi phí; chụp lại prototype của màn hình mới"
+    layer: other
+    ms: M3.5
+    cmp: CMP-16
+    fr: [FR-S5-11, FR-S6-08, FR-AIC-09]
+    deps: [p3-web-s53, p3-web-s54, p3-web-s6, p3-toolcfg]
+    est: 2
+    done: "Playwright (Chromium, Edge) có luồng UC-15.1 đến 15.5, UC-16.2 đến 16.5 và SCR-17 trên dự án thử; Edge đạt với thời gian chờ mặc định."
+    steps:
+      - ["`s5.spec.ts`, `s6-exec.spec.ts`, `usage.spec.ts` với dự án thử và bộ nối Claude giả", ["packages/web/e2e/s5.spec.ts", "packages/web/e2e/s6-exec.spec.ts", "packages/web/e2e/usage.spec.ts", "packages/web/e2e/fixtures.ts"], [], "Chromium và Edge đạt trên máy đám mây và máy Windows"]
+  - key: p3-close
+    title: "Đóng Pha 3: dự án mẫu chạy giai đoạn 5, 6 trên sản phẩm, cổng 5 và 6, dọn tập lệnh cũ"
+    layer: other
+    ms: M3.5
+    cmp: CMP-25
+    fr: [FR-S5-04, FR-S5-17, FR-S6-15]
+    deps: [p3-e2e, p3-s5gate, p3-s6script]
+    est: 3
+    note: "CR số 14 điểm 44 (bỏ `tools/tsd-ddd/gen.py`, `spec/*.txt`); `tools/plan/design.py` chuyển sang đọc `docs/DDD/_data`"
+    done: "Trên SDLC-Studio: ít nhất một TSK của P3 giao qua sản phẩm, qua 8 kiểm tra và được nhận; một đợt SIT trên bản build của Studio (môi trường SIT là phiên `sdlc serve` thứ hai), UAT một UC, biên bản nghiệm thu; cổng 5 và cổng 6 nộp, review, ký trên sản phẩm; `tools/plan` đọc `_data` và `tools/tsd-ddd` cũ được bỏ; biên bản `tools/dev/p3-acceptance.md`."
+    steps:
+      - ["`tools/plan/design.py` đọc `docs/DDD/_data/entities.yaml`, `endpoints.yaml`; bỏ `tools/tsd-ddd/gen.py`, `spec/*.txt`; `gen.py --check` vẫn đạt", ["tools/plan/design.py", "tools/tsd-ddd/README.md"], [], "`python3 tools/plan/gen.py --check` đạt mọi kiểm tra"]
+      - ["Chạy giai đoạn 5, 6 của SDLC-Studio trên sản phẩm theo kịch bản và ghi biên bản (số TSK giao qua sản phẩm, kết quả kiểm tra, chi phí theo SCR-17, số cờ review của cổng 5, 6)", ["tools/dev/p3-acceptance.md", "tools/dev/sit-env.mjs"], [], "Cổng 5 và cổng 6 ở Đã ký trên bản sao; biên bản đủ số liệu"]

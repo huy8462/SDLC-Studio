@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-032
 batch: P0
 description: Kiểm thử giao diện của Pha 0 bằng Playwright và axe-core. Mục 10 của DDD tổng quan; NFR-17, NFR-18. Luồng theo `docs/UIUX/flows.yaml` của UC-1.1 đến 1.4, 2.1, 2.2, 2.4, 3.1, 7.1.
@@ -41,5 +41,6 @@ steps:
   verify: CI xanh có báo cáo Playwright đính kèm
 doneCriteria: 9 luồng UC của Pha 0 chạy xanh trên Chromium, Firefox, Edge; 0 vi phạm axe mức nghiêm trọng trên 8 SCR của Pha 0 (SCR-01 đến 05, 07, 19, 20). Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 07aaec685ba54cd96a7cec080a8b389258f0da4b

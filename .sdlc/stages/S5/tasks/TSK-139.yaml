@@ -1,0 +1,48 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-139
+batch: P3
+description: 'SCR-60 đến SCR-64: đợt SIT, nhập kết quả thủ công, sổ lỗi, phiên UAT, biên bản nghiệm thu'
+layer: frontend
+milestone: M3.4. Đợt SIT, sổ lỗi, UAT và biên bản nghiệm thu
+cmp: CMP-26
+frCodes:
+- FR-S6-08
+- FR-S6-09
+- FR-S6-10
+- FR-S6-14
+- FR-S6-15
+defCodes: []
+designRefs:
+- SCR-60
+- SCR-61
+- SCR-62
+- SCR-63
+- SCR-64
+dependsOn:
+- TSK-138
+steps:
+- order: 1
+  action: 'SCR-60, SCR-61: chọn bản build, môi trường, tiến độ qua SSE, kết quả theo TC và FR, bằng chứng, TC không ổn định, tỷ lệ đạt; nhập kết quả từng bước'
+  files:
+  - packages/web/src/screens/s6/TestRun.tsx
+  - packages/web/src/screens/s6/ManualResult.tsx
+  - packages/web/src/screens/s6/s6b.test.tsx
+  - packages/web/src/api/s6.ts
+  brCodes: []
+  verify: Test giao diện; axe 0 vi phạm
+- order: 2
+  action: 'SCR-62, SCR-63, SCR-64: sổ lỗi và chi tiết DEF, phiên UAT, biên bản; liên kết từ SCR-59'
+  files:
+  - packages/web/src/screens/s6/Defects.tsx
+  - packages/web/src/screens/s6/Uat.tsx
+  - packages/web/src/screens/s6/Acceptance.tsx
+  - packages/web/src/screens/s6/Coverage.tsx
+  - packages/web/src/routes.tsx
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  brCodes: []
+  verify: Test giao diện; axe 0 vi phạm
+doneCriteria: 5 màn hình theo prototype; từ bước UAT Không đạt mở biểu mẫu DEF đã điền `uatStep`; SCR-59 thêm lại liên kết "Mở đợt chạy SIT" (CR số 14 điểm 32). Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

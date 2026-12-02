@@ -57,6 +57,8 @@ import {
   ddData,
   dddDocIdOf,
   DDD_FILES,
+  GENERATOR_CONFIG_FILE,
+  generatorConfig,
   generate,
   generatedDrift,
   SSE_EVENT_ENTITY,
@@ -619,10 +621,23 @@ const chk03: CheckDefinition = {
       );
       return { violations: out };
     }
+    const config = generatorConfig(snap.data.get(GENERATOR_CONFIG_FILE));
+    if (!config.ok) {
+      const p = config.error.params;
+      out.push(
+        v(
+          undefined,
+          undefined,
+          `Cấu hình bộ sinh sai (${GENERATOR_CONFIG_FILE} ${String(p['path'] ?? '')}): ${String(p['reason'] ?? config.error.code)}`,
+          config.error.code,
+        ),
+      );
+      return { violations: out };
+    }
     const dddFiles = viewOf(snap).ddd;
     const byPath = new Map(dddFiles.map((f) => [f.path, f]));
     const texts = new Map(dddFiles.map((f) => [f.path, textOf(snap, f)]));
-    const generated = generate({ ...data.value, texts });
+    const generated = generate({ ...data.value, texts, config: config.value });
     for (const d of generatedDrift(snap.texts, generated)) {
       // Tệp không đọc được đã là một vi phạm ERR-S3-03 ở trên.
       if (oasUnreadable && d.path === API_SPEC_FILES.openapi) continue;

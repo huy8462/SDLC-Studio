@@ -9,6 +9,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   readdirSync,
   rmSync,
   writeFileSync,
@@ -19,6 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 import AxeBuilder from '@axe-core/playwright';
 import { test as base, expect, type APIRequestContext, type Page } from '@playwright/test';
+import { parse, stringify } from 'yaml';
 
 export const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 const CLI = join(ROOT, 'packages', 'cli', 'bin', 'sdlc.js');
@@ -239,6 +241,22 @@ export function commitFiles(dir: string, files: Record<string, string>, message:
   ]);
 }
 
+/**
+ * Nội dung `project.yaml` của dự án trong repo tạm với các cổng trước `gate` không bắt buộc (pha hiện
+ * tại lên ít nhất 4), để giai đoạn của `gate` mở mà không cần ký các cổng trước. Ghi vào repo bằng
+ * `commitFiles` cùng dữ liệu mẫu.
+ */
+export function optionalGatesBefore(dir: string, gate: number): Record<string, string> {
+  const path = '.sdlc/project/project.yaml';
+  const project = parse(readFileSync(join(dir, path), 'utf8')) as {
+    currentPhase: number;
+    gates: { gate: number; required: boolean }[];
+  };
+  project.currentPhase = Math.max(project.currentPhase, 4);
+  for (const g of project.gates) if (g.gate < gate) g.required = false;
+  return { [path]: stringify(project) };
+}
+
 /** Gọi API với cookie phiên của trang. */
 export async function api(
   page: Page,
@@ -319,7 +337,9 @@ export async function signGate(page: Page, studio: Studio, code: string, gate: n
       page.waitForResponse((r) => r.request().method() === 'POST' && r.url().endsWith('/approve')),
       approve.click(),
     ]);
-    expect(approved.status()).toBe(201);
+    // 201: chữ ký mới; 200: vai trò này đã ký lần nộp đó (máy chủ trả chữ ký cũ, ví dụ trang nạp
+    // lại trước khi trạng thái cổng cập nhật). Cả hai đều hợp lệ, vòng lặp kiểm trạng thái cổng.
+    expect([200, 201]).toContain(approved.status());
     const gates = (await api(page, studio, 'GET', `/projects/${code}/gates`)) as {
       gate: number;
       status: string;
