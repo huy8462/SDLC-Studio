@@ -1,0 +1,10 @@
+# TaskCheckResult theo DDD-05 mục 3.2. Ghi bằng SDLC Studio.
+task: TSK-142
+commit: 97cb4b6b51d7dc8ca0b6d89602cb33b471eb2895
+checkType: dependencies
+tool: osv-scanner
+outcome: pass
+findings:
+- level: warning
+  location: C:/s3h/worktrees/SDLC-STUDIO/tsk-TSK-142/package-lock.json
+  description: "CVE-2026-103923: Package 'katex@0.16.47' is vulnerable to 'CVE-2026-103923' (also known as 'GHSA-238p-pmpm-9mq7')."
