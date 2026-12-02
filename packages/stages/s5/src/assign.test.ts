@@ -153,6 +153,11 @@ describe('quy ước commit (FR-S5-06, FR-S5-16)', () => {
     expect(refsOf(msg)).toEqual(['FR-AB-01', 'BR-AB-02']);
     expect(commitProblem(t, C(msg))).toBeUndefined();
     expect(refsOf('TSK-001: Refs: FR-AB-01')).toBeUndefined();
+    // Claude Code tách Co-Authored-By thành đoạn riêng sau Refs (test Windows Pha 3).
+    const split = 'TSK-001: lưu mục\n\nThân.\n\nRefs: FR-AB-01\n\nCo-Authored-By: X <x@x>';
+    expect(refsOf(split)).toEqual(['FR-AB-01']);
+    expect(commitProblem(t, C(split))).toBeUndefined();
+    expect(refsOf('TSK-001: lưu mục\n\nRefs: FR-AB-01\n\nThân viết sau.')).toBeUndefined();
   });
 
   it('TSK có DEF cần tệp test đổi chứa mã DEF', () => {
