@@ -22,6 +22,8 @@ sourceHashes:
   "11": 408acd2176551eb213829cab73a6a6827f43dc0026fcf0cb7966c304c111daaf
   "12": e6d4a202de873c7a0973755c6eb8a4d201a2243ea3acd2d79a5787f60b6d5367
   "13": a88ae2e51b5bd7819da4f191b45f1b5f20130cb35cd5a7005410ae5bed5e94a8
+  "14": 3afc075d5a105e5261fbc9c441b8f4478fc5ce354edad138f2ba5c557fed4f0c
+  bang-ghi-nhan-thay-doi: edc7a1724c4e1dc7b99003c8ea5c240ad35b13bb9653608296dff3f74a8fe596
 ---
 # SDLC Studio UAT scripts, Phase 3
 
@@ -462,3 +464,64 @@ Performed by: a person holding the Business unit role, on the build that passed 
 | 2 | Open a revision while an unapproved revision already exists | The system refuses | FR-S5-21 |
 | 3 | Approve a change request on a requirement of the iteration | Related tasks not yet accepted carry the needs re-review mark and cannot be assigned | FR-S5-22 |
 | 4 | Confirm the re-review | The mark is removed; the task can be assigned | FR-S5-22 |
+
+## 14. Stage 6: test cases, SIT and UAT
+
+### UC-16.1 Generate and approve test cases
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Generate test cases from the signed SRS | Each test case has complete information; rules with thresholds have test cases at the threshold and next to the threshold; each numeric example has a test case using exactly its values | FR-S6-01, FR-S6-02, FR-S6-03 |
+| 2 | View the test cases of integrations and screens | Test cases exist for inputs, error codes, validation rules, permissions, states | FR-S6-04 |
+| 3 | View the test data | The data is marked as sample data; there is no real data | FR-S6-05 |
+| 4 | View the coverage matrix | Each requirement has its test case count; codes without test cases are marked | FR-S6-06 |
+| 5 | View the test plan | Has the scope, environment, entry and exit criteria of SIT and UAT | FR-S6-18 |
+| 6 | The Test lead approves the test case set, then edits the expected result of one test case | The edit is recorded and flagged, with a comparison against the source rule | FR-S6-19 |
+
+### UC-16.2 Write automated scripts
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Run automated script writing when gate 5 is signed | Each automated test case has one script recording exactly its test case code | FR-S6-07 |
+
+### UC-16.3 Run a SIT round and enter manual results
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Run a SIT round before choosing a build | The system reports that a build and environment must be chosen | FR-S6-08 |
+| 2 | Choose a build and environment, run the SIT round | Each test case has a result linked to the build, with a screenshot or the request and response content; the pass rate is shown | FR-S6-08, FR-S6-21 |
+| 3 | Enter a manual test case result, marking a step as failed without a comment | The system reports that a comment is required | FR-S6-09 |
+| 4 | View a test case that gives different results between two runs on the same build | The test case is marked as flaky | FR-S6-17 |
+
+### UC-16.4 Manage defects
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Create a defect from a failed test case | The defect is prefilled with the test case, requirement code, build, reproduction steps, evidence | FR-S6-10 |
+| 2 | Move a defect to Deferred with a decision maker holding the gate 6 signer role and a reason | The defect moves to Deferred, with the reason and decision maker | FR-S6-11 |
+| 3 | Move a defect to Awaiting retest | The test case that found the defect and the test cases with the same requirement are rerun on the build containing the fix | FR-S6-12 |
+| 4 | Close a defect while the test case has not passed on the build containing the fix | The system reports that there is no passing retest result yet | FR-S6-12 |
+| 5 | View the number of defects leaked from SIT to UAT | The leaked defect count matches the UAT defects whose test cases passed in SIT on the same build | FR-S6-16 |
+
+### UC-16.5 Perform UAT
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Start a UAT session while a High severity defect is still being fixed | The system refuses, with the code of the open defect | FR-S6-20 |
+| 2 | Start a UAT session when no Critical or High defect remains unclosed | Sees the list of scripts by use case written in business language; each step has an expected result and a requirement code | FR-S6-13, FR-S6-20 |
+| 3 | Record Pass for every step of a script | The use case has a Pass result linked to the build | FR-S6-14, FR-S6-21 |
+| 4 | Record Fail for a step with a comment | A new defect is created, prefilled with the use case, step, requirement code, build, comment | FR-S6-14 |
+
+### UC-16.6 Prepare the acceptance record
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Prepare the acceptance record | The record has 5 sections: scope, build, results by use case, open defects and decisions, conclusion | FR-S6-15 |
+| 2 | Export the record to DOCX in both languages | There are 2 DOCX files | FR-S6-15 |
+
+## Change log
+
+<!-- sdlc:changelog -->
+| Old version | Change date | Changed location | Change description | Reason for change | New version |
+|---|---|---|---|---|---|
+| (none) | 02/12/2026 | Entire document | Drafted the first version from the signed SRS set | Opening the test design part of stage 6 (BR-COR-25) | 0.1 |
