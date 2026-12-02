@@ -118,6 +118,10 @@ export function toolEnv(
   out['CI'] = '1';
   out['NO_COLOR'] = '1';
   out['FORCE_COLOR'] = '0';
+  // Công cụ viết bằng Python (Semgrep) ghi báo cáo theo bảng mã của hệ điều hành; trên Windows là
+  // cp1252 nên báo cáo có ký tự ngoài bảng mã bị lỗi UnicodeEncodeError, không ghi được (L của test
+  // Windows Pha 3). Ép Python dùng UTF-8.
+  out['PYTHONUTF8'] = '1';
   return out;
 }
 

@@ -156,6 +156,7 @@ describe('tools.run (API-09; TSK-118)', () => {
       CI: '1',
       NO_COLOR: '1',
       FORCE_COLOR: '0',
+      PYTHONUTF8: '1',
     });
   });
 
