@@ -47,13 +47,21 @@ function currentOffset() {
   return offset;
 }
 
+// Phiên đăng nhập (session.js của máy chủ) dùng giờ thật: đặt ngày hệ thống xa hơn thời gian chờ 12 giờ
+// của phiên không làm phiên của bộ khung hết hạn (SYS-04) và mất luôn cho các TC sau.
+const SESSION_MODULE = /[\\/]server[\\/]dist[\\/]session\.js/;
+function shift() {
+  const o = currentOffset();
+  return o !== 0 && SESSION_MODULE.test(new Error().stack ?? '') ? 0 : o;
+}
+
 class SitDate extends RealDate {
   constructor(...args) {
-    if (args.length === 0) super(RealDate.now() + currentOffset());
+    if (args.length === 0) super(RealDate.now() + shift());
     else super(...args);
   }
   static now() {
-    return RealDate.now() + currentOffset();
+    return RealDate.now() + shift();
   }
 }
 if (SIM_DIR) globalThis.Date = SitDate;

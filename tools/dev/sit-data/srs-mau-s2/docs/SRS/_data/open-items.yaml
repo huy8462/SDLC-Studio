@@ -1,0 +1,6 @@
+items:
+  - no: 3
+    content: Ngưỡng thời gian phản hồi của tra cứu số dư
+    options: [3 giây, 5 giây]
+    recommendation: 3 giây
+    blocking: none

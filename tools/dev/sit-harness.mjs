@@ -6,7 +6,9 @@
 //
 //   POST /__sit/reset  {state: "S0".."S6" | điểm có tên, as?: "A".."F", fixture?: string | string[], claude?: kịch bản,
 //                       khac?: "none", connection?: "none", moi?: mã dự án mới,
-//                       noUser?: true (chưa có người dùng cục bộ)}
+//                       noUser?: true (chưa có người dùng cục bộ),
+//                       readOnly?: true (repo-chi-doc không ghi được kể cả khi chạy bằng root),
+//                       sign?: [số cổng] (nộp và ký các cổng sau khi áp bộ dữ liệu)}
 //        Đưa DA-MAU về trạng thái chuẩn (sit-seed-states.yaml), phân vai người dùng cục bộ như người dùng
 //        mẫu `as`, áp bộ dữ liệu `fixture` (sit-fixtures.mjs), đặt kịch bản của bộ giả lập Claude.
 //   POST /__sit/down   Hệ thống "dừng": cổng trung gian cắt mọi kết nối tới khi gọi /__sit/up.
@@ -17,6 +19,8 @@
 //        (người dùng sửa ngoài hệ thống), trả {commit}.
 //   POST /__sit/inspect {repo?, files?}   Số commit, commit đầu, tệp có hay không, cây làm việc sạch.
 //   POST /__sit/cli {args}   Chạy lệnh `sdlc <args>` trong repo DA-MAU (API-04, API-05), trả {code, stdout, stderr}.
+//   POST /__sit/scan {path?}   Quét bí mật, dữ liệu cá nhân trong thư mục <repo SDLC Studio>/<path> (mặc định evals),
+//        trả {files, count, findings, emails} (TC-EVL-011).
 //
 // Kịch bản giao diện chỉ được nhập `@playwright/test`, kịch bản API chỉ gọi được địa chỉ môi trường, nên
 // bước chuẩn bị đi qua chính địa chỉ môi trường. Điểm điều khiển chỉ có ở môi trường SIT cục bộ này,
@@ -33,6 +37,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -69,6 +74,7 @@ export const SAMPLE_POINTS = {
   'G3-CHO-KY': '3b4ec8f6', // cổng 3 lần 2 Chờ ký, điểm gắn cờ đã Chấp nhận
   'G5-KHONG-DAT': '1016b757', // cổng 5 lần 2 không đạt CHK Chặn
 };
+const BINARY_EXT = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'pdf', 'docx', 'xlsx', 'zip', 'gz'];
 const AUTHOR = ['-c', 'user.name=Bộ khung SIT', '-c', 'user.email=sit@example.invalid'];
 
 const git = (cwd, args) =>
@@ -157,6 +163,11 @@ async function startSut(port, binDir, simDir, mockPort) {
     proc.stderr.on('data', onData);
     proc.on('exit', (code) => fail(new Error(`sdlc serve thoát ${code}: ${out}`)));
   });
+  // Lỗi của hệ thống được kiểm thử (ví dụ tiến trình dừng ngoài dự kiến) ghi vào nhật ký của bộ khung.
+  proc.stderr.on('data', (b) => process.stderr.write(b));
+  proc.on('exit', (code, signal) =>
+    console.error(`Hệ thống được kiểm thử thoát: ${code ?? signal}`),
+  );
   return { ...started, proc, home };
 }
 
@@ -190,6 +201,7 @@ export class SitStates {
 
   async build() {
     const { dir } = this;
+    if (existsSync(dir)) this.resetReadOnly(false); // bỏ cờ bất biến của lần chạy trước (TC-PRJ-005)
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir, { recursive: true });
     for (const r of TEST_DIRS.emptyRepos) {
@@ -259,6 +271,13 @@ export class SitStates {
       ...this.usersFile.roles.filter((r) => ids.has(r.userId)),
     ];
     writeFileSync(uf, USERS_HEADER + stringify(users));
+    // Lịch sử mẫu trước TSK-148 có `.sdlc/.gitattributes` chỉ `* text eol=lf`: ảnh PNG trong .sdlc luôn
+    // hiện "đã sửa" và tác tử bị loại sai (ERR-S4-05, ERR-PRJ-05). Trạng thái chuẩn dùng bản đã sửa.
+    writeFileSync(
+      join(this.repo, '.sdlc/.gitattributes'),
+      `* text eol=lf\n${BINARY_EXT.map((x) => `*.${x} binary`).join('\n')}\n`,
+    );
+    git(this.repo, ['add', '--renormalize', '.sdlc']);
     git(this.repo, ['add', '.sdlc/project/project.yaml', '.sdlc/project/users.yaml']);
     git(this.repo, [
       'commit',
@@ -334,7 +353,10 @@ export class SitStates {
     const commits = head ? Number(git(dir, ['rev-list', '--count', 'HEAD'])) : 0;
     const exists = Object.fromEntries(files.map((f) => [f, existsSync(join(dir, f))]));
     const status = git(dir, ['status', '--porcelain']);
-    return { dir, head, commits, exists, clean: status === '' };
+    // Tác giả và thời điểm của commit đầu (TC-PRJ-033, TC-DOC-003).
+    const author = head ? git(dir, ['log', '-1', '--format=%an <%ae>']) : null;
+    const authorDate = head ? git(dir, ['log', '-1', '--format=%aI']) : null;
+    return { dir, head, commits, exists, clean: status === '', author, authorDate };
   }
 
   /**
@@ -362,22 +384,49 @@ export class SitStates {
     }
   }
 
-  async reset({ state = 'S6', as, fixture, claude, khac, connection, moi, noUser }) {
+  async reset({
+    state = 'S6',
+    as,
+    fixture,
+    claude,
+    khac,
+    connection,
+    moi,
+    noUser,
+    readOnly,
+    sign,
+  }) {
     const point = SAMPLE_POINTS[state] ? state : undefined;
     const n = point ? 9 : Number(String(state).replace(/^S/, ''));
     if (!point && !(n >= 0 && n <= 6)) throw new Error(`Trạng thái không hợp lệ: ${state}`);
+    // Lần chạy tác tử còn chạy từ TC trước (bộ giả lập "hang", TC-S5) được dừng trước khi đặt lại repo.
+    await this.stopRunning();
     this.resetKhac(khac);
     await this.resetExtras(moi);
+    this.resetReadOnly(readOnly);
     this.resetConnection(connection, noUser);
     this.mock?.reset();
     writeClock(this.simDir, undefined);
     rmSync(this.repo, { recursive: true, force: true, maxRetries: 5 });
+    // Cây làm việc của TSK (tác tử code, TC-S5) gắn với repo cũ: bỏ cùng repo.
+    rmSync(join(this.home, 'worktrees', 'DA-MAU'), { recursive: true, force: true, maxRetries: 5 });
     if (n === 0) {
       if (this.registered()) this.unregister();
       mkdirSync(this.repo);
       git(this.repo, ['init', '-q', '-b', 'main']);
     } else {
-      git(this.dir, ['clone', '-q', '-b', `sit/${point ?? `S${n}`}`, this.store, this.repo]);
+      // Việc nền của TC trước (review sau khi nộp cổng) có thể ghi lại vào thư mục repo vừa xóa: xóa lại
+      // rồi chép lại, tối đa 20 lần cách nhau 250 ms (a3, TC-S1-053 rồi TC-S1-054).
+      for (let i = 0; ; i += 1) {
+        try {
+          git(this.dir, ['clone', '-q', '-b', `sit/${point ?? `S${n}`}`, this.store, this.repo]);
+          break;
+        } catch (e) {
+          if (i >= 20 || !/already exists/.test(String(e?.message))) throw e;
+          Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250);
+          rmSync(this.repo, { recursive: true, force: true, maxRetries: 5 });
+        }
+      }
       git(this.repo, ['checkout', '-q', '-B', 'main']);
       git(this.repo, ['remote', 'remove', 'origin']);
       if (!this.registered())
@@ -386,12 +435,19 @@ export class SitStates {
           '/projects',
           projectBody('DA-MAU', 'Dự án mẫu ngân hàng', this.repo),
         );
-      if (as && as !== 'A') this.actAs(as);
+      if (as && as !== 'A' && !sign) this.actAs(as);
       const fixtures = fixture === undefined ? [] : [fixture].flat();
       if (fixtures.length > 0) {
         // Nạp lại mỗi lần để sửa bộ dữ liệu không phải khởi động lại bộ khung.
         const { applyFixtures } = await import(`./sit-fixtures.mjs?t=${Date.now()}`);
         applyFixtures(this.repo, fixtures, { state: n, users: this.users });
+      }
+      if (sign) {
+        // `sign: [1, 2]`: nộp và ký các cổng theo thứ tự sau khi áp bộ dữ liệu (người dùng mẫu A đủ vai trò,
+        // review giả lập không gắn cờ), rồi mới phân vai `as` (TC-CHG: dự án nhỏ có cổng 1, 2 Đã ký).
+        writeSimScenario(this.simDir, undefined);
+        for (const g of [sign].flat()) await this.signGate(Number(g));
+        if (as && as !== 'A') this.actAs(as);
       }
     }
     writeSimScenario(this.simDir, claude);
@@ -403,8 +459,116 @@ export class SitStates {
       khac: khac ?? null,
       moi: moi ?? null,
       noUser: noUser === true,
+      readOnly: readOnly === true,
+      sign: sign ?? null,
     };
     return this.current;
+  }
+
+  /**
+   * `readOnly: true` (TC-PRJ-005): bộ khung chạy bằng root thì quyền 555 không chặn ghi, nên repo-chi-doc
+   * được đặt cờ bất biến (`chattr +i`) tới lần reset sau. Mỗi lần reset bỏ cờ và đưa repo-chi-doc về repo
+   * trống (lần chạy trước có thể đã ghi vào khi chưa đặt cờ).
+   */
+  resetReadOnly(readOnly) {
+    const root = process.getuid?.() === 0;
+    for (const r of TEST_DIRS.readOnly) {
+      const d = join(this.dir, r);
+      if (!existsSync(d)) continue;
+      if (root) {
+        try {
+          execFileSync('chattr', ['-R', '-i', d], { stdio: 'pipe' });
+        } catch {
+          // Hệ tệp không hỗ trợ cờ bất biến.
+        }
+      }
+      if (existsSync(join(d, '.git', 'refs', 'heads', 'main'))) {
+        chmodSync(d, 0o755);
+        rmSync(d, { recursive: true, force: true, maxRetries: 5 });
+        mkdirSync(d);
+        git(d, ['init', '-q', '-b', 'main']);
+        chmodSync(d, 0o555);
+      }
+      if (readOnly && root) {
+        try {
+          execFileSync('chattr', ['-R', '+i', d], { stdio: 'pipe' });
+        } catch {
+          // Không đặt được cờ: TC-PRJ-005 sẽ trượt vì môi trường (ghi chú trong a4-notes.md).
+        }
+      }
+    }
+  }
+
+  /** Dừng mọi lần chạy tác tử đang chạy của DA-MAU (TC-S5), chờ tối đa 20 giây. */
+  async stopRunning() {
+    try {
+      const list = await this.api('GET', '/projects/DA-MAU/runs?outcome=running');
+      const runs = Array.isArray(list.body) ? list.body : [];
+      for (const r of runs) await this.api('POST', `/projects/DA-MAU/runs/${r.runId}/stop`, {});
+      for (let i = 0; i < 40 && runs.length > 0; i += 1) {
+        const left = await this.api('GET', '/projects/DA-MAU/runs?outcome=running');
+        if (!Array.isArray(left.body) || left.body.length === 0) break;
+        await new Promise((ok) => setTimeout(ok, 500));
+      }
+      // Lần chạy vừa dừng còn ghi kết quả vào repo: chờ thêm trước khi xóa repo.
+      if (runs.length > 0) await new Promise((ok) => setTimeout(ok, 3000));
+      // Lần chạy chưa kịp ghi vào repo (giao việc còn đang xử lý) vẫn giữ tiến trình giả lập: dừng tiến
+      // trình claude-sim của bộ khung này (Linux, theo biến SDLC_SIM_DIR).
+      let killed = 0;
+      for (const pid of existsSync('/proc')
+        ? readdirSync('/proc').filter((d) => /^\d+$/.test(d))
+        : []) {
+        try {
+          const cmd = readFileSync(`/proc/${pid}/cmdline`, 'utf8');
+          if (!cmd.includes('claude-sim.mjs')) continue;
+          if (
+            !readFileSync(`/proc/${pid}/environ`, 'utf8')
+              .split('\0')
+              .includes(`SDLC_SIM_DIR=${this.simDir}`)
+          )
+            continue;
+          process.kill(Number(pid), 'SIGKILL');
+          killed += 1;
+        } catch {
+          // tiến trình đã kết thúc
+        }
+      }
+      if (killed > 0) await new Promise((ok) => setTimeout(ok, 3000));
+    } catch {
+      // DA-MAU chưa đăng ký (S0) hoặc máy chủ chưa sẵn sàng: không có gì để dừng
+    }
+  }
+
+  /** Nộp tài liệu (bản tiếng Việt, Nháp hoặc Cần cập nhật) của giai đoạn `gate` vào cổng `gate` và ký đủ vai trò. */
+  async signGate(gate) {
+    const P = '/projects/DA-MAU';
+    const docs = (await this.api('GET', `${P}/documents`)).body
+      .filter(
+        (d) =>
+          d.stage === gate && d.language === 'vi' && ['draft', 'needs_update'].includes(d.status),
+      )
+      .map((d) => d.docId);
+    const sub = (await this.api('POST', `${P}/gates/${gate}/submissions`, { documents: docs }))
+      .body;
+    if (sub.result !== 'pass')
+      throw new Error(
+        `Cổng ${gate}: máy kiểm không đạt (${JSON.stringify(sub.checks?.filter((c) => c.outcome === 'fail').map((c) => c.check))})`,
+      );
+    const until = Date.now() + 60_000;
+    for (;;) {
+      const g = (await this.api('GET', `${P}/gates`)).body.find((x) => x.gate === gate);
+      if (g?.status === 'awaiting_sign') break;
+      if (Date.now() > until) throw new Error(`Cổng ${gate} không sang Chờ ký: ${g?.status}`);
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    const review = (await this.api('GET', `${P}/gates/${gate}/submissions/${sub.seq}/review`)).body;
+    for (const f of review.flags ?? [])
+      await this.api('PUT', `${P}/gates/${gate}/submissions/${sub.seq}/flags/${f.id}`, {
+        resolution: 'accepted',
+      });
+    const project = (await this.api('GET', P)).body;
+    for (const signRole of project.gates.find((x) => x.gate === gate)?.signRoles ?? [])
+      await this.api('POST', `${P}/gates/${gate}/submissions/${sub.seq}/approve`, { signRole });
   }
 
   /** DA-KHAC về trạng thái lúc dựng; `khac: "none"` thì người dùng cục bộ không có quyền trên DA-KHAC. */
@@ -543,6 +707,15 @@ export function startMock(port) {
             res.writeHead(200);
             res.end('ok');
           }, 20_000).unref();
+        // TC-S6-018: trả lời sau 35 giây (quá thời gian chờ 30 giây của TC API).
+        case '/cham-35':
+          return setTimeout(() => {
+            res.writeHead(200);
+            res.end('ok');
+          }, 35_000).unref();
+        // TC-S6-017: môi trường mất kết nối giữa đợt chạy (đóng kết nối không trả lời).
+        case '/ngat':
+          return req.socket.destroy();
         default:
           res.writeHead(404);
           return res.end();
@@ -592,7 +765,10 @@ export function startProxy({ port, target, control }) {
         const name = req.url.slice('/__sit/'.length).split('?')[0];
         if (name === 'down') {
           down = true;
-          for (const s of sockets) s.destroy();
+          // Giữ kết nối của chính yêu cầu này để trả lời được; điểm điều khiển `/__sit/*` vẫn dùng được khi
+          // hệ thống "dừng" (TC-TRC-006: chạy `sdlc check` qua `/__sit/cli` khi máy chủ web dừng).
+          for (const s of sockets) if (s !== req.socket) s.destroy();
+          res.setHeader('connection', 'close');
           return json(res, 200, { down });
         }
         if (name === 'up') {
@@ -628,7 +804,7 @@ export function startProxy({ port, target, control }) {
   server.on('connection', (s) => {
     sockets.add(s);
     s.on('close', () => sockets.delete(s));
-    if (down) s.destroy();
+    // Khi dừng, kết nối mới vẫn nhận để phục vụ `/__sit/*`; yêu cầu khác bị cắt ở bộ xử lý yêu cầu.
   });
   return new Promise((ok) => server.listen(port, '127.0.0.1', () => ok(server)));
 }
@@ -686,10 +862,64 @@ async function main() {
       if (name === 'inspect' && method === 'POST') return states.inspect(body);
       if (name === 'switch-user' && method === 'POST') return states.switchUser(body);
       if (name === 'commit' && method === 'POST') return states.commitEdit(body);
+      // TC-EVL-011: quét bí mật, dữ liệu cá nhân trong một thư mục của repo SDLC Studio (mặc định evals).
+      if (name === 'scan' && method === 'POST') {
+        const { scanSensitive } = await import(`./sit-fixtures.mjs?t=${Date.now()}`);
+        return scanSensitive(join(ROOT, String(body.path ?? 'evals')));
+      }
       if (name === 'cli' && method === 'POST')
         return runCli(sutEnv(sut.home, binDir, simDir, mockPort), states.repo, body.args ?? []);
       if (name === 'state')
         return { ...states.current, dir: states.dir, home: sut.home, users: states.users };
+      // TC-S5: đọc tệp và chạy lệnh git chỉ đọc (log, show, rev-parse, branch, ls-tree, diff) trong repo DA-MAU.
+      if (name === 'file' && method === 'POST') {
+        const f = join(states.repo, String(body.path ?? ''));
+        return { exists: existsSync(f), content: existsSync(f) ? readFileSync(f, 'utf8') : null };
+      }
+      // TC-AIC: đọc tệp nhật ký dưới <thư mục dữ liệu>/logs (nhật ký gọi mô hình, nhật ký vận hành).
+      if (name === 'home-file' && method === 'POST') {
+        const rel = String(body.path ?? '');
+        if (!rel.startsWith('logs/') || rel.includes('..'))
+          return { error: 'chỉ đọc được tệp dưới logs/' };
+        const f = join(sut.home, rel);
+        return { exists: existsSync(f), content: existsSync(f) ? readFileSync(f, 'utf8') : null };
+      }
+      // TC-AIC-013: tìm một chuỗi trong repo DA-MAU (tệp đang theo dõi, mọi tệp trong cây làm việc, lịch sử git
+      // mọi nhánh) và trong các tệp dưới <thư mục dữ liệu>/logs; trả nơi thấy.
+      if (name === 'search' && method === 'POST') {
+        const text = String(body.text ?? '');
+        if (text.length < 8) return { error: 'chuỗi tìm cần ít nhất 8 ký tự' };
+        const found = [];
+        const walk = (dir, label) => {
+          if (!existsSync(dir)) return;
+          for (const e of readdirSync(dir, { withFileTypes: true })) {
+            const p = join(dir, e.name);
+            if (e.isDirectory()) walk(p, label);
+            else if (e.isFile()) {
+              try {
+                if (readFileSync(p).includes(text)) found.push(`${label}:${p}`);
+              } catch {}
+            }
+          }
+        };
+        walk(states.repo, 'repo');
+        walk(join(sut.home, 'logs'), 'logs');
+        try {
+          const h = git(states.repo, ['log', '--all', '--format=%H', `-S${text}`]).trim();
+          if (h !== '') found.push(...h.split('\n').map((c) => `history:${c}`));
+        } catch {}
+        return { found };
+      }
+      if (name === 'git' && method === 'POST') {
+        const a = body.args ?? [];
+        if (!['log', 'show', 'rev-parse', 'branch', 'ls-tree', 'diff', 'cat-file'].includes(a[0]))
+          return { error: `lệnh git không được phép: ${a[0]}` };
+        try {
+          return { code: 0, stdout: git(states.repo, a) };
+        } catch (e) {
+          return { code: 1, stdout: '', stderr: e instanceof Error ? e.message : String(e) };
+        }
+      }
       return undefined;
     },
   });
