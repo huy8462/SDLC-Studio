@@ -1,6 +1,6 @@
 /**
  * CHK-COR-05 (mục 8 của DDD-00; TSK-044): so mục của tài liệu với template của gói miền ghi ở
- * trường `template`. Mục bắt buộc thiếu, mục chỉ có khoảng trắng, chuỗi `{{...}}` hoặc dòng chữ
+ * trường `template` (bản gốc; bản dịch bỏ qua). Mục bắt buộc thiếu, mục chỉ có khoảng trắng, chuỗi `{{...}}` hoặc dòng chữ
  * mẫu của template còn trong tài liệu là vi phạm. Tài liệu không ghi `template` thì bỏ qua.
  */
 import type { Section } from '../../docstore/index.js';
@@ -43,6 +43,9 @@ function checkTemplate(snap: GateSnapshot, ctx: CheckContext): Violation[] {
   for (const d of snap.docs) {
     const id = d.meta.template;
     if (id === undefined) continue;
+    // Bản dịch giữ trường `template` của bản gốc nhưng tiêu đề mục ở ngôn ngữ khác; mục của bản dịch
+    // được kiểm theo bản gốc ở CHK-COR-06 (test Windows Pha 3: 21 vi phạm trên bản en của tài liệu TEST).
+    if (d.meta.translationOf !== undefined) continue;
     const base = { kind: 'rule' as const, check: 'CHK-COR-05', docId: d.meta.id };
     const spec = ctx.domain.templates?.[id];
     if (spec === undefined) {
