@@ -1,0 +1,10 @@
+runId: R20261202-035830-3w8r
+stage: 6
+agentType: translate
+model: claude-opus-5-5
+connectionMode: subscription
+startedBy: huy
+startedAt: 2026-12-02T03:58:34Z
+outcome: running
+target: TEST-TC-S5@en
+units: []
