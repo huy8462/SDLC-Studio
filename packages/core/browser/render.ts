@@ -56,6 +56,32 @@ export function mermaidScriptPath(): string {
 export const launchChromium: LaunchBrowser = () =>
   chromium.launch({ headless: true, timeout: OPEN_TIMEOUT_MS });
 
+/** Thời gian tối đa chờ đóng trình duyệt; quá thì bỏ chờ để việc nền kết thúc (TSK-149). */
+export const CLOSE_TIMEOUT_MS = 10_000;
+
+/**
+ * Đóng trình duyệt, không bao giờ treo người gọi: lỗi khi đóng bị bỏ qua, quá `ms` thì thôi chờ (tiến
+ * trình trình duyệt còn sót do Playwright tự dọn khi tiến trình Node thoát).
+ */
+export async function closeBrowser(
+  browser: Pick<Browser, 'close'>,
+  ms = CLOSE_TIMEOUT_MS,
+): Promise<'closed' | 'timeout'> {
+  let timer: NodeJS.Timeout | undefined;
+  const late = new Promise<'timeout'>((r) => {
+    timer = setTimeout(() => r('timeout'), ms);
+  });
+  const closed = browser.close().then(
+    () => 'closed' as const,
+    () => 'closed' as const,
+  );
+  try {
+    return await Promise.race([closed, late]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /** Lỗi do thiếu tệp chạy của trình duyệt (chưa chạy `playwright install chromium`). */
 export function isMissingBrowser(e: unknown): boolean {
   const m = e instanceof Error ? e.message : String(e);
@@ -157,7 +183,7 @@ export async function renderDiagrams(
   } catch (e) {
     return err('ERR-PUB-02', { reason: e instanceof Error ? e.message : String(e) });
   } finally {
-    await browser.close().catch(() => undefined);
+    await closeBrowser(browser);
   }
 }
 

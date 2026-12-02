@@ -30,6 +30,13 @@ export default defineConfig({
   expect: { timeout: 15_000 },
   reporter: [['list'], ['html', { open: 'never', outputFolder: '../../../playwright-report' }]],
   outputDir: '../../../test-results',
-  use: { trace: 'off', viewport: { width: 1440, height: 900 } },
+  // Mỗi thao tác, mỗi lần chuyển trang có thời hạn riêng: quá hạn thì test lỗi kèm tên bước thay vì
+  // chờ tới hết thời gian của cả test (TSK-149).
+  use: {
+    trace: 'off',
+    viewport: { width: 1440, height: 900 },
+    actionTimeout: 60_000,
+    navigationTimeout: 60_000,
+  },
   projects: wanted.map((name) => ({ name, use: ALL[name] })),
 });

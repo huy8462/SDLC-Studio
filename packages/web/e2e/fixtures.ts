@@ -29,6 +29,21 @@ const FIXTURES = join(ROOT, 'packages', 'core', 'trace', '__fixtures__');
 const SAMPLE = join(ROOT, 'packages', 'web', 'e2e', 'sample');
 /** Phần của repo SDLC-Studio mà `repo('self')` cần khi ROOT không phải repo git. */
 const SELF_ENTRIES = ['.sdlc', 'docs', 'README.md', 'LICENSE'];
+/**
+ * Trạng thái của dự án SDLC-STUDIO trong repo (gộp ở TSK-143: khai báo dự án, hồ sơ cổng và ký, đợt
+ * SIT, lần chạy). `repo('self')` bỏ các phần này để test đăng ký bản sao với mã dự án riêng như trước.
+ */
+const SELF_PROJECT_STATE = [
+  '.sdlc/project',
+  '.sdlc/gates',
+  '.sdlc/signoffs',
+  '.sdlc/audit',
+  '.sdlc/counters.yaml',
+  '.sdlc/runs',
+  '.sdlc/cr',
+  '.sdlc/stages/S1',
+  '.sdlc/stages/S6',
+];
 
 export interface Studio {
   /** Địa chỉ gốc, ví dụ http://127.0.0.1:4685 */
@@ -50,6 +65,17 @@ export interface Studio {
 
 function git(cwd: string, args: string[]): string {
   return execFileSync('git', args, { cwd, encoding: 'utf8' });
+}
+
+/** Bỏ trạng thái dự án SDLC-STUDIO khỏi bản sao repo bằng một commit (không đổi thì thôi). */
+function withoutProjectState(dir: string): void {
+  let removed = false;
+  for (const e of SELF_PROJECT_STATE) {
+    if (!existsSync(join(dir, e))) continue;
+    rmSync(join(dir, e), { recursive: true, force: true });
+    removed = true;
+  }
+  if (removed) commitAll(dir);
 }
 
 function commitAll(dir: string): void {
@@ -173,6 +199,7 @@ export const test = base.extend<{ csp: string[] }, { studio: Studio; studioName:
           if (kind === 'self' && existsSync(join(ROOT, '.git'))) {
             git(tmp, ['clone', '-q', '--no-hardlinks', ROOT, dir]);
             git(dir, ['checkout', '-q', '-B', 'main']);
+            withoutProjectState(dir);
           } else if (kind === 'self') {
             // Bản mã nguồn không phải repo git (ví dụ thư mục chép tay trên máy chủ sản phẩm): dựng
             // repo mới từ tài liệu nguồn của dự án.
@@ -182,6 +209,8 @@ export const test = base.extend<{ csp: string[] }, { studio: Studio; studioName:
               if (existsSync(join(ROOT, e)))
                 cpSync(join(ROOT, e), join(dir, e), { recursive: true });
             }
+            for (const e of SELF_PROJECT_STATE)
+              rmSync(join(dir, e), { recursive: true, force: true });
             commitAll(dir);
           } else {
             mkdirSync(dir);

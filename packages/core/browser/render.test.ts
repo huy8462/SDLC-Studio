@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { findUp } from '../kernel/index.js';
-import { isMissingBrowser, mermaidBlocks, renderDiagrams } from './render.js';
+import { closeBrowser, isMissingBrowser, mermaidBlocks, renderDiagrams } from './render.js';
 
 const PNG_MAGIC = [0x89, 0x50, 0x4e, 0x47];
 
@@ -60,5 +60,20 @@ describe('CMP-19 vẽ sơ đồ (TSK-058)', () => {
     });
     expect(isMissingBrowser(new Error('boom'))).toBe(false);
     expect(await renderDiagrams([])).toEqual({ ok: true, value: [] });
+  });
+});
+
+describe('closeBrowser (TSK-149)', () => {
+  it('đóng xong thì trả closed; lỗi khi đóng cũng coi là xong', async () => {
+    expect(await closeBrowser({ close: () => Promise.resolve() })).toBe('closed');
+    expect(await closeBrowser({ close: () => Promise.reject(new Error('x')) })).toBe('closed');
+  });
+
+  it('trình duyệt không đóng được thì thôi chờ sau thời hạn, không treo', async () => {
+    const started = Date.now();
+    expect(await closeBrowser({ close: () => new Promise<void>(() => undefined) }, 50)).toBe(
+      'timeout',
+    );
+    expect(Date.now() - started).toBeLessThan(2_000);
   });
 });

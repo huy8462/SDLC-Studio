@@ -61,7 +61,8 @@ jobs:
           - os: windows-latest
             browsers: chromium,firefox,msedge
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    # Windows chạy ba trình duyệt mất tới khoảng 30 phút (Pha 3); quá 45 phút là treo (TSK-149).
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
         with:

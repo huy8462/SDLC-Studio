@@ -27,6 +27,7 @@ import { errors, type Browser, type BrowserContext, type Page } from 'playwright
 import { err, ok, type Result } from '../kernel/index.js';
 import {
   isMissingBrowser,
+  closeBrowser,
   launchChromium,
   OPEN_TIMEOUT_MS,
   SETUP_HINT,
@@ -544,12 +545,12 @@ export async function runBrowserJob(
         );
       }
     }
-    await context.close();
+    await withTimeout(context.close(), openTimeout, 'context.close').catch(() => undefined);
     return ok({ images: images.list, a11yViolations, steps: results, blocked: [...blocked] });
   } catch (e) {
     return err('SYS-01', { url: job.url, ...ref, reason: firstLine(e) }, e);
   } finally {
-    await browser.close().catch(() => undefined);
+    await closeBrowser(browser);
   }
 }
 
