@@ -2141,6 +2141,16 @@ endpoints:
   output: RollbackDrill
 - doc: DDD-07
   group: Giai đoạn 7
+  method: GET
+  path: /projects/{projectId}/s7/evidence/{rel}
+  operation: getEvidencePack
+  summary: Gói bằng chứng đã lập của một bản phát hành
+  scr: SCR-72
+  fr: FR-S7-12
+  cmp: CMP-27
+  output: EvidencePack
+- doc: DDD-07
+  group: Giai đoạn 7
   method: POST
   path: /projects/{projectId}/s7/evidence/{rel}
   operation: buildEvidencePack

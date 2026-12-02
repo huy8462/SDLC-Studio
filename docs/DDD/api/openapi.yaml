@@ -8339,6 +8339,41 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s7/evidence/{rel}:
+    get:
+      operationId: getEvidencePack
+      summary: Gói bằng chứng đã lập của một bản phát hành
+      tags:
+      - Giai đoạn 7
+      x-ddd: DDD-07
+      x-cmp: CMP-27
+      x-scr:
+      - SCR-72
+      x-fr:
+      - FR-S7-12
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: rel
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EvidencePack"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     post:
       operationId: buildEvidencePack
       summary: Lập gói bằng chứng 9 thành phần
