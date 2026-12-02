@@ -11,6 +11,7 @@ translationOf: TEST-UAT
 sourceHashes:
   "1": 65cfa847da135e3c6791db7c0efc3da8cecf01ac9c7bee7c4e18380c772761c9
   "2": d9f197e3fb2234290c7c316e87d869540b97e56ed2b518cbe7ff29ebe1ae132e
+  "3": ccdbc1f627df3a4c5aba0192e581474bda98e2860be08898e3d2527e6dee4384
 ---
 # SDLC Studio UAT scripts, Phase 3
 
@@ -82,3 +83,26 @@ Performed by: a person holding the Business unit role, on the build that passed 
 |---|---|---|---|
 | 1 | Drop a functional requirement, entering the reason "Merged into the previous requirement" | The section remains in the document with a Not applicable note and the reason | FR-DOC-06 |
 | 2 | Drop another section without entering a reason | The system reports that a reason is required and does not save | FR-DOC-06 |
+
+## 3. Core: traceability
+
+### UC-3.1 Run the traceability check
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | On the sample project seeded with one duplicate code, one orphan code and one reference to a non-existent code, run the traceability check on the web | Sees exactly 3 violations, each with type, code, document, location | FR-TRC-01, FR-TRC-02, FR-TRC-03 |
+| 2 | Run the check from the command line on the same version | The same 3 violations as on the web | FR-TRC-04 |
+| 3 | Edit a section and save | The violation count by type is updated immediately on the document page | FR-TRC-05 |
+
+### UC-3.2 View the traceability matrix
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Open the traceability matrix and filter codes missing links in stage 1 | Only the stage 1 rows missing links remain | FR-TRC-06 |
+| 2 | Export the filtered matrix to a spreadsheet and a web page | Both files contain exactly the rows being shown | FR-TRC-08 |
+
+### UC-3.3 Look up by code
+
+| No. | Description | Expected result | FR |
+|---|---|---|---|
+| 1 | Look up a business requirement | Sees the objective in the upper layer and the functional requirements in the lower layer, with the document and section containing each code | FR-TRC-07 |
