@@ -32,6 +32,7 @@ const FORBIDDEN: readonly { readonly label: string; readonly pattern: RegExp }[]
 /** Tên trong phần đầu của từng skill. */
 const NAMES: Readonly<Record<S7Skill, string>> = {
   'infra-release': 's7-infra-release',
+  'review-s7': 's7-review',
 };
 
 async function listFiles(dir: string): Promise<string[]> {

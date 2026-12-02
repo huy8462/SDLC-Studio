@@ -340,6 +340,7 @@ tasks:
     ms: M4.4
     cmp: CMP-27
     fr: [FR-S7-08, FR-S7-09, FR-S7-17, FR-S7-20]
+    ent: [PentestImport]
     ops: [listFindings, changeFindingStatus, importPentestReport]
     api: [API-13]
     deps: [p4-scan]
@@ -356,7 +357,7 @@ tasks:
     ms: M4.4
     cmp: CMP-27
     fr: [FR-S7-10, FR-S7-11, FR-S7-12]
-    ops: [getChecklist, saveChecklistItem, listRollbackDrills, addRollbackDrill, buildEvidencePack, downloadEvidencePack]
+    ops: [getChecklist, saveChecklistItem, listRollbackDrills, addRollbackDrill, getEvidencePack, buildEvidencePack, downloadEvidencePack]
     deps: [p4-s7data, p4-findings]
     est: 3.5
     effort: high

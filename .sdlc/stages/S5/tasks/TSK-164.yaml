@@ -12,6 +12,7 @@ frCodes:
 - FR-S7-20
 defCodes: []
 designRefs:
+- PentestImport
 - listFindings
 - changeFindingStatus
 - importPentestReport

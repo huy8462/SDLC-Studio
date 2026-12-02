@@ -8,7 +8,12 @@
  */
 import { readFileSync } from 'node:fs';
 
-import type { AgentDefinition, DefinitionContext } from '@sdlc-studio/core/agent';
+import {
+  REVIEW_DEFINITION,
+  REVIEW_SKILL,
+  type AgentDefinition,
+  type DefinitionContext,
+} from '@sdlc-studio/core/agent';
 import { listFiles } from '@sdlc-studio/core/git';
 import { err, ok, type Result } from '@sdlc-studio/core/kernel';
 import { ENVIRONMENTS_FILE, readEnvironments } from '@sdlc-studio/core/project';
@@ -16,7 +21,7 @@ import { ENVIRONMENTS_FILE, readEnvironments } from '@sdlc-studio/core/project';
 import { checkUnitSecrets, TSD_DIR, type SecretScanDeps } from './infra.js';
 import { RELEASE_DIR } from './store.js';
 
-export const S7_SKILLS = ['infra-release'] as const;
+export const S7_SKILLS = ['infra-release', 'review-s7'] as const;
 export type S7Skill = (typeof S7_SKILLS)[number];
 
 /** Nội dung `skills/<tên>/SKILL.md` của gói giai đoạn 7. */
@@ -63,5 +68,25 @@ export function s7ComposeDefinition(deps: SecretScanDeps = {}): AgentDefinition 
 
 export const S7_COMPOSE_DEFINITION: AgentDefinition = s7ComposeDefinition();
 
-/** Tác tử của gói giai đoạn 7; tác tử review cổng 7 thêm ở M4.4. */
-export const S7_AGENTS: readonly AgentDefinition[] = [S7_COMPOSE_DEFINITION];
+/**
+ * Tác tử review của cổng 7 (TSK-167): định nghĩa dùng chung kèm skill `review-s7` (CHK-S7-09 đến 11).
+ * Đầu vào thêm TSD (chỉ đọc) và hồ sơ `.sdlc/stages/S7` (phát hiện, lần quét, REL) tại commit lần nộp.
+ */
+export const S7_REVIEW_DEFINITION: AgentDefinition = {
+  ...REVIEW_DEFINITION,
+  stages: [7],
+  skill: `${REVIEW_SKILL}\n${readSkill('review-s7')}`,
+  inputs: async (ctx) => {
+    const base = await REVIEW_DEFINITION.inputs(ctx);
+    if (!base.ok) return base;
+    const more = await listFiles(ctx.repo, ctx.commit, [TSD_DIR, '.sdlc/stages/S7']);
+    if (!more.ok) return more;
+    const extra = more.value
+      .map((f) => f.path)
+      .filter((p) => !p.startsWith('.sdlc/stages/S7/collected/') && !base.value.includes(p));
+    return ok([...base.value, ...extra]);
+  },
+};
+
+/** Tác tử của gói giai đoạn 7. */
+export const S7_AGENTS: readonly AgentDefinition[] = [S7_COMPOSE_DEFINITION, S7_REVIEW_DEFINITION];

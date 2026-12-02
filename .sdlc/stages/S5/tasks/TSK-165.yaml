@@ -15,6 +15,7 @@ designRefs:
 - saveChecklistItem
 - listRollbackDrills
 - addRollbackDrill
+- getEvidencePack
 - buildEvidencePack
 - downloadEvidencePack
 dependsOn:

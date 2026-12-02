@@ -6,6 +6,7 @@ của DDD tổng quan và bảng tác tử ở mục 2.2 của DDD-07.
 | Thư mục | Tác tử | Việc |
 |---|---|---|
 | `infra-release/` | `compose` | Mô tả hạ tầng, quy trình CI/CD, kịch bản tải, kế hoạch rollback (FR-S7-01 đến FR-S7-03) |
+| `review-s7/` | `review` | Rà soát hồ sơ go-live khi nộp cổng 7 (CHK-S7-09 đến CHK-S7-11) |
 
 Phạm vi ghi, điều kiện trước và bộ quét bí mật trước mỗi đơn vị nằm ở `src/agents.ts`, `src/infra.ts`;
 phần mềm kiểm lại sau mỗi đơn vị, skill chỉ nhắc để tác tử khỏi bị loại đơn vị.

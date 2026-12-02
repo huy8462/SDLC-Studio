@@ -1,4 +1,4 @@
-/** Gói giai đoạn 7: hạ tầng, hiệu năng, pentest, go-live (CMP-27; DDD-07). Phần còn lại thêm ở M4.4. */
+/** Gói giai đoạn 7: hạ tầng, hiệu năng, pentest, go-live (CMP-27; DDD-07). */
 export * from './environments.js';
 export * from './model.js';
 export * from './states.js';
@@ -17,3 +17,5 @@ export * from './releases.js';
 export * from './checklist.js';
 export * from './drills.js';
 export * from './evidence-pack.js';
+export * from './checks.js';
+export * from './pack.js';

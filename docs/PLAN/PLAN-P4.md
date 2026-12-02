@@ -16,7 +16,7 @@
 
 39 FR có cột Pha bằng 4 trong bảng gán yêu cầu của TSD: FR-PRJ-10, FR-S7-01 đến 21, FR-S8-01 đến 17.
 
-Đợt có 35 TSK, tổng 92,5 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 9 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 76 mục; tỷ lệ phủ 100,0 %.
+Đợt có 35 TSK, tổng 92,5 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 9 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 78 mục; tỷ lệ phủ 100,0 %.
 
 ## 2. Cách tiếp cận
 
@@ -509,7 +509,7 @@ Cột "Effort" là mức effort đề xuất khi giao TSK cho Claude Code (Opus 
 |---|---|
 | Lớp, mốc, thành phần | Backend; M4.4. Giai đoạn 7: bảo mật, go-live, bản phát hành, cổng 7; CMP-27 Gói giai đoạn 7 |
 | FR | FR-S7-08, FR-S7-09, FR-S7-17, FR-S7-20 |
-| Mục thiết kế phải hiện thực | Điểm cuối: `listFindings`, `changeFindingStatus`, `importPentestReport`; Tích hợp: API-13 |
+| Mục thiết kế phải hiện thực | Thực thể: `PentestImport`; Điểm cuối: `listFindings`, `changeFindingStatus`, `importPentestReport`; Tích hợp: API-13 |
 | Phụ thuộc | TSK-163 |
 | Effort đề xuất | medium |
 | Căn cứ thiết kế | DDD-07 mục 5.4; `docs/RELEASE/_data/mitigations.yaml` |
@@ -529,7 +529,7 @@ Cột "Effort" là mức effort đề xuất khi giao TSK cho Claude Code (Opus 
 |---|---|
 | Lớp, mốc, thành phần | Backend; M4.4. Giai đoạn 7: bảo mật, go-live, bản phát hành, cổng 7; CMP-27 Gói giai đoạn 7 |
 | FR | FR-S7-10 đến 12 |
-| Mục thiết kế phải hiện thực | Điểm cuối: `getChecklist`, `saveChecklistItem`, `listRollbackDrills`, `addRollbackDrill`, `buildEvidencePack`, `downloadEvidencePack` |
+| Mục thiết kế phải hiện thực | Điểm cuối: `getChecklist`, `saveChecklistItem`, `listRollbackDrills`, `addRollbackDrill`, `getEvidencePack`, `buildEvidencePack`, `downloadEvidencePack` |
 | Phụ thuộc | TSK-159, TSK-164 |
 | Effort đề xuất | high |
 | Căn cứ thiết kế | DDD-07 mục 5.5; BR-S7-25 (mục `ops_docs` tính theo trạng thái cổng 8) |
@@ -779,12 +779,12 @@ Cột "Effort" là mức effort đề xuất khi giao TSK cho Claude Code (Opus 
 
 ## 6. Bảng phủ thiết kế
 
-Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 76 mục, được phủ 76 mục, tỷ lệ phủ 100,0 %.
+Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 78 mục, được phủ 78 mục, tỷ lệ phủ 100,0 %.
 
 | Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại | Có TSK ở đợt sau |
 |---|---|---|---|---|---|
-| Thực thể | 22 | 17 | 5 | 0 | 0 |
-| Điểm cuối | 35 | 35 | 0 | 0 | 0 |
+| Thực thể | 23 | 18 | 5 | 0 | 0 |
+| Điểm cuối | 36 | 36 | 0 | 0 | 0 |
 | Màn hình | 16 | 16 | 0 | 0 | 0 |
 | Tích hợp | 3 | 3 | 0 | 0 | 0 |
 
@@ -798,6 +798,7 @@ Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 76 mụ
 | Thực thể | `ErrorHelp` (Mục xử lý lỗi) | TSK-169 |  |
 | Thực thể | `EvidenceComponent` (Thành phần gói bằng chứng) | TSK-159 |  |
 | Thực thể | `EvidencePack` (Gói bằng chứng) | TSK-159 |  |
+| Thực thể | `PentestImport` (Kết quả nhập báo cáo pentest) | TSK-164 |  |
 | Thực thể | `PentestPermit` (Văn bản cho phép) | TSK-159 |  |
 | Thực thể | `PerfResult` (Kết quả đo hiệu năng) | TSK-159 |  |
 | Thực thể | `PerfScenario` (Kịch bản tải) | TSK-161 |  |
@@ -829,6 +830,7 @@ Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 76 mụ
 | Điểm cuối | `saveChecklistItem` | TSK-165 |  |
 | Điểm cuối | `listRollbackDrills` | TSK-165 |  |
 | Điểm cuối | `addRollbackDrill` | TSK-165 |  |
+| Điểm cuối | `getEvidencePack` | TSK-165 |  |
 | Điểm cuối | `buildEvidencePack` | TSK-165 |  |
 | Điểm cuối | `downloadEvidencePack` | TSK-165 |  |
 | Điểm cuối | `listReleases` | TSK-166 |  |
