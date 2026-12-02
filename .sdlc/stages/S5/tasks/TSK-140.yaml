@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-140
 batch: P3
 description: Test giao diện đầu cuối của giai đoạn 5, 6 và báo cáo chi phí; chụp lại prototype của màn hình mới
@@ -18,7 +18,7 @@ dependsOn:
 - TSK-120
 steps:
 - order: 1
-  action: '`s5.spec.ts`, `s6-exec.spec.ts`, `usage.spec.ts` với dự án thử và bộ nối Claude giả'
+  action: "`s5.spec.ts`, `s6-exec.spec.ts`, `usage.spec.ts` với dự án thử và bộ nối Claude giả"
   files:
   - packages/web/e2e/s5.spec.ts
   - packages/web/e2e/s6-exec.spec.ts
@@ -28,5 +28,6 @@ steps:
   verify: Chromium và Edge đạt trên máy đám mây và máy Windows
 doneCriteria: Playwright (Chromium, Edge) có luồng UC-15.1 đến 15.5, UC-16.2 đến 16.5 và SCR-17 trên dự án thử; Edge đạt với thời gian chờ mặc định. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37f2ba1c692154ea1df0a709f3f5ea1a682a4084

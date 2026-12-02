@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-134
 batch: P3
-description: 'Giai đoạn 6 phần thực thi: đợt SIT, kết quả TC, kết quả bước, DEF, lịch sử trạng thái, kết quả UAT'
+description: "Giai đoạn 6 phần thực thi: đợt SIT, kết quả TC, kết quả bước, DEF, lịch sử trạng thái, kết quả UAT"
 layer: database
 milestone: M3.4. Đợt SIT, sổ lỗi, UAT và biên bản nghiệm thu
 cmp: CMP-26
@@ -32,5 +32,6 @@ steps:
   verify: Đọc ghi khứ hồi; DEF thiếu `requirement` và không `outOfScope` bị lược đồ từ chối
 doneCriteria: Đọc, ghi `runs/`, `defects/DEF-nnn.yaml`, `uat/`, `evidence/` đúng lược đồ DDD-06; DEF là một tầng của chỉ mục truy vết (liên kết lên TC và yêu cầu). Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37f2ba1c692154ea1df0a709f3f5ea1a682a4084

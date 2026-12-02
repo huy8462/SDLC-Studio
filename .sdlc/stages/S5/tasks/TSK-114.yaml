@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-114
 batch: P3
 description: Thao tác lâu chạy nền có runId; lần mở tài liệu đầu tiên nhanh hơn (L2, L4 của Pha 2). NFR-09 (P95 2 giây, máy tham chiếu là máy Windows của chủ sản phẩm); `tools/dev/p2-windows-ketqua.md` mục L2, L4
@@ -14,7 +14,7 @@ designRefs: []
 dependsOn: []
 steps:
 - order: 1
-  action: 'Đo lần mở SRS-00 đầu tiên (chỉ mục nguội, bộ nhớ đệm trống): thêm tiêu đề `Server-Timing` theo từng phần (đọc git, dựng chỉ mục, dựng Markdown), tìm phần chậm và sửa (dựng chỉ mục trước khi trình duyệt cần, đệm theo commit)'
+  action: "Đo lần mở SRS-00 đầu tiên (chỉ mục nguội, bộ nhớ đệm trống): thêm tiêu đề `Server-Timing` theo từng phần (đọc git, dựng chỉ mục, dựng Markdown), tìm phần chậm và sửa (dựng chỉ mục trước khi trình duyệt cần, đệm theo commit)"
   files:
   - packages/server/src/app.ts
   - packages/server/src/routes/documents.ts
@@ -23,7 +23,7 @@ steps:
   brCodes: []
   verify: Số đo trước và sau ghi vào báo cáo của đợt; test hiệu năng của e2e đạt với thời gian chờ mặc định
 - order: 2
-  action: '`captureScreens` và `submitToGate` chạy như việc nền của `RunManager`: trả 202 kèm `runId`, đẩy tiến độ qua SSE, ghi kết quả; giao diện SCR-51 và màn hình nộp cổng theo dõi bằng `runId`; dòng lệnh chờ bằng thăm dò'
+  action: "`captureScreens` và `submitToGate` chạy như việc nền của `RunManager`: trả 202 kèm `runId`, đẩy tiến độ qua SSE, ghi kết quả; giao diện SCR-51 và màn hình nộp cổng theo dõi bằng `runId`; dòng lệnh chờ bằng thăm dò"
   files:
   - packages/core/agent/run.ts
   - packages/stages/s4/src/routes.ts
@@ -31,8 +31,9 @@ steps:
   - packages/web/src/screens/s4/Screenshots.tsx
   - packages/web/src/screens/GateChecks.tsx
   brCodes: []
-  verify: 'Test: chụp 77 SCR trên máy đám mây không có yêu cầu nào kéo quá 60 giây; nộp cổng 4 hiện tiến độ'
-doneCriteria: '`captureScreens` và `submitToGate` trả ngay `runId` khi việc dự kiến lâu, tiến độ qua kênh sự kiện của lần chạy, kết quả đọc lại được sau khi xong; không yêu cầu nào giữ kết nối quá 60 giây; lần mở SRS-00 đầu tiên trên máy đám mây đo được và nhanh hơn số đo trước khi sửa. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+  verify: "Test: chụp 77 SCR trên máy đám mây không có yêu cầu nào kéo quá 60 giây; nộp cổng 4 hiện tiến độ"
+doneCriteria: "`captureScreens` và `submitToGate` trả ngay `runId` khi việc dự kiến lâu, tiến độ qua kênh sự kiện của lần chạy, kết quả đọc lại được sau khi xong; không yêu cầu nào giữ kết nối quá 60 giây; lần mở SRS-00 đầu tiên trên máy đám mây đo được và nhanh hơn số đo trước khi sửa. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37f2ba1c692154ea1df0a709f3f5ea1a682a4084

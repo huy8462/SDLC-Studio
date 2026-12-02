@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-119
 batch: P3
-description: 'Giai đoạn 5: kế hoạch, mục để lại, bản sửa đổi, TSK, bước thực hiện, cấu hình công cụ, kết quả kiểm tra'
+description: "Giai đoạn 5: kế hoạch, mục để lại, bản sửa đổi, TSK, bước thực hiện, cấu hình công cụ, kết quả kiểm tra"
 layer: database
 milestone: M3.2. Bộ chạy công cụ và kế hoạch triển khai trên sản phẩm
 cmp: CMP-25
@@ -28,7 +28,7 @@ steps:
   - BR-S5-25
   verify: Lược đồ nhận 111 tệp TSK hiện có, từ chối lớp sai và bước thiếu cách kiểm tra
 - order: 2
-  action: '`readS5Data` tại một commit, ghi với thứ tự khóa cố định; bộ nạp mã TSK hiện có (`task-codes.ts`) đọc thêm `frCodes`, `defCodes`, `cmp` từ lược đồ mới'
+  action: "`readS5Data` tại một commit, ghi với thứ tự khóa cố định; bộ nạp mã TSK hiện có (`task-codes.ts`) đọc thêm `frCodes`, `defCodes`, `cmp` từ lược đồ mới"
   files:
   - packages/stages/s5/src/store.ts
   - packages/stages/s5/src/store.test.ts
@@ -39,5 +39,6 @@ steps:
   verify: Đọc ghi khứ hồi giữ nguyên nội dung các tệp do `tools/plan/gen.py` sinh
 doneCriteria: Đọc, ghi `plans/<đợt>.yaml`, `tasks/TSK-nnn.yaml`, `plans/<đợt>.revision.yaml`, `.sdlc/project/tools.yaml`, `checks/` đúng lược đồ DDD-05; đọc được nguyên trạng 111 TSK và 3 kế hoạch P0 đến P2 đang có trong repo; tệp sai lược đồ báo ERR-TRC-01 kèm tên tệp. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37f2ba1c692154ea1df0a709f3f5ea1a682a4084

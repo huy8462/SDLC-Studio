@@ -1,4 +1,4 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-117
 batch: P3
 description: Phép thử khóa API (tiêu chí 7 của SRS-00, chuyển từ Pha 1). Chờ chủ sản phẩm đặt `ANTHROPIC_API_KEY` trên máy Windows; chưa đặt thì chuyển tiếp và không chặn đóng đợt
@@ -16,13 +16,14 @@ dependsOn:
 - TSK-116
 steps:
 - order: 1
-  action: 'Tập lệnh phép thử: đọc khóa từ biến môi trường của máy, lưu kết nối qua API, kiểm tra kết nối, chạy tác tử review của một tài liệu nhỏ, đọc `getUsageReport`, chạy lệnh in môi trường trong phiên tác tử; ghi kết quả'
+  action: "Tập lệnh phép thử: đọc khóa từ biến môi trường của máy, lưu kết nối qua API, kiểm tra kết nối, chạy tác tử review của một tài liệu nhỏ, đọc `getUsageReport`, chạy lệnh in môi trường trong phiên tác tử; ghi kết quả"
   files:
   - tools/dev/apikey-check.mjs
   - tools/dev/apikey-check.md
   brCodes: []
-  verify: 'Chạy trên máy Windows có khóa: 4 bước đạt; không có khóa: tập lệnh dừng ở bước 1 với thông báo rõ'
-doneCriteria: 'Trên máy Windows: lưu kết nối bằng khóa API, `testConnection` đạt, chạy một tác tử ngắn; SCR-17 hiện chi phí khác 0 theo bảng giá đã cấu hình; lệnh con của tác tử không thấy khóa. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+  verify: "Chạy trên máy Windows có khóa: 4 bước đạt; không có khóa: tập lệnh dừng ở bước 1 với thông báo rõ"
+doneCriteria: "Trên máy Windows: lưu kết nối bằng khóa API, `testConnection` đạt, chạy một tác tử ngắn; SCR-17 hiện chi phí khác 0 theo bảng giá đã cấu hình; lệnh con của tác tử không thấy khóa. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37f2ba1c692154ea1df0a709f3f5ea1a682a4084

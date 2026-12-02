@@ -1,7 +1,7 @@
-# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+# Task theo DDD-05 mục 3.2. Ghi bằng SDLC Studio (giai đoạn 5).
 code: TSK-125
 batch: P3
-description: 'SCR-53: kế hoạch triển khai chi tiết và bảng TSK'
+description: "SCR-53: kế hoạch triển khai chi tiết và bảng TSK"
 layer: frontend
 milestone: M3.2. Bộ chạy công cụ và kế hoạch triển khai trên sản phẩm
 cmp: CMP-25
@@ -32,8 +32,9 @@ steps:
   - packages/web/src/locales/vi.json
   - packages/web/src/locales/en.json
   brCodes: []
-  verify: 'Test: gộp 2 TSK thì TSK bị gộp hiện Không áp dụng'
-doneCriteria: 'SCR-53 theo prototype: phần tổng quan, mốc, bảng TSK theo thứ tự tô-pô, sửa, gộp, tách khi Chưa duyệt, bảng phủ, tiến độ theo lớp và mốc, mở và duyệt bản sửa đổi; mở được kế hoạch P0 đến P3 của SDLC-Studio. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+  verify: "Test: gộp 2 TSK thì TSK bị gộp hiện Không áp dụng"
+doneCriteria: "SCR-53 theo prototype: phần tổng quan, mốc, bảng TSK theo thứ tự tô-pô, sửa, gộp, tách khi Chưa duyệt, bảng phủ, tiến độ theo lớp và mốc, mở và duyệt bản sửa đổi; mở được kế hoạch P0 đến P3 của SDLC-Studio. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan."
 needsReview: false
-status: ready
+status: accepted
 returnCount: 0
+mergeCommit: 37f2ba1c692154ea1df0a709f3f5ea1a682a4084
