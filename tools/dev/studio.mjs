@@ -54,7 +54,10 @@ export async function startStudio({ repo, code = 'SDLC-STUDIO', port = '4680', u
   const call = async (method, path, body) => {
     const res = await fetch(`${url}/api/v1${path}`, {
       method,
-      headers: { ...headers, ...(body === undefined ? {} : { 'content-type': 'application/json' }) },
+      headers: {
+        ...headers,
+        ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+      },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     });
     const text = await res.text();
@@ -68,12 +71,14 @@ export async function startStudio({ repo, code = 'SDLC-STUDIO', port = '4680', u
   };
   const ex = await call('POST', '/session/exchange', { token });
   const cookie = /sdlc_session=[^;,\s]+/.exec(ex.headers.get('set-cookie') ?? '')?.[0];
-  if (!cookie) throw new Error(`Không đổi được mã khởi động: ${ex.status} ${JSON.stringify(ex.body)}`);
+  if (!cookie)
+    throw new Error(`Không đổi được mã khởi động: ${ex.status} ${JSON.stringify(ex.body)}`);
   headers = { Cookie: cookie, Origin: url };
   const session = await call('GET', '/session');
   if (session.body?.setupDone !== true) {
     const s = await call('POST', '/setup', { displayName: user, uiLanguage: 'vi' });
-    if (s.status >= 300) throw new Error(`Thiết lập lần đầu lỗi: ${s.status} ${JSON.stringify(s.body)}`);
+    if (s.status >= 300)
+      throw new Error(`Thiết lập lần đầu lỗi: ${s.status} ${JSON.stringify(s.body)}`);
   }
   if (repo) {
     const r = await call('POST', '/projects', {
@@ -84,7 +89,8 @@ export async function startStudio({ repo, code = 'SDLC-STUDIO', port = '4680', u
       domainPack: 'default',
       sourceLanguage: 'vi',
     });
-    if (r.status >= 300) throw new Error(`Đăng ký dự án lỗi: ${r.status} ${JSON.stringify(r.body)}`);
+    if (r.status >= 300)
+      throw new Error(`Đăng ký dự án lỗi: ${r.status} ${JSON.stringify(r.body)}`);
   }
   const stop = () => {
     proc.kill();
