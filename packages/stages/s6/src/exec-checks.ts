@@ -154,6 +154,26 @@ const one = (code: string, kind: 'block' | 'flag') => ({
 
 const NO_BUILD = 'chưa có biên bản nghiệm thu ghi bản build nộp vào cổng (trường build)';
 
+/**
+ * Chưa bắt đầu thực thi: chưa có đợt chạy, kết quả UAT, DEF nào và biên bản nghiệm thu chưa ghi bản
+ * build. Khi đó cổng 6 chỉ xét phần thiết kế, nên CHK-S6-03 đến 07 và 09 không báo (TSK-148, L17).
+ */
+export function executionNotStarted(snap: GateSnapshot): boolean {
+  const exec = execOf(snap);
+  return (
+    exec.runs.length === 0 &&
+    exec.uat.length === 0 &&
+    exec.defects.length === 0 &&
+    acceptanceOf(snap)?.build === undefined
+  );
+}
+
+/** Bọc phép kiểm tra phần thực thi: bỏ qua khi chưa bắt đầu thực thi. */
+const execOnly = (c: CheckDefinition): CheckDefinition => ({
+  ...c,
+  run: (snap, ctx) => (executionNotStarted(snap) ? { violations: [] } : c.run(snap, ctx)),
+});
+
 /** Năm mục của biên bản: mục cấp 2 đánh số 1 đến 5, mỗi mục có nội dung (CHK-S6-07). */
 export function missingSections(text: string): number[] {
   const lines = text.split('\n');
@@ -335,10 +355,10 @@ export function execStatsText(snap: GateSnapshot): string {
 
 /** CHK-S6 của phần SIT và UAT (cổng 6). */
 export const S6_EXEC_CHECKS: readonly CheckDefinition[] = [
-  chk03,
-  chk04,
-  chk05,
-  chk06,
-  chk07,
-  chk09,
+  execOnly(chk03),
+  execOnly(chk04),
+  execOnly(chk05),
+  execOnly(chk06),
+  execOnly(chk07),
+  execOnly(chk09),
 ];

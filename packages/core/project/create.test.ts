@@ -33,8 +33,13 @@ describe('createProject (UC-1.1, FR-PRJ-01 đến 03)', () => {
         '.sdlc/project/users.yaml',
         '.sdlc/counters.yaml',
         '.sdlc/.gitattributes',
+        '.gitleaks.toml',
       ]),
     );
+    const attrs = await gitText(t.repo.root, ['show', 'HEAD:.sdlc/.gitattributes']);
+    expect(attrs.ok && attrs.value).toContain('*.png binary');
+    const leaks = await gitText(t.repo.root, ['show', 'HEAD:.gitleaks.toml']);
+    expect(leaks.ok && leaks.value).toContain('tokens-approval');
     const msg = await gitText(t.repo.root, ['log', '-1', '--format=%an <%ae>%n%B']);
     expect(msg.ok && msg.value).toContain('Huy <huy@example.invalid>');
     expect(msg.ok && msg.value).toContain('Sdlc-Action: project.create');

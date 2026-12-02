@@ -522,7 +522,8 @@ describe.skipIf(!hasPython)(
         'CHK-S4-02': 'pass: 0',
         'CHK-S4-03': 'pass: 0',
         'CHK-S4-04': 'pass: 0',
-        'CHK-S4-05': 'fail: 1',
+        // Bộ quy chuẩn được Trưởng thiết kế duyệt trên SCR-47 ở buổi test Windows Pha 3 (7916e3d9).
+        'CHK-S4-05': 'pass: 0',
         'CHK-S4-06': 'pass: 0',
         'CHK-S4-07': 'pass: 0',
         'CHK-S4-08': 'pass 154/154: 0',
@@ -532,9 +533,7 @@ describe.skipIf(!hasPython)(
           /^stat SCR 77; thiết kế 384; tệp màn hình 384; luồng 68; cạnh 108; ảnh 154; /,
         ),
       });
-      expect(messages(results.get('CHK-S4-05'))).toEqual([
-        'Bộ quy chuẩn giao diện chưa được Trưởng thiết kế duyệt',
-      ]);
+      expect(messages(results.get('CHK-S4-05'))).toEqual([]);
       expect([...results.keys()].filter((k) => k.startsWith('CHK-COR-'))).toHaveLength(11);
     });
   },

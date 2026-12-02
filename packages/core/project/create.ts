@@ -70,6 +70,37 @@ export const PROJECT_TREE_DIRS: readonly string[] = [
 
 export const SDLC_GITATTRIBUTES = '.sdlc/.gitattributes';
 export const COUNTERS_FILE = '.sdlc/counters.yaml';
+export const GITLEAKS_CONFIG = '.gitleaks.toml';
+
+/**
+ * `.sdlc/.gitattributes`: tệp văn bản của `.sdlc` dùng LF; ảnh chụp, tệp bằng chứng, bản xuất là nhị
+ * phân. Bản đầu chỉ có dòng `* text eol=lf` làm git đổi byte CR LF trong ảnh PNG khi `git add`
+ * (TSK-148); dự án đã có tệp bản đầu thì sửa bằng một commit.
+ */
+export const SDLC_GITATTRIBUTES_CONTENT = [
+  '* text eol=lf',
+  ...['png', 'jpg', 'jpeg', 'gif', 'webp', 'pdf', 'docx', 'xlsx', 'zip', 'gz'].map(
+    (x) => `*.${x} binary`,
+  ),
+  '',
+].join('\n');
+
+/**
+ * Cấu hình Gitleaks mặc định khi repo chưa có (L6 của test Windows Pha 3): luật mặc định, bỏ qua tệp
+ * dấu băm bộ quy chuẩn mà sản phẩm ghi khi duyệt trên SCR-47 (không phải bí mật).
+ */
+export const GITLEAKS_DEFAULT = [
+  '# Cấu hình Gitleaks do SDLC Studio tạo khi dự án chưa có (FR-S5-10).',
+  '[extend]',
+  'useDefault = true',
+  '',
+  '[[allowlists]]',
+  'description = "Dấu băm của bộ quy chuẩn đã duyệt, do SDLC Studio ghi (không phải bí mật)"',
+  'paths = [',
+  "  '''^\\.sdlc/stages/S4/tokens-approval\\.yaml$''',",
+  ']',
+  '',
+].join('\n');
 
 function checkInput(input: CreateProjectInput): Result<void> {
   if (!PROJECT_CODE_PATTERN.test(input.code)) return err('SYS-02', { field: 'code' });
@@ -86,7 +117,7 @@ async function treeFiles(
 ): Promise<Result<CommitFile[]>> {
   const existing = new Set<string>();
   if (hasHead) {
-    const files = await listFiles(repo, 'HEAD', ['docs', '.sdlc']);
+    const files = await listFiles(repo, 'HEAD', ['docs', '.sdlc', GITLEAKS_CONFIG]);
     if (!files.ok) return files;
     for (const f of files.value) existing.add(f.path);
   }
@@ -99,7 +130,10 @@ async function treeFiles(
     out.push({ path: COUNTERS_FILE, content: '{}\n' });
   }
   if (!existing.has(SDLC_GITATTRIBUTES)) {
-    out.push({ path: SDLC_GITATTRIBUTES, content: '* text eol=lf\n' });
+    out.push({ path: SDLC_GITATTRIBUTES, content: SDLC_GITATTRIBUTES_CONTENT });
+  }
+  if (!existing.has(GITLEAKS_CONFIG)) {
+    out.push({ path: GITLEAKS_CONFIG, content: GITLEAKS_DEFAULT });
   }
   return ok(out);
 }
