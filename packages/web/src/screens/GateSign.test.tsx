@@ -4,7 +4,14 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { renderScreen, SESSION } from '../test/render.js';
 import { formatRate, formatWait, GateReport } from './GateReport.js';
-import { approveBlocker, GateSign, signRoleOptions } from './GateSign.js';
+import {
+  approveBlocker,
+  GateSign,
+  signGroupOfDoc,
+  signGroupsOf,
+  signRoleOptions,
+  visibleToSigner,
+} from './GateSign.js';
 
 afterEach(cleanup);
 
@@ -267,5 +274,92 @@ describe('SCR-18 Báo cáo cổng', () => {
       },
     });
     await screen.findByText('Chưa có lần nộp nào');
+  });
+});
+
+describe('SCR-11 ở cổng 8: hai nhóm ký (TSK-169 bước 2)', () => {
+  const OPS = 'Vận hành';
+  const BIZ = 'Đơn vị nghiệp vụ';
+
+  it('nhóm ký theo vai trò và theo tài liệu; cổng khác không lọc', () => {
+    expect(signGroupsOf([OPS, BIZ], OPS)).toEqual(['ops']);
+    expect(signGroupsOf([OPS, BIZ], BIZ)).toEqual(['business']);
+    expect(signGroupsOf(['Operations lead', 'Đào tạo', BIZ], 'Đào tạo')).toEqual(['business']);
+    // Cổng 8 chỉ có một vai trò: vai trò đó ký cả hai nhóm.
+    expect(signGroupsOf(['Chủ sản phẩm'], 'Chủ sản phẩm')).toEqual(['ops', 'business']);
+    expect(signGroupsOf([OPS], OPS)).toEqual(['ops', 'business']);
+    expect(signGroupsOf([OPS, BIZ], 'Khác')).toEqual([]);
+    expect(signGroupOfDoc('docs/OPS/van-hanh.vi.md')).toBe('ops');
+    expect(signGroupOfDoc('docs\\UG\\huong-dan.vi.md')).toBe('business');
+    expect(signGroupOfDoc('OPS-RN-1')).toBe('ops');
+    expect(signGroupOfDoc('UG-HD')).toBe('business');
+    expect(signGroupOfDoc('SRS-01')).toBeUndefined();
+    expect(visibleToSigner(8, [OPS, BIZ], OPS, 'UG-HD')).toBe(false);
+    expect(visibleToSigner(8, [OPS, BIZ], OPS, 'OPS-VH')).toBe(true);
+    expect(visibleToSigner(8, [OPS, BIZ], BIZ, 'OPS-VH')).toBe(false);
+    expect(visibleToSigner(8, [OPS, BIZ], BIZ, 'RELEASE-01')).toBe(true);
+    expect(visibleToSigner(8, ['Chủ sản phẩm'], 'Chủ sản phẩm', 'UG-HD')).toBe(true);
+    expect(visibleToSigner(7, [OPS, BIZ], OPS, 'UG-HD')).toBe(true);
+  });
+
+  it('người ký Vận hành chỉ thấy tài liệu, điểm gắn cờ của docs/OPS; cờ của UG không chặn Duyệt', async () => {
+    const G8 = '/projects/SDLC-STUDIO/gates/8';
+    const sub8 = {
+      ...SUB,
+      gate: 8,
+      documents: [
+        { docId: 'OPS-VH', version: '0.2' },
+        { docId: 'OPS-RN-1', version: '0.1' },
+        { docId: 'UG-HD', version: '0.3' },
+      ],
+    };
+    const flags = [
+      {
+        id: 1,
+        check: 'review',
+        docId: 'OPS-VH',
+        content: 'Thiếu bước quay lui',
+        resolution: 'fixed',
+      },
+      { id: 2, check: 'review', docId: 'UG-HD', content: 'Ảnh bước 3 cũ' },
+    ];
+    renderScreen(<GateSign />, {
+      path: '/p/SDLC-STUDIO/gate/8/sign',
+      route: '/p/:projectId/gate/:n/sign/:seq?',
+      handlers: {
+        'GET /session': SESSION,
+        'GET /projects/SDLC-STUDIO': {
+          status: 200,
+          body: {
+            code: 'SDLC-STUDIO',
+            gates: [{ gate: 8, required: true, signRoles: [OPS, BIZ] }],
+          },
+        },
+        'GET /projects/SDLC-STUDIO/users': {
+          status: 200,
+          body: {
+            users: [],
+            roles: [{ userId: 'minh-an', permissions: ['signer'], signRoles: [OPS] }],
+          },
+        },
+        'GET /projects/SDLC-STUDIO/gates': {
+          status: 200,
+          body: [{ gate: 8, status: 'awaiting_sign', part: 'whole', missingSignRoles: [OPS, BIZ] }],
+        },
+        [`GET ${G8}/submissions`]: { status: 200, body: [sub8] },
+        [`GET ${G8}/submissions/3`]: { status: 200, body: sub8 },
+        [`GET ${G8}/submissions/3/review`]: { status: 200, body: { runId: 'r', flags } },
+      } as never,
+    });
+    await screen.findByText('Thiếu bước quay lui');
+    await waitFor(() => expect(screen.queryByText('UG-HD')).toBeNull());
+    expect(screen.getByText('OPS-RN-1')).toBeTruthy();
+    expect(screen.queryByText('Ảnh bước 3 cũ')).toBeNull();
+    expect(screen.getByTestId('sign-group').textContent).toContain('Vận hành');
+    await waitFor(() =>
+      expect((screen.getByRole('button', { name: 'Duyệt' }) as HTMLButtonElement).disabled).toBe(
+        false,
+      ),
+    );
   });
 });

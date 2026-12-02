@@ -78,7 +78,14 @@
     "checklist": "Checklist go-live",
     "rollback": "Rollback",
     "evidence": "Gói bằng chứng",
-    "releases": "Bản phát hành"
+    "releases": "Bản phát hành",
+    "opsDocs": "Tài liệu vận hành",
+    "alerts": "Cảnh báo và mục xử lý",
+    "trials": "Kết quả chạy thử runbook",
+    "userGuide": "Hướng dẫn sử dụng",
+    "guideGallery": "Ảnh chụp hướng dẫn",
+    "releaseNotes": "Release notes",
+    "updates": "Mục cần cập nhật"
   },
   "state": {
     "loading": "Đang tải dữ liệu",
@@ -378,6 +385,38 @@
     "ERR-S7-10": {
       "message": "Cổng 8 chưa được ký",
       "action": "Hoàn tất cổng 8"
+    },
+    "ERR-S8-01": {
+      "message": "Tên cảnh báo đã tồn tại",
+      "action": "Đổi tên hoặc sửa cảnh báo đã có"
+    },
+    "ERR-S8-02": {
+      "message": "Không ghi kết quả chạy thử trên production",
+      "action": "Chọn môi trường khác"
+    },
+    "ERR-S8-03": {
+      "message": "Chỉ chụp ảnh trên môi trường dùng dữ liệu mẫu",
+      "action": "Chọn môi trường dùng dữ liệu mẫu hoặc đánh dấu môi trường trên SCR-65"
+    },
+    "ERR-S8-04": {
+      "message": "Môi trường đang chạy bản build khác",
+      "action": "Triển khai đúng bản build lên môi trường"
+    },
+    "ERR-S8-05": {
+      "message": "Không chụp được",
+      "action": "Sửa bước của mục UG, hoặc ghi DEF nếu sản phẩm sai"
+    },
+    "ERR-S8-06": {
+      "message": "Tài liệu có thể chứa thông tin bí mật",
+      "action": "Thay bằng tham chiếu tới nơi lưu bí mật"
+    },
+    "ERR-S8-07": {
+      "message": "Chưa có bản phát hành",
+      "action": "Chờ giai đoạn 7 mở và tạo REL"
+    },
+    "ERR-S8-08": {
+      "message": "Mục thao tác cần có các bước và bước quay lui",
+      "action": "Bổ sung phần còn thiếu, hoặc đổi loại thành tham khảo"
     }
   },
   "errorDetails": {
@@ -1018,7 +1057,12 @@
       "noRole": "Bạn không giữ vai trò ký của cổng này"
     },
     "rerun": "Chạy lại review",
-    "rerunHint": "Nếu lần chạy review trước bị lỗi hoặc chưa chạy (chưa có kết nối Claude), chạy lại tại đây."
+    "rerunHint": "Nếu lần chạy review trước bị lỗi hoặc chưa chạy (chưa có kết nối Claude), chạy lại tại đây.",
+    "group": "Cổng 8 có hai nhóm ký: chỉ hiện tài liệu và điểm gắn cờ của nhóm {{groups}}.",
+    "groups": {
+      "ops": "Vận hành (tài liệu vận hành, release notes)",
+      "business": "nghiệp vụ (hướng dẫn sử dụng)"
+    }
   },
   "report": {
     "title": "Báo cáo cổng",
@@ -3224,6 +3268,277 @@
       "record": "Ghi kết quả",
       "recorded": "Đã ghi kết quả: {{rel}} {{status}}.",
       "gate7Notice": "Cổng 7 đang {{status}}: chỉ ghi được kết quả triển khai sau khi cổng 7 Đã ký."
+    }
+  },
+  "s8": {
+    "roles": {
+      "signer": "Người ký giữ vai trò {{roles}} của cổng 8",
+      "operations": "Vận hành"
+    },
+    "openDoc": "Mở {{id}} · {{version}}",
+    "runStarted": "Đã chạy tác tử",
+    "runStartedBody": "Xem tiến độ và kết quả ở lần chạy",
+    "toWorkspace": "Về không gian giai đoạn",
+    "toOps": "Mở tài liệu vận hành",
+    "toReleases": "Xem bản phát hành",
+    "noReleaseTitle": "Chưa có bản phát hành",
+    "noReleaseBody": "Ảnh hướng dẫn, release notes và mục cần cập nhật đều tính theo một REL. Tạo REL trên màn hình Bản phát hành của giai đoạn 7.",
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "edit": "Sửa",
+    "actions": "Thao tác",
+    "languages": {
+      "vi": "Tiếng Việt",
+      "en": "Tiếng Anh"
+    },
+    "trial": {
+      "notNeeded": "Không cần chạy thử",
+      "state": {
+        "passed": "Đạt, còn hiệu lực",
+        "failed": "Không đạt",
+        "rerun_needed": "Hết hiệu lực, cần chạy lại",
+        "not_run": "Chưa chạy thử"
+      }
+    },
+    "ops": {
+      "title": "Tài liệu vận hành",
+      "sub": "8 mục cố định và các mục OPS. Mục loại thao tác phải có các bước, bước quay lui và một lần chạy thử đạt.",
+      "toAlerts": "Cảnh báo và mục xử lý",
+      "toTrials": "Kết quả chạy thử",
+      "emptyTitle": "Chưa có tài liệu vận hành",
+      "emptyBody": "Tác tử soạn tài liệu vận hành từ TSD, DDD và mô tả hạ tầng. Giai đoạn 8 chạy song song với giai đoạn 7.",
+      "statItems": "Mục OPS",
+      "statOperations": "{{n}} mục loại thao tác",
+      "statTrials": "Mục thao tác có kết quả chạy thử còn hiệu lực",
+      "editHint": "Sửa nội dung mục trên trình soạn tài liệu (nút Mở ở đầu trang). Sửa các bước của một mục làm kết quả chạy thử của mục đó hết hiệu lực.",
+      "noPart": "Ngoài 8 mục cố định",
+      "caption": "Các mục OPS của phần {{part}}",
+      "item": "Mục OPS",
+      "name": "Tên",
+      "kind": "Loại mục",
+      "kinds": {
+        "operation": "Thao tác",
+        "reference": "Tham khảo"
+      },
+      "steps": "Số bước",
+      "rollback": "Bước quay lui",
+      "cmps": "CMP liên quan",
+      "alerts": "Cảnh báo",
+      "trial": "Chạy thử",
+      "location": "Vị trí",
+      "checkTitle": "Kiểm tra tài liệu vận hành",
+      "noViolations": "Không có vi phạm.",
+      "violationsCaption": "{{n}} vi phạm",
+      "check": "Kiểm tra",
+      "code": "Mã",
+      "message": "Nội dung",
+      "where": "Tài liệu"
+    },
+    "alerts": {
+      "title": "Cảnh báo và mục xử lý",
+      "sub": "Mỗi cảnh báo phải dẫn tới một mục OPS có bước xử lý. Cảnh báo chưa có bước xử lý chặn cổng 8.",
+      "emptyTitle": "Chưa khai báo cảnh báo nào",
+      "emptyBody": "Khai báo các cảnh báo hệ thống có thể phát ra. Mỗi cảnh báo cần một mục OPS nêu bước xử lý.",
+      "missing": "{{n}} cảnh báo chưa có bước xử lý",
+      "list": "Cảnh báo đã khai báo",
+      "caption": "{{n}} cảnh báo",
+      "name": "Tên cảnh báo",
+      "nameHint": "3 đến 150 ký tự; không trùng.",
+      "meaning": "Ý nghĩa",
+      "meaningHint": "10 đến 2.000 ký tự.",
+      "level": "Mức",
+      "levels": {
+        "info": "Thông tin",
+        "warning": "Cảnh báo",
+        "critical": "Nghiêm trọng"
+      },
+      "emitter": "Nguồn phát",
+      "emitterHint": "Tên công cụ hoặc thành phần phát cảnh báo.",
+      "cmp": "CMP liên quan",
+      "cmpHint": "Mã CMP của TSD đã ký, ví dụ CMP-09.",
+      "ops": "Mục OPS xử lý",
+      "opsHint": "Mục của tài liệu vận hành nêu bước xử lý.",
+      "noOps": "(chưa có)",
+      "noSteps": "Chưa có bước xử lý",
+      "editNamed": "Sửa cảnh báo {{name}}",
+      "formTitle": "Khai báo cảnh báo",
+      "editTitle": "Sửa cảnh báo {{name}}",
+      "save": "Lưu cảnh báo",
+      "saved": "Đã lưu cảnh báo.",
+      "errors": {
+        "nameLength": "Tên cảnh báo cần 3 đến 150 ký tự",
+        "meaningLength": "Ý nghĩa cần 10 đến 2.000 ký tự",
+        "emitterLength": "Nguồn phát tối đa 150 ký tự",
+        "cmpFormat": "Nhập một mã CMP, ví dụ CMP-09"
+      }
+    },
+    "trials": {
+      "title": "Kết quả chạy thử runbook",
+      "sub": "Mỗi mục thao tác cần một lần chạy thử đạt trên nội dung hiện tại. Sửa nội dung mục làm kết quả cũ hết hiệu lực.",
+      "emptyTitle": "Chưa có mục OPS loại thao tác",
+      "emptyBody": "Kết quả chạy thử ghi cho các mục OPS loại thao tác trong tài liệu vận hành.",
+      "notValid": "{{n}} mục chưa có kết quả hiệu lực",
+      "items": "Hiệu lực theo mục OPS",
+      "caption": "{{n}} mục loại thao tác",
+      "last": "Lần chạy thử gần nhất",
+      "validity": "Hiệu lực",
+      "formTitle": "Ghi kết quả chạy thử",
+      "ops": "Mục OPS",
+      "opsRequired": "Chọn mục OPS",
+      "runBy": "Người chạy",
+      "runByHint": "Người đang đăng nhập; hệ thống tự ghi.",
+      "date": "Ngày chạy",
+      "dateRequired": "Nhập ngày chạy",
+      "dateFuture": "Ngày chạy không được sau hôm nay",
+      "environment": "Môi trường",
+      "environmentHint": "Không chọn được production.",
+      "environmentRequired": "Chọn môi trường",
+      "noEnvironment": "Chưa có môi trường không phải production",
+      "build": "Bản build",
+      "buildHint": "Mặc định là bản build của REL đang dự kiến.",
+      "buildError": "Bản build gồm chữ, số, dấu chấm, gạch ngang hoặc gạch dưới, tối đa 64 ký tự",
+      "result": "Kết quả",
+      "resultRequired": "Chọn kết quả",
+      "pass": "Đạt",
+      "fail": "Không đạt",
+      "note": "Ghi chú",
+      "noteHint": "Bắt buộc khi Không đạt: ghi bước không đạt và hiện tượng.",
+      "noteRequired": "Ghi bước không đạt và hiện tượng",
+      "noteTooLong": "Ghi chú tối đa 5.000 ký tự",
+      "save": "Ghi kết quả",
+      "saved": "Đã ghi kết quả chạy thử.",
+      "history": "Lịch sử chạy thử",
+      "filter": "Lọc theo mục OPS",
+      "allItems": "Mọi mục",
+      "noRuns": "Chưa có lần chạy thử nào.",
+      "historyCaption": "{{n}} lần chạy thử",
+      "stale": "Đã lệch mã băm",
+      "staleHint": "Nội dung mục đã đổi sau lần chạy thử này; kết quả không còn hiệu lực."
+    },
+    "ug": {
+      "title": "Hướng dẫn sử dụng",
+      "sub": "Mục lục theo vai trò và UC. Mỗi màn hình dành cho người dùng cuối phải có ít nhất một mục UG.",
+      "export": "Xuất HTML, DOCX",
+      "toGallery": "Thư viện ảnh chụp",
+      "missingScreens": "{{n}} SCR chưa có mục UG",
+      "emptyTitle": "Chưa có hướng dẫn sử dụng",
+      "emptyBody": "Tác tử soạn hướng dẫn sử dụng theo vai trò và UC, lấy bước từ SRS và ảnh từ bản build.",
+      "editHint": "Sửa nội dung mục trên trình soạn tài liệu (nút Mở ở đầu trang).",
+      "guideOf": "Hướng dẫn cho {{role}}",
+      "caption": "Các mục UG của hướng dẫn cho {{role}}",
+      "item": "Mục UG",
+      "name": "Tên mục",
+      "ucs": "UC",
+      "scrs": "Màn hình",
+      "roles": "Vai trò",
+      "steps": "Số bước",
+      "images": "Ảnh",
+      "imagesOf": "{{n}}/{{total}} bước có ảnh",
+      "errorHelp": "Mục xử lý lỗi theo ERR",
+      "noErrorHelp": "Chưa có mục xử lý lỗi nào.",
+      "errorHelpCaption": "{{n}} mã ERR có mục xử lý",
+      "err": "ERR",
+      "message": "Thông báo",
+      "cause": "Nguyên nhân",
+      "fix": "Cách xử lý trong hướng dẫn",
+      "missingErrors": "{{n}} ERR hiển thị cho người dùng cuối chưa có mục xử lý:",
+      "missingScreensTitle": "SCR chưa có mục UG",
+      "allScreens": "Mọi màn hình dành cho người dùng cuối đã có mục UG.",
+      "issues": "Vấn đề của các mục UG",
+      "issuesCaption": "{{n}} vấn đề"
+    },
+    "gallery": {
+      "title": "Thư viện ảnh chụp",
+      "sub": "Ảnh trong hướng dẫn sử dụng chụp từ bản build thật, mỗi ngôn ngữ giao diện một bộ. Chỉ chụp trên môi trường dùng dữ liệu mẫu.",
+      "capture": "Chụp ảnh",
+      "toUserGuide": "Mở hướng dẫn sử dụng",
+      "language": "Ngôn ngữ giao diện",
+      "allLanguages": "Mọi ngôn ngữ",
+      "emptyTitle": "Chưa có ảnh hướng dẫn nào",
+      "emptyBody": "Ảnh được chụp từ bản build đang chạy trên môi trường dùng dữ liệu mẫu, theo các bước của từng mục UG.",
+      "stepOf": "{{ug}} · bước {{step}}",
+      "takenAt": "Chụp lúc {{at}}",
+      "noShots": "Không có ảnh nào ở ngôn ngữ này.",
+      "failures": "Bước không chụp được",
+      "noFailures": "Không có bước nào lỗi.",
+      "failuresCaption": "{{n}} bước không chụp được",
+      "ug": "Mục UG",
+      "step": "Bước",
+      "build": "Bản build",
+      "reason": "Lý do",
+      "formTitle": "Chụp ảnh",
+      "buildHint": "Bản build của {{rel}}; phải trùng bản build đang chạy trên môi trường.",
+      "environment": "Môi trường",
+      "environmentHint": "Chỉ môi trường dùng dữ liệu mẫu, không phải production.",
+      "environmentRequired": "Chọn môi trường dùng dữ liệu mẫu",
+      "noEnvironment": "Chưa có môi trường dùng dữ liệu mẫu",
+      "toEnvironments": "Khai báo môi trường",
+      "ugCodes": "Mục UG",
+      "ugCodesHint": "Bỏ trống để chụp mọi mục; nhiều mục cách nhau bởi dấu phẩy.",
+      "ugError": "Mỗi mục có dạng UG-12",
+      "start": "Chụp",
+      "progress": "Đang chụp: {{step}}",
+      "done": "Đã chụp {{n}} ảnh; {{failed}} bước không chụp được."
+    },
+    "notes": {
+      "title": "Release notes",
+      "sub": "Release notes của từng bản phát hành. FR và DEF thuộc bản phát hành mà chưa được nêu sẽ bị gắn cờ.",
+      "compose": "Soạn bằng tác tử",
+      "toUpdates": "Mục cần cập nhật",
+      "language": "Ngôn ngữ",
+      "emptyTitle": "Chưa có release notes",
+      "emptyBody": "{{rel}} chưa có release notes bằng {{language}}. Release notes được soạn cho từng bản phát hành từ danh sách FR và DEF của bản đó.",
+      "missingCount": "{{n}} mục chưa được nêu",
+      "of": "Release notes của {{rel}}",
+      "frCodes": "FR được nêu",
+      "defCodes": "DEF được nêu",
+      "content": "Nội dung",
+      "missing": "FR và DEF chưa được nêu",
+      "noMissing": "Mọi FR và DEF của bản phát hành đã được nêu.",
+      "missingCaption": "{{n}} mã chưa được nêu",
+      "code": "Mã",
+      "kind": "Loại",
+      "releases": "Bản phát hành",
+      "releasesCaption": "{{n}} bản phát hành",
+      "rel": "REL",
+      "status": "Trạng thái",
+      "frCount": "Số FR",
+      "defCount": "Số DEF",
+      "select": "Xem release notes của {{rel}}"
+    },
+    "updates": {
+      "title": "Mục cần cập nhật",
+      "sub": "Với mỗi bản phát hành, hệ thống so SCR, FR, CMP đã đổi với tài liệu vận hành và hướng dẫn sử dụng để chỉ ra mục cần sửa.",
+      "toGallery": "Chụp lại ảnh",
+      "toNotes": "Xem release notes",
+      "emptyTitle": "Không có mục nào cần cập nhật",
+      "emptyBody": "Khi một bản phát hành mới đổi SCR, FR hoặc CMP, các mục OPS và UG liên quan sẽ hiện ở đây.",
+      "statChanged": "SCR, FR, CMP đã đổi",
+      "statPending": "Mục cần cập nhật",
+      "statOf": "trên {{n}} mục liên quan",
+      "statDone": "Đã cập nhật / Không cần",
+      "statDoneHint": "Mục đã xử lý",
+      "changed": "Đã đổi trong {{rel}}",
+      "changedCode": "Đã đổi",
+      "kind": "Loại",
+      "items": "Mục OPS, UG cần cập nhật",
+      "caption": "{{n}} mục liên quan",
+      "item": "Mục",
+      "cause": "Lý do",
+      "statusCol": "Trạng thái",
+      "status": {
+        "pending": "Cần cập nhật",
+        "updated": "Đã cập nhật",
+        "no_change": "Không cần"
+      },
+      "statusOf": "Trạng thái của {{item}}",
+      "reason": "Lý do không cần đổi",
+      "reasonHint": "5 đến 500 ký tự.",
+      "reasonError": "Nhập lý do từ 5 đến 500 ký tự",
+      "reasonOf": "Lý do: {{reason}}",
+      "save": "Lưu",
+      "openOps": "Mở tài liệu vận hành",
+      "openUg": "Mở hướng dẫn sử dụng"
     }
   }
 }

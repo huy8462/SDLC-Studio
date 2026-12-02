@@ -1,7 +1,7 @@
 /**
  * Bảng đường dẫn của giao diện web theo mục 5.16 của DDD-00. Mốc M0.3 có SCR-01 đến SCR-05 và
  * SCR-19; mốc M0.4 thêm SCR-07, SCR-20 và danh sách tài liệu của giai đoạn (phần đầu của SCR-06); mốc M1.1
- * thêm SCR-08, SCR-13, SCR-14; mốc M1.2 thay danh sách tài liệu bằng SCR-06 đầy đủ và thêm SCR-10, SCR-11, SCR-12, SCR-18; mốc M1.3 thêm SCR-22; mốc M1.4 thêm SCR-09, SCR-21; mốc M1.5 thêm SCR-15, SCR-16, SCR-23; mốc M1.6 thêm màn hình của gói giai đoạn 1 (SCR-25 đến SCR-29) dưới `/p/:projectId/stage/1/`; mốc M1.7 thêm màn hình của gói giai đoạn 2 (SCR-31 đến SCR-37) dưới `/p/:projectId/stage/2/`; mốc M2.2 thêm SCR-39 đến SCR-46 dưới `/p/:projectId/stage/3/`; mốc M2.3 thêm SCR-47 đến SCR-52 dưới `/p/:projectId/stage/4/`; mốc M2.4 thêm SCR-57 đến SCR-59 dưới `/p/:projectId/stage/6/`; mốc M3.2 thêm SCR-53, SCR-56 dưới `/p/:projectId/stage/5/`; mốc M3.4 thêm SCR-60 đến SCR-64 dưới `/p/:projectId/stage/6/`; mốc M4.1 thêm SCR-65 dưới `/p/:projectId/stage/7/`; mốc M4.3 thêm SCR-66, SCR-67; mốc M4.4 thêm SCR-68 đến SCR-73; đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
+ * thêm SCR-08, SCR-13, SCR-14; mốc M1.2 thay danh sách tài liệu bằng SCR-06 đầy đủ và thêm SCR-10, SCR-11, SCR-12, SCR-18; mốc M1.3 thêm SCR-22; mốc M1.4 thêm SCR-09, SCR-21; mốc M1.5 thêm SCR-15, SCR-16, SCR-23; mốc M1.6 thêm màn hình của gói giai đoạn 1 (SCR-25 đến SCR-29) dưới `/p/:projectId/stage/1/`; mốc M1.7 thêm màn hình của gói giai đoạn 2 (SCR-31 đến SCR-37) dưới `/p/:projectId/stage/2/`; mốc M2.2 thêm SCR-39 đến SCR-46 dưới `/p/:projectId/stage/3/`; mốc M2.3 thêm SCR-47 đến SCR-52 dưới `/p/:projectId/stage/4/`; mốc M2.4 thêm SCR-57 đến SCR-59 dưới `/p/:projectId/stage/6/`; mốc M3.2 thêm SCR-53, SCR-56 dưới `/p/:projectId/stage/5/`; mốc M3.4 thêm SCR-60 đến SCR-64 dưới `/p/:projectId/stage/6/`; mốc M4.1 thêm SCR-65 dưới `/p/:projectId/stage/7/`; mốc M4.3 thêm SCR-66, SCR-67; mốc M4.4 thêm SCR-68 đến SCR-73; TSK-175 thêm SCR-74 đến SCR-80 dưới `/p/:projectId/stage/8/`; đường dẫn của màn hình mốc sau được thêm khi làm màn hình đó.
  */
 import { Navigate, type RouteObject } from 'react-router';
 
@@ -53,6 +53,13 @@ import { Permits } from './screens/s7/Permits.js';
 import { Pipeline } from './screens/s7/Pipeline.js';
 import { Releases } from './screens/s7/Releases.js';
 import { Rollback } from './screens/s7/Rollback.js';
+import { Alerts } from './screens/s8/Alerts.js';
+import { Gallery } from './screens/s8/Gallery.js';
+import { OpsDocs } from './screens/s8/OpsDocs.js';
+import { ReleaseNotes } from './screens/s8/ReleaseNotes.js';
+import { Trials } from './screens/s8/Trials.js';
+import { Updates } from './screens/s8/Updates.js';
+import { UserGuide } from './screens/s8/UserGuide.js';
 import { ClaudeConnection } from './screens/ClaudeConnection.js';
 import { CodeLookup } from './screens/CodeLookup.js';
 import { CrDetail } from './screens/CrDetail.js';
@@ -140,6 +147,13 @@ export const ROUTE_TABLE = [
   { path: '/p/:projectId/stage/7/rollback', scr: 'SCR-71', element: <Rollback /> },
   { path: '/p/:projectId/stage/7/evidence', scr: 'SCR-72', element: <EvidencePack /> },
   { path: '/p/:projectId/stage/7/releases', scr: 'SCR-73', element: <Releases /> },
+  { path: '/p/:projectId/stage/8/ops', scr: 'SCR-74', element: <OpsDocs /> },
+  { path: '/p/:projectId/stage/8/alerts', scr: 'SCR-75', element: <Alerts /> },
+  { path: '/p/:projectId/stage/8/trials', scr: 'SCR-76', element: <Trials /> },
+  { path: '/p/:projectId/stage/8/user-guide', scr: 'SCR-77', element: <UserGuide /> },
+  { path: '/p/:projectId/stage/8/gallery', scr: 'SCR-78', element: <Gallery /> },
+  { path: '/p/:projectId/stage/8/release-notes', scr: 'SCR-79', element: <ReleaseNotes /> },
+  { path: '/p/:projectId/stage/8/updates', scr: 'SCR-80', element: <Updates /> },
   { path: '/p/:projectId/doc/:docId', scr: 'SCR-07', element: <DocumentView /> },
   { path: '/p/:projectId/doc/:docId/diff', scr: 'SCR-08', element: <VersionDiff /> },
   { path: '/p/:projectId/export', scr: 'SCR-09', element: <Export /> },
