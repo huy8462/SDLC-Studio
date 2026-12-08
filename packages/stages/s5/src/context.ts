@@ -314,14 +314,18 @@ export async function storedContextPack(
 }
 
 /** Dữ liệu lập gói ở `commit` từ ảnh chụp cổng 5 và các tệp của giai đoạn 4, 6. */
+/** Bộ đệm phân tích và chỉ mục của dự án (`projectCache`) cho ảnh chụp cổng 5. */
+export type SnapshotOptions = Parameters<typeof buildGateSnapshot>[3];
+
 export async function contextInput(
   repo: Repo,
   commit: string,
   snap?: GateSnapshot,
+  options?: SnapshotOptions,
 ): Promise<Result<ContextInput>> {
   let g = snap;
   if (g === undefined) {
-    const built = await buildGateSnapshot(repo, commit, 5);
+    const built = await buildGateSnapshot(repo, commit, 5, options);
     if (!built.ok) return built;
     g = built.value;
   }
@@ -393,6 +397,7 @@ export async function getContextPack(
   opened: OpenedProject,
   actor: Actor,
   code: string,
+  options?: SnapshotOptions,
 ): Promise<Result<ContextPackView>> {
   const allowed = authorize(actor, 'project.read');
   if (!allowed.ok) return allowed;
@@ -403,7 +408,8 @@ export async function getContextPack(
   const stored = await storedContextPack(opened.repo, head.value, code);
   if (!stored.ok) return stored;
   if (stored.value) return ok({ pack: stored.value, frozen: true });
-  const input = await contextInput(opened.repo, head.value);
+  // Không có bộ đệm thì mỗi lần mở phân tích lại toàn bộ tài liệu (gần 30 giây trên máy chậm).
+  const input = await contextInput(opened.repo, head.value, undefined, options);
   if (!input.ok) return input;
   return ok({ pack: { task: code, items: systemItems(task.value, input.value) }, frozen: false });
 }

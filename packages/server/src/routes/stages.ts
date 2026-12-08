@@ -5,7 +5,7 @@
 import { startRun } from '@sdlc-studio/core/agent';
 import { renderDiagrams } from '@sdlc-studio/core/browser';
 import { err, ok, type Result } from '@sdlc-studio/core/kernel';
-import { createProjectExport, readProjectExport } from '@sdlc-studio/core/project';
+import { createProjectExport, projectCache, readProjectExport } from '@sdlc-studio/core/project';
 import {
   answer,
   checkLinks,
@@ -906,7 +906,14 @@ export const s5Routes: RouteTable = {
   getTask: async (call) => {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
-    return reply(await getTask(p.value.opened, p.value.actor, call.params['tsk'] ?? ''));
+    return reply(
+      await getTask(
+        p.value.opened,
+        p.value.actor,
+        call.params['tsk'] ?? '',
+        projectCache(call.ctx, p.value.opened),
+      ),
+    );
   },
 
   editContextPack: async (call) => {

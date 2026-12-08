@@ -10,7 +10,7 @@ import { authorize, type Actor, type OpenedProject } from '@sdlc-studio/core/pro
 
 import { branchHead, latestChecks } from './checks-run.js';
 import { outOfPlanFiles } from './checks.js';
-import { getContextPack, type ContextPack } from './context.js';
+import { getContextPack, type ContextPack, type SnapshotOptions } from './context.js';
 import type { Task, TaskCheckResult } from './model.js';
 import { storedTaskReview, type TaskReview } from './review.js';
 import { draftOnlyTask } from './revision.js';
@@ -70,6 +70,7 @@ export async function getTask(
   opened: OpenedProject,
   actor: Actor,
   code: string,
+  options?: SnapshotOptions,
 ): Promise<Result<TaskView>> {
   const allowed = authorize(actor, 'project.read');
   if (!allowed.ok) return allowed;
@@ -87,7 +88,7 @@ export async function getTask(
       changes: [],
       pendingRevision: drafted.draft.number,
     });
-  const context = await getContextPack(opened, actor, code);
+  const context = await getContextPack(opened, actor, code, options);
   if (!context.ok) return context;
   const task = data.value.tasks.get(code);
   if (task === undefined) return err('SYS-03', { tsk: code });
