@@ -484,6 +484,7 @@ async function flow(page: Page, studio: Studio, dir: string, sit: string): Promi
   // SCR-78: chụp ảnh thật từ SIT (hệ thống thử giả) bằng Chromium, hai ngôn ngữ giao diện.
   main = await openScreen(page, `${s8}/gallery?rel=${REL}`, 'SCR-78');
   await main.getByRole('button', { name: 'Chụp ảnh' }).click();
+  await expect(main.getByRole('combobox', { name: /Môi trường/ })).toHaveValue('SIT');
   await main.getByRole('button', { name: 'Chụp', exact: true }).click();
   await expect(main.locator('[data-shot]')).toHaveCount(2, { timeout: 180_000 });
   await expect(main.locator(`[data-shot="docs/UG/images/${REL}/en/UG-01-1.png"]`)).toBeVisible();

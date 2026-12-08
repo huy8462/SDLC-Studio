@@ -109,7 +109,8 @@ function CaptureForm({
             />
           </div>
           <div className="row">
-            <Button type="submit" loading={capture.isPending}>
+            {/* Chưa tải xong môi trường thì chưa chụp được: tránh bấm mà không có phản hồi. */}
+            <Button type="submit" loading={capture.isPending} disabled={envs.isPending}>
               {t('s8.gallery.start')}
             </Button>
             <Button variant="default" onClick={onClose} disabled={capture.isPending}>
