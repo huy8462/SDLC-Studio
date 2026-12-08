@@ -251,7 +251,8 @@ describe('cây phụ thuộc: runActiveScan chỉ được gọi từ requestSca
         const p = path.join(dir, name);
         if (statSync(p).isDirectory()) walk(p);
         else if (/\.(ts|tsx|mts|mjs|js)$/.test(name) && !/\.test\.tsx?$/.test(name)) {
-          if (readFileSync(p, 'utf8').includes('runActiveScan')) hits.push(path.relative(root, p));
+          if (readFileSync(p, 'utf8').includes('runActiveScan'))
+            hits.push(path.relative(root, p).split(path.sep).join('/'));
         }
       }
     };
