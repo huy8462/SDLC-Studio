@@ -330,6 +330,12 @@ export async function ensureProject(
     domainPack: 'default',
     sourceLanguage: 'vi',
   });
+  // Làm ấm bộ đệm phân tích: lần đọc tài liệu đầu trên repo lớn có thể quá 30 giây trên máy chậm (máy
+  // Windows của buổi test Pha 4), vượt thời hạn yêu cầu của giao diện web.
+  await page.request.get(`${studio.origin}/api/v1/projects/${code}/documents`, {
+    headers: { Origin: studio.origin },
+    timeout: 180_000,
+  });
 }
 
 /** Lưu kết nối Claude thuê bao (bộ nối giả của fixtures) để tác tử chạy được. */

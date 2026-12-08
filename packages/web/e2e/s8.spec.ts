@@ -77,6 +77,9 @@ function fakeTool(studio: Studio, name: string, source: string): void {
   const sh = join(bin, name);
   writeFileSync(sh, `#!/bin/sh\nexec "${process.execPath}" "${js}" "$@"\n`);
   chmodSync(sh, 0o755);
+  // Windows không chạy tệp shell: thêm tệp .cmd, bộ tìm lệnh theo PATHEXT nhận và chạy bằng node.
+  if (process.platform === 'win32')
+    writeFileSync(join(bin, `${name}.cmd`), `@echo off\r\n"${process.execPath}" "${js}" %*\r\n`);
 }
 
 /** k6 giả: ghi tệp tóm tắt dạng `--summary-export` với p(95) của thời gian phản hồi là 123,4 ms. */
