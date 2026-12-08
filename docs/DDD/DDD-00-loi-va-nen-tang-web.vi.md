@@ -1370,7 +1370,7 @@ Bảng dưới sinh từ `tools/tsd-ddd/spec/endpoints.txt`; đặc tả đầy 
 | `GET /projects/{projectId}/open-items` | `listOpenItems` | Điểm mở và nội dung chờ xác nhận của cả dự án | SCR-06, SCR-29 | FR-DOC-09 | CMP-01 | `{status:string}` | `OpenItem[]` |  |
 | **Truy vết** | | | | | | | | |
 | `POST /projects/{projectId}/trace/check` | `checkTrace` | Chạy kiểm tra truy vết trên commit hiện tại | SCR-10, SCR-13 | FR-TRC-01, FR-TRC-02, FR-TRC-03, FR-TRC-04 | CMP-03 | `{commit:commit}` | `TraceReport` | ERR-TRC-01 |
-| `GET /projects/{projectId}/trace/report` | `getTraceReport` | Xem kết quả kiểm tra truy vết (chỉ đọc, mọi quyền; DEF-P4-012) | SCR-07 | FR-TRC-01, FR-DOC-04 | CMP-03 | `{commit:commit}` | `TraceReport` | ERR-TRC-01 |
+| `GET /projects/{projectId}/trace/report` | `getTraceReport` | Xem kết quả kiểm tra truy vết (chỉ đọc, mọi quyền; CR-016) | SCR-07 | FR-TRC-01, FR-DOC-04 | CMP-03 | `{commit:commit}` | `TraceReport` | ERR-TRC-01 |
 | `GET /projects/{projectId}/trace/matrix` | `getTraceMatrix` | Ma trận truy vết theo tầng, lọc theo pha và theo chỗ thiếu | SCR-13 | FR-TRC-06 | CMP-03 | `{layers:string, phase:integer, onlyGaps:boolean}` | `{rows:list:object!, coverage:list:CoverageRow!}` | ERR-TRC-01 |
 | `GET /projects/{projectId}/trace/codes/{code}` | `getCodeNeighbors` | Một mã và mọi mã nối với nó ở tầng trước, tầng sau | SCR-14 | FR-TRC-07 | CMP-03 |  | `CodeNeighbors` |  |
 | `GET /projects/{projectId}/trace/codes` | `searchCodes` | Tìm mã theo tiền tố hoặc theo từ trong phát biểu | SCR-14 | FR-TRC-07 | CMP-03 | `{q:string!}` | `CodeEntry[]` |  |

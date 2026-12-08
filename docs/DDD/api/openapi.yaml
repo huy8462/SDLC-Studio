@@ -1509,7 +1509,7 @@ paths:
   /api/v1/projects/{projectId}/trace/report:
     get:
       operationId: getTraceReport
-      summary: Xem kết quả kiểm tra truy vết (chỉ đọc, mọi quyền; DEF-P4-012)
+      summary: Xem kết quả kiểm tra truy vết (chỉ đọc, mọi quyền; CR-016)
       tags:
       - Truy vết
       x-ddd: DDD-00
@@ -4768,7 +4768,7 @@ paths:
   /api/v1/projects/{projectId}/s3/assignment/{fr}:
     put:
       operationId: saveFrAssignment
-      summary: Sửa gán một FR vào CMP (ghi đè trong quy tắc gán, sinh lại bảng gán của TSD; DEF-P4-043)
+      summary: Sửa gán một FR vào CMP (ghi đè trong quy tắc gán, sinh lại bảng gán của TSD; CR-016)
       tags:
       - Giai đoạn 3
       x-ddd: DDD-03
@@ -4923,7 +4923,7 @@ paths:
   /api/v1/projects/{projectId}/s3/integrations:
     get:
       operationId: listIntegrationApis
-      summary: Hợp đồng tích hợp theo mã API của SRS và thao tác của từng hợp đồng (DEF-P4-044)
+      summary: Hợp đồng tích hợp theo mã API của SRS và thao tác của từng hợp đồng (CR-016)
       tags:
       - Giai đoạn 3
       x-ddd: DDD-03
