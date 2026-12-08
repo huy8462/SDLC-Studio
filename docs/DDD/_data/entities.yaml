@@ -2362,12 +2362,12 @@ entities:
   - name: rel
     type: string
     required: false
-    constraint: Giai đoạn 8 (CR-016)
+    constraint: Giai đoạn 8 (CR số 16)
     description: REL được chụp cho
   - name: original
     type: path
     required: false
-    constraint: Giai đoạn 8, ảnh chưa đánh dấu ở `.sdlc/stages/S8/screenshots/` (CR-016)
+    constraint: Giai đoạn 8, ảnh chưa đánh dấu ở `.sdlc/stages/S8/screenshots/` (CR số 16)
     description: Ảnh gốc
 - name: ScreenDesignView
   title: Dòng thiết kế màn hình
@@ -3825,12 +3825,12 @@ entities:
   - name: seq
     type: integer
     required: false
-    constraint: Chỉ ở đầu ra của `listTrialRuns`, `addTrialRun`; số của tệp (CR-016)
+    constraint: Chỉ ở đầu ra của `listTrialRuns`, `addTrialRun`; số của tệp (CR số 16)
     description: Số thứ tự
   - name: stale
     type: boolean
     required: false
-    constraint: Chỉ ở đầu ra; true khi mã băm hiện tại của mục khác `contentHash` (BR-S8-21, CR-016)
+    constraint: Chỉ ở đầu ra; true khi mã băm hiện tại của mục khác `contentHash` (BR-S8-21, CR số 16)
     description: Đã lệch mã băm
 - name: ErrorHelp
   title: Mục xử lý lỗi
@@ -3886,11 +3886,11 @@ entities:
   - name: content
     type: text
     required: false
-    description: Nội dung tệp (CR-016)
+    description: Nội dung tệp (CR số 16)
   - name: missing
     type: list:code
     required: false
-    constraint: Mã FR, DEF của REL chưa được nêu (BR-S8-25, CR-016)
+    constraint: Mã FR, DEF của REL chưa được nêu (BR-S8-25, CR số 16)
     description: Mã còn thiếu
 - name: UpdateItem
   title: Mục cần cập nhật
@@ -3925,12 +3925,12 @@ entities:
   - name: baseHash
     type: hash
     required: true
-    constraint: Mã băm của mục lúc lập danh sách; `updated` chỉ nhận khi mã băm hiện tại khác (CR-016)
+    constraint: Mã băm của mục lúc lập danh sách; `updated` chỉ nhận khi mã băm hiện tại khác (CR số 16)
     description: Mã băm gốc
 - name: OpsStep
   title: Bước của mục OPS
   doc: DDD-08
-  store: Không lưu; đọc từ bảng sau chỉ thị `sdlc:steps` hoặc `sdlc:rollback` (CR-016)
+  store: Không lưu; đọc từ bảng sau chỉ thị `sdlc:steps` hoặc `sdlc:rollback` (CR số 16)
   cmp: CMP-28
   fields:
   - name: 'no'
@@ -3952,7 +3952,7 @@ entities:
 - name: OpsItem
   title: Mục tài liệu vận hành
   doc: DDD-08
-  store: Không lưu; đọc từ vùng mục `OPS-nn` trong `docs/OPS/*.md` (CR-016)
+  store: Không lưu; đọc từ vùng mục `OPS-nn` trong `docs/OPS/*.md` (CR số 16)
   cmp: CMP-28
   fields:
   - name: code
@@ -4018,7 +4018,7 @@ entities:
 - name: UgStep
   title: Bước của mục UG
   doc: DDD-08
-  store: Không lưu; đọc từ bảng bước của mục UG (CR-016)
+  store: Không lưu; đọc từ bảng bước của mục UG (CR số 16)
   cmp: CMP-28
   fields:
   - name: 'no'
@@ -4044,7 +4044,7 @@ entities:
 - name: UgItem
   title: Mục hướng dẫn sử dụng
   doc: DDD-08
-  store: Không lưu; đọc từ vùng mục `UG-nn` trong `docs/UG/*.md` (CR-016)
+  store: Không lưu; đọc từ vùng mục `UG-nn` trong `docs/UG/*.md` (CR số 16)
   cmp: CMP-28
   fields:
   - name: code

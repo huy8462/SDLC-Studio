@@ -1509,7 +1509,7 @@ paths:
   /api/v1/projects/{projectId}/trace/report:
     get:
       operationId: getTraceReport
-      summary: Xem kết quả kiểm tra truy vết (chỉ đọc, mọi quyền; CR-016)
+      summary: Xem kết quả kiểm tra truy vết (chỉ đọc, mọi quyền; CR số 16)
       tags:
       - Truy vết
       x-ddd: DDD-00
@@ -4768,7 +4768,7 @@ paths:
   /api/v1/projects/{projectId}/s3/assignment/{fr}:
     put:
       operationId: saveFrAssignment
-      summary: Sửa gán một FR vào CMP (ghi đè trong quy tắc gán, sinh lại bảng gán của TSD; CR-016)
+      summary: Sửa gán một FR vào CMP (ghi đè trong quy tắc gán, sinh lại bảng gán của TSD; CR số 16)
       tags:
       - Giai đoạn 3
       x-ddd: DDD-03
@@ -4923,7 +4923,7 @@ paths:
   /api/v1/projects/{projectId}/s3/integrations:
     get:
       operationId: listIntegrationApis
-      summary: Hợp đồng tích hợp theo mã API của SRS và thao tác của từng hợp đồng (CR-016)
+      summary: Hợp đồng tích hợp theo mã API của SRS và thao tác của từng hợp đồng (CR số 16)
       tags:
       - Giai đoạn 3
       x-ddd: DDD-03
@@ -8835,7 +8835,7 @@ paths:
   /api/v1/projects/{projectId}/s8/ops-items:
     get:
       operationId: listOpsItems
-      summary: Mục OPS kèm bước, bước quay lui và trạng thái chạy thử (CR-016)
+      summary: Mục OPS kèm bước, bước quay lui và trạng thái chạy thử (CR số 16)
       tags:
       - Giai đoạn 8
       x-ddd: DDD-08
@@ -8976,7 +8976,7 @@ paths:
   /api/v1/projects/{projectId}/s8/ug-items:
     get:
       operationId: listUgItems
-      summary: Mục UG kèm bước và ảnh (CR-016)
+      summary: Mục UG kèm bước và ảnh (CR số 16)
       tags:
       - Giai đoạn 8
       x-ddd: DDD-08
@@ -11824,10 +11824,10 @@ components:
           description: Môi trường
         rel:
           type: string
-          description: "REL được chụp cho Ràng buộc: Giai đoạn 8 (CR-016)"
+          description: "REL được chụp cho Ràng buộc: Giai đoạn 8 (CR số 16)"
         original:
           type: string
-          description: "Ảnh gốc Ràng buộc: Giai đoạn 8, ảnh chưa đánh dấu ở `.sdlc/stages/S8/screenshots/` (CR-016)"
+          description: "Ảnh gốc Ràng buộc: Giai đoạn 8, ảnh chưa đánh dấu ở `.sdlc/stages/S8/screenshots/` (CR số 16)"
       required:
       - scr
       - viewport
@@ -13442,10 +13442,10 @@ components:
           description: Ghi chú
         seq:
           type: integer
-          description: "Số thứ tự Ràng buộc: Chỉ ở đầu ra của `listTrialRuns`, `addTrialRun`; số của tệp (CR-016)"
+          description: "Số thứ tự Ràng buộc: Chỉ ở đầu ra của `listTrialRuns`, `addTrialRun`; số của tệp (CR số 16)"
         stale:
           type: boolean
-          description: "Đã lệch mã băm Ràng buộc: Chỉ ở đầu ra; true khi mã băm hiện tại của mục khác `contentHash` (BR-S8-21, CR-016)"
+          description: "Đã lệch mã băm Ràng buộc: Chỉ ở đầu ra; true khi mã băm hiện tại của mục khác `contentHash` (BR-S8-21, CR số 16)"
       required:
       - ops
       - contentHash
@@ -13514,13 +13514,13 @@ components:
           description: DEF được nêu
         content:
           type: string
-          description: Nội dung tệp (CR-016)
+          description: Nội dung tệp (CR số 16)
         missing:
           type: array
           items:
             type: string
             pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
-          description: "Mã còn thiếu Ràng buộc: Mã FR, DEF của REL chưa được nêu (BR-S8-25, CR-016)"
+          description: "Mã còn thiếu Ràng buộc: Mã FR, DEF của REL chưa được nêu (BR-S8-25, CR số 16)"
       required:
       - rel
       - language
@@ -13558,7 +13558,7 @@ components:
         baseHash:
           type: string
           pattern: ^[0-9a-f]{64}$
-          description: "Mã băm gốc Ràng buộc: Mã băm của mục lúc lập danh sách; `updated` chỉ nhận khi mã băm hiện tại khác (CR-016)"
+          description: "Mã băm gốc Ràng buộc: Mã băm của mục lúc lập danh sách; `updated` chỉ nhận khi mã băm hiện tại khác (CR số 16)"
       required:
       - rel
       - target
@@ -13570,7 +13570,7 @@ components:
       title: Bước của mục OPS
       x-ddd: DDD-08
       x-cmp: CMP-28
-      x-store: Không lưu; đọc từ bảng sau chỉ thị `sdlc:steps` hoặc `sdlc:rollback` (CR-016)
+      x-store: Không lưu; đọc từ bảng sau chỉ thị `sdlc:steps` hoặc `sdlc:rollback` (CR số 16)
       properties:
         no:
           type: string
@@ -13594,7 +13594,7 @@ components:
       title: Mục tài liệu vận hành
       x-ddd: DDD-08
       x-cmp: CMP-28
-      x-store: Không lưu; đọc từ vùng mục `OPS-nn` trong `docs/OPS/*.md` (CR-016)
+      x-store: Không lưu; đọc từ vùng mục `OPS-nn` trong `docs/OPS/*.md` (CR số 16)
       properties:
         code:
           type: string
@@ -13675,7 +13675,7 @@ components:
       title: Bước của mục UG
       x-ddd: DDD-08
       x-cmp: CMP-28
-      x-store: Không lưu; đọc từ bảng bước của mục UG (CR-016)
+      x-store: Không lưu; đọc từ bảng bước của mục UG (CR số 16)
       properties:
         no:
           type: integer
@@ -13705,7 +13705,7 @@ components:
       title: Mục hướng dẫn sử dụng
       x-ddd: DDD-08
       x-cmp: CMP-28
-      x-store: Không lưu; đọc từ vùng mục `UG-nn` trong `docs/UG/*.md` (CR-016)
+      x-store: Không lưu; đọc từ vùng mục `UG-nn` trong `docs/UG/*.md` (CR số 16)
       properties:
         code:
           type: string

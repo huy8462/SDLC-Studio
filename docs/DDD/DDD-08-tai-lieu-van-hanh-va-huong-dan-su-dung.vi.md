@@ -108,8 +108,8 @@ Nơi lưu: `.sdlc/stages/S8/trials/<số>.yaml`. Thành phần quản lý: CMP-2
 | `build` | string | M |  | Bản build |
 | `passed` | boolean | M |  | Kết quả |
 | `note` | string | O |  | Ghi chú |
-| `seq` | integer | O | Chỉ ở đầu ra của `listTrialRuns`, `addTrialRun`; số của tệp (CR-016) | Số thứ tự |
-| `stale` | boolean | O | Chỉ ở đầu ra; true khi mã băm hiện tại của mục khác `contentHash` (BR-S8-21, CR-016) | Đã lệch mã băm |
+| `seq` | integer | O | Chỉ ở đầu ra của `listTrialRuns`, `addTrialRun`; số của tệp (CR số 16) | Số thứ tự |
+| `stale` | boolean | O | Chỉ ở đầu ra; true khi mã băm hiện tại của mục khác `contentHash` (BR-S8-21, CR số 16) | Đã lệch mã băm |
 
 #### Mục xử lý lỗi (`ErrorHelp`)
 
@@ -133,8 +133,8 @@ Nơi lưu: `docs/OPS/release-notes/REL-<phiên bản>.<ngôn ngữ>.md`. Thành 
 | `language` | enum[vi, en] | M | Mỗi REL 1 bản cho mỗi ngôn ngữ | Ngôn ngữ |
 | `frCodes` | list:code | M |  | FR được nêu |
 | `defCodes` | list:code | M |  | DEF được nêu |
-| `content` | text | O |  | Nội dung tệp (CR-016) |
-| `missing` | list:code | O | Mã FR, DEF của REL chưa được nêu (BR-S8-25, CR-016) | Mã còn thiếu |
+| `content` | text | O |  | Nội dung tệp (CR số 16) |
+| `missing` | list:code | O | Mã FR, DEF của REL chưa được nêu (BR-S8-25, CR số 16) | Mã còn thiếu |
 
 #### Mục cần cập nhật (`UpdateItem`)
 
@@ -147,11 +147,11 @@ Nơi lưu: `.sdlc/stages/S8/updates/<REL>.yaml`. Thành phần quản lý: CMP-2
 | `cause` | list:string | M | Mã SCR, FR, CMP hoặc tên cảnh báo đã đổi | Lý do |
 | `status` | enum[pending, updated, no_change] | M |  | Trạng thái |
 | `noChangeReason` | string | O | Bắt buộc khi no_change | Lý do không cần đổi |
-| `baseHash` | hash | M | Mã băm của mục lúc lập danh sách; `updated` chỉ nhận khi mã băm hiện tại khác (CR-016) | Mã băm gốc |
+| `baseHash` | hash | M | Mã băm của mục lúc lập danh sách; `updated` chỉ nhận khi mã băm hiện tại khác (CR số 16) | Mã băm gốc |
 
 #### Bước của mục OPS (`OpsStep`)
 
-Nơi lưu: Không lưu; đọc từ bảng sau chỉ thị `sdlc:steps` hoặc `sdlc:rollback` (CR-016). Thành phần quản lý: CMP-28.
+Nơi lưu: Không lưu; đọc từ bảng sau chỉ thị `sdlc:steps` hoặc `sdlc:rollback` (CR số 16). Thành phần quản lý: CMP-28.
 
 | Thuộc tính | Kiểu | Bắt buộc | Ràng buộc | Mô tả |
 |---|---|---|---|---|
@@ -162,7 +162,7 @@ Nơi lưu: Không lưu; đọc từ bảng sau chỉ thị `sdlc:steps` hoặc `
 
 #### Mục tài liệu vận hành (`OpsItem`)
 
-Nơi lưu: Không lưu; đọc từ vùng mục `OPS-nn` trong `docs/OPS/*.md` (CR-016). Thành phần quản lý: CMP-28.
+Nơi lưu: Không lưu; đọc từ vùng mục `OPS-nn` trong `docs/OPS/*.md` (CR số 16). Thành phần quản lý: CMP-28.
 
 | Thuộc tính | Kiểu | Bắt buộc | Ràng buộc | Mô tả |
 |---|---|---|---|---|
@@ -182,7 +182,7 @@ Nơi lưu: Không lưu; đọc từ vùng mục `OPS-nn` trong `docs/OPS/*.md` (
 
 #### Bước của mục UG (`UgStep`)
 
-Nơi lưu: Không lưu; đọc từ bảng bước của mục UG (CR-016). Thành phần quản lý: CMP-28.
+Nơi lưu: Không lưu; đọc từ bảng bước của mục UG (CR số 16). Thành phần quản lý: CMP-28.
 
 | Thuộc tính | Kiểu | Bắt buộc | Ràng buộc | Mô tả |
 |---|---|---|---|---|
@@ -194,7 +194,7 @@ Nơi lưu: Không lưu; đọc từ bảng bước của mục UG (CR-016). Thà
 
 #### Mục hướng dẫn sử dụng (`UgItem`)
 
-Nơi lưu: Không lưu; đọc từ vùng mục `UG-nn` trong `docs/UG/*.md` (CR-016). Thành phần quản lý: CMP-28.
+Nơi lưu: Không lưu; đọc từ vùng mục `UG-nn` trong `docs/UG/*.md` (CR số 16). Thành phần quản lý: CMP-28.
 
 | Thuộc tính | Kiểu | Bắt buộc | Ràng buộc | Mô tả |
 |---|---|---|---|---|
@@ -333,10 +333,10 @@ Dùng trình xuất bản của lõi: HTML nhúng ảnh dạng dữ liệu nội
 | `POST /projects/{projectId}/s8/alerts` | `addAlert` | Khai báo một cảnh báo | SCR-75 | FR-S8-03 | CMP-28 | `{name:string!, meaning:text!, level:enum[info, warning, critical]!, emitter:string, cmp:code, ops:code}` | `Alert` | ERR-S8-01 |
 | `PUT /projects/{projectId}/s8/alerts/{alertId}` | `saveAlert` | Sửa một cảnh báo, gắn mục OPS xử lý | SCR-75 | FR-S8-03 | CMP-28 | `{name:string!, meaning:text!, level:enum[info, warning, critical]!, emitter:string, cmp:code, ops:code}` | `Alert` | ERR-S8-01 |
 | `GET /projects/{projectId}/s8/ops-check` | `checkOpsDocs` | Kiểm tra mục OPS: bước, bước quay lui, thông tin bí mật | SCR-74 | FR-S8-01, FR-S8-02, FR-S8-14 | CMP-28 |  | `{violations:list:Violation!}` | ERR-S8-06, ERR-S8-08 |
-| `GET /projects/{projectId}/s8/ops-items` | `listOpsItems` | Mục OPS kèm bước, bước quay lui và trạng thái chạy thử (CR-016) | SCR-74 | FR-S8-01, FR-S8-02, FR-S8-04 | CMP-28 |  | `OpsItem[]` |  |
+| `GET /projects/{projectId}/s8/ops-items` | `listOpsItems` | Mục OPS kèm bước, bước quay lui và trạng thái chạy thử (CR số 16) | SCR-74 | FR-S8-01, FR-S8-02, FR-S8-04 | CMP-28 |  | `OpsItem[]` |  |
 | `GET /projects/{projectId}/s8/trials` | `listTrialRuns` | Kết quả chạy thử runbook và mục đã lệch mã băm | SCR-76 | FR-S8-04, FR-S8-15 | CMP-28 | `{opsCode:string}` | `TrialRun[]` |  |
 | `POST /projects/{projectId}/s8/trials` | `addTrialRun` | Ghi kết quả chạy thử một mục runbook | SCR-76 | FR-S8-04, FR-S8-15 | CMP-28 | `{ops:code!, environment:string!, build:string!, date:date!, passed:boolean!, note:string}` | `TrialRun` | ERR-S8-02 |
-| `GET /projects/{projectId}/s8/ug-items` | `listUgItems` | Mục UG kèm bước và ảnh (CR-016) | SCR-77 | FR-S8-05, FR-S8-06 | CMP-28 |  | `UgItem[]` |  |
+| `GET /projects/{projectId}/s8/ug-items` | `listUgItems` | Mục UG kèm bước và ảnh (CR số 16) | SCR-77 | FR-S8-05, FR-S8-06 | CMP-28 |  | `UgItem[]` |  |
 | `GET /projects/{projectId}/s8/ug-coverage` | `getUgCoverage` | SCR và ERR dành cho người dùng cuối chưa có mục UG | SCR-77 | FR-S8-05, FR-S8-06, FR-S8-07, FR-S8-16 | CMP-28 |  | `{missingScreens:list:string!, missingErrors:list:string!, errorHelp:list:ErrorHelp!, itemIssues:list:Violation!}` |  |
 | `POST /projects/{projectId}/s8/capture` | `captureGuideScreens` | Chụp ảnh màn hình từ bản build cho hướng dẫn sử dụng | SCR-78 | FR-S8-08, FR-S8-09, FR-S8-13 | CMP-28 | `{rel:string!, environment:string!, ugCodes:list:string}` | `{screenshots:list:Screenshot!, failures:list:CaptureStepFailure!}` | ERR-S8-03..05 |
 | `GET /projects/{projectId}/s8/screenshots` | `listGuideScreenshots` | Thư viện ảnh của hướng dẫn sử dụng | SCR-78 | FR-S8-08 | CMP-28 | `{rel:string}` | `{screenshots:list:Screenshot!, failures:list:CaptureStepFailure!}` |  |

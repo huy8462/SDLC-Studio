@@ -364,7 +364,7 @@ endpoints:
   method: GET
   path: /projects/{projectId}/trace/report
   operation: getTraceReport
-  summary: Xem kết quả kiểm tra truy vết (chỉ đọc, mọi quyền; CR-016)
+  summary: Xem kết quả kiểm tra truy vết (chỉ đọc, mọi quyền; CR số 16)
   scr: SCR-07
   fr: FR-TRC-01, FR-DOC-04
   cmp: CMP-03
@@ -1262,7 +1262,7 @@ endpoints:
   method: PUT
   path: /projects/{projectId}/s3/assignment/{fr}
   operation: saveFrAssignment
-  summary: Sửa gán một FR vào CMP (ghi đè trong quy tắc gán, sinh lại bảng gán của TSD; CR-016)
+  summary: Sửa gán một FR vào CMP (ghi đè trong quy tắc gán, sinh lại bảng gán của TSD; CR số 16)
   scr: SCR-43
   fr: FR-S3-06
   cmp: CMP-23
@@ -1295,7 +1295,7 @@ endpoints:
   method: GET
   path: /projects/{projectId}/s3/integrations
   operation: listIntegrationApis
-  summary: Hợp đồng tích hợp theo mã API của SRS và thao tác của từng hợp đồng (CR-016)
+  summary: Hợp đồng tích hợp theo mã API của SRS và thao tác của từng hợp đồng (CR số 16)
   scr: SCR-45
   fr: FR-S3-08
   cmp: CMP-23
@@ -2253,7 +2253,7 @@ endpoints:
   method: GET
   path: /projects/{projectId}/s8/ops-items
   operation: listOpsItems
-  summary: Mục OPS kèm bước, bước quay lui và trạng thái chạy thử (CR-016)
+  summary: Mục OPS kèm bước, bước quay lui và trạng thái chạy thử (CR số 16)
   scr: SCR-74
   fr: FR-S8-01, FR-S8-02, FR-S8-04
   cmp: CMP-28
@@ -2286,7 +2286,7 @@ endpoints:
   method: GET
   path: /projects/{projectId}/s8/ug-items
   operation: listUgItems
-  summary: Mục UG kèm bước và ảnh (CR-016)
+  summary: Mục UG kèm bước và ảnh (CR số 16)
   scr: SCR-77
   fr: FR-S8-05, FR-S8-06
   cmp: CMP-28

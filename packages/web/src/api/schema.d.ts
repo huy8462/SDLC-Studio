@@ -471,7 +471,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Xem kết quả kiểm tra truy vết (chỉ đọc, mọi quyền; DEF-P4-012) */
+        /** Xem kết quả kiểm tra truy vết (chỉ đọc, mọi quyền; CR số 16) */
         get: operations["getTraceReport"];
         put?: never;
         post?: never;
@@ -1400,7 +1400,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Sửa gán một FR vào CMP (ghi đè trong quy tắc gán, sinh lại bảng gán của TSD; DEF-P4-043) */
+        /** Sửa gán một FR vào CMP (ghi đè trong quy tắc gán, sinh lại bảng gán của TSD; CR số 16) */
         put: operations["saveFrAssignment"];
         post?: never;
         delete?: never;
@@ -1450,7 +1450,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Hợp đồng tích hợp theo mã API của SRS và thao tác của từng hợp đồng (DEF-P4-044) */
+        /** Hợp đồng tích hợp theo mã API của SRS và thao tác của từng hợp đồng (CR số 16) */
         get: operations["listIntegrationApis"];
         put?: never;
         post?: never;
@@ -2519,7 +2519,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Mục OPS kèm bước, bước quay lui và trạng thái chạy thử (CR-016) */
+        /** Mục OPS kèm bước, bước quay lui và trạng thái chạy thử (CR số 16) */
         get: operations["listOpsItems"];
         put?: never;
         post?: never;
@@ -2554,7 +2554,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Mục UG kèm bước và ảnh (CR-016) */
+        /** Mục UG kèm bước và ảnh (CR số 16) */
         get: operations["listUgItems"];
         put?: never;
         post?: never;
@@ -3866,9 +3866,9 @@ export interface components {
             takenAt: string;
             /** @description Môi trường */
             environment?: string;
-            /** @description REL được chụp cho Ràng buộc: Giai đoạn 8 (CR-016) */
+            /** @description REL được chụp cho Ràng buộc: Giai đoạn 8 (CR số 16) */
             rel?: string;
-            /** @description Ảnh gốc Ràng buộc: Giai đoạn 8, ảnh chưa đánh dấu ở `.sdlc/stages/S8/screenshots/` (CR-016) */
+            /** @description Ảnh gốc Ràng buộc: Giai đoạn 8, ảnh chưa đánh dấu ở `.sdlc/stages/S8/screenshots/` (CR số 16) */
             original?: string;
         };
         /** Dòng thiết kế màn hình */
@@ -4681,9 +4681,9 @@ export interface components {
             passed: boolean;
             /** @description Ghi chú */
             note?: string;
-            /** @description Số thứ tự Ràng buộc: Chỉ ở đầu ra của `listTrialRuns`, `addTrialRun`; số của tệp (CR-016) */
+            /** @description Số thứ tự Ràng buộc: Chỉ ở đầu ra của `listTrialRuns`, `addTrialRun`; số của tệp (CR số 16) */
             seq?: number;
-            /** @description Đã lệch mã băm Ràng buộc: Chỉ ở đầu ra; true khi mã băm hiện tại của mục khác `contentHash` (BR-S8-21, CR-016) */
+            /** @description Đã lệch mã băm Ràng buộc: Chỉ ở đầu ra; true khi mã băm hiện tại của mục khác `contentHash` (BR-S8-21, CR số 16) */
             stale?: boolean;
         };
         /** Mục xử lý lỗi */
@@ -4712,9 +4712,9 @@ export interface components {
             frCodes: string[];
             /** @description DEF được nêu */
             defCodes: string[];
-            /** @description Nội dung tệp (CR-016) */
+            /** @description Nội dung tệp (CR số 16) */
             content?: string;
-            /** @description Mã còn thiếu Ràng buộc: Mã FR, DEF của REL chưa được nêu (BR-S8-25, CR-016) */
+            /** @description Mã còn thiếu Ràng buộc: Mã FR, DEF của REL chưa được nêu (BR-S8-25, CR số 16) */
             missing?: string[];
         };
         /** Mục cần cập nhật */
@@ -4732,7 +4732,7 @@ export interface components {
             status: "pending" | "updated" | "no_change";
             /** @description Lý do không cần đổi Ràng buộc: Bắt buộc khi no_change */
             noChangeReason?: string;
-            /** @description Mã băm gốc Ràng buộc: Mã băm của mục lúc lập danh sách; `updated` chỉ nhận khi mã băm hiện tại khác (CR-016) */
+            /** @description Mã băm gốc Ràng buộc: Mã băm của mục lúc lập danh sách; `updated` chỉ nhận khi mã băm hiện tại khác (CR số 16) */
             baseHash: string;
         };
         /** Bước của mục OPS */

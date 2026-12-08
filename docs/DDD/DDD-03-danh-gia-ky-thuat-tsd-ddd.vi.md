@@ -216,10 +216,10 @@ Bảng gán FR được sinh, không soạn tay: quy tắc gán mặc định th
 | `POST /projects/{projectId}/s3/options/{optionId}/choose` | `chooseArchOption` | Chọn phương án, tạo ADR ở trạng thái Đã chọn | SCR-40, SCR-41 | FR-S3-02, FR-S3-03 | CMP-23 | `{reason:text!}` | `{adr:code!}` | ERR-S3-01, ERR-S3-04 |
 | `POST /projects/{projectId}/s3/adrs/{adr}/supersede` | `supersedeAdr` | Thay một ADR Đã chọn bằng ADR mới | SCR-41 | FR-S3-03 | CMP-23 | `{reason:text!}` | `{adr:code!}` | ERR-DOC-03 |
 | `GET /projects/{projectId}/s3/assignment` | `getAssignment` | Bảng gán FR, NFR vào CMP và thống kê | SCR-43 | FR-S3-06 | CMP-23 | `{phase:integer}` | `{rows:list:object!, stats:AssignmentStats!}` |  |
-| `PUT /projects/{projectId}/s3/assignment/{fr}` | `saveFrAssignment` | Sửa gán một FR vào CMP (ghi đè trong quy tắc gán, sinh lại bảng gán của TSD; CR-016) | SCR-43 | FR-S3-06 | CMP-23 | `{cmps:list:string!}` | `{rows:list:object!, stats:AssignmentStats!}` | ERR-DOC-03 |
+| `PUT /projects/{projectId}/s3/assignment/{fr}` | `saveFrAssignment` | Sửa gán một FR vào CMP (ghi đè trong quy tắc gán, sinh lại bảng gán của TSD; CR số 16) | SCR-43 | FR-S3-06 | CMP-23 | `{cmps:list:string!}` | `{rows:list:object!, stats:AssignmentStats!}` | ERR-DOC-03 |
 | `GET /projects/{projectId}/s3/data-model` | `getDataModel` | Thực thể, thuộc tính và sơ đồ quan hệ đọc từ DDD | SCR-44 | FR-S3-07 | CMP-23 |  | `{entities:list:object!, unused:list:string!}` |  |
 | `POST /projects/{projectId}/s3/api-diff` | `compareApiSpec` | Đối chiếu đặc tả API chi tiết với SRS | SCR-45 | FR-S3-08, FR-S3-09 | CMP-23 |  | `ApiDiff[]` | ERR-S3-03 |
-| `GET /projects/{projectId}/s3/integrations` | `listIntegrationApis` | Hợp đồng tích hợp theo mã API của SRS và thao tác của từng hợp đồng (CR-016) | SCR-45 | FR-S3-08 | CMP-23 |  | `{contracts:list:object!}` | ERR-S3-03 |
+| `GET /projects/{projectId}/s3/integrations` | `listIntegrationApis` | Hợp đồng tích hợp theo mã API của SRS và thao tác của từng hợp đồng (CR số 16) | SCR-45 | FR-S3-08 | CMP-23 |  | `{contracts:list:object!}` | ERR-S3-03 |
 | `GET /projects/{projectId}/s3/threats` | `listThreats` | Mô hình mối đe dọa đọc từ TSD | SCR-46 | FR-S3-11 | CMP-23 |  | `{threats:list:object!}` |  |
 <!-- GEN:ENDPOINTS:END -->
 
