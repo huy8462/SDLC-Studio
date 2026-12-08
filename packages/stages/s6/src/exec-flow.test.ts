@@ -217,7 +217,7 @@ async function fixture() {
 const code = (r: { ok: boolean; error?: { code: string } }) => (r.ok ? 'ok' : r.error?.code);
 
 describe('sổ lỗi (TSK-137)', () => {
-  it('ERR-S6-05: cần mã yêu cầu đang có hoặc ngoài yêu cầu kèm CR; mức gợi ý theo BR-S6-25', async () => {
+  it('ERR-S6-05 (BR-S6-02): cần mã yêu cầu đang có hoặc ngoài yêu cầu kèm CR; mức gợi ý theo BR-S6-25', async () => {
     const f = await fixture();
     expect(code(await f.def({}))).toBe('ERR-S6-05');
     expect(code(await f.def({ requirement: 'FR-AB-99' }))).toBe('ERR-S6-05');
