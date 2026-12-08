@@ -5,7 +5,7 @@
 | Mã | CR số 16 |
 | Ngày | 02/12/2026 |
 | Người đề xuất | Claude, khi làm trọn Pha 4 theo quy tắc "làm trọn một lần, duyệt một lần cho mỗi pha" |
-| Trạng thái | Chờ chủ sản phẩm duyệt trong gói duyệt cuối Pha 4. Đã áp dụng trên nhánh của pha: khối GEN của DDD và `openapi.yaml`, dữ liệu `docs/DDD/_data`, kế hoạch P4. Các thay đổi câu chữ khác trong tài liệu đã ký áp dụng sau khi duyệt |
+| Trạng thái | Chủ sản phẩm duyệt ngày 08/12/2026, các điểm còn mở theo khuyến nghị (mục 7); mục 9 ghi buổi test Windows. Đã áp dụng trên nhánh của pha: khối GEN của DDD và `openapi.yaml`, dữ liệu `docs/DDD/_data`, kế hoạch P4. Các thay đổi câu chữ khác trong tài liệu đã ký áp dụng sau khi duyệt |
 | Người soạn | Claude |
 | Căn cứ | Kế hoạch đợt P4 (`docs/PLAN/PLAN-P4.md`, TSK-143 đến TSK-177, duyệt 02/12/2026, cổng 6 theo phương án B); TSD; DDD-00, DDD-06, DDD-07, DDD-08; SRS-06, SRS-07, SRS-08; prototype giai đoạn 4 |
 
@@ -129,6 +129,8 @@ Phần bổ sung từ thread "Hoàn thành mốc M4.2 Pha 4" (02/12/2026). Chi t
 | 68 | `saveEnvironments` cần quyền Người soạn, chưa xét vai trò Vận hành như ghi chú quyền của prototype SCR-65 (điểm 11) | Ghi lại để xét cùng vai trò Vận hành của giai đoạn 8 (điểm 54) |
 | 69 | Phép đo thật NFR-09 bằng k6 trên dự án mẫu chưa chạy được trên máy đám mây (điểm 33) | Chạy ở phiên test Windows cuối Pha 4 |
 | 74 | Nộp cổng 7 lần đầu tăng phiên bản tài liệu `docs/RELEASE`, làm commit nội dung đổi nên gói bằng chứng lập trước đó lệch (CHK-S7-07) | Hiện tại: nộp, lập lại gói, nộp lại (lần nộp thứ hai không tăng phiên bản; e2e `s8.spec.ts` làm như vậy). Đề xuất cho sau: CHK-S7-07 bỏ qua commit chỉ tăng phiên bản (`gate.bump`) |
+
+Quyết định ngày 08/12/2026 (theo khuyến nghị của gói duyệt): 65 Hoãn DEF-P4-009 sang đợt sau; 66 giữ 2.000 ký tự, sửa SRS-05; 67, 68 để Pha 5; 69 đo trong buổi test Windows; 74 tạm chấp nhận, sửa CHK-S7-07 ở Pha 5.
 
 ## 8. Thư viện mới
 
