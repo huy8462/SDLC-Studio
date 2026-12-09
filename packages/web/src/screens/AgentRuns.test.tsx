@@ -251,7 +251,8 @@ describe('chọn mô hình theo tác tử (FR-AIC-04)', () => {
         },
       },
     });
-    await waitFor(() => expect(screen.getByText('Lưu mô hình')).toBeTruthy());
+    // Cả bộ chạy song song trên Windows dựng màn hình chậm hơn 1 giây mặc định (cổng 5 dự án mẫu, Pha 4).
+    await waitFor(() => expect(screen.getByText('Lưu mô hình')).toBeTruthy(), { timeout: 10_000 });
     const input = (label: string) =>
       screen
         .getAllByLabelText(label)
