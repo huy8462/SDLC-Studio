@@ -757,6 +757,9 @@ export function startProxy({ port, target, control }) {
     res.end(JSON.stringify(body));
   };
   const server = http.createServer(async (req, res) => {
+    // Không giữ kết nối: trên Windows, fetch của Node dùng lại socket mà máy chủ này vừa đóng sau
+    // `/__sit/reset` (keepAliveTimeout 5 giây) và nhận ECONNRESET, làm sản phẩm dừng cả đợt (ERR-S6-07).
+    res.setHeader('connection', 'close');
     if (req.url?.startsWith('/__sit/')) {
       let raw = '';
       for await (const c of req) raw += c;
@@ -791,7 +794,7 @@ export function startProxy({ port, target, control }) {
     const up = http.request(
       { host: t.hostname, port: t.port, method: req.method, path: req.url, headers },
       (r) => {
-        res.writeHead(r.statusCode ?? 502, r.headers);
+        res.writeHead(r.statusCode ?? 502, { ...r.headers, connection: 'close' });
         r.pipe(res);
       },
     );
