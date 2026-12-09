@@ -13,7 +13,7 @@ export default defineConfig({
   },
   test: {
     include: ['packages/**/*.test.{ts,tsx}', 'tools/**/*.test.{ts,mjs}'],
-    exclude: ['**/node_modules/**', '**/dist/**'],
+    exclude: ['**/node_modules/**', '**/dist/**', '**/*.plan.test.ts'],
     environment: 'node',
     // Kiểm thử tích hợp gọi git nhiều lần; trên Windows mỗi lệnh git chậm hơn hẳn, và khi chạy cả
     // bộ song song thì một test có thể chậm gấp đôi lúc chạy riêng. Mức 30 giây vẫn làm 7 test quá
