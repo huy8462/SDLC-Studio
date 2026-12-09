@@ -176,7 +176,7 @@ const projectBody = (code, name, repoPath) => ({
   name,
   description: 'Dự án giả dùng cho kiểm thử SDLC Studio',
   repoPath,
-  riskLevel: 'medium',
+  riskLevel: 'high', // đủ vai ký cổng 7 như du-an-mau.yaml (mức Trung bình gộp cổng 7 thành Vận hành từ TSK-158)
   domainPack: 'default',
   sourceLanguage: 'vi',
 });
