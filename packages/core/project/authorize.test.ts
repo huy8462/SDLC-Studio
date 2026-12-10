@@ -25,7 +25,10 @@ const actorWith = (roles: Permission[], signRoles: string[] = []): Actor => ({
 const EXPECTED: Record<Action, Record<Permission, boolean>> = {
   'project.read': { admin: true, author: true, signer: true, viewer: true },
   'export.create': { admin: true, author: true, signer: true, viewer: true },
-  'trace.check': { admin: true, author: true, signer: true, viewer: true },
+  // DEF-P4-012: SRS-00 mục 4.9, Người ký và Người xem không chạy kiểm tra truy vết.
+  'trace.check': { admin: true, author: true, signer: false, viewer: false },
+  // DEF-P4-011: tạo dự án chỉ Quản trị dự án.
+  'project.create': { admin: true, author: false, signer: false, viewer: false },
   'project.update': { admin: true, author: false, signer: false, viewer: false },
   'project.users': { admin: true, author: false, signer: false, viewer: false },
   'project.gateConfig': { admin: true, author: false, signer: false, viewer: false },

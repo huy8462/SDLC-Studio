@@ -95,6 +95,7 @@ export function checkResult(
       ...(f.location !== undefined ? { location: f.location } : {}),
       description: f.description,
     })),
+    ...(run.coveragePercent !== undefined ? { coveragePercent: run.coveragePercent } : {}),
   };
 }
 

@@ -1,0 +1,20 @@
+tc: TC-AIC-026
+steps:
+  # Điều kiện trước: tác tử soạn giai đoạn 3 của DA-MAU đang chạy
+  - method: GET
+    path: /api/v1/projects/DA-MAU/runs?stage=3&outcome=running
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: '$[0].stage', equals: 3}
+  # Bước 1: bấm chạy tác tử thiết kế giai đoạn 4
+  - method: POST
+    path: /api/v1/projects/DA-MAU/runs
+    headers: {Accept: application/json, Content-Type: application/json}
+    body: {stage: 4, agentType: compose}
+    expect:
+      status: 201
+      body:
+        - {path: $.stage, equals: 4}
+        - {path: $.runId, exists: true}

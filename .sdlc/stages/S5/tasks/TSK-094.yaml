@@ -26,6 +26,8 @@ designRefs:
 - getDataModel
 - compareApiSpec
 - listThreats
+- listIntegrationApis
+- saveFrAssignment
 dependsOn:
 - TSK-092
 steps:

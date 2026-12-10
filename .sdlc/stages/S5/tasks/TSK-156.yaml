@@ -1,0 +1,37 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-156
+batch: P4
+description: 'Chuẩn bị và thực hiện UAT theo phương án đã chọn (chủ sản phẩm làm trên máy Windows). UAT là việc của người dùng nghiệp vụ: Tiểu muội không ghi kết quả UAT thay chủ sản phẩm. Phương án B: kịch bản UAT bản 0.2 giữ 13 UC xương sống (UC-1.1, 2.2, 3.1, 4.1, 4.2, 5.1, 6.1, 11.3, 12.3, 13.4, 14.4, 15.3, 16.4; 56 bước), 43 UC còn lại ghi ở mục Phạm vi của kế hoạch kiểm thử là để đợt UAT của REL kế tiếp'
+layer: other
+milestone: M4.2. SIT đầy đủ, UAT và ký cổng 6
+cmp: CMP-26
+frCodes:
+- FR-S6-13
+- FR-S6-14
+- FR-S6-16
+- FR-S6-20
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-154
+- TSK-155
+- TSK-153
+steps:
+- order: 1
+  action: Sửa kịch bản UAT và kế hoạch kiểm thử của dự án mẫu theo phương án (bản 0.2), dịch bản tiếng Anh; soạn phiếu hướng dẫn UAT từng UC cho chủ sản phẩm (đường vào, dữ liệu, thời gian dự kiến)
+  files:
+  - tools/dev/p4-uat-huong-dan.md
+  brCodes:
+  - BR-S6-03
+  verify: CHK-COR không có vi phạm mới; phiếu có đủ UC trong phạm vi
+- order: 2
+  action: 'Buổi UAT trên máy Windows: dựng môi trường và dữ liệu, chủ sản phẩm thao tác và ghi kết quả; Tiểu muội trực để tạo DEF và sửa lỗi chặn'
+  files:
+  - tools/dev/p4-uat-ketqua.md
+  brCodes:
+  - BR-S6-22
+  verify: CHK-S6-07 không còn UC trong phạm vi thiếu kết quả
+doneCriteria: Kịch bản UAT và kế hoạch kiểm thử ghi đúng phạm vi đã chọn (bảng ghi nhận thay đổi có lý do); môi trường UAT trên máy Windows dựng sẵn DA-MAU đúng trạng thái của từng UC; chủ sản phẩm ghi kết quả mọi bước trên bản build cuối (SCR-63); bước Không đạt có DEF; số lỗi lọt (BR-S6-22) có trong thống kê. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

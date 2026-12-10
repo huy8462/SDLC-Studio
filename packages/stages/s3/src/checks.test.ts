@@ -441,7 +441,7 @@ describe('12 CHK-S3 của cổng 3 (TSK-092)', () => {
     expect(msg).toMatch(/^Cấu hình bộ sinh sai \(\.sdlc\/project\/generator\.yaml \/errorCmp\)/);
   });
 
-  it('CHK-S3-03: đặc tả không đọc được là ERR-S3-03; integrations.yaml thiếu nhãn trường', async () => {
+  it('DEF-P4-045: CHK-S3-03: đặc tả không đọc được là ERR-S3-03 kèm dòng; integrations.yaml thiếu nhãn trường', async () => {
     const content = files();
     content[DDD_FILES.openapi] = 'openapi: [3.1.0';
     content[API_SPEC_FILES.integrations] = (content[API_SPEC_FILES.integrations] ?? '').replace(
@@ -452,8 +452,10 @@ describe('12 CHK-S3 của cổng 3 (TSK-092)', () => {
     // Tệp không đọc được chỉ là một vi phạm (không thêm dòng lệch đầu ra của bộ sinh).
     expect(out?.violations.map((v) => [v.code ?? '', v.message.split(':')[0]])).toEqual([
       ['API-01', 'integrations.yaml, contracts.0.operations.0.output.properties.result'],
-      ['ERR-S3-03', 'docs/DDD/api/openapi.yaml không đọc được (ERR-S3-03)'],
+      ['ERR-S3-03', 'docs/DDD/api/openapi.yaml không đọc được (ERR-S3-03), dòng 1'],
     ]);
+    // DEF-P4-045: vi phạm kèm số dòng của lỗi đọc.
+    expect(out?.violations.find((v) => v.code === 'ERR-S3-03')?.line).toBe(1);
   });
 
   it('CHK-S3-03: dữ liệu nguồn của bộ sinh sai; chưa có dữ liệu nguồn', async () => {
@@ -738,8 +740,8 @@ describe('cổng 3 trên bộ TSD, DDD của SDLC-Studio ở cây làm việc (m
       'CHK-S3-10': 'pass 0 (16)',
       'CHK-S3-11': 'pass 0 (20)',
       'CHK-S3-12':
-        'stat 0 (ADR: Đề xuất 23, Đã chọn 0, Bị thay thế 0; CMP 28; công nghệ 39; thực thể 111; ' +
-        'điểm cuối 177; sơ đồ: component 2, container 1, context 1, er 9, sequence 68, state 23)',
+        'stat 0 (ADR: Đề xuất 23, Đã chọn 0, Bị thay thế 0; CMP 28; công nghệ 39; thực thể 117; ' +
+        'điểm cuối 187; sơ đồ: component 2, container 1, context 1, er 9, sequence 68, state 23)', // CR-016: getTraceReport (DEF-P4-012), listIntegrationApis (DEF-P4-044), saveFrAssignment (DEF-P4-043)
     });
     expect(gateResult(rs)).toBe('pass');
   });

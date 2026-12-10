@@ -19,7 +19,8 @@ export type TaskStep = Schemas['TaskStep'];
 export type DeferredItem = Schemas['DeferredItem'];
 export type PlanRevision = Schemas['PlanRevision'];
 export type TaskStatus = Task['status'];
-export type TaskLayer = Task['layer'];
+// Lớp có thể thiếu ở TSK sửa tay (DEF-P4-053); kiểu giá trị chỉ gồm các lớp hợp lệ.
+export type TaskLayer = NonNullable<Task['layer']>;
 export type WorkPlanBody = Body<'saveWorkPlan'>;
 
 /** Dòng của bảng phủ thiết kế (`CoverageRow`, mục 5.1 của DDD-05). */
@@ -221,6 +222,8 @@ export interface CodeTraceRow {
   readonly tasks: readonly { readonly code: string; readonly status: TaskStatus }[];
   readonly files: readonly string[];
   readonly tests: readonly string[];
+  /** Mỗi BR của FR: unit test ghi mã BR (DEF-P4-058). */
+  readonly brs?: readonly { readonly br: string; readonly tests: readonly string[] }[];
   readonly accepted: boolean;
 }
 

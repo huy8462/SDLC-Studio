@@ -4,6 +4,11 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import { parseDocument } from '@sdlc-studio/core/docstore';
+import { DEFAULT_SIGN_ROLES, RISK_LEVEL_GATES } from '@sdlc-studio/core/project';
+import {
+  DEFAULT_SIGN_ROLES as WEB_SIGN_ROLES,
+  RISK_LEVEL_GATES as WEB_RISK_LEVEL_GATES,
+} from '../../packages/web/src/lib/risk.js';
 import { createTempRepo } from '@sdlc-studio/core/testing';
 import { checkTrace } from '@sdlc-studio/core/trace';
 import { parse as parseYaml } from 'yaml';
@@ -21,6 +26,7 @@ interface PackTemplate {
 const pack = parseYaml(readFileSync(`${PACK}pack.yaml`, 'utf8')) as {
   name: string;
   templates: PackTemplate[];
+  riskLevels: unknown;
 };
 
 /** Chỗ đặt từng template trong repo thử, theo tên tệp ở DDD-01, DDD-02 mục 2.1. */
@@ -32,12 +38,17 @@ const PLACE: Record<string, string> = {
   'test-cases@1': 'docs/TEST/test-case-mau.vi.md',
   'uat@1': 'docs/TEST/kich-ban-uat.vi.md',
   'acceptance@1': 'docs/TEST/bien-ban-nghiem-thu.vi.md',
+  'infra@1': 'docs/RELEASE/ha-tang.vi.md',
+  'cicd@1': 'docs/RELEASE/ci-cd.vi.md',
+  'rollback@1': 'docs/RELEASE/rollback.vi.md',
+  'perf-report@1': 'docs/RELEASE/bao-cao-hieu-nang.vi.md',
+  'sec-report@1': 'docs/RELEASE/bao-cao-bao-mat.vi.md',
 };
 
 const read = (t: PackTemplate): string => readFileSync(`${PACK}${t.file}`, 'utf8');
 
 describe('gói miền mặc định (TSK-030)', () => {
-  it('pack.yaml liệt kê BRD 14 mục, hai template SRS và bốn template TEST', () => {
+  it('pack.yaml liệt kê BRD 14 mục, hai template SRS, bốn template TEST, năm template RELEASE, hai template OPS và một template UG', () => {
     expect(pack.name).toBe('default');
     expect(pack.templates.map((t) => t.id)).toEqual([
       'brd@1',
@@ -47,7 +58,21 @@ describe('gói miền mặc định (TSK-030)', () => {
       'test-cases@1',
       'uat@1',
       'acceptance@1',
+      'infra@1',
+      'cicd@1',
+      'rollback@1',
+      'perf-report@1',
+      'sec-report@1',
+      'ops@1',
+      'release-notes@1',
+      'ug@1',
     ]);
+  });
+
+  it('bảng mức rủi ro của gói khớp bảng của lõi (TSK-158, Open item 22)', () => {
+    expect(pack.riskLevels).toEqual(RISK_LEVEL_GATES);
+    expect(WEB_RISK_LEVEL_GATES).toEqual(RISK_LEVEL_GATES);
+    expect(WEB_SIGN_ROLES).toEqual(DEFAULT_SIGN_ROLES);
   });
 
   it.each(pack.templates)('parseDocument đọc được $id', (t) => {

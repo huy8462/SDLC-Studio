@@ -1,0 +1,41 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-152
+batch: P4
+description: 'Đợt SIT đầy đủ lần 1 trên bản build cố định và phân loại TC Không đạt. 650 TC (393 Bắt buộc: 368 tự động, 25 thủ công); 76 kịch bản ở `docs/TEST/scripts`; chạy trên máy đám mây bằng sản phẩm (`sit-env.mjs` cộng `sit-seed.mjs`)'
+layer: other
+milestone: M4.2. SIT đầy đủ, UAT và ký cổng 6
+cmp: CMP-26
+frCodes:
+- FR-S6-08
+- FR-S6-17
+- FR-S6-21
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-143
+- TSK-144
+- TSK-145
+- TSK-146
+- TSK-147
+- TSK-148
+steps:
+- order: 1
+  action: Dựng môi trường sit-studio từ bản build, dựng DA-MAU theo trạng thái chuẩn, chạy đợt SIT qua SCR-60 hoặc `sdlc` (chạy nền, có tiến độ); lưu tỷ lệ đạt theo BR-S6-24
+  files:
+  - tools/dev/sit-run.mjs
+  - tools/dev/sit-run.md
+  brCodes:
+  - BR-S6-24
+  verify: Đợt có kết quả cho 613 TC tự động; số liệu CHK-S6-11
+- order: 2
+  action: Phân loại từng TC Không đạt bằng ảnh, nhật ký, đối chiếu kết quả mong đợi; chạy lại TC nghi không ổn định 3 lần (BR-S6-23)
+  files:
+  - tools/dev/sit-triage.mjs
+  - tools/dev/p4-sit-phanloai.md
+  brCodes:
+  - BR-S6-23
+  verify: Mọi TC Không đạt có phân loại; TC không ổn định được đánh dấu
+doneCriteria: 'Một đợt SIT trên bản build `0.1.0-p4.<commit>` có kết quả Đạt hoặc Không đạt cho mọi TC tự động; mỗi TC Không đạt có một dòng phân loại: kịch bản sai, dữ liệu hoặc điều kiện trước thiếu, lỗi sản phẩm (kèm mức), hoặc không ổn định; bảng phân loại ở báo cáo của mốc. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: ready
+returnCount: 0

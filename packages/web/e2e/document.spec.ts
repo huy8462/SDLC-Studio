@@ -145,7 +145,9 @@ test.describe('tài liệu trên web', () => {
     await dialog.getByRole('textbox', { name: 'Mã' }).click();
     await dialog.getByRole('option', { name: 'FR-PRJ-02' }).click();
     const confirm = dialog.getByRole('button', { name: 'Bỏ mục' });
-    await expect(confirm).toBeDisabled();
+    // Nút luôn bấm được, thiếu lý do thì báo tại trường (DEF-P4-023).
+    await confirm.click();
+    await expect(dialog).toBeVisible();
     await dialog.getByLabel(/Lý do không áp dụng/).fill('Gộp vào FR-PRJ-01');
     await confirm.click();
     await expect(dialog).toBeHidden();

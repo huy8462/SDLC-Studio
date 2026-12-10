@@ -1,0 +1,25 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-155
+batch: P4
+description: 'Chạy 25 TC thủ công Bắt buộc của SIT kèm bằng chứng. SIT là kiểm thử của nhóm dự án: Tiểu muội chạy theo từng bước trên trình duyệt (Playwright) và nhập kết quả qua SCR-61 bằng người dùng kiểm thử của môi trường; ảnh từng bước là bằng chứng'
+layer: other
+milestone: M4.2. SIT đầy đủ, UAT và ký cổng 6
+cmp: CMP-26
+frCodes:
+- FR-S6-09
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-152
+steps:
+- order: 1
+  action: Chạy từng TC thủ công theo bước, chụp ảnh, nhập kết quả và bằng chứng; TC thủ công Nên có, Có thể có chạy nếu còn thời gian
+  files:
+  - tools/dev/sit-manual.mjs
+  - tools/dev/p4-sit-thucong.md
+  brCodes: []
+  verify: CHK-S6-03 không còn TC thủ công Bắt buộc chưa chạy
+doneCriteria: 25 TC thủ công Bắt buộc có kết quả từng bước trên bản build cuối, mỗi bước có ảnh bằng chứng tải lên qua điểm cuối của TSK-146; bước Không đạt có DEF. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

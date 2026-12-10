@@ -16,9 +16,11 @@ import {
   type ApproveInput,
   type Flag,
   type GateEngine,
+  type GateRecords,
   type GateState,
   type ResolveInput,
   type ReturnInput,
+  type SignOptions,
   type Review,
   type SignoffView,
   type StageWorkspace,
@@ -119,7 +121,13 @@ export async function listProjectSubmissions(
   gate: number,
 ): Promise<Result<Submission[]>> {
   const r = await recordsOf(opened, actor, gate);
-  return r.ok ? ok([...r.value.submissions].reverse()) : r;
+  return r.ok ? ok([...r.value.submissions].reverse().map((s) => withReturn(s, r.value))) : r;
+}
+
+/** Lần nộp kèm bản ghi trả lại khi có (FR-GAT-08: người soạn thấy lý do trả lại). */
+function withReturn(s: Submission, records: GateRecords): Submission {
+  const returned = records.returns.get(s.seq);
+  return returned ? { ...s, returned } : s;
 }
 
 /** Một lần nộp (`getSubmission`). Không có thì SYS-03. */
@@ -132,7 +140,7 @@ export async function getProjectSubmission(
   const r = await recordsOf(opened, actor, gate);
   if (!r.ok) return r;
   const s = r.value.submissions.find((x) => x.seq === seq);
-  return s ? ok(s) : err('SYS-03', { gate, seq });
+  return s ? ok(withReturn(s, r.value)) : err('SYS-03', { gate, seq });
 }
 
 /** Điểm gắn cờ của lần nộp kèm cách xử lý hiện tại (`getReview`). Chưa có review thì SYS-03. */
@@ -155,8 +163,12 @@ export function approveProjectSubmission(
   opened: OpenedProject,
   actor: Actor,
   input: ApproveInput,
+  extra: Pick<SignOptions, 'flagApplies'> = {},
 ) {
-  return approveSubmission(opened.repo, opened.project.value, actor, input, options(ctx));
+  return approveSubmission(opened.repo, opened.project.value, actor, input, {
+    ...options(ctx),
+    ...extra,
+  });
 }
 
 export function returnProjectSubmission(

@@ -1,0 +1,37 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-151
+batch: P4
+description: Hiệu năng SCR-53 với 142 TSK, nộp cổng chậm (L2, L19) và tỷ lệ phủ mã của unit test (CHK-S5-12). NFR-09 (P95 2 giây); CR số 15 điểm 69, 113; số đo TSK-114 ở `/mnt/project-files/pha3/so-do-tsk114.md`
+layer: backend
+milestone: M4.1. Tồn đọng Pha 3 và chuẩn bị cổng 6
+cmp: CMP-25
+frCodes:
+- FR-GAT-04
+- FR-S5-10
+- FR-S5-23
+defCodes: []
+designRefs: []
+dependsOn: []
+steps:
+- order: 1
+  action: 'Đo và sửa phần chậm của `getWorkPlan` và bước thu thập của cổng 5 (đọc nhiều tệp TSK tại một commit, tính bảng phủ): đệm theo commit, đọc theo lô'
+  files:
+  - packages/stages/s5/src/store.ts
+  - packages/stages/s5/src/coverage.ts
+  - packages/stages/s5/src/collect.ts
+  - packages/web/e2e/perf.spec.ts
+  brCodes: []
+  verify: Số đo trước và sau ghi vào báo cáo của mốc
+- order: 2
+  action: Bộ đọc kết quả công cụ đọc tỷ lệ phủ dòng (định dạng `json-summary` của Istanbul, vitest); CHK-S5-12 hiện tỷ lệ
+  files:
+  - packages/core/tools/results.ts
+  - packages/core/tools/results.test.ts
+  - packages/core/tools/__fixtures__/coverage-summary.json
+  - packages/stages/s5/src/checks.ts
+  brCodes: []
+  verify: 'Ví dụ: tệp tóm tắt 83,5 % thì thống kê ghi 83,5 %'
+doneCriteria: '`getWorkPlan` của P3 dưới 1 giây khi máy chủ đã chạy và dưới 15 giây khi mới khởi động (đo trên máy đám mây, ghi số trước và sau); nộp cổng 5 trên dự án mẫu nhanh hơn số đo Pha 3 ít nhất một nửa trên máy đám mây; CHK-S5-12 có tỷ lệ phủ dòng đọc từ báo cáo `coverage-summary.json` khi `tools.yaml` khai báo. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: ready
+returnCount: 0

@@ -25,6 +25,7 @@ designRefs:
 - allocateCode
 - retireItem
 - checkTrace
+- getTraceReport
 dependsOn:
 - TSK-017
 - TSK-008

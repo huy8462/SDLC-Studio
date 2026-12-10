@@ -7,3 +7,6 @@ coverage/
 test-results/
 playwright-report/
 dist-pack/
+
+# Dữ liệu SIT của sit-seed.mjs (TSK-147)
+.sit-data/

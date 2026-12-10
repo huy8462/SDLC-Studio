@@ -16,7 +16,7 @@
 
 26 FR có cột Pha bằng 0 trong bảng gán yêu cầu của TSD: FR-AIC-01 đến 03, FR-AIC-10, FR-DOC-01 đến 03, FR-DOC-05, FR-DOC-06, FR-EVL-01, FR-EVL-04, FR-PRJ-01 đến 09, FR-S2-14, FR-TRC-01 đến 05.
 
-Đợt có 33 TSK, tổng 56,5 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 6 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 63 mục; tỷ lệ phủ 100,0 %.
+Đợt có 33 TSK, tổng 56,5 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 6 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 64 mục; tỷ lệ phủ 100,0 %.
 
 ## 2. Cách tiếp cận
 
@@ -507,7 +507,7 @@ Thứ tự là một sắp xếp tô-pô của đồ thị phụ thuộc. Cột 
 |---|---|
 | Lớp, mốc, thành phần | API; M0.4. Tài liệu trên web và kết nối Claude; CMP-01 Kho tài liệu |
 | FR | FR-DOC-01 đến 03, FR-DOC-05, FR-DOC-06, FR-TRC-01 đến 05 |
-| Mục thiết kế phải hiện thực | Thực thể: `DocumentView`; Điểm cuối: `listDocuments`, `getDocument`, `saveSection`, `allocateCode`, `retireItem`, `checkTrace` |
+| Mục thiết kế phải hiện thực | Thực thể: `DocumentView`; Điểm cuối: `listDocuments`, `getDocument`, `saveSection`, `allocateCode`, `retireItem`, `checkTrace`, `getTraceReport` |
 | Phụ thuộc | TSK-017, TSK-008, TSK-010, TSK-011 |
 | Căn cứ thiết kế | Bảng điểm cuối mục 6 của DDD-00; sơ đồ tuần tự UC-2.1, UC-2.2, UC-2.4, UC-3.1. `saveSection` chạy kiểm tra truy vết sau khi lưu (FR-TRC-05). |
 | Điều kiện hoàn thành | Phản hồi của `checkTrace` giống từng byte với `sdlc check --format json` trên cùng commit (tiêu chí chấp nhận 2). Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. |
@@ -736,12 +736,12 @@ Thứ tự là một sắp xếp tô-pô của đồ thị phụ thuộc. Cột 
 
 ## 6. Bảng phủ thiết kế
 
-Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 63 mục, được phủ 63 mục, tỷ lệ phủ 100,0 %.
+Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 64 mục, được phủ 64 mục, tỷ lệ phủ 100,0 %.
 
 | Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại | Có TSK ở đợt sau |
 |---|---|---|---|---|---|
 | Thực thể | 27 | 25 | 0 | 2 | 0 |
-| Điểm cuối | 24 | 24 | 0 | 0 | 0 |
+| Điểm cuối | 25 | 25 | 0 | 0 | 0 |
 | Màn hình | 8 | 8 | 0 | 0 | 0 |
 | Tích hợp | 4 | 4 | 0 | 0 | 0 |
 
@@ -797,6 +797,7 @@ Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 63 mụ
 | Điểm cuối | `allocateCode` | TSK-022 |  |
 | Điểm cuối | `retireItem` | TSK-022 |  |
 | Điểm cuối | `checkTrace` | TSK-022 |  |
+| Điểm cuối | `getTraceReport` | TSK-022 |  |
 | Điểm cuối | `listEvalRuns` | TSK-029 |  |
 | Màn hình | SCR-01 Thiết lập lần đầu | TSK-020 |  |
 | Màn hình | SCR-02 Danh sách dự án | TSK-020 |  |

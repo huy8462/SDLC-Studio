@@ -30,6 +30,7 @@ import { commit, listFiles, type CommitFile } from '@sdlc-studio/core/git';
 import { compileSchema, err, ok, stringifyYaml, type Result } from '@sdlc-studio/core/kernel';
 
 import { CODE_DEFINITION } from './assign.js';
+import { readOpenDefects, type OpenDefect } from './open-defects.js';
 import { TASK_REVIEW_DEFINITION } from './review.js';
 import {
   designItems,
@@ -168,6 +169,8 @@ export function planFromJson(
   base: {
     readonly batch: string;
     readonly frCodes: readonly string[];
+    /** DEF đang mở của dự án mà đợt nhận (TSK-150). */
+    readonly defCodes?: readonly string[];
     readonly baselineCommit: string;
     readonly all: readonly Task[];
     readonly counter: number;
@@ -213,6 +216,7 @@ export function planFromJson(
   const draft: WorkPlan = {
     batch: base.batch,
     frCodes: base.frCodes,
+    ...(base.defCodes !== undefined && base.defCodes.length > 0 ? { defCodes: base.defCodes } : {}),
     version: 1,
     status: 'draft',
     approach: json.approach,
@@ -251,6 +255,8 @@ export interface PlanInputs {
   readonly designItems: readonly { kind: string; ref: string; covered: boolean }[];
   readonly cmps: readonly { code: string; frs: readonly string[] }[];
   readonly tasks: readonly { code: string; batch: string; status: string; description: string }[];
+  /** DEF đang mở của dự án (TSK-150): đợt nhận vào `defCodes`, mỗi DEF cần sửa có TSK. */
+  readonly defects: readonly OpenDefect[];
   readonly sourceTree: readonly string[];
 }
 
@@ -277,6 +283,7 @@ export function planInputsOf(
   batch: string,
   tasks: readonly Task[],
   paths: readonly string[],
+  defects: readonly OpenDefect[] = [],
 ): PlanInputs {
   const model = designModel(
     snap.index,
@@ -315,6 +322,7 @@ export function planInputsOf(
     tasks: tasks
       .filter((t) => t.batch !== batch)
       .map((t) => ({ code: t.code, batch: t.batch, status: t.status, description: t.description })),
+    defects,
     sourceTree: sourceTreeOf(paths),
   };
 }
@@ -324,6 +332,7 @@ const INPUT_HEADER = [
   '# frCodes: FR của đợt; mỗi FR phải có TSK.',
   '# designItems: mục thiết kế của đợt; covered: true khi đã có TSK Đã nhận ở đợt khác.',
   '# cmps: thành phần CMP kèm FR được gán; tasks: TSK của các đợt khác; sourceTree: thư mục mã nguồn.',
+  '# defects: DEF đang mở của dự án; đợt nhận các DEF này (defCodes), DEF cần sửa có TSK với defCodes.',
 ];
 
 export const formatPlanInputs = (p: PlanInputs): string =>
@@ -351,11 +360,14 @@ async function writePlanInput(ctx: DefinitionContext): Promise<Result<string>> {
   if (!data.ok) return data;
   const files = await listFiles(ctx.repo, ctx.commit, []);
   if (!files.ok) return files;
+  const defects = await readOpenDefects(ctx.repo, ctx.commit);
+  if (!defects.ok) return defects;
   const inputs = planInputsOf(
     snap.value,
     batch,
     [...data.value.tasks.values()],
     files.value.map((f) => f.path),
+    defects.value,
   );
   dropInput(ctx);
   if (!exitHook) {
@@ -382,7 +394,7 @@ export async function planPrecondition(ctx: DefinitionContext): Promise<Result<v
   const view = await gateView(ctx.repo, ctx.project, undefined, ctx.commit);
   if (!view.ok) return view;
   const missing = [3, 4].filter((g) => !view.value.okOf(g));
-  if (missing.length > 0) return err('ERR-GAT-01', { gates: missing.join(', ') });
+  if (missing.length > 0) return err('ERR-GAT-01', { gate: 5, missingGates: missing.join(', ') });
   const data = await readS5Data(ctx.repo, ctx.commit);
   if (!data.ok) return data;
   const plan = data.value.plans.get(batch);
@@ -414,13 +426,18 @@ export async function finishPlan(
     snap.value.data.get('docs/DDD/_data/entities.yaml'),
     snap.value.data.get('docs/DDD/_data/endpoints.yaml'),
   );
-  const active = new Set(
-    snap.value.index.codes.filter((c) => c.status === 'active').map((c) => c.code),
-  );
+  const defects = await readOpenDefects(ctx.repo, snap.value.commit);
+  if (!defects.ok) return defects;
+  const defCodes = defects.value.map((d) => d.code);
+  const active = new Set([
+    ...snap.value.index.codes.filter((c) => c.status === 'active').map((c) => c.code),
+    ...defCodes,
+  ]);
   const phase = Number(BATCH.exec(batch)?.[1] ?? -1);
   const built = planFromJson(json.value, {
     batch,
     frCodes: batchFrCodes(model, phase),
+    defCodes,
     baselineCommit: ctx.commit,
     all: [...data.value.tasks.values()],
     counter: counters.value.counters['TSK'] ?? 0,

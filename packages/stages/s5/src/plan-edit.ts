@@ -50,6 +50,10 @@ export function approvalProblem(
   const { cycle } = topoOrder(own);
   if (cycle.length > 0) return err('ERR-S5-07', { cycle: list(cycle) });
   // Nhóm 2: lớp và bước; thứ tự xây chứa mọi lớp; độ dài phần tổng quan; phủ 100,0 %.
+  // TSK sửa tay thiếu lớp (lược đồ đọc cho phép; DEF-P4-007).
+  const noLayer = own.filter((t) => (t.layer as string | undefined) === undefined);
+  if (noLayer.length > 0)
+    return err('ERR-S5-08', { tasks: list(noLayer.map((t) => t.code)), fields: 'layer' });
   const noSteps = own.filter((t) => (t.steps ?? []).length === 0);
   if (noSteps.length > 0) return err('ERR-S5-08', { tasks: list(noSteps.map((t) => t.code)) });
   const layers = [...new Set(own.map((t) => t.layer))].filter((l) => !plan.buildOrder.includes(l));
@@ -57,7 +61,8 @@ export function approvalProblem(
   const fields = planFieldProblems(plan);
   if (fields.length > 0) return err('ERR-S5-08', { fields: list(fields) });
   const coverage = planCoverage(plan, tasks, model);
-  if (coverage.coveragePercent !== 100)
+  // So số mục, không so phần trăm đã làm tròn (DEF-P4-005).
+  if (coverage.covered !== coverage.total)
     return err('ERR-S5-08', {
       items: list(coverage.rows.filter((r) => !r.covered).map((r) => r.ref)),
       coveragePercent: coverage.coveragePercent,

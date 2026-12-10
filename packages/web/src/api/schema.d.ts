@@ -464,6 +464,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{projectId}/trace/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Xem kết quả kiểm tra truy vết (chỉ đọc, mọi quyền; CR số 16) */
+        get: operations["getTraceReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{projectId}/trace/matrix": {
         parameters: {
             query?: never;
@@ -1375,6 +1392,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{projectId}/s3/assignment/{fr}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Sửa gán một FR vào CMP (ghi đè trong quy tắc gán, sinh lại bảng gán của TSD; CR số 16) */
+        put: operations["saveFrAssignment"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{projectId}/s3/data-model": {
         parameters: {
             query?: never;
@@ -1403,6 +1437,23 @@ export interface paths {
         put?: never;
         /** Đối chiếu đặc tả API chi tiết với SRS */
         post: operations["compareApiSpec"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{projectId}/s3/integrations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Hợp đồng tích hợp theo mã API của SRS và thao tác của từng hợp đồng (CR số 16) */
+        get: operations["listIntegrationApis"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2096,6 +2147,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{projectId}/s6/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Tải lên tệp bằng chứng (PNG, JPEG, PDF, TXT, tối đa 10 MB), lưu theo mã băm */
+        post: operations["uploadEvidence"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{projectId}/s6/evidence/{evidenceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tải về tệp bằng chứng */
+        get: operations["downloadEvidence"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{projectId}/s7/environments": {
         parameters: {
             query?: never;
@@ -2143,6 +2228,23 @@ export interface paths {
         put?: never;
         /** Chạy kịch bản tải qua API-11 */
         post: operations["runPerfTest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{projectId}/s7/perf/scenarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Kịch bản tải theo NFR (ngưỡng, chỉ số, tải) */
+        get: operations["listPerfScenarios"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2295,7 +2397,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Gói bằng chứng đã lập của một bản phát hành */
+        get: operations["getEvidencePack"];
         put?: never;
         /** Lập gói bằng chứng 9 thành phần */
         post: operations["buildEvidencePack"];
@@ -2409,6 +2512,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{projectId}/s8/ops-items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mục OPS kèm bước, bước quay lui và trạng thái chạy thử (CR số 16) */
+        get: operations["listOpsItems"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{projectId}/s8/trials": {
         parameters: {
             query?: never;
@@ -2421,6 +2541,23 @@ export interface paths {
         put?: never;
         /** Ghi kết quả chạy thử một mục runbook */
         post: operations["addTrialRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{projectId}/s8/ug-items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mục UG kèm bước và ảnh (CR số 16) */
+        get: operations["listUgItems"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2470,6 +2607,23 @@ export interface paths {
         };
         /** Thư viện ảnh của hướng dẫn sử dụng */
         get: operations["listGuideScreenshots"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{projectId}/s8/screenshots/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tải về một ảnh của thư viện ảnh hướng dẫn sử dụng (PNG) để hiện trên màn hình */
+        get: operations["downloadGuideScreenshot"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2827,6 +2981,8 @@ export interface components {
             checks: components["schemas"]["CheckResult"][];
             /** @description Các CR Đã duyệt mà lần nộp này thực hiện */
             crCodes?: string[];
+            /** @description Bản ghi trả lại của lần nộp này (FR-GAT-08) Ràng buộc: Chỉ có khi người ký đã trả lại; giá trị tính, không lưu trong tệp lần nộp */
+            returned?: components["schemas"]["ReturnRecord"];
         };
         /** Tài liệu trong lần nộp */
         SubmittedDoc: {
@@ -3091,6 +3247,10 @@ export interface components {
             rejectReason?: string;
             /** @description Chi tiết khi bị loại (tệp, lý do), để người dùng biết sửa ở đâu */
             rejectDetail?: string;
+            /** @description Mã ERR khi một phần thay đổi bị loại Ràng buộc: Có khi committed mà phần ngoài phạm vi đã bị loại (ERR-S2-03, ERR-S4-05) */
+            warning?: string;
+            /** @description Phần bị loại (mục, tệp) */
+            warningDetail?: string;
         };
         /** Sự kiện tiến độ */
         RunEvent: {
@@ -3706,6 +3866,10 @@ export interface components {
             takenAt: string;
             /** @description Môi trường */
             environment?: string;
+            /** @description REL được chụp cho Ràng buộc: Giai đoạn 8 (CR số 16) */
+            rel?: string;
+            /** @description Ảnh gốc Ràng buộc: Giai đoạn 8, ảnh chưa đánh dấu ở `.sdlc/stages/S8/screenshots/` (CR số 16) */
+            original?: string;
         };
         /** Dòng thiết kế màn hình */
         ScreenDesignView: {
@@ -3893,10 +4057,10 @@ export interface components {
             /** @description Mô tả */
             description: string;
             /**
-             * @description Lớp (BR-S5-25)
+             * @description Lớp (BR-S5-25) Ràng buộc: Bắt buộc khi ghi qua API; TSK sửa tay thiếu lớp vẫn đọc được, duyệt kế hoạch báo ERR-S5-08 (BR-S5-25)
              * @enum {string}
              */
-            layer: "database" | "backend" | "api" | "frontend" | "integration" | "other";
+            layer?: "database" | "backend" | "api" | "frontend" | "integration" | "other";
             /** @description Mốc Ràng buộc: Có trong WorkPlan.milestones */
             milestone?: string;
             /** @description Thành phần Ràng buộc: CMP tồn tại */
@@ -3985,6 +4149,8 @@ export interface components {
             outcome: "pass" | "fail" | "not_run";
             /** @description Phát hiện */
             findings: components["schemas"]["ToolFinding"][];
+            /** @description Tỷ lệ phủ dòng Ràng buộc: 0..100, một chữ số thập phân; khi ToolConfig có coverageReport */
+            coveragePercent?: string;
         };
         /** Kết quả review của TSK */
         TaskReview: {
@@ -4039,13 +4205,12 @@ export interface components {
             resultMode: "exit_code" | "sarif" | "junit" | "json_map";
             /** @description Tệp báo cáo Ràng buộc: Bắt buộc khi resultMode khác exit_code và lệnh không có {report} (báo cáo ở thư mục tạm) */
             reportPath?: string;
-            /**
-             * @description Mức được coi là "cao" Ràng buộc: Mặc định error; bắt buộc với sast, secrets, dependencies
-             * @enum {string}
-             */
-            highLevel?: "note" | "warning" | "error";
+            /** @description Mức được coi là "cao" Ràng buộc: Tên mức trong thang của công cụ (info, low, medium, high, critical và tên đồng nghĩa) hoặc mức SARIF (note, warning, error); 1 đến 40 ký tự A-Z, a-z, 0-9, _, -; mặc định error; bắt buộc với sast, secrets, dependencies */
+            highLevel?: string;
             /** @description Vị trí mảng khác biệt Ràng buộc: Với json_map; khóa cách nhau bằng dấu chấm, trống thì gốc là mảng */
             jsonPath?: string;
+            /** @description Tệp tóm tắt độ phủ Ràng buộc: Tương đối so với gốc repo; tệp json-summary của Istanbul (total.lines.pct) */
+            coverageReport?: string;
         };
         /** Đợt chạy SIT */
         TestRun: {
@@ -4067,6 +4232,8 @@ export interface components {
              * @description Kết thúc
              */
             endedAt?: string;
+            /** @description Mã lỗi khi đợt dừng giữa chừng (ERR-S6-07: môi trường mất kết nối) */
+            stoppedBy?: string;
             /** @description Kết quả từng TC */
             results: components["schemas"]["TcResult"][];
         };
@@ -4106,6 +4273,8 @@ export interface components {
         Defect: {
             /** @description Mã Ràng buộc: `^DEF-[0-9]{3,}$` */
             code: string;
+            /** @description Tiêu đề Ràng buộc: 5 đến 150 ký tự (DEF ghi trước Pha 4 có thể thiếu) */
+            title?: string;
             /** @description TC Ràng buộc: TC phát hiện */
             tc?: string;
             /** @description Bước UAT phát hiện Ràng buộc: Kịch bản và bước UAT */
@@ -4168,6 +4337,8 @@ export interface components {
             build: string;
             /** @description Kết quả từng bước Ràng buộc: Bước fail bắt buộc có message (ERR-S6-06) */
             steps: components["schemas"]["StepResult"][];
+            /** @description Bằng chứng Ràng buộc: Ở `.sdlc/stages/S6/evidence/`; không chứa thông tin xác thực */
+            evidence?: string[];
             /** @description Người ghi */
             recordedBy: string;
             /**
@@ -4261,6 +4432,28 @@ export interface components {
              */
             at: string;
         };
+        /** Kịch bản tải */
+        PerfScenario: {
+            /** @description NFR Ràng buộc: Đúng một mã NFR */
+            nfr: string;
+            /** @description Tệp kịch bản Ràng buộc: Tệp `.js` dưới `docs/RELEASE/perf/` */
+            script: string;
+            /** @description Số người dùng ảo Ràng buộc: Lớn hơn 0 */
+            targetLoad: number;
+            /** @description Thời gian chạy (giây) Ràng buộc: Lớn hơn 0 */
+            durationSeconds: number;
+            /** @description Chỉ số, dạng `<tên>.<thống kê>` */
+            metric: string;
+            /**
+             * @description Phép so sánh
+             * @enum {string}
+             */
+            comparator: "lte" | "lt" | "gte" | "gt";
+            /** @description Ngưỡng */
+            threshold: string;
+            /** @description Đơn vị */
+            unit: string;
+        };
         /** Văn bản cho phép */
         PentestPermit: {
             /** @description Số thứ tự */
@@ -4322,6 +4515,8 @@ export interface components {
             endedAt?: string;
             /** @description Bản build */
             build?: string;
+            /** @description Địa chỉ đã phân giải Ràng buộc: Mọi địa chỉ IP nhận được khi phân giải tên miền đích */
+            resolvedAddresses?: string[];
         };
         /** Phát hiện bảo mật */
         SecurityFinding: {
@@ -4360,6 +4555,15 @@ export interface components {
             source: "tool" | "external_report";
             /** @description Lần quét */
             scan?: number;
+            /** @description Quy tắc Ràng buộc: Mã quy tắc của công cụ; cùng vị trí để nhận ra phát hiện trùng */
+            rule?: string;
+        };
+        /** Kết quả nhập báo cáo pentest */
+        PentestImport: {
+            /** @description Phát hiện đã tạo */
+            findings: components["schemas"]["SecurityFinding"][];
+            /** @description Số dòng không đọc được Ràng buộc: Dòng thiếu cột bắt buộc hoặc mức không đổi được */
+            skippedRows: number;
         };
         /** Mục checklist go-live */
         ChecklistItem: {
@@ -4392,7 +4596,7 @@ export interface components {
         };
         /** Gói bằng chứng */
         EvidencePack: {
-            /** @description REL */
+            /** @description REL Ràng buộc: `^REL-[0-9]+\.[0-9]+\.[0-9]+$` */
             rel: string;
             /** @description Thành phần Ràng buộc: Đủ 9 thành phần của FR-S7-12 */
             components: components["schemas"]["EvidenceComponent"][];
@@ -4477,6 +4681,10 @@ export interface components {
             passed: boolean;
             /** @description Ghi chú */
             note?: string;
+            /** @description Số thứ tự Ràng buộc: Chỉ ở đầu ra của `listTrialRuns`, `addTrialRun`; số của tệp (CR số 16) */
+            seq?: number;
+            /** @description Đã lệch mã băm Ràng buộc: Chỉ ở đầu ra; true khi mã băm hiện tại của mục khác `contentHash` (BR-S8-21, CR số 16) */
+            stale?: boolean;
         };
         /** Mục xử lý lỗi */
         ErrorHelp: {
@@ -4493,7 +4701,7 @@ export interface components {
         };
         /** Release notes */
         ReleaseNotes: {
-            /** @description REL */
+            /** @description REL Ràng buộc: `^REL-[0-9]+\.[0-9]+\.[0-9]+$` */
             rel: string;
             /**
              * @description Ngôn ngữ Ràng buộc: Mỗi REL 1 bản cho mỗi ngôn ngữ
@@ -4504,10 +4712,14 @@ export interface components {
             frCodes: string[];
             /** @description DEF được nêu */
             defCodes: string[];
+            /** @description Nội dung tệp (CR số 16) */
+            content?: string;
+            /** @description Mã còn thiếu Ràng buộc: Mã FR, DEF của REL chưa được nêu (BR-S8-25, CR số 16) */
+            missing?: string[];
         };
         /** Mục cần cập nhật */
         UpdateItem: {
-            /** @description REL */
+            /** @description REL Ràng buộc: `^REL-[0-9]+\.[0-9]+\.[0-9]+$` */
             rel: string;
             /** @description Mục Ràng buộc: Mục OPS hoặc UG */
             target: string;
@@ -4520,6 +4732,97 @@ export interface components {
             status: "pending" | "updated" | "no_change";
             /** @description Lý do không cần đổi Ràng buộc: Bắt buộc khi no_change */
             noChangeReason?: string;
+            /** @description Mã băm gốc Ràng buộc: Mã băm của mục lúc lập danh sách; `updated` chỉ nhận khi mã băm hiện tại khác (CR số 16) */
+            baseHash: string;
+        };
+        /** Bước của mục OPS */
+        OpsStep: {
+            /** @description Số bước */
+            no: string;
+            /** @description Thao tác */
+            action: string;
+            /** @description Kết quả mong đợi */
+            expected: string;
+            /** @description Dòng trong tệp */
+            line: number;
+        };
+        /** Mục tài liệu vận hành */
+        OpsItem: {
+            /** @description Mã OPS */
+            code: string;
+            /** @description Tên mục */
+            title: string;
+            /** @description Phần của template chứa mục */
+            part?: {
+                title?: string;
+                index?: number;
+            };
+            /**
+             * @description Loại mục
+             * @enum {string}
+             */
+            kind: "operation" | "reference";
+            /** @description Điều kiện áp dụng */
+            condition?: string;
+            /** @description CMP liên quan */
+            cmps: string[];
+            /** @description Cảnh báo được xử lý */
+            alerts: string[];
+            /** @description Các bước */
+            steps: components["schemas"]["OpsStep"][];
+            /** @description Bước quay lui */
+            rollback: components["schemas"]["OpsStep"][];
+            /** @description Mã băm nội dung mục */
+            hash: string;
+            /** @description Tệp */
+            file: string;
+            /** @description Dòng */
+            line: number;
+            /**
+             * @description Trạng thái chạy thử Ràng buộc: Chỉ mục loại thao tác (BR-S8-21)
+             * @enum {string}
+             */
+            trialState?: "not_run" | "passed" | "failed" | "rerun_needed";
+        };
+        /** Bước của mục UG */
+        UgStep: {
+            /** @description Số bước */
+            no: number;
+            /** @description Thao tác */
+            action: string;
+            /** @description SCR của bước */
+            scrs: string[];
+            /** @description Ảnh của bước */
+            image?: string;
+            /** @description Dòng */
+            line: number;
+        };
+        /** Mục hướng dẫn sử dụng */
+        UgItem: {
+            /** @description Mã UG */
+            code: string;
+            /** @description Tên mục */
+            title: string;
+            /** @description Tệp */
+            file: string;
+            /** @description Dòng */
+            line: number;
+            /** @description Vai trò của tệp hướng dẫn */
+            guide: string;
+            /** @description UC */
+            ucs: string[];
+            /** @description Vai trò áp dụng */
+            roles: string[];
+            /** @description Mục đích */
+            purpose?: string;
+            /** @description SCR */
+            scrs: string[];
+            /** @description FR */
+            frs: string[];
+            /** @description Các bước */
+            steps: components["schemas"]["UgStep"][];
+            /** @description Mã băm nội dung mục */
+            hash: string;
         };
         /** Bước không chụp được */
         CaptureStepFailure: {
@@ -5637,6 +5940,42 @@ export interface operations {
             };
         };
     };
+    getTraceReport: {
+        parameters: {
+            query?: {
+                commit?: string;
+            };
+            header?: never;
+            path: {
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Thành công */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TraceReport"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            /** @description Vi phạm quy tắc nghiệp vụ: ERR-TRC-01 */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     getTraceMatrix: {
         parameters: {
             query?: {
@@ -6155,6 +6494,19 @@ export interface operations {
                     format: "docx" | "html" | "xlsx";
                     /** @enum {string} */
                     language: "vi" | "en";
+                    /** @description Commit cần xuất (FR-PUB-03); bỏ trống là đầu nhánh */
+                    commit?: string;
+                    /** @description Ma trận truy vết: chuỗi tầng đang hiển thị (FR-TRC-08) */
+                    layers?: string;
+                    /** @description Ma trận truy vết: lọc pha */
+                    phase?: number;
+                    /**
+                     * @description Ma trận truy vết: lọc tình trạng liên kết
+                     * @enum {string}
+                     */
+                    status?: "all" | "gaps" | "full";
+                    /** @description Ma trận truy vết: cụm tìm mã */
+                    query?: string;
                 };
             };
         };
@@ -7826,6 +8178,50 @@ export interface operations {
             404: components["responses"]["NotFound"];
         };
     };
+    saveFrAssignment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: string;
+                fr: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    cmps: string[];
+                };
+            };
+        };
+        responses: {
+            /** @description Thành công */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        rows: Record<string, never>[];
+                        stats: components["schemas"]["AssignmentStats"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            /** @description Vi phạm quy tắc nghiệp vụ: ERR-DOC-03 */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     getDataModel: {
         parameters: {
             query?: never;
@@ -7872,6 +8268,48 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ApiDiff"][];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            /** @description Vi phạm quy tắc nghiệp vụ: ERR-S3-03 */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listIntegrationApis: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Thành công */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        contracts: {
+                            api: string;
+                            name: string;
+                            component: string;
+                            transport: string;
+                            operations: string[];
+                        }[];
+                    };
                 };
             };
             400: components["responses"]["BadRequest"];
@@ -8652,6 +9090,8 @@ export interface operations {
                         checks: components["schemas"]["TaskCheckResult"][];
                         review?: components["schemas"]["TaskReview"];
                         changes: Record<string, never>[];
+                        /** @description Số bản sửa đổi chưa duyệt khi TSK mới chỉ có trong bản sửa đổi đó */
+                        pendingRevision?: number;
                     };
                 };
             };
@@ -9293,6 +9733,7 @@ export interface operations {
             content: {
                 "application/json": {
                     steps: components["schemas"]["StepResult"][];
+                    evidence?: string[];
                 };
             };
         };
@@ -9360,6 +9801,7 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": {
+                    title: string;
                     tc?: string;
                     uatStep?: string;
                     requirement?: string;
@@ -9371,6 +9813,7 @@ export interface operations {
                     reproSteps: string;
                     /** @enum {string} */
                     source: "sit" | "uat" | "performance" | "security";
+                    evidence?: string[];
                 };
             };
         };
@@ -9540,6 +9983,7 @@ export interface operations {
                 "application/json": {
                     build: string;
                     steps: components["schemas"]["StepResult"][];
+                    evidence?: string[];
                 };
             };
         };
@@ -9605,6 +10049,69 @@ export interface operations {
                     "application/json": components["schemas"]["Error"];
                 };
             };
+        };
+    };
+    uploadEvidence: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                    /** @description JSON mô tả tệp */
+                    meta?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Thành công */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        path: string;
+                        sha256: string;
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    downloadEvidence: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: string;
+                evidenceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Tệp */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     listEnvironments: {
@@ -9762,7 +10269,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PerfResult"];
+                    "application/json": components["schemas"]["PerfResult"][];
                 };
             };
             400: components["responses"]["BadRequest"];
@@ -9777,6 +10284,31 @@ export interface operations {
                     "application/json": components["schemas"]["Error"];
                 };
             };
+        };
+    };
+    listPerfScenarios: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Thành công */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerfScenario"][];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     listPermits: {
@@ -9940,7 +10472,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SecurityFinding"][];
+                    "application/json": components["schemas"]["PentestImport"];
                 };
             };
             400: components["responses"]["BadRequest"];
@@ -10136,6 +10668,32 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RollbackDrill"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    getEvidencePack: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: string;
+                rel: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Thành công */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidencePack"];
                 };
             };
             400: components["responses"]["BadRequest"];
@@ -10462,6 +11020,31 @@ export interface operations {
             };
         };
     };
+    listOpsItems: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Thành công */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsItem"][];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
     listTrialRuns: {
         parameters: {
             query?: {
@@ -10535,6 +11118,31 @@ export interface operations {
             };
         };
     };
+    listUgItems: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Thành công */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UgItem"][];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
     getUgCoverage: {
         parameters: {
             query?: never;
@@ -10556,6 +11164,7 @@ export interface operations {
                         missingScreens: string[];
                         missingErrors: string[];
                         errorHelp: components["schemas"]["ErrorHelp"][];
+                        itemIssues: components["schemas"]["Violation"][];
                     };
                 };
             };
@@ -10628,7 +11237,37 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Screenshot"][];
+                    "application/json": {
+                        screenshots: components["schemas"]["Screenshot"][];
+                        failures: components["schemas"]["CaptureStepFailure"][];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    downloadGuideScreenshot: {
+        parameters: {
+            query: {
+                path: string;
+            };
+            header?: never;
+            path: {
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Tệp */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
                 };
             };
             400: components["responses"]["BadRequest"];

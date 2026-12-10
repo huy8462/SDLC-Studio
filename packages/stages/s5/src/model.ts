@@ -111,6 +111,8 @@ export interface TaskCheckResult {
   readonly tool: string;
   readonly outcome: CheckOutcome;
   readonly findings: readonly ToolFinding[];
+  /** Tỷ lệ phủ dòng (%) khi cấu hình công cụ có `coverageReport` (TSK-151). */
+  readonly coveragePercent?: number;
 }
 
 /**
@@ -177,7 +179,15 @@ export const FIELDS = {
     'mergeCommit',
   ],
   TaskStep: ['order', 'action', 'files', 'brCodes', 'verify'],
-  TaskCheckResult: ['task', 'commit', 'checkType', 'tool', 'outcome', 'findings'],
+  TaskCheckResult: [
+    'task',
+    'commit',
+    'checkType',
+    'tool',
+    'outcome',
+    'findings',
+    'coveragePercent',
+  ],
   ToolFinding: ['level', 'location', 'description'],
   ToolConfig: [
     'checkType',
@@ -189,6 +199,7 @@ export const FIELDS = {
     'reportPath',
     'highLevel',
     'jsonPath',
+    'coverageReport',
   ],
   RevisionDraft: ['batch', 'number', 'plan', 'tasks', 'removed'],
 } as const satisfies Record<string, readonly string[]>;
@@ -334,6 +345,7 @@ export const CHECK_RESULT_SCHEMA = {
         },
       },
     },
+    coveragePercent: { type: 'number', minimum: 0, maximum: 100 },
   },
 } as const;
 
@@ -352,6 +364,16 @@ export const REVISION_DRAFT_SCHEMA = {
 
 export const validateWorkPlanShape = compileSchema<WorkPlan>(WORK_PLAN_SCHEMA);
 export const validateTaskShape = compileSchema<Task>(TASK_SCHEMA);
+/**
+ * Lược đồ đọc TSK từ repo: cho thiếu `layer` (TSK sửa tay), để một TSK thiếu lớp không làm hỏng cả
+ * kế hoạch với ERR-TRC-01; duyệt kế hoạch báo ERR-S5-08 nêu TSK thiếu lớp (DEF-P4-007). Ghi qua API
+ * vẫn dùng `TASK_SCHEMA` (bắt buộc lớp).
+ */
+const TASK_READ_SCHEMA = {
+  ...TASK_SCHEMA,
+  required: TASK_SCHEMA.required.filter((k) => k !== 'layer'),
+};
+const validateTaskReadShape = compileSchema<Task>(TASK_READ_SCHEMA);
 export const validateCheckResult = compileSchema<TaskCheckResult>(CHECK_RESULT_SCHEMA);
 export const validateRevisionDraftShape = compileSchema<RevisionDraft>(REVISION_DRAFT_SCHEMA);
 
@@ -418,6 +440,21 @@ export const validateWorkPlan = (value: unknown, file: string): Result<WorkPlan>
 
 export const validateTask = (value: unknown, file: string): Result<Task> =>
   withProblem(validateTaskShape(value, { file }), taskProblem, file);
+
+/**
+ * Lớp để trống trong tệp sửa tay (`layer:` hay `layer: ''`, YAML đọc ra null) coi như thiếu lớp
+ * (DEF-P4-053, bổ sung DEF-P4-007).
+ */
+function dropEmptyLayer(value: unknown): unknown {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return value;
+  const layer = (value as { layer?: unknown }).layer;
+  if (layer !== null && layer !== '') return value;
+  return Object.fromEntries(Object.entries(value).filter(([k]) => k !== 'layer'));
+}
+
+/** Đọc TSK từ tệp trong repo (lược đồ đọc, DEF-P4-007). */
+export const readTask = (value: unknown, file: string): Result<Task> =>
+  withProblem(validateTaskReadShape(dropEmptyLayer(value), { file }), taskProblem, file);
 
 export const validateRevisionDraft = (value: unknown, file: string): Result<RevisionDraft> => {
   const shape = validateRevisionDraftShape(value, { file });

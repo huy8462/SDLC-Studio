@@ -92,7 +92,7 @@ describe('xuất bảng đặc tả và ma trận ra XLSX, HTML (TSK-061)', () =
     expect(signed.sheets[0]?.xml).not.toContain('oddHeader');
   });
 
-  it('ma trận truy vết thành trang tính: cột mã, tài liệu, từng tầng', () => {
+  it('DEF-P4-064: ma trận truy vết thành trang tính cùng cột với SCR-13: cột mã, từng tầng ("FR, NFR")', () => {
     const m: TraceMatrix = {
       layers: [['BRQ'], ['FR', 'NFR'], ['TC']],
       rows: [
@@ -107,12 +107,12 @@ describe('xuất bảng đặc tả và ma trận ra XLSX, HTML (TSK-061)', () =
       coverage: [],
     };
     const s = matrixSheet(m);
-    expect(s.header).toEqual(['BRQ', 'Tài liệu', 'FR+NFR', 'TC']);
+    expect(s.header).toEqual(['BRQ', 'FR, NFR', 'TC']);
     const book = readXlsx(renderXlsx([s]));
     expect(book.sheets[0]?.rows).toEqual([
-      ['BRQ', 'Tài liệu', 'FR+NFR', 'TC'],
-      ['BRQ-COR-01', 'BRD-00', 'FR-PRJ-01, FR-PRJ-02'],
-      ['BRQ-COR-02', 'BRD-00', 'NFR-01', 'TC-01'],
+      ['BRQ', 'FR, NFR', 'TC'],
+      ['BRQ-COR-01', 'FR-PRJ-01, FR-PRJ-02'],
+      ['BRQ-COR-02', 'NFR-01', 'TC-01'],
     ]);
   });
 

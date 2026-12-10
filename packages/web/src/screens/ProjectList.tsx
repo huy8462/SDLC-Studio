@@ -6,13 +6,31 @@ import { Button, Table } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import { useProjects, useSession, type ProjectSummary } from '../api/endpoints.js';
+import {
+  useInstallPermissions,
+  useProjects,
+  useSession,
+  type ProjectSummary,
+} from '../api/endpoints.js';
 import { AppShell, PageHeader, Screen } from '../components/AppShell.js';
 import { DataState, dataStateOf, EmptyState } from '../components/DataState.js';
 import { GateBadge } from '../components/StatusBadge.js';
 
 function CreateButton() {
   const { t } = useTranslation();
+  const install = useInstallPermissions();
+  // Tạo dự án cần Quản trị dự án (quyền cấp bản cài đặt): không có thì nút khóa kèm lý do (DEF-P4-065).
+  if (install.isSuccess && !install.data.includes('admin'))
+    return (
+      <span className="row">
+        <Button disabled aria-describedby="create-project-why">
+          {t('projects.create')}
+        </Button>
+        <span className="dim" id="create-project-why">
+          {t('errors.ERR-PRJ-05.message')}
+        </span>
+      </span>
+    );
   return (
     <Button component={Link} to="/projects/new">
       {t('projects.create')}

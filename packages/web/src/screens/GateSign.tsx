@@ -5,6 +5,10 @@
  * Nút Duyệt tắt khi lần nộp không đạt CHK Chặn, chưa có kết quả review, còn điểm gắn cờ chưa xử lý
  * hoặc người dùng không giữ vai trò ký nào của cổng; nút Trả lại cần lý do từ 10 ký tự. Máy chủ
  * vẫn kiểm lại mọi điều kiện (ERR-GAT-02 đến 07).
+ *
+ * Cổng 8 có hai nhóm ký (FR-S8-17; TSK-169 bước 2): người ký chỉ thấy tài liệu và điểm gắn cờ của nhóm
+ * mình theo vai trò ký đang chọn (`docs/OPS` cho nhóm Vận hành, `docs/UG` cho nhóm nghiệp vụ); vai trò
+ * thuộc cả hai nhóm thấy cả hai. Cổng khác không lọc.
  */
 import { Button, NativeSelect, Radio, Table, Textarea } from '@mantine/core';
 import { useState } from 'react';
@@ -64,6 +68,61 @@ export function signRoleOptions(
 ): string[] {
   const held = mine === undefined ? [...gateRoles] : gateRoles.filter((r) => mine.includes(r));
   return [...held.filter((r) => missing.includes(r)), ...held.filter((r) => !missing.includes(r))];
+}
+
+/** Nhóm ký của cổng 8 (như `roles.ts` của gói giai đoạn 8). */
+export type SignGroup = 'ops' | 'business';
+
+const OPERATIONS = /vận hành|operation/i;
+
+/** Loại tài liệu của giai đoạn 8 và nhóm ký của nó. */
+const S8_DOCUMENT_GROUPS: readonly {
+  readonly type: string;
+  readonly dir: string;
+  readonly group: SignGroup;
+}[] = [
+  { type: 'OPS', dir: 'docs/OPS', group: 'ops' },
+  { type: 'UG', dir: 'docs/UG', group: 'business' },
+];
+
+/**
+ * Nhóm ký mà `signRole` thuộc ở cổng 8 có các vai trò ký `gateRoles`: vai trò khớp "Vận hành" là nhóm
+ * Vận hành, vai trò còn lại là nhóm nghiệp vụ; cổng 8 chỉ có vai trò của một nhóm thì mọi vai trò ký cả
+ * hai nhóm. Hàm thuần (bản sao `signGroupsOf` của máy chủ).
+ */
+export function signGroupsOf(gateRoles: readonly string[], signRole: string): SignGroup[] {
+  const named = gateRoles.filter((r) => OPERATIONS.test(r));
+  const rest = gateRoles.filter((r) => !OPERATIONS.test(r));
+  const ops = named.length > 0 ? named : gateRoles;
+  const business = rest.length > 0 ? rest : gateRoles;
+  const out: SignGroup[] = [];
+  if (ops.includes(signRole)) out.push('ops');
+  if (business.includes(signRole)) out.push('business');
+  return out;
+}
+
+/** Nhóm ký của tài liệu theo đường dẫn tệp hoặc mã tài liệu; ngoài giai đoạn 8 thì `undefined`. */
+export function signGroupOfDoc(pathOrId: string): SignGroup | undefined {
+  const p = pathOrId.replace(/\\/g, '/');
+  for (const t of S8_DOCUMENT_GROUPS)
+    if (p.startsWith(`${t.dir}/`) || p.startsWith(`${t.type}-`)) return t.group;
+  return undefined;
+}
+
+/**
+ * Tài liệu (hoặc điểm gắn cờ của tài liệu) `docId` có hiện cho người ký với vai trò `signRole` không:
+ * chỉ lọc ở cổng 8; tài liệu không thuộc nhóm nào, hoặc vai trò không thuộc nhóm nào, thì hiện.
+ */
+export function visibleToSigner(
+  gate: number,
+  gateRoles: readonly string[],
+  signRole: string,
+  docId: string,
+): boolean {
+  if (gate !== 8) return true;
+  const groups = signGroupsOf(gateRoles, signRole);
+  const group = signGroupOfDoc(docId);
+  return groups.length === 0 || group === undefined || groups.includes(group);
 }
 
 function FlagRow({
@@ -132,14 +191,18 @@ function SignBody({
   const signRole = roles.includes(role) ? role : (roles[0] ?? '');
   const [note, setNote] = useState('');
   const [reason, setReason] = useState('');
+  // Trả lại thiếu lý do: báo ERR-GAT-03 tại trường lý do, không gọi máy chủ (mục 7 của SRS-00).
+  const [reasonMissing, setReasonMissing] = useState(false);
   const approve = useApprove(p.projectId, p.gate, sub.seq);
   const ret = useReturn(p.projectId, p.gate, sub.seq);
-  const blocker = approveBlocker(sub, review, roles);
+  // Cổng 8: chỉ tài liệu và điểm gắn cờ của nhóm ký mà vai trò đang chọn thuộc về (FR-S8-17).
+  const visible = (docId: string) => visibleToSigner(p.gate, gateRoles, signRole, docId);
+  const documents = sub.documents.filter((d) => visible(d.docId));
+  const flags = (review?.flags ?? []).filter((f) => visible(f.docId));
+  const blocker = approveBlocker(sub, review ? { ...review, flags } : review, roles);
   const rerun = useRunReview(p.projectId, p.gate, sub.seq);
   const busy = approve.isPending || ret.isPending;
-  const canReturn =
-    sub.result === 'pass' && !!review && signRole !== '' && reason.trim().length >= REASON_MIN;
-  const flags = review?.flags ?? [];
+  const canReturn = sub.result === 'pass' && !!review && signRole !== '';
   return (
     <div className="split">
       <div className="stack">
@@ -169,6 +232,15 @@ function SignBody({
           </div>
         ) : null}
         {rerun.isError ? <ErrorAlert error={rerun.error} /> : null}
+        {p.gate === 8 && signRole !== '' ? (
+          <p className="muted" data-testid="sign-group">
+            {t('sign.group', {
+              groups: signGroupsOf(gateRoles, signRole)
+                .map((g) => t(`sign.groups.${g}`))
+                .join(', '),
+            })}
+          </p>
+        ) : null}
         <section className="card">
           <div className="card-h">
             <h2>{t('sign.documents')}</h2>
@@ -184,7 +256,7 @@ function SignBody({
                   </Table.Tr>
                 </Table.Thead>
                 <Table.Tbody>
-                  {sub.documents.map((d) => {
+                  {documents.map((d) => {
                     const doc = `${p.base}/doc/${encodeURIComponent(d.docId)}`;
                     return (
                       <Table.Tr key={d.docId}>
@@ -265,7 +337,15 @@ function SignBody({
               autosize
               minRows={2}
               value={reason}
-              onChange={(e) => setReason(e.currentTarget.value)}
+              error={
+                reasonMissing ? (
+                  <span data-err="ERR-GAT-03">{t('errors.ERR-GAT-03.message')}</span>
+                ) : undefined
+              }
+              onChange={(e) => {
+                setReason(e.currentTarget.value);
+                setReasonMissing(false);
+              }}
             />
             {approve.isError ? <ErrorAlert error={approve.error} /> : null}
             {ret.isError ? <ErrorAlert error={ret.error} /> : null}
@@ -286,12 +366,16 @@ function SignBody({
                 variant="default"
                 disabled={!canReturn || busy}
                 loading={ret.isPending}
-                onClick={() =>
+                onClick={() => {
+                  if (reason.trim().length < REASON_MIN) {
+                    setReasonMissing(true);
+                    return;
+                  }
                   ret.mutate(
                     { signRole, reason: reason.trim() },
                     { onSuccess: () => void navigate(`${p.base}/stage/${p.gate}`) },
-                  )
-                }
+                  );
+                }}
               >
                 {t('sign.return')}
               </Button>

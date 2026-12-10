@@ -415,8 +415,9 @@ describe('điểm cuối TSK (TSK-131)', () => {
         files: [],
         tests: [],
         accepted: false,
+        brs: [],
       },
-      { fr: 'FR-A-02', tasks: [], files: [], tests: [], accepted: false },
+      { fr: 'FR-A-02', tasks: [], files: [], tests: [], accepted: false, brs: [] },
     ]);
     expect(await fails('GET', `${P}/trace?phase=x`)).toMatchObject({ code: 'SYS-02' });
   }, 60_000);

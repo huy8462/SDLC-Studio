@@ -1,0 +1,47 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-165
+batch: P4
+description: Checklist go-live, diễn tập rollback và gói bằng chứng 9 thành phần. DDD-07 mục 5.5; BR-S7-25 (mục `ops_docs` tính theo trạng thái cổng 8)
+layer: backend
+milestone: 'M4.4. Giai đoạn 7: bảo mật, go-live, bản phát hành, cổng 7'
+cmp: CMP-27
+frCodes:
+- FR-S7-10
+- FR-S7-11
+- FR-S7-12
+defCodes: []
+designRefs:
+- getChecklist
+- saveChecklistItem
+- listRollbackDrills
+- addRollbackDrill
+- getEvidencePack
+- buildEvidencePack
+- downloadEvidencePack
+dependsOn:
+- TSK-159
+- TSK-164
+steps:
+- order: 1
+  action: Checklist và diễn tập rollback
+  files:
+  - packages/stages/s7/src/checklist.ts
+  - packages/stages/s7/src/checklist.test.ts
+  - packages/stages/s7/src/drills.ts
+  - packages/stages/s7/src/drills.test.ts
+  brCodes:
+  - BR-S7-25
+  verify: 'Test: sửa mục `ops_docs` bị từ chối; cổng 8 Đã ký thì mục Hoàn thành'
+- order: 2
+  action: 'Gói bằng chứng: gom hồ sơ ký cổng 1 đến 6 và 8, biên bản nghiệm thu DOCX, báo cáo hiệu năng, bảo mật, DEF còn mở, checklist, kế hoạch và biên bản rollback; điểm cuối lập và tải'
+  files:
+  - packages/stages/s7/src/evidence-pack.ts
+  - packages/stages/s7/src/evidence-pack.test.ts
+  - packages/stages/s7/src/routes.ts
+  - packages/core/publish/zip.ts
+  brCodes: []
+  verify: 'Test: thiếu biên bản diễn tập thì gói vẫn lập, thành phần `rollback_drill` có `present = false`'
+doneCriteria: Checklist 8 mục cố định cộng mục của dự án, `ops_docs` không sửa được và Hoàn thành khi cổng 8 Đã ký; diễn tập trên môi trường production bị từ chối (SYS-02, trường `environment`); gói bằng chứng là một tệp nén ở `exports/` với 9 thành phần, thành phần thiếu ghi `present = false`, có commit nội dung của cổng 7 và mã băm tệp; tải về đúng tệp. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

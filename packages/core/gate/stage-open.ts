@@ -65,8 +65,25 @@ export function upstreamGates(gate: number): number[] {
   return [...seen].sort((a, b) => a - b);
 }
 
+/** Cổng đứng trước chưa Đã ký (và không phải cổng không bắt buộc) của giai đoạn `stage`, phần `part`. */
+export function missingPrerequisites(
+  stage: number,
+  part: GatePart,
+  isSignedOrOptional: (gate: number) => boolean,
+): number[] {
+  return (STAGE_PREREQUISITES[keyOf(stage, part)] ?? []).filter((g) => !isSignedOrOptional(g));
+}
+
 /** Trạng thái của 8 cổng theo thứ tự số cổng; cổng sau chỉ phụ thuộc cổng số nhỏ hơn. */
 export function gateStates(inputs: readonly GateInputs[]): GateState[] {
+  return evaluateGates(inputs).states;
+}
+
+/** Như `gateStates`, kèm hàm "Đã ký hoặc không bắt buộc" của từng cổng. */
+export function evaluateGates(inputs: readonly GateInputs[]): {
+  states: GateState[];
+  okOf: (gate: number) => boolean;
+} {
   const byGate = new Map(inputs.map((i) => [i.gate, i]));
   const statuses = new Map<number, GateStatus>();
   const ok_ = (g: number) => {
@@ -92,7 +109,7 @@ export function gateStates(inputs: readonly GateInputs[]): GateState[] {
       part: stagePart(i.gate, ok_),
     });
   }
-  return out;
+  return { states: out, okOf: ok_ };
 }
 
 const INPUTS = new Map<string, { list: readonly GateInputs[]; crs: readonly ActiveCr[] }>();

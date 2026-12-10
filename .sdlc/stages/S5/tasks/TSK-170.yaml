@@ -1,0 +1,56 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-170
+batch: P4
+description: 'Tài liệu vận hành: tác tử compose-ops, kiểm tra runbook, cảnh báo, kết quả chạy thử theo mã băm. DDD-08 mục 2.3, 5.1, 5.2; BR-S8-21; skill `ops-docs`'
+layer: backend
+milestone: 'M4.5. Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng'
+cmp: CMP-28
+frCodes:
+- FR-S8-01
+- FR-S8-02
+- FR-S8-03
+- FR-S8-04
+- FR-S8-14
+- FR-S8-15
+defCodes: []
+designRefs:
+- OpsItem
+- OpsStep
+- checkOpsDocs
+- listAlerts
+- addAlert
+- saveAlert
+- listTrialRuns
+- addTrialRun
+- listOpsItems
+dependsOn:
+- TSK-169
+steps:
+- order: 1
+  action: Tác tử `compose-ops`, skill `ops-docs`, `checkOpsDocs` dùng chung cho `saveSection` và `commitUnit`
+  files:
+  - packages/stages/s8/src/agents.ts
+  - packages/stages/s8/src/agents.test.ts
+  - packages/stages/s8/skills/ops-docs/SKILL.md
+  - packages/stages/s8/src/ops-check.ts
+  - packages/stages/s8/src/ops-check.test.ts
+  brCodes: []
+  verify: 'Test: mục thao tác không có bước quay lui báo ERR-S8-08'
+- order: 2
+  action: Cảnh báo và chạy thử runbook; điểm cuối
+  files:
+  - packages/stages/s8/src/alerts.ts
+  - packages/stages/s8/src/alerts.test.ts
+  - packages/stages/s8/src/trials.ts
+  - packages/stages/s8/src/trials.test.ts
+  - packages/stages/s8/src/routes.ts
+  - packages/stages/s8/src/routes.test.ts
+  - packages/stages/s8/src/pack.ts
+  - packages/server/src/routes/stages.ts
+  brCodes:
+  - BR-S8-21
+  verify: 'Ví dụ: chạy thử đạt rồi sửa mục OPS thì kết quả mất hiệu lực, có cờ ''đã lệch mã băm'''
+doneCriteria: 'Tác tử `compose-ops` soạn 8 mục của tài liệu vận hành (điều kiện trước: cổng 6 Đã ký); `checkOpsDocs` báo mục thao tác thiếu bước hoặc thiếu bước quay lui (ERR-S8-08), bước không có lệnh hoặc tên màn hình, nút (FR-S8-14), chuỗi khớp mẫu bí mật (ERR-S8-06) và `saveSection` từ chối lưu khi có hai lỗi đó; cảnh báo tên duy nhất sau chuẩn hóa (ERR-S8-01); kết quả chạy thử ghi mã băm của mục, chạy trên production bị từ chối (ERR-S8-02), hiệu lực theo BR-S8-21. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: ready
+returnCount: 0

@@ -343,7 +343,7 @@ tasks:
     ms: M0.4
     cmp: CMP-01
     fr: [FR-DOC-01, FR-DOC-02, FR-DOC-03, FR-DOC-05, FR-DOC-06, FR-TRC-04, FR-TRC-05]
-    ops: [listDocuments, getDocument, saveSection, allocateCode, retireItem, checkTrace]
+    ops: [listDocuments, getDocument, saveSection, allocateCode, retireItem, checkTrace, getTraceReport]
     ent: [DocumentView]
     deps: [server, doccodes, tracecheck, clicheck]
     est: 2

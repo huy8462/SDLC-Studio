@@ -18,7 +18,7 @@ import {
   task,
   TASKS,
 } from './__fixtures__/plan.js';
-import type { Task } from './model.js';
+import { readTask, validateTask, type Task } from './model.js';
 import {
   applyPlanEdit,
   applyTaskEdits,
@@ -49,6 +49,29 @@ describe('kế hoạch triển khai: hàm thuần (TSK-121)', () => {
       ['TSK-003'],
       ['TSK-001', 'TSK-002'],
     ]);
+  });
+
+  it('DEF-P4-007: TSK sửa tay thiếu lớp vẫn đọc được; duyệt báo ERR-S5-08 nêu TSK thiếu lớp', () => {
+    const noLayer = Object.fromEntries(
+      Object.entries(TASKS[1] as Task).filter(([k]) => k !== 'layer'),
+    ) as Partial<Task>;
+    const read = readTask(noLayer, '.sdlc/stages/S5/tasks/TSK-002.yaml');
+    expect(read.ok).toBe(true);
+    expect(validateTask(noLayer, 'x').ok).toBe(false);
+    const r = approvalProblem(PLAN, [TASKS[0] as Task, noLayer as Task], MODEL, CMPS);
+    expect([code(r), params(r)]).toEqual(['ERR-S5-08', { tasks: 'TSK-002', fields: 'layer' }]);
+  });
+
+  it('DEF-P4-053: TSK sửa tay có lớp để trống (null, chuỗi rỗng) đọc như thiếu lớp; duyệt báo ERR-S5-08', () => {
+    for (const empty of [null, '']) {
+      const blank = { ...(TASKS[1] as Task), layer: empty } as unknown as Task;
+      const read = readTask(blank, '.sdlc/stages/S5/tasks/TSK-002.yaml');
+      expect(read.ok).toBe(true);
+      const t = (read as { ok: true; value: Task }).value;
+      expect('layer' in t).toBe(false);
+      const r = approvalProblem(PLAN, [TASKS[0] as Task, t], MODEL, CMPS);
+      expect([code(r), params(r)]).toEqual(['ERR-S5-08', { tasks: 'TSK-002', fields: 'layer' }]);
+    }
   });
 
   it('duyệt: nhóm 1 (ERR-S5-07) trước nhóm 2 (ERR-S5-08); đạt thì trả bảng phủ', () => {

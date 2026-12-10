@@ -61,7 +61,11 @@ interface PackFile {
   readonly languages: readonly ('vi' | 'en')[];
   readonly templates: readonly PackTemplate[];
   readonly formats: readonly string[];
-  readonly riskLevels: readonly { readonly id: string; readonly gates: readonly number[] }[];
+  readonly riskLevels: readonly {
+    readonly id: string;
+    readonly gates: readonly number[];
+    readonly signRoles?: readonly { readonly gate: number; readonly roles: readonly string[] }[];
+  }[];
   readonly glossary: string;
   readonly vagueWords: string;
   readonly extraChecks: readonly string[];
@@ -126,6 +130,18 @@ const checkPack = compileSchema<PackFile>({
         properties: {
           id: TEXT,
           gates: { type: 'array', items: { type: 'integer', minimum: 1, maximum: 8 } },
+          signRoles: {
+            type: 'array',
+            items: {
+              type: 'object',
+              required: ['gate', 'roles'],
+              additionalProperties: false,
+              properties: {
+                gate: { type: 'integer', minimum: 1, maximum: 8 },
+                roles: { type: 'array', minItems: 1, items: TEXT },
+              },
+            },
+          },
         },
       },
     },

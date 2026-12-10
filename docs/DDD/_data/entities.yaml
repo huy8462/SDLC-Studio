@@ -679,6 +679,14 @@ entities:
     type: list:string
     required: false
     description: Các CR Đã duyệt mà lần nộp này thực hiện
+  - name: returned
+    type: ReturnRecord
+    required: false
+    constraint: Chỉ có khi người ký đã trả lại; giá trị tính, không lưu trong tệp lần nộp
+    description: Bản ghi trả lại của lần nộp này (FR-GAT-08)
+    schema:
+      $ref: "#/components/schemas/ReturnRecord"
+      description: "Bản ghi trả lại của lần nộp này (FR-GAT-08) Ràng buộc: Chỉ có khi người ký đã trả lại; giá trị tính, không lưu trong tệp lần nộp"
 - name: SubmittedDoc
   title: Tài liệu trong lần nộp
   doc: DDD-00
@@ -1152,6 +1160,15 @@ entities:
     type: string
     required: false
     description: Chi tiết khi bị loại (tệp, lý do), để người dùng biết sửa ở đâu
+  - name: warning
+    type: string
+    required: false
+    constraint: Có khi committed mà phần ngoài phạm vi đã bị loại (ERR-S2-03, ERR-S4-05)
+    description: Mã ERR khi một phần thay đổi bị loại
+  - name: warningDetail
+    type: string
+    required: false
+    description: Phần bị loại (mục, tệp)
 - name: RunEvent
   title: Sự kiện tiến độ
   doc: DDD-00
@@ -2342,6 +2359,16 @@ entities:
     type: string
     required: false
     description: Môi trường
+  - name: rel
+    type: string
+    required: false
+    constraint: Giai đoạn 8 (CR số 16)
+    description: REL được chụp cho
+  - name: original
+    type: path
+    required: false
+    constraint: Giai đoạn 8, ảnh chưa đánh dấu ở `.sdlc/stages/S8/screenshots/` (CR số 16)
+    description: Ảnh gốc
 - name: ScreenDesignView
   title: Dòng thiết kế màn hình
   doc: DDD-04
@@ -2683,7 +2710,8 @@ entities:
     description: Mô tả
   - name: layer
     type: enum[database, backend, api, frontend, integration, other]
-    required: true
+    required: false
+    constraint: Bắt buộc khi ghi qua API; TSK sửa tay thiếu lớp vẫn đọc được, duyệt kế hoạch báo ERR-S5-08 (BR-S5-25)
     description: Lớp (BR-S5-25)
   - name: milestone
     type: string
@@ -2854,6 +2882,11 @@ entities:
     type: list:ToolFinding
     required: true
     description: Phát hiện
+  - name: coveragePercent
+    type: decimal
+    required: false
+    constraint: 0..100, một chữ số thập phân; khi ToolConfig có coverageReport
+    description: Tỷ lệ phủ dòng
 - name: TaskReview
   title: Kết quả review của TSK
   doc: DDD-05
@@ -2962,15 +2995,20 @@ entities:
     constraint: Bắt buộc khi resultMode khác exit_code và lệnh không có {report} (báo cáo ở thư mục tạm)
     description: Tệp báo cáo
   - name: highLevel
-    type: enum[note, warning, error]
+    type: string
     required: false
-    constraint: Mặc định error; bắt buộc với sast, secrets, dependencies
+    constraint: "Tên mức trong thang của công cụ (info, low, medium, high, critical và tên đồng nghĩa) hoặc mức SARIF (note, warning, error); 1 đến 40 ký tự A-Z, a-z, 0-9, _, -; mặc định error; bắt buộc với sast, secrets, dependencies"
     description: Mức được coi là "cao"
   - name: jsonPath
     type: string
     required: false
     constraint: Với json_map; khóa cách nhau bằng dấu chấm, trống thì gốc là mảng
     description: Vị trí mảng khác biệt
+  - name: coverageReport
+    type: path
+    required: false
+    constraint: Tương đối so với gốc repo; tệp json-summary của Istanbul (total.lines.pct)
+    description: Tệp tóm tắt độ phủ
 - name: TestRun
   title: Đợt chạy SIT
   doc: DDD-06
@@ -3003,6 +3041,10 @@ entities:
     type: datetime
     required: false
     description: Kết thúc
+  - name: stoppedBy
+    type: string
+    required: false
+    description: "Mã lỗi khi đợt dừng giữa chừng (ERR-S6-07: môi trường mất kết nối)"
   - name: results
     type: list:TcResult
     required: true
@@ -3072,6 +3114,11 @@ entities:
     required: true
     constraint: "`^DEF-[0-9]{3,}$`"
     description: Mã
+  - name: title
+    type: string
+    required: false
+    constraint: 5 đến 150 ký tự (DEF ghi trước Pha 4 có thể thiếu)
+    description: Tiêu đề
   - name: tc
     type: code
     required: false
@@ -3179,6 +3226,11 @@ entities:
     required: true
     constraint: Bước fail bắt buộc có message (ERR-S6-06)
     description: Kết quả từng bước
+  - name: evidence
+    type: list:path
+    required: false
+    constraint: Ở `.sdlc/stages/S6/evidence/`; không chứa thông tin xác thực
+    description: Bằng chứng
   - name: recordedBy
     type: ref:User
     required: true
@@ -3335,6 +3387,49 @@ entities:
     type: datetime
     required: true
     description: Thời điểm
+- name: PerfScenario
+  title: Kịch bản tải
+  doc: DDD-07
+  store: "`docs/RELEASE/perf/scenarios.yaml`"
+  cmp: CMP-27
+  note: Một dòng của `scenarios.yaml`; giá trị được chép vào `PerfResult` lúc đo.
+  fields:
+  - name: nfr
+    type: code
+    required: true
+    constraint: Đúng một mã NFR
+    description: NFR
+  - name: script
+    type: path
+    required: true
+    constraint: Tệp `.js` dưới `docs/RELEASE/perf/`
+    description: Tệp kịch bản
+  - name: targetLoad
+    type: integer
+    required: true
+    constraint: Lớn hơn 0
+    description: Số người dùng ảo
+  - name: durationSeconds
+    type: integer
+    required: true
+    constraint: Lớn hơn 0
+    description: Thời gian chạy (giây)
+  - name: metric
+    type: string
+    required: true
+    description: Chỉ số, dạng `<tên>.<thống kê>`
+  - name: comparator
+    type: enum[lte, lt, gte, gt]
+    required: true
+    description: Phép so sánh
+  - name: threshold
+    type: decimal
+    required: true
+    description: Ngưỡng
+  - name: unit
+    type: string
+    required: true
+    description: Đơn vị
 - name: PentestPermit
   title: Văn bản cho phép
   doc: DDD-07
@@ -3428,6 +3523,11 @@ entities:
     type: string
     required: false
     description: Bản build
+  - name: resolvedAddresses
+    type: list:string
+    required: false
+    constraint: Mọi địa chỉ IP nhận được khi phân giải tên miền đích
+    description: Địa chỉ đã phân giải
 - name: SecurityFinding
   title: Phát hiện bảo mật
   doc: DDD-07
@@ -3488,6 +3588,26 @@ entities:
     type: integer
     required: false
     description: Lần quét
+  - name: rule
+    type: string
+    required: false
+    constraint: Mã quy tắc của công cụ; cùng vị trí để nhận ra phát hiện trùng
+    description: Quy tắc
+- name: PentestImport
+  title: Kết quả nhập báo cáo pentest
+  doc: DDD-07
+  store: Không lưu (kết quả của `importPentestReport`)
+  cmp: CMP-27
+  fields:
+  - name: findings
+    type: list:SecurityFinding
+    required: true
+    description: Phát hiện đã tạo
+  - name: skippedRows
+    type: integer
+    required: true
+    constraint: Dòng thiếu cột bắt buộc hoặc mức không đổi được
+    description: Số dòng không đọc được
 - name: ChecklistItem
   title: Mục checklist go-live
   doc: DDD-07
@@ -3551,8 +3671,9 @@ entities:
   cmp: CMP-27
   fields:
   - name: rel
-    type: code
+    type: string
     required: true
+    constraint: "`^REL-[0-9]+\\.[0-9]+\\.[0-9]+$`"
     description: REL
   - name: components
     type: list:EvidenceComponent
@@ -3701,6 +3822,16 @@ entities:
     type: string
     required: false
     description: Ghi chú
+  - name: seq
+    type: integer
+    required: false
+    constraint: Chỉ ở đầu ra của `listTrialRuns`, `addTrialRun`; số của tệp (CR số 16)
+    description: Số thứ tự
+  - name: stale
+    type: boolean
+    required: false
+    constraint: Chỉ ở đầu ra; true khi mã băm hiện tại của mục khác `contentHash` (BR-S8-21, CR số 16)
+    description: Đã lệch mã băm
 - name: ErrorHelp
   title: Mục xử lý lỗi
   doc: DDD-08
@@ -3735,8 +3866,9 @@ entities:
   cmp: CMP-28
   fields:
   - name: rel
-    type: code
+    type: string
     required: true
+    constraint: "`^REL-[0-9]+\\.[0-9]+\\.[0-9]+$`"
     description: REL
   - name: language
     type: enum[vi, en]
@@ -3751,6 +3883,15 @@ entities:
     type: list:code
     required: true
     description: DEF được nêu
+  - name: content
+    type: text
+    required: false
+    description: Nội dung tệp (CR số 16)
+  - name: missing
+    type: list:code
+    required: false
+    constraint: Mã FR, DEF của REL chưa được nêu (BR-S8-25, CR số 16)
+    description: Mã còn thiếu
 - name: UpdateItem
   title: Mục cần cập nhật
   doc: DDD-08
@@ -3758,8 +3899,9 @@ entities:
   cmp: CMP-28
   fields:
   - name: rel
-    type: code
+    type: string
     required: true
+    constraint: "`^REL-[0-9]+\\.[0-9]+\\.[0-9]+$`"
     description: REL
   - name: target
     type: code
@@ -3780,6 +3922,179 @@ entities:
     required: false
     constraint: Bắt buộc khi no_change
     description: Lý do không cần đổi
+  - name: baseHash
+    type: hash
+    required: true
+    constraint: Mã băm của mục lúc lập danh sách; `updated` chỉ nhận khi mã băm hiện tại khác (CR số 16)
+    description: Mã băm gốc
+- name: OpsStep
+  title: Bước của mục OPS
+  doc: DDD-08
+  store: Không lưu; đọc từ bảng sau chỉ thị `sdlc:steps` hoặc `sdlc:rollback` (CR số 16)
+  cmp: CMP-28
+  fields:
+  - name: 'no'
+    type: string
+    required: true
+    description: Số bước
+  - name: action
+    type: text
+    required: true
+    description: Thao tác
+  - name: expected
+    type: text
+    required: true
+    description: Kết quả mong đợi
+  - name: line
+    type: integer
+    required: true
+    description: Dòng trong tệp
+- name: OpsItem
+  title: Mục tài liệu vận hành
+  doc: DDD-08
+  store: Không lưu; đọc từ vùng mục `OPS-nn` trong `docs/OPS/*.md` (CR số 16)
+  cmp: CMP-28
+  fields:
+  - name: code
+    type: code
+    required: true
+    description: Mã OPS
+  - name: title
+    type: string
+    required: true
+    description: Tên mục
+  - name: part
+    type: object
+    required: false
+    description: Phần của template chứa mục
+    schema:
+      type: object
+      properties:
+        title:
+          type: string
+        index:
+          type: integer
+  - name: kind
+    type: enum[operation, reference]
+    required: true
+    description: Loại mục
+  - name: condition
+    type: string
+    required: false
+    description: Điều kiện áp dụng
+  - name: cmps
+    type: list:code
+    required: true
+    description: CMP liên quan
+  - name: alerts
+    type: list:string
+    required: true
+    description: Cảnh báo được xử lý
+  - name: steps
+    type: list:OpsStep
+    required: true
+    description: Các bước
+  - name: rollback
+    type: list:OpsStep
+    required: true
+    description: Bước quay lui
+  - name: hash
+    type: hash
+    required: true
+    description: Mã băm nội dung mục
+  - name: file
+    type: path
+    required: true
+    description: Tệp
+  - name: line
+    type: integer
+    required: true
+    description: Dòng
+  - name: trialState
+    type: enum[not_run, passed, failed, rerun_needed]
+    required: false
+    constraint: Chỉ mục loại thao tác (BR-S8-21)
+    description: Trạng thái chạy thử
+- name: UgStep
+  title: Bước của mục UG
+  doc: DDD-08
+  store: Không lưu; đọc từ bảng bước của mục UG (CR số 16)
+  cmp: CMP-28
+  fields:
+  - name: 'no'
+    type: integer
+    required: true
+    description: Số bước
+  - name: action
+    type: text
+    required: true
+    description: Thao tác
+  - name: scrs
+    type: list:code
+    required: true
+    description: SCR của bước
+  - name: image
+    type: path
+    required: false
+    description: Ảnh của bước
+  - name: line
+    type: integer
+    required: true
+    description: Dòng
+- name: UgItem
+  title: Mục hướng dẫn sử dụng
+  doc: DDD-08
+  store: Không lưu; đọc từ vùng mục `UG-nn` trong `docs/UG/*.md` (CR số 16)
+  cmp: CMP-28
+  fields:
+  - name: code
+    type: code
+    required: true
+    description: Mã UG
+  - name: title
+    type: string
+    required: true
+    description: Tên mục
+  - name: file
+    type: path
+    required: true
+    description: Tệp
+  - name: line
+    type: integer
+    required: true
+    description: Dòng
+  - name: guide
+    type: string
+    required: true
+    description: Vai trò của tệp hướng dẫn
+  - name: ucs
+    type: list:code
+    required: true
+    description: UC
+  - name: roles
+    type: list:string
+    required: true
+    description: Vai trò áp dụng
+  - name: purpose
+    type: text
+    required: false
+    description: Mục đích
+  - name: scrs
+    type: list:code
+    required: true
+    description: SCR
+  - name: frs
+    type: list:code
+    required: true
+    description: FR
+  - name: steps
+    type: list:UgStep
+    required: true
+    description: Các bước
+  - name: hash
+    type: hash
+    required: true
+    description: Mã băm nội dung mục
 - name: CaptureStepFailure
   title: Bước không chụp được
   doc: DDD-08

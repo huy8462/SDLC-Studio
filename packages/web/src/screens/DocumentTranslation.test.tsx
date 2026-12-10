@@ -89,7 +89,7 @@ function open(lang: 'vi' | 'en', handlers: Record<string, unknown> = {}) {
       'GET /session': SESSION,
       [`GET ${BASE}/documents/SRS-01`]: { status: 200, body: EN_VIEW },
       [`GET ${BASE}/documents`]: { status: 200, body: [VI, EN] },
-      [`POST ${BASE}/trace/check`]: {
+      [`GET ${BASE}/trace/report`]: {
         status: 200,
         body: { commit: 'a', violations: [], coverage: [] },
       },

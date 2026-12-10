@@ -11,6 +11,7 @@ export * from './render.js';
 export * from './revision.js';
 export * from './drift.js';
 export * from './agents.js';
+export * from './open-defects.js';
 export * from './import.js';
 export * from './context.js';
 export * from './commit-rules.js';

@@ -1,0 +1,41 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-144
+batch: P4
+description: 'Môi trường của dự án: lược đồ, liệt kê, lưu (thay environments.yaml viết tay). DDD-07 mục 3.2 (`Environment`), 5.1; CR số 15 điểm 2, 94, 102; `packages/core/project/environments.ts` đã đọc tệp viết tay ở Pha 3'
+layer: backend
+milestone: M4.1. Tồn đọng Pha 3 và chuẩn bị cổng 6
+cmp: CMP-27
+frCodes:
+- FR-S7-01
+- FR-S7-14
+defCodes: []
+designRefs:
+- Environment
+- listEnvironments
+- saveEnvironments
+dependsOn: []
+steps:
+- order: 1
+  action: Lược đồ và hàm lưu `Environment` theo DDD-07 (tên, loại, địa chỉ, `usesSampleData`, `sizing`, `secretRef`, `versionUrl`), dùng chung cho gói s6, s7, s8; đọc được tệp viết tay của Pha 3
+  files:
+  - packages/core/project/environments.ts
+  - packages/core/project/environments.test.ts
+  - packages/stages/s7/src/model.ts
+  - packages/stages/s7/src/environments.ts
+  - packages/stages/s7/src/environments.test.ts
+  - packages/stages/s7/src/index.ts
+  brCodes: []
+  verify: 'Test: hai môi trường production báo SYS-02 kèm trường; tệp Pha 3 đọc được nguyên trạng'
+- order: 2
+  action: Điểm cuối `listEnvironments`, `saveEnvironments` (quyền Người soạn), đăng ký gói s7 với lõi và máy chủ
+  files:
+  - packages/stages/s7/src/routes.ts
+  - packages/stages/s7/src/routes.test.ts
+  - packages/stages/s7/src/pack.ts
+  - packages/server/src/routes/stages.ts
+  brCodes: []
+  verify: Test hợp đồng đạt với openapi.yaml
+doneCriteria: '`listEnvironments`, `saveEnvironments` theo openapi.yaml: tên duy nhất, tối đa một môi trường production, `isProduction` bằng `kind = production`, địa chỉ có nguồn gốc hợp lệ, không có thông tin xác thực trong tệp (chỉ `secretRef`); `sit-env.mjs` dùng cùng hàm lưu. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: ready
+returnCount: 0

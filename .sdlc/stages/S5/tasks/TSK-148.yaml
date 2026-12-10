@@ -1,0 +1,34 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-148
+batch: P4
+description: Cổng 6 phần thiết kế không chạy kiểm tra của phần thực thi (L17); allowlist Gitleaks mặc định cho tệp sản phẩm tự ghi (L6). `tools/dev/p3-windows-ketqua.md` L6, L17; CR số 15 điểm 107
+layer: backend
+milestone: M4.1. Tồn đọng Pha 3 và chuẩn bị cổng 6
+cmp: CMP-26
+frCodes:
+- FR-GAT-04
+- FR-S5-10
+defCodes: []
+designRefs: []
+dependsOn: []
+steps:
+- order: 1
+  action: Phân biệt phần thiết kế và phần thực thi của cổng 6 theo dữ liệu thu thập `s6-exec` (không có đợt nào thì bỏ CHK-S6-03 đến 07, 09)
+  files:
+  - packages/stages/s6/src/exec-checks.ts
+  - packages/stages/s6/src/exec-checks.test.ts
+  - packages/stages/s6/src/pack.ts
+  brCodes: []
+  verify: 'Test: dự án có bộ TC, chưa có đợt SIT, nộp cổng 6 không báo CHK-S6-03, 07'
+- order: 2
+  action: Cấu hình Gitleaks mặc định khi tạo dự án và khi `sdlc init` gặp repo chưa có cấu hình
+  files:
+  - packages/core/project/create.ts
+  - packages/core/project/create.test.ts
+  - packs/default/pack.yaml
+  brCodes: []
+  verify: 'Test: dự án mới có allowlist; Gitleaks trên dự án mẫu không báo `tokens-approval.yaml`'
+doneCriteria: Nộp cổng 6 khi chưa có đợt SIT nào chỉ chạy CHK-S6-01, 02, 08, 10 và phần thiết kế của 11; có đợt SIT thì chạy đủ; dự án mới tạo có `.gitleaks.toml` mặc định bỏ qua `.sdlc/stages/S4/tokens-approval.yaml`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

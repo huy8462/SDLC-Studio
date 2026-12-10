@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 
-import { bootTokenOf, signIn, withSitEnvironment } from './sit-env.mjs';
+import { bootTokenOf, saveEnvironmentVia, signIn, withSitEnvironment } from './sit-env.mjs';
 
 describe('withSitEnvironment', () => {
   it('tệp mới có một môi trường SIT', () => {
@@ -77,5 +77,34 @@ describe('đăng nhập hệ thống được kiểm thử (L14 của test Windo
   it('máy chủ từ chối thì báo lỗi kèm mã phản hồi', async () => {
     const fake = async () => new Response('{"code":"SYS-05"}', { status: 403 });
     await expect(signIn('http://127.0.0.1:4690', 'tok', fake)).rejects.toThrow(/403/);
+  });
+});
+
+describe('saveEnvironmentVia (TSK-145)', () => {
+  it('thêm hoặc thay môi trường qua listEnvironments, saveEnvironments; không đổi thì không ghi', async () => {
+    const calls = [];
+    let list = [
+      { name: 'Production', kind: 'production', isProduction: true, usesSampleData: false },
+    ];
+    const call = async (method, path, body) => {
+      calls.push(`${method} ${path}`);
+      if (method === 'GET') return { status: 200, body: list };
+      list = body.environments;
+      return { status: 200, body };
+    };
+    const url = 'http://127.0.0.1:4690';
+    expect(await saveEnvironmentVia(call, 'SDLC-STUDIO', 'sit-studio', url, 'sit-studio')).toBe(
+      true,
+    );
+    expect(list.map((e) => e.name)).toEqual(['Production', 'sit-studio']);
+    expect(list[1]).toMatchObject({ kind: 'sit', address: url, secretRef: 'sit-studio' });
+    expect(await saveEnvironmentVia(call, 'SDLC-STUDIO', 'sit-studio', url, 'sit-studio')).toBe(
+      false,
+    );
+    expect(calls).toEqual([
+      'GET /projects/SDLC-STUDIO/s7/environments',
+      'PUT /projects/SDLC-STUDIO/s7/environments',
+      'GET /projects/SDLC-STUDIO/s7/environments',
+    ]);
   });
 });

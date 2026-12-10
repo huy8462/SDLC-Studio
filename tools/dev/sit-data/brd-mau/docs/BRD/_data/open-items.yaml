@@ -1,0 +1,13 @@
+items:
+  - no: 1
+    content: Công cụ chạy trên máy cá nhân hay máy chủ chung của ngân hàng?
+    options: [Phương án A, Phương án B]
+    recommendation: Phương án A
+    blocking: blocks_srs
+    decision: Phương án A
+    decidedOn: "2026-11-30"
+  - no: 2
+    content: Có cần tích hợp với hệ thống lõi không?
+    options: [Phương án C, Phương án D]
+    recommendation: Phương án D
+    blocking: none

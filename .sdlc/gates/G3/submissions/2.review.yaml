@@ -1,0 +1,104 @@
+runId: R20261202-005141-uw5w
+flags:
+- id: 1
+  check: CHK-S3-10
+  docId: TSD-SDLC-STUDIO
+  sectionId: 10-mo-hinh-moi-de-doa
+  line: 502
+  content: 'Mối đe dọa 4: biện pháp ghi "CMP-20 chỉ gửi yêu cầu không có thân và không có tham số ngoài đường dẫn nguồn", nhưng chính TSD (mục 6, CMP-20) giao CMP-20 cả TC API, và DDD-00 mục 5.18 (dòng 1318) ghi CMP-20 thực hiện API-10, hợp đồng `http.callSut` gửi thân yêu cầu lấy từ dữ liệu của TC (DDD-06 dòng 475). Biện pháp như đang viết không thực hiện được cùng API-10. Ngoài ra DDD-00 dòng 1320 nói CMP-20 chỉ cho đích là `Environment.baseUrl` hoặc 127.0.0.1, còn dòng 1324 nói "danh sách cấm"; với API-06 (kiểm tra đường dẫn tới trang công khai) cả hai cách đều không khớp với biện pháp. Đề xuất tách biện pháp theo hai API: API-06 chỉ GET/HEAD không thân tới URL nguồn; API-10 chỉ gửi tới địa chỉ của môi trường đã khai báo; và thống nhất DDD-00 dùng danh sách cho phép hay danh sách cấm.'
+- id: 2
+  check: CHK-S3-10
+  docId: TSD-SDLC-STUDIO
+  sectionId: 10-mo-hinh-moi-de-doa
+  line: 507
+  content: 'Mối đe dọa 9: biện pháp dựa vào "CHK-COR đối chiếu lịch sử git của thư mục hồ sơ ký và báo tệp bị sửa sau khi tạo", nhưng bảng CHK-COR-01 đến CHK-COR-11 ở DDD-00 mục 8 (dòng 1960 đến 1970) và SRS-00 không có CHK nào làm việc này. DDD tổng quan dòng 457 còn ghi rõ "CHK-COR không kiểm điều này" (với lưu vết) và chỉ có `sdlc doctor` báo. Biện pháp dựa vào một thành phần không có trong thiết kế nên không kiểm chứng được. Đề xuất: hoặc thêm vào DDD-00 một hàm kiểm (CHK hay mục của `runDoctor`) so lịch sử git của `.sdlc/signoffs/` và nêu test, hoặc sửa biện pháp theo đúng cơ chế đang có; nếu cần CHK mới thì đưa vào điểm mở vì phải sửa SRS.'
+- id: 3
+  check: CHK-S3-10
+  docId: TSD-SDLC-STUDIO
+  sectionId: 10-mo-hinh-moi-de-doa
+  line: 506
+  content: 'Mối đe dọa 8 (tác tử tự gộp vào nhánh chính): biện pháp "tác tử không có mã phiên; nhánh chính chỉ do lõi commit" chỉ chặn đường qua HTTP. Tác tử code (ADR-007, ADR-005 dòng 120) có quyền chạy lệnh và tự gọi git trong cây làm việc phụ, mà cây làm việc phụ dùng chung ref với repo chính, nên về kỹ thuật vẫn chạy được `git branch -f`, `git update-ref` hay `git -C <repo chính> merge` lên nhánh chính. DDD-05 dòng 318 chỉ kiểm commit trên nhánh TSK; CHK-S5-01 chỉ đòi mã TSK trong thông điệp, tác tử ghi được. Không có cơ chế hay test nào phát hiện ref nhánh chính đổi ngoài CMP-02. Đề xuất bổ sung biện pháp kiểm được (ví dụ CMP-06 ghi mã commit đầu nhánh chính trước và sau phiên của tác tử code, lệch thì báo lỗi và không cho nhận TSK) kèm kiểm thử tích hợp; nếu cần đổi cách cô lập (bản sao repo riêng thay cho worktree) thì đưa vào điểm mở.'
+- id: 4
+  check: CHK-S3-10
+  docId: TSD-SDLC-STUDIO
+  sectionId: 10-mo-hinh-moi-de-doa
+  line: 500
+  content: "Mối đe dọa 2: biện pháp chỉ lọc biến môi trường (DDD-00 dòng 1178). Tác tử code có công cụ chạy lệnh (ADR-007) và chạy dưới cùng tài khoản hệ điều hành với SDLC Studio, nên vẫn đọc được bí mật mà không cần biến môi trường: Windows Credential Manager, Keychain hay Secret Service cho mọi tiến trình của cùng người dùng đọc khóa `sdlc-studio/<loại>/<tên>` (DDD-00 mục 5.13), gồm thông tin xác thực môi trường SIT; và đọc được `config.yaml`, `logs/` trong thư mục dữ liệu. Biện pháp không chặn đúng mối đe dọa đã nêu. Đề xuất nêu rõ phần rủi ro còn lại và biện pháp (ví dụ chặn đường dẫn thư mục dữ liệu bằng cấu hình quyền của Claude Code, chạy tác tử code dưới tài khoản hay sandbox riêng), hoặc đưa vào điểm mở để kiến trúc sư quyết định mức chấp nhận rủi ro."
+- id: 5
+  check: CHK-S3-10
+  docId: TSD-SDLC-STUDIO
+  sectionId: 10-mo-hinh-moi-de-doa
+  line: 510
+  content: 'Mối đe dọa 12: biện pháp chặn chèn tham số (chạy dạng danh sách tham số, không qua shell) nhưng không chặn mối đe dọa lớn hơn ở cùng ranh giới RG-4: `tools.yaml` nằm trong repo (`.sdlc/project/tools.yaml`, DDD-05 dòng 225), nên một repo do người khác soạn hoặc sao chép về (cách mà NFR-20 khuyến khích) mang theo lệnh tùy ý mà CMP-18 sẽ chạy; "chỉ Quản trị dự án sửa cấu hình" chỉ áp dụng cho thao tác qua giao diện, không áp dụng cho commit git. Tương tự, thư mục repo sao chép nguyên có thể mang `.git/hooks` và `.git/config` (ví dụ `core.hooksPath`, `core.fsmonitor`) chạy mã khi CMP-02 gọi git; ADR-005 chỉ tắt hook khi commit hồ sơ. Đề xuất thêm dòng đe dọa "mở repo không tin cậy" với biện pháp như: xác nhận lại `tools.yaml` khi nó đổi ngoài thao tác của hệ thống, chạy mọi lệnh git với `core.hooksPath` rỗng và `core.fsmonitor=false`, kèm test.'
+- id: 6
+  check: CHK-S3-10
+  docId: TSD-SDLC-STUDIO
+  sectionId: 10-mo-hinh-moi-de-doa
+  line: 497
+  content: "Bảng mối đe dọa bỏ sót điểm vào tệp tải lên và tệp nhập: điểm cuối nhận `multipart/form-data` tới 20 MB (DDD tổng quan dòng 442), API-13 nhập báo cáo pentest SARIF hoặc JSON (TSD dòng 172), tệp đính kèm của giai đoạn 1. Không dòng nào nêu rủi ro tệp được dựng để làm treo bộ phân tích, tràn bộ nhớ, ghi ra ngoài thư mục đích hay chứa nội dung chèn chỉ dẫn cho tác tử đọc tệp đó. DDD đã có vài biện pháp (giới hạn 20 MB, tên tệp do máy chủ sinh) nhưng chưa được gắn vào mô hình mối đe dọa và chưa có test. Cũng chưa có dòng cho prototype HTML do tác tử sinh chạy tập lệnh trên cùng nguồn gốc với máy chủ (biện pháp `sandbox` ở DDD tổng quan dòng 443). Đề xuất thêm các dòng đe dọa tương ứng với biện pháp đã thiết kế và cách kiểm."
+- id: 7
+  check: CHK-S3-10
+  docId: TSD-SDLC-STUDIO
+  sectionId: 10-mo-hinh-moi-de-doa
+  line: 503
+  content: 'Mối đe dọa 5, 6, 11: biện pháp (kiểm tra Host và Origin, cookie SameSite=Strict, chỉ nghe ở 127.0.0.1, CSP cấm tập lệnh nội tuyến, làm sạch SVG của Mermaid) không có cách kiểm nào. Bảng kiểm thử ở DDD tổng quan mục 10 (dòng 461 đến 468) không có tầng hay test nào cho các cơ chế này; NFR-14 cũng không có trong cột "Yêu cầu được kiểm", trong khi phép đo của NFR-14 ở SRS là thử kết nối từ máy khác. Đề xuất thêm test tích hợp cho máy chủ: yêu cầu có Host lạ hoặc Origin khác bị trả SYS-05; thiếu cookie trả SYS-04; tiêu đề CSP có trên mọi tệp tĩnh; tài liệu có HTML thô và sơ đồ có `<script>` không chạy được mã; và một bước CI xác nhận cổng chỉ mở trên 127.0.0.1.'
+- id: 8
+  check: CHK-S3-10
+  docId: TSD-SDLC-STUDIO
+  sectionId: 10-mo-hinh-moi-de-doa
+  line: 513
+  content: 'Mối đe dọa 15: phần "bị chèn mã độc" không được biện pháp chặn. OSV-Scanner chỉ báo lỗ hổng đã công bố; tệp khóa phụ thuộc chỉ cố định phiên bản; danh mục thành phần chỉ liệt kê. Không biện pháp nào xử lý gói độc mới phát hành hay tập lệnh cài đặt (`postinstall`) chạy lúc `npm install`, vốn chạy trên máy người phát triển và CI (tài sản thật bị ảnh hưởng là TS-4, không chỉ TS-2). Đề xuất nêu cơ chế cụ thể, ví dụ `npm ci` với kiểm toàn vẹn của tệp khóa, tắt tập lệnh cài đặt (`--ignore-scripts`) trừ danh sách cho phép, xem xét thủ công khi thêm phụ thuộc mới; và sửa cột tài sản cho đúng.'
+- id: 9
+  check: CHK-S3-11
+  docId: TSD-SDLC-STUDIO
+  sectionId: 8-gan-yeu-cau-vao-thanh-phan
+  line: 414
+  content: 'NFR-09: ngưỡng ở SRS là P95 tối đa 2 giây cho danh sách dự án, tổng quan dự án và mở một tài liệu tới 300 mục, đo 100 lần mỗi thao tác trên máy Windows tham chiếu. Cách đáp ứng ở bảng 8.2 không nhắc ngưỡng, số lần đo hay máy tham chiếu, và không nêu cách đo. ADR-017 chỉ nêu k6 cho điểm cuối HTTP, mà k6 không đo thời gian dựng màn hình trên trình duyệt (gồm Markdown và Mermaid). Rủi ro 4 ở mục 13 chỉ có phép đo Pha 0 cho NFR-10. DDD-00 dòng 1005 chỉ nêu bộ đệm "khi bộ nhớ ấm", chưa nói lần mở đầu sau khi khởi động có được tính vào P95 không. Bảng kiểm thử ở DDD tổng quan mục 10 không có tầng đo hiệu năng. Đề xuất bổ sung vào cách đáp ứng: ngưỡng, kịch bản đo (ví dụ Playwright đo từ điều hướng tới khi màn hình có dữ liệu, 100 lần, trên bộ dữ liệu ở môi trường hiệu năng của mục 9.3) và kết quả đo nếu đã có.'
+- id: 10
+  check: CHK-S3-11
+  docId: TSD-SDLC-STUDIO
+  sectionId: 8-gan-yeu-cau-vao-thanh-phan
+  line: 415
+  content: "NFR-10: cách đáp ứng ở bảng 8.2 không nhắc ngưỡng 30 giây với 5.000 mã và 20.000 liên kết. DDD tổng quan dòng 333 chỉ đặt mục tiêu cho phần dựng chỉ mục (10 giây khi dựng lại toàn bộ, 2 giây sau một lần lưu), chưa tính phần chạy kiểm tra truy vết trên 20.000 liên kết, và rủi ro 4 ở mục 13 nói đo ở Pha 0 nhưng TSD bản 0.8 không ghi kết quả đo dù Pha 0 đã xong (mục 9.2 đã ghi kết quả TSK-022 đến TSK-033). Đề xuất ghi ngưỡng 30 giây vào cách đáp ứng, nêu bộ đo trong mã của `sdlc check` (ADR-017) đo phần nào, và ghi kết quả đo của Pha 0 trên máy tham chiếu; nếu chưa đo thì ghi thành điểm mở có hạn chốt."
+- id: 11
+  check: CHK-S3-11
+  docId: TSD-SDLC-STUDIO
+  sectionId: 8-gan-yeu-cau-vao-thanh-phan
+  line: 406
+  content: 'NFR-01: ngưỡng là 0 lần gọi tới mô hình ngoài danh sách và 100 % lần gọi có bản ghi. Cách đáp ứng chỉ đối chiếu mô hình truyền qua `--model` và DDD-00 dòng 1201 ghi một dòng `ModelCallLog` cho mỗi lần tạo tiến trình. Một phiên Claude Code có thể tự gọi mô hình khác với mô hình chính (mô hình nhỏ cho tác vụ nền, tác tử con được chọn mô hình riêng), nên nhật ký theo tiến trình không chứng minh được "0 lần gọi ngoài danh sách" hay "100 % lần gọi có bản ghi". Đề xuất nêu cơ chế khóa mọi mô hình mà Claude Code dùng trong phiên (biến môi trường hay tham số chọn mô hình phụ, chặn công cụ tạo tác tử con) và cách lấy danh sách mô hình thực dùng từ luồng JSON để ghi nhật ký; nếu Claude Code không cho làm việc này thì đưa vào điểm mở.'
+- id: 12
+  check: CHK-S3-11
+  docId: TSD-SDLC-STUDIO
+  sectionId: 8-gan-yeu-cau-vao-thanh-phan
+  line: 418
+  content: 'NFR-13: ngưỡng là 0 khóa hay thông tin đăng nhập trong repo, nhật ký và bản xuất, và màn hình chỉ hiện 4 ký tự cuối; phép đo ở SRS là quét bí mật trên repo và thư mục nhật ký. Cách đáp ứng chỉ nêu "Gitleaks chạy trên repo trong CI", tức repo mã nguồn của SDLC Studio. Không có bước nào quét repo của dự án người dùng, thư mục `logs/` của bản cài đặt hay thư mục `exports/`, nên phần nhật ký và bản xuất của ngưỡng không được kiểm. Mối đe dọa 1 dùng cùng biện pháp nên có cùng lỗ hổng. Phần "4 ký tự cuối" cũng không được nhắc. Đề xuất bổ sung test tích hợp chạy dự án mẫu với khóa giả rồi chạy Gitleaks trên repo dự án, `logs/` và `exports/`, và kiểm thử giao diện cho trường khóa trên SCR-20.'
+- id: 13
+  check: CHK-S3-11
+  docId: TSD-SDLC-STUDIO
+  sectionId: 7-cong-nghe
+  line: 346
+  content: 'NFR-07: TSD mục 7.1 và ADR-012 vẫn ghi `exceljs` 4 (MIT) để sinh XLSX, nhưng DDD-00 dòng 1217 ghi bộ ghi XLSX "tự dựng trên `fflate` thay `exceljs`, vì phụ thuộc của `exceljs` có giấy phép ngoài ADR-022". `fflate` không có trong bảng công nghệ, và không ADR nào ghi quyết định thay. Cách đáp ứng NFR-07 (danh mục thành phần sinh từ tệp khóa) mâu thuẫn với bảng công nghệ: hai nguồn kê hai bộ thư viện khác nhau. Bảng 7.2 cũng không có công cụ sinh danh mục thành phần và kiểm giấy phép mà cách đáp ứng dựa vào. Đề xuất cập nhật bảng 7.1 (bỏ exceljs, thêm fflate kèm phiên bản và giấy phép), sửa ADR-012 hoặc thêm ADR thay thế, và thêm công cụ sinh danh mục, kiểm giấy phép vào bảng 7.2.'
+- id: 14
+  check: CHK-S3-11
+  docId: TSD-SDLC-STUDIO
+  sectionId: 8-gan-yeu-cau-vao-thanh-phan
+  line: 407
+  content: 'NFR-02: ngưỡng là 0 bản ghi dữ liệu thật trong repo tại mỗi bản phát hành. Cách đáp ứng và ADR-022 dựa vào "bước CI quét dữ liệu không phải dữ liệu mẫu theo danh sách mẫu nhận diện", nhưng không nêu công cụ, danh sách mẫu nằm ở đâu, hay phạm vi quét. Bảng công nghệ mục 7 không có công cụ nào cho việc này, và DDD tổng quan mục 10 không có bước tương ứng. DDD-06 dòng 240 có bộ quét dữ liệu cá nhân theo mẫu của gói miền, nhưng chỉ chạy khi commit dữ liệu kiểm thử của giai đoạn 6, không chạy trên repo lúc phát hành. Đề xuất nêu cơ chế cụ thể (dùng lại bộ quét của DDD-06 trên toàn repo trong quy trình phát hành, với danh sách mẫu ở gói miền) và ghi công cụ vào bảng công nghệ.'
+- id: 15
+  check: CHK-S3-11
+  docId: TSD-SDLC-STUDIO
+  sectionId: 8-gan-yeu-cau-vao-thanh-phan
+  line: 422
+  content: 'NFR-17: ngưỡng là hai phiên bản mới nhất của Chrome, Edge, Firefox. Cách đáp ứng chạy kịch bản giao diện trên "Chromium, Firefox, Edge trong CI". Mỗi phiên bản Playwright chỉ đi kèm một bản trình duyệt, và Chromium không phải Chrome, nên cơ chế này chỉ kiểm một phiên bản mỗi trình duyệt, không đạt được ngưỡng "hai phiên bản". ADR-015 và ADR-018 cũng không nói cách lấy phiên bản liền trước. Đề xuất nêu cách kiểm phiên bản thứ hai (kênh `chrome`, `msedge` của Playwright cộng một bản cố định phiên bản trước, hoặc dịch vụ trình duyệt), hoặc đưa vào điểm mở nếu chấp nhận chỉ kiểm bản mới nhất.'
+- id: 16
+  check: CHK-S3-11
+  docId: TSD-SDLC-STUDIO
+  sectionId: 9-kien-truc-trien-khai
+  line: 457
+  content: 'NFR-16: ngưỡng gồm hai phần, tối đa 10 lệnh và tối đa 30 phút do một người chưa cài lần nào làm theo tài liệu. Mục 9.2 chỉ chứng minh phần số lệnh (8 lệnh); cách đáp ứng ở dòng 421 và ADR-001, ADR-002, ADR-018 không nêu thời gian dự kiến hay đã đo. Các bước nặng nhất về thời gian là cài git, Node.js, Claude Code và bước 8 tải trình duyệt Playwright. Mỗi dòng "cài theo hướng dẫn" cũng được tính là 1 lệnh dù trên Linux, macOS có thể nhiều hơn. Đề xuất ghi kết quả một lần cài thử trên máy trống (thời gian từng bước, số lệnh thực tế trên từng hệ điều hành) hoặc nêu thời điểm và cách đo.'
+- id: 17
+  check: CHK-S3-11
+  docId: TSD-SDLC-STUDIO
+  sectionId: 8-gan-yeu-cau-vao-thanh-phan
+  line: 413
+  content: "NFR-08: ngưỡng gồm hai phần: có tệp LICENSE ở gốc repo, và 0 tài liệu nội bộ của tổ chức khác trong repo. Cách đáp ứng và ADR-022 chỉ nói tới LICENSE và NOTICE; không có cơ chế hay bước rà soát nào cho phần thứ hai. Đề xuất bổ sung cách đáp ứng (ví dụ gộp vào bước quét trước phát hành của NFR-02 với mẫu nhận diện tài liệu nội bộ, hoặc mục trong checklist phát hành do người rà) và ghi thành phần thực hiện."

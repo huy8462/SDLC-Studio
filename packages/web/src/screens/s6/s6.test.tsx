@@ -903,6 +903,59 @@ describe('SCR-59 Ma trận độ phủ', () => {
     expect(screen.getByTestId('location').textContent).toBe(`${P}/coverage?kind=BR`);
   });
 
+  it('DEF-P4-018: chọn bản build thì cột kết quả hiện số Đạt, Không đạt, Chưa chạy trên bản build đó', async () => {
+    const at = (tc: string, outcome: 'pass' | 'fail', build: string) => ({
+      tc,
+      build,
+      outcome,
+      steps: [],
+      manual: false,
+    });
+    const runs = [
+      {
+        seq: 1,
+        build: 'b-101',
+        environment: 'e',
+        runBy: 'x',
+        startedAt: '2026-12-01T00:00:00Z',
+        results: [at('TC-AB-001', 'pass', 'b-101'), at('TC-AB-002', 'fail', 'b-101')],
+      },
+      {
+        seq: 2,
+        build: 'b-102',
+        environment: 'e',
+        runBy: 'x',
+        startedAt: '2026-12-02T00:00:00Z',
+        results: [at('TC-AB-004', 'pass', 'b-102')],
+      },
+    ];
+    openCoverage(
+      {
+        [`GET ${S6}/coverage`]: { status: 200, body: { rows: COVERAGE_ROWS } },
+        [`GET ${S6}/runs`]: { status: 200, body: runs },
+      },
+      `${P}/coverage?build=b-101`,
+    );
+    await stateIs('default');
+    const br = document.querySelector('tr[data-code="BR-AB-21"]') as HTMLElement;
+    await waitFor(() =>
+      expect(within(br).getByTestId('build-result').textContent).toBe(
+        '1 Đạt, 1 Không đạt, 0 Chưa chạy',
+      ),
+    );
+    expect(screen.getByRole('columnheader', { name: 'Kết quả trên b-101' })).toBeTruthy();
+    const api = document.querySelector('tr[data-code="API-01"]') as HTMLElement;
+    expect(within(api).getByTestId('build-result').textContent).toBe(
+      '0 Đạt, 0 Không đạt, 3 Chưa chạy',
+    );
+    fireEvent.change(screen.getByLabelText('Bản build'), { target: { value: 'b-102' } });
+    await waitFor(() =>
+      expect(within(api).getByTestId('build-result').textContent).toBe(
+        '1 Đạt, 0 Không đạt, 2 Chưa chạy',
+      ),
+    );
+  });
+
   it('xuất XLSX: ma trận truy vết đủ tầng, liên kết tải tệp', async () => {
     const { calls } = openCoverage({
       [`GET ${S6}/coverage`]: { status: 200, body: { rows: COVERAGE_ROWS } },

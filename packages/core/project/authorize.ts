@@ -27,11 +27,15 @@ const ALL: readonly Permission[] = ['admin', 'author', 'signer', 'viewer'];
 
 /** Bảng quyền ở mục 5.5 của DDD-00. Thao tác riêng của giai đoạn thêm vào khi làm gói giai đoạn. */
 export const PERMISSION_TABLE = {
-  // Mọi thao tác đọc, xuất bản, kiểm tra truy vết.
+  // Mọi thao tác đọc, xuất bản.
   'project.read': { any: ALL },
   'export.create': { any: ALL },
-  'trace.check': { any: ALL },
+  // Chạy kiểm tra truy vết: Quản trị dự án, Người soạn (SRS-00 mục 4.9; DEF-P4-012). Xem kết quả
+  // kiểm tra để hiện số vi phạm là thao tác đọc (`project.read`).
+  'trace.check': { any: ['admin', 'author'] },
   // Quản trị dự án.
+  // Tạo dự án (FR-PRJ-01, SRS-00 mục 4.9; DEF-P4-011): xét trên quyền cấp bản cài đặt.
+  'project.create': { any: ['admin'] },
   'project.update': { any: ['admin'] },
   'project.users': { any: ['admin'] },
   'project.gateConfig': { any: ['admin'] },

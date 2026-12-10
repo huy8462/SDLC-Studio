@@ -170,6 +170,8 @@ Nơi lưu: `.sdlc/stages/S4/screenshots/index.yaml`; tệp ảnh cùng thư mụ
 | `highlight` | object | O | x, y, width, height tính bằng điểm ảnh | Vùng đánh dấu |
 | `takenAt` | datetime | M |  | Thời điểm chụp |
 | `environment` | string | O |  | Môi trường |
+| `rel` | string | O | Giai đoạn 8 (CR số 16) | REL được chụp cho |
+| `original` | path | O | Giai đoạn 8, ảnh chưa đánh dấu ở `.sdlc/stages/S8/screenshots/` (CR số 16) | Ảnh gốc |
 
 #### Dòng thiết kế màn hình (`ScreenDesignView`)
 

@@ -103,7 +103,12 @@ export function missingDefTests(
   if (defs.length === 0) return [];
   const tests = [...new Set(commits.flatMap((c) => c.files))].filter(isTestFile);
   const texts = tests.map(contentOf).filter((t): t is string => t !== undefined);
-  return defs.filter((d) => !texts.some((t) => new RegExp(`\\b${d}\\b`).test(t)));
+  // Biên là ký tự không phải chữ, số, gạch ngang: tên test nối bằng "_" (kiem_tra_DEF-901_x) vẫn
+  // được nhận; `\b` coi "_" là ký tự từ nên không khớp (DEF-P4-006).
+  const esc = (d: string) => d.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return defs.filter(
+    (d) => !texts.some((t) => new RegExp(`(?<![A-Za-z0-9-])${esc(d)}(?![0-9])`).test(t)),
+  );
 }
 
 /** Kết quả kiểm quy ước của cả nhánh. */
@@ -115,6 +120,19 @@ export interface BranchCheck {
 
 export const branchOk = (b: BranchCheck): boolean =>
   b.commits.length > 0 && b.problems.length === 0 && b.missingDefTests.length === 0;
+
+/**
+ * Kiểm tra loại Chặn của BR-S5-23 không đạt trên nhánh: "quy ước commit" (có commit sai quy ước) và
+ * "test ghi mã DEF" (FR-S5-16). TSK vẫn sang Chờ nhận; nhận báo ERR-S5-06 kèm tên các kiểm tra này
+ * (DEF-P4-047). Hàm thuần.
+ */
+export function branchFailures(b: BranchCheck): string[] {
+  return [
+    ...(b.problems.some((p) => p.code !== 'ERR-PRJ-05') ? ['quy ước commit'] : []),
+    ...(b.problems.some((p) => p.code === 'ERR-PRJ-05') ? ['phạm vi ghi'] : []),
+    ...(b.missingDefTests.length > 0 ? ['test ghi mã DEF'] : []),
+  ];
+}
 
 /** Các commit của `branch` chưa có trên `base`, cũ trước. */
 export async function branchCommits(

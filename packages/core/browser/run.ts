@@ -27,6 +27,7 @@ import { errors, type Browser, type BrowserContext, type Page } from 'playwright
 import { err, ok, type Result } from '../kernel/index.js';
 import {
   isMissingBrowser,
+  closeBrowser,
   launchChromium,
   OPEN_TIMEOUT_MS,
   SETUP_HINT,
@@ -67,7 +68,11 @@ export interface BrowserJob {
   readonly steps?: readonly BrowserStep[];
   readonly job: BrowserJobKind;
   readonly uiLanguage?: 'vi' | 'en';
-  /** Tài khoản mẫu theo vai trò (giai đoạn 8); chưa hỗ trợ ở Pha 2. */
+  /**
+   * Tài khoản mẫu theo vai trò (giai đoạn 8; mục 9 của DDD-08): tên mục trong kho bí mật. Bên gọi đọc
+   * kho và truyền `RunBrowserOptions.account`; bước `fill` có giá trị `{{account.username}}` hoặc
+   * `{{account.password}}` được thay ngay trước khi gõ, không ghi vào kịch bản, nhật ký hay kết quả.
+   */
   readonly accountRef?: string;
   /** Mã của trang để gắn lỗi (mã SCR, mã UG); chỉ dùng trong lỗi và kết quả. */
   readonly ref?: string;
@@ -135,6 +140,19 @@ export interface RunBrowserOptions {
   readonly a11yTags?: readonly string[];
   /** Mở trình duyệt; kiểm thử thay bằng bản giả. */
   readonly launch?: LaunchBrowser;
+  /** Tài khoản mẫu đã đọc từ kho bí mật cho `BrowserJob.accountRef`. */
+  readonly account?: { readonly username: string; readonly password: string };
+}
+
+/** Thay chỗ giữ chỗ tài khoản mẫu trong giá trị bước `fill`. Hàm thuần. */
+export function fillValue(
+  value: string,
+  account?: { readonly username: string; readonly password: string },
+): string {
+  if (account === undefined) return value;
+  return value
+    .replaceAll('{{account.username}}', account.username)
+    .replaceAll('{{account.password}}', account.password);
 }
 
 /** WCAG 2.2 mức AA (FR-S4-08) theo thẻ của axe-core. */
@@ -207,8 +225,16 @@ export function validateBrowserJob(job: BrowserJob, allowOrigins: readonly strin
       return err('SYS-02', { field: `viewport.${k}`, reason: 'out_of_range' });
     }
   }
-  if (job.accountRef !== undefined) {
-    return err('SYS-02', { field: 'accountRef', reason: 'unsupported' });
+  // Tài khoản mẫu theo vai trò (chụp ảnh của giai đoạn 8, TSK-172): bên gọi đã đọc kho bí mật và truyền
+  // `RunBrowserOptions.account`; ở đây chỉ kiểm tên mục. Trước TSK-176 mọi `accountRef` bị từ chối nên
+  // mục UG có vai trò áp dụng không chụp được ảnh nào.
+  if (
+    job.accountRef !== undefined &&
+    (typeof job.accountRef !== 'string' ||
+      job.accountRef.trim() === '' ||
+      job.accountRef.length > 100)
+  ) {
+    return err('SYS-02', { field: 'accountRef', reason: 'invalid' });
   }
   if (originOf(job.url) === undefined) {
     return err('SYS-02', { field: 'url', reason: 'invalid', url: job.url });
@@ -488,7 +514,7 @@ export async function runBrowserJob(
             await page
               .locator(step.selector ?? '')
               .first()
-              .fill(step.value ?? '', { timeout: stepTimeout });
+              .fill(fillValue(step.value ?? '', options.account), { timeout: stepTimeout });
             await shot();
             break;
           case 'wait':
@@ -544,12 +570,12 @@ export async function runBrowserJob(
         );
       }
     }
-    await context.close();
+    await withTimeout(context.close(), openTimeout, 'context.close').catch(() => undefined);
     return ok({ images: images.list, a11yViolations, steps: results, blocked: [...blocked] });
   } catch (e) {
     return err('SYS-01', { url: job.url, ...ref, reason: firstLine(e) }, e);
   } finally {
-    await browser.close().catch(() => undefined);
+    await closeBrowser(browser);
   }
 }
 

@@ -148,7 +148,7 @@ describe('nhận TSK (FR-S5-15)', () => {
 });
 
 describe('trả lại TSK (FR-S5-15)', () => {
-  it('trả lại không lý do là ERR-S5-03; có lý do thì về Đang làm, tăng số lần, ghi lý do', async () => {
+  it('trả lại không lý do là ERR-S5-03; Chờ nhận về Đang làm, Đang làm về Sẵn sàng; tăng số lần, ghi lý do', async () => {
     const f = await waiting();
     expect(code(await returnTask(f.ctx, f.opened, who, 'TSK-001', '  ngắn  '))).toBe('ERR-S5-03');
     expect(code(await returnTask(f.ctx, f.opened, who, 'TSK-001', undefined))).toBe('ERR-S5-03');
@@ -161,7 +161,25 @@ describe('trả lại TSK (FR-S5-15)', () => {
         lastReturnReason: 'Thiếu test cho danh sách rỗng',
       },
     });
-    expect(code(await returnTask(f.ctx, f.opened, who, 'TSK-001', 'Thiếu test lần hai'))).toBe(
+    // Trả lại ở Đang làm (TSK-150): dừng tác tử trước, TSK về Sẵn sàng, giữ nhánh.
+    const stopped: string[] = [];
+    const again = await returnTask(f.ctx, f.opened, who, 'TSK-001', 'Đổi hướng, giao lại sau', {
+      stopAgents: (t) => {
+        stopped.push(t);
+        return Promise.resolve();
+      },
+    });
+    expect(stopped).toEqual(['TSK-001']);
+    expect(again).toMatchObject({
+      ok: true,
+      value: {
+        status: 'ready',
+        returnCount: 2,
+        lastReturnReason: 'Đổi hướng, giao lại sau',
+        branch: 'tsk/TSK-001',
+      },
+    });
+    expect(code(await returnTask(f.ctx, f.opened, who, 'TSK-001', 'Thiếu test lần ba'))).toBe(
       'ERR-DOC-01',
     );
   });
@@ -176,7 +194,7 @@ describe('truy vết FR tới mã nguồn (FR-S5-12)', () => {
     expect(mentions('SBR-A-01', 'FR-A-01')).toBe(false);
   });
 
-  it('hàm thuần: FR chưa có TSK Đã nhận được đánh dấu; tệp theo commit gộp; test theo mã FR, BR', () => {
+  it('hàm thuần: FR chưa có TSK Đã nhận được đánh dấu; tệp theo commit gộp; test theo mã FR, BR (DEF-P4-058: mỗi BR kèm unit test ghi mã BR)', () => {
     const rows = codeTraceRows({
       frs: ['FR-A-01', 'FR-A-02'],
       tasks: [
@@ -185,7 +203,7 @@ describe('truy vết FR tới mã nguồn (FR-S5-12)', () => {
         { code: 'TSK-003', status: 'not_applicable', frCodes: ['FR-A-02'] },
       ],
       mergeFiles: new Map([['m1', ['src/a.ts', 'src/a.test.ts']]]),
-      brOf: (fr) => (fr === 'FR-A-01' ? ['BR-A-01'] : []),
+      brOf: (fr) => (fr === 'FR-A-01' ? ['BR-A-02', 'BR-A-01'] : []),
       tests: new Map([
         ['src/a.test.ts', 'it("BR-A-01: a")'],
         ['src/b.test.ts', 'it("khác")'],
@@ -197,6 +215,10 @@ describe('truy vết FR tới mã nguồn (FR-S5-12)', () => {
         tasks: [{ code: 'TSK-001', status: 'accepted' }],
         files: ['src/a.test.ts', 'src/a.ts'],
         tests: ['src/a.test.ts'],
+        brs: [
+          { br: 'BR-A-01', tests: ['src/a.test.ts'] },
+          { br: 'BR-A-02', tests: [] },
+        ],
         accepted: true,
       },
       {
@@ -204,6 +226,7 @@ describe('truy vết FR tới mã nguồn (FR-S5-12)', () => {
         tasks: [{ code: 'TSK-002', status: 'ready' }],
         files: [],
         tests: [],
+        brs: [],
         accepted: false,
       },
     ]);
@@ -223,6 +246,7 @@ describe('truy vết FR tới mã nguồn (FR-S5-12)', () => {
         tasks: [{ code: 'TSK-001', status: 'accepted' }],
         files: ['src/a.test.ts', 'src/a.ts'],
         tests: ['src/a.test.ts'],
+        brs: [],
         accepted: true,
       },
       {
@@ -230,6 +254,7 @@ describe('truy vết FR tới mã nguồn (FR-S5-12)', () => {
         tasks: [{ code: 'TSK-002', status: 'ready' }],
         files: [],
         tests: [],
+        brs: [],
         accepted: false,
       },
     ]);

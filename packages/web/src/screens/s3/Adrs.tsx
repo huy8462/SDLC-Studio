@@ -492,6 +492,19 @@ export function Adrs() {
                                   <Badge tone={ADR_TONE[a.status]}>
                                     {t(`s3a.adrs.statuses.${a.status}`)}
                                   </Badge>
+                                  {/* DEF-P4-042: ADR Bị thay thế liên kết tới ADR mới ngay ở danh sách. */}
+                                  {a.status === 'superseded' && a.replacedBy ? (
+                                    <>
+                                      {' → '}
+                                      <Link
+                                        className="code"
+                                        to={adrLink(a.replacedBy)}
+                                        data-testid="adr-replaced-by"
+                                      >
+                                        {a.replacedBy}
+                                      </Link>
+                                    </>
+                                  ) : null}
                                 </td>
                                 <td>{a.date}</td>
                               </tr>

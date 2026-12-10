@@ -1,0 +1,28 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-153
+batch: P4
+description: Sửa kịch bản tự động sai và điều kiện trước thiếu (không đổi kết quả mong đợi đã duyệt). Kịch bản do tác tử test-script sinh ở Pha 3; sửa kết quả mong đợi sau khi duyệt bị CHK-S6-08 gắn cờ (BR-S6-05) nên chỉ sửa bộ chọn, chờ, dữ liệu; TC có kết quả mong đợi sai thật thì ghi CR trên bộ TC
+layer: other
+milestone: M4.2. SIT đầy đủ, UAT và ký cổng 6
+cmp: CMP-26
+frCodes:
+- FR-S6-07
+- FR-S6-19
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-152
+steps:
+- order: 1
+  action: 'Sửa kịch bản trong `docs/TEST/scripts` của dự án mẫu theo nhóm lỗi (bộ chọn theo vai trò ARIA, chờ trạng thái `data-state`, đăng nhập bằng `secretRef`), commit theo nhóm có dòng `Refs: TC-...`'
+  files:
+  - packages/stages/s6/skills/test-script/SKILL.md
+  - packages/stages/s6/src/script-scan.ts
+  - packages/stages/s6/src/script-scan.test.ts
+  brCodes:
+  - BR-S6-05
+  verify: 'Chạy lại các TC đã sửa: kết quả khớp phân loại; CHK-S6-08 không có cờ mới'
+doneCriteria: Mọi TC phân loại 'kịch bản sai' hoặc 'điều kiện trước thiếu' chạy lại cho kết quả đúng với hành vi thật của sản phẩm; không có lần sửa kết quả mong đợi nào ngoài CR; skill test-script được bổ sung các lỗi hay gặp để lần sinh sau ít sai hơn. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

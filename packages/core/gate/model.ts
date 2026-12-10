@@ -55,6 +55,8 @@ export interface Submission {
   readonly result: 'pass' | 'fail';
   readonly checks: readonly CheckResult[];
   readonly crCodes?: readonly string[];
+  /** Bản ghi trả lại của lần nộp (giá trị tính khi đọc qua API, không ghi vào tệp lần nộp). */
+  readonly returned?: ReturnRecord;
 }
 
 /** Điểm gắn cờ (`Flag`). `resolution`, `resolvedBy` lấy từ tệp cách xử lý khi đọc. */
@@ -132,6 +134,14 @@ export interface StageWorkspace {
   readonly activeRun?: unknown;
 }
 
+/**
+ * Thuộc tính tính khi đọc qua API, không lưu trong tệp hồ sơ nên lược đồ lưu trữ không có (`returned` của
+ * lần nộp lấy từ bản ghi trả lại).
+ */
+export const COMPUTED_FIELDS: Readonly<Record<string, readonly string[]>> = {
+  Submission: ['returned'],
+};
+
 /** Tên thuộc tính của từng thực thể, để test so với lược đồ trong openapi.yaml. */
 export const GATE_FIELDS = {
   Submission: [
@@ -144,6 +154,7 @@ export const GATE_FIELDS = {
     'result',
     'checks',
     'crCodes',
+    'returned',
   ],
   SubmittedDoc: ['docId', 'version', 'previousVersion'],
   CheckResult: ['check', 'kind', 'outcome', 'value', 'violations'],

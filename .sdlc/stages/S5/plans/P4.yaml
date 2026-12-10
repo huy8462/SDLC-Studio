@@ -1,0 +1,69 @@
+# WorkPlan theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py từ tools/plan/spec; không sửa tay.
+batch: P4
+frCodes:
+- FR-PRJ-10
+- FR-S7-01
+- FR-S7-02
+- FR-S7-03
+- FR-S7-04
+- FR-S7-05
+- FR-S7-06
+- FR-S7-07
+- FR-S7-08
+- FR-S7-09
+- FR-S7-10
+- FR-S7-11
+- FR-S7-12
+- FR-S7-13
+- FR-S7-14
+- FR-S7-15
+- FR-S7-16
+- FR-S7-17
+- FR-S7-18
+- FR-S7-19
+- FR-S7-20
+- FR-S7-21
+- FR-S8-01
+- FR-S8-02
+- FR-S8-03
+- FR-S8-04
+- FR-S8-05
+- FR-S8-06
+- FR-S8-07
+- FR-S8-08
+- FR-S8-09
+- FR-S8-10
+- FR-S8-11
+- FR-S8-12
+- FR-S8-13
+- FR-S8-14
+- FR-S8-15
+- FR-S8-16
+- FR-S8-17
+defCodes: []
+version: 1
+status: approved
+approach: 'Đợt ưu tiên ký cổng 6 của dự án mẫu SDLC-STUDIO trước mọi chức năng mới, vì giai đoạn 7 và 8 của dự án mẫu chỉ mở khi cổng 6 Đã ký (BR-COR-25) và buổi test Windows cuối Pha 3 dừng ở cổng 6 với hai CHK Chặn: CHK-S6-03 (355 TC Bắt buộc chưa có kết quả trên bản build, vì mọi kịch bản tự động lỗi đăng nhập, L14 đã sửa sau buổi test) và CHK-S6-07 (56 UC chưa có kết quả UAT). Mốc M4.1 làm phần chuẩn bị: đưa bộ 650 TC, kịch bản UAT và hồ sơ ký cổng 1 đến 5 của bản sao dự án vào nhánh; khai báo môi trường trên sản phẩm (`listEnvironments`, `saveEnvironments`, SCR-65 phần môi trường) thay cho tệp viết tay; điểm cuối tải lên, tải về tệp bằng chứng; bộ dựng dữ liệu mẫu DA-MAU cho môi trường SIT; các lỗi nhỏ của Pha 3 (L6, L8, L17, CHK-S5-12, NFR-09 của SCR-53) và test chụp SCR hay treo trên CI. Mốc M4.2 chạy đợt SIT đầy đủ trên bản build cố định, phân loại từng TC Không đạt (kịch bản sai thì sửa kịch bản, không đổi kết quả mong đợi đã duyệt; lỗi sản phẩm thì tạo DEF và sửa), chạy các TC
+  thủ công Bắt buộc kèm bằng chứng, chủ sản phẩm làm UAT trên máy Windows, lập biên bản nghiệm thu và ký cổng 6. Phạm vi UAT theo phương án B chủ sản phẩm chọn khi duyệt kế hoạch (02/12/2026): giữ SIT đầy đủ và thu gọn UAT còn 13 UC xương sống (56 bước), 43 UC còn lại để đợt UAT của REL kế tiếp, ghi ở kế hoạch kiểm thử, biên bản nghiệm thu và CR gộp của đợt. Sau cổng 6 là giai đoạn 7 (CMP-27: môi trường, mô tả hạ tầng, CI/CD, hiệu năng qua API-11, văn bản cho phép và quét chủ động qua API-12, nhập báo cáo pentest qua API-13, checklist, rollback, gói bằng chứng, REL) và giai đoạn 8 (CMP-28: tài liệu vận hành, cảnh báo, chạy thử runbook, hướng dẫn sử dụng, chụp ảnh từ bản build qua API-07, release notes, mục cần cập nhật), cùng mức rủi ro của dự án (FR-PRJ-10, Open item 22). Giai đoạn 8 làm song song giai đoạn 7 và cổng 8 ký trước cổng 7 (Open item 50, BR-COR-25). Mốc cuối đưa dự án mẫu qua giai đoạn 7, 8 trên sản phẩm: đo NFR hiệu năng bằng k6, quét chủ động bản cài SIT cục bộ theo văn bản
+  cho phép chủ sản phẩm tự lập, diễn tập rollback, lập REL-0.1.0, release notes, tài liệu vận hành, hướng dẫn sử dụng có ảnh; ký cổng 8 rồi cổng 7 và ghi kết quả triển khai do chủ sản phẩm nhập (hệ thống không tự triển khai). Ít nhất một TSK hoặc một bản sửa DEF của đợt được giao qua chính sản phẩm (tác tử code) trong buổi test Windows cuối đợt.'
+buildOrder:
+- integration
+- database
+- backend
+- api
+- frontend
+- other
+milestones:
+- M4.1. Tồn đọng Pha 3 và chuẩn bị cổng 6
+- M4.2. SIT đầy đủ, UAT và ký cổng 6
+- 'M4.3. Giai đoạn 7: hạ tầng, CI/CD, hiệu năng; mức rủi ro'
+- 'M4.4. Giai đoạn 7: bảo mật, go-live, bản phát hành, cổng 7'
+- 'M4.5. Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng'
+- M4.6. Đóng Pha 4
+risks: '(1) Số TC Không đạt của đợt SIT lần đầu chưa biết (Pha 3 chỉ đạt 1,2 % vì lỗi đăng nhập); TSK sửa kịch bản và sửa lỗi có khung thời gian, phần vượt thì DEF mức Trung bình, Thấp chuyển Hoãn có lý do do chủ sản phẩm quyết (BR-S6-06), DEF mức Nghiêm trọng, Cao phải đóng. (2) UAT cần chủ sản phẩm thao tác trên máy Windows (khoảng 3 đến 4 giờ với phương án B); Tiểu muội dựng sẵn dữ liệu và danh sách bước, làm tiếp giai đoạn 7, 8 trong lúc chờ nên đợt không dừng. (3) Máy đám mây không tải được k6 và OWASP ZAP (GitHub Releases bị chặn, đã thử 02/12/2026): test dùng công cụ giả theo hợp đồng của `tools.yaml`; đo và quét thật chạy trên máy Windows ở buổi test cuối đợt (k6 qua winget, ZAP cần Java). Không cài được thì CHK-S7-01, 02 hoặc 03 không đạt và ghi vào CR gộp. (4) Quét chủ động là thao tác có thể gây hại: chỉ quét bản cài SIT cục bộ trên máy chủ sản phẩm (127.0.0.1) theo văn bản cho phép chủ sản phẩm tự lập; mọi đường gọi `runActiveScan` đi qua 5 kiểm tra của `requestScan`, có unit
+  test quét cây phụ thuộc. (5) Phép thử khóa API (TSK-117) vẫn chờ chủ sản phẩm đặt `ANTHROPIC_API_KEY`; không chặn đóng đợt. Giả định: Pha 3 đã đóng (PR số 7, 8 gộp ngày 02/12/2026); số điểm ước lượng theo cách của P0 đến P3 (1 điểm là nửa ngày); mức effort đề xuất cho từng TSK theo quy tắc của chủ sản phẩm (Opus 5.5, medium hoặc high).'
+baselineCommit: ac20593
+deferred: []
+revisions: []
+approvedBy: Huy
+approvedAt: '2026-12-02T08:58:21Z'

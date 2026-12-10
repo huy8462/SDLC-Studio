@@ -28,6 +28,12 @@
     },
     {
       "path": "../stages/s6"
+    },
+    {
+      "path": "../stages/s7"
+    },
+    {
+      "path": "../stages/s8"
     }
   ]
 }

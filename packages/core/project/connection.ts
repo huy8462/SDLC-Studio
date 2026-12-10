@@ -3,8 +3,8 @@
  * ghép kiểm quyền của CMP-05 với bộ nối CMP-07. Máy chủ web gọi các hàm này, không tự kiểm quyền.
  *
  * Kết nối thuộc bản cài đặt, không thuộc dự án nào, nên người thực hiện là người dùng cục bộ với
- * tư cách chủ bản cài đặt (`installActor`): ở Pha 0 đến Pha 2 bản cài đặt chỉ có một người dùng
- * cục bộ, giữ cả bốn quyền (mục 4.3 của DDD tổng quan).
+ * quyền cấp bản cài đặt (`installActorOf` của context.ts; DEF-P4-011): hợp các quyền người đó giữ
+ * ở các dự án; chỉ Quản trị dự án được đổi kết nối (SRS-00 mục 4.9).
  */
 import {
   saveConnection,

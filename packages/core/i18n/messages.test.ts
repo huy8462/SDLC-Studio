@@ -35,6 +35,9 @@ describe('bảng thông báo của mã lỗi', () => {
   const srs03 = srsMessages('SRS-03-danh-gia-ky-thuat-tsd-ddd.vi.md');
   const srs04 = srsMessages('SRS-04-thiet-ke-ui-ux-va-prototype.vi.md');
   const srs05 = srsMessages('SRS-05-lap-trinh.vi.md');
+  const srs06 = srsMessages('SRS-06-kiem-thu-sit-uat.vi.md');
+  const srs07 = srsMessages('SRS-07-ha-tang-performance-pentest-go-live.vi.md');
+  const srs08 = srsMessages('SRS-08-tai-lieu-van-hanh-va-huong-dan-su-dung.vi.md');
   const vi = loadMessages('vi');
   const en = loadMessages('en');
 
@@ -59,7 +62,7 @@ describe('bảng thông báo của mã lỗi', () => {
     for (const code of phase0) expect(vi, code).toHaveProperty([code]);
   });
 
-  it('thông báo tiếng Việt của mã ERR trùng SRS-00 đến SRS-05 sau khi bỏ đuôi ", kèm …"', () => {
+  it('thông báo tiếng Việt của mã ERR trùng SRS-00 đến SRS-08 sau khi bỏ đuôi ", kèm …"', () => {
     for (const [code, msg] of Object.entries(vi)) {
       if (!code.startsWith('ERR-')) continue;
       const expected = (
@@ -68,9 +71,31 @@ describe('bảng thông báo của mã lỗi', () => {
         srs02.get(code) ??
         srs03.get(code) ??
         srs04.get(code) ??
-        srs05.get(code)
+        srs05.get(code) ??
+        srs06.get(code) ??
+        srs07.get(code) ??
+        srs08.get(code)
       )?.replace(/, kèm .*$/, '');
       expect(msg, code).toBe(expected);
+    }
+  });
+
+  it('DEF-P4-001: đủ mọi mã ERR-S5-xx của SRS-05 và ERR-S6-xx của SRS-06', () => {
+    const codes = [...srs05.keys(), ...srs06.keys()].filter((c) => /^ERR-S[56]-\d{2}$/.test(c));
+    expect(codes.length).toBe(17);
+    for (const code of codes) {
+      expect(vi, code).toHaveProperty([code]);
+      expect(en, code).toHaveProperty([code]);
+    }
+    expect(formatMessage('ERR-S6-07')).toBe('Không kết nối được môi trường kiểm thử');
+  });
+
+  it('đủ 8 mã ERR-S8-xx của SRS-08 ở hai ngôn ngữ (TSK-169)', () => {
+    const codes = [...srs08.keys()].filter((c) => /^ERR-S8-\d{2}$/.test(c));
+    expect(codes.length).toBe(8);
+    for (const code of codes) {
+      expect(vi, code).toHaveProperty([code]);
+      expect(en, code).toHaveProperty([code]);
     }
   });
 

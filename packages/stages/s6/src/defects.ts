@@ -17,10 +17,11 @@
  *
  * Bước UAT được ghi `<mã UC>#<số bước>`, ví dụ `UC-16.1#3`.
  */
+import { evidenceListOf } from './evidence.js';
 import { formatCounters, readCounters } from '@sdlc-studio/core/docstore';
 import { readCrs } from '@sdlc-studio/core/change';
-import { commit, headCommit, type CommitFile } from '@sdlc-studio/core/git';
-import { err, ok, timestamp, type Result } from '@sdlc-studio/core/kernel';
+import { commit, headCommit, readFileAt, type CommitFile, type Repo } from '@sdlc-studio/core/git';
+import { err, ok, parseYamlValue, timestamp, type Result } from '@sdlc-studio/core/kernel';
 import {
   authorize,
   projectCache,
@@ -36,8 +37,10 @@ import {
   BUILD_PATTERN,
   DECISION_REASON,
   DEF_CODE,
+  DEFECT_REPRO,
   DEFECT_SOURCES,
   DEFECT_STATUSES,
+  DEFECT_TITLE,
   SEVERITIES,
   type Defect,
   type DefectSource,
@@ -51,6 +54,7 @@ import { tcOutcome } from './outcome.js';
 import type { TcPriority, TestCase } from './rules.js';
 import { testCasesAt, testLeadSignRoles } from './routes.js';
 import { executionOpen, startTestRun, type SitDeps } from './sit.js';
+import { businessSignRoles } from './uat.js';
 
 type Ctx = Pick<ProjectContext, 'paths' | 'clock' | 'commitOptions'>;
 
@@ -145,18 +149,23 @@ export function leakedDefects(
 
 /**
  * Điều kiện đóng DEF (BR-S6-07, ERR-S6-04): TC phát hiện lỗi Đạt trên `fixBuild`; DEF không có TC
- * (từ UAT) cần bước UAT đó Đạt trên `fixBuild`. Hàm thuần.
+ * (từ UAT) cần bước UAT đó Đạt trên `fixBuild`; DEF từ NFR hiệu năng không đạt (`source =
+ * performance`, không có TC, TSK-161) cần kết quả đo gần nhất của NFR trên `fixBuild` đạt
+ * (`perfPassed`). Hàm thuần.
  */
 export function closeProblem(
-  def: Pick<Defect, 'code' | 'tc' | 'uatStep'>,
+  def: Pick<Defect, 'code' | 'tc' | 'uatStep'> & Partial<Pick<Defect, 'source'>>,
   fixBuild: string | undefined,
   runs: readonly TestRun[],
   uat: readonly UatResult[],
+  perfPassed = false,
 ): Result<void> {
   const fail = err('ERR-S6-04', { def: def.code, build: fixBuild ?? '' });
   if (fixBuild === undefined) return fail;
   if (def.tc !== undefined)
     return tcOutcome(runs, def.tc, fixBuild) === 'pass' ? ok(undefined) : fail;
+  if (def.source === 'performance' && def.uatStep === undefined)
+    return perfPassed ? ok(undefined) : fail;
   const at = def.uatStep === undefined ? undefined : parseUatStep(def.uatStep);
   if (at === undefined) return fail;
   const result = uat.find((u) => u.uc === at.uc && u.build === fixBuild);
@@ -178,6 +187,7 @@ export function decisionReasonOf(raw: unknown): Result<string> {
 }
 
 export interface CreateDefectInput {
+  readonly title?: unknown;
   readonly tc?: unknown;
   readonly uatStep?: unknown;
   readonly requirement?: unknown;
@@ -216,12 +226,22 @@ export async function createDefect(
   input: CreateDefectInput,
   trace: TraceOptions = {},
 ): Promise<Result<Defect>> {
-  const allowed = authorize(actor, 'document.edit');
+  // DEF-P4-014 (FR-S6-14): DEF nguồn UAT ghi được bởi người giữ vai trò ký Người dùng nghiệp vụ của
+  // cổng 6 (người ghi kết quả UAT ở SCR-63), ngoài người soạn.
+  const editor = authorize(actor, 'document.edit');
+  const allowed =
+    editor.ok || input.source !== 'uat'
+      ? editor
+      : authorize(actor, 'gate.approve', { signRoles: businessSignRoles(opened.project.value) });
   if (!allowed.ok) return allowed;
   const build = optionalText(input.build);
   if (build === undefined || !BUILD.test(build)) return err('SYS-02', { field: 'build' });
+  // DEF-P4-016: tiêu đề 5 đến 150 ký tự, bước tái hiện 10 đến 5.000 ký tự (SRS-06 mục 7.2).
+  const title = typeof input.title === 'string' ? input.title.trim() : '';
+  if (title.length < DEFECT_TITLE.min || title.length > DEFECT_TITLE.max)
+    return err('SYS-02', { field: 'title' });
   const reproSteps = typeof input.reproSteps === 'string' ? input.reproSteps.trim() : '';
-  if (reproSteps.length < 1 || reproSteps.length > 10_000)
+  if (reproSteps.length < DEFECT_REPRO.min || reproSteps.length > DEFECT_REPRO.max)
     return err('SYS-02', { field: 'reproSteps' });
   const source = input.source;
   if (!DEFECT_SOURCES.includes(source as DefectSource)) return err('SYS-02', { field: 'source' });
@@ -236,10 +256,9 @@ export async function createDefect(
     return err('SYS-02', { field: 'uatStep' });
   const requirement = optionalText(input.requirement);
   const crCode = optionalText(input.crCode);
-  const evidence = input.evidence;
   if (
-    evidence !== undefined &&
-    (!Array.isArray(evidence) || evidence.some((e) => typeof e !== 'string'))
+    input.evidence !== undefined &&
+    (!Array.isArray(input.evidence) || input.evidence.some((e) => typeof e !== 'string'))
   )
     return err('SYS-02', { field: 'evidence' });
 
@@ -252,6 +271,10 @@ export async function createDefect(
     if (!tcs.ok) return tcs;
     if (tc !== undefined && !tcs.value.some((t) => t.code === tc))
       return err('SYS-02', { field: 'tc', value: tc });
+    // Bằng chứng là tệp đã có dưới thư mục bằng chứng (TSK-146).
+    const ev = await evidenceListOf(opened.repo, head.value, input.evidence);
+    if (!ev.ok) return ev;
+    const evidence = ev.value;
     // BR-S6-02, ERR-S6-05: mã yêu cầu đang có, hoặc "ngoài yêu cầu" kèm CR đang có.
     if (outOfScope) {
       const crs = await readCrs(opened.repo, head.value);
@@ -277,6 +300,7 @@ export async function createDefect(
     const at = timestamp(ctx.clock);
     const defect: Defect = {
       code,
+      title,
       ...(tc === undefined ? {} : { tc }),
       ...(uatStep === undefined ? {} : { uatStep }),
       ...(!outOfScope && requirement !== undefined ? { requirement } : {}),
@@ -285,9 +309,7 @@ export async function createDefect(
       build,
       severity,
       reproSteps,
-      ...(evidence === undefined || evidence.length === 0
-        ? {}
-        : { evidence: evidence as string[] }),
+      ...(evidence === undefined || evidence.length === 0 ? {} : { evidence }),
       status: 'new',
       source: source as DefectSource,
       history: [{ at, by: actor.userId, from: '', to: 'new' }],
@@ -354,13 +376,43 @@ export interface ChangeStatusInput {
 
 const DEF_PATTERN = new RegExp(DEF_CODE);
 
+/** Hồ sơ kết quả đo của một bản build ở giai đoạn 7 (`.sdlc/stages/S7/perf/<bản build>.yaml`). */
+export const perfResultsPath = (build: string): string => `.sdlc/stages/S7/perf/${build}.yaml`;
+
+/**
+ * Kết quả đo gần nhất của `nfr` trên `build` có đạt không (đọc tệp hồ sơ của giai đoạn 7 tại `commit`,
+ * không nhập gói giai đoạn 7). Tệp chưa có hoặc sai dạng: không đạt.
+ */
+export async function perfPassedAt(
+  repo: Repo,
+  commitRef: string,
+  build: string,
+  nfr: string | undefined,
+): Promise<boolean> {
+  if (nfr === undefined || !BUILD.test(build)) return false;
+  const file = await readFileAt(repo, commitRef, perfResultsPath(build));
+  if (!file.ok) return false;
+  const parsed = parseYamlValue(file.value.content, perfResultsPath(build));
+  const results = parsed.ok ? (parsed.value as { results?: unknown } | null)?.results : undefined;
+  if (!Array.isArray(results)) return false;
+  const mine = (results as { nfr?: unknown; at?: unknown; passed?: unknown }[])
+    .filter((r) => r.nfr === nfr && typeof r.at === 'string')
+    .sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  return mine.at(-1)?.passed === true;
+}
+
 /** Một lần chuyển, đã kiểm. Hàm thuần trên DEF và dữ liệu thực thi. */
 export function nextDefect(
   def: Defect,
   input: ChangeStatusInput,
   actor: Pick<Actor, 'userId'>,
   at: string,
-  exec: { readonly runs: readonly TestRun[]; readonly uat: readonly UatResult[] },
+  exec: {
+    readonly runs: readonly TestRun[];
+    readonly uat: readonly UatResult[];
+    /** Với DEF nguồn hiệu năng: kết quả đo của NFR trên bản build sửa đạt (TSK-161). */
+    readonly perfPassed?: boolean;
+  },
 ): Result<Defect> {
   const to = input.to as DefectStatus;
   if (!DEFECT_STATUSES.includes(to) || !DEFECT_TRANSITIONS[def.status].includes(to))
@@ -382,7 +434,7 @@ export function nextDefect(
   }
   if (to === 'closed') {
     const fix = optionalText(input.fixBuild) ?? def.fixBuild;
-    const closing = closeProblem(def, fix, exec.runs, exec.uat);
+    const closing = closeProblem(def, fix, exec.runs, exec.uat, exec.perfPassed);
     if (!closing.ok) return closing;
     next = { ...next, ...(fix === undefined ? {} : { fixBuild: fix }) };
   }
@@ -458,7 +510,15 @@ export async function changeDefectStatus(
   if (!exec.ok) return exec;
   const def = exec.value.data.defects.find((d) => d.code === code);
   if (def === undefined) return err('SYS-03', { def: code });
-  const next = nextDefect(def, input, actor, timestamp(ctx.clock), exec.value.data);
+  const fix = optionalText(input.fixBuild) ?? def.fixBuild;
+  const perfPassed =
+    input.to === 'closed' && def.source === 'performance' && fix !== undefined
+      ? await perfPassedAt(opened.repo, head.value, fix, def.requirement)
+      : false;
+  const next = nextDefect(def, input, actor, timestamp(ctx.clock), {
+    ...exec.value.data,
+    perfPassed,
+  });
   if (!next.ok) return next;
   const written = await writeDefect(
     ctx,

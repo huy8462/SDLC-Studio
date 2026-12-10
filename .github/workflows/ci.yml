@@ -40,6 +40,8 @@ jobs:
       - name: Cài Chromium cho test vẽ sơ đồ (CMP-19, `sdlc diagram`)
         run: npx playwright install --with-deps chromium
       - run: npm test
+      - name: Kiểm dữ liệu kế hoạch của repo (bảng phủ P0..P4, CR số 16)
+        run: npm run check:plan
       - name: Kiểm giấy phép thư viện (ADR-022) và danh mục THIRD-PARTY.md
         run: npm run licenses -- --check
       - name: Lệnh sdlc chạy được
@@ -61,7 +63,8 @@ jobs:
           - os: windows-latest
             browsers: chromium,firefox,msedge
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    # Windows chạy ba trình duyệt mất tới khoảng 30 phút (Pha 3); quá 45 phút là treo (TSK-149).
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
         with:

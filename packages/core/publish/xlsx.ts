@@ -79,16 +79,15 @@ export function specTables(source: string): Sheet[] {
   return out.map((t) => ({ name: t.kind, header: t.header, rows: t.rows }));
 }
 
-/** Ma trận truy vết thành một trang tính: cột đầu là mã, các cột sau là từng tầng. */
+/**
+ * Ma trận truy vết thành một trang tính: cột đầu là mã, các cột sau là từng tầng; cùng các cột và
+ * nhãn cột như SCR-13 đang hiển thị (FR-TRC-08: tầng gộp ghi "FR, NFR", không thêm cột tài liệu; DEF-P4-064).
+ */
 export function matrixSheet(m: TraceMatrix, name = 'Ma trận'): Sheet {
   return {
     name,
-    header: [
-      m.layers[0]?.join('+') ?? '',
-      'Tài liệu',
-      ...m.layers.slice(1).map((l) => l.join('+')),
-    ],
-    rows: m.rows.map((r) => [r.code, r.docId, ...r.cells.map((c) => c.join(', '))]),
+    header: m.layers.map((l) => l.join(', ')),
+    rows: m.rows.map((r) => [r.code, ...r.cells.map((c) => c.join(', '))]),
   };
 }
 

@@ -126,7 +126,7 @@ Nơi lưu: `.sdlc/stages/S5/tasks/TSK-<nnn>.yaml`. Thành phần quản lý: CMP
 | `code` | string | M | `^TSK-[0-9]{3,}$`; không cấp lại | Mã |
 | `batch` | string | M |  | Đợt |
 | `description` | text | M |  | Mô tả |
-| `layer` | enum[database, backend, api, frontend, integration, other] | M |  | Lớp (BR-S5-25) |
+| `layer` | enum[database, backend, api, frontend, integration, other] | O | Bắt buộc khi ghi qua API; TSK sửa tay thiếu lớp vẫn đọc được, duyệt kế hoạch báo ERR-S5-08 (BR-S5-25) | Lớp (BR-S5-25) |
 | `milestone` | string | O | Có trong WorkPlan.milestones | Mốc |
 | `cmp` | code | M | CMP tồn tại | Thành phần |
 | `frCodes` | list:code | O | Ít nhất 1 FR hoặc 1 DEF | FR liên quan |
@@ -187,6 +187,7 @@ Nơi lưu: `.sdlc/stages/S5/checks/TSK-<nnn>/<số>.yaml`. Thành phần quản 
 | `tool` | string | M |  | Công cụ |
 | `outcome` | enum[pass, fail, not_run] | M |  | Kết quả |
 | `findings` | list:ToolFinding | M |  | Phát hiện |
+| `coveragePercent` | decimal | O | 0..100, một chữ số thập phân; khi ToolConfig có coverageReport | Tỷ lệ phủ dòng |
 
 #### Kết quả review của TSK (`TaskReview`)
 
@@ -233,8 +234,9 @@ Nơi lưu: `.sdlc/project/tools.yaml`. Thành phần quản lý: CMP-25. Dùng c
 | `timeoutSeconds` | integer | M | 1..86.400 | Thời gian chờ |
 | `resultMode` | enum[exit_code, sarif, junit, json_map] | M |  | Cách đọc kết quả |
 | `reportPath` | path | O | Bắt buộc khi resultMode khác exit_code và lệnh không có {report} (báo cáo ở thư mục tạm) | Tệp báo cáo |
-| `highLevel` | enum[note, warning, error] | O | Mặc định error; bắt buộc với sast, secrets, dependencies | Mức được coi là "cao" |
+| `highLevel` | string | O | Tên mức trong thang của công cụ (info, low, medium, high, critical và tên đồng nghĩa) hoặc mức SARIF (note, warning, error); 1 đến 40 ký tự A-Z, a-z, 0-9, _, -; mặc định error; bắt buộc với sast, secrets, dependencies | Mức được coi là "cao" |
 | `jsonPath` | string | O | Với json_map; khóa cách nhau bằng dấu chấm, trống thì gốc là mảng | Vị trí mảng khác biệt |
+| `coverageReport` | path | O | Tương đối so với gốc repo; tệp json-summary của Istanbul (total.lines.pct) | Tệp tóm tắt độ phủ |
 <!-- GEN:ENTITIES:END -->
 
 "Thay đổi mã" của SRS-05 không lưu thành tệp: nó được đọc từ lịch sử git của nhánh chính (commit, tệp đã đổi, mã ghi ở thông điệp và trong tệp test) qua hàm `codeChanges(task)`.
@@ -396,7 +398,7 @@ Dấu cần rà lại được gắn ở hai thời điểm:
 | `DELETE /projects/{projectId}/s5/plans/{planId}/revisions/current` | `cancelPlanRevision` | Hủy bản sửa đổi chưa duyệt | SCR-53 | FR-S5-21 | CMP-25 |  | `WorkPlan` | ERR-S5-10 |
 | `GET /projects/{projectId}/s5/tasks` | `listTasks` | Bảng TSK | SCR-53 | FR-S5-01, FR-S5-15 | CMP-25 | `{planId:string, status:string}` | `Task[]` |  |
 | `PUT /projects/{projectId}/s5/tasks` | `saveTasks` | Sửa, gộp, tách, sắp lại TSK và bước thực hiện, trước khi duyệt hoặc trong bản sửa đổi | SCR-53 | FR-S5-02, FR-S5-19, FR-S5-21 | CMP-25 | `{planId:string!, tasks:list:object!}` | `{tasks:list:Task!, created:list:string!}` | ERR-S5-07, ERR-S5-10 |
-| `GET /projects/{projectId}/s5/tasks/{tsk}` | `getTask` | Chi tiết TSK, bước thực hiện, gói ngữ cảnh, kết quả kiểm tra | SCR-54 | FR-S5-03, FR-S5-11, FR-S5-14, FR-S5-19 | CMP-25 |  | `{task:Task!, context:ContextPack!, checks:list:TaskCheckResult!, review:TaskReview, changes:list:object!}` |  |
+| `GET /projects/{projectId}/s5/tasks/{tsk}` | `getTask` | Chi tiết TSK, bước thực hiện, gói ngữ cảnh, kết quả kiểm tra | SCR-54 | FR-S5-03, FR-S5-11, FR-S5-14, FR-S5-19 | CMP-25 |  | `{task:Task!, context:ContextPack!, checks:list:TaskCheckResult!, review:TaskReview, changes:list:object!, pendingRevision:integer}` |  |
 | `PUT /projects/{projectId}/s5/tasks/{tsk}/context` | `editContextPack` | Thêm, bớt mục của gói ngữ cảnh trước khi giao | SCR-54 | FR-S5-03, FR-S5-14 | CMP-25 | `{add:list:object, remove:list:object}` | `ContextPack` |  |
 | `POST /projects/{projectId}/s5/tasks/{tsk}/assign` | `assignTask` | Giao TSK cho tác tử code qua API-08 | SCR-54 | FR-S5-04, FR-S5-05, FR-S5-07, FR-S5-16, FR-S5-19, FR-S5-22 | CMP-25 |  | `AgentRun` | ERR-S5-01, ERR-S5-02, ERR-S5-09, ERR-AIC-01, ERR-AIC-04, ERR-AIC-06 |
 | `POST /projects/{projectId}/s5/tasks/{tsk}/checks` | `runTaskChecks` | Chạy các kiểm tra của TSK qua API-09 | SCR-54 | FR-S5-08, FR-S5-09, FR-S5-10 | CMP-25 |  | `{results:list:TaskCheckResult!}` | ERR-S5-05, ERR-AIC-06 |

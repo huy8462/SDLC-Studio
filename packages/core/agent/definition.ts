@@ -9,6 +9,14 @@ import type { Project } from '../project/model.js';
 import type { AgentRun, RunUnit } from './model.js';
 
 /** Bối cảnh khi lập đầu vào của một lần chạy. */
+/** Phần ngoài phạm vi đã bị loại khỏi một đơn vị, phần hợp lệ vẫn được commit (DEF-P4-008). */
+export interface UnitWarning {
+  /** Mã ERR (ví dụ ERR-S2-03, ERR-S4-05). */
+  readonly code: string;
+  /** Mục, tệp bị loại. */
+  readonly detail?: string;
+}
+
 export interface DefinitionContext {
   readonly repo: Repo;
   readonly project: Project;
@@ -59,9 +67,16 @@ export interface AgentDefinition {
   ownBranch?(ctx: DefinitionContext): string;
   /**
    * Trước khi kiểm và commit đơn vị `unit`: sửa tệp trong cây phụ `dir` để đi cùng commit của đơn
-   * vị (tác tử dịch ghi `sourceHashes`). Lỗi thì đơn vị bị loại với mã của lỗi.
+   * vị (tác tử dịch ghi `sourceHashes`). Lỗi thì đơn vị bị loại với mã của lỗi. Trả `UnitWarning`
+   * khi đã hoàn nguyên phần ngoài phạm vi trong `dir` và giữ phần hợp lệ (DEF-P4-008): đơn vị được
+   * commit kèm cảnh báo; không còn thay đổi nào thì đơn vị bị loại với mã của cảnh báo.
    */
-  beforeUnit?(dir: string, unit: string, ctx: DefinitionContext): Promise<Result<void>>;
+  beforeUnit?(
+    dir: string,
+    unit: string,
+    ctx: DefinitionContext,
+    // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- Result<void> của hàm cũ vẫn hợp lệ
+  ): Promise<Result<void | UnitWarning>>;
   /**
    * Gọi `beforeUnit` cả khi đơn vị chưa đổi tệp nào (tác tử dịch ghi `sourceHashes` cho mục nó xác
    * nhận đã đúng mà không sửa). Sau `beforeUnit` vẫn không có tệp đổi thì đơn vị bị bỏ qua như cũ.

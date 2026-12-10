@@ -41,7 +41,9 @@ import {
   checkAttachment,
   checkIdea,
   decideOpenItem,
+  decisionChangeText,
   markSource,
+  resolveOpenItemMarkers,
   reviewValid,
   splitBrd,
   type AnswerInput,
@@ -430,6 +432,7 @@ export async function decide(
     if (src && statusOf.value(src.meta) === 'signed') return err('ERR-S1-03', { itemId: no });
   }
   const now = ctx.clock.now();
+  const previous = d.value.data.openItems.find((o) => o.no === no)?.decision;
   const r = decideOpenItem(
     d.value.data.openItems,
     d.value.data.questions,
@@ -459,16 +462,19 @@ export async function decide(
       const text = await readFileAt(opened.repo, d.value.head, f.path);
       if (!text.ok) return text;
       const vi = f.meta.language === 'vi';
+      const lang = vi ? 'vi' : 'en';
+      const chosen = r.value.item.decision ?? '';
+      const bumped = applyBump(text.value.content, f.parsed, f.meta.version, to, {
+        date: changelogDate(now),
+        location: `Open item ${no}`,
+        // DEF-P4-036: đổi quyết định thì ghi cả giá trị cũ.
+        description: decisionChangeText(previous, chosen, lang),
+        reason: vi ? 'Quyết định của chủ sản phẩm' : 'Product owner decision',
+      });
       writes.push({
         path: f.path,
-        content: applyBump(text.value.content, f.parsed, f.meta.version, to, {
-          date: changelogDate(now),
-          location: `Open item ${no}`,
-          description: vi
-            ? `Chọn phương án: ${r.value.item.decision ?? ''}`
-            : `Option chosen: ${r.value.item.decision ?? ''}`,
-          reason: vi ? 'Quyết định của chủ sản phẩm' : 'Product owner decision',
-        }),
+        // DEF-P4-035: đoạn "(chờ xác nhận, Open item n)" được cập nhật theo quyết định.
+        content: resolveOpenItemMarkers(bumped, no, chosen, lang),
         baseBlobHash: f.blobHash,
       });
     }

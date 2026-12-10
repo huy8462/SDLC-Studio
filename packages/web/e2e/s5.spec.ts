@@ -43,6 +43,11 @@ test('UC-15.1, UC-15.2, UC-15.4: kế hoạch, chi tiết TSK, truy vết FR', a
   await expect(plan).toHaveAttribute('data-state', 'default');
   await expect(plan.locator('tr[data-task="TSK-140"]')).toBeVisible();
 
+  // Lần mở chi tiết TSK đầu phân tích gói ngữ cảnh (gần 30 giây trên máy Windows chậm): làm ấm trước.
+  await page.request.get(`${studio.origin}/api/v1/projects/PHA5/s5/tasks/TSK-140`, {
+    headers: { Origin: studio.origin },
+    timeout: 180_000,
+  });
   await page.goto(`${base}/tasks/TSK-140`);
   const task = page.locator('main[data-scr="SCR-54"]');
   await expect(task).toHaveAttribute('data-state', 'default');
@@ -55,7 +60,7 @@ test('UC-15.1, UC-15.2, UC-15.4: kế hoạch, chi tiết TSK, truy vết FR', a
 
   await task.getByRole('link', { name: 'Tạo CR' }).click();
   await expect(page.locator('main[data-scr="SCR-16"]')).toBeVisible();
-  await expect(page).toHaveURL(/\/cr\/new\?code=/);
+  await expect(page).toHaveURL(/\/cr\/new\?codes?=/);
 
   await page.goto(`${base}/trace`);
   const trace = page.locator('main[data-scr="SCR-55"]');

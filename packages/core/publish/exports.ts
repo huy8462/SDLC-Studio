@@ -30,6 +30,13 @@ export interface ExportRequest {
   readonly table?: string;
   readonly format: ExportFormat;
   readonly language: 'vi' | 'en';
+  /** Commit cần xuất (FR-PUB-03, DEF-P4-030); bỏ trống là đầu nhánh. */
+  readonly commit?: string;
+  /** Bộ lọc của ma trận truy vết đang hiển thị trên SCR-13 (FR-TRC-08, DEF-P4-029). */
+  readonly layers?: string;
+  readonly phase?: number;
+  readonly status?: 'all' | 'gaps' | 'full';
+  readonly query?: string;
 }
 
 /** Bản ghi `ExportFile`. */
@@ -95,6 +102,8 @@ export type ExportSource =
         readonly version: string;
         readonly status: DocumentStatus;
       };
+      /** Ảnh PNG theo đường dẫn ghi trong tài liệu (FR-S8-12). */
+      readonly images?: ReadonlyMap<string, Uint8Array>;
     }
   | { readonly kind: 'trace_matrix'; readonly matrix: TraceMatrix; readonly projectCode: string };
 
@@ -159,7 +168,11 @@ export async function createExport(
       written = exportTables(meta, sheets, outDir, request.format === 'xlsx' ? 'xlsx' : 'html');
     } else {
       const { render } = options;
-      const o = { packDir: options.packDir, outDir };
+      const o = {
+        packDir: options.packDir,
+        outDir,
+        ...(source.images ? { images: source.images } : {}),
+      };
       written =
         request.format === 'docx'
           ? await exportDocx(doc, render ? { ...o, render: (d) => render(d, true) } : o)

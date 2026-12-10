@@ -6,13 +6,14 @@
  */
 import { gitText, headCommit, type Repo } from '@sdlc-studio/core/git';
 import { err, ok, type Result } from '@sdlc-studio/core/kernel';
-import type { Actor, OpenedProject } from '@sdlc-studio/core/project';
+import { authorize, type Actor, type OpenedProject } from '@sdlc-studio/core/project';
 
 import { branchHead, latestChecks } from './checks-run.js';
 import { outOfPlanFiles } from './checks.js';
-import { getContextPack, type ContextPack } from './context.js';
+import { getContextPack, type ContextPack, type SnapshotOptions } from './context.js';
 import type { Task, TaskCheckResult } from './model.js';
 import { storedTaskReview, type TaskReview } from './review.js';
+import { draftOnlyTask } from './revision.js';
 import { readS5Data } from './store.js';
 
 /** Một tệp đổi của TSK. `added`, `removed` vắng với tệp nhị phân. */
@@ -30,6 +31,8 @@ export interface TaskView {
   readonly checks: readonly TaskCheckResult[];
   readonly review?: TaskReview;
   readonly changes: readonly TaskChange[];
+  /** Số bản sửa đổi chưa duyệt khi TSK mới chỉ có trong bản sửa đổi đó (DEF-P4-010). */
+  readonly pendingRevision?: number;
 }
 
 /** Đọc `git diff --numstat`. Hàm thuần. */
@@ -67,13 +70,26 @@ export async function getTask(
   opened: OpenedProject,
   actor: Actor,
   code: string,
+  options?: SnapshotOptions,
 ): Promise<Result<TaskView>> {
-  const context = await getContextPack(opened, actor, code);
-  if (!context.ok) return context;
+  const allowed = authorize(actor, 'project.read');
+  if (!allowed.ok) return allowed;
   const head = await headCommit(opened.repo);
   if (!head.ok) return head;
   const data = await readS5Data(opened.repo, head.value);
   if (!data.ok) return data;
+  // DEF-P4-010: TSK mới trong bản sửa đổi chưa duyệt mở được (chưa có gói ngữ cảnh, kiểm tra, thay đổi).
+  const drafted = draftOnlyTask(data.value, code);
+  if (drafted !== undefined)
+    return ok({
+      task: drafted.task,
+      context: { task: code, items: [] },
+      checks: [],
+      changes: [],
+      pendingRevision: drafted.draft.number,
+    });
+  const context = await getContextPack(opened, actor, code, options);
+  if (!context.ok) return context;
   const task = data.value.tasks.get(code);
   if (task === undefined) return err('SYS-03', { tsk: code });
   const review = await storedTaskReview(opened.repo, head.value, code);

@@ -1,0 +1,15 @@
+tc: TC-CHG-011
+steps:
+  # Bước 1-2: tạo CR với mã BRQ-08 (không có liên kết) và xem danh sách tác động
+  - method: POST
+    path: /api/v1/projects/DA-MAU/crs/impact-preview
+    headers: {Accept: application/json, Content-Type: application/json}
+    body: {changedCodes: [BRQ-08]}
+    expect:
+      status: 200
+      body:
+        # Kết quả mong đợi: danh sách chỉ có BRD (tài liệu chứa BRQ-08) và cổng 1
+        - {path: '$.impact[0].gate', equals: 1}
+        - {path: '$.impact[0].stage', equals: 1}
+        - {path: '$.impact[0].docId', contains: BRD}
+        - {path: '$.impact[1]', exists: false}

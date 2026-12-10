@@ -61,7 +61,7 @@ describe('khung trang', () => {
     expect(main?.getAttribute('data-state')).toBe('default');
   });
 
-  it('thanh điều hướng của dự án trỏ tới SCR-04, SCR-09, SCR-25 đến SCR-29, SCR-31 đến SCR-37, SCR-39 đến SCR-46, SCR-47 đến SCR-52, SCR-57 đến SCR-60, SCR-62 đến SCR-64, SCR-13, SCR-14, SCR-22, SCR-17, SCR-18, SCR-05, SCR-19, SCR-20, SCR-21', () => {
+  it('thanh điều hướng của dự án trỏ tới SCR-04, SCR-09, SCR-25 đến SCR-29, SCR-31 đến SCR-37, SCR-39 đến SCR-46, SCR-47 đến SCR-52, SCR-57 đến SCR-60, SCR-62 đến SCR-80, SCR-13, SCR-14, SCR-22, SCR-17, SCR-18, SCR-05, SCR-19, SCR-20, SCR-21', () => {
     renderScreen(<Shell />, { path: '/p/SDLC-STUDIO' });
     const hrefs = [...document.querySelectorAll('nav a')].map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual([
@@ -94,6 +94,8 @@ describe('khung trang', () => {
       '/p/SDLC-STUDIO/stage/4/prototype',
       '/p/SDLC-STUDIO/stage/4/screenshots',
       '/p/SDLC-STUDIO/stage/4/a11y',
+      '/p/SDLC-STUDIO/stage/5/plans',
+      '/p/SDLC-STUDIO/stage/5/trace',
       '/p/SDLC-STUDIO/stage/5/tools',
       '/p/SDLC-STUDIO/stage/6/test-plan',
       '/p/SDLC-STUDIO/stage/6/test-cases',
@@ -102,6 +104,22 @@ describe('khung trang', () => {
       '/p/SDLC-STUDIO/stage/6/defects',
       '/p/SDLC-STUDIO/stage/6/uat',
       '/p/SDLC-STUDIO/stage/6/acceptance',
+      '/p/SDLC-STUDIO/stage/7/environments',
+      '/p/SDLC-STUDIO/stage/7/pipeline',
+      '/p/SDLC-STUDIO/stage/7/performance',
+      '/p/SDLC-STUDIO/stage/7/permits',
+      '/p/SDLC-STUDIO/stage/7/findings',
+      '/p/SDLC-STUDIO/stage/7/checklist',
+      '/p/SDLC-STUDIO/stage/7/rollback',
+      '/p/SDLC-STUDIO/stage/7/evidence',
+      '/p/SDLC-STUDIO/stage/7/releases',
+      '/p/SDLC-STUDIO/stage/8/ops',
+      '/p/SDLC-STUDIO/stage/8/alerts',
+      '/p/SDLC-STUDIO/stage/8/trials',
+      '/p/SDLC-STUDIO/stage/8/user-guide',
+      '/p/SDLC-STUDIO/stage/8/gallery',
+      '/p/SDLC-STUDIO/stage/8/release-notes',
+      '/p/SDLC-STUDIO/stage/8/updates',
       '/p/SDLC-STUDIO/trace/matrix',
       '/p/SDLC-STUDIO/trace/codes',
       '/p/SDLC-STUDIO/runs',
@@ -113,5 +131,13 @@ describe('khung trang', () => {
       '/p/SDLC-STUDIO/settings/claude',
       '/p/SDLC-STUDIO/settings/pack',
     ]);
+  });
+
+  it('DEF-P4-046: nhóm giai đoạn 5 có mục SCR-53 và SCR-55 kèm tên song ngữ', () => {
+    renderScreen(<Shell />, { path: '/p/SDLC-STUDIO' });
+    const a = document.querySelector('nav a[href="/p/SDLC-STUDIO/stage/5/trace"]');
+    expect(a?.textContent).toBe(RESOURCES.vi.translation.nav.codeTrace);
+    expect(RESOURCES.en.translation.nav.codeTrace).toBe('FR to source code trace');
+    expect(document.querySelector('nav a[href="/p/SDLC-STUDIO/stage/5/plans"]')).not.toBeNull();
   });
 });

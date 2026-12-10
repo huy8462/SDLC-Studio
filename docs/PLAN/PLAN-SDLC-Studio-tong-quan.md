@@ -77,9 +77,9 @@ Ngoài phạm vi: kế hoạch kiểm thử của giai đoạn 6 và kế hoạc
 
 | Đợt | Pha | Số FR | Số TSK | Số bước | Điểm | Số tuần | Tuần | Mục thiết kế | Tỷ lệ phủ | Mức chi tiết | Tài liệu |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| P0 | Pha 0. Nền móng | 26 | 33 | 95 | 56,5 | 6 | 1 đến 6 | 63 | 100,0 % | TSK có bước thực hiện, trình ký | [PLAN-P0](PLAN-P0.md) |
+| P0 | Pha 0. Nền móng | 26 | 33 | 95 | 56,5 | 6 | 1 đến 6 | 64 | 100,0 % | TSK có bước thực hiện, trình ký | [PLAN-P0](PLAN-P0.md) |
 | P1 | Pha 1. Yêu cầu | 81 | 56 | 75 | 121 | 12 | 7 đến 18 | 133 | 100,0 % | TSK có bước thực hiện, trình ký | [PLAN-P1](PLAN-P1.md) |
-| P2 | Pha 2. Thiết kế | 35 | 22 | 34 | 59,5 | 7 | 19 đến 25 | 64 | 100,0 % | TSK có bước thực hiện, trình ký | [PLAN-P2](PLAN-P2.md) |
+| P2 | Pha 2. Thiết kế | 35 | 22 | 34 | 59,5 | 7 | 19 đến 25 | 66 | 100,0 % | TSK có bước thực hiện, trình ký | [PLAN-P2](PLAN-P2.md) |
 
 Tổng cộng 111 TSK cho 142 FR của Pha 0 đến Pha 2, dự kiến 25 tuần.
 
@@ -109,17 +109,17 @@ Tuần đánh số từ tuần đầu tiên sau khi kế hoạch được ký. C
 
 ### 3.3. Pha 3 và Pha 4
 
-Pha 3 có 38 FR, 31 điểm cuối, 10 màn hình; Pha 4 có 39 FR, 34 điểm cuối, 16 màn hình. Bảng dưới là gói việc theo thành phần; số liệu đếm từ bảng gán yêu cầu của TSD và `openapi.yaml`.
+Pha 3 có 38 FR, 33 điểm cuối, 10 màn hình; Pha 4 có 39 FR, 39 điểm cuối, 16 màn hình. Bảng dưới là gói việc theo thành phần; số liệu đếm từ bảng gán yêu cầu của TSD và `openapi.yaml`.
 
 | Pha | Thành phần | Số FR | FR | Điểm cuối | Màn hình | Thực thể mới | Tích hợp |
 |---|---|---|---|---|---|---|---|
 | 3 | CMP-11 Báo cáo | 2 | FR-AIC-08, FR-AIC-09 | 1 | SCR-17 | 0 | Không |
 | 3 | CMP-18 Bộ chạy công cụ ngoài | 0 |  | 0 | Không | 0 | API-09 |
 | 3 | CMP-25 Gói giai đoạn 5 | 23 | FR-S5-01 đến 23 | 19 | SCR-53 đến 56 | 12 | API-08 |
-| 3 | CMP-26 Gói giai đoạn 6 | 13 | FR-S6-07 đến 17, FR-S6-20, FR-S6-21 | 11 | SCR-60 đến 64 | 6 | API-10 |
+| 3 | CMP-26 Gói giai đoạn 6 | 13 | FR-S6-07 đến 17, FR-S6-20, FR-S6-21 | 13 | SCR-60 đến 64 | 6 | API-10 |
 | 4 | CMP-05 Dự án và phân quyền | 1 | FR-PRJ-10 | 0 | Không | 0 | Không |
-| 4 | CMP-27 Gói giai đoạn 7 | 21 | FR-S7-01 đến 21 | 21 | SCR-65 đến 73 | 10 | API-11, API-12, API-13 |
-| 4 | CMP-28 Gói giai đoạn 8 | 17 | FR-S8-01 đến 17 | 13 | SCR-74 đến 80 | 6 | Không |
+| 4 | CMP-27 Gói giai đoạn 7 | 21 | FR-S7-01 đến 21 | 23 | SCR-65 đến 73 | 12 | API-11, API-12, API-13 |
+| 4 | CMP-28 Gói giai đoạn 8 | 17 | FR-S8-01 đến 17 | 16 | SCR-74 đến 80 | 10 | Không |
 
 Thứ tự dự kiến trong Pha 3: bộ chạy công cụ ngoài (CMP-18) và cấu hình công cụ; kế hoạch triển khai và TSK (nạp lại ba tệp kế hoạch của tài liệu này để thử); gói ngữ cảnh và giao TSK cho tác tử code; kiểm tra của TSK và nhận; đợt SIT, sổ lỗi, UAT, biên bản nghiệm thu; báo cáo thời gian và chi phí. Trong Pha 4: giai đoạn 8 làm song song giai đoạn 7 và cổng 8 ký trước cổng 7 (Open item 50). Ước lượng sơ bộ mỗi pha 7 tuần; con số này là phỏng đoán theo số FR, sẽ được thay bằng kế hoạch lập trên sản phẩm.
 
@@ -213,10 +213,10 @@ Mỗi TSK ghi FR mà nó phục vụ và mục thiết kế mà nó hiện thự
 | Loại mục | Tổng trong thiết kế | Pha 0 | Pha 1 | Pha 2 | Pha 3 | Pha 4 |
 |---|---|---|---|---|---|---|
 | FR | 219 | 26 | 81 | 35 | 38 | 39 |
-| Điểm cuối | 177 | 24 | 62 | 26 | 31 | 34 |
+| Điểm cuối | 187 | 25 | 62 | 28 | 33 | 39 |
 | Màn hình (SCR) | 77 | 8 | 26 | 17 | 10 | 16 |
 | Tích hợp (API-nn) | 13 | 4 | 2 | 1 | 3 | 3 |
-| Thực thể (theo đợt có TSK khai báo lần đầu) | 111 | 26 | 32 | 15 | 38 (Pha 3 và 4) | |
+| Thực thể (theo đợt có TSK khai báo lần đầu) | 117 | 26 | 32 | 15 | 44 (Pha 3 và 4) | |
 
 Pha của một FR lấy từ bảng gán yêu cầu của TSD. Pha của một điểm cuối là pha nhỏ nhất của các FR ghi ở điểm cuối đó; riêng `startRun` tính vào Pha 1 vì việc chạy tác tử (FR-AIC-05) thuộc Pha 1. Pha của một SCR lấy từ cột Pha ở SRS-00, hoặc pha nhỏ nhất của các FR của SCR ở SRS-01 đến SRS-08. Thực thể của một đợt là các thực thể mà điểm cuối của đợt tham chiếu ở đầu vào, đầu ra, đi theo tham chiếu một mức (BR-S5-26).
 

@@ -1,0 +1,19 @@
+runId: R20261202-040510-fgi5
+stage: 6
+agentType: translate
+model: claude-opus-5-5
+connectionMode: subscription
+startedBy: huy
+startedAt: 2026-12-02T04:05:14Z
+outcome: completed
+target: TEST-TC-TRC@en
+units:
+- name: bang-ghi-nhan-thay-doi
+  status: committed
+  commit: 4f24d1c27f14cd3b86f920bf7b456d9ad923bf0e
+  files:
+  - docs/TEST/test-case-trc.en.md
+endedAt: 2026-12-02T04:06:27Z
+inputTokens: 46784
+outputTokens: 5390
+costNote: subscription

@@ -1,0 +1,50 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-146
+batch: P4
+description: 'Tải lên, tải về tệp bằng chứng cho kết quả TC thủ công, bước UAT và DEF (SCR-61 đến SCR-63). CR số 15 điểm 94, 102: Pha 3 chỉ hiện đường dẫn tệp bằng chứng. Hai điểm cuối mới (`uploadEvidence`, `downloadEvidence`) thêm vào `docs/DDD/_data/endpoints.yaml`, DDD-06 và openapi.yaml qua CR gộp của đợt'
+layer: backend
+milestone: M4.1. Tồn đọng Pha 3 và chuẩn bị cổng 6
+cmp: CMP-26
+frCodes:
+- FR-S6-08
+- FR-S6-09
+- FR-S6-10
+- FR-S6-14
+defCodes: []
+designRefs:
+- uploadEvidence
+- downloadEvidence
+dependsOn: []
+steps:
+- order: 1
+  action: Sửa nguồn sinh `docs/DDD/_data` (hai điểm cuối, lược đồ phản hồi), sinh lại DDD-06 hai ngôn ngữ và openapi.yaml, cập nhật `sourceHashes`; ghi vào CR gộp
+  files:
+  - packages/stages/s3/src/generate.ts
+  - packages/server/src/contract.test.ts
+  brCodes: []
+  verify: '`api-contract.mjs` 0 khác biệt sau khi có điểm cuối; CHK-S3-03 0 vi phạm'
+- order: 2
+  action: Lưu bằng chứng theo mã băm (kiểm loại bằng chữ ký tệp, cỡ, tên), điểm cuối tải lên (multipart) và tải về; kết quả TC, bước UAT, DEF tham chiếu mã băm
+  files:
+  - packages/stages/s6/src/evidence.ts
+  - packages/stages/s6/src/evidence.test.ts
+  - packages/stages/s6/src/routes.ts
+  - packages/stages/s6/src/routes.test.ts
+  - packages/server/src/routes/stages.ts
+  brCodes: []
+  verify: 'Test: tệp 10 MB + 1 byte báo SYS-02; tên `../x.png` không ghi ra ngoài thư mục; cùng tệp tải hai lần chỉ lưu một bản'
+- order: 3
+  action: Ô Chọn tệp và đường tải về ở SCR-61, SCR-62, SCR-63; chuỗi hai ngôn ngữ
+  files:
+  - packages/web/src/screens/s6/StepForm.tsx
+  - packages/web/src/screens/s6/Defects.tsx
+  - packages/web/src/screens/s6/Uat.tsx
+  - packages/web/src/screens/s6/s6b.test.tsx
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  brCodes: []
+  verify: 'Test giao diện: chọn tệp, thấy tên tệp và nút tải về; axe 0 vi phạm'
+doneCriteria: Người dùng chọn tệp (PNG, JPEG, PDF, TXT, tối đa 10 MB) ở SCR-61 (bước TC thủ công), SCR-62 (DEF), SCR-63 (bước UAT); tệp lưu ở `.sdlc/stages/S6/evidence/` theo mã băm, một commit; tải về đúng tệp; loại hoặc cỡ sai báo SYS-02; tên tệp không thoát khỏi thư mục bằng chứng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

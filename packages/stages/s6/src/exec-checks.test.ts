@@ -261,12 +261,21 @@ describe('CHK-S6 phần SIT và UAT (TSK-137)', () => {
     expect(again.get('CHK-S6-03')?.violations).toEqual([]);
   });
 
-  it('chưa có biên bản: CHK-S6-03, 07 báo thiếu bản build; mục trống của biên bản', async () => {
+  it('chưa có đợt SIT, chưa có biên bản: cổng 6 chỉ xét phần thiết kế (TSK-148, L17)', async () => {
     const rs = await gate({ 'docs/TEST/test-case-mau.vi.md': TESTS });
+    for (const c of ['CHK-S6-03', 'CHK-S6-04', 'CHK-S6-05', 'CHK-S6-06', 'CHK-S6-07', 'CHK-S6-09'])
+      expect(rs.get(c)?.violations, c).toEqual([]);
+    expect(rs.get('CHK-S6-11')?.value).toContain('chưa có đợt chạy SIT');
+  });
+
+  it('đã có đợt SIT, chưa có biên bản: CHK-S6-03, 07 báo thiếu bản build; mục trống của biên bản', async () => {
+    const rs = await gate({
+      'docs/TEST/test-case-mau.vi.md': TESTS,
+      [runPath(1)]: formatTestRun(runOf(1, B, { 'TC-AB-001': 'pass' })),
+    });
     const msg = 'chưa có biên bản nghiệm thu ghi bản build nộp vào cổng (trường build)';
     expect(rs.get('CHK-S6-03')?.violations.map((v) => v.message)).toEqual([msg]);
     expect(rs.get('CHK-S6-07')?.violations.map((v) => v.message)).toEqual([msg]);
-    expect(rs.get('CHK-S6-11')?.value).toContain('chưa có đợt chạy SIT');
     expect(missingSections('## 1. A\n\nx\n\n## 2. B\n\n<!-- trống -->\n\n## 5. E\n\ny\n')).toEqual([
       2, 3, 4,
     ]);

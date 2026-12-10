@@ -1,0 +1,131 @@
+gate: 4
+submissionSeq: 1
+signer: huy
+signRole: Trưởng thiết kế
+signedAt: 2026-12-02T00:50:19Z
+commit: 51dd173a14f39924c5796224868c8aded9b04d55
+documents:
+- docId: UIUX
+  version: "0.2"
+checks:
+- check: CHK-COR-01
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-02
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-03
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-04
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-05
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-06
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-07
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-08
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-09
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-COR-10
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-COR-11
+  kind: stat
+  outcome: stat
+  value: "0"
+  violations: []
+- check: CHK-S4-01
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S4-02
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S4-03
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S4-04
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S4-05
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S4-06
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S4-07
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S4-08
+  kind: block
+  outcome: pass
+  value: 154/154
+  violations: []
+- check: CHK-S4-09
+  kind: flag
+  outcome: pass
+  value: "768"
+  violations: []
+- check: CHK-S4-10
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-S4-11
+  kind: stat
+  outcome: stat
+  value: "SCR 77; thiết kế 384; tệp màn hình 384; luồng 68; cạnh 108; ảnh 154; khả năng truy cập: critical 0, serious 0, moderate 0, minor 0; nhận xét: mới 0, đã sửa 0, thành CR 0, không sửa 0"
+  violations: []
+flags:
+- id: 1
+  check: CHK-S4-10
+  docId: UIUX
+  line: 16
+  content: 'SCR-26, trạng thái error (prototype/SCR-26/error.html dòng 16): thông báo chính data-err="ERR-S1-02" có văn bản "Còn câu hỏi chưa trả lời" đúng bảng ERR, nhưng cột "Thông báo cho người dùng" của SRS-01 ghi "Còn câu hỏi chưa trả lời, kèm số câu". Ngay sau phần tử data-err không có phần tử riêng chứa số câu chưa trả lời; khối cảnh báo đi thẳng sang "Cách xử lý". Các màn hình khác có ERR kèm dữ liệu đều có phần tử này (SCR-36, SCR-37, SCR-39, SCR-45, SCR-51, SCR-53, SCR-54, SCR-63, SCR-65, SCR-67, SCR-68). Đề xuất thêm một phần tử riêng ngay sau thông báo, ví dụ "Còn 2 câu chưa trả lời.", trước dòng "Cách xử lý".'
+  resolution: accepted
+  resolvedBy: huy
+- id: 2
+  check: CHK-S4-10
+  docId: UIUX
+  line: 16
+  content: 'SCR-56, trạng thái error (prototype/SCR-56/error.html dòng 16): thông báo chính dùng data-err="ERR-S5-05" ("Kiểm tra không chạy được", dữ liệu kèm "Loại kiểm tra: hợp đồng API."). Cột "Màn hình" của ERR-S5-05 trong SRS-05 chỉ ghi "SCR-54, SCR-10", không có SCR-56; cột cách xử lý còn trỏ ngược về SCR-56 ("Kiểm tra cấu hình trên SCR-56"). Như vậy mã lỗi đang hiện trên màn hình không thuộc màn hình đó theo bảng ERR. Đề xuất: nếu SCR-56 thật sự cần báo lỗi này khi chạy thử công cụ thì lập CR bổ sung SCR-56 vào cột "Màn hình" của ERR-S5-05 (hoặc thêm mã ERR riêng cho cấu hình công cụ kiểm tra); nếu không thì trạng thái error của SCR-56 dùng ERR-PRJ-06 như các màn hình chỉ tải dữ liệu.'
+  resolution: accepted
+  resolvedBy: huy
+- id: 3
+  check: CHK-S4-09
+  docId: UIUX
+  content: 'Nhiều SCR, trạng thái error, kích thước dien-thoai (đã thấy trên SCR-07 và SCR-11): trong khối cảnh báo đỏ ở đầu nội dung, mã lỗi kiểu chữ đơn cách bị ngắt giữa mã, xuống dòng thành "ERR-DOC-" / "02" (SCR-07) và "ERR-GAT-" / "04" (SCR-11), ở cuối dòng "Cách xử lý". Người dùng đọc hoặc chép mã sẽ thấy hai mảnh rời. Đề xuất đặt white-space: nowrap cho phần tử .mono chứa mã ERR trong .alert (mã ngắn, xuống dòng cả cụm), hoặc đưa mã ERR lên một dòng riêng.'
+  resolution: accepted
+  resolvedBy: huy
+- id: 4
+  check: CHK-S4-09
+  docId: UIUX
+  content: 'SCR-53, trạng thái error, kích thước dien-thoai: trong bảng TSK (cột Mã, Công việc, Lớp, Mốc, CMP...) cột "Công việc" bị ép còn khoảng 1 đến 2 từ mỗi dòng, ví dụ TSK-0137 "Nhận / xét / trên / prototype: / lưu và / xử lý" chiếm 6 dòng, TSK-0138 và TSK-0139 chiếm 7 dòng. Mỗi hàng cao gấp nhiều lần bình thường và khó đọc. Ở bản máy tính cùng bảng hiển thị bình thường. Đề xuất đặt bề rộng tối thiểu cho cột "Công việc" (khoảng 160px) để bảng cuộn ngang trong vùng bảng, hoặc ở bề rộng nhỏ đổi bảng TSK thành dạng thẻ (mã, công việc, lớp/mốc trên các dòng riêng).'
+  resolution: accepted
+  resolvedBy: huy
+authorIsSigner: false
+note: Test Windows Pha 3 trên bản sao, chủ sản phẩm xem lại trong gói duyệt

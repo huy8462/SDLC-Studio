@@ -55,14 +55,40 @@ export interface ToolConfig {
   readonly resultMode: ResultMode;
   /** Bắt buộc khi `resultMode` khác `exit_code`. */
   readonly reportPath?: string;
-  /** Mức được coi là "cao" của SARIF; mặc định `error`. */
-  readonly highLevel?: FindingLevel;
+  /**
+   * Mức được coi là "cao": tên mức trong thang của công cụ (ví dụ `high` của thang low, medium, high,
+   * critical) hoặc mức SARIF (note, warning, error); mặc định `error` (SRS-05 SCR-56; DEF-P4-048).
+   */
+  readonly highLevel?: string;
   /** Với `json_map`: khóa (cách nhau bằng dấu chấm) của mảng khác biệt; trống thì gốc là mảng. */
   readonly jsonPath?: string;
+  /**
+   * Tệp tóm tắt độ phủ dạng `json-summary` của Istanbul (vitest, jest, nyc), tương đối so với gốc
+   * repo; có thì kết quả mang tỷ lệ phủ dòng (CHK-S5-12; TSK-151).
+   */
+  readonly coverageReport?: string;
+}
+
+/**
+ * Ánh xạ cột của báo cáo pentest dạng CSV (API-13; mục 5.4 của DDD-07; TSK-164): tên cột (tiêu đề) của
+ * mô tả, mức, vị trí, cách tái hiện, khuyến nghị; bảng đổi tên mức của báo cáo sang 4 mức của hệ thống.
+ * Không khai báo thì dùng tên cột thường gặp (tiếng Việt, tiếng Anh).
+ */
+export interface PentestReportMapping {
+  readonly columns?: {
+    readonly description?: string;
+    readonly level?: string;
+    readonly location?: string;
+    readonly repro?: string;
+    readonly recommendation?: string;
+  };
+  readonly levels?: Readonly<Record<string, 'low' | 'medium' | 'high' | 'critical'>>;
+  readonly delimiter?: ',' | ';' | '\t';
 }
 
 export interface ToolsFile {
   readonly tools: readonly ToolConfig[];
+  readonly pentestReport?: PentestReportMapping;
 }
 
 export const TOOLS_FILE = '.sdlc/project/tools.yaml';
@@ -84,8 +110,9 @@ const TOOL_CONFIG_SCHEMA = {
     timeoutSeconds: { type: 'integer', minimum: 1, maximum: TIMEOUT_MAX_SECONDS },
     resultMode: { enum: [...RESULT_MODES] },
     reportPath: { type: 'string', minLength: 1 },
-    highLevel: { enum: [...FINDING_LEVELS] },
+    highLevel: { type: 'string', minLength: 1, maxLength: 40, pattern: '^[A-Za-z0-9_-]+$' },
     jsonPath: { type: 'string', pattern: '^[A-Za-z0-9_$-]+(\\.[A-Za-z0-9_$-]+)*$' },
+    coverageReport: { type: 'string', minLength: 1 },
   },
 } as const;
 
@@ -94,7 +121,30 @@ export const validateToolsFile = compileSchema<ToolsFile>({
   type: 'object',
   additionalProperties: false,
   required: ['tools'],
-  properties: { tools: { type: 'array', items: TOOL_CONFIG_SCHEMA } },
+  properties: {
+    tools: { type: 'array', items: TOOL_CONFIG_SCHEMA },
+    pentestReport: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        columns: {
+          type: 'object',
+          additionalProperties: false,
+          properties: Object.fromEntries(
+            ['description', 'level', 'location', 'repro', 'recommendation'].map((k) => [
+              k,
+              { type: 'string', minLength: 1, maxLength: 100 },
+            ]),
+          ),
+        },
+        levels: {
+          type: 'object',
+          additionalProperties: { enum: ['low', 'medium', 'high', 'critical'] },
+        },
+        delimiter: { enum: [',', ';', '\t'] },
+      },
+    },
+  },
 });
 
 /** Tên công cụ của cấu hình. */
@@ -144,6 +194,14 @@ export function toolConfigProblem(
     };
   if (config.reportPath !== undefined && insideRoot('/repo', config.reportPath) === undefined)
     return { field: 'reportPath', reason: 'reportPath phải là đường dẫn tương đối nằm trong repo' };
+  if (
+    config.coverageReport !== undefined &&
+    insideRoot('/repo', config.coverageReport) === undefined
+  )
+    return {
+      field: 'coverageReport',
+      reason: 'coverageReport phải là đường dẫn tương đối nằm trong repo',
+    };
   return undefined;
 }
 

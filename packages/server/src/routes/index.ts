@@ -12,7 +12,8 @@ import { projectRoutes } from './projects.js';
 import { reportRoutes } from './reports.js';
 import { runRoutes } from './runs.js';
 import { sessionRoutes } from './session.js';
-import { s1Routes, s2Routes, s3Routes, s4Routes, s5Routes, s6Routes } from './stages.js';
+import { s1Routes, s2Routes, s3Routes, s4Routes, s5Routes, s6Routes, s7Routes } from './stages.js';
+import { s8Routes } from './s8.js';
 import { traceRoutes } from './trace.js';
 
 export const ROUTES: RouteTable = {
@@ -35,4 +36,6 @@ export const ROUTES: RouteTable = {
   ...s4Routes,
   ...s5Routes,
   ...s6Routes,
+  ...s7Routes,
+  ...s8Routes,
 };

@@ -1,12 +1,13 @@
 /**
  * SCR-09 Xuất bản (FR-PUB-01 đến 05; TSK-063): chọn tài liệu (nhiều, tìm theo tên), ngôn ngữ
  * (nhiều), định dạng (một); mỗi cặp tài liệu, ngôn ngữ là một bản xuất. XLSX xuất bảng đặc tả của
- * tài liệu (FR-PUB-02). Bảng "Tệp đã xuất" liệt kê bản xuất, mới nhất trước, kèm nút tải.
+ * tài liệu (FR-PUB-02). Ô "Commit" chọn commit cần xuất, bỏ trống là đầu nhánh (FR-PUB-03,
+ * DEF-P4-030). Bảng "Tệp đã xuất" liệt kê bản xuất, mới nhất trước, kèm nút tải.
  *
  * Mở từ SCR-07 với `?doc=<mã>` thì tài liệu đó được chọn sẵn; từ SCR-06 với `?stage=<n>` thì các
  * tài liệu của giai đoạn đó được chọn sẵn.
  */
-import { Button, Checkbox, Group, MultiSelect, Radio } from '@mantine/core';
+import { Button, Checkbox, Group, MultiSelect, Radio, TextInput } from '@mantine/core';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams, useSearchParams } from 'react-router';
@@ -27,6 +28,8 @@ import { AppShell, PageHeader, Screen } from '../components/AppShell.js';
 import { DataState, dataStateOf, EmptyState, ErrorAlert } from '../components/DataState.js';
 
 type Format = 'docx' | 'xlsx' | 'html';
+/** Mã commit nhập tay: 7 đến 40 ký tự thập lục phân (khớp `ExportRequest.commit`). */
+const COMMIT = /^[0-9a-f]{7,40}$/;
 const FORMATS: readonly Format[] = ['docx', 'xlsx', 'html'];
 const LANGUAGES: readonly DocLanguage[] = ['vi', 'en'];
 
@@ -101,7 +104,13 @@ function ExportForm({
   const [done, setDone] = useState<{ made: number; skipped: string[] } | undefined>(undefined);
   const [error, setError] = useState<unknown>(undefined);
   const [busy, setBusy] = useState(false);
-  const missing = selected.length === 0 || chosenLanguages.length === 0;
+  // Bấm Xuất bản khi thiếu lựa chọn: báo tại trường, không gọi máy chủ (DEF-P4-023).
+  const [tried, setTried] = useState(false);
+  // Commit cần xuất (FR-PUB-03, DEF-P4-030): bỏ trống là đầu nhánh.
+  const [commit, setCommit] = useState('');
+  const commitText = commit.trim().toLowerCase();
+  const badCommit = commitText !== '' && !COMMIT.test(commitText);
+  const missing = selected.length === 0 || chosenLanguages.length === 0 || badCommit;
 
   const submit = async () => {
     const plan = exportPlan(docs, selected, chosenLanguages, format);
@@ -111,7 +120,7 @@ function ExportForm({
     let made = 0;
     try {
       for (const body of plan.requests) {
-        await create.mutateAsync(body);
+        await create.mutateAsync(commitText === '' ? body : { ...body, commit: commitText });
         made += 1;
       }
       setDone({ made, skipped: plan.skipped });
@@ -133,6 +142,7 @@ function ExportForm({
           className="form"
           onSubmit={(e) => {
             e.preventDefault();
+            setTried(true);
             if (!missing) void submit();
           }}
         >
@@ -151,7 +161,9 @@ function ExportForm({
             value={selected}
             onChange={setSelected}
             error={
-              selected.length === 0 && done !== undefined ? t('export.needDocument') : undefined
+              selected.length === 0 && (tried || done !== undefined)
+                ? t('export.needDocument')
+                : undefined
             }
           />
           <div className="fgrid">
@@ -160,6 +172,7 @@ function ExportForm({
               data-field="Ngôn ngữ"
               label={t('export.languages')}
               required
+              error={tried && chosenLanguages.length === 0 ? t('export.needLanguage') : undefined}
               value={chosenLanguages}
               onChange={(v) => setLanguages(v as DocLanguage[])}
             >
@@ -185,6 +198,15 @@ function ExportForm({
               </Group>
             </Radio.Group>
           </div>
+          <TextInput
+            className="field mono"
+            data-field="Commit"
+            label={t('export.commit')}
+            description={t('export.commitHint')}
+            value={commit}
+            onChange={(e) => setCommit(e.currentTarget.value)}
+            error={badCommit ? t('export.badCommit') : undefined}
+          />
           {done ? (
             <div className="alert" role="status">
               {t('export.done', { count: done.made })}
@@ -194,7 +216,7 @@ function ExportForm({
             </div>
           ) : null}
           <div className="form-actions">
-            <Button type="submit" loading={busy} disabled={missing}>
+            <Button type="submit" loading={busy}>
               {t('export.submit')}
             </Button>
           </div>

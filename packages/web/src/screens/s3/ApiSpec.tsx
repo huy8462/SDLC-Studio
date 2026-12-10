@@ -5,6 +5,8 @@
  *   "Thao tác", SCR, FR, "Mã lỗi"), vì giai đoạn 3 không có điểm cuối liệt kê `endpoints.yaml`.
  * - Khác biệt: `compareApiSpec` chạy khi mở màn hình và khi bấm "Chạy đối chiếu" (BR-S3-21); kết quả
  *   không được lưu. Đặc tả không đọc được là ERR-S3-03 kèm vị trí; danh sách điểm cuối vẫn hiện.
+ * - Hợp đồng tích hợp theo mã API của SRS (`listIntegrationApis`; DEF-P4-044): mỗi mã API kèm thao tác
+ *   của hợp đồng trong `integrations.yaml`, cùng ô lọc với bảng điểm cuối.
  * - Từ một khác biệt: "Mở đặc tả" mở DDD chứa thao tác (SCR-07); "Tạo CR trên SRS" mở biểu mẫu CR đã
  *   điền mã API (FR-S3-13). Máy chủ kiểm quyền tạo CR (Người soạn).
  */
@@ -14,7 +16,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 
-import { isApiError, type ApiError, type Schemas } from '../../api/client.js';
+import { isApiError, type ApiError, type Ok, type Schemas } from '../../api/client.js';
 import { useApi, useSession, type DocumentView } from '../../api/endpoints.js';
 import { AppShell, PageHeader, Screen } from '../../components/AppShell.js';
 import { EmptyState, ErrorAlert, LoadingBlock } from '../../components/DataState.js';
@@ -44,6 +46,35 @@ export function useApiDiff(projectId: string): UseQueryResult<ApiDiff[], ApiErro
         signal,
       }),
   });
+}
+
+export type IntegrationApi = Ok<'listIntegrationApis'>['contracts'][number];
+
+export function useIntegrationApis(projectId: string): UseQueryResult<IntegrationApi[], ApiError> {
+  const api = useApi();
+  return useQuery({
+    queryKey: ['project', projectId, 's3', 'integrations'],
+    queryFn: async ({ signal }) =>
+      (
+        await api.call(
+          'listIntegrationApis',
+          `/projects/${encodeURIComponent(projectId)}/s3/integrations`,
+          { signal },
+        )
+      ).contracts,
+  });
+}
+
+/** Lọc hợp đồng theo chuỗi (mã API, tên, thành phần, thao tác); không phân biệt hoa thường. */
+export function filterIntegrationApis(
+  rows: readonly IntegrationApi[],
+  q: string,
+): IntegrationApi[] {
+  const s = q.trim().toLowerCase();
+  if (s === '') return [...rows];
+  return rows.filter((r) =>
+    [r.api, r.name, r.component, ...r.operations].some((x) => x.toLowerCase().includes(s)),
+  );
 }
 
 export interface EndpointRow {
@@ -126,6 +157,7 @@ export function ApiSpec() {
   const session = useSession();
   const ddd = useStageViews(projectId, 'DDD');
   const diff = useApiDiff(projectId);
+  const contracts = useIntegrationApis(projectId);
   const [q, setQ] = useState('');
   const base = projectBase(projectId);
   const endpoints = endpointRows(ddd.views ?? []);
@@ -141,6 +173,8 @@ export function ApiSpec() {
         ? 'empty'
         : 'default';
   const shown = filterEndpoints(endpoints, q);
+  // Hợp đồng không đọc được đã báo ERR-S3-03 ở đầu màn hình; bảng này khi đó trống.
+  const apis = filterIntegrationApis(contracts.data ?? [], q);
   const docOf = (op: string | undefined) =>
     op ? endpoints.find((e) => e.operation === op)?.docId : undefined;
 
@@ -261,6 +295,57 @@ export function ApiSpec() {
                             </td>
                             <td>
                               <CodeList codes={e.errors} base={base} />
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            </section>
+            <section className="card" data-testid="integration-apis">
+              <div className="card-h">
+                <h2>{t('s3b.api.apiList')}</h2>
+              </div>
+              <div className="card-b flush">
+                {apis.length === 0 ? (
+                  <p className="dim card-b">{t('s3b.api.noApis')}</p>
+                ) : (
+                  <div
+                    className="tbl-wrap"
+                    tabIndex={0}
+                    role="region"
+                    aria-label={t('s3b.api.apiList')}
+                  >
+                    <table className="tbl">
+                      <thead>
+                        <tr>
+                          <th scope="col">{t('s3b.api.colApi')}</th>
+                          <th scope="col">{t('s3b.api.colName')}</th>
+                          <th scope="col">{t('s3b.api.colComponent')}</th>
+                          <th scope="col">{t('s3b.api.colTransport')}</th>
+                          <th scope="col">{t('s3b.api.colOps')}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {apis.map((c) => (
+                          <tr key={c.api} data-api={c.api}>
+                            <td>
+                              <CodeLink code={c.api} base={base} />
+                            </td>
+                            <td>{c.name}</td>
+                            <td>
+                              <CodeList codes={[c.component]} base={base} />
+                            </td>
+                            <td>{c.transport}</td>
+                            <td>
+                              {c.operations.map((o, i) => (
+                                <span key={o}>
+                                  {i > 0 ? ', ' : null}
+                                  <span className="code">{o}</span>
+                                </span>
+                              ))}
                             </td>
                           </tr>
                         ))}

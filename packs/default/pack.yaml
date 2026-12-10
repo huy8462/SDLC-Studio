@@ -35,11 +35,51 @@ templates:
     type: TEST
     language: vi
     file: templates/TEST/acceptance@1.vi.md
+  - id: infra@1
+    type: RELEASE
+    language: vi
+    file: templates/RELEASE/infra@1.vi.md
+  - id: cicd@1
+    type: RELEASE
+    language: vi
+    file: templates/RELEASE/cicd@1.vi.md
+  - id: rollback@1
+    type: RELEASE
+    language: vi
+    file: templates/RELEASE/rollback@1.vi.md
+  - id: perf-report@1
+    type: RELEASE
+    language: vi
+    file: templates/RELEASE/perf-report@1.vi.md
+  - id: sec-report@1
+    type: RELEASE
+    language: vi
+    file: templates/RELEASE/sec-report@1.vi.md
+  - id: ops@1
+    type: OPS
+    language: vi
+    file: templates/OPS/ops@1.vi.md
+  - id: release-notes@1
+    type: OPS
+    language: vi
+    file: templates/OPS/release-notes@1.vi.md
+  - id: ug@1
+    type: UG
+    language: vi
+    file: templates/UG/ug@1.vi.md
 # Định dạng xuất có khung (templates/<loại>/template.html.hbs, template.docx.json); TSK-059, TSK-060.
 formats: [html, docx]
-# Bảng mức rủi ro: trước Pha 4 chỉ có một mức với đủ 8 cổng (FR-PRJ-10, Open item 22).
+# Bảng mức rủi ro sang cổng bắt buộc và vai trò ký khác mặc định (FR-PRJ-10, Open item 22; TSK-158).
+# Cùng nội dung với RISK_LEVEL_GATES của lõi (test của gói miền giữ hai nơi khớp nhau).
 riskLevels:
-  - id: default
+  - id: low
+    gates: [2, 5, 6]
+  - id: medium
+    gates: [1, 2, 3, 4, 5, 6, 7, 8]
+    signRoles:
+      - gate: 7
+        roles: [Vận hành]
+  - id: high
     gates: [1, 2, 3, 4, 5, 6, 7, 8]
 glossary: glossary.yaml
 vagueWords: vague-words.yaml

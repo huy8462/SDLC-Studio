@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import type { EvalRun } from '../api/endpoints.js';
 import { renderScreen, SESSION, type Handlers } from '../test/render.js';
-import { delta, Evals, overallDetection, overallImpact } from './Evals.js';
+import { delta, Evals, overallDetection, overallImpact, skillVersionLabel } from './Evals.js';
 
 afterEach(cleanup);
 
@@ -78,7 +78,7 @@ describe('SCR-23 bộ đề đánh giá (TSK-074)', () => {
     expect(document.querySelector('main')?.getAttribute('data-scr')).toBe('SCR-23');
     expect(screen.getByTestId('eval-detection').textContent).toBe('83,3 %');
     expect(screen.getByTestId('eval-impact').textContent).toBe('91,6 %');
-    expect(screen.getByText('lần trước 100 %')).toBeTruthy();
+    expect(screen.getByText('lần trước 100,0 %') /* DEF-P4-003 */).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'So sánh lần #2 với lần #1' })).toBeTruthy();
     const s1 = document.querySelector('tr[data-stage="1"]');
     expect(s1?.textContent).toContain('11/12 dòng (91,6 %), 2 dòng thừa');
@@ -128,5 +128,21 @@ describe('SCR-23 bộ đề đánh giá (TSK-074)', () => {
     cleanup();
     open({ 'GET /evals': { status: 500, body: {} } });
     await waitFor(() => expect(state()).toBe('error'));
+  });
+
+  it('DEF-P4-032: bảng các lần chạy có cột Phiên bản skill', async () => {
+    const withSkills: EvalRun = {
+      ...NEW,
+      skillVersions: {
+        s2: '1.1',
+        s1: 'abcdef0123456789abcdef',
+      } as unknown as EvalRun['skillVersions'],
+    };
+    open({ 'GET /evals': { status: 200, body: [withSkills, OLD] } });
+    await waitFor(() => expect(state()).toBe('default'));
+    expect(screen.getByRole('columnheader', { name: 'Phiên bản skill' })).toBeTruthy();
+    const cells = screen.getAllByTestId('skill-versions').map((c) => c.textContent);
+    expect(cells).toEqual(['s1 abcdef0, s2 1.1', '–']);
+    expect(skillVersionLabel('1.0')).toBe('1.0');
   });
 });

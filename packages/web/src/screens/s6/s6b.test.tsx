@@ -14,6 +14,9 @@ import {
   byRequirement,
   defectPrefill,
   defectTitle,
+  inRange,
+  REPRO_LEN,
+  TITLE_LEN,
   filterDefects,
   leakedDefects,
   newDefectQuery,
@@ -56,6 +59,24 @@ const run = (seq: number, results: TcResult[], build = B): Run => ({
   endedAt: '2026-12-02T01:05:00Z',
   results: results.map((r) => ({ ...r, build })),
 });
+
+const ENVS = [
+  {
+    name: 'sit-cu',
+    kind: 'sit',
+    address: 'http://127.0.0.1:4300',
+    isProduction: false,
+    usesSampleData: true,
+  },
+  {
+    name: 'sit-local',
+    kind: 'sit',
+    address: 'http://127.0.0.1:4318',
+    isProduction: false,
+    usesSampleData: true,
+  },
+  { name: 'Production', kind: 'production', isProduction: true, usesSampleData: false },
+];
 
 const RUNS: Run[] = [
   run(1, [res('TC-AB-001', 'pass'), res('TC-AB-002', 'fail')]),
@@ -236,6 +257,7 @@ function open(
         body: viewOf(ACC_DOC, ACC_SOURCE),
       },
       [`GET ${S6}/runs`]: { status: 200, body: RUNS },
+      [`GET ${API}/s7/environments`]: { status: 200, body: ENVS },
       ...handlers,
     },
   });
@@ -321,7 +343,19 @@ describe('quy tắc của SCR-60 đến SCR-64', () => {
       build: B,
       reproSteps: '',
       source: 'uat',
+      evidence: [],
     });
+    const withFiles = newDefectQuery({ tc: 'TC-AB-001', evidence: ['a.png', 'b.pdf'] });
+    expect(defectPrefill(new URLSearchParams(withFiles)).evidence).toEqual(['a.png', 'b.pdf']);
+  });
+
+  it('DEF-P4-016: tiêu đề DEF 5 đến 150 ký tự, bước tái hiện 10 đến 5.000 ký tự', () => {
+    expect(inRange('Lỗi', TITLE_LEN)).toBe(false);
+    expect(inRange('Lỗi số dư', TITLE_LEN)).toBe(true);
+    expect(inRange('a'.repeat(151), TITLE_LEN)).toBe(false);
+    expect(inRange('Bấm Lưu', REPRO_LEN)).toBe(false);
+    expect(inRange('1. Bấm Lưu ở SCR-01', REPRO_LEN)).toBe(true);
+    expect(inRange('a'.repeat(5001), REPRO_LEN)).toBe(false);
   });
 
   it('tiêu đề DEF (FR-S6-10): dòng đầu không rỗng của Bước tái hiện, tối đa 80 ký tự', () => {
@@ -385,15 +419,71 @@ describe('SCR-60 Đợt chạy SIT', () => {
     );
     const failed = main().querySelector('tr[data-tc="TC-AB-004"]') as HTMLElement;
     expect(within(failed).getByRole('link', { name: 'Ghi DEF' }).getAttribute('href')).toBe(
-      `${P}/defects?new=1&tc=TC-AB-004&requirement=FR-AB-02&build=1.0.0-rc.2&source=sit`,
+      // DEF-P4-017: kèm bước tái hiện là các bước của TC.
+      `${P}/defects?new=1&tc=TC-AB-004&requirement=FR-AB-02&build=1.0.0-rc.2&repro=L%C6%B0u&source=sit`,
     );
     const flaky = main().querySelector('tr[data-tc="TC-AB-002"]') as HTMLElement;
     expect(within(flaky).getByText('2 lần: Không đạt, Đạt')).toBeTruthy();
-    expect(screen.getByText('.sdlc/stages/S6/evidence/SIT-002/TC-AB-001.log')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'TC-AB-001.log' }).getAttribute('href')).toBe(
+      '/api/v1/projects/SDLC-STUDIO/s6/evidence/SIT-002%2FTC-AB-001.log',
+    );
     // Bảng theo FR.
     fireEvent.click(screen.getByRole('tab', { name: 'Theo FR' }));
     const fr = await waitFor(() => main().querySelector('tr[data-code="FR-AB-02"]') as HTMLElement);
     expect(within(fr).getByText('Không đạt')).toBeTruthy();
+  });
+
+  it('DEF-P4-017: Ghi DEF điền sẵn mã yêu cầu, bước tái hiện và bằng chứng của TC không đạt', async () => {
+    open(<TestRun />, `${P}/runs/3`, '/p/:projectId/stage/6/runs/:seq?', {
+      [`GET ${S6}/runs`]: {
+        status: 200,
+        body: [
+          ...RUNS,
+          run(
+            3,
+            [res('TC-AB-004', 'fail', { evidence: ['.sdlc/stages/S6/evidence/SIT-003/a.png'] })],
+            '1.0.0-rc.3',
+          ),
+        ],
+      },
+    });
+    await stateIs('default');
+    const failed = main().querySelector('tr[data-tc="TC-AB-004"]') as HTMLElement;
+    const href = within(failed).getByRole('link', { name: 'Ghi DEF' }).getAttribute('href') ?? '';
+    const q = new URL(href, 'http://x').searchParams;
+    expect(q.get('requirement')).toBe('FR-AB-02');
+    expect(q.get('repro')).toBe('Lưu');
+    expect(q.getAll('evidence')).toEqual(['.sdlc/stages/S6/evidence/SIT-003/a.png']);
+  });
+
+  it('DEF-P4-018: chọn bản build thì mọi TC hiện kết quả trên bản build đó, TC chưa chạy là Chưa chạy', async () => {
+    open(<TestRun />, `${P}/runs?build=1.0.0-rc.3`, '/p/:projectId/stage/6/runs/:seq?', {
+      [`GET ${S6}/runs`]: {
+        status: 200,
+        body: [...RUNS, run(3, [res('TC-AB-001', 'pass')], '1.0.0-rc.3')],
+      },
+    });
+    await stateIs('default');
+    const select = screen.getByLabelText('Xem kết quả trên bản build') as HTMLSelectElement;
+    expect(select.value).toBe('1.0.0-rc.3');
+    await waitFor(() =>
+      expect(main().querySelector('tr[data-build-tc="TC-AB-003"]')?.textContent).toContain(
+        'Chưa chạy',
+      ),
+    );
+    expect(main().querySelector('tr[data-build-tc="TC-AB-001"]')?.textContent).toContain('Đạt');
+    expect(screen.getByTestId('build-counts').textContent).toContain('Trên 1.0.0-rc.3: 1 Đạt');
+  });
+
+  it('DEF-P4-023: bản build trống thì nút Bắt đầu vẫn bấm được và báo ERR-S6-01 tại trường, không gọi máy chủ', async () => {
+    const r = open(<TestRun />, `${P}/runs`, '/p/:projectId/stage/6/runs/:seq?', {});
+    await stateIs('default');
+    fireEvent.change(screen.getByLabelText(/Bản build/), { target: { value: '' } });
+    const start = screen.getByRole('button', { name: 'Bắt đầu đợt chạy' }) as HTMLButtonElement;
+    expect(start.disabled).toBe(false);
+    fireEvent.click(start);
+    expect(await screen.findByText('Cần chọn bản build và môi trường (ERR-S6-01)')).toBeTruthy();
+    expect(r.server.calls.some((c) => c.method === 'POST')).toBe(false);
   });
 
   it('bắt đầu đợt chạy gửi bản build và môi trường rồi mở đợt mới', async () => {
@@ -410,6 +500,15 @@ describe('SCR-60 Đợt chạy SIT', () => {
       build: '1.0.0-rc.3',
       environment: 'sit-local',
     });
+  });
+
+  it('ô môi trường chọn từ danh sách SCR-65: chỉ môi trường có địa chỉ, môi trường vừa dùng lên đầu', async () => {
+    open(<TestRun />, `${P}/runs`, '/p/:projectId/stage/6/runs/:seq?', {});
+    await stateIs('default');
+    const select = (await screen.findByLabelText(/Môi trường/)) as HTMLSelectElement;
+    await waitFor(() => expect(select.options.length).toBe(2));
+    expect([...select.options].map((o) => o.value)).toEqual(['sit-local', 'sit-cu']);
+    expect(select.value).toBe('sit-local');
   });
 
   it('chưa có đợt nào: trạng thái rỗng; không phải Người soạn thì khóa nút', async () => {
@@ -430,7 +529,50 @@ describe('SCR-60 Đợt chạy SIT', () => {
 });
 
 describe('SCR-61 Nhập kết quả thủ công', () => {
-  it('bước Không đạt cần nhận xét; lưu gửi từng bước; mở Ghi DEF điền sẵn', async () => {
+  it('chọn tệp bằng chứng: tải lên, thấy tên tệp và liên kết tải về, gửi cùng lần lưu (TSK-146)', async () => {
+    const path = `.sdlc/stages/S6/evidence/files/${'a'.repeat(64)}.png`;
+    const r = open(
+      <ManualResult />,
+      `${P}/runs/2/results/TC-AB-003`,
+      '/p/:projectId/stage/6/runs/:seq/results/:tc',
+      {
+        [`POST ${S6}/evidence`]: { status: 201, body: { path, sha256: 'a'.repeat(64) } },
+        [`PUT ${S6}/runs/2/results/TC-AB-003`]: (body: unknown) => ({
+          status: 200,
+          body: res('TC-AB-003', 'pass', {
+            manual: true,
+            steps: (body as { steps: TcResult['steps'] }).steps,
+            evidence: (body as { evidence: string[] }).evidence,
+          }),
+        }),
+      },
+    );
+    await stateIs('default');
+    const input = main().querySelector('input[type="file"]') as HTMLInputElement;
+    // Loại không nhận: báo lỗi, không gọi máy chủ.
+    fireEvent.change(input, { target: { files: [new File(['MZ'], 'chay.exe')] } });
+    await screen.findByRole('alert');
+    expect(r.server.calls.some((c) => c.method === 'POST')).toBe(false);
+    fireEvent.change(input, {
+      target: { files: [new File([new Uint8Array([0x89, 0x50])], 'man-hinh.png')] },
+    });
+    const link = await screen.findByRole('link', { name: `${'a'.repeat(64)}.png` });
+    expect(link.getAttribute('href')).toBe(
+      `/api/v1/projects/SDLC-STUDIO/s6/evidence/files%2F${'a'.repeat(64)}.png`,
+    );
+    const steps = main().querySelectorAll('[data-step]');
+    for (const st of steps) fireEvent.click(within(st as HTMLElement).getByLabelText('Đạt'));
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu kết quả' }));
+    await screen.findByText('Đã lưu kết quả. Kết quả TC: Đạt.');
+    expect(r.server.calls.find((c) => c.method === 'PUT')?.body).toMatchObject({
+      evidence: [path],
+    });
+    // Bỏ tệp khỏi danh sách.
+    fireEvent.click(screen.getByRole('button', { name: `Bỏ tệp ${'a'.repeat(64)}.png` }));
+    expect(screen.queryByRole('link', { name: `${'a'.repeat(64)}.png` })).toBeNull();
+  });
+
+  it('DEF-P4-052: bước Không đạt cần nhận xét (câu ERR-S6-06); lưu gửi từng bước; mở Ghi DEF điền sẵn', async () => {
     const r = open(
       <ManualResult />,
       `${P}/runs/2/results/TC-AB-003`,
@@ -452,7 +594,12 @@ describe('SCR-61 Nhập kết quả thủ công', () => {
     fireEvent.click(within(step1).getByLabelText('Đạt'));
     fireEvent.click(within(step2).getByLabelText('Không đạt'));
     fireEvent.click(screen.getByRole('button', { name: 'Lưu kết quả' }));
-    await screen.findByText(/Nhận xét cần 5 đến 2.000 ký tự/);
+    // DEF-P4-052: nhận xét trống báo câu ERR-S6-06; sai độ dài báo cỡ kèm mã
+    await screen.findByText('Cần nhập nhận xét cho bước không đạt (ERR-S6-06)');
+    expect(r.server.calls.some((c) => c.method === 'PUT')).toBe(false);
+    fireEvent.change(within(step2).getByLabelText('Nhận xét'), { target: { value: 'lỗi' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu kết quả' }));
+    await screen.findByText('Nhận xét cần 5 đến 2.000 ký tự (đang có 3). (ERR-S6-06)');
     expect(r.server.calls.some((c) => c.method === 'PUT')).toBe(false);
     fireEvent.change(within(step2).getByLabelText('Nhận xét'), {
       target: { value: 'Không báo cần lý do' },
@@ -464,6 +611,7 @@ describe('SCR-61 Nhập kết quả thủ công', () => {
         { step: 1, outcome: 'pass' },
         { step: 2, outcome: 'fail', message: 'Không báo cần lý do' },
       ],
+      evidence: [],
     });
     const link = screen.getByRole('link', { name: 'Ghi DEF từ bước không đạt' });
     const q = new URLSearchParams(link.getAttribute('href')?.split('?')[1]);
@@ -528,10 +676,42 @@ describe('SCR-62 Sổ lỗi và chi tiết DEF', () => {
     );
   });
 
+  it('DEF-P4-013: người chỉ có quyền ký cổng 6 chuyển được DEF sang Hoãn (chỉ lựa chọn Hoãn)', async () => {
+    const r = open(
+      <Defects />,
+      `${P}/defects/DEF-001?st=open`,
+      '/p/:projectId/stage/6/defects/:def?',
+      {
+        [`GET ${S6}/defects`]: { status: 200, body: DEFS },
+        [`POST ${S6}/defects/DEF-001/status`]: {
+          status: 201,
+          body: defect('DEF-001', { status: 'deferred' }),
+        },
+      },
+      USERS(['signer'], ['Trưởng nhóm kiểm thử']),
+    );
+    await stateIs('default');
+    const detail = screen.getByTestId('defect-detail');
+    await within(detail).findByTestId('sign-only');
+    const select = within(detail).getByLabelText('Chuyển sang') as HTMLSelectElement;
+    expect(select.disabled).toBe(false);
+    expect([...select.options].map((o) => o.value)).toEqual(['', 'deferred']);
+    fireEvent.change(select, { target: { value: 'deferred' } });
+    fireEvent.change(within(detail).getByLabelText(/Lý do/), {
+      target: { value: 'Sửa ở bản 1.0.1 theo kế hoạch' },
+    });
+    fireEvent.click(within(detail).getByRole('button', { name: 'Áp dụng' }));
+    await waitFor(() =>
+      expect(r.server.calls.find((c) => c.method === 'POST')?.body).toMatchObject({
+        to: 'deferred',
+      }),
+    );
+  });
+
   it('Ghi DEF từ địa chỉ điền sẵn rồi mở DEF mới', async () => {
     const r = open(
       <Defects />,
-      `${P}/defects${newDefectQuery({ tc: 'TC-AB-004', requirement: 'FR-AB-02', build: B, reproSteps: '1. Lưu' })}`,
+      `${P}/defects${newDefectQuery({ tc: 'TC-AB-004', requirement: 'FR-AB-02', build: B, reproSteps: '1. Lưu ở SCR-01' })}`,
       '/p/:projectId/stage/6/defects/:def?',
       {
         [`GET ${S6}/defects`]: { status: 200, body: [] },
@@ -539,18 +719,51 @@ describe('SCR-62 Sổ lỗi và chi tiết DEF', () => {
       },
     );
     await stateIs('default');
+    // DEF-P4-016: tiêu đề bắt buộc.
+    fireEvent.change(screen.getByLabelText(/^Tiêu đề/), { target: { value: 'Lưu không được' } });
     fireEvent.click(screen.getByRole('button', { name: 'Lưu DEF' }));
     await waitFor(() =>
       expect(screen.getByTestId('location').textContent).toBe(`${P}/defects/DEF-004`),
     );
     expect(r.server.calls.find((c) => c.method === 'POST')?.body).toEqual({
+      title: 'Lưu không được',
       build: B,
-      reproSteps: '1. Lưu',
+      reproSteps: '1. Lưu ở SCR-01',
       source: 'sit',
       outOfScope: false,
       tc: 'TC-AB-004',
       requirement: 'FR-AB-02',
     });
+  });
+
+  it('DEF-P4-056: Lưu DEF bấm được; thiếu mã yêu cầu báo ERR-S6-05, tiêu đề và bước tái hiện sai độ dài báo tại trường, không gọi máy chủ', async () => {
+    const r = open(
+      <Defects />,
+      `${P}/defects${newDefectQuery({ tc: 'TC-AB-004', requirement: '', build: B, reproSteps: 'Mở màn' })}`,
+      '/p/:projectId/stage/6/defects/:def?',
+      {
+        [`GET ${S6}/defects`]: { status: 200, body: [] },
+        [`POST ${S6}/defects`]: { status: 201, body: defect('DEF-004') },
+      },
+    );
+    await stateIs('default');
+    fireEvent.change(screen.getByLabelText(/^Tiêu đề/), { target: { value: 'Lỗi.' } });
+    const save = screen.getByRole('button', { name: 'Lưu DEF' }) as HTMLButtonElement;
+    expect(save.disabled).toBe(false);
+    fireEvent.click(save);
+    await screen.findByText('Cần ghi mã yêu cầu hoặc tạo CR (ERR-S6-05)');
+    expect(screen.getByText('Tiêu đề cần 5 đến 150 ký tự (đang có 4).')).toBeTruthy();
+    expect(screen.getByText('Bước tái hiện cần 10 đến 5.000 ký tự (đang có 6).')).toBeTruthy();
+    expect(r.server.calls.some((c) => c.method === 'POST')).toBe(false);
+    // Ngoài yêu cầu mà không có mã CR: câu ERR-S6-05 ở ô Mã CR
+    fireEvent.click(screen.getByLabelText(/^Ngoài yêu cầu/));
+    fireEvent.click(save);
+    expect(
+      within(screen.getByLabelText(/^Mã CR/).closest('.field') as HTMLElement).getByText(
+        'Cần ghi mã yêu cầu hoặc tạo CR (ERR-S6-05)',
+      ),
+    ).toBeTruthy();
+    expect(r.server.calls.some((c) => c.method === 'POST')).toBe(false);
   });
 
   it('sổ lỗi trống', async () => {
@@ -574,6 +787,7 @@ describe('SCR-63 Phiên UAT', () => {
               body: {
                 code: 'ERR-S6-02',
                 message: 'Còn DEF mức Nghiêm trọng hoặc Cao: DEF-002',
+                details: { defects: 'DEF-002' },
               },
             }
           : {
@@ -601,7 +815,9 @@ describe('SCR-63 Phiên UAT', () => {
     const row = main().querySelector('tr[data-uc="UC-14.4"]') as HTMLElement;
     expect(within(row).getByText('Chưa làm')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu phiên UAT' }));
-    await screen.findByText(/DEF-002/);
+    // DEF-P4-001, DEF-P4-002: câu ERR-S6-02 của danh mục kèm danh sách mã DEF từ `details`.
+    await screen.findByText('Còn lỗi mức Nghiêm trọng hoặc Cao chưa đóng');
+    expect(screen.getByTestId('err-details').textContent).toBe('Lỗi: DEF-002');
     blocked = false;
     fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu phiên UAT' }));
     const session = await screen.findByTestId('uat-session');
@@ -616,6 +832,7 @@ describe('SCR-63 Phiên UAT', () => {
     expect(r.server.calls.find((c) => c.method === 'PUT')?.body).toEqual({
       build: B,
       steps: [{ step: 2, outcome: 'fail', message: 'Nhận xét không hiện' }],
+      evidence: [],
     });
     const link = within(session).getByRole('link', { name: 'Ghi DEF từ bước 2' });
     const q = new URLSearchParams(link.getAttribute('href')?.split('?')[1]);

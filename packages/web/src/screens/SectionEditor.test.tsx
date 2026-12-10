@@ -82,7 +82,7 @@ function open(handlers: Record<string, unknown> = {}) {
       'GET /session': SESSION,
       [`GET ${BASE}/documents/SRS-01`]: { status: 200, body: VIEW },
       [`GET ${BASE}/documents`]: { status: 200, body: [VIEW.document] },
-      [`POST ${BASE}/trace/check`]: { status: 200, body: REPORT },
+      [`GET ${BASE}/trace/report`]: { status: 200, body: REPORT },
       ...(handlers as object),
     },
   });
@@ -110,6 +110,12 @@ describe('SCR-07 xem tài liệu (TSK-023)', () => {
     );
     // Số vi phạm của mục trong mục lục và ở đầu màn hình.
     expect(screen.getByTestId('trace-badge').textContent).toContain('1 vi phạm truy vết');
+  });
+
+  it('DEF-P4-024: dòng phụ hiện nhãn trạng thái tài liệu cạnh phiên bản', async () => {
+    open();
+    await ready();
+    expect(screen.getByTestId('doc-status').textContent).toBe('Nháp');
   });
 });
 
@@ -160,7 +166,7 @@ describe('SCR-07 sửa mục (TSK-024)', () => {
     await waitFor(() => expect(screen.getByTestId('saved').textContent).toContain('bbbbbbb'));
   });
 
-  it('bỏ mục có mã: chưa nhập lý do thì nút xác nhận bị khóa', async () => {
+  it('bỏ mục có mã: DEF-P4-023: chưa đủ lý do thì báo ERR-DOC-04 tại trường, không gọi máy chủ', async () => {
     const r = open({
       [`POST ${BASE}/documents/SRS-01/items/FR-PRJ-01/retire`]: {
         status: 201,
@@ -172,13 +178,14 @@ describe('SCR-07 sửa mục (TSK-024)', () => {
       screen.getByRole('button', { name: 'Bỏ mục có mã trong 1. Yêu cầu chức năng' }),
     );
     const confirm = await screen.findByRole('button', { name: 'Bỏ mục' });
-    expect((confirm as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(confirm);
+    expect(await screen.findByText('Cần nhập lý do không áp dụng (ERR-DOC-04)')).toBeTruthy();
     fireEvent.change(screen.getByLabelText(/Lý do không áp dụng/), { target: { value: 'abc' } });
-    expect((confirm as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(confirm);
+    expect(r.server.calls.some((c) => c.path.endsWith('/retire'))).toBe(false);
     fireEvent.change(screen.getByLabelText(/Lý do không áp dụng/), {
       target: { value: 'Gộp vào FR-PRJ-02' },
     });
-    expect((confirm as HTMLButtonElement).disabled).toBe(false);
     fireEvent.click(confirm);
     await waitFor(() =>
       expect(r.server.calls.find((c) => c.path.endsWith('/retire'))?.body).toEqual({
@@ -205,7 +212,8 @@ describe('SCR-07 sửa mục (TSK-024)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Sửa mục 2. Quy tắc' }));
     fireEvent.click(screen.getByRole('button', { name: 'Lưu' }));
     const box = await screen.findByTestId('unsigned-confirm');
-    expect(box.textContent).toContain('Tài liệu này đã ký và chưa có CR được duyệt');
+    // DEF-P4-026: câu cảnh báo là câu ERR-DOC-03 của danh mục.
+    expect(box.textContent).toContain('Tài liệu đã ký; cần có yêu cầu thay đổi được duyệt');
     expect(screen.getByRole('link', { name: 'Tạo CR' }).getAttribute('href')).toBe(
       '/p/SDLC-STUDIO/cr/new',
     );

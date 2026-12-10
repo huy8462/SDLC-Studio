@@ -54,7 +54,17 @@ test('FR-S6-06: duyệt bộ test case, xem ma trận độ phủ', async ({ pag
   await expect(main).toHaveAttribute('data-state', 'default');
   await expect(main).toContainText('TC-E2E-001');
   await main.getByRole('button', { name: 'Duyệt test case' }).click();
-  await expect(main).toContainText('Đã duyệt', { timeout: 30_000 });
+  // Repo SDLC-Studio có sẵn bộ TC hơn 600 mục (văn bản TC có chữ "Đã duyệt"): đợi bản ghi duyệt.
+  await expect
+    .poll(
+      () =>
+        api(page, studio, 'GET', '/projects/PHA2/s6/test-cases/approval').then(
+          () => true,
+          () => false,
+        ),
+      { timeout: 120_000 },
+    )
+    .toBe(true);
   const approval = (await api(page, studio, 'GET', '/projects/PHA2/s6/test-cases/approval')) as {
     approvedBy?: string;
   };

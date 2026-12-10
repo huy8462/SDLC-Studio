@@ -150,6 +150,37 @@ describe('SCR-22 Tiến độ tác tử', () => {
     expect(FakeSource.opened).toEqual([]);
   });
 
+  it('DEF-P4-008: đơn vị commit kèm phần ngoài phạm vi đã bị loại hiện mã và phần bị loại', async () => {
+    const PART = {
+      ...OLD,
+      units: [
+        {
+          name: 'SCR-01',
+          status: 'committed',
+          commit: '9d1e2aa77',
+          files: ['docs/UIUX/prototype/SCR-01/default.html'],
+          warning: 'ERR-S4-05',
+          warningDetail: 'scr: SCR-01; files: docs/UIUX/tokens.json',
+        },
+      ],
+    };
+    vi.stubGlobal('EventSource', FakeSource);
+    renderScreen(<AgentRuns />, {
+      path: '/p/SDLC-STUDIO/runs/R20261129-080000-old1',
+      route: '/p/:projectId/runs/:runId?',
+      handlers: {
+        'GET /session': SESSION,
+        [`GET ${P}`]: { status: 200, body: [PART] },
+        [`GET ${P}/R20261129-080000-old1`]: { status: 200, body: PART },
+      },
+    });
+    await waitFor(() => expect(screen.getByTestId('run-card')).toBeTruthy());
+    const text = document.querySelector('[data-unit="SCR-01"]')?.textContent ?? '';
+    expect(text).toContain('commit 9d1e2aa');
+    expect(text).toContain('đã loại phần ngoài phạm vi: ERR-S4-05');
+    expect(text).toContain('(scr: SCR-01; files: docs/UIUX/tokens.json)');
+  });
+
   it('chưa có lần chạy: trạng thái rỗng', async () => {
     renderScreen(<AgentRuns />, {
       path: '/p/SDLC-STUDIO/runs',
@@ -220,7 +251,8 @@ describe('chọn mô hình theo tác tử (FR-AIC-04)', () => {
         },
       },
     });
-    await waitFor(() => expect(screen.getByText('Lưu mô hình')).toBeTruthy());
+    // Cả bộ chạy song song trên Windows dựng màn hình chậm hơn 1 giây mặc định (cổng 5 dự án mẫu, Pha 4).
+    await waitFor(() => expect(screen.getByText('Lưu mô hình')).toBeTruthy(), { timeout: 10_000 });
     const input = (label: string) =>
       screen
         .getAllByLabelText(label)

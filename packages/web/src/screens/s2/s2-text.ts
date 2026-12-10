@@ -82,6 +82,44 @@ function allTables(docId: string, source: string): (SrsTable & { declares?: stri
   return out;
 }
 
+/**
+ * Bảng của mục khai báo một mã (`<!-- sdlc:item code=<MÃ> -->` rồi tiêu đề mục, tới tiêu đề cùng hoặc
+ * cao cấp hơn): với API là bảng mục, Đầu vào, Đầu ra (FR-S2-09; DEF-P4-039). Không có mục thì rỗng.
+ */
+export function itemTables(docId: string, source: string, code: string): SrsTable[] {
+  const lines = source.split('\n');
+  const esc = code.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const mark = new RegExp(`<!--\\s*sdlc:item\\s+code=${esc}(?![A-Za-z0-9.-])`);
+  const at = lines.findIndex((l) => mark.test(l));
+  if (at < 0) return [];
+  let level = 7;
+  let end = lines.length;
+  let fence = false;
+  for (let i = at + 1; i < lines.length; i++) {
+    const text = lines[i] ?? '';
+    if (FENCE.test(text)) fence = !fence;
+    if (fence) continue;
+    const h = /^(#{1,6})\s/.exec(text);
+    if (!h) continue;
+    const n = (h[1] ?? '').length;
+    if (level === 7) level = n;
+    else if (n <= level) {
+      end = i;
+      break;
+    }
+  }
+  return allTables(docId, source)
+    .filter((t) => t.line > at + 1 && t.line <= end && t.declares === undefined)
+    .map((t) => ({
+      docId: t.docId,
+      kind: t.kind,
+      line: t.line,
+      header: t.header,
+      rows: t.rows,
+      lead: t.lead,
+    }));
+}
+
 /** Bảng khai báo loại `kind` (FR, BR, NFR, SCR, API, EVT, ERR) của một tài liệu. */
 export function tablesOf(docId: string, source: string, kind: string): SrsTable[] {
   return allTables(docId, source).filter((t) => t.declares === kind);

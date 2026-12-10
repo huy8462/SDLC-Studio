@@ -35,6 +35,8 @@ export interface TaskActions {
   readonly stop: boolean;
   readonly runChecks: boolean;
   readonly decide: boolean;
+  /** Trả lại ở Đang làm (TSK-150): dừng tác tử đang làm, TSK về Sẵn sàng. */
+  readonly giveBack: boolean;
   readonly editContext: boolean;
 }
 
@@ -45,6 +47,7 @@ export function taskActions(task: Pick<Task, 'status'>, running: boolean): TaskA
     stop: running,
     runChecks: !running && (s === 'in_progress' || s === 'awaiting_accept'),
     decide: !running && s === 'awaiting_accept',
+    giveBack: s === 'in_progress',
     editContext: !running && (s === 'new' || s === 'ready' || s === 'in_progress'),
   };
 }
@@ -59,6 +62,20 @@ export function taskRuns(runs: readonly AgentRun[] | undefined, tsk: string): Ag
 /** Mã điền sẵn khi mở CR từ TSK: FR đầu tiên, không có thì DEF, không có thì mục thiết kế. */
 export function crCode(task: Pick<Task, 'code' | 'frCodes' | 'defCodes' | 'designRefs'>): string {
   return task.frCodes?.[0] ?? task.defCodes?.[0] ?? task.designRefs?.[0] ?? task.code;
+}
+
+/**
+ * Ngữ cảnh tạo CR từ SCR-54 (DEF-P4-021, TC-S5-053): mọi FR, DEF và mục thiết kế có dạng mã
+ * (SCR, API) là mã bị thay đổi; các mục thiết kế (cả operationId, tên thực thể) ghi vào mô tả.
+ */
+export function crPrefillOfTask(task: Pick<Task, 'code' | 'frCodes' | 'defCodes' | 'designRefs'>): {
+  readonly codes: string[];
+  readonly designRefs: string[];
+} {
+  const refs = task.designRefs ?? [];
+  const codeLike = refs.filter((r) => /^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$/.test(r));
+  const codes = [...(task.frCodes ?? []), ...(task.defCodes ?? []), ...codeLike];
+  return { codes: codes.length > 0 ? codes : [crCode(task)], designRefs: refs };
 }
 
 /** Đường dẫn SCR-54, SCR-55. */

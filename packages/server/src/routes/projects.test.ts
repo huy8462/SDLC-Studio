@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import {
@@ -10,7 +10,7 @@ import {
 } from '@sdlc-studio/core/testing';
 import { gitText } from '@sdlc-studio/core/git';
 import { installPaths } from '@sdlc-studio/core/install';
-import { FakeClock } from '@sdlc-studio/core/kernel';
+import { FakeClock, parseYamlValue, stringifyYaml } from '@sdlc-studio/core/kernel';
 import { createProject, defaultGates } from '@sdlc-studio/core/project';
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -227,6 +227,29 @@ describe('điểm cuối nhóm dự án, người dùng, lưu vết, tổng quan
     expect(r.json<{ code: string }>().code).toBe('SYS-02');
   });
 
+  it('mức rủi ro: tạo dự án mức Thấp có 3 cổng bắt buộc; PATCH sang Cao bật lại đủ 8 cổng (TSK-158)', async () => {
+    server = await createTestServer();
+    await server.login();
+    await call('completeSetup', 'POST', '/api/v1/setup', 201, SETUP);
+    const t = await newRepo();
+    const created = await call('createProject', 'POST', '/api/v1/projects', 201, {
+      ...projectBody(t.repo.root),
+      riskLevel: 'low',
+    });
+    const required = (b: unknown) =>
+      (b as { gates: { gate: number; required: boolean }[] }).gates
+        .filter((g) => g.required)
+        .map((g) => g.gate);
+    expect(required(created)).toEqual([2, 5, 6]);
+    const r = await server.call({
+      method: 'PATCH',
+      url: '/api/v1/projects/SDLC-STUDIO',
+      payload: { riskLevel: 'high' },
+    });
+    expect(r.statusCode).toBe(200);
+    expect(required(r.json())).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  });
+
   it('tổng quan ghi bộ đệm phân tích tệp nguồn của dự án, lần mở sau không phân tích lại (NFR-09)', async () => {
     server = await createTestServer();
     repos.push(await setupProject(server, fixtureFiles('clean')));
@@ -234,5 +257,67 @@ describe('điểm cuối nhóm dự án, người dùng, lưu vết, tổng quan
     expect(existsSync(cache)).toBe(false);
     await call('getProjectOverview', 'GET', '/api/v1/projects/SDLC-STUDIO/overview', 200);
     expect(readdirSync(cache).length).toBeGreaterThan(0);
+  });
+});
+
+/** Đổi quyền của người dùng cục bộ `huy` trong `users.yaml` của dự án (ghi một commit). */
+async function rolesOfHuy(t: TempRepo, permissions: string[]) {
+  const path = '.sdlc/project/users.yaml';
+  const users = parseYamlValue(readFileSync(join(t.repo.root, path), 'utf8'), path);
+  if (!users.ok) throw new Error(users.error.code);
+  const u = users.value as { roles: { userId: string; permissions: string[] }[] };
+  for (const r of u.roles) if (r.userId === 'huy') r.permissions = permissions;
+  await t.write({ [path]: stringifyYaml(u) });
+}
+
+describe('quyền theo SRS-00 mục 4.9 (DEF-P4-011, DEF-P4-012)', () => {
+  it('DEF-P4-011: người chỉ giữ Người soạn không tạo được dự án, không đổi được kết nối Claude (ERR-PRJ-05)', async () => {
+    server = await createTestServer();
+    const t = await setupProject(server, fixtureFiles('clean'));
+    repos.push(t);
+    await rolesOfHuy(t, ['author']);
+    const other = await newRepo();
+    const created = await server.call({
+      method: 'POST',
+      url: '/api/v1/projects',
+      payload: projectBody(other.repo.root, 'DA-B'),
+    });
+    expect([created.statusCode, created.json<{ code: string }>().code]).toEqual([
+      403,
+      'ERR-PRJ-05',
+    ]);
+    const list = await server.call({ method: 'GET', url: '/api/v1/projects' });
+    expect(list.json<{ code: string }[]>().map((p) => p.code)).toEqual(['SDLC-STUDIO']);
+    const saved = await server.call({
+      method: 'PUT',
+      url: '/api/v1/connection',
+      payload: { mode: 'subscription', models: ['m'] },
+    });
+    expect([saved.statusCode, saved.json<{ code: string }>().code]).toEqual([403, 'ERR-PRJ-05']);
+    // Giữ Quản trị dự án ở một dự án thì tạo được.
+    await rolesOfHuy(t, ['admin', 'author']);
+    const ok = await server.call({
+      method: 'POST',
+      url: '/api/v1/projects',
+      payload: projectBody(other.repo.root, 'DA-B'),
+    });
+    expect(ok.statusCode, ok.body).toBe(201);
+  });
+
+  it('DEF-P4-012: người chỉ giữ Người ký không chạy được kiểm tra truy vết nhưng xem được kết quả', async () => {
+    server = await createTestServer();
+    const t = await setupProject(server, fixtureFiles('clean'));
+    repos.push(t);
+    const base = '/api/v1/projects/SDLC-STUDIO/trace';
+    expect(
+      (await server.call({ method: 'POST', url: `${base}/check`, payload: {} })).statusCode,
+    ).toBe(200);
+    await rolesOfHuy(t, ['signer']);
+    const denied = await server.call({ method: 'POST', url: `${base}/check`, payload: {} });
+    expect([denied.statusCode, denied.json<{ code: string }>().code]).toEqual([403, 'ERR-PRJ-05']);
+    const report = await server.call({ method: 'GET', url: `${base}/report` });
+    expect(report.statusCode).toBe(200);
+    expect(matchesContract('getTraceReport', 200, report.json()).errors).toBe('');
+    expect(report.json<{ violations: unknown[] }>().violations).toEqual([]);
   });
 });

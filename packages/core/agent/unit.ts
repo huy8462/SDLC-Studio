@@ -7,7 +7,7 @@
  * `.git/`, không phải liên kết tượng trưng, tối đa 2 MB (bị loại: ERR-PRJ-05). Kiểm cấu trúc: tệp
  * `.md` qua `parseDocument`, tệp `_data/*.yaml` đọc được (bị loại: mã lỗi của bộ đọc).
  */
-import { lstatSync, readFileSync } from 'node:fs';
+import { lstatSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { parseDocument } from '../docstore/parse.js';
@@ -24,7 +24,7 @@ import {
   type WorktreeChange,
 } from '../git/index.js';
 import { ok, parseYamlValue, type AppError, type Result } from '../kernel/index.js';
-import type { AgentDefinition } from './definition.js';
+import type { AgentDefinition, UnitWarning } from './definition.js';
 import type { RunUnit } from './model.js';
 
 export const UNIT_MAX_BYTES = 2 * 1024 * 1024;
@@ -43,7 +43,8 @@ export interface UnitContext {
   readonly author: CommitAuthor;
   readonly commitOptions?: CommitOptions;
   /** Việc của định nghĩa tác tử trước khi kiểm đơn vị (`AgentDefinition.beforeUnit`). */
-  readonly prepare?: (name: string) => Promise<Result<void>>;
+  // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- Result<void> của hàm cũ vẫn hợp lệ
+  readonly prepare?: (name: string) => Promise<Result<void | UnitWarning>>;
 }
 
 export interface UnitVerdict {
@@ -142,6 +143,21 @@ export async function commitUnit(
     return ok({ unit, offending });
   };
   if (!prepared.ok) return reject(prepared.error.code, files, errorDetail(prepared.error));
+  // DEF-P4-008: định nghĩa tác tử đã hoàn nguyên phần ngoài phạm vi; không còn gì hợp lệ thì loại.
+  const warning = typeof prepared.value === 'object' ? prepared.value : undefined;
+  if (warning !== undefined && changes.length === 0) {
+    const all = before.value.filter((c) => !keepOut.has(c.path)).map((c) => c.path);
+    const discarded = await discardChanges(ctx.dir, ctx.def.keepOut ?? []);
+    if (!discarded.ok) return discarded;
+    const unit: RunUnit = {
+      name,
+      status: 'rejected',
+      files: all,
+      rejectReason: warning.code,
+      ...(warning.detail === undefined ? {} : { rejectDetail: warning.detail }),
+    };
+    return ok({ unit, offending: all });
+  }
   const outside = outOfScope(ctx.def, ctx.dir, changes);
   if (outside.length > 0) return reject(OUT_OF_SCOPE, outside, `files: ${outside.join(', ')}`);
   const broken = structureError(ctx.dir, changes);
@@ -175,8 +191,34 @@ export async function commitUnit(
     `unit: ${name}`,
   ]);
   if (!mark.ok) return mark;
+  const partial =
+    warning === undefined
+      ? {}
+      : {
+          warning: warning.code,
+          ...(warning.detail === undefined ? {} : { warningDetail: warning.detail }),
+        };
   return ok({
-    unit: { name, status: 'committed', commit: done.value.commit, files },
+    unit: { name, status: 'committed', commit: done.value.commit, files, ...partial },
     offending: [],
   });
+}
+
+/**
+ * Hoàn nguyên `paths` trong cây phụ `dir` về commit đầu của cây (trước đơn vị đang kiểm): tệp có ở
+ * đó thì lấy lại nội dung cũ, tệp mới thì xóa (DEF-P4-008: loại phần ngoài phạm vi, giữ phần còn lại).
+ */
+export async function revertPaths(dir: string, paths: readonly string[]): Promise<Result<void>> {
+  for (const p of paths) {
+    const known = await git(dir, ['cat-file', '-e', `HEAD:${p}`]);
+    if (known.ok) {
+      const back = await git(dir, ['checkout', 'HEAD', '--', p]);
+      if (!back.ok) return back;
+    } else {
+      rmSync(join(dir, p), { force: true });
+      const unstaged = await git(dir, ['rm', '-q', '--cached', '--ignore-unmatch', '--', p]);
+      if (!unstaged.ok) return unstaged;
+    }
+  }
+  return ok(undefined);
 }

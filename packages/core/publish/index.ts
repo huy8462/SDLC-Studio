@@ -4,3 +4,5 @@ export * from './html.js';
 export * from './docx.js';
 export * from './xlsx.js';
 export * from './exports.js';
+export * from './zip.js';
+export * from './images.js';

@@ -1,8 +1,9 @@
 /**
  * Chỉ thị `<!-- sdlc:... -->` trong tệp nguồn (mục 3.4 và 3.7 của DDD tổng quan).
  *
- * Bốn chỉ thị: `sdlc:table declares=<LOẠI>`, `sdlc:item code=<MÃ> [status=na reason="..."]`,
- * `sdlc:diagram type=<loại> ref=<mã hoặc tên>`, `sdlc:changelog`.
+ * Sáu chỉ thị: `sdlc:table declares=<LOẠI>`, `sdlc:item code=<MÃ> [status=na reason="..."]`,
+ * `sdlc:diagram type=<loại> ref=<mã hoặc tên>`, `sdlc:changelog`, và hai chỉ thị đánh dấu bảng bước
+ * của mục OPS (mục 3.3 của DDD-08; TSK-170): `sdlc:steps`, `sdlc:rollback`.
  */
 import { isUncodedKind } from './code-kinds.js';
 import { DIAGRAM_TYPES, type DiagramType } from './model.js';
@@ -11,7 +12,9 @@ export type Directive =
   | { readonly name: 'table'; readonly declares: string }
   | { readonly name: 'item'; readonly code: string; readonly na?: { readonly reason: string } }
   | { readonly name: 'diagram'; readonly type: DiagramType; readonly ref: string }
-  | { readonly name: 'changelog' };
+  | { readonly name: 'changelog' }
+  | { readonly name: 'steps' }
+  | { readonly name: 'rollback' };
 
 export type DirectiveParse =
   | { readonly ok: true; readonly directive: Directive }
@@ -31,6 +34,8 @@ const ALLOWED: Readonly<Record<string, readonly string[]>> = {
   item: ['code', 'status', 'reason'],
   diagram: ['type', 'ref'],
   changelog: [],
+  steps: [],
+  rollback: [],
 };
 
 const fail = (reason: string): DirectiveParse => ({ ok: false, reason });
@@ -86,6 +91,9 @@ export function parseDirective(html: string): DirectiveParse {
       }
       return { ok: true, directive: { name, type: type as DiagramType, ref } };
     }
+    case 'steps':
+    case 'rollback':
+      return { ok: true, directive: { name } };
     default:
       return { ok: true, directive: { name: 'changelog' } };
   }

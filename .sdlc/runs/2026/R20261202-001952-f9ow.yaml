@@ -1,0 +1,14 @@
+runId: R20261202-001952-f9ow
+stage: 1
+agentType: review
+model: claude-opus-5-5
+connectionMode: subscription
+startedBy: huy
+startedAt: 2026-12-02T00:19:55Z
+outcome: completed
+target: G1#1
+units: []
+endedAt: 2026-12-02T00:20:59Z
+inputTokens: 198204
+outputTokens: 5421
+costNote: subscription

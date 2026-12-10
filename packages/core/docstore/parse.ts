@@ -277,6 +277,8 @@ function parse(path: string, bytes: Uint8Array, options: ParseOptions): ParsedDo
     } else if (d.name === 'table') {
       if (next?.type !== 'table') fail(line, 'sau sdlc:table phải là một bảng');
       declaringTables.set(at, d.declares);
+    } else if (d.name === 'steps' || d.name === 'rollback') {
+      if (next?.type !== 'table') fail(line, `sau sdlc:${d.name} phải là một bảng`);
     } else {
       if (!next || directives.has(at)) {
         fail(line, 'sau sdlc:item phải là một tiêu đề hoặc một khối');

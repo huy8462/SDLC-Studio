@@ -199,6 +199,7 @@ Stored in: `.sdlc/stages/S5/checks/TSK-<nnn>/<số>.yaml`. Managing component: C
 | `tool` | string | M |  | Tool |
 | `outcome` | enum[pass, fail, not_run] | M |  | Outcome |
 | `findings` | list:ToolFinding | M |  | Findings |
+| `coveragePercent` | decimal | O | 0..100, one decimal place; when ToolConfig has coverageReport | Line coverage |
 
 #### TSK review result (`TaskReview`)
 
@@ -247,6 +248,7 @@ Stored in: `.sdlc/project/tools.yaml`. Managing component: CMP-25. Shared by API
 | `reportPath` | path | O | Required when resultMode is not exit_code and the command has no {report} (report in a temporary folder) | Report file |
 | `highLevel` | enum[note, warning, error] | O | Default error; required for sast, secrets, dependencies | Level regarded as "high" |
 | `jsonPath` | string | O | For json_map; dot-separated keys, empty means the root is the array | Location of the difference array |
+| `coverageReport` | path | O | Relative to the repo root; Istanbul json-summary file (total.lines.pct) | Coverage summary file |
 <!-- GEN:ENTITIES:END -->
 
 The "code change" of SRS-05 is not stored as a file: it is read from the git history of the main branch (commits, changed files, codes recorded in messages and in test files) through the function `codeChanges(task)`.

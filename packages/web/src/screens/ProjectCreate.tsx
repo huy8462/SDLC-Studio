@@ -12,10 +12,16 @@ import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 
-import { isApiError } from '../api/client.js';
-import { useCreateProject, useSession, type CreateProjectBody } from '../api/endpoints.js';
+import { ApiError, isApiError } from '../api/client.js';
+import {
+  useCreateProject,
+  useInstallPermissions,
+  useSession,
+  type CreateProjectBody,
+} from '../api/endpoints.js';
 import { AppShell, PageHeader, Screen } from '../components/AppShell.js';
 import { ErrorAlert } from '../components/DataState.js';
+import { requiredGates } from '../lib/risk.js';
 
 /** Gói miền của bản cài đặt; thay bằng `listDomainPacks` khi điểm cuối đó có (FR-PUB-08). */
 export const DOMAIN_PACKS = ['default'] as const;
@@ -55,6 +61,9 @@ export function ProjectCreate() {
   const navigate = useNavigate();
   const session = useSession();
   const create = useCreateProject();
+  // Người không giữ Quản trị dự án (quyền cấp bản cài đặt) thấy ERR-PRJ-05 ngay khi mở (DEF-P4-065).
+  const install = useInstallPermissions();
+  const denied = install.isSuccess && !install.data.includes('admin');
   const [form, setForm] = useState<CreateProjectBody>({
     code: '',
     name: '',
@@ -107,6 +116,7 @@ export function ProjectCreate() {
           sub={t('create.sub')}
           crumbs={<Link to="/projects">{t('projects.title')}</Link>}
         />
+        {denied ? <ErrorAlert error={new ApiError('ERR-PRJ-05', 403, 'ERR-PRJ-05')} /> : null}
         {generalError ? <ErrorAlert error={err} /> : null}
         <section className="card">
           <div className="card-h">
@@ -198,8 +208,11 @@ export function ProjectCreate() {
                   }
                 />
               </div>
+              <p className="dim" data-testid="risk-gates">
+                {t('create.riskGates', { gates: requiredGates(form.riskLevel).join(', ') })}
+              </p>
               <div className="form-actions">
-                <Button type="submit" loading={create.isPending}>
+                <Button type="submit" loading={create.isPending} disabled={denied}>
                   {t('create.submit')}
                 </Button>
                 <Button component={Link} to="/projects" variant="default">

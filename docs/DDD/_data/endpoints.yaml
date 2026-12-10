@@ -362,6 +362,18 @@ endpoints:
 - doc: DDD-00
   group: Truy vết
   method: GET
+  path: /projects/{projectId}/trace/report
+  operation: getTraceReport
+  summary: Xem kết quả kiểm tra truy vết (chỉ đọc, mọi quyền; CR số 16)
+  scr: SCR-07
+  fr: FR-TRC-01, FR-DOC-04
+  cmp: CMP-03
+  input: "{commit:commit}"
+  output: TraceReport
+  errors: ERR-TRC-01
+- doc: DDD-00
+  group: Truy vết
+  method: GET
   path: /projects/{projectId}/trace/matrix
   operation: getTraceMatrix
   summary: Ma trận truy vết theo tầng, lọc theo pha và theo chỗ thiếu
@@ -512,9 +524,61 @@ endpoints:
   scr: SCR-09, SCR-13
   fr: FR-PUB-01, FR-PUB-02, FR-PUB-03, FR-PUB-04, FR-TRC-08
   cmp: CMP-08
-  input: "{kind:enum[document, spec_table, trace_matrix]!, docId:string, table:string, format:enum[docx, html, xlsx]!, language:enum[vi, en]!}"
+  input: "{kind:enum[document, spec_table, trace_matrix]!, docId:string, table:string, format:enum[docx, html, xlsx]!, language:enum[vi, en]!, commit:string, layers:string, phase:integer, status:enum[all, gaps, full], query:string}"
   output: ExportFile
   errors: ERR-PUB-01, ERR-PUB-02
+  inputSchema:
+    type: object
+    properties:
+      kind:
+        type: string
+        enum:
+        - document
+        - spec_table
+        - trace_matrix
+      docId:
+        type: string
+      table:
+        type: string
+      format:
+        type: string
+        enum:
+        - docx
+        - html
+        - xlsx
+      language:
+        type: string
+        enum:
+        - vi
+        - en
+      commit:
+        type: string
+        pattern: ^[0-9a-f]{7,40}$
+        description: Commit cần xuất (FR-PUB-03); bỏ trống là đầu nhánh
+      layers:
+        type: string
+        description: "Ma trận truy vết: chuỗi tầng đang hiển thị (FR-TRC-08)"
+      phase:
+        type: integer
+        minimum: 0
+        maximum: 4
+        description: "Ma trận truy vết: lọc pha"
+      status:
+        type: string
+        enum:
+        - all
+        - gaps
+        - full
+        description: "Ma trận truy vết: lọc tình trạng liên kết"
+      query:
+        type: string
+        maxLength: 100
+        description: "Ma trận truy vết: cụm tìm mã"
+    additionalProperties: false
+    required:
+    - kind
+    - format
+    - language
 - doc: DDD-00
   group: Xuất bản và song ngữ
   method: GET
@@ -1195,6 +1259,18 @@ endpoints:
   output: "{rows:list:object!, stats:AssignmentStats!}"
 - doc: DDD-03
   group: Giai đoạn 3
+  method: PUT
+  path: /projects/{projectId}/s3/assignment/{fr}
+  operation: saveFrAssignment
+  summary: Sửa gán một FR vào CMP (ghi đè trong quy tắc gán, sinh lại bảng gán của TSD; CR số 16)
+  scr: SCR-43
+  fr: FR-S3-06
+  cmp: CMP-23
+  input: "{cmps:list:string!}"
+  output: "{rows:list:object!, stats:AssignmentStats!}"
+  errors: ERR-DOC-03
+- doc: DDD-03
+  group: Giai đoạn 3
   method: GET
   path: /projects/{projectId}/s3/data-model
   operation: getDataModel
@@ -1214,6 +1290,48 @@ endpoints:
   cmp: CMP-23
   output: ApiDiff[]
   errors: ERR-S3-03
+- doc: DDD-03
+  group: Giai đoạn 3
+  method: GET
+  path: /projects/{projectId}/s3/integrations
+  operation: listIntegrationApis
+  summary: Hợp đồng tích hợp theo mã API của SRS và thao tác của từng hợp đồng (CR số 16)
+  scr: SCR-45
+  fr: FR-S3-08
+  cmp: CMP-23
+  output: "{contracts:list:object!}"
+  errors: ERR-S3-03
+  outputSchema:
+    type: object
+    properties:
+      contracts:
+        type: array
+        items:
+          type: object
+          properties:
+            api:
+              type: string
+              pattern: ^API-\d{2}$
+            name:
+              type: string
+            component:
+              type: string
+            transport:
+              type: string
+            operations:
+              type: array
+              items:
+                type: string
+          additionalProperties: false
+          required:
+          - api
+          - name
+          - component
+          - transport
+          - operations
+    additionalProperties: false
+    required:
+    - contracts
 - doc: DDD-03
   group: Giai đoạn 3
   method: GET
@@ -1456,7 +1574,33 @@ endpoints:
   scr: SCR-54
   fr: FR-S5-03, FR-S5-11, FR-S5-14, FR-S5-19
   cmp: CMP-25
-  output: "{task:Task!, context:ContextPack!, checks:list:TaskCheckResult!, review:TaskReview, changes:list:object!}"
+  output: "{task:Task!, context:ContextPack!, checks:list:TaskCheckResult!, review:TaskReview, changes:list:object!, pendingRevision:integer}"
+  outputSchema:
+    type: object
+    properties:
+      task:
+        $ref: "#/components/schemas/Task"
+      context:
+        $ref: "#/components/schemas/ContextPack"
+      checks:
+        type: array
+        items:
+          $ref: "#/components/schemas/TaskCheckResult"
+      review:
+        $ref: "#/components/schemas/TaskReview"
+      changes:
+        type: array
+        items:
+          type: object
+      pendingRevision:
+        type: integer
+        description: Số bản sửa đổi chưa duyệt khi TSK mới chỉ có trong bản sửa đổi đó
+    additionalProperties: false
+    required:
+    - task
+    - context
+    - checks
+    - changes
 - doc: DDD-05
   group: Giai đoạn 5
   method: PUT
@@ -1655,7 +1799,7 @@ endpoints:
   scr: SCR-61
   fr: FR-S6-09
   cmp: CMP-26
-  input: "{steps:list:StepResult!}"
+  input: "{steps:list:StepResult!, evidence:list:path}"
   output: TcResult
   errors: ERR-S6-06
 - doc: DDD-06
@@ -1678,9 +1822,56 @@ endpoints:
   scr: SCR-62
   fr: FR-S6-10
   cmp: CMP-26
-  input: "{tc:code, uatStep:string, requirement:code, outOfScope:boolean, crCode:string, build:string!, severity:enum[critical, high, medium, low], reproSteps:text!, source:enum[sit, uat, performance, security]!}"
+  input: "{title:string!, tc:code, uatStep:string, requirement:code, outOfScope:boolean, crCode:string, build:string!, severity:enum[critical, high, medium, low], reproSteps:text!, source:enum[sit, uat, performance, security]!, evidence:list:path}"
   output: Defect
   errors: ERR-S6-05
+  inputSchema:
+    type: object
+    properties:
+      title:
+        type: string
+        minLength: 5
+        maxLength: 150
+      tc:
+        type: string
+        pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
+      uatStep:
+        type: string
+      requirement:
+        type: string
+        pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
+      outOfScope:
+        type: boolean
+      crCode:
+        type: string
+      build:
+        type: string
+      severity:
+        type: string
+        enum:
+        - critical
+        - high
+        - medium
+        - low
+      reproSteps:
+        type: string
+      source:
+        type: string
+        enum:
+        - sit
+        - uat
+        - performance
+        - security
+      evidence:
+        type: array
+        items:
+          type: string
+    additionalProperties: false
+    required:
+    - title
+    - build
+    - reproSteps
+    - source
 - doc: DDD-06
   group: Giai đoạn 6
   method: POST
@@ -1726,7 +1917,7 @@ endpoints:
   scr: SCR-63
   fr: FR-S6-14, FR-S6-21
   cmp: CMP-26
-  input: "{build:string!, steps:list:StepResult!}"
+  input: "{build:string!, steps:list:StepResult!, evidence:list:path}"
   output: UatResult
   errors: ERR-S6-06
 - doc: DDD-06
@@ -1741,6 +1932,27 @@ endpoints:
   input: "{build:string!}"
   output: Document
   errors: ERR-S6-02
+- doc: DDD-06
+  group: Giai đoạn 6
+  method: POST
+  path: /projects/{projectId}/s6/evidence
+  operation: uploadEvidence
+  summary: Tải lên tệp bằng chứng (PNG, JPEG, PDF, TXT, tối đa 10 MB), lưu theo mã băm
+  scr: SCR-61, SCR-62, SCR-63
+  fr: FR-S6-09, FR-S6-10, FR-S6-14
+  cmp: CMP-26
+  input: file
+  output: "{path:path!, sha256:string!}"
+- doc: DDD-06
+  group: Giai đoạn 6
+  method: GET
+  path: /projects/{projectId}/s6/evidence/{evidenceId}
+  operation: downloadEvidence
+  summary: Tải về tệp bằng chứng
+  scr: SCR-60, SCR-61, SCR-62, SCR-63
+  fr: FR-S6-09, FR-S6-10, FR-S6-14
+  cmp: CMP-26
+  output: file
 - doc: DDD-07
   group: Giai đoạn 7
   method: GET
@@ -1795,8 +2007,18 @@ endpoints:
   fr: FR-S7-04, FR-S7-05
   cmp: CMP-27
   input: "{build:string!, environment:string!, nfrs:list:string}"
-  output: PerfResult
+  output: PerfResult[]
   errors: ERR-S7-06
+- doc: DDD-07
+  group: Giai đoạn 7
+  method: GET
+  path: /projects/{projectId}/s7/perf/scenarios
+  operation: listPerfScenarios
+  summary: Kịch bản tải theo NFR (ngưỡng, chỉ số, tải)
+  scr: SCR-67
+  fr: FR-S7-04, FR-S7-05
+  cmp: CMP-27
+  output: PerfScenario[]
 - doc: DDD-07
   group: Giai đoạn 7
   method: GET
@@ -1851,7 +2073,7 @@ endpoints:
   fr: FR-S7-20
   cmp: CMP-27
   input: file
-  output: SecurityFinding[]
+  output: PentestImport
   errors: ERR-S7-07
 - doc: DDD-07
   group: Giai đoạn 7
@@ -1917,6 +2139,16 @@ endpoints:
   cmp: CMP-27
   input: "{build:string!, environment:string!, performedBy:string!, date:date!, actualMinutes:integer!, passed:boolean!}"
   output: RollbackDrill
+- doc: DDD-07
+  group: Giai đoạn 7
+  method: GET
+  path: /projects/{projectId}/s7/evidence/{rel}
+  operation: getEvidencePack
+  summary: Gói bằng chứng đã lập của một bản phát hành
+  scr: SCR-72
+  fr: FR-S7-12
+  cmp: CMP-27
+  output: EvidencePack
 - doc: DDD-07
   group: Giai đoạn 7
   method: POST
@@ -2019,6 +2251,16 @@ endpoints:
 - doc: DDD-08
   group: Giai đoạn 8
   method: GET
+  path: /projects/{projectId}/s8/ops-items
+  operation: listOpsItems
+  summary: Mục OPS kèm bước, bước quay lui và trạng thái chạy thử (CR số 16)
+  scr: SCR-74
+  fr: FR-S8-01, FR-S8-02, FR-S8-04
+  cmp: CMP-28
+  output: OpsItem[]
+- doc: DDD-08
+  group: Giai đoạn 8
+  method: GET
   path: /projects/{projectId}/s8/trials
   operation: listTrialRuns
   summary: Kết quả chạy thử runbook và mục đã lệch mã băm
@@ -2042,13 +2284,23 @@ endpoints:
 - doc: DDD-08
   group: Giai đoạn 8
   method: GET
+  path: /projects/{projectId}/s8/ug-items
+  operation: listUgItems
+  summary: Mục UG kèm bước và ảnh (CR số 16)
+  scr: SCR-77
+  fr: FR-S8-05, FR-S8-06
+  cmp: CMP-28
+  output: UgItem[]
+- doc: DDD-08
+  group: Giai đoạn 8
+  method: GET
   path: /projects/{projectId}/s8/ug-coverage
   operation: getUgCoverage
   summary: SCR và ERR dành cho người dùng cuối chưa có mục UG
   scr: SCR-77
   fr: FR-S8-05, FR-S8-06, FR-S8-07, FR-S8-16
   cmp: CMP-28
-  output: "{missingScreens:list:string!, missingErrors:list:string!, errorHelp:list:ErrorHelp!}"
+  output: "{missingScreens:list:string!, missingErrors:list:string!, errorHelp:list:ErrorHelp!, itemIssues:list:Violation!}"
 - doc: DDD-08
   group: Giai đoạn 8
   method: POST
@@ -2071,7 +2323,18 @@ endpoints:
   fr: FR-S8-08
   cmp: CMP-28
   input: "{rel:string}"
-  output: Screenshot[]
+  output: "{screenshots:list:Screenshot!, failures:list:CaptureStepFailure!}"
+- doc: DDD-08
+  group: Giai đoạn 8
+  method: GET
+  path: /projects/{projectId}/s8/screenshots/file
+  operation: downloadGuideScreenshot
+  summary: Tải về một ảnh của thư viện ảnh hướng dẫn sử dụng (PNG) để hiện trên màn hình
+  scr: SCR-78
+  fr: FR-S8-08
+  cmp: CMP-28
+  input: "{path:path!}"
+  output: file
 - doc: DDD-08
   group: Giai đoạn 8
   method: POST

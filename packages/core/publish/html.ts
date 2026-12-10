@@ -5,6 +5,7 @@
  * `templates/<loại>/template.html.hbs` của gói miền; thiếu khung thì ERR-PUB-01. Khung dùng cú pháp
  * con của Handlebars: `{{tên}}` (có thoát ký tự) và `{{{tên}}}` (HTML đã dựng).
  */
+import { dataUri } from './images.js';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -117,7 +118,11 @@ function runsHtml(runs: readonly Run[]): string {
     .join('');
 }
 
-function blockHtml(b: PubBlock, svgs: ReadonlyMap<string, string>): string {
+function blockHtml(
+  b: PubBlock,
+  svgs: ReadonlyMap<string, string>,
+  images: ReadonlyMap<string, Uint8Array> = new Map(),
+): string {
   switch (b.kind) {
     case 'heading': {
       const level = Math.min(6, b.level + 1); // h1 dành cho tiêu đề ở trang đầu.
@@ -141,17 +146,26 @@ function blockHtml(b: PubBlock, svgs: ReadonlyMap<string, string>): string {
     }
     case 'code':
       return `<pre><code>${escapeHtml(b.text)}</code></pre>`;
-    case 'image':
-      // Ảnh ngoài không nhúng (bản xuất một tệp, không gọi mạng): giữ chữ thay thế.
-      return `<p class="img">[${escapeHtml(b.alt || b.src)}]</p>`;
+    case 'image': {
+      // Ảnh trong repo nhúng dạng dữ liệu nội tuyến (FR-S8-12); ảnh ngoài không nhúng (bản xuất một
+      // tệp, không gọi mạng): giữ chữ thay thế.
+      const png = images.get(b.src);
+      return png === undefined
+        ? `<p class="img">[${escapeHtml(b.alt || b.src)}]</p>`
+        : `<figure class="img"><img src="${dataUri(png)}" alt="${escapeHtml(b.alt || b.src)}" style="max-width:100%"></figure>`;
+    }
     case 'diagram':
       return `<figure class="diagram" data-diagram="${escapeHtml(b.id)}">${svgs.get(b.id) ?? ''}</figure>`;
   }
 }
 
 /** Phần thân của tài liệu. */
-export function bodyHtml(doc: PubDoc, svgs: ReadonlyMap<string, string>): string {
-  return doc.blocks.map((b) => blockHtml(b, svgs)).join('\n');
+export function bodyHtml(
+  doc: PubDoc,
+  svgs: ReadonlyMap<string, string>,
+  images: ReadonlyMap<string, Uint8Array> = new Map(),
+): string {
+  return doc.blocks.map((b) => blockHtml(b, svgs, images)).join('\n');
 }
 
 export const PUB_CSS = `
@@ -175,6 +189,7 @@ export function renderHtml(
   doc: PubDoc,
   template: string,
   svgs: ReadonlyMap<string, string> = new Map(),
+  images: ReadonlyMap<string, Uint8Array> = new Map(),
 ): string {
   const m = doc.meta;
   const l = LABELS[m.language];
@@ -190,7 +205,7 @@ export function renderHtml(
     style: PUB_CSS,
     draftBanner: m.draft ? `<div class="draft" role="note">${escapeHtml(l.draft)}</div>` : '',
     cover,
-    body: bodyHtml(doc, svgs),
+    body: bodyHtml(doc, svgs, images),
     footer,
   });
 }
@@ -219,6 +234,8 @@ export interface HtmlExportOptions {
   readonly render?: (
     diagrams: readonly { id: string; source: string }[],
   ) => Promise<Result<readonly { id: string; svg: string }[]>>;
+  /** Ảnh PNG theo đường dẫn ghi trong tài liệu (đã đổi theo ngôn ngữ bản xuất). */
+  readonly images?: ReadonlyMap<string, Uint8Array>;
 }
 
 /** Xuất một tài liệu ra HTML: khung, vẽ sơ đồ, ghi tệp. Trả tên tệp và đường dẫn. */
@@ -236,6 +253,10 @@ export async function exportHtml(
     svgs = new Map(drawn.value.map((d) => [d.id, d.svg]));
   }
   const fileName = exportFileName(doc.meta, 'html');
-  const written = writeAtomic(options.outDir, fileName, renderHtml(doc, template.value, svgs));
+  const written = writeAtomic(
+    options.outDir,
+    fileName,
+    renderHtml(doc, template.value, svgs, options.images),
+  );
   return written.ok ? ok({ fileName, path: written.value }) : written;
 }

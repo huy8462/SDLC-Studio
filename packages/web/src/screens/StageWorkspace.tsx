@@ -12,9 +12,11 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 
 import {
+  useGates,
   useSession,
   useStageWorkspace,
   useStartRun,
+  useSubmissions,
   useSubmitToGate,
   type DocumentMeta,
   type GateState,
@@ -132,8 +134,12 @@ function DocTable({
 
 function GateCard({ gate, base }: { readonly gate: GateState; readonly base: string }) {
   const { t } = useTranslation();
+  const { projectId = '' } = useParams();
   const g = `${base}/gate/${gate.gate}`;
   const seq = gate.lastSubmission;
+  // Lần nộp gần nhất bị trả lại: người soạn thấy ai trả lại và lý do (FR-GAT-08).
+  const subs = useSubmissions(projectId, gate.gate);
+  const returned = subs.data?.find((s) => s.seq === seq)?.returned;
   return (
     <section className="card" data-testid="gate-card">
       <div className="card-h">
@@ -154,6 +160,17 @@ function GateCard({ gate, base }: { readonly gate: GateState; readonly base: str
             </>
           ) : null}
         </dl>
+        {returned ? (
+          <div className="alert t-yellow" role="status" data-testid="returned">
+            <span className="a-t">
+              {t('workspace.returnedTitle', {
+                seq: returned.submissionSeq,
+                role: returned.signRole,
+              })}
+            </span>
+            <span>{t('workspace.returnedBody', { by: returned.by, reason: returned.reason })}</span>
+          </div>
+        ) : null}
         <div className="row">
           {seq === undefined ? null : (
             <>
@@ -226,8 +243,15 @@ function AgentsCard({ ws, base }: { readonly ws: Workspace; readonly base: strin
 
 function WorkspaceBody({ ws, base }: { readonly ws: Workspace; readonly base: string }) {
   const { t } = useTranslation();
+  const { projectId = '' } = useParams();
   const notOpen = ws.gate.status === 'not_open';
   const before = PREREQUISITES[ws.stage] ?? [];
+  // Cổng còn thiếu (ERR-GAT-01): cổng đứng trước chưa Đã ký.
+  const gates = useGates(projectId);
+  const missing = before.filter((n) => {
+    const st = gates.data?.find((g) => g.gate === n)?.status;
+    return st !== undefined && st !== 'signed' && st !== 'reopened';
+  });
   return (
     <div className="split">
       <div className="stack">
@@ -239,6 +263,13 @@ function WorkspaceBody({ ws, base }: { readonly ws: Workspace; readonly base: st
                 gates: before.map((n) => t('gate.label', { n })).join(', '),
               })}
             </span>
+            {missing.length > 0 ? (
+              <span data-testid="missing-gates">
+                {t('workspace.notOpenMissing', {
+                  gates: missing.map((n) => t('gate.label', { n })).join(', '),
+                })}
+              </span>
+            ) : null}
           </div>
         ) : null}
         {ws.gate.status === 'reopened' && ws.gate.reopenedBy?.length ? (

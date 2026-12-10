@@ -1506,6 +1506,52 @@ paths:
                 $ref: "#/components/schemas/Error"
       x-errors:
       - ERR-TRC-01
+  /api/v1/projects/{projectId}/trace/report:
+    get:
+      operationId: getTraceReport
+      summary: Xem kết quả kiểm tra truy vết (chỉ đọc, mọi quyền; CR số 16)
+      tags:
+      - Truy vết
+      x-ddd: DDD-00
+      x-cmp: CMP-03
+      x-scr:
+      - SCR-07
+      x-fr:
+      - FR-TRC-01
+      - FR-DOC-04
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: commit
+        in: query
+        required: false
+        schema:
+          type: string
+          pattern: ^[0-9a-f]{40}$
+      responses:
+        "200":
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TraceReport"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          description: "Vi phạm quy tắc nghiệp vụ: ERR-TRC-01"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-errors:
+      - ERR-TRC-01
   /api/v1/projects/{projectId}/trace/matrix:
     get:
       operationId: getTraceMatrix
@@ -2249,6 +2295,29 @@ paths:
                   enum:
                   - vi
                   - en
+                commit:
+                  type: string
+                  pattern: ^[0-9a-f]{7,40}$
+                  description: Commit cần xuất (FR-PUB-03); bỏ trống là đầu nhánh
+                layers:
+                  type: string
+                  description: "Ma trận truy vết: chuỗi tầng đang hiển thị (FR-TRC-08)"
+                phase:
+                  type: integer
+                  minimum: 0
+                  maximum: 4
+                  description: "Ma trận truy vết: lọc pha"
+                status:
+                  type: string
+                  enum:
+                  - all
+                  - gaps
+                  - full
+                  description: "Ma trận truy vết: lọc tình trạng liên kết"
+                query:
+                  type: string
+                  maxLength: 100
+                  description: "Ma trận truy vết: cụm tìm mã"
               additionalProperties: false
               required:
               - kind
@@ -4696,6 +4765,75 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+  /api/v1/projects/{projectId}/s3/assignment/{fr}:
+    put:
+      operationId: saveFrAssignment
+      summary: Sửa gán một FR vào CMP (ghi đè trong quy tắc gán, sinh lại bảng gán của TSD; CR số 16)
+      tags:
+      - Giai đoạn 3
+      x-ddd: DDD-03
+      x-cmp: CMP-23
+      x-scr:
+      - SCR-43
+      x-fr:
+      - FR-S3-06
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                cmps:
+                  type: array
+                  items:
+                    type: string
+              additionalProperties: false
+              required:
+              - cmps
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: fr
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  rows:
+                    type: array
+                    items:
+                      type: object
+                  stats:
+                    $ref: "#/components/schemas/AssignmentStats"
+                additionalProperties: false
+                required:
+                - rows
+                - stats
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          description: "Vi phạm quy tắc nghiệp vụ: ERR-DOC-03"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-errors:
+      - ERR-DOC-03
   /api/v1/projects/{projectId}/s3/data-model:
     get:
       operationId: getDataModel
@@ -4768,6 +4906,74 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/ApiDiff"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          description: "Vi phạm quy tắc nghiệp vụ: ERR-S3-03"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      x-errors:
+      - ERR-S3-03
+  /api/v1/projects/{projectId}/s3/integrations:
+    get:
+      operationId: listIntegrationApis
+      summary: Hợp đồng tích hợp theo mã API của SRS và thao tác của từng hợp đồng (CR số 16)
+      tags:
+      - Giai đoạn 3
+      x-ddd: DDD-03
+      x-cmp: CMP-23
+      x-scr:
+      - SCR-45
+      x-fr:
+      - FR-S3-08
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  contracts:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        api:
+                          type: string
+                          pattern: ^API-\d{2}$
+                        name:
+                          type: string
+                        component:
+                          type: string
+                        transport:
+                          type: string
+                        operations:
+                          type: array
+                          items:
+                            type: string
+                      additionalProperties: false
+                      required:
+                      - api
+                      - name
+                      - component
+                      - transport
+                      - operations
+                additionalProperties: false
+                required:
+                - contracts
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":
@@ -5880,6 +6086,9 @@ paths:
                     type: array
                     items:
                       type: object
+                  pendingRevision:
+                    type: integer
+                    description: Số bản sửa đổi chưa duyệt khi TSK mới chỉ có trong bản sửa đổi đó
                 additionalProperties: false
                 required:
                 - task
@@ -6760,6 +6969,10 @@ paths:
                   type: array
                   items:
                     $ref: "#/components/schemas/StepResult"
+                evidence:
+                  type: array
+                  items:
+                    type: string
               additionalProperties: false
               required:
               - steps
@@ -6862,6 +7075,10 @@ paths:
             schema:
               type: object
               properties:
+                title:
+                  type: string
+                  minLength: 5
+                  maxLength: 150
                 tc:
                   type: string
                   pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
@@ -6892,8 +7109,13 @@ paths:
                   - uat
                   - performance
                   - security
+                evidence:
+                  type: array
+                  items:
+                    type: string
               additionalProperties: false
               required:
+              - title
               - build
               - reproSteps
               - source
@@ -7124,6 +7346,10 @@ paths:
                   type: array
                   items:
                     $ref: "#/components/schemas/StepResult"
+                evidence:
+                  type: array
+                  items:
+                    type: string
               additionalProperties: false
               required:
               - build
@@ -7212,6 +7438,107 @@ paths:
                 $ref: "#/components/schemas/Error"
       x-errors:
       - ERR-S6-02
+  /api/v1/projects/{projectId}/s6/evidence:
+    post:
+      operationId: uploadEvidence
+      summary: Tải lên tệp bằng chứng (PNG, JPEG, PDF, TXT, tối đa 10 MB), lưu theo mã băm
+      tags:
+      - Giai đoạn 6
+      x-ddd: DDD-06
+      x-cmp: CMP-26
+      x-scr:
+      - SCR-61
+      - SCR-62
+      - SCR-63
+      x-fr:
+      - FR-S6-09
+      - FR-S6-10
+      - FR-S6-14
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                meta:
+                  type: string
+                  description: JSON mô tả tệp
+              required:
+              - file
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "201":
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  path:
+                    type: string
+                  sha256:
+                    type: string
+                additionalProperties: false
+                required:
+                - path
+                - sha256
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/projects/{projectId}/s6/evidence/{evidenceId}:
+    get:
+      operationId: downloadEvidence
+      summary: Tải về tệp bằng chứng
+      tags:
+      - Giai đoạn 6
+      x-ddd: DDD-06
+      x-cmp: CMP-26
+      x-scr:
+      - SCR-60
+      - SCR-61
+      - SCR-62
+      - SCR-63
+      x-fr:
+      - FR-S6-09
+      - FR-S6-10
+      - FR-S6-14
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: evidenceId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Tệp
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s7/environments:
     get:
       operationId: listEnvironments
@@ -7437,7 +7764,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PerfResult"
+                type: array
+                items:
+                  $ref: "#/components/schemas/PerfResult"
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":
@@ -7452,6 +7781,40 @@ paths:
                 $ref: "#/components/schemas/Error"
       x-errors:
       - ERR-S7-06
+  /api/v1/projects/{projectId}/s7/perf/scenarios:
+    get:
+      operationId: listPerfScenarios
+      summary: Kịch bản tải theo NFR (ngưỡng, chỉ số, tải)
+      tags:
+      - Giai đoạn 7
+      x-ddd: DDD-07
+      x-cmp: CMP-27
+      x-scr:
+      - SCR-67
+      x-fr:
+      - FR-S7-04
+      - FR-S7-05
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PerfScenario"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s7/permits:
     get:
       operationId: listPermits
@@ -7673,9 +8036,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/SecurityFinding"
+                $ref: "#/components/schemas/PentestImport"
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":
@@ -7978,6 +8339,41 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s7/evidence/{rel}:
+    get:
+      operationId: getEvidencePack
+      summary: Gói bằng chứng đã lập của một bản phát hành
+      tags:
+      - Giai đoạn 7
+      x-ddd: DDD-07
+      x-cmp: CMP-27
+      x-scr:
+      - SCR-72
+      x-fr:
+      - FR-S7-12
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: rel
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EvidencePack"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     post:
       operationId: buildEvidencePack
       summary: Lập gói bằng chứng 9 thành phần
@@ -8436,6 +8832,41 @@ paths:
       x-errors:
       - ERR-S8-06
       - ERR-S8-08
+  /api/v1/projects/{projectId}/s8/ops-items:
+    get:
+      operationId: listOpsItems
+      summary: Mục OPS kèm bước, bước quay lui và trạng thái chạy thử (CR số 16)
+      tags:
+      - Giai đoạn 8
+      x-ddd: DDD-08
+      x-cmp: CMP-28
+      x-scr:
+      - SCR-74
+      x-fr:
+      - FR-S8-01
+      - FR-S8-02
+      - FR-S8-04
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/OpsItem"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s8/trials:
     get:
       operationId: listTrialRuns
@@ -8542,6 +8973,40 @@ paths:
                 $ref: "#/components/schemas/Error"
       x-errors:
       - ERR-S8-02
+  /api/v1/projects/{projectId}/s8/ug-items:
+    get:
+      operationId: listUgItems
+      summary: Mục UG kèm bước và ảnh (CR số 16)
+      tags:
+      - Giai đoạn 8
+      x-ddd: DDD-08
+      x-cmp: CMP-28
+      x-scr:
+      - SCR-77
+      x-fr:
+      - FR-S8-05
+      - FR-S8-06
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UgItem"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/projects/{projectId}/s8/ug-coverage:
     get:
       operationId: getUgCoverage
@@ -8583,11 +9048,16 @@ paths:
                     type: array
                     items:
                       $ref: "#/components/schemas/ErrorHelp"
+                  itemIssues:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Violation"
                 additionalProperties: false
                 required:
                 - missingScreens
                 - missingErrors
                 - errorHelp
+                - itemIssues
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":
@@ -8698,9 +9168,57 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/Screenshot"
+                type: object
+                properties:
+                  screenshots:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Screenshot"
+                  failures:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CaptureStepFailure"
+                additionalProperties: false
+                required:
+                - screenshots
+                - failures
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/projects/{projectId}/s8/screenshots/file:
+    get:
+      operationId: downloadGuideScreenshot
+      summary: Tải về một ảnh của thư viện ảnh hướng dẫn sử dụng (PNG) để hiện trên màn hình
+      tags:
+      - Giai đoạn 8
+      x-ddd: DDD-08
+      x-cmp: CMP-28
+      x-scr:
+      - SCR-78
+      x-fr:
+      - FR-S8-08
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: path
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Tệp
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":
@@ -9513,6 +10031,9 @@ components:
           items:
             type: string
           description: Các CR Đã duyệt mà lần nộp này thực hiện
+        returned:
+          $ref: "#/components/schemas/ReturnRecord"
+          description: "Bản ghi trả lại của lần nộp này (FR-GAT-08) Ràng buộc: Chỉ có khi người ký đã trả lại; giá trị tính, không lưu trong tệp lần nộp"
       required:
       - gate
       - seq
@@ -10029,6 +10550,12 @@ components:
         rejectDetail:
           type: string
           description: Chi tiết khi bị loại (tệp, lý do), để người dùng biết sửa ở đâu
+        warning:
+          type: string
+          description: "Mã ERR khi một phần thay đổi bị loại Ràng buộc: Có khi committed mà phần ngoài phạm vi đã bị loại (ERR-S2-03, ERR-S4-05)"
+        warningDetail:
+          type: string
+          description: Phần bị loại (mục, tệp)
       required:
       - name
       - status
@@ -11295,6 +11822,12 @@ components:
         environment:
           type: string
           description: Môi trường
+        rel:
+          type: string
+          description: "REL được chụp cho Ràng buộc: Giai đoạn 8 (CR số 16)"
+        original:
+          type: string
+          description: "Ảnh gốc Ràng buộc: Giai đoạn 8, ảnh chưa đánh dấu ở `.sdlc/stages/S8/screenshots/` (CR số 16)"
       required:
       - scr
       - viewport
@@ -11678,7 +12211,7 @@ components:
           - frontend
           - integration
           - other
-          description: Lớp (BR-S5-25)
+          description: "Lớp (BR-S5-25) Ràng buộc: Bắt buộc khi ghi qua API; TSK sửa tay thiếu lớp vẫn đọc được, duyệt kế hoạch báo ERR-S5-08 (BR-S5-25)"
         milestone:
           type: string
           description: "Mốc Ràng buộc: Có trong WorkPlan.milestones"
@@ -11752,7 +12285,6 @@ components:
       - code
       - batch
       - description
-      - layer
       - cmp
       - doneCriteria
       - needsReview
@@ -11879,6 +12411,10 @@ components:
           items:
             $ref: "#/components/schemas/ToolFinding"
           description: Phát hiện
+        coveragePercent:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+          description: "Tỷ lệ phủ dòng Ràng buộc: 0..100, một chữ số thập phân; khi ToolConfig có coverageReport"
       required:
       - task
       - commit
@@ -11997,14 +12533,13 @@ components:
           description: "Tệp báo cáo Ràng buộc: Bắt buộc khi resultMode khác exit_code và lệnh không có {report} (báo cáo ở thư mục tạm)"
         highLevel:
           type: string
-          enum:
-          - note
-          - warning
-          - error
-          description: 'Mức được coi là "cao" Ràng buộc: Mặc định error; bắt buộc với sast, secrets, dependencies'
+          description: 'Mức được coi là "cao" Ràng buộc: Tên mức trong thang của công cụ (info, low, medium, high, critical và tên đồng nghĩa) hoặc mức SARIF (note, warning, error); 1 đến 40 ký tự A-Z, a-z, 0-9, _, -; mặc định error; bắt buộc với sast, secrets, dependencies'
         jsonPath:
           type: string
           description: "Vị trí mảng khác biệt Ràng buộc: Với json_map; khóa cách nhau bằng dấu chấm, trống thì gốc là mảng"
+        coverageReport:
+          type: string
+          description: "Tệp tóm tắt độ phủ Ràng buộc: Tương đối so với gốc repo; tệp json-summary của Istanbul (total.lines.pct)"
       required:
       - checkType
       - command
@@ -12038,6 +12573,9 @@ components:
           type: string
           format: date-time
           description: Kết thúc
+        stoppedBy:
+          type: string
+          description: "Mã lỗi khi đợt dừng giữa chừng (ERR-S6-07: môi trường mất kết nối)"
         results:
           type: array
           items:
@@ -12126,6 +12664,9 @@ components:
         code:
           type: string
           description: "Mã Ràng buộc: `^DEF-[0-9]{3,}$`"
+        title:
+          type: string
+          description: "Tiêu đề Ràng buộc: 5 đến 150 ký tự (DEF ghi trước Pha 4 có thể thiếu)"
         tc:
           type: string
           pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
@@ -12247,6 +12788,11 @@ components:
           items:
             $ref: "#/components/schemas/StepResult"
           description: "Kết quả từng bước Ràng buộc: Bước fail bắt buộc có message (ERR-S6-06)"
+        evidence:
+          type: array
+          items:
+            type: string
+          description: "Bằng chứng Ràng buộc: Ở `.sdlc/stages/S6/evidence/`; không chứa thông tin xác thực"
         recordedBy:
           type: string
           description: Người ghi
@@ -12424,6 +12970,53 @@ components:
       - measured
       - passed
       - at
+    PerfScenario:
+      type: object
+      title: Kịch bản tải
+      x-ddd: DDD-07
+      x-cmp: CMP-27
+      x-store: "`docs/RELEASE/perf/scenarios.yaml`"
+      properties:
+        nfr:
+          type: string
+          pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
+          description: "NFR Ràng buộc: Đúng một mã NFR"
+        script:
+          type: string
+          description: "Tệp kịch bản Ràng buộc: Tệp `.js` dưới `docs/RELEASE/perf/`"
+        targetLoad:
+          type: integer
+          description: "Số người dùng ảo Ràng buộc: Lớn hơn 0"
+        durationSeconds:
+          type: integer
+          description: "Thời gian chạy (giây) Ràng buộc: Lớn hơn 0"
+        metric:
+          type: string
+          description: Chỉ số, dạng `<tên>.<thống kê>`
+        comparator:
+          type: string
+          enum:
+          - lte
+          - lt
+          - gte
+          - gt
+          description: Phép so sánh
+        threshold:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+          description: Ngưỡng
+        unit:
+          type: string
+          description: Đơn vị
+      required:
+      - nfr
+      - script
+      - targetLoad
+      - durationSeconds
+      - metric
+      - comparator
+      - threshold
+      - unit
     PentestPermit:
       type: object
       title: Văn bản cho phép
@@ -12516,6 +13109,11 @@ components:
         build:
           type: string
           description: Bản build
+        resolvedAddresses:
+          type: array
+          items:
+            type: string
+          description: "Địa chỉ đã phân giải Ràng buộc: Mọi địa chỉ IP nhận được khi phân giải tên miền đích"
       required:
       - id
       - address
@@ -12583,6 +13181,9 @@ components:
         scan:
           type: integer
           description: Lần quét
+        rule:
+          type: string
+          description: "Quy tắc Ràng buộc: Mã quy tắc của công cụ; cùng vị trí để nhận ra phát hiện trùng"
       required:
       - id
       - description
@@ -12591,6 +13192,24 @@ components:
       - status
       - build
       - source
+    PentestImport:
+      type: object
+      title: Kết quả nhập báo cáo pentest
+      x-ddd: DDD-07
+      x-cmp: CMP-27
+      x-store: Không lưu (kết quả của `importPentestReport`)
+      properties:
+        findings:
+          type: array
+          items:
+            $ref: "#/components/schemas/SecurityFinding"
+          description: Phát hiện đã tạo
+        skippedRows:
+          type: integer
+          description: "Số dòng không đọc được Ràng buộc: Dòng thiếu cột bắt buộc hoặc mức không đổi được"
+      required:
+      - findings
+      - skippedRows
     ChecklistItem:
       type: object
       title: Mục checklist go-live
@@ -12656,8 +13275,7 @@ components:
       properties:
         rel:
           type: string
-          pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
-          description: REL
+          description: "REL Ràng buộc: `^REL-[0-9]+\\.[0-9]+\\.[0-9]+$`"
         components:
           type: array
           items:
@@ -12822,6 +13440,12 @@ components:
         note:
           type: string
           description: Ghi chú
+        seq:
+          type: integer
+          description: "Số thứ tự Ràng buộc: Chỉ ở đầu ra của `listTrialRuns`, `addTrialRun`; số của tệp (CR số 16)"
+        stale:
+          type: boolean
+          description: "Đã lệch mã băm Ràng buộc: Chỉ ở đầu ra; true khi mã băm hiện tại của mục khác `contentHash` (BR-S8-21, CR số 16)"
       required:
       - ops
       - contentHash
@@ -12869,8 +13493,7 @@ components:
       properties:
         rel:
           type: string
-          pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
-          description: REL
+          description: "REL Ràng buộc: `^REL-[0-9]+\\.[0-9]+\\.[0-9]+$`"
         language:
           type: string
           enum:
@@ -12889,6 +13512,15 @@ components:
             type: string
             pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
           description: DEF được nêu
+        content:
+          type: string
+          description: Nội dung tệp (CR số 16)
+        missing:
+          type: array
+          items:
+            type: string
+            pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
+          description: "Mã còn thiếu Ràng buộc: Mã FR, DEF của REL chưa được nêu (BR-S8-25, CR số 16)"
       required:
       - rel
       - language
@@ -12903,8 +13535,7 @@ components:
       properties:
         rel:
           type: string
-          pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
-          description: REL
+          description: "REL Ràng buộc: `^REL-[0-9]+\\.[0-9]+\\.[0-9]+$`"
         target:
           type: string
           pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
@@ -12924,11 +13555,221 @@ components:
         noChangeReason:
           type: string
           description: "Lý do không cần đổi Ràng buộc: Bắt buộc khi no_change"
+        baseHash:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+          description: "Mã băm gốc Ràng buộc: Mã băm của mục lúc lập danh sách; `updated` chỉ nhận khi mã băm hiện tại khác (CR số 16)"
       required:
       - rel
       - target
       - cause
       - status
+      - baseHash
+    OpsStep:
+      type: object
+      title: Bước của mục OPS
+      x-ddd: DDD-08
+      x-cmp: CMP-28
+      x-store: Không lưu; đọc từ bảng sau chỉ thị `sdlc:steps` hoặc `sdlc:rollback` (CR số 16)
+      properties:
+        no:
+          type: string
+          description: Số bước
+        action:
+          type: string
+          description: Thao tác
+        expected:
+          type: string
+          description: Kết quả mong đợi
+        line:
+          type: integer
+          description: Dòng trong tệp
+      required:
+      - no
+      - action
+      - expected
+      - line
+    OpsItem:
+      type: object
+      title: Mục tài liệu vận hành
+      x-ddd: DDD-08
+      x-cmp: CMP-28
+      x-store: Không lưu; đọc từ vùng mục `OPS-nn` trong `docs/OPS/*.md` (CR số 16)
+      properties:
+        code:
+          type: string
+          pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
+          description: Mã OPS
+        title:
+          type: string
+          description: Tên mục
+        part:
+          type: object
+          properties:
+            title:
+              type: string
+            index:
+              type: integer
+          description: Phần của template chứa mục
+        kind:
+          type: string
+          enum:
+          - operation
+          - reference
+          description: Loại mục
+        condition:
+          type: string
+          description: Điều kiện áp dụng
+        cmps:
+          type: array
+          items:
+            type: string
+            pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
+          description: CMP liên quan
+        alerts:
+          type: array
+          items:
+            type: string
+          description: Cảnh báo được xử lý
+        steps:
+          type: array
+          items:
+            $ref: "#/components/schemas/OpsStep"
+          description: Các bước
+        rollback:
+          type: array
+          items:
+            $ref: "#/components/schemas/OpsStep"
+          description: Bước quay lui
+        hash:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+          description: Mã băm nội dung mục
+        file:
+          type: string
+          description: Tệp
+        line:
+          type: integer
+          description: Dòng
+        trialState:
+          type: string
+          enum:
+          - not_run
+          - passed
+          - failed
+          - rerun_needed
+          description: "Trạng thái chạy thử Ràng buộc: Chỉ mục loại thao tác (BR-S8-21)"
+      required:
+      - code
+      - title
+      - kind
+      - cmps
+      - alerts
+      - steps
+      - rollback
+      - hash
+      - file
+      - line
+    UgStep:
+      type: object
+      title: Bước của mục UG
+      x-ddd: DDD-08
+      x-cmp: CMP-28
+      x-store: Không lưu; đọc từ bảng bước của mục UG (CR số 16)
+      properties:
+        no:
+          type: integer
+          description: Số bước
+        action:
+          type: string
+          description: Thao tác
+        scrs:
+          type: array
+          items:
+            type: string
+            pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
+          description: SCR của bước
+        image:
+          type: string
+          description: Ảnh của bước
+        line:
+          type: integer
+          description: Dòng
+      required:
+      - no
+      - action
+      - scrs
+      - line
+    UgItem:
+      type: object
+      title: Mục hướng dẫn sử dụng
+      x-ddd: DDD-08
+      x-cmp: CMP-28
+      x-store: Không lưu; đọc từ vùng mục `UG-nn` trong `docs/UG/*.md` (CR số 16)
+      properties:
+        code:
+          type: string
+          pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
+          description: Mã UG
+        title:
+          type: string
+          description: Tên mục
+        file:
+          type: string
+          description: Tệp
+        line:
+          type: integer
+          description: Dòng
+        guide:
+          type: string
+          description: Vai trò của tệp hướng dẫn
+        ucs:
+          type: array
+          items:
+            type: string
+            pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
+          description: UC
+        roles:
+          type: array
+          items:
+            type: string
+          description: Vai trò áp dụng
+        purpose:
+          type: string
+          description: Mục đích
+        scrs:
+          type: array
+          items:
+            type: string
+            pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
+          description: SCR
+        frs:
+          type: array
+          items:
+            type: string
+            pattern: ^[A-Z]{2,4}(-[A-Z0-9]+)?-[0-9]+(\.[0-9]+)?$
+          description: FR
+        steps:
+          type: array
+          items:
+            $ref: "#/components/schemas/UgStep"
+          description: Các bước
+        hash:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+          description: Mã băm nội dung mục
+      required:
+      - code
+      - title
+      - file
+      - line
+      - guide
+      - ucs
+      - roles
+      - scrs
+      - frs
+      - steps
+      - hash
     CaptureStepFailure:
       type: object
       title: Bước không chụp được

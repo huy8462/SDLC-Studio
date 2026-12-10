@@ -1,0 +1,33 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-149
+batch: P4
+description: Test e2e chụp ảnh SCR (s4) không còn treo trên CI. Treo 2 lần trên CI trong Pha 3, chưa rõ nguyên nhân (`sdlc-studio-pha3`); TSK-114 đã chuyển chụp ảnh sang việc nền có runId
+layer: other
+milestone: M4.1. Tồn đọng Pha 3 và chuẩn bị cổng 6
+cmp: CMP-24
+frCodes:
+- FR-S4-07
+defCodes: []
+designRefs: []
+dependsOn: []
+steps:
+- order: 1
+  action: 'Tái hiện: chạy `s4.spec.ts` lặp với `--repeat-each`, bật nhật ký của `RunManager` và trình duyệt chụp; đọc nhật ký job CI bị treo'
+  files:
+  - packages/web/e2e/s4.spec.ts
+  - packages/web/e2e/playwright.config.ts
+  brCodes: []
+  verify: Có nhật ký của một lần treo hoặc bằng chứng không tái hiện được sau 50 lần
+- order: 2
+  action: Sửa nguyên nhân (ví dụ trình duyệt chụp không đóng khi việc nền lỗi, chờ SSE không có thời gian chờ); thêm `timeout-minutes` cho job e2e trong CI
+  files:
+  - packages/core/browser/run.ts
+  - packages/core/browser/run.test.ts
+  - packages/stages/s4/src/routes.ts
+  - .github/workflows/ci.yml
+  brCodes: []
+  verify: 20 lần liên tiếp đạt; job CI có giới hạn thời gian
+doneCriteria: Tìm được nguyên nhân treo (ghi vào báo cáo của mốc kèm nhật ký); `s4.spec.ts` chạy 20 lần liên tiếp trên máy đám mây và 3 lần trên CI không treo; mỗi bước có thời gian chờ riêng, hết giờ thì test lỗi với thông báo rõ thay vì treo cả job. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

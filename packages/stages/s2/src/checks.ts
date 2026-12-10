@@ -229,7 +229,7 @@ const chk05: CheckDefinition = {
           v(
             file,
             line,
-            `${ex.br}: ${ex.expression} tính lại được ${c.computed ?? ''}, khai báo ${ex.result}`,
+            `${ex.br}: ${ex.expression} tính lại được ${viNumber(c.computed ?? '')}, khai báo ${viNumber(ex.result)}`,
             ex.br,
           ),
         );
@@ -331,6 +331,12 @@ const chk10: CheckDefinition = {
 };
 
 /** Số liệu thống kê của CHK-S2-11. */
+
+/** Số thập phân trong câu vi phạm (tiếng Việt) viết dấu phẩy như văn bản SRS: "95.1" thành "95,1" (DEF-P4-066). */
+export function viNumber(value: string): string {
+  return /^-?\d+\.\d+$/.test(value.trim()) ? value.trim().replace('.', ',') : value;
+}
+
 export interface S2Stats {
   readonly counts: Readonly<Record<'FR' | 'BR' | 'NFR' | 'UC' | 'SCR' | 'API' | 'ERR', number>>;
   readonly frByPhase: Readonly<Record<string, number>>;

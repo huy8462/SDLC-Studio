@@ -82,6 +82,25 @@ const ready = () =>
 const card = (c: string) => document.querySelector(`section[data-check="${c}"]`) as HTMLElement;
 
 describe('SCR-56 Cấu hình công cụ kiểm tra (TSK-120)', () => {
+  it('DEF-P4-048: "Mức được coi là cao" là văn bản, mặc định trống; nhập tên mức của công cụ (high)', () => {
+    const sast = blankDraft('sast');
+    expect(sast.highLevel).toBe('');
+    expect(
+      draftProblems({ ...sast, command: 'semgrep', reportPath: 'r.sarif', resultMode: 'sarif' })
+        .highLevel,
+    ).toBe('highLevel');
+    const high = {
+      ...sast,
+      command: 'semgrep',
+      reportPath: 'r.sarif',
+      resultMode: 'sarif' as const,
+      highLevel: ' high ',
+    };
+    expect(draftProblems(high)).toEqual({});
+    expect(configOf(high).highLevel).toBe('high');
+    expect(draftProblems({ ...high, highLevel: 'mức cao' }).highLevel).toBe('highLevelFormat');
+  });
+
   it('hàm thuần: tham số theo dòng, giữ số giây, kiểm trường, giữ dòng loại khác', () => {
     expect(argsOf(' npm \n\n run\r\nbuild ')).toEqual(['npm', 'run', 'build']);
     expect(configOf(draftOf(BUILD))).toEqual(BUILD);
@@ -90,6 +109,10 @@ describe('SCR-56 Cấu hình công cụ kiểm tra (TSK-120)', () => {
     expect(unit.minutes).toBe(2);
     expect(configOf(unit).timeoutSeconds).toBe(90);
     expect(configOf({ ...unit, minutes: 5 }).timeoutSeconds).toBe(300);
+    // Tệp độ phủ (TSK-151): giữ khi lưu lại; chỉ kiểm thử đơn vị.
+    const covered = { ...UNIT, coverageReport: 'coverage/coverage-summary.json' };
+    expect(configOf(draftOf(covered))).toEqual(covered);
+    expect(configOf({ ...draftOf(BUILD), coverageReport: 'x.json' })).toEqual(BUILD);
     expect(draftProblems(blankDraft('lint'))).toEqual({});
     expect(
       draftProblems({
@@ -450,6 +473,30 @@ describe('SCR-53 Kế hoạch triển khai (TSK-125)', () => {
     await waitFor(() => expect(screen.getByText(/ERR-S5-07/)).toBeTruthy());
   });
 
+  it('DEF-P4-053: TSK sửa tay thiếu lớp vẫn hiện trong bảng (ô Lớp "—"); duyệt hiện ERR-S5-08', async () => {
+    const noLayer = Object.fromEntries(
+      Object.entries(T2).filter(([k]) => k !== 'layer'),
+    ) as unknown as Task;
+    expect(taskOrder(E([T1, noLayer]), ['backend']).map((x) => x.key)).toEqual([
+      'TSK-001',
+      'TSK-002',
+    ]);
+    renderPlan([PLAN_P1], viewOfPlan(PLAN_P1, [T1, noLayer, T3]), ['author', 'signer'], {
+      [`POST ${PLANS}/P1/approve`]: {
+        status: 422,
+        body: {
+          code: 'ERR-S5-08',
+          message: 'Kế hoạch triển khai chưa đủ thông tin',
+          details: { tasks: 'TSK-002', fields: 'layer' },
+        },
+      },
+    });
+    await tableReady();
+    expect(within(row('TSK-002')).getByText('—')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Duyệt kế hoạch' }));
+    await waitFor(() => expect(screen.getByText(/ERR-S5-08/)).toBeTruthy());
+  });
+
   it('tách TSK thêm dòng TSK mới; sửa bước trong thẻ sửa', async () => {
     renderPlan([PLAN_P1], viewOfPlan(PLAN_P1, [T1, T2]));
     await tableReady();
@@ -461,7 +508,7 @@ describe('SCR-53 Kế hoạch triển khai (TSK-125)', () => {
     expect(within(editor).getByText('Bước 2 trên 2')).toBeTruthy();
   });
 
-  it('kế hoạch Đã duyệt: chỉ xem; mở bản sửa đổi cần lý do 10 ký tự', async () => {
+  it('DEF-P4-054: kế hoạch Đã duyệt: chỉ xem; mở bản sửa đổi cần lý do 10 ký tự (câu ERR-S5-10)', async () => {
     const approved: WorkPlan = {
       ...PLAN_P1,
       status: 'approved',
@@ -487,7 +534,14 @@ describe('SCR-53 Kế hoạch triển khai (TSK-125)', () => {
     const open = screen.getByRole('button', { name: 'Mở bản sửa đổi' });
     fireEvent.change(screen.getByLabelText(/Lý do sửa đổi/), { target: { value: 'ngắn' } });
     fireEvent.click(open);
-    await waitFor(() => expect(screen.getByText('Từ 10 đến 5000 ký tự')).toBeTruthy());
+    // DEF-P4-054: câu ERR-S5-10 kèm nguyên nhân
+    await waitFor(() =>
+      expect(
+        screen.getByText(
+          'Không mở hoặc không lưu được bản sửa đổi. Lý do sửa đổi: Từ 10 đến 5000 ký tự (ERR-S5-10)',
+        ),
+      ).toBeTruthy(),
+    );
     expect(r.server.calls.some((c) => c.method === 'POST')).toBe(false);
     fireEvent.change(screen.getByLabelText(/Lý do sửa đổi/), {
       target: { value: 'CR-01 đổi BR, thêm TSK cho phần sửa' },
@@ -529,7 +583,10 @@ describe('SCR-53 Kế hoạch triển khai (TSK-125)', () => {
         },
       ),
       ['author', 'signer'],
-      { [`DELETE ${PLANS}/P1/revisions/current`]: { status: 200, body: { ...revising } } },
+      {
+        [`DELETE ${PLANS}/P1/revisions/current`]: { status: 200, body: { ...revising } },
+        [`PUT ${API}/s5/tasks`]: { status: 200, body: { tasks: [], created: [] } },
+      },
       '/p/SDLC-STUDIO/stage/5/plans/P1',
     );
     await tableReady();
@@ -545,6 +602,25 @@ describe('SCR-53 Kế hoạch triển khai (TSK-125)', () => {
     expect(
       (within(editor).getAllByLabelText(/Bước: việc làm/)[0] as HTMLTextAreaElement).readOnly,
     ).toBe(false);
+    // Thêm TSK trong bản sửa đổi (TSK-150): dòng mới chưa có mã, lớp và mốc theo TSK đang chọn.
+    fireEvent.click(screen.getByRole('button', { name: 'Thêm TSK' }));
+    expect(document.querySelectorAll('tr[data-task]')).toHaveLength(3);
+    const added = screen.getByTestId('task-editor');
+    expect(within(added).getByRole('heading', { name: /TSK mới/ })).toBeTruthy();
+    fireEvent.change(within(added).getByLabelText(/Công việc/), {
+      target: { value: 'Sửa phần CR-01' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu TSK' }));
+    await waitFor(() => expect(r.server.calls.some((c) => c.method === 'PUT')).toBe(true));
+    const sent = (r.server.calls.find((c) => c.method === 'PUT')?.body as { tasks: Task[] }).tasks;
+    expect(sent).toHaveLength(3);
+    // Thêm ngay sau TSK đang chọn (TSK-001), chưa có mã.
+    expect(sent.map((x) => x.code)).toEqual(['TSK-001', undefined, 'TSK-002']);
+    expect(sent[1]).toMatchObject({
+      description: 'Sửa phần CR-01',
+      layer: T1.layer,
+      status: 'new',
+    });
     fireEvent.click(screen.getByRole('button', { name: 'Hủy bản sửa đổi' }));
     await waitFor(() => expect(r.server.calls.some((c) => c.method === 'DELETE')).toBe(true));
   });

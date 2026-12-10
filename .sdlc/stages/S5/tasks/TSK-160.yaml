@@ -1,0 +1,43 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-160
+batch: P4
+description: 'Giai đoạn 7: tác tử compose (mô tả hạ tầng, CI/CD, kịch bản tải, kế hoạch rollback), template và đối chiếu hạ tầng với TSD. DDD-07 mục 2.1, 2.2, 5.1; ADR-017 (GitHub Actions, Compose); bảng `TECH`, `THREAT` của TSD'
+layer: backend
+milestone: 'M4.3. Giai đoạn 7: hạ tầng, CI/CD, hiệu năng; mức rủi ro'
+cmp: CMP-27
+frCodes:
+- FR-S7-01
+- FR-S7-02
+- FR-S7-03
+- FR-S7-14
+defCodes: []
+designRefs:
+- checkInfra
+dependsOn:
+- TSK-159
+steps:
+- order: 1
+  action: Đăng ký loại tài liệu, template hai ngôn ngữ, tác tử `compose` và skill `infra-release` (đầu vào TSD, môi trường, NFR hiệu năng của SRS)
+  files:
+  - packages/stages/s7/src/agents.ts
+  - packages/stages/s7/src/agents.test.ts
+  - packages/stages/s7/skills/infra-release/SKILL.md
+  - packs/default/templates/RELEASE/infra@1.vi.md
+  - packs/default/templates/RELEASE/cicd@1.vi.md
+  - packs/default/templates/RELEASE/rollback@1.vi.md
+  - packs/default/templates/RELEASE/perf-report@1.vi.md
+  - packs/default/templates/RELEASE/sec-report@1.vi.md
+  brCodes: []
+  verify: 'Test với bộ nối giả: tác tử ghi đúng 4 loại tài liệu, mỗi đơn vị một commit'
+- order: 2
+  action: '`checkInfra`: quét bí mật qua `tools.run`, đối chiếu bảng triển khai với danh sách CMP và bảng `TECH` (phiên bản chính) của TSD; điểm cuối `checkInfra`'
+  files:
+  - packages/stages/s7/src/infra.ts
+  - packages/stages/s7/src/infra.test.ts
+  - packages/stages/s7/src/routes.ts
+  brCodes: []
+  verify: 'Test: tệp mô tả có `password: abc123` báo ERR-S7-09 không lộ giá trị; thiếu một CMP báo đúng một khác biệt'
+doneCriteria: Tác tử `compose` với skill `infra-release` soạn `docs/RELEASE` cho SDLC-STUDIO từ TSD và `environments.yaml`; template `infra@1`, `cicd@1`, `perf-report@1`, `sec-report@1`, `rollback@1` trong gói miền; `checkInfra` chạy Gitleaks trên `docs/RELEASE` (ERR-S7-09 kèm tệp, dòng, không kèm giá trị) và báo khác biệt CMP, công nghệ, phiên bản chính với TSD; đơn vị commit có bí mật bị loại. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

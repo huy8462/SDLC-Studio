@@ -30,7 +30,7 @@ describe('nạp gói miền (TSK-064)', () => {
     expect(p.info).toMatchObject({
       name: 'default',
       version: '0.1.0',
-      documentTypes: ['BRD', 'SRS', 'TEST'],
+      documentTypes: ['BRD', 'OPS', 'RELEASE', 'SRS', 'TEST', 'UG'],
       formats: ['html', 'docx'],
       glossaryCount: p.glossary.length,
       vagueWordCount: (p.vagueWords.vi?.length ?? 0) + (p.vagueWords.en?.length ?? 0),

@@ -10,6 +10,7 @@ import { existsSync, rmSync } from 'node:fs';
 import { err, ok, type Result } from '../kernel/index.js';
 import { git } from './exec.js';
 import type { Repo } from './repo.js';
+import { shareDeps, unshareDeps } from './shared-deps.js';
 
 export const RUN_BRANCH_PREFIX = 'sdlc/run/';
 
@@ -42,7 +43,7 @@ export const taskBranch = (task: string): string => `tsk/${task}`;
  * Cây phụ ở `dir` cho nhánh `branch` có thể đã có (TSK-127; tác tử `code` làm trên nhánh riêng của
  * TSK, ADR-007): cây đã có cho đúng nhánh thì dùng lại sau khi bỏ thay đổi chưa commit của lần chạy
  * trước; nhánh đã có thì gắn cây mới vào nhánh; chưa có thì tạo nhánh từ `start`. Thư mục `dir` đang
- * là cây của nhánh khác: SYS-01.
+ * là cây của nhánh khác: SYS-01. Cây phụ dùng chung `node_modules` của cây chính (`shareDeps`).
  */
 export async function worktreeAttach(
   repo: Repo,
@@ -56,7 +57,9 @@ export async function worktreeAttach(
       return err('SYS-01', { reason: 'worktree_exists', dir });
     }
     const clean = await discardChanges(dir);
-    return clean.ok ? ok({ dir, branch }) : clean;
+    if (!clean.ok) return clean;
+    share(repo, dir);
+    return ok({ dir, branch });
   }
   await git(repo.root, ['worktree', 'prune']);
   const exists = await git(repo.root, ['rev-parse', '--verify', '-q', `refs/heads/${branch}`]);
@@ -69,7 +72,17 @@ export async function worktreeAttach(
   if (!added.ok) return added;
   const cfg = await git(dir, ['config', 'core.longpaths', 'true']);
   if (!cfg.ok) return cfg;
+  share(repo, dir);
   return ok({ dir, branch });
+}
+
+/** Phụ thuộc của cây chính dùng chung trong cây phụ (TSK-150); lỗi khi dựng thì để kiểm tra tự cài. */
+function share(repo: Repo, dir: string): void {
+  try {
+    shareDeps(repo.root, dir);
+  } catch {
+    unshareDeps(dir);
+  }
 }
 
 export type ChangeKind = 'added' | 'modified' | 'deleted';
@@ -121,6 +134,8 @@ export async function discardChanges(
 /** Gỡ cây phụ và xóa nhánh của nó; gọi lại khi đã gỡ rồi vẫn thành công. */
 export async function worktreeRemove(repo: Repo, wt: Worktree): Promise<Result<void>> {
   if (existsSync(wt.dir)) {
+    // Gỡ liên kết tới phụ thuộc của cây chính trước, để việc xóa không đi theo liên kết.
+    unshareDeps(wt.dir);
     const removed = await git(repo.root, ['worktree', 'remove', '--force', '--force', wt.dir]);
     if (!removed.ok && existsSync(wt.dir)) {
       rmSync(wt.dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });

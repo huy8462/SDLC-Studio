@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { gitText, readFileAt } from '../git/index.js';
 import { createTempRepo, TEST_AUTHOR, type TempRepo } from '../git/temp-repo.js';
+import { err, ok } from '../kernel/index.js';
 import { allocateCode } from './codes.js';
 import { SAMPLE_DOC, SAMPLE_PATH, SECTION_2 } from './sample-doc.js';
 import { replaceLines, saveSection } from './save.js';
@@ -56,6 +57,29 @@ describe('saveSection (FR-DOC-03)', () => {
     expect(await hashOf('2')).toBe(other);
     expect(saved.ok && saved.value.hash).toBe(await hashOf('1'));
     expect(TEST_AUTHOR.name).not.toBe(ACTOR.name);
+  });
+
+  it('kiểm tra của gói giai đoạn chặn lưu: trả lỗi của kiểm tra, không commit (TSK-170)', async () => {
+    const seen: string[] = [];
+    const saved = await saveSection(
+      t.repo,
+      ACTOR,
+      'SRS-01',
+      '1',
+      '## 1. Phạm vi\n\nCó mật khẩu.\n',
+      await hashOf('1'),
+      {
+        guards: [
+          (path, text) => {
+            seen.push(path);
+            return text.includes('mật khẩu') ? err('ERR-S8-06', { file: path }) : ok(undefined);
+          },
+        ],
+      },
+    );
+    expect(!saved.ok && saved.error.code).toBe('ERR-S8-06');
+    expect(seen).toEqual([SAMPLE_PATH]);
+    expect(await count()).toBe(1);
   });
 
   it('baseHash lệch trả ERR-DOC-02 và không commit', async () => {

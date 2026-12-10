@@ -24,7 +24,7 @@ import {
   type ToolConfig,
   type ToolFinding,
 } from './model.js';
-import { readResult } from './results.js';
+import { readCoverageSummary, readResult } from './results.js';
 import { resolveCommand, type ResolvedCommand } from './win-shim.js';
 
 /** Biến môi trường được truyền cho công cụ (so không phân biệt hoa thường). */
@@ -84,6 +84,10 @@ export interface ToolRun {
   /** Đuôi đầu ra chuẩn và đầu ra lỗi. */
   readonly output: string;
   readonly via?: ResolvedCommand['via'];
+  /** Tỷ lệ phủ dòng đọc từ `coverageReport` (nếu cấu hình có và tệp đọc được). */
+  readonly coveragePercent?: number;
+  /** Nội dung tệp báo cáo khi gọi với `returnReport` (kể cả báo cáo ở thư mục tạm). */
+  readonly reportText?: string;
 }
 
 export interface RunToolOptions {
@@ -96,6 +100,13 @@ export interface RunToolOptions {
   readonly platform?: NodeJS.Platform;
   /** Dừng từ bên ngoài (nút Dừng): như quá thời gian chờ. */
   readonly signal?: AbortSignal;
+  /**
+   * Biến môi trường thêm cho lần chạy này (ví dụ `BASE_URL` của kịch bản tải, API-11), đặt sau danh
+   * sách cho phép. Không dùng cho bí mật.
+   */
+  readonly extraEnv?: Readonly<Record<string, string>>;
+  /** Trả nội dung tệp báo cáo trong `reportText` (TSK-161: lưu kết quả thô của công cụ tải). */
+  readonly returnReport?: boolean;
 }
 
 /** Môi trường của công cụ: biến trong danh sách cho phép, thêm `node_modules/.bin` vào đầu `PATH`. */
@@ -181,6 +192,11 @@ export async function runTool(config: ToolConfig, options: RunToolOptions): Prom
   )
     return notRun(tool, `Thư mục chạy ${config.cwd} không có hoặc nằm ngoài repo`, started);
 
+  // Tệp độ phủ của lần chạy trước không được tính cho lần này.
+  if (config.coverageReport !== undefined) {
+    const cov = insideRoot(options.root, config.coverageReport);
+    if (cov !== undefined) await rm(cov, { force: true });
+  }
   let reportPath: string | undefined;
   let tempDir: string | undefined;
   if (config.reportPath !== undefined) {
@@ -205,7 +221,7 @@ export async function runTool(config: ToolConfig, options: RunToolOptions): Prom
       path.join(options.root, 'node_modules', '.bin'),
     ]),
   ];
-  const env = toolEnv(options.env ?? process.env, binDirs, platform);
+  const env = { ...toolEnv(options.env ?? process.env, binDirs, platform), ...options.extraEnv };
   const pathValue = Object.entries(env).find(([k]) => k.toUpperCase() === 'PATH')?.[1] ?? '';
   const resolved = resolveCommand(command, {
     platform,
@@ -285,6 +301,14 @@ export async function runTool(config: ToolConfig, options: RunToolOptions): Prom
         ? undefined
         : await readFile(reportPath, 'utf8').catch(() => undefined);
     const read = readResult(config, result.exitCode, report);
+    const coverageFile =
+      config.coverageReport === undefined
+        ? undefined
+        : insideRoot(options.root, config.coverageReport);
+    const coveragePercent =
+      coverageFile === undefined
+        ? undefined
+        : readCoverageSummary(await readFile(coverageFile, 'utf8').catch(() => undefined));
     return {
       tool,
       outcome: read.outcome,
@@ -294,6 +318,8 @@ export async function runTool(config: ToolConfig, options: RunToolOptions): Prom
       durationMs: Date.now() - started,
       output,
       via: resolved.via,
+      ...(coveragePercent !== undefined ? { coveragePercent } : {}),
+      ...(options.returnReport && report !== undefined ? { reportText: report } : {}),
     };
   } finally {
     if (tempDir) await rm(tempDir, { recursive: true, force: true });

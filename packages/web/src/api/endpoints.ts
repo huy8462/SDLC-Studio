@@ -159,6 +159,37 @@ export function useCompleteSetup(): UseMutationResult<User, ApiError, SetupBody>
   });
 }
 
+/**
+ * Quyền cấp bản cài đặt của người dùng cục bộ, như `installActorOf` của lõi (DEF-P4-011, DEF-P4-065):
+ * hợp các quyền người đó giữ ở mọi dự án đã đăng ký đọc được; chưa có dự án nào thì đủ quyền
+ * (thiết lập lần đầu). Dùng để SCR-02, SCR-03 khóa việc tạo dự án với người không giữ Quản trị dự án.
+ */
+export function useInstallPermissions(): UseQueryResult<string[], ApiError> {
+  const api = useApi();
+  const session = useSession();
+  const me = session.data?.user?.id;
+  return useQuery({
+    queryKey: [...keys.projects, 'install-permissions', me ?? ''] as const,
+    enabled: me !== undefined,
+    queryFn: async ({ signal }) => {
+      const projects = await api.call('listProjects', '/projects', { signal });
+      const held = new Set<string>();
+      let readable = 0;
+      for (const p of projects) {
+        try {
+          const users = await api.call('listUsers', `/projects/${enc(p.code)}/users`, { signal });
+          readable += 1;
+          for (const r of users.roles)
+            if (r.userId === me) r.permissions.forEach((x) => held.add(x));
+        } catch {
+          // Dự án không đọc được thì bỏ qua, như lõi.
+        }
+      }
+      return readable === 0 ? ['admin', 'author', 'signer', 'viewer'] : [...held];
+    },
+  });
+}
+
 export function useProjects(): UseQueryResult<ProjectSummary[], ApiError> {
   const api = useApi();
   return useQuery({
@@ -285,6 +316,7 @@ export function useDocument(
   id: string,
   docId: string,
   lang: DocLanguage | undefined,
+  enabled = true,
 ): UseQueryResult<DocumentView, ApiError> {
   const api = useApi();
   return useQuery({
@@ -294,21 +326,35 @@ export function useDocument(
         signal,
         query: { language: lang },
       }),
+    enabled,
   });
 }
 
-/** Kết quả kiểm tra truy vết tại đầu nhánh (`checkTrace`); dùng cho danh sách vi phạm. */
+/**
+ * Kết quả kiểm tra truy vết tại đầu nhánh để xem (`getTraceReport`, chỉ đọc nên mọi quyền xem được;
+ * DEF-P4-012); dùng cho danh sách vi phạm.
+ */
 export function useTraceReport(id: string, enabled = true): UseQueryResult<TraceReport, ApiError> {
   const api = useApi();
   return useQuery({
     queryKey: keys.trace(id),
     enabled,
     queryFn: ({ signal }) =>
-      api.call('checkTrace', `/projects/${enc(id)}/trace/check`, {
-        method: 'POST',
-        body: {},
-        signal,
-      }),
+      api.call('getTraceReport', `/projects/${enc(id)}/trace/report`, { signal }),
+  });
+}
+
+/**
+ * Chạy kiểm tra truy vết (`checkTrace`; SRS-00 mục 4.9: Quản trị dự án, Người soạn; DEF-P4-012).
+ * Xong thì làm mới mọi dữ liệu truy vết của dự án.
+ */
+export function useCheckTrace(id: string): UseMutationResult<TraceReport, ApiError, void> {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      api.call('checkTrace', `/projects/${enc(id)}/trace/check`, { method: 'POST', body: {} }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['project', id] }),
   });
 }
 

@@ -7,8 +7,16 @@ import type { ExampleResult } from '../../api/s2.js';
 import { renderScreen, SESSION, type Handlers } from '../../test/render.js';
 import { Apis } from './Apis.js';
 import { Diagrams } from './Diagrams.js';
-import { exampleText, outcomeOf, Quality, sentenceOf } from './Quality.js';
-import { diagramBlocks, fieldTables, frRows, nfrRows, sectionAt, tablesOf } from './s2-text.js';
+import { declaredText, exampleText, outcomeOf, Quality, sentenceOf } from './Quality.js';
+import {
+  diagramBlocks,
+  fieldTables,
+  frRows,
+  itemTables,
+  nfrRows,
+  sectionAt,
+  tablesOf,
+} from './s2-text.js';
 import { Screens } from './Screens.js';
 import { filterSpec, priorityKey, SpecTables, specRows } from './SpecTables.js';
 
@@ -200,7 +208,7 @@ describe('đọc văn bản SRS (s2-text)', () => {
     expect(f.nfr).toHaveLength(2);
   });
 
-  it('ví dụ số: kết quả và văn bản; câu chứa từ mơ hồ', () => {
+  it('ví dụ số: kết quả và văn bản; câu chứa từ mơ hồ (DEF-P4-062: định dạng kết quả khai báo)', () => {
     const ex: ExampleResult = {
       br: 'BR-ORD-01',
       matches: false,
@@ -217,6 +225,14 @@ describe('đọc văn bản SRS (s2-text)', () => {
     expect(outcomeOf(ex)).toBe('mismatch');
     expect(outcomeOf({ br: 'BR-1', matches: false, problem: 'ERR-S2-02' })).toBe('incomplete');
     expect(exampleText(ex)).toBe('A ÷ B × 100 (A = 39, B = 41)');
+    // DEF-P4-062: kết quả khai báo cùng định dạng số với cột Tính lại
+    expect(declaredText(ex, 'vi')).toBe('95,2');
+    const dot: ExampleResult = {
+      ...ex,
+      example: { ...(ex.example as NonNullable<ExampleResult['example']>), result: '95.2' },
+    };
+    expect(declaredText(dot, 'vi')).toBe('95,2');
+    expect(declaredText(dot, 'en')).toBe('95.2');
     expect(sentenceOf('| FR-TRC-01 | Kiểm tra truy vết nhanh | BRQ-1 |', 'nhanh')).toBe(
       'Kiểm tra truy vết nhanh',
     );
@@ -326,6 +342,48 @@ describe('SCR-35 Bảng API và mã lỗi', () => {
   });
 });
 
+describe('SCR-35 đầu vào, đầu ra của API (DEF-P4-039)', () => {
+  it('DEF-P4-039: hiện bảng Đầu vào, Đầu ra của API đang chọn từ mục API của SRS', async () => {
+    const item = [
+      '<!-- sdlc:item code=API-07 -->',
+      '### 8.1. API-07 Tự động hóa trình duyệt',
+      '',
+      'Đầu vào:',
+      '',
+      '| Trường | Bắt buộc | Kiểu | Ví dụ |',
+      '|---|---|---|---|',
+      '| soTien | M | Số | 100000 |',
+      '',
+      'Đầu ra:',
+      '',
+      '| Kết quả | Phản ứng của hệ thống |',
+      '|---|---|',
+      '| Thành công | Hiện SCR-50 |',
+      '',
+    ].join('\n');
+    const source = SRS.replace('## 9. Mã lỗi', `${item}\n## 9. Mã lỗi`);
+    expect(itemTables('SRS-04', source, 'API-07').map((t) => t.header[0])).toEqual([
+      'Trường',
+      'Kết quả',
+    ]);
+    expect(itemTables('SRS-04', source, 'API-0')).toEqual([]);
+    open(<Apis />, 'api', {
+      [`GET ${API}/documents/SRS-04`]: { status: 200, body: { ...VIEW.body, source } },
+    });
+    const card = await screen.findByRole('region', { name: 'Đầu vào, đầu ra của API' });
+    const tables = within(card).getAllByTestId('api-io-table');
+    expect(tables).toHaveLength(2);
+    expect(within(tables[0] as HTMLElement).getByText('soTien')).toBeTruthy();
+    expect(within(tables[0] as HTMLElement).getByText('Đầu vào')).toBeTruthy();
+    expect(within(tables[1] as HTMLElement).getByText('Hiện SCR-50')).toBeTruthy();
+  });
+
+  it('DEF-P4-039: API chưa có mục thì báo chưa có bảng', async () => {
+    open(<Apis />, 'api');
+    expect(await screen.findByTestId('api-no-io')).toBeTruthy();
+  });
+});
+
 describe('SCR-36 Sơ đồ', () => {
   it('đếm theo loại; vẽ lại qua máy chủ, lỗi cú pháp là ERR-S2-04 kèm dòng', async () => {
     let calls = 0;
@@ -393,7 +451,7 @@ describe('SCR-37 Từ mơ hồ và ví dụ số', () => {
     { br: 'BR-S4-22', matches: false, problem: 'ERR-S2-02', missing: ['variables', 'result'] },
   ];
 
-  it('từ mơ hồ kèm câu và gợi ý; ví dụ số khớp và không tính lại được; quét lại', async () => {
+  it('DEF-P4-038: từ mơ hồ kèm câu và gợi ý; ví dụ số khớp và không tính lại được; quét lại', async () => {
     const { server } = open(<Quality />, 'quality', {
       [`GET ${API}/s2/vague-words`]: { status: 200, body: VAGUE },
       [`POST ${API}/s2/examples/recompute`]: { status: 200, body: EXAMPLES },
@@ -409,7 +467,13 @@ describe('SCR-37 Từ mơ hồ và ví dụ số', () => {
     const ex = screen.getByRole('region', { name: 'Ví dụ số' });
     expect(within(ex).getByText('Đạt')).toBeTruthy();
     expect(within(ex).getByText('Không tính lại được')).toBeTruthy();
-    expect(within(ex).getByText(/thiếu variables, result/)).toBeTruthy();
+    // DEF-P4-038: câu ERR-S2-02 kèm phần thiếu đã dịch, không lộ tên trường kỹ thuật.
+    expect(
+      within(ex).getByText(
+        /Ví dụ số chưa đủ thông tin để tính lại: thiếu giá trị các biến, kết quả/,
+      ),
+    ).toBeTruthy();
+    expect(within(ex).queryByText(/variables/)).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Quét lại' }));
     await waitFor(() =>
       expect(server.calls.filter((c) => c.path === `${API}/s2/examples/recompute`)).toHaveLength(2),

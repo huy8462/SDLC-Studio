@@ -48,6 +48,8 @@ import { createCrEvents, type CrEvents } from '@sdlc-studio/core/change';
 import { userEmail, type ProjectContext } from '@sdlc-studio/core/project';
 import type { CreateExportOptions } from '@sdlc-studio/core/publish';
 import { registerS5Events } from '@sdlc-studio/stage-s5';
+import type { PerfDeps, ScanDeps, SecretScanDeps } from '@sdlc-studio/stage-s7';
+import type { CaptureDeps } from '@sdlc-studio/stage-s8';
 import Fastify, {
   type FastifyError,
   type FastifyInstance,
@@ -78,6 +80,9 @@ export const OPENAPI_PATH =
 
 /** Điểm cuối không cần phiên: chính bước đổi mã khởi động lấy phiên. */
 export const PUBLIC_OPERATIONS: readonly string[] = ['exchangeToken'];
+
+/** Tiêu đề phản hồi mang phiên bản bản build (`ServerDeps.version`). */
+export const VERSION_HEADER = 'X-Sdlc-Version';
 
 /** Chu kỳ kiểm hàng chờ lưu vết của thao tác bị từ chối (mục 5.14 của DDD-00). */
 export const AUDIT_FLUSH_POLL_MS = 10_000;
@@ -110,6 +115,10 @@ export interface ServerDeps {
    * `sdlc serve` bật, kiểm thử để tắt.
    */
   readonly warmCache?: boolean;
+  /** Phụ thuộc của gói giai đoạn 7 mà kiểm thử thay (công cụ tải giả; TSK-161). */
+  readonly s7?: PerfDeps & SecretScanDeps & ScanDeps;
+  /** Phụ thuộc của gói giai đoạn 8 mà kiểm thử thay (trình duyệt, phiên bản đang chạy giả; TSK-172). */
+  readonly s8?: CaptureDeps;
 }
 
 export interface AgentsDeps {
@@ -156,7 +165,7 @@ export function attachmentHeader(fileName: string): string {
 export interface Call {
   readonly request: FastifyRequest;
   readonly deps: Required<Pick<ServerDeps, 'paths' | 'version' | 'doctorDeps'>> &
-    Pick<ServerDeps, 'claude' | 'renderDiagrams' | 'warmCache'> & {
+    Pick<ServerDeps, 'claude' | 'renderDiagrams' | 'warmCache' | 's7' | 's8'> & {
       readonly agents: AgentsDeps;
       readonly clock: Clock;
       readonly sessions: SessionStore;
@@ -299,6 +308,9 @@ export async function buildApp(deps: ServerDeps, routes: RouteTable): Promise<Fa
       return send(reply, appError('SYS-05', {}), 'vi');
     }
     if (!request.url.startsWith(`${API_PREFIX}/`)) return;
+    // Phiên bản bản build trên mọi phản hồi API, kể cả 401: chụp ảnh hướng dẫn (giai đoạn 8) đối chiếu bản
+    // build đang chạy của môi trường SIT là một bản cài SDLC Studio mà không cần phiên (CR-016).
+    reply.header(VERSION_HEADER, deps.version);
     const op = (request.routeOptions.config as { operationId?: string } | undefined)?.operationId;
     if (op !== undefined && PUBLIC_OPERATIONS.includes(op)) return;
     if (!sessions.touch(request.cookies[SESSION_COOKIE])) {

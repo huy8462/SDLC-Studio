@@ -62,7 +62,7 @@ describe('nộp vào cổng (TSK-045)', () => {
   });
   afterEach(() => t.dispose());
 
-  it('lần nộp đạt: ghi kết quả 11 CHK, commit gate.submit, không tăng phiên bản ở lần đầu', async () => {
+  it('DEF-P4-027: lần nộp đạt ghi kết quả 11 CHK, commit gate.submit, nộp lần đầu tăng phiên bản (FR-DOC-07)', async () => {
     const head = (await gitText(t.repo.root, ['rev-parse', 'HEAD'])).ok;
     expect(head).toBe(true);
     const r = await submit();
@@ -70,9 +70,9 @@ describe('nộp vào cổng (TSK-045)', () => {
     const s = r.value.submission;
     expect(s).toMatchObject({ gate: 2, seq: 1, result: 'pass', submittedBy: 'huy' });
     expect(s.submittedAt).toBe('2026-11-30T05:00:00Z');
-    expect(s.documents).toEqual([{ docId: 'SRS-01', version: '0.2' }]);
+    expect(s.documents).toEqual([{ docId: 'SRS-01', version: '0.3', previousVersion: '0.2' }]);
     expect(s.checks).toHaveLength(11);
-    expect(r.value.bumped).toEqual({});
+    expect(r.value.bumped).toEqual({ 'SRS-01': { from: '0.2', to: '0.3' } });
     const msg = await gitText(t.repo.root, ['log', '-1', '--format=%B']);
     expect(msg.ok && msg.value).toContain('Sdlc-Action: gate.submit');
     expect(msg.ok && msg.value).toContain('Sdlc-Gate: 2');
@@ -81,9 +81,12 @@ describe('nộp vào cổng (TSK-045)', () => {
     // Lần nộp đạt nhưng chưa có review: tài liệu chưa ở Chờ ký nên nộp lại được.
     const again = await submit();
     expect(again.ok && again.value.submission.seq).toBe(2);
+    // Lần nộp trước chưa đủ chữ ký: nộp lại không tăng thêm.
+    expect(again.ok && again.value.bumped).toEqual({});
+    expect(again.ok && again.value.submission.documents[0]?.version).toBe('0.3');
   });
 
-  it('lần nộp có CHK Chặn không đạt ghi result: fail; nộp lại cùng phiên bản không tăng', async () => {
+  it('DEF-P4-027: lần nộp có CHK Chặn không đạt ghi result: fail; nộp lại không tăng thêm', async () => {
     await t.write({ 'docs/SRS/srs-01.vi.md': srs({ fr: 'Tạo dự án nhanh' }) });
     const r = await submit();
     if (!r.ok) throw new Error(r.error.code);
@@ -96,14 +99,16 @@ describe('nộp vào cổng (TSK-045)', () => {
       ok: false,
       error: { code: 'ERR-GAT-02' },
     });
-    await t.write({ 'docs/SRS/srs-01.vi.md': srs() });
+    expect(r.value.bumped).toEqual({ 'SRS-01': { from: '0.2', to: '0.3' } });
+    await t.write({ 'docs/SRS/srs-01.vi.md': srs({ version: '0.3' }) });
     const fixed = await submit();
     if (!fixed.ok) throw new Error(fixed.error.code);
     expect(fixed.value.submission).toMatchObject({ seq: 2, result: 'pass' });
-    expect(fixed.value.submission.documents[0]?.version).toBe('0.2');
+    expect(fixed.value.bumped).toEqual({});
+    expect(fixed.value.submission.documents[0]?.version).toBe('0.3');
   });
 
-  it('tài liệu Đã ký nộp lại không có CR trả ERR-DOC-01; sửa nội dung thì nộp được và tăng phiên bản', async () => {
+  it('DEF-P4-027: tài liệu Đã ký nộp lại không có CR trả ERR-DOC-01; sửa nội dung thì nộp được và tăng phiên bản', async () => {
     const first = await submit();
     if (!first.ok) throw new Error(first.error.code);
     await signAll(1);
@@ -114,21 +119,21 @@ describe('nộp vào cổng (TSK-045)', () => {
     });
     const body = 'Thêm câu (chờ xác nhận, Open item 1).';
     await t.write({
-      'docs/SRS/srs-01.vi.md': srs({ body }),
-      'docs/SRS/srs-01.en.md': srs({ language: 'en', body }),
+      'docs/SRS/srs-01.vi.md': srs({ body, version: '0.3' }),
+      'docs/SRS/srs-01.en.md': srs({ language: 'en', body, version: '0.3' }),
     });
     const r = await submit();
     if (!r.ok) throw new Error(`${r.error.code} ${JSON.stringify(r.error.params)}`);
-    expect(r.value.bumped).toEqual({ 'SRS-01': { from: '0.2', to: '0.3' } });
+    expect(r.value.bumped).toEqual({ 'SRS-01': { from: '0.3', to: '0.4' } });
     expect(r.value.submission.documents).toEqual([
-      { docId: 'SRS-01', version: '0.3', previousVersion: '0.2' },
+      { docId: 'SRS-01', version: '0.4', previousVersion: '0.3' },
     ]);
     expect(r.value.submission.result).toBe('pass');
     for (const lang of ['vi', 'en']) {
       const f = await readFileAt(t.repo, 'HEAD', `docs/SRS/srs-01.${lang}.md`);
-      expect(f.ok && f.value.content).toContain('version: "0.3"');
+      expect(f.ok && f.value.content).toContain('version: "0.4"');
       expect(f.ok && f.value.content).toMatch(
-        /\| 0\.2 \| 30\/11\/2026 \| Toàn bộ tài liệu \| Nộp vào cổng 2 \|.*\| 0\.3 \|/,
+        /\| 0\.3 \| 30\/11\/2026 \| Toàn bộ tài liệu \| Nộp vào cổng 2 \|.*\| 0\.4 \|/,
       );
     }
     const log = await gitText(t.repo.root, [
@@ -143,7 +148,7 @@ describe('nộp vào cổng (TSK-045)', () => {
     ]);
   });
 
-  it('nộp lại sau khi bị trả lại thì tăng phiên bản', async () => {
+  it('DEF-P4-027: nộp lại sau khi bị trả lại không tăng thêm phiên bản (FR-DOC-07, TC-DOC-017)', async () => {
     await submit();
     await recordReview(t.repo, 2, 1, 'run-1', [], AUTHOR);
     expect(await submit()).toMatchObject({
@@ -168,6 +173,13 @@ describe('nộp vào cổng (TSK-045)', () => {
       action: 'gate.return',
       author: AUTHOR,
     });
+    const r = await submit();
+    if (!r.ok) throw new Error(r.error.code);
+    expect(r.value.bumped).toEqual({});
+    expect(r.value.submission.documents).toEqual([{ docId: 'SRS-01', version: '0.3' }]);
+  });
+
+  it('DEF-P4-027: nộp lần đầu chọn "Bản chính" tăng phần M', async () => {
     const r = await submit(['SRS-01'], PROJECT, { major: true });
     if (!r.ok) throw new Error(r.error.code);
     expect(r.value.bumped).toEqual({ 'SRS-01': { from: '0.2', to: '1.0' } });
@@ -180,7 +192,7 @@ describe('nộp vào cổng (TSK-045)', () => {
     ).toMatchObject({ ok: false, error: { code: 'ERR-PRJ-05' } });
     expect(await submit(['SRS-01'], sampleProject())).toMatchObject({
       ok: false,
-      error: { code: 'ERR-GAT-01', params: { gate: 2 } },
+      error: { code: 'ERR-GAT-01', params: { gate: 2, missingGates: '1' } },
     });
     const only8 = sampleProject({
       gates: gates((g) => (g.gate === 8 ? {} : { required: false, signRoles: [] })),
@@ -208,7 +220,7 @@ describe('nộp vào cổng (TSK-045)', () => {
     expect(await submit([])).toMatchObject({ ok: false, error: { code: 'SYS-02' } });
   });
 
-  it('cổng phía trước Mở lại chặn nộp với ERR-GAT-06', async () => {
+  it('DEF-P4-002: cổng phía trước Mở lại chặn nộp với ERR-GAT-06 kèm cổng và mã CR', async () => {
     // Cổng 2 ký xong rồi bị CR mở lại; giai đoạn 3 vẫn mở nhưng nộp cổng 3 bị chặn.
     await submit();
     await signAll(1);
@@ -231,6 +243,9 @@ describe('nộp vào cổng (TSK-045)', () => {
       engine,
       opts,
     );
-    expect(r).toMatchObject({ ok: false, error: { code: 'ERR-GAT-06', params: { gate: 2 } } });
+    expect(r).toMatchObject({
+      ok: false,
+      error: { code: 'ERR-GAT-06', params: { gate: 2, crs: 'CR-001' } },
+    });
   });
 });

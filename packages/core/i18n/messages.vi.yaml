@@ -45,7 +45,41 @@ ERR-S4-02: Cần nhập nội dung nhận xét
 ERR-S4-03: Cần nhập lý do không sửa
 ERR-S4-04: Không mở được màn hình
 ERR-S4-05: Một số thay đổi ngoài phạm vi đã bị loại
+ERR-S5-01: Kế hoạch công việc chưa được duyệt
+ERR-S5-02: Còn công việc phụ thuộc chưa xong
+ERR-S5-03: Cần nhập lý do trả lại
+ERR-S5-04: Không gộp được do xung đột
 ERR-S5-05: Kiểm tra không chạy được
+ERR-S5-06: Còn kiểm tra chưa đạt
+ERR-S5-07: Kế hoạch chưa hợp lệ
+ERR-S5-08: Kế hoạch chưa đủ chi tiết
+ERR-S5-09: Công việc cần được rà lại trước khi giao
+ERR-S5-10: Không mở hoặc không lưu được bản sửa đổi
+ERR-S6-01: Cần chọn bản build và môi trường
+ERR-S6-02: Còn lỗi mức Nghiêm trọng hoặc Cao chưa đóng
+ERR-S6-03: Cần nhập lý do và người quyết định
+ERR-S6-04: Chưa có kết quả kiểm thử lại đạt
+ERR-S6-05: Cần ghi mã yêu cầu hoặc tạo CR
+ERR-S6-06: Cần nhập nhận xét cho bước không đạt
+ERR-S6-07: Không kết nối được môi trường kiểm thử
+ERR-S7-01: Chưa có văn bản cho phép pentest
+ERR-S7-02: Địa chỉ không nằm trong phạm vi được phép
+ERR-S7-03: Ngoài thời gian được phép
+ERR-S7-04: Văn bản không cho phép quét production
+ERR-S7-05: Thông tin văn bản cho phép chưa hợp lệ
+ERR-S7-06: Công cụ không chạy được
+ERR-S7-07: Không đọc được tệp báo cáo
+ERR-S7-08: Cổng 7 chưa được ký
+ERR-S7-09: Mô tả hạ tầng có thể chứa thông tin bí mật
+ERR-S7-10: Cổng 8 chưa được ký
+ERR-S8-01: Tên cảnh báo đã tồn tại
+ERR-S8-02: Không ghi kết quả chạy thử trên production
+ERR-S8-03: Chỉ chụp ảnh trên môi trường dùng dữ liệu mẫu
+ERR-S8-04: Môi trường đang chạy bản build khác
+ERR-S8-05: Không chụp được
+ERR-S8-06: Tài liệu có thể chứa thông tin bí mật
+ERR-S8-07: Chưa có bản phát hành
+ERR-S8-08: Mục thao tác cần có các bước và bước quay lui
 ERR-TRC-01: Không đọc được tệp nguồn
 ERR-AIC-01: Chưa cấu hình kết nối Claude
 ERR-AIC-02: Không xác thực được với Claude

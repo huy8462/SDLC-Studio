@@ -7,7 +7,7 @@
  * SRS-04 (Pha 1), màn hình này gửi lại nguyên giá trị đang lưu. Thẻ mô hình theo tác tử
  * (`saveAgentModels`, FR-AIC-04; TSK-056) dùng chung với SCR-20.
  */
-import { Button, NumberInput, Select, Table, Textarea, TextInput } from '@mantine/core';
+import { Button, Checkbox, NumberInput, Select, Table, Textarea, TextInput } from '@mantine/core';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
@@ -26,6 +26,7 @@ import { AgentModelTable } from '../components/AgentModelTable.js';
 import { AppShell, PageHeader, Screen } from '../components/AppShell.js';
 import { DataState, dataStateOf, ErrorAlert } from '../components/DataState.js';
 import { Badge } from '../components/StatusBadge.js';
+import { requiredGates, riskSignRoles } from '../lib/risk.js';
 
 type Risk = Project['riskLevel'];
 
@@ -35,6 +36,8 @@ interface FormValues {
   riskLevel: NonNullable<Risk>;
   /** Vai trò ký của 8 cổng, mỗi ô là tên vai trò cách nhau bằng dấu phẩy. */
   gateRoles: string[];
+  /** Cổng bắt buộc (FR-PRJ-10; TSK-158). */
+  gateRequired: boolean[];
   maxDataAgeDays: number | string;
 }
 
@@ -62,6 +65,10 @@ export function valuesOf(p: Project): FormValues {
     gateRoles: Array.from({ length: 8 }, (_, i) =>
       (gates.find((g) => g.gate === i + 1)?.signRoles ?? []).join(', '),
     ),
+    gateRequired: Array.from(
+      { length: 8 },
+      (_, i) => gates.find((g) => g.gate === i + 1)?.required ?? true,
+    ),
     maxDataAgeDays: p.params?.maxDataAgeDays ?? 90,
   };
 }
@@ -85,7 +92,11 @@ export function validateSettings(v: FormValues): FormErrors {
   return e;
 }
 
-/** Phần thay đổi so với giá trị đang lưu: thông tin chung và tham số, và cấu hình cổng. */
+/**
+ * Phần thay đổi so với giá trị đang lưu: thông tin chung và tham số, và cấu hình cổng. Đổi mức rủi ro
+ * thì máy chủ áp cấu hình cổng của mức mới cho cổng chưa Đã ký (TSK-158), nên lần lưu đó không gửi
+ * cấu hình cổng của biểu mẫu.
+ */
 export function diffSettings(
   p: Project,
   v: FormValues,
@@ -98,22 +109,37 @@ export function diffSettings(
   if (Number(v.maxDataAgeDays) !== before.maxDataAgeDays) {
     patch['params'] = { ...p.params, maxDataAgeDays: Number(v.maxDataAgeDays) };
   }
-  const gatesChanged = v.gateRoles.some(
-    (text, i) => splitRoles(text).join(',') !== splitRoles(before.gateRoles[i] ?? '').join(','),
-  );
+  const gatesChanged =
+    patch['riskLevel'] === undefined &&
+    (v.gateRoles.some(
+      (text, i) => splitRoles(text).join(',') !== splitRoles(before.gateRoles[i] ?? '').join(','),
+    ) ||
+      v.gateRequired.some((r, i) => r !== before.gateRequired[i]));
   const gates = gatesChanged
-    ? Array.from({ length: 8 }, (_, i) => {
-        const old = p.gates?.find((g) => g.gate === i + 1);
-        return {
-          gate: i + 1,
-          required: old?.required ?? true,
-          signRoles: splitRoles(v.gateRoles[i] ?? ''),
-        };
-      })
+    ? Array.from({ length: 8 }, (_, i) => ({
+        gate: i + 1,
+        required: v.gateRequired[i] ?? true,
+        signRoles: splitRoles(v.gateRoles[i] ?? ''),
+      }))
     : undefined;
   return {
     ...(Object.keys(patch).length > 0 ? { patch } : {}),
     ...(gates ? { gates } : {}),
+  };
+}
+
+/**
+ * Xem trước cấu hình cổng khi đổi mức rủi ro trên biểu mẫu: cổng bắt buộc và vai trò ký theo bảng của
+ * mức mới (cổng Đã ký giữ cấu hình cũ khi lưu; máy chủ quyết định).
+ */
+export function riskPreview(v: Pick<FormValues, 'riskLevel' | 'gateRoles'>): {
+  required: boolean[];
+  roles: string[];
+} {
+  const req = requiredGates(v.riskLevel);
+  return {
+    required: Array.from({ length: 8 }, (_, i) => req.includes(i + 1)),
+    roles: v.gateRoles.map((_, i) => riskSignRoles(v.riskLevel, i + 1).join(', ')),
   };
 }
 
@@ -178,6 +204,8 @@ function SettingsForm({
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<unknown>(undefined);
   const errors = touched ? validateSettings(values) : {};
+  const riskChanged = values.riskLevel !== (project.riskLevel ?? 'medium');
+  const preview = riskPreview(values);
   const set = <K extends keyof FormValues>(k: K, v: FormValues[K]) => {
     setSaved(false);
     setValues((s) => ({ ...s, [k]: v }));
@@ -273,12 +301,20 @@ function SettingsForm({
         <div className="card-h">
           <h2>{t('settings.gates')}</h2>
         </div>
+        {riskChanged ? (
+          <div className="card-b">
+            <div className="info" role="status">
+              <span>{t('settings.riskPreview', { level: t(`risk.${values.riskLevel}`) })}</span>
+            </div>
+          </div>
+        ) : null}
         <div className="card-b flush">
           <div className="tbl-wrap" tabIndex={0} role="region" aria-label={t('settings.gates')}>
             <Table className="tbl">
               <Table.Thead>
                 <Table.Tr>
                   <Table.Th scope="col">{t('settings.colGate')}</Table.Th>
+                  <Table.Th scope="col">{t('settings.colRequired')}</Table.Th>
                   <Table.Th scope="col">{t('settings.colSignRoles')}</Table.Th>
                 </Table.Tr>
               </Table.Thead>
@@ -287,10 +323,30 @@ function SettingsForm({
                   <Table.Tr key={i}>
                     <Table.Td className="nowrap">{t('gate.label', { n: i + 1 })}</Table.Td>
                     <Table.Td>
+                      <Checkbox
+                        aria-label={t('settings.gateRequired', { n: i + 1 })}
+                        label={
+                          (riskChanged ? preview.required[i] : values.gateRequired[i])
+                            ? t('settings.required')
+                            : t('settings.optional')
+                        }
+                        disabled={riskChanged}
+                        checked={
+                          (riskChanged ? preview.required[i] : values.gateRequired[i]) ?? true
+                        }
+                        onChange={(e) => {
+                          const next = [...values.gateRequired];
+                          next[i] = e.currentTarget.checked;
+                          set('gateRequired', next);
+                        }}
+                      />
+                    </Table.Td>
+                    <Table.Td>
                       <TextInput
                         label={t('settings.gateRoles', { n: i + 1 })}
                         required
-                        value={text}
+                        disabled={riskChanged}
+                        value={riskChanged ? (preview.roles[i] ?? text) : text}
                         onChange={(e) => {
                           const next = [...values.gateRoles];
                           next[i] = e.currentTarget.value;
@@ -320,6 +376,8 @@ function SettingsForm({
             required
             min={1}
             max={3650}
+            // Không tự kẹp giá trị ngoài khoảng: giữ giá trị người dùng nhập để báo lỗi, không lưu âm thầm
+            clampBehavior="none"
             allowDecimal={false}
             value={values.maxDataAgeDays}
             onChange={(v) => set('maxDataAgeDays', v)}

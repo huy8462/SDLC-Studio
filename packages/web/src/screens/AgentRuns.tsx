@@ -144,9 +144,22 @@ function RunCard({ projectId, run }: { readonly projectId: string; readonly run:
                   <div>
                     {u.name} ·{' '}
                     {u.status === 'committed' ? (
-                      <span className="code">
-                        {t('runs.commit', { commit: (u.commit ?? '').slice(0, 7) })}
-                      </span>
+                      <>
+                        <span className="code">
+                          {t('runs.commit', { commit: (u.commit ?? '').slice(0, 7) })}
+                        </span>
+                        {/* DEF-P4-008: phần ngoài phạm vi đã bị loại, phần hợp lệ được commit. */}
+                        {u.warning ? (
+                          <span className="t-yellow" data-warning={u.warning}>
+                            {' · '}
+                            {t('runs.partial', { reason: u.warning })}{' '}
+                            {t(`errors.${u.warning}.message`, { defaultValue: '' })}
+                            {u.warningDetail ? (
+                              <span className="mono"> ({u.warningDetail})</span>
+                            ) : null}
+                          </span>
+                        ) : null}
+                      </>
                     ) : (
                       <span>
                         {t('runs.rejected', { reason: u.rejectReason ?? '' })}{' '}

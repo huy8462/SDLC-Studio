@@ -16,7 +16,7 @@
 
 35 FR có cột Pha bằng 2 trong bảng gán yêu cầu của TSD: FR-S3-01 đến 14, FR-S4-01 đến 13, FR-S6-01 đến 06, FR-S6-18, FR-S6-19.
 
-Đợt có 22 TSK, tổng 59,5 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 7 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 64 mục; tỷ lệ phủ 100,0 %.
+Đợt có 22 TSK, tổng 59,5 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 7 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 66 mục; tỷ lệ phủ 100,0 %.
 
 ## 2. Cách tiếp cận
 
@@ -149,7 +149,7 @@ Thứ tự là một sắp xếp tô-pô của đồ thị phụ thuộc. Cột 
 |---|---|
 | Lớp, mốc, thành phần | API; M2.2. Giai đoạn 3: mô hình dữ liệu, đối chiếu API, cổng 3; CMP-23 Gói giai đoạn 3 |
 | FR | FR-S3-01 đến 03, FR-S3-06 đến 09, FR-S3-11 |
-| Mục thiết kế phải hiện thực | Điểm cuối: `listConstraints`, `saveConstraints`, `listArchOptions`, `saveOptionRatings`, `chooseArchOption`, `supersedeAdr`, `getAssignment`, `getDataModel`, `compareApiSpec`, `listThreats` |
+| Mục thiết kế phải hiện thực | Điểm cuối: `listConstraints`, `saveConstraints`, `listArchOptions`, `saveOptionRatings`, `chooseArchOption`, `supersedeAdr`, `getAssignment`, `getDataModel`, `compareApiSpec`, `listThreats`, `listIntegrationApis`, `saveFrAssignment` |
 | Phụ thuộc | TSK-092 |
 | Điều kiện hoàn thành | 10 điểm cuối giai đoạn 3 đạt test hợp đồng. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan. |
 | Nhánh | `tsk/TSK-094` |
@@ -455,12 +455,12 @@ Thứ tự là một sắp xếp tô-pô của đồ thị phụ thuộc. Cột 
 
 ## 6. Bảng phủ thiết kế
 
-Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 64 mục, được phủ 64 mục, tỷ lệ phủ 100,0 %.
+Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 66 mục, được phủ 66 mục, tỷ lệ phủ 100,0 %.
 
 | Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại | Có TSK ở đợt sau |
 |---|---|---|---|---|---|
 | Thực thể | 20 | 15 | 3 | 0 | 2 |
-| Điểm cuối | 26 | 26 | 0 | 0 | 0 |
+| Điểm cuối | 28 | 28 | 0 | 0 | 0 |
 | Màn hình | 17 | 17 | 0 | 0 | 0 |
 | Tích hợp | 1 | 1 | 0 | 0 | 0 |
 
@@ -493,8 +493,10 @@ Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 64 mụ
 | Điểm cuối | `chooseArchOption` | TSK-094 |  |
 | Điểm cuối | `supersedeAdr` | TSK-094 |  |
 | Điểm cuối | `getAssignment` | TSK-094 |  |
+| Điểm cuối | `saveFrAssignment` | TSK-094 |  |
 | Điểm cuối | `getDataModel` | TSK-094 |  |
 | Điểm cuối | `compareApiSpec` | TSK-094 |  |
+| Điểm cuối | `listIntegrationApis` | TSK-094 |  |
 | Điểm cuối | `listThreats` | TSK-094 |  |
 | Điểm cuối | `getDesignTokens` | TSK-102 |  |
 | Điểm cuối | `approveDesignTokens` | TSK-102 |  |

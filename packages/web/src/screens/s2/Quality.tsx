@@ -16,6 +16,7 @@ import { useRecomputeExamples, useVagueWords, type ExampleResult } from '../../a
 import { AppShell, PageHeader, Screen } from '../../components/AppShell.js';
 import { ErrorAlert, LoadingBlock } from '../../components/DataState.js';
 import { Badge, type Tone } from '../../components/StatusBadge.js';
+import { formatNumberString } from '../../lib/format.js';
 import { CodeLink, docLink, useSrsViews } from './SrsData.js';
 
 export type ExampleOutcome = 'match' | 'mismatch' | 'incomplete';
@@ -41,6 +42,17 @@ export function exampleText(r: ExampleResult): string {
   return `${e.expression ?? ''}${vars ? ` (${vars})` : ''}`.trim();
 }
 
+/**
+ * Kết quả khai báo theo định dạng số của ngôn ngữ giao diện, như cột "Tính lại" (DEF-P4-062):
+ * nhận cả "95,2" (văn bản SRS) và "95.2"; giá trị không phải số giữ nguyên.
+ */
+export function declaredText(r: ExampleResult, lang: string): string {
+  const v = r.example?.result;
+  if (v === undefined) return '';
+  const s = String(v).trim();
+  return formatNumberString(/^-?\d+,\d+$/.test(s) ? s.replace(',', '.') : s, lang);
+}
+
 /** Câu chứa từ: ô bảng có từ đó, hoặc cả dòng khi không phải dòng bảng. */
 export function sentenceOf(line: string, word: string): string {
   const text = line.trim();
@@ -55,7 +67,7 @@ export function sentenceOf(line: string, word: string): string {
 }
 
 export function Quality() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { projectId = '' } = useParams();
   const session = useSession();
   const vague = useVagueWords(projectId);
@@ -220,17 +232,33 @@ export function Quality() {
                                 <CodeLink code={r.br} base={base} />
                               </td>
                               <td>{exampleText(r)}</td>
-                              <td>{r.example?.result}</td>
-                              <td>{r.computed}</td>
+                              <td>{declaredText(r, i18n.language)}</td>
+                              <td>
+                                {r.computed === undefined
+                                  ? null
+                                  : formatNumberString(r.computed, i18n.language)}
+                              </td>
                               <td>
                                 <Badge tone={OUTCOME_TONE[o]}>{t(`s2.quality.outcome.${o}`)}</Badge>
                                 {o === 'incomplete' && r.missing?.length ? (
                                   <span className="dim">
                                     {' '}
-                                    {t('s2.quality.missing', { parts: r.missing.join(', ') })}
+                                    {/* Câu ERR-S2-02 kèm phần thiếu đã dịch, không lộ tên trường (DEF-P4-038). */}
+                                    {t('s2.quality.missing', {
+                                      parts: r.missing
+                                        .map((k) =>
+                                          t(`s2.quality.missingParts.${k}`, { defaultValue: k }),
+                                        )
+                                        .join(', '),
+                                    })}
                                   </span>
                                 ) : o === 'incomplete' && r.problem ? (
-                                  <span className="dim"> {r.problem}</span>
+                                  <span className="dim">
+                                    {' '}
+                                    {/^ERR-/.test(r.problem)
+                                      ? `${t(`errors.${r.problem}.message`, { defaultValue: r.problem })} (${r.problem})`
+                                      : r.problem}
+                                  </span>
                                 ) : null}
                               </td>
                             </tr>

@@ -15,6 +15,7 @@
  * Quyền (mục 5.7): ghi kết quả UAT cần người ký giữ vai trò ký Người dùng nghiệp vụ của cổng 6 (vai trò
  * ký của cổng 6 có chữ "nghiệp vụ"/"business"; không có thì mọi vai trò ký của cổng 6).
  */
+import { evidenceListOf } from './evidence.js';
 import { Buffer } from 'node:buffer';
 
 import { loadDocumentFiles } from '@sdlc-studio/core/docstore';
@@ -253,6 +254,7 @@ export async function saveUatResult(
   uc: string,
   build: unknown,
   stepsInput: unknown,
+  evidenceInput?: unknown,
 ): Promise<Result<UatResult>> {
   const steps = manualSteps(stepsInput);
   if (!steps.ok) return steps;
@@ -261,10 +263,14 @@ export async function saveUatResult(
   const known = new Set(c.value.script.steps.map((s) => s.step));
   const stray = steps.value.find((s) => !known.has(s.step));
   if (stray !== undefined) return err('SYS-02', { field: 'steps.step', step: stray.step });
+  const ev = await evidenceListOf(opened.repo, c.value.head, evidenceInput);
+  if (!ev.ok) return ev;
+  const evidence = ev.value ?? c.value.existing?.evidence ?? [];
   const result: UatResult = {
     uc,
     build: c.value.build,
     steps: mergeSteps(c.value.existing?.steps ?? [], steps.value),
+    ...(evidence.length === 0 ? {} : { evidence: [...evidence] }),
     recordedBy: actor.userId,
     recordedAt: timestamp(ctx.clock),
   };

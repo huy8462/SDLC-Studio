@@ -16,7 +16,13 @@ import {
   markdownTables,
   techItems,
 } from './Architecture.js';
-import { Assignment, assignmentCounts, matrixOf, type AssignmentTable } from './Assignment.js';
+import {
+  Assignment,
+  assignmentCounts,
+  matrixOf,
+  toggleCmp,
+  type AssignmentTable,
+} from './Assignment.js';
 import { DataModel, erDiagram, type DataEntity } from './DataModel.js';
 import { assetBoundaries, Threats, type Threat } from './Threats.js';
 
@@ -412,6 +418,30 @@ describe('SCR-43 Bảng gán FR, NFR vào CMP', () => {
     );
   });
 
+  it('DEF-P4-043: bấm ô gán của FR gọi saveFrAssignment với CMP mới và hiện bảng trả về', async () => {
+    const after: AssignmentTable = {
+      rows: ASSIGNMENT.rows.map((r) => (r.code === 'FR-S3-02' ? { ...r, cmps: ['CMP-02'] } : r)),
+      stats: { unassignedRequirements: [], emptyComponents: [] },
+    };
+    const { server } = open(<Assignment />, 'assignment', {
+      [`GET ${API}/s3/assignment`]: { status: 200, body: ASSIGNMENT },
+      [`PUT ${API}/s3/assignment/FR-S3-02`]: { status: 200, body: after },
+    });
+    const matrix = await screen.findByRole('region', { name: 'Ma trận yêu cầu và CMP' });
+    const cell = within(matrix).getByLabelText('FR-S3-02 gán vào CMP-02') as HTMLInputElement;
+    expect([cell.checked, cell.disabled]).toEqual([false, false]);
+    fireEvent.click(cell);
+    await waitFor(() =>
+      expect(server.calls.find((c) => c.method === 'PUT')?.body).toEqual({ cmps: ['CMP-02'] }),
+    );
+    await waitFor(() =>
+      expect(
+        (within(matrix).getByLabelText('FR-S3-02 gán vào CMP-02') as HTMLInputElement).checked,
+      ).toBe(true),
+    );
+    expect(toggleCmp(['CMP-01', 'CMP-02'], 'CMP-01')).toEqual(['CMP-02']);
+  });
+
   it('rỗng khi chưa có dòng gán; lỗi tải hiện lỗi', async () => {
     open(<Assignment />, 'assignment', {
       [`GET ${API}/s3/assignment`]: {
@@ -496,6 +526,44 @@ describe('SCR-45 Đặc tả API và đối chiếu', () => {
         changedCodes: ['API-08'],
       }),
     );
+  });
+
+  it('DEF-P4-044: liệt kê hợp đồng tích hợp theo mã API của SRS kèm thao tác; lọc theo mã API', async () => {
+    open(<ApiSpec />, 'api-spec', {
+      [`POST ${API}/s3/api-diff`]: { status: 200, body: [] },
+      [`GET ${API}/s3/integrations`]: {
+        status: 200,
+        body: {
+          contracts: [
+            {
+              api: 'API-05',
+              name: 'Chấm bộ đề',
+              component: 'CMP-12',
+              transport: 'CLI',
+              operations: ['eval.run'],
+            },
+            {
+              api: 'API-91',
+              name: 'Tạo giao dịch',
+              component: 'CMP-02',
+              transport: 'HTTP',
+              operations: ['mau.taoGiaoDich', 'mau.huyGiaoDich'],
+            },
+          ],
+        },
+      },
+    });
+    const table = await screen.findByRole('region', {
+      name: 'Hợp đồng tích hợp theo mã API của SRS',
+    });
+    expect(
+      [...table.querySelectorAll('tr[data-api]')].map((r) => r.getAttribute('data-api')),
+    ).toEqual(['API-05', 'API-91']);
+    expect(table.querySelector('tr[data-api="API-91"]')?.textContent).toContain(
+      'mau.taoGiaoDich, mau.huyGiaoDich',
+    );
+    fireEvent.change(screen.getByLabelText('Lọc điểm cuối'), { target: { value: 'API-91' } });
+    expect(table.querySelectorAll('tr[data-api]')).toHaveLength(1);
   });
 
   it('ERR-S3-03 kèm vị trí, vẫn hiện điểm cuối; lỗi khác là ERR-PRJ-06; rỗng khi chưa có đặc tả', async () => {

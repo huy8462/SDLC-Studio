@@ -111,8 +111,12 @@ export function TaskEditor({
               label={t('s5.plan.layer')}
               required
               disabled={lockAll}
-              data={TASK_LAYERS.map((l) => ({ value: l, label: t(`s5.plan.layers.${l}`) }))}
-              value={task.layer}
+              data={[
+                // TSK sửa tay thiếu lớp (DEF-P4-053): ô trống cho tới khi chọn lớp
+                ...(task.layer === undefined ? [{ value: '', label: '—' }] : []),
+                ...TASK_LAYERS.map((l) => ({ value: l, label: t(`s5.plan.layers.${l}`) })),
+              ]}
+              value={task.layer ?? ''}
               onChange={(e) => set({ layer: e.currentTarget.value as TaskLayer })}
             />
             <NativeSelect

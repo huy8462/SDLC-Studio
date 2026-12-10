@@ -29,7 +29,7 @@ import path from 'node:path';
 
 import { runUiScript, type UiScriptOptions, type UiScriptRun } from '@sdlc-studio/core/browser';
 import { commit, headCommit, listFiles, readBlobs, type CommitFile } from '@sdlc-studio/core/git';
-import { gateView, stageOpen } from '@sdlc-studio/core/gate';
+import { gateView, missingPrerequisites, stageOpen } from '@sdlc-studio/core/gate';
 import { callSut, credentialHeaders } from '@sdlc-studio/core/http';
 import type { SecretStore } from '@sdlc-studio/core/install';
 import { err, ok, timestamp, type Result } from '@sdlc-studio/core/kernel';
@@ -59,8 +59,9 @@ import {
   runCode,
   runPath,
 } from './exec-store.js';
+import { evidenceListOf } from './evidence.js';
 import { manualSteps, withManualResult } from './outcome.js';
-import type { TestCase } from './rules.js';
+import { scanTestData, TEST_DATA_DIR, type TestCase, type TestDataFinding } from './rules.js';
 import { testCasesAt } from './routes.js';
 
 type Ctx = Pick<ProjectContext, 'paths' | 'clock' | 'commitOptions'>;
@@ -94,7 +95,10 @@ export async function executionOpen(
   if (!view.ok) return view;
   return stageOpen(6, 'execution', view.value.okOf)
     ? ok(undefined)
-    : err('ERR-GAT-01', { gate: 6 });
+    : err('ERR-GAT-01', {
+        gate: 6,
+        missingGates: missingPrerequisites(6, 'execution', view.value.okOf).join(', '),
+      });
 }
 
 /** Môi trường SIT dùng được để chạy (ERR-S6-01). */
@@ -261,6 +265,30 @@ async function runUiTc(
   };
 }
 
+/** Phát hiện của `scanTestData` trên mọi tệp `docs/TEST/_data/test-data/<tên bộ>.yaml` tại `at`. */
+export async function testDataProblems(
+  opened: OpenedProject,
+  at: string,
+): Promise<Result<TestDataFinding[]>> {
+  const listed = await listFiles(opened.repo, at, [TEST_DATA_DIR]);
+  if (!listed.ok) return listed;
+  const files = listed.value.filter((f) => {
+    const rest = f.path.slice(TEST_DATA_DIR.length + 1);
+    return f.path.startsWith(`${TEST_DATA_DIR}/`) && !rest.includes('/') && /\.ya?ml$/.test(rest);
+  });
+  if (files.length === 0) return ok([]);
+  const blobs = await readBlobs(
+    opened.repo,
+    files.map((f) => f.blobHash),
+  );
+  if (!blobs.ok) return blobs;
+  return ok(
+    files.flatMap((f, i) =>
+      scanTestData(f.path, Buffer.from(blobs.value[i] ?? []).toString('utf8')),
+    ),
+  );
+}
+
 /** `startTestRun` (FR-S6-08, FR-S6-21). */
 export async function startTestRun(
   ctx: Ctx,
@@ -303,6 +331,18 @@ export async function startTestRun(
   if (!exec.ok) return exec;
   const scripts = await listFiles(opened.repo, head.value, [SCRIPTS_DIR]);
   if (!scripts.ok) return scripts;
+  // DEF-P4-020 (FR-S6-05, NFR-02): kiểm dữ liệu kiểm thử trước đợt chạy, kể cả tệp sửa tay; có dữ liệu
+  // thật, bí mật hay thiếu `sample: true` thì không chạy (SYS-02 kèm các phát hiện đã che giá trị).
+  const data = await testDataProblems(opened, head.value);
+  if (!data.ok) return data;
+  if (data.value.length > 0)
+    return err('SYS-02', {
+      field: 'testData',
+      reason: data.value
+        .slice(0, 10)
+        .map((f) => f.message)
+        .join('; '),
+    });
   const blobOf = new Map(scripts.value.map((f) => [f.path, f.blobHash]));
   const present = new Set(blobOf.keys());
 
@@ -310,6 +350,7 @@ export async function startTestRun(
   const startedAt = timestamp(ctx.clock);
   const results: TcResult[] = [];
   const files: CommitFile[] = [];
+  let stoppedBy: string | undefined;
   const work = await mkdtemp(path.join(tmpdir(), 'sdlc-sit-'));
   try {
     for (const [i, tc] of chosen.value.entries()) {
@@ -343,6 +384,7 @@ export async function startTestRun(
       files.push(...done.files);
       if (done.stop) {
         progress(`${runCode(seq)}: môi trường không kết nối được, dừng đợt chạy`);
+        stoppedBy = 'ERR-S6-07';
         break;
       }
     }
@@ -356,6 +398,8 @@ export async function startTestRun(
     runBy: actor.userId,
     startedAt,
     endedAt: timestamp(ctx.clock),
+    // DEF-P4-019: đợt dừng vì môi trường mất kết nối ghi ERR-S6-07 để SCR-60 báo.
+    ...(stoppedBy === undefined ? {} : { stoppedBy }),
     results,
   };
   const done = await commit(
@@ -397,6 +441,20 @@ export async function getTestRun(
   return run ? ok(run) : err('SYS-03', { sitRunId: seq });
 }
 
+/** Kết quả TC mang danh sách bằng chứng mới (rỗng thì bỏ trường). Hàm thuần. */
+function withEvidence(
+  v: { run: TestRun; result: TcResult },
+  evidence: readonly string[],
+): { run: TestRun; result: TcResult } {
+  const rest: TcResult = { ...v.result };
+  delete (rest as { evidence?: readonly string[] }).evidence;
+  const result: TcResult = evidence.length === 0 ? rest : { ...rest, evidence: [...evidence] };
+  return {
+    run: { ...v.run, results: v.run.results.map((r) => (r.tc === result.tc ? result : r)) },
+    result,
+  };
+}
+
 /** `saveManualResult` (FR-S6-09, ERR-S6-06): ghi kết quả từng bước của một TC trong đợt. */
 export async function saveManualResult(
   ctx: Ctx,
@@ -405,6 +463,7 @@ export async function saveManualResult(
   seq: number,
   tc: string,
   stepsInput: unknown,
+  evidenceInput?: unknown,
 ): Promise<Result<TcResult>> {
   const allowed = authorize(actor, 'document.edit');
   if (!allowed.ok) return allowed;
@@ -418,8 +477,11 @@ export async function saveManualResult(
   if (!exec.ok) return exec;
   const run = exec.value.data.runs.find((r) => r.seq === seq);
   if (run === undefined) return err('SYS-03', { sitRunId: seq });
-  const next = withManualResult(run, tc, steps.value);
-  if (!next.ok) return next;
+  const ev = await evidenceListOf(opened.repo, head.value, evidenceInput);
+  if (!ev.ok) return ev;
+  const manual = withManualResult(run, tc, steps.value);
+  if (!manual.ok) return manual;
+  const next = ev.value === undefined ? manual : ok(withEvidence(manual.value, ev.value));
   const file = runPath(seq);
   const base = exec.value.blobs.get(file);
   const done = await commit(

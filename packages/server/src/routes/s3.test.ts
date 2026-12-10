@@ -275,6 +275,7 @@ describe('điểm cuối giai đoạn 3 (TSK-094)', () => {
         'getDataModel',
         'compareApiSpec',
         'listThreats',
+        'listIntegrationApis',
       ]),
     );
     const t = await start();
@@ -463,6 +464,32 @@ describe('điểm cuối giai đoạn 3 (TSK-094)', () => {
     });
   });
 
+  it('DEF-P4-043: sửa gán một FR trên SCR-43 ghi quy tắc gán; FR khác giữ nguyên; kiểm FR, CMP', async () => {
+    const t = await start();
+    const saved = await call('saveFrAssignment', 'PUT', `${P}/assignment/FR-AB-02`, {
+      cmps: ['CMP-02', 'CMP-01'],
+    });
+    expect((saved['rows'] as Record<string, unknown>[]).map((r) => [r['code'], r['cmps']])).toEqual(
+      [
+        ['FR-AB-01', ['CMP-01']],
+        ['FR-AB-02', ['CMP-02', 'CMP-01']],
+        ['NFR-AB-01', ['CMP-01']],
+        ['NFR-AB-02', []],
+      ],
+    );
+    const a = await call('getAssignment', 'GET', `${P}/assignment`);
+    expect(a['rows']).toEqual(saved['rows']);
+    expect(readFileSync(join(t.repo.root, S3_FILES.rules), 'utf8')).toContain('fr: FR-AB-02');
+    expect(await fails('PUT', `${P}/assignment/FR-AB-99`, { cmps: ['CMP-01'] })).toMatchObject({
+      status: 404,
+      code: 'SYS-03',
+    });
+    expect(await fails('PUT', `${P}/assignment/FR-AB-01`, { cmps: ['CMP-09'] })).toMatchObject({
+      status: 400,
+      code: 'SYS-02',
+    });
+  });
+
   it('bảng gán, mô hình dữ liệu, đối chiếu API, mối đe dọa', async () => {
     const t = await start();
 
@@ -520,10 +547,27 @@ describe('điểm cuối giai đoạn 3 (TSK-094)', () => {
       expect.objectContaining({ no: '2', mitigation: '', owners: ['NFR-AB-02'] }),
     ]);
 
+    // DEF-P4-044: hợp đồng tích hợp theo mã API của SRS, kèm thao tác.
+    expect(await call('listIntegrationApis', 'GET', `${P}/integrations`)).toEqual({
+      contracts: [
+        {
+          api: 'API-01',
+          name: 'Lưu ràng buộc',
+          component: 'CMP-01',
+          transport: 'HTTP',
+          operations: ['constraints.save'],
+        },
+      ],
+    });
+
     // Đặc tả không đọc được: ERR-S3-03.
     await t.write({ 'docs/DDD/api/integrations.yaml': 'contracts: [\n' });
     const bad = await call('compareApiSpec', 'POST', `${P}/api-diff`, undefined, 422);
     expect(bad['code']).toBe('ERR-S3-03');
+    expect(await fails('GET', `${P}/integrations`)).toMatchObject({
+      status: 422,
+      code: 'ERR-S3-03',
+    });
     await t.write({ 'docs/DDD/api/integrations.yaml': 'contracts: 1\n' });
     expect(await fails('POST', `${P}/api-diff`)).toMatchObject({ status: 422, code: 'ERR-S3-03' });
   });

@@ -5,6 +5,7 @@
  */
 import { Alert, Button, Code, Group, Text } from '@mantine/core';
 import type { UseQueryResult } from '@tanstack/react-query';
+import type { TFunction } from 'i18next';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -30,15 +31,53 @@ export function errorCodeOf(error: unknown): string {
 export interface ErrorAlertProps {
   readonly error: unknown;
   readonly onRetry?: () => void;
+  /** Ẩn dòng dữ liệu kèm khi màn hình đã tự hiện `details` theo cách riêng. */
+  readonly hideDetails?: boolean;
 }
 
-/** Hộp báo lỗi: thông báo, cách xử lý và mã ERR (SRS-00 mục 9), nút "Thử lại" khi có. */
-export function ErrorAlert({ error, onRetry }: ErrorAlertProps) {
+/** Một giá trị của `details` hiển thị được: chuỗi, số, hoặc mảng chuỗi/số. */
+function detailText(value: unknown): string | undefined {
+  if (typeof value === 'string') return value.trim() === '' ? undefined : value;
+  if (typeof value === 'number' && Number.isFinite(value)) return String(value);
+  if (Array.isArray(value)) {
+    const parts = value.filter((v) => typeof v === 'string' || typeof v === 'number');
+    return parts.length > 0 ? parts.join(', ') : undefined;
+  }
+  return undefined;
+}
+
+/**
+ * Dữ liệu kèm của lỗi (`details`, cột "kèm ..." của bảng mã lỗi SRS) thành các cặp nhãn, giá trị
+ * (DEF-P4-002). Chỉ hiện khóa có nhãn trong `errorDetails.labels` để không lộ tên trường kỹ thuật;
+ * cỡ tệp tính bằng byte đổi sang MB; nguyên nhân dạng mã dịch qua `errorDetails.reasons`.
+ */
+export function errorDetailRows(
+  details: Readonly<Record<string, unknown>>,
+  t: TFunction,
+): { key: string; label: string; value: string }[] {
+  const rows: { key: string; label: string; value: string }[] = [];
+  for (const [key, raw] of Object.entries(details)) {
+    const label = t(`errorDetails.labels.${key}`, { defaultValue: '' });
+    if (label === '') continue;
+    let value = detailText(raw);
+    if (value === undefined) continue;
+    if (/Bytes$/.test(key) && typeof raw === 'number') value = `${Math.round(raw / 1048576)} MB`;
+    else if (key === 'reason' && /^[a-z]+$/.test(value))
+      value = t(`errorDetails.reasons.${value}`, { defaultValue: value });
+    rows.push({ key, label, value });
+  }
+  return rows;
+}
+
+/** Hộp báo lỗi: thông báo, dữ liệu kèm, cách xử lý và mã ERR (SRS-00 mục 9), nút "Thử lại" khi có. */
+export function ErrorAlert({ error, onRetry, hideDetails = false }: ErrorAlertProps) {
   const { t } = useTranslation();
   const code = errorCodeOf(error);
   const fallback = isApiError(error) ? error.serverMessage : undefined;
+  const details = isApiError(error) ? error.details : {};
   const message = t(`errors.${code}.message`, { defaultValue: fallback ?? code });
   const action = t(`errors.${code}.action`, { defaultValue: '' });
+  const rows = hideDetails ? [] : errorDetailRows(details, t);
   return (
     <Alert
       color="red"
@@ -47,6 +86,16 @@ export function ErrorAlert({ error, onRetry }: ErrorAlertProps) {
       title={<span data-err={code}>{message}</span>}
       className="err-alert"
     >
+      {rows.length > 0 ? (
+        <Text size="sm" className="err-details" data-testid="err-details">
+          {rows.map((r, i) => (
+            <span key={r.key} data-detail={r.key}>
+              {i > 0 ? '; ' : ''}
+              {r.label}: {r.value}
+            </span>
+          ))}
+        </Text>
+      ) : null}
       <Group justify="space-between" align="center" gap="sm" wrap="wrap">
         <Text size="sm">
           {action ? `${t('state.resolution')}: ${action}. ` : ''}

@@ -207,6 +207,21 @@ describe('SCR-27 Báo cáo thị trường và nguồn', () => {
     expect(within(rows[2] as HTMLElement).getByText('Không cần')).toBeTruthy();
   });
 
+  it('DEF-P4-034: chọn số liệu thì hiện giá trị, nguồn, ngày lấy dd/mm/yyyy và đoạn trích', async () => {
+    open(<Market />, `${P}/market`, route, base);
+    const card = await screen.findByRole('region', { name: 'Danh mục số liệu' });
+    fireEvent.click(within(card).getByRole('button', { name: 'SL-2' }));
+    const dp = within(card).getByTestId('data-point');
+    expect(dp.textContent).toContain('24 repo');
+    expect(dp.textContent).toContain('N-03');
+    expect(dp.textContent).toContain('khao-sat.pdf');
+    expect(dp.textContent).toContain('01/01/2020');
+    expect(dp.textContent).toContain('24 repo');
+    fireEvent.click(within(card).getByRole('button', { name: 'SL-1' }));
+    expect(within(card).getByRole('link', { name: 'https://github.com/x' })).toBeTruthy();
+    expect(within(card).getByText('60k stars')).toBeTruthy();
+  });
+
   it('không dùng nguồn, kiểm tra đường dẫn và hoàn tất rà soát', async () => {
     const { server } = open(<Market />, `${P}/market`, route, {
       ...base,
@@ -437,9 +452,28 @@ describe('SCR-29 Điểm mở và quyết định', () => {
     expect(history.textContent).toContain('Điểm mở 54: Chakra (2026-11-20)');
   });
 
-  it('BRD đã ký: báo ERR-S1-03 và nút Tạo CR dẫn sang SCR-16', async () => {
+  it('BRD đã ký: báo ERR-S1-03 và nút Tạo CR dẫn sang SCR-16 (DEF-P4-021: kèm mã liên quan; DEF-P4-063: liên kết chỉ hiện khi đã có mã)', async () => {
     open(<OpenItems />, `${P}/open-items`, route, {
       [`GET ${API}/open-items`]: { status: 200, body: ITEMS },
+      [`GET /projects/SDLC-STUDIO/documents`]: {
+        status: 200,
+        body: [
+          {
+            docId: 'BRD-01',
+            type: 'BRD',
+            stage: 1,
+            language: 'vi',
+            version: '1.0',
+            title: 'BRD',
+            status: 'signed',
+            contentCommit: 'a'.repeat(40),
+          },
+        ],
+      },
+      [`GET /projects/SDLC-STUDIO/documents/BRD-01`]: {
+        status: 200,
+        body: { source: '| BRQ-02 | Hạn mức (chờ xác nhận, Open item 16) |\n| BRQ-03 | Khác |\n' },
+      },
       [`PUT ${API}/s1/open-items/16`]: {
         status: 422,
         body: { code: 'ERR-S1-03', message: 'BRD đã ký' },
@@ -449,9 +483,14 @@ describe('SCR-29 Điểm mở và quyết định', () => {
     fireEvent.click(save);
     const alert = await screen.findByRole('alert');
     expect(alert.querySelector('[data-err]')?.getAttribute('data-err')).toBe('ERR-S1-03');
-    const cr = screen.getByRole('link', { name: 'Tạo CR' });
-    expect(cr.getAttribute('href')).toBe('/p/SDLC-STUDIO/cr/new');
+    const cr = await screen.findByRole('link', { name: 'Tạo CR' });
     expect(cr.className).toContain('primary');
+    // DEF-P4-021: mở SCR-16 với mã liên quan (BO, BRQ của đoạn nhắc điểm mở) và nội dung điểm mở.
+    // DEF-P4-063: liên kết chỉ hiện sau khi đọc xong BRD, nên ngay lần đầu thấy đã kèm mã.
+    expect(new URL(cr.getAttribute('href') ?? '', 'http://x').searchParams.get('codes')).toBe(
+      'BRQ-02',
+    );
+    expect(cr.getAttribute('href')).toContain('/p/SDLC-STUDIO/cr/new?');
   });
 
   it('chọn điểm mở khác trong bảng', async () => {

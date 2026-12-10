@@ -1,0 +1,11 @@
+# Kịch bản tải mẫu của SDLC Studio (TSK-161): chép vào docs/RELEASE/perf/scenarios.yaml của dự án mẫu.
+# Mỗi dòng ghi đúng một mã NFR; giá trị được chép vào PerfResult lúc đo (mục 3.2 của DDD-07).
+scenarios:
+  - nfr: NFR-09
+    script: NFR-09.js
+    targetLoad: 1
+    durationSeconds: 120
+    metric: http_req_duration.p(95)
+    comparator: lte
+    threshold: '2000'
+    unit: ms

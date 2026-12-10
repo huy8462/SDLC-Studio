@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { createI18n } from '../i18n.js';
 import { extractStyles, sanitizeSvg, STYLE_DATA_ATTR } from '../lib/svg-safe.js';
-import { Markdown } from './Markdown.js';
+import { claimOf, Markdown } from './Markdown.js';
 
 // Khung vẽ mermaid cần trình duyệt thật; ở jsdom thay bằng bản giả trả SVG có mã độc để kiểm
 // bước làm sạch. Bản thật được thử ở kiểm thử giao diện (Playwright).
@@ -82,5 +82,27 @@ describe('Markdown của SCR-07 (TSK-023)', () => {
   it('sanitizeSvg từ chối chuỗi không phải SVG', () => {
     expect(sanitizeSvg('<div>x</div>')).toBeUndefined();
     expect(sanitizeSvg('<svg')).toBeUndefined();
+  });
+
+  it('DEF-P4-025: đoạn đã xác nhận, "(đề xuất)", "(chờ xác nhận, Open item n)" hiển thị ba trạng thái khác nhau', () => {
+    const { container } = show(
+      [
+        'Phí cố định 10.000 đồng.',
+        '',
+        'Hạn mức 5 triệu đồng (đề xuất).',
+        '',
+        'Thời gian giữ 24 giờ (chờ xác nhận, `Open item 1`).',
+      ].join('\n'),
+    );
+    const ps = [...container.querySelectorAll('.md p')];
+    expect(ps.map((p) => p.getAttribute('data-claim'))).toEqual([null, 'proposed', 'pending']);
+    expect(ps[1]?.querySelector('.badge')?.textContent).toBe('Đề xuất');
+    expect(ps[2]?.querySelector('.badge')?.textContent).toBe('Chờ xác nhận · Điểm mở 1');
+    expect(
+      claimOf('Fee (to be confirmed, Open item 2) and (to be confirmed, Open item 3).'),
+    ).toEqual({
+      kind: 'pending',
+      items: [2, 3],
+    });
   });
 });

@@ -1,0 +1,38 @@
+sample: true
+description: Giá trị biến và kết quả của các ví dụ số trong SRS, dùng cho TC loại Ví dụ số và TC biên của BR có công thức
+examples:
+  - br: BR-COR-21
+    data: A = 39, B = 41
+    expected: "95,1"
+  - br: BR-COR-23
+    data: C = 6, D = 8
+    expected: "75,0"
+  - br: BR-COR-24
+    data: E = 11, F = 12
+    expected: "91,6"
+    extra_lines: 2
+  - br: BR-S6-21
+    data: G = 1, N = 0
+    expected: "3"
+text_examples:
+  - br: BR-COR-21
+    case: biên cắt bỏ
+    data: A = 1999, B = 2000
+    expected: "99,9"
+  - br: BR-COR-21
+    case: B bằng 0
+    data: A = 0, B = 0
+    expected: Không áp dụng
+  - br: BR-COR-21
+    case: B kề 0
+    data: A = 1, B = 1
+    expected: "100,0"
+  - br: BR-COR-22
+    data: token vào = 120000, token ra = 30000, đơn giá vào = 3,00, đơn giá ra = 15,00
+    expected: "0,81"
+  - br: BR-S5-26
+    data: tổng số mục = 17, số mục có TSK = 15, số mục để lại = 1
+    expected: "94,1"
+  - br: BR-S6-24
+    data: số TC Đạt = 188, số TC đã chạy = 200
+    expected: "94,0"

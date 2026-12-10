@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:4690/api/v1/projects/DA-MAU/crs",
+    "headers": {
+      "accept": "application/json",
+      "content-type": "application/json"
+    },
+    "body": "{\"title\":\"CR không có mã\",\"description\":\"Mô tả đủ dài để lưu\",\"changedCodes\":[],\"impact\":[]}"
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "connection": "keep-alive",
+      "content-length": "87",
+      "content-security-policy": "default-src 'self'",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Wed, 02 Dec 2026 04:35:49 GMT",
+      "keep-alive": "timeout=72",
+      "referrer-policy": "no-referrer",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY"
+    },
+    "body": "{\"code\":\"SYS-05\",\"message\":\"Yêu cầu đến từ địa chỉ không được phép\"}",
+    "truncated": false
+  },
+  "durationMs": 6
+}

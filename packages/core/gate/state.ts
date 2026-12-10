@@ -77,7 +77,10 @@ export function signoffValidity(i: GateInputs, x: Signoff): SignoffValidity {
   if (i.records.submissions.some((s) => s.seq > x.submissionSeq && fullySigned(i, s.seq))) {
     return 'superseded';
   }
-  return x.commit === i.contentCommit ? 'valid' : 'invalid';
+  if (x.commit === i.contentCommit) return 'valid';
+  // Thay đổi theo CR Đã duyệt không làm hồ sơ ký hết hiệu lực (FR-GAT-16, câu cuối): cổng đang mở lại
+  // bởi CR thì hồ sơ giữ hiệu lực tới khi lần ký lại thay thế nó (ghi chú CR-016 trên mục 4.4 DDD-00).
+  return openCrs(i).length > 0 ? 'valid' : 'invalid';
 }
 
 /** Lần nộp còn giá trị: cùng commit nội dung, đạt, chưa bị trả lại. */

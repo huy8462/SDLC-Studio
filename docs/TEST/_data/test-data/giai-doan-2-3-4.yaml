@@ -1,0 +1,49 @@
+sample: true
+description: Dữ liệu giả của giai đoạn 2, 3, 4 cho TC-S2, TC-S3, TC-S4 (SRS mẫu có lỗi cài sẵn, ràng buộc, phương án, API lệch, SCR, nhận xét)
+srs_seeded_errors:
+  brq_must_without_fr: BRQ-MAU-03
+  nfr_without_target: NFR-MAU-02
+  wrong_example:
+    br: BR-MAU-21
+    expression: A ÷ B × 100
+    variables: A = 39, B = 41
+    rounding: cắt bỏ
+    decimals: 1
+    declared: "95,2"
+  vague_word:
+    word: nhanh chóng
+    in_statement_of: FR-MAU-04
+rewrite_scope:
+  selected: FR-BAL-03
+  referencing: [BR-BAL-02, SCR-04]
+  not_referencing: FR-BAL-04
+technical_constraints:
+  - type: Bắt buộc dùng
+    name: PostgreSQL
+    version: "16"
+  - type: Không được dùng
+    name: Thư viện cũ X
+  - type: Sẵn có
+    name: Máy chủ tệp nội bộ
+conflicting_row:
+  type: Không được dùng
+  name: PostgreSQL
+architecture_options:
+  decision: Kiểu kiến trúc máy chủ
+  options: [Một khối, Dịch vụ tách rời, Không máy chủ]
+api_diff:
+  api: API-MAU-01
+  srs_field: soTien, kiểu số, bắt buộc
+  ddd_field_wrong_type: soTien, kiểu chuỗi, bắt buộc
+  ddd_technical_field: maTruyVet, kiểu chuỗi, đánh dấu kỹ thuật, ADR-MAU-02
+scr:
+  code: SCR-MAU-04
+  permission_levels: [Người soạn, Người xem]
+  sizes:
+    - Máy tính 1440 × 900
+    - Điện thoại 390 × 844
+comments:
+  - text: Nút lưu nên đặt bên phải
+    status: Mới
+  - text: Cần thêm trường ngày hiệu lực
+    status: Mới

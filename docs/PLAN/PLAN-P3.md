@@ -16,7 +16,7 @@
 
 38 FR có cột Pha bằng 3 trong bảng gán yêu cầu của TSD: FR-AIC-08, FR-AIC-09, FR-S5-01 đến 23, FR-S6-07 đến 17, FR-S6-20, FR-S6-21.
 
-Đợt có 30 TSK, tổng 77 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 7 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 66 mục; tỷ lệ phủ 100,0 %.
+Đợt có 30 TSK, tổng 77 điểm (1 điểm là nửa ngày làm việc của chủ sản phẩm cùng Claude Code), dự kiến 7 tuần. Tập mục thiết kế của đợt theo BR-S5-26 có 68 mục; tỷ lệ phủ 100,0 %.
 
 ## 2. Cách tiếp cận
 
@@ -634,12 +634,12 @@ Thứ tự là một sắp xếp tô-pô của đồ thị phụ thuộc. Cột 
 
 ## 6. Bảng phủ thiết kế
 
-Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 66 mục, được phủ 66 mục, tỷ lệ phủ 100,0 %.
+Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 68 mục, được phủ 68 mục, tỷ lệ phủ 100,0 %.
 
 | Loại mục | Số mục | Có TSK của đợt | Đã có TSK ở đợt trước | Để lại | Có TSK ở đợt sau |
 |---|---|---|---|---|---|
 | Thực thể | 22 | 18 | 4 | 0 | 0 |
-| Điểm cuối | 31 | 31 | 0 | 0 | 0 |
+| Điểm cuối | 33 | 31 | 0 | 0 | 2 |
 | Màn hình | 10 | 10 | 0 | 0 | 0 |
 | Tích hợp | 3 | 3 | 0 | 0 | 0 |
 
@@ -698,6 +698,8 @@ Theo BR-S5-26 và hàm `planCoverage` ở mục 5.1 của DDD-05. Tổng 66 mụ
 | Điểm cuối | `startUat` | TSK-138 |  |
 | Điểm cuối | `saveUatResult` | TSK-138 |  |
 | Điểm cuối | `composeAcceptanceReport` | TSK-138 |  |
+| Điểm cuối | `uploadEvidence` | Không | Có TSK ở đợt sau: TSK-146 |
+| Điểm cuối | `downloadEvidence` | Không | Có TSK ở đợt sau: TSK-146 |
 | Màn hình | SCR-17 Báo cáo thời gian và chi phí | TSK-116 |  |
 | Màn hình | SCR-53 Kế hoạch triển khai chi tiết và bảng TSK | TSK-125 |  |
 | Màn hình | SCR-54 Chi tiết TSK | TSK-132 |  |

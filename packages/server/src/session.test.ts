@@ -57,6 +57,8 @@ describe('phiên trên máy chủ', () => {
     const r = await server.call({ method: 'GET', url: '/api/v1/session' });
     expect(r.statusCode).toBe(401);
     expect(r.json<{ code: string }>().code).toBe('SYS-04');
+    // CR-016: phiên bản bản build có ở tiêu đề cả khi chưa có phiên (chụp ảnh của giai đoạn 8).
+    expect(r.headers['x-sdlc-version']).toBeTruthy();
   });
 
   it('Host lạ nhận 403 SYS-05, kể cả khi có phiên', async () => {

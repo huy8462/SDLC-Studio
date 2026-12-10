@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 import { definitionFor, REVIEW_DEFINITION } from '@sdlc-studio/core/agent';
@@ -195,7 +196,8 @@ describe('phạm vi viết lại một mục (BR-S2-22, ERR-S2-03)', () => {
       await writeFile(join(t.repo.root, p), text);
     }
     const r = await checkRewriteUnit(t.repo.root, c);
-    return r.ok ? 'ok' : `${r.error.code}: ${String(r.error.params['sections'])}`;
+    if (!r.ok) return `${r.error.code}: ${String(r.error.params['sections'])}`;
+    return r.value ? `giữ phần hợp lệ, ${r.value.code}: ${r.value.detail ?? ''}` : 'ok';
   }
 
   it('sửa mục được chọn, BR và SCR tham chiếu tới nó: đạt', async () => {
@@ -214,16 +216,67 @@ describe('phạm vi viết lại một mục (BR-S2-22, ERR-S2-03)', () => {
     ).toBe('ok');
   });
 
-  it('sửa FR-BAL-04 (cùng mục cấp 2, không tham chiếu) hay mục khác: loại cả đơn vị', async () => {
+  const disk = (p: string) => readFileSync(join(t.repo.root, p), 'utf8');
+
+  it('DEF-P4-008: sửa FR-BAL-04 (cùng mục cấp 2, không tham chiếu) hay mục khác: hoàn nguyên phần đó, cảnh báo ERR-S2-03', async () => {
     expect(
       await unit({ 'docs/SRS/srs-a.vi.md': SRS_A.replace('xuất sao kê', 'xuất sao kê PDF') }),
-    ).toBe('ERR-S2-03: docs/SRS/srs-a.vi.md#1');
+    ).toBe('giữ phần hợp lệ, ERR-S2-03: sections: docs/SRS/srs-a.vi.md#1');
+    expect(disk('docs/SRS/srs-a.vi.md')).toBe(SRS_A);
     expect(await unit({ 'docs/SRS/srs-b.vi.md': SRS_B.replace('Không có.', 'Có.') })).toBe(
-      'ERR-S2-03: docs/SRS/srs-b.vi.md#2',
+      'giữ phần hợp lệ, ERR-S2-03: sections: docs/SRS/srs-b.vi.md#2',
     );
+    expect(disk('docs/SRS/srs-b.vi.md')).toBe(SRS_B);
     expect(await unit({ [S2_FILES.functions]: 'items: []\n' })).toBe(
-      `ERR-S2-03: ${S2_FILES.functions}`,
+      `giữ phần hợp lệ, ERR-S2-03: sections: ${S2_FILES.functions}`,
     );
+    expect(existsSync(join(t.repo.root, S2_FILES.functions))).toBe(false);
+  });
+
+  it('DEF-P4-008: đơn vị có cả phần hợp lệ và phần ngoài phạm vi: giữ phần hợp lệ, bỏ phần ngoài', async () => {
+    const good = SRS_A.replace('hiển thị số dư |', 'hiển thị số dư khả dụng |');
+    expect(
+      await unit({
+        'docs/SRS/srs-a.vi.md': good.replace('xuất sao kê', 'xuất sao kê PDF'),
+        'docs/SRS/srs-b.vi.md': SRS_B.replace('Không có.', 'Có.'),
+        'docs/SRS/ghi-chu.txt': '# Mới\n',
+      }),
+    ).toBe(
+      'giữ phần hợp lệ, ERR-S2-03: sections: docs/SRS/ghi-chu.txt, docs/SRS/srs-a.vi.md#1, docs/SRS/srs-b.vi.md#2',
+    );
+    expect(disk('docs/SRS/srs-a.vi.md')).toBe(good);
+    expect(disk('docs/SRS/srs-b.vi.md')).toBe(SRS_B);
+    expect(existsSync(join(t.repo.root, 'docs/SRS/ghi-chu.txt'))).toBe(false);
+  });
+
+  it('DEF-P4-008: mục cấp 2 ngoài phạm vi có mục con được phép: giữ mục con mới, lấy lại phần còn lại', async () => {
+    const sub = SRS_B.replace('FR liên quan: FR-BAL-03.', 'FR liên quan: FR-BAL-03 (khả dụng).');
+    expect(
+      await unit({
+        'docs/SRS/srs-b.vi.md': sub.replace('## 1. Màn hình\n', '## 1. Màn hình\n\nThêm.\n'),
+      }),
+    ).toBe('giữ phần hợp lệ, ERR-S2-03: sections: docs/SRS/srs-b.vi.md#1');
+    expect(disk('docs/SRS/srs-b.vi.md')).toBe(sub);
+  });
+
+  it('DEF-P4-004: tài liệu song ngữ, sửa mục được chọn ở cả bản vi và bản en: đạt', async () => {
+    const en = SRS_A.replace('language: vi', 'language: en\ntranslationOf: vi').replace(
+      'Hệ thống hiển thị số dư',
+      'The system shows the balance',
+    );
+    await t.write({ 'docs/SRS/srs-a.vi.md': SRS_A, 'docs/SRS/srs-a.en.md': en });
+    const files = await loadDocumentFiles({ repo: t.repo, commit: 'HEAD' });
+    if (!files.ok) throw new Error(files.error.code);
+    const scope = rewriteScope(files.value, 'SRS-A', sel);
+    expect(scope.ok && scope.value.path).toBe('docs/SRS/srs-a.vi.md');
+    const allowed = scope.ok ? scope.value.allowed : new Map();
+    expect([...(allowed.get('docs/SRS/srs-a.en.md') ?? [])]).toContain(sel);
+    expect(
+      await unit({
+        'docs/SRS/srs-a.vi.md': SRS_A.replace('hiển thị số dư |', 'hiển thị số dư khả dụng |'),
+        'docs/SRS/srs-a.en.md': en.replace('shows the balance', 'shows the available balance'),
+      }),
+    ).toBe('ok');
   });
 
   it('mã khai báo trong mục được chọn không được mất', async () => {

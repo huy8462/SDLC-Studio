@@ -35,7 +35,7 @@ export const USER_ID_PATTERN = /^[a-z0-9-]{3,40}$/;
 /** Cấu hình cổng (`GateConfig`). */
 export interface GateConfig {
   readonly gate: number;
-  /** Trước Pha 4 luôn là `true` (FR-PRJ-10). */
+  /** Cổng bắt buộc theo mức rủi ro (FR-PRJ-10); cổng không bắt buộc coi như đạt khi mở giai đoạn. */
   readonly required: boolean;
   readonly signRoles: readonly string[];
 }
@@ -138,13 +138,45 @@ export const DEFAULT_SIGN_ROLES: readonly (readonly string[])[] = [
   ['Vận hành', 'Đơn vị nghiệp vụ'],
 ];
 
-/** Cấu hình cổng mặc định: đủ 8 cổng, cổng nào cũng bắt buộc (trước Pha 4, FR-PRJ-10). */
-export function defaultGates(): GateConfig[] {
-  return DEFAULT_SIGN_ROLES.map((roles, i) => ({
-    gate: i + 1,
-    required: true,
-    signRoles: [...roles],
-  }));
+/** Một dòng của bảng mức rủi ro: cổng bắt buộc và vai trò ký khác mặc định (Open item 22). */
+export interface RiskLevelGates {
+  readonly id: RiskLevel;
+  /** Số các cổng bắt buộc; cổng khác là Không bắt buộc. */
+  readonly gates: readonly number[];
+  /** Vai trò ký thay cho mặc định ở một số cổng. */
+  readonly signRoles?: readonly { readonly gate: number; readonly roles: readonly string[] }[];
+}
+
+/**
+ * Bảng mức rủi ro sang cấu hình cổng (FR-PRJ-10, Open item 22; TSK-158), cùng nội dung với
+ * `riskLevels` của gói miền mặc định (test của gói miền giữ hai nơi khớp nhau). Cao: đủ 8 cổng, đủ
+ * vai trò như trước Pha 4. Trung bình: đủ 8 cổng, cổng 7 gộp vai trò ký thành một vai trò Vận hành;
+ * dự án không có giao diện thì Quản trị dự án tắt cổng 4 trên SCR-05. Thấp: chỉ cổng 2, 5, 6 bắt buộc.
+ */
+export const RISK_LEVEL_GATES: readonly RiskLevelGates[] = [
+  { id: 'low', gates: [2, 5, 6] },
+  { id: 'medium', gates: [1, 2, 3, 4, 5, 6, 7, 8], signRoles: [{ gate: 7, roles: ['Vận hành'] }] },
+  { id: 'high', gates: [1, 2, 3, 4, 5, 6, 7, 8] },
+];
+
+/**
+ * Cấu hình cổng mặc định của một mức rủi ro (FR-PRJ-10). Không có mức (dữ liệu cũ, test) thì đủ 8
+ * cổng bắt buộc với vai trò mặc định, như mức Cao.
+ */
+export function defaultGates(
+  level?: RiskLevel,
+  table: readonly RiskLevelGates[] = RISK_LEVEL_GATES,
+): GateConfig[] {
+  const row = level === undefined ? undefined : table.find((r) => r.id === level);
+  return DEFAULT_SIGN_ROLES.map((roles, i) => {
+    const gate = i + 1;
+    const override = row?.signRoles?.find((x) => x.gate === gate)?.roles;
+    return {
+      gate,
+      required: row === undefined ? true : row.gates.includes(gate),
+      signRoles: [...(override ?? roles)],
+    };
+  });
 }
 
 /** Tham số mặc định ở mục 11.2 của SRS tổng quan. */

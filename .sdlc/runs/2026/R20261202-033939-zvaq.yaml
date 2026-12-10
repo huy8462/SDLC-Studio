@@ -1,0 +1,19 @@
+runId: R20261202-033939-zvaq
+stage: 6
+agentType: translate
+model: claude-opus-5-5
+connectionMode: subscription
+startedBy: huy
+startedAt: 2026-12-02T03:39:42Z
+outcome: completed
+target: TEST-TC-DOC@en
+units:
+- name: bang-ghi-nhan-thay-doi
+  status: committed
+  commit: afe15fb88790891bf542b1e7db081f60a878e5a4
+  files:
+  - docs/TEST/test-case-doc.en.md
+endedAt: 2026-12-02T03:41:02Z
+inputTokens: 136068
+outputTokens: 6513
+costNote: subscription

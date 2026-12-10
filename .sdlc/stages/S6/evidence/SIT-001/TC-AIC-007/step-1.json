@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:4690/api/v1/projects/DA-MOI/runs",
+    "headers": {
+      "accept": "application/json",
+      "content-type": "application/json"
+    },
+    "body": "{\"stage\":1,\"agentType\":\"compose\"}"
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "connection": "keep-alive",
+      "content-length": "87",
+      "content-security-policy": "default-src 'self'",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Wed, 02 Dec 2026 04:34:17 GMT",
+      "keep-alive": "timeout=72",
+      "referrer-policy": "no-referrer",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY"
+    },
+    "body": "{\"code\":\"SYS-05\",\"message\":\"Yêu cầu đến từ địa chỉ không được phép\"}",
+    "truncated": false
+  },
+  "durationMs": 45
+}

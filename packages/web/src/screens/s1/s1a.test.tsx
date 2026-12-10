@@ -51,6 +51,9 @@ function fill(values: Record<string, string>) {
 describe('quy tắc của SCR-25, SCR-26', () => {
   it('trường phiếu ý tưởng cần 10 đến 5.000 ký tự sau khi bỏ khoảng trắng', () => {
     expect(invalidFields(VALID)).toEqual([]);
+    // DEF-P4-033: "Không có" là giá trị hợp lệ của Ràng buộc đã biết.
+    expect(invalidFields({ ...VALID, constraints: ' Không có ' })).toEqual([]);
+    expect(invalidFields({ ...VALID, constraints: 'Không' })).toEqual(['constraints']);
     expect(invalidFields({ ...VALID, users: '   ngắn   ', outcome: 'x'.repeat(5001) })).toEqual([
       'users',
       'outcome',
@@ -125,6 +128,15 @@ describe('SCR-25 Phiếu ý tưởng', () => {
     const alert = await screen.findByRole('alert');
     expect(alert.querySelector('[data-err]')?.getAttribute('data-err')).toBe('ERR-S1-04');
     expect(server.calls.some((c) => c.method === 'POST')).toBe(false);
+  });
+
+  it('DEF-P4-061: lỗi ERR-S1-04 kèm danh sách định dạng viết hoa như SRS-01', async () => {
+    openIdea({ [`GET ${API}/s1/idea`]: { status: 200, body: EMPTY_IDEA } });
+    await screen.findByLabelText(/^Vấn đề/);
+    const input = document.getElementById('idea-files') as HTMLInputElement;
+    fireEvent.change(input, { target: { files: [new File(['MZ'], 'hinh-anh.exe')] } });
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toContain('PDF, DOCX, XLSX, MD, TXT');
   });
 
   it('lưu được nhưng chưa có kết nối Claude: báo đã lưu, giữ màn hình', async () => {

@@ -131,8 +131,16 @@ export function UsageReport() {
             >
               {(data) => {
                 const total = data.rows.at(-1);
-                const stages = data.rows.filter((r) => r.stage !== undefined);
-                const types = data.rows.filter((r) => r.agentType !== undefined);
+                const stages = data.rows.filter(
+                  (r) => r.stage !== undefined && r.agentType === undefined,
+                );
+                const types = data.rows.filter(
+                  (r) => r.agentType !== undefined && r.stage === undefined,
+                );
+                // Dòng chéo giai đoạn × loại tác tử (FR-AIC-09; DEF-P4-049): nhóm con dưới mỗi giai đoạn.
+                const cross = data.rows.filter(
+                  (r) => r.stage !== undefined && r.agentType !== undefined,
+                );
                 if (total === undefined) return null;
                 const totalCost = costText(total, lang, t);
                 return (
@@ -211,7 +219,7 @@ export function UsageReport() {
                             <Table.Tbody>
                               {[...stages, total].map((r) => {
                                 const isTotal = r === total;
-                                return (
+                                return [
                                   <Table.Tr
                                     key={isTotal ? 'total' : r.stage}
                                     data-stage={r.stage}
@@ -238,8 +246,38 @@ export function UsageReport() {
                                       {millions(r.outputTokens, lang)}
                                     </Table.Td>
                                     <Table.Td className="num">{costText(r, lang, t)}</Table.Td>
-                                  </Table.Tr>
-                                );
+                                  </Table.Tr>,
+                                  ...(isTotal ? [] : cross.filter((c) => c.stage === r.stage)).map(
+                                    (c) => (
+                                      <Table.Tr
+                                        key={`${c.stage}-${c.agentType}`}
+                                        data-stage={c.stage}
+                                        data-agent={c.agentType}
+                                        className="sub"
+                                      >
+                                        <Table.Td
+                                          className="dim"
+                                          style={{ paddingInlineStart: 28 }}
+                                        >
+                                          {t(`agentType.${c.agentType ?? ''}`, {
+                                            defaultValue: c.agentType,
+                                          })}
+                                        </Table.Td>
+                                        <Table.Td className="num">{c.runs}</Table.Td>
+                                        <Table.Td className="num">
+                                          {formatDuration(c.durationSeconds, t)}
+                                        </Table.Td>
+                                        <Table.Td className="num">
+                                          {millions(c.inputTokens, lang)}
+                                        </Table.Td>
+                                        <Table.Td className="num">
+                                          {millions(c.outputTokens, lang)}
+                                        </Table.Td>
+                                        <Table.Td className="num">{costText(c, lang, t)}</Table.Td>
+                                      </Table.Tr>
+                                    ),
+                                  ),
+                                ];
                               })}
                             </Table.Tbody>
                           </Table>

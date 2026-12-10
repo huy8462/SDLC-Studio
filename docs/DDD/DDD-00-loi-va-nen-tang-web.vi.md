@@ -121,6 +121,7 @@ erDiagram
     Submission }o--|| User : submittedBy
     Submission }o--o{ SubmittedDoc : documents
     Submission }o--o{ CheckResult : checks
+    Submission }o--|| ReturnRecord : returned
     CheckResult }o--o{ Violation : violations
     Review }o--|| AgentRun : runId
     Review }o--o{ Flag : flags
@@ -432,6 +433,7 @@ Nơi lưu: `.sdlc/gates/G<n>/submissions/<seq>.yaml`. Thành phần quản lý: 
 | `result` | enum[pass, fail] | M | fail khi có CHK loại Chặn không đạt | Kết quả tổng |
 | `checks` | list:CheckResult | M |  | Kết quả từng CHK |
 | `crCodes` | list:string | O |  | Các CR Đã duyệt mà lần nộp này thực hiện |
+| `returned` | ReturnRecord | O | Chỉ có khi người ký đã trả lại; giá trị tính, không lưu trong tệp lần nộp | Bản ghi trả lại của lần nộp này (FR-GAT-08) |
 
 #### Tài liệu trong lần nộp (`SubmittedDoc`)
 
@@ -609,6 +611,8 @@ Nơi lưu: Trong AgentRun. Thành phần quản lý: CMP-06.
 | `files` | list:path | M |  | Tệp đã ghi |
 | `rejectReason` | string | O |  | Mã ERR khi bị loại |
 | `rejectDetail` | string | O |  | Chi tiết khi bị loại (tệp, lý do), để người dùng biết sửa ở đâu |
+| `warning` | string | O | Có khi committed mà phần ngoài phạm vi đã bị loại (ERR-S2-03, ERR-S4-05) | Mã ERR khi một phần thay đổi bị loại |
+| `warningDetail` | string | O |  | Phần bị loại (mục, tệp) |
 
 #### Sự kiện tiến độ (`RunEvent`)
 
@@ -1366,6 +1370,7 @@ Bảng dưới sinh từ `tools/tsd-ddd/spec/endpoints.txt`; đặc tả đầy 
 | `GET /projects/{projectId}/open-items` | `listOpenItems` | Điểm mở và nội dung chờ xác nhận của cả dự án | SCR-06, SCR-29 | FR-DOC-09 | CMP-01 | `{status:string}` | `OpenItem[]` |  |
 | **Truy vết** | | | | | | | | |
 | `POST /projects/{projectId}/trace/check` | `checkTrace` | Chạy kiểm tra truy vết trên commit hiện tại | SCR-10, SCR-13 | FR-TRC-01, FR-TRC-02, FR-TRC-03, FR-TRC-04 | CMP-03 | `{commit:commit}` | `TraceReport` | ERR-TRC-01 |
+| `GET /projects/{projectId}/trace/report` | `getTraceReport` | Xem kết quả kiểm tra truy vết (chỉ đọc, mọi quyền; CR số 16) | SCR-07 | FR-TRC-01, FR-DOC-04 | CMP-03 | `{commit:commit}` | `TraceReport` | ERR-TRC-01 |
 | `GET /projects/{projectId}/trace/matrix` | `getTraceMatrix` | Ma trận truy vết theo tầng, lọc theo pha và theo chỗ thiếu | SCR-13 | FR-TRC-06 | CMP-03 | `{layers:string, phase:integer, onlyGaps:boolean}` | `{rows:list:object!, coverage:list:CoverageRow!}` | ERR-TRC-01 |
 | `GET /projects/{projectId}/trace/codes/{code}` | `getCodeNeighbors` | Một mã và mọi mã nối với nó ở tầng trước, tầng sau | SCR-14 | FR-TRC-07 | CMP-03 |  | `CodeNeighbors` |  |
 | `GET /projects/{projectId}/trace/codes` | `searchCodes` | Tìm mã theo tiền tố hoặc theo từ trong phát biểu | SCR-14 | FR-TRC-07 | CMP-03 | `{q:string!}` | `CodeEntry[]` |  |
@@ -1381,7 +1386,7 @@ Bảng dưới sinh từ `tools/tsd-ddd/spec/endpoints.txt`; đặc tả đầy 
 | `POST /projects/{projectId}/gates/{gate}/submissions/{seq}/return` | `returnSubmission` | Trả lại kèm lý do | SCR-11 | FR-GAT-08 | CMP-04 | `{signRole:string!, reason:text!}` | `ReturnRecord` | ERR-GAT-03, ERR-GAT-05 |
 | `GET /projects/{projectId}/gates/{gate}/signoffs` | `listSignoffs` | Lịch sử hồ sơ ký và hiệu lực của từng hồ sơ | SCR-12 | FR-GAT-14 | CMP-04 |  | `SignoffView[]` |  |
 | **Xuất bản và song ngữ** | | | | | | | | |
-| `POST /projects/{projectId}/exports` | `createExport` | Xuất tài liệu, bảng đặc tả hoặc ma trận truy vết | SCR-09, SCR-13 | FR-PUB-01, FR-PUB-02, FR-PUB-03, FR-PUB-04, FR-TRC-08 | CMP-08 | `{kind:enum[document, spec_table, trace_matrix]!, docId:string, table:string, format:enum[docx, html, xlsx]!, language:enum[vi, en]!}` | `ExportFile` | ERR-PUB-01, ERR-PUB-02 |
+| `POST /projects/{projectId}/exports` | `createExport` | Xuất tài liệu, bảng đặc tả hoặc ma trận truy vết | SCR-09, SCR-13 | FR-PUB-01, FR-PUB-02, FR-PUB-03, FR-PUB-04, FR-TRC-08 | CMP-08 | `{kind:enum[document, spec_table, trace_matrix]!, docId:string, table:string, format:enum[docx, html, xlsx]!, language:enum[vi, en]!, commit:string, layers:string, phase:integer, status:enum[all, gaps, full], query:string}` | `ExportFile` | ERR-PUB-01, ERR-PUB-02 |
 | `GET /projects/{projectId}/exports` | `listExports` | Các bản xuất đã tạo | SCR-09 | FR-PUB-03 | CMP-08 |  | `ExportFile[]` |  |
 | `GET /projects/{projectId}/exports/{exportId}/file` | `downloadExport` | Tải tệp của bản xuất | SCR-09 | FR-PUB-01 | CMP-08 |  | `file` |  |
 | `GET /projects/{projectId}/documents/{docId}/translation` | `getTranslationStatus` | Các mục của bản dịch đã lệch so với bản gốc | SCR-07 | FR-PUB-06, FR-PUB-07 | CMP-09 | `{language:enum[vi, en]!}` | `{sections:list:object!}` |  |

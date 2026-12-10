@@ -1,0 +1,152 @@
+gate: 1
+submissionSeq: 1
+signer: huy
+signRole: Chủ sản phẩm
+signedAt: 2026-12-02T00:21:13Z
+commit: 247db23e277fe8ba5431cfd38b87fa5f39f7be16
+documents:
+- docId: BRD-00
+  version: "1.2"
+- docId: BRD-01
+  version: "1.1"
+- docId: BRD-02
+  version: "1.1"
+- docId: BRD-03
+  version: "1.1"
+- docId: BRD-04
+  version: "1.1"
+- docId: BRD-05
+  version: "1.2"
+- docId: BRD-06
+  version: "1.1"
+- docId: BRD-07
+  version: "1.1"
+- docId: BRD-08
+  version: "1.1"
+- docId: BRD-SDLC-STUDIO
+  version: "1.2"
+checks:
+- check: CHK-COR-01
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-02
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-03
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-04
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-05
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-06
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-07
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-08
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-COR-09
+  kind: flag
+  outcome: fail
+  violations:
+  - kind: rule
+    check: CHK-COR-09
+    docId: BRD-01
+    code: BR-S1-01
+    line: 113
+    message: 'Từ mơ hồ "một số"; gợi ý: Liệt kê đủ hoặc nêu tiêu chí xác định'
+- check: CHK-COR-10
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-COR-11
+  kind: stat
+  outcome: stat
+  value: "1"
+  violations: []
+- check: CHK-S1-01
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S1-02
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S1-03
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S1-04
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S1-05
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S1-06
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S1-07
+  kind: block
+  outcome: pass
+  violations: []
+- check: CHK-S1-08
+  kind: flag
+  outcome: pass
+  violations: []
+- check: CHK-S1-09
+  kind: flag
+  outcome: pass
+  value: "0"
+  violations: []
+- check: CHK-S1-10
+  kind: stat
+  outcome: stat
+  value: nguồn dùng 0, không dùng 0; số liệu 0; nhận định suy từ nguồn 0, chưa kiểm chứng 0; đoạn chưa phân loại 0; điểm mở còn mở 1; chuỗi chờ xác nhận của điểm mở đã quyết định 0
+  violations: []
+flags:
+- id: 1
+  check: CHK-COR-09
+  docId: BRD-01
+  line: 113
+  content: 'Từ mơ hồ "một số"; gợi ý: Liệt kê đủ hoặc nêu tiêu chí xác định'
+  resolution: accepted
+  resolvedBy: huy
+- id: 2
+  check: CHK-COR-09
+  docId: BRD-05
+  line: 31
+  content: 'Bảng ghi nhận thay đổi, dòng bản 1.0 -> 1.1: "sửa CHK-S5-12 (thêm một số thống kê)". "một số" thuộc danh mục từ mơ hồ; dòng này không nêu đã thêm thống kê nào nên người ký không đối chiếu được thay đổi. Gợi ý: liệt kê đủ tên các thống kê đã thêm vào CHK-S5-12.'
+  resolution: accepted
+  resolvedBy: huy
+- id: 3
+  check: CHK-COR-10
+  docId: BRD-SDLC-STUDIO
+  line: 44
+  content: 'Bản tiếng Việt dùng cụm tiếng Anh "Open item n" thay cho thuật ngữ chuẩn "điểm mở" (bảng thuật ngữ: điểm mở / open item). Gặp ở dòng 31, 32, 33 (bảng ghi nhận thay đổi), 44, 46, 67, 199, 203, 379, 395, 396, 471, 472. Cùng tài liệu lại dùng "điểm mở" ở mục 13.2 và dòng 46, 67 nên hai cách gọi lẫn trong một bản. Gợi ý: đổi thành "điểm mở n" trong bản tiếng Việt.'
+  resolution: accepted
+  resolvedBy: huy
+- id: 4
+  check: CHK-COR-10
+  docId: BRD-00
+  line: 291
+  content: 'Tiêu đề mục 9 "Tiêu chí nghiệm thu" không khớp bảng thuật ngữ của gói miền, nơi "acceptance criteria" ghép với "tiêu chí chấp nhận". Cùng tiêu đề lặp ở BRD-01 dòng 143, BRD-02 dòng 132, BRD-03 dòng 135, BRD-04 dòng 131, BRD-05 dòng 149 (và dòng 31 "tiêu chí nghiệm thu 5 và 6"), BRD-06 dòng 159, BRD-07 dòng 144, BRD-08 dòng 134. Cần người ký chọn một: đổi tiêu đề các BRD sang "tiêu chí chấp nhận", hoặc sửa bảng thuật ngữ (đặt "tiêu chí nghiệm thu" làm thuật ngữ chuẩn, có thể đưa từ kia vào avoid) để bản dịch và kiểm tra thuật ngữ dùng cùng một từ.'
+  resolution: accepted
+  resolvedBy: huy
+authorIsSigner: false
+note: Test Windows Pha 3 trên bản sao, chủ sản phẩm xem lại trong gói duyệt

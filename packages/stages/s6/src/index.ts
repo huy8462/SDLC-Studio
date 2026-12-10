@@ -11,6 +11,7 @@ export * from './script-scan.js';
 export * from './defects.js';
 export * from './uat.js';
 export * from './acceptance.js';
+export * from './evidence.js';
 export * from './exec-checks.js';
 export * from './rules.js';
 export * from './coverage.js';

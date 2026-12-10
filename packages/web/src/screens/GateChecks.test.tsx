@@ -141,6 +141,18 @@ describe('SCR-12 Lịch sử hồ sơ ký', () => {
       'Đơn vị nghiệp vụ',
     ]);
     expect(visibleSignoffs(LIST as never, 'invalid')).toHaveLength(1);
+    // FR-GAT-14: lọc theo phiên bản tài liệu
+    const two = [
+      { ...LIST[0], documents: [{ docId: 'SRS-01', version: '0.2' }] },
+      { ...LIST[1], documents: [{ docId: 'SRS-01', version: '0.3' }] },
+    ];
+    expect(visibleSignoffs(two as never, 'all', '0.3').map((s) => s.signRole)).toEqual([
+      'Trưởng nhóm BA',
+    ]);
+    expect(visibleSignoffs(two as never, 'all', ' 0.2 ').map((s) => s.signRole)).toEqual([
+      'Đơn vị nghiệp vụ',
+    ]);
+    expect(visibleSignoffs(two as never, 'all', '9.9')).toHaveLength(0);
   });
 
   it('hiện hiệu lực và cờ người soạn là người ký; lọc theo hiệu lực', async () => {

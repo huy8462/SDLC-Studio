@@ -219,6 +219,7 @@ function EvalBody({ runs }: { readonly runs: EvalRun[] }) {
                   <Table.Th scope="col">{t('evals.colRunId')}</Table.Th>
                   <Table.Th scope="col">{t('evals.colAt')}</Table.Th>
                   <Table.Th scope="col">{t('evals.colVersion')}</Table.Th>
+                  <Table.Th scope="col">{t('evals.colSkills')}</Table.Th>
                   <Table.Th scope="col">{t('evals.colModel')}</Table.Th>
                   <Table.Th scope="col" className="num">
                     {t('evals.colSeeded')}
@@ -245,6 +246,9 @@ function EvalBody({ runs }: { readonly runs: EvalRun[] }) {
                       <span className="code">{r.appVersion}</span>{' '}
                       <span className="dim">{t('evals.suite', { v: r.suiteVersion })}</span>
                     </Table.Td>
+                    <Table.Td data-testid="skill-versions">
+                      <SkillVersions versions={r.skillVersions} />
+                    </Table.Td>
                     <Table.Td>{r.model ?? t('evals.deterministic')}</Table.Td>
                     <Table.Td className="num">
                       {r.stages.reduce((a, s) => a + s.seededTotal, 0)}
@@ -258,6 +262,34 @@ function EvalBody({ runs }: { readonly runs: EvalRun[] }) {
         </div>
       </section>
     </div>
+  );
+}
+
+/**
+ * Phiên bản skill của một lần chạy (FR-EVL-03, DEF-P4-032): mỗi skill một dòng "tên phiên bản";
+ * mã băm dài rút gọn còn 7 ký tự, đầy đủ ở chú thích.
+ */
+export function skillVersionLabel(version: string): string {
+  return /^[0-9a-f]{12,}$/i.test(version) ? version.slice(0, 7) : version;
+}
+
+function SkillVersions({ versions }: { readonly versions: EvalRun['skillVersions'] }) {
+  const entries = Object.entries(versions as Readonly<Record<string, string>>).sort(([a], [b]) =>
+    a.localeCompare(b),
+  );
+  if (entries.length === 0) return <span className="dim">–</span>;
+  return (
+    <>
+      {entries.map(([name, v], i) => (
+        <span key={name}>
+          {i > 0 ? ', ' : null}
+          {name}{' '}
+          <span className="code" title={v}>
+            {skillVersionLabel(v)}
+          </span>
+        </span>
+      ))}
+    </>
   );
 }
 

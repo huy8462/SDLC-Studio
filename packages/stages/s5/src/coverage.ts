@@ -216,9 +216,15 @@ export function designItems(
   ];
 }
 
-/** Tỷ lệ phủ làm tròn 1 chữ số thập phân; không có mục thì 100. */
-export const coveragePercent = (covered: number, total: number) =>
-  total === 0 ? 100 : Math.round((covered / total) * 1000) / 10;
+/**
+ * Tỷ lệ phủ làm tròn 1 chữ số thập phân; không có mục thì 100. Còn mục chưa phủ thì không bao giờ
+ * là 100 (1999/2000 hiện 99,9 %, không làm tròn lên; DEF-P4-005).
+ */
+export const coveragePercent = (covered: number, total: number) => {
+  if (total === 0) return 100;
+  const p = Math.round((covered / total) * 1000) / 10;
+  return covered < total ? Math.min(p, 99.9) : p;
+};
 
 /** `planCoverage` (BR-S5-26). `tasks`: mọi TSK của mọi đợt. */
 export function planCoverage(

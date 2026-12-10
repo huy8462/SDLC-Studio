@@ -19,7 +19,7 @@ import {
   FIELDS,
   validateCheckResult,
   validateRevisionDraft,
-  validateTask,
+  readTask,
   validateWorkPlan,
   type RevisionDraft,
   type Task,
@@ -93,7 +93,7 @@ export function s5DataFrom(texts: ReadonlyMap<string, string>): Result<S5Data> {
         return err('ERR-TRC-01', { file: path, path: '/batch', reason: `đợt phải là ${plan[1]}` });
       plans.set(p.value.batch, p.value);
     } else if (task) {
-      const t = validateTask(value.value, path);
+      const t = readTask(value.value, path);
       if (!t.ok) return t;
       if (t.value.code !== task[1])
         return err('ERR-TRC-01', { file: path, path: '/code', reason: `mã phải là ${task[1]}` });
@@ -120,8 +120,28 @@ export function s5DataFrom(texts: ReadonlyMap<string, string>): Result<S5Data> {
   });
 }
 
-/** Mọi tệp dữ liệu giai đoạn 5 tại `commit`. Thư mục chưa có thì danh sách rỗng. */
+/** Dữ liệu đã đọc theo repo và mã commit đầy đủ (bất biến); giữ vài commit gần nhất (TSK-151). */
+const S5_CACHE = new Map<string, S5Data>();
+const S5_CACHE_SIZE = 8;
+const FULL_SHA = /^[0-9a-f]{40}$/;
+
+/**
+ * Mọi tệp dữ liệu giai đoạn 5 tại `commit`. Thư mục chưa có thì danh sách rỗng. `commit` là mã đầy đủ
+ * thì kết quả được đệm: SCR-53 đọc cùng commit nhiều lần cho một lần mở (đối chiếu thiết kế, kế hoạch).
+ */
 export async function readS5Data(repo: Repo, commit: string): Promise<Result<S5Data>> {
+  const key = FULL_SHA.test(commit) ? `${repo.root}\0${commit}` : undefined;
+  const hit = key === undefined ? undefined : S5_CACHE.get(key);
+  if (hit !== undefined) return ok(hit);
+  const read = await readS5DataAt(repo, commit);
+  if (read.ok && key !== undefined) {
+    S5_CACHE.set(key, read.value);
+    if (S5_CACHE.size > S5_CACHE_SIZE) S5_CACHE.delete(S5_CACHE.keys().next().value ?? '');
+  }
+  return read;
+}
+
+async function readS5DataAt(repo: Repo, commit: string): Promise<Result<S5Data>> {
   const listed = await listFiles(repo, commit, [S5_DIR, TOOLS_FILE]);
   if (!listed.ok) return listed;
   const files = listed.value.filter((f) => f.path.endsWith('.yaml'));

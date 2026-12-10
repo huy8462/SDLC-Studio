@@ -14,6 +14,7 @@ import { createProject } from './create.js';
 import { defaultGates, type Actor } from './model.js';
 import { completeSetup, userIdFrom } from './setup.js';
 import {
+  gatesForRiskChange,
   getProject,
   listProjects,
   saveGateConfig,
@@ -154,16 +155,47 @@ describe('saveGateConfig (FR-PRJ-09, FR-PRJ-10)', () => {
     expect(records.ok && records.value[0]?.target).toBe('gates');
   });
 
-  it('thiếu cổng, cổng không bắt buộc trước Pha 4, vai trò ký rỗng: SYS-02', async () => {
+  it('thiếu cổng, vai trò ký rỗng: SYS-02', async () => {
     const { opened, actor } = await setupProject();
     const cases = [
       defaultGates().slice(1),
-      defaultGates().map((g) => ({ ...g, required: false })),
       defaultGates().map((g) => (g.gate === 2 ? { ...g, signRoles: [] } : g)),
     ];
     for (const gates of cases) {
       const r = await saveGateConfig(env.ctx, opened, actor, gates);
       expect(!r.ok && r.error.code).toBe('SYS-02');
     }
+  });
+});
+
+describe('mức rủi ro quyết định cổng bắt buộc (TSK-158, FR-PRJ-10)', () => {
+  it('tạo dự án theo mức; đổi mức áp cấu hình cổng của mức mới trong cùng một commit', async () => {
+    const { t, opened, actor } = await setupProject();
+    expect(opened.project.value.gates).toEqual(defaultGates('medium'));
+    const r = await updateProject(env.ctx, opened, actor, { riskLevel: 'low' });
+    expect(r.ok && r.value.gates.filter((g) => g.required).map((g) => g.gate)).toEqual([2, 5, 6]);
+    expect(await commitCount(t)).toBe(2);
+    const records = await listAudit(t.repo);
+    expect(records.ok && records.value[0]?.target).toBe('riskLevel,gates');
+  });
+
+  it('cổng Đã ký giữ cấu hình khi đổi mức', () => {
+    const current = defaultGates('high');
+    const states = current.map((g) => ({
+      gate: g.gate,
+      status: g.gate === 7 ? ('signed' as const) : ('drafting' as const),
+    }));
+    const next = gatesForRiskChange(current, 'medium', states);
+    expect(next.find((g) => g.gate === 7)?.signRoles).toEqual(['Vận hành', 'An toàn thông tin']);
+    const low = gatesForRiskChange(current, 'low', states);
+    expect(low.find((g) => g.gate === 7)?.required).toBe(true);
+    expect(low.find((g) => g.gate === 8)?.required).toBe(false);
+  });
+
+  it('Quản trị dự án tắt cổng 4 (dự án không có giao diện) bằng saveGateConfig', async () => {
+    const { opened, actor } = await setupProject();
+    const gates = defaultGates('medium').map((g) => (g.gate === 4 ? { ...g, required: false } : g));
+    const r = await saveGateConfig(env.ctx, opened, actor, gates);
+    expect(r.ok && r.value.gates.find((g) => g.gate === 4)?.required).toBe(false);
   });
 });

@@ -14,6 +14,9 @@
 // - Có `--repo` thì ghi (hoặc cập nhật) môi trường `<name>` loại `sit` trong
 //   `.sdlc/project/environments.yaml` của repo đó và commit lên nhánh hiện tại; máy chủ của dự án đọc
 //   môi trường tại đầu nhánh. Không có `--repo` thì chỉ in đoạn YAML để thêm tay.
+// - Có `--studio <địa chỉ máy chủ của dự án>` (kèm `--code`, mặc định SDLC-STUDIO) và biến môi trường
+//   `SDLC_STUDIO_COOKIE` (tiêu đề Cookie của một phiên trên máy chủ đó) thì ghi môi trường qua điểm cuối
+//   `saveEnvironments` (TSK-145) thay cho commit trực tiếp.
 // - Chạy tới khi bấm Ctrl+C; thư mục dữ liệu tạm và bí mật của môi trường bị xóa khi thoát.
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -54,6 +57,27 @@ export function withSitEnvironment(text, name, address, secretRef) {
   return stringify({ ...doc, environments: list });
 }
 
+/**
+ * Ghi môi trường SIT qua máy chủ của dự án đang chạy: đọc danh sách (`listEnvironments`), thêm hoặc thay
+ * môi trường cùng tên, gửi lại cả danh sách (`saveEnvironments`). `call(method, path, body?)` trả
+ * `{ status, body }` như `startStudio` của `studio.mjs`. Trả `true` khi có thay đổi.
+ */
+export async function saveEnvironmentVia(call, code, name, address, secretRef) {
+  const path = `/projects/${encodeURIComponent(code)}/s7/environments`;
+  const listed = await call('GET', path);
+  if (listed.status !== 200) throw new Error(`listEnvironments trả ${listed.status}`);
+  const before = listed.body;
+  const entry = parse(withSitEnvironment('', name, address, secretRef)).environments[0];
+  const i = before.findIndex((e) => e.name === name);
+  const after =
+    i >= 0 ? before.map((e, k) => (k === i ? { ...e, ...entry } : e)) : [...before, entry];
+  if (JSON.stringify(after) === JSON.stringify(before)) return false;
+  const saved = await call('PUT', path, { environments: after });
+  if (saved.status !== 200)
+    throw new Error(`saveEnvironments trả ${saved.status}: ${JSON.stringify(saved.body)}`);
+  return true;
+}
+
 /** Mã khởi động trong dòng địa chỉ của `sdlc serve` (`.../#token=<mã>` kèm xuống dòng). */
 export function bootTokenOf(out) {
   return /http:\/\/127\.0\.0\.1:\d+\/#token=([A-Za-z0-9_-]+)\s/.exec(out)?.[1];
@@ -63,7 +87,13 @@ export function bootTokenOf(out) {
  * Đăng nhập hệ thống được kiểm thử: đổi mã khởi động lấy cookie `sdlc_session`, hoàn tất thiết lập lần
  * đầu nếu chưa có. Trả tiêu đề gửi kèm mỗi yêu cầu (`Cookie`, và `Origin` mà máy chủ đòi ở thao tác ghi).
  */
-export async function signIn(url, token, fetchImpl = fetch) {
+export async function signIn(
+  url,
+  token,
+  fetchImpl = fetch,
+  displayName = 'Người kiểm thử SIT',
+  email = undefined,
+) {
   const origin = url;
   const call = async (method, path, headers, body) => {
     const res = await fetchImpl(`${url}${path}`, {
@@ -81,7 +111,8 @@ export async function signIn(url, token, fetchImpl = fetch) {
   const session = await (await call('GET', '/api/v1/session', { cookie })).json();
   if (session?.setupDone !== true)
     await call('POST', '/api/v1/setup', headers, {
-      displayName: 'Người kiểm thử SIT',
+      displayName,
+      ...(email ? { email } : {}),
       uiLanguage: 'vi',
     });
   return headers;
@@ -92,10 +123,15 @@ async function secretStore() {
   return createKeyringStore();
 }
 
-function writeEnvironment(repo, name, address, secretRef) {
+async function writeEnvironment(repo, name, address, secretRef) {
   const path = join(repo, ENVIRONMENTS);
   const before = existsSync(path) ? readFileSync(path, 'utf8') : '';
-  const after = withSitEnvironment(before, name, address, secretRef);
+  // Kiểm và ghi bằng cùng hàm của lõi mà `saveEnvironments` dùng (TSK-144).
+  const { formatEnvironmentsFile, parseEnvironmentsFile } =
+    await import('@sdlc-studio/core/project');
+  const parsed = parseEnvironmentsFile(withSitEnvironment(before, name, address, secretRef));
+  if (!parsed.ok) throw new Error(`Môi trường không hợp lệ: ${JSON.stringify(parsed.error)}`);
+  const after = formatEnvironmentsFile(parsed.value.environments);
   if (after === before) return false;
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, after);
@@ -164,8 +200,30 @@ async function main() {
   if (!saved.ok) throw new Error(`Không ghi được kho bí mật: ${saved.error.code}`);
   secretKey = key;
   console.log(`Đã đăng nhập hệ thống được kiểm thử; phiên ghi vào kho bí mật (${key}).`);
-  if (repo) {
-    const changed = writeEnvironment(resolve(repo), name, url, name);
+  const studioUrl = arg('studio');
+  if (studioUrl && process.env.SDLC_STUDIO_COOKIE) {
+    const cookie = process.env.SDLC_STUDIO_COOKIE;
+    const call = async (method, path, body) => {
+      const res = await fetch(`${studioUrl}/api/v1${path}`, {
+        method,
+        headers: {
+          Cookie: cookie,
+          Origin: studioUrl,
+          ...(body ? { 'content-type': 'application/json' } : {}),
+        },
+        ...(body ? { body: JSON.stringify(body) } : {}),
+      });
+      const text = await res.text();
+      return { status: res.status, body: text ? JSON.parse(text) : undefined };
+    };
+    const changed = await saveEnvironmentVia(call, arg('code', 'SDLC-STUDIO'), name, url, name);
+    console.log(
+      changed
+        ? `Đã ghi môi trường ${name} qua saveEnvironments của ${studioUrl}.`
+        : `Môi trường ${name} trên ${studioUrl} đã đúng.`,
+    );
+  } else if (repo) {
+    const changed = await writeEnvironment(resolve(repo), name, url, name);
     console.log(
       changed
         ? `Đã ghi môi trường ${name} vào ${ENVIRONMENTS} và commit.`

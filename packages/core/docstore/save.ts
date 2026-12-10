@@ -13,11 +13,20 @@ import type { DocLanguage } from './doc-types.js';
 import { parseDocument } from './parse.js';
 import { loadDocumentFiles } from './store.js';
 
+/**
+ * Kiểm tra riêng của gói giai đoạn trên toàn văn tệp sau khi thay mục, trước khi commit (DDD-08 mục 5.1:
+ * `saveSection` trên tài liệu vận hành từ chối khi có ERR-S8-06 hoặc ERR-S8-08; TSK-170). Lỗi thì không
+ * commit và trả đúng lỗi đó. Hàm thuần; lõi không biết gói nào đăng ký (ADR-011).
+ */
+export type SaveGuard = (path: string, text: string) => Result<void>;
+
 export interface SaveOptions extends CommitOptions {
   /** Ngôn ngữ của bản được sửa. Mặc định `vi`. */
   readonly language?: DocLanguage;
   /** Dòng cuối thêm vào thông điệp commit, ví dụ `Sdlc-Cr`. */
   readonly trailers?: Readonly<Record<string, string>>;
+  /** Kiểm tra của gói giai đoạn trước khi commit. */
+  readonly guards?: readonly SaveGuard[];
 }
 
 export interface SaveOutput {
@@ -95,6 +104,11 @@ export async function saveSection(
       return !parts || parts.number > (counters.value.counters[parts.counterKey] ?? 0);
     });
     if (unallocated !== undefined) return err('ERR-DOC-04', { code: unallocated });
+  }
+
+  for (const guard of options.guards ?? []) {
+    const g = guard(file.path, text);
+    if (!g.ok) return g;
   }
 
   const done = await commit(

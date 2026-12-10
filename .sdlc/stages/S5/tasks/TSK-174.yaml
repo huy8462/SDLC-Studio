@@ -1,0 +1,32 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-174
+batch: P4
+description: 'Giai đoạn 8: 10 kiểm tra CHK-S8 và review của cổng 8. DDD-08 mục 8; skill `review-s8` chấm CHK-S8-08, 09'
+layer: backend
+milestone: 'M4.5. Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng'
+cmp: CMP-28
+frCodes:
+- FR-S8-17
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-170
+- TSK-171
+- TSK-172
+- TSK-173
+steps:
+- order: 1
+  action: Kiểm tra, dữ liệu thu thập, StagePack và skill review
+  files:
+  - packages/stages/s8/src/checks.ts
+  - packages/stages/s8/src/checks.test.ts
+  - packages/stages/s8/src/pack.ts
+  - packages/stages/s8/skills/review-s8/SKILL.md
+  brCodes:
+  - BR-S8-21
+  - BR-S8-26
+  verify: 'Test: thiếu ảnh ngôn ngữ en của một bước chặn; kết quả chạy thử lệch mã băm chặn'
+doneCriteria: 10 CHK-S8 theo mục 8 của DDD-08; StagePack của cổng 8 với hai nhóm ký; tác tử review của cổng 8 chạy trên tài liệu và ảnh tại commit lần nộp. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

@@ -1,0 +1,30 @@
+tc: TC-AIC-025
+steps:
+  # Điều kiện trước: tác tử soạn giai đoạn 1 của DA-MAU đang chạy
+  - method: GET
+    path: /api/v1/projects/DA-MAU/runs?stage=1&outcome=running
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: '$[0].outcome', equals: running}
+        - {path: '$[1]', exists: false}
+  # Bước 1: bấm chạy tác tử soạn giai đoạn 1 lần nữa
+  - method: POST
+    path: /api/v1/projects/DA-MAU/runs
+    headers: {Accept: application/json, Content-Type: application/json}
+    body: {stage: 1, agentType: compose}
+    expect:
+      status: 409
+      body:
+        - {path: $.code, equals: ERR-AIC-06}
+        - {path: $.message, contains: Đang có tác tử chạy ở giai đoạn này}
+  # Kết quả mong đợi: không có lần chạy thứ hai
+  - method: GET
+    path: /api/v1/projects/DA-MAU/runs?stage=1&outcome=running
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: '$[0].outcome', equals: running}
+        - {path: '$[1]', exists: false}

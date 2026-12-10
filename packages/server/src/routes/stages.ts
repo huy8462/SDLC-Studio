@@ -5,6 +5,7 @@
 import { startRun } from '@sdlc-studio/core/agent';
 import { renderDiagrams } from '@sdlc-studio/core/browser';
 import { err, ok, type Result } from '@sdlc-studio/core/kernel';
+import { createProjectExport, projectCache, readProjectExport } from '@sdlc-studio/core/project';
 import {
   answer,
   checkLinks,
@@ -43,6 +44,8 @@ import {
   getConstraints,
   getDataModelView,
   getThreats,
+  listIntegrationApis,
+  saveFrAssignment,
   putConstraints,
   putOptionRatings,
   replaceAdr,
@@ -90,6 +93,7 @@ import {
   changeDefectStatus,
   composeAcceptanceReport,
   createDefect,
+  downloadEvidence,
   editExpectedValue,
   getCoverageMatrix,
   getTcApproval,
@@ -101,13 +105,41 @@ import {
   saveUatResult,
   startTestRun,
   startUat,
+  uploadEvidence,
   type SitDeps,
 } from '@sdlc-studio/stage-s6';
+import {
+  addPermit,
+  addRollbackDrill,
+  buildEvidencePack,
+  changeFindingStatus,
+  createRelease,
+  downloadEvidencePack,
+  getChecklist,
+  getEvidencePack,
+  listReleases,
+  listRollbackDrills,
+  recordDeployment,
+  saveChecklistItem,
+  checkInfra,
+  importPentestReport,
+  listEnvironments,
+  listFindings,
+  listPerfResults,
+  listPerfScenarios,
+  listPermits,
+  listScans,
+  requestScan,
+  runPerfTest,
+  saveEnvironments,
+} from '@sdlc-studio/stage-s7';
+
+import { releaseUpdatesHook } from '@sdlc-studio/stage-s8';
 
 import { projectAndActor } from '../actor.js';
 import { maybeJob } from '../jobs.js';
 import type { Call, Outcome, RouteTable } from '../app.js';
-import { gateEngine } from '../gate-engine.js';
+import { domainPackDir, gateEngine } from '../gate-engine.js';
 import { uploadedFile } from '../multipart.js';
 import { CODE_LOADERS } from './projects.js';
 import { agentDeps } from './runs.js';
@@ -433,6 +465,23 @@ export const s3Routes: RouteTable = {
     return reply(await getAssignmentTable(call.ctx, p.value.opened, p.value.actor, phase.value));
   },
 
+  // DEF-P4-043: SCR-43 sửa gán một FR (Người soạn).
+  saveFrAssignment: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    // Thân đã được kiểm theo openapi.yaml (`cmps` là mảng chuỗi).
+    const cmps = call.body['cmps'] as string[];
+    return reply(
+      await saveFrAssignment(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['fr'] ?? '',
+        cmps,
+      ),
+    );
+  },
+
   getDataModel: async (call) => {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
@@ -449,6 +498,13 @@ export const s3Routes: RouteTable = {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
     return reply(await getThreats(call.ctx, p.value.opened, p.value.actor));
+  },
+
+  // DEF-P4-044: SCR-45 liệt kê thao tác của hợp đồng tích hợp theo mã API của SRS.
+  listIntegrationApis: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await listIntegrationApis(call.ctx, p.value.opened, p.value.actor));
   },
 };
 
@@ -532,6 +588,7 @@ export const s6Routes: RouteTable = {
         seq.value,
         call.params['tc'] ?? '',
         call.body['steps'],
+        call.body['evidence'],
       ),
     );
   },
@@ -618,8 +675,40 @@ export const s6Routes: RouteTable = {
         call.params['uc'] ?? '',
         call.body['build'],
         call.body['steps'],
+        call.body['evidence'],
       ),
     );
+  },
+
+  // Tệp bằng chứng (TSK-146).
+  uploadEvidence: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const file = uploadedFile(call.request);
+    if (file === undefined) return err('SYS-02', { field: 'file' });
+    return reply(
+      await uploadEvidence(call.ctx, p.value.opened, p.value.actor, file.fileName, file.data),
+      201,
+    );
+  },
+
+  downloadEvidence: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const r = await downloadEvidence(
+      p.value.opened,
+      p.value.actor,
+      call.params['evidenceId'] ?? '',
+    );
+    return r.ok
+      ? ok({
+          file: {
+            data: r.value.data,
+            contentType: r.value.mime,
+            fileName: r.value.path.split('/').pop() ?? 'evidence',
+          },
+        })
+      : r;
   },
 
   composeAcceptanceReport: async (call) => {
@@ -663,6 +752,37 @@ const taskBusy =
       m.activeTarget(projectCode, CODE_AGENT, tsk) ??
       m.activeTarget(projectCode, TASK_REVIEW_AGENT, tsk) ??
       (jobs ? m.activeJob(projectCode, taskChecksJob(tsk)) : undefined)
+    );
+  };
+
+/** Thời gian chờ tối đa một lần chạy tác tử kết thúc sau khi bấm dừng (trả lại TSK ở Đang làm). */
+const STOP_WAIT_MS = 30_000;
+
+/** Dừng tác tử code và review đang làm trên TSK rồi chờ chúng kết thúc (TSK-150). */
+const stopTaskAgents =
+  (call: Pick<Call, 'deps'>, projectCode: string) =>
+  async (tsk: string): Promise<void> => {
+    const m = call.deps.agents.manager;
+    const ids = [CODE_AGENT, TASK_REVIEW_AGENT]
+      .map((type) => m.activeTarget(projectCode, type, tsk))
+      .filter((id): id is string => id !== undefined);
+    for (const id of ids) m.stop(id);
+    await Promise.all(
+      ids.map((id) => {
+        const done = m.done(id);
+        if (done === undefined) return undefined;
+        let timer: NodeJS.Timeout | undefined;
+        const late = new Promise<void>((r) => {
+          timer = setTimeout(r, STOP_WAIT_MS);
+        });
+        return Promise.race([
+          done.then(
+            () => undefined,
+            () => undefined,
+          ),
+          late,
+        ]).finally(() => clearTimeout(timer));
+      }),
     );
   };
 
@@ -786,7 +906,14 @@ export const s5Routes: RouteTable = {
   getTask: async (call) => {
     const p = await projectAndActor(call);
     if (!p.ok) return p;
-    return reply(await getTask(p.value.opened, p.value.actor, call.params['tsk'] ?? ''));
+    return reply(
+      await getTask(
+        p.value.opened,
+        p.value.actor,
+        call.params['tsk'] ?? '',
+        projectCache(call.ctx, p.value.opened),
+      ),
+    );
   },
 
   editContextPack: async (call) => {
@@ -860,6 +987,7 @@ export const s5Routes: RouteTable = {
         p.value.actor,
         call.params['tsk'] ?? '',
         call.body['reason'],
+        { stopAgents: stopTaskAgents(call, p.value.opened.project.value.code) },
       ),
       201,
     );
@@ -1044,5 +1172,275 @@ export const s4Routes: RouteTable = {
     if (file === undefined) return err('SYS-02', { fields: 'body.file' });
     const done = await importDesign(call.ctx, p.value.opened, p.value.actor, file.data);
     return done.ok ? ok({ status: 201, body: done.value.screens }) : done;
+  },
+};
+
+/** Điểm cuối giai đoạn 7, phần môi trường (TSK-144; mục 5.1 của DDD-07). */
+export const s7Routes: RouteTable = {
+  listEnvironments: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await listEnvironments(p.value.opened, p.value.actor));
+  },
+
+  saveEnvironments: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await saveEnvironments(call.ctx, p.value.opened, p.value.actor, call.body));
+  },
+
+  // Mô tả hạ tầng (TSK-160; mục 5.1 của DDD-07): quét bí mật rồi đối chiếu với TSD.
+  checkInfra: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await checkInfra(p.value.opened, p.value.actor, call.deps.s7 ?? {}));
+  },
+
+  // Hiệu năng (TSK-161; mục 5.2 của DDD-07).
+  listPerfResults: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await listPerfResults(p.value.opened, p.value.actor, queryText(call.query['build'])),
+    );
+  },
+
+  listPerfScenarios: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await listPerfScenarios(p.value.opened, p.value.actor));
+  },
+
+  runPerfTest: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    // Mỗi kịch bản chạy hết thời gian của nó: chạy nền có mã lần chạy khi trình duyệt yêu cầu.
+    return maybeJob(
+      call,
+      { projectCode: opened.project.value.code, stage: 7, type: 's7.perf-run' },
+      async (progress, signal) =>
+        reply(
+          await runPerfTest(
+            call.ctx,
+            opened,
+            actor,
+            call.body,
+            { ...(await sitDeps(call)), ...call.deps.s7 },
+            progress,
+            signal,
+          ),
+        ),
+    );
+  },
+
+  // Văn bản cho phép và lần quét (TSK-163; mục 5.3 của DDD-07; API-12).
+  listPermits: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await listPermits(p.value.opened, p.value.actor));
+  },
+
+  addPermit: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const file = uploadedFile(call.request);
+    return reply(
+      await addPermit(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.body['meta'],
+        file === undefined ? undefined : { fileName: file.fileName, data: file.data },
+      ),
+      201,
+    );
+  },
+
+  listScans: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await listScans(p.value.opened, p.value.actor));
+  },
+
+  requestScan: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    // Lần quét chạy tới khi xong hoặc tới hạn của văn bản: chạy nền khi trình duyệt yêu cầu.
+    return maybeJob(
+      call,
+      { projectCode: opened.project.value.code, stage: 7, type: 's7.scan' },
+      async (_progress, signal) =>
+        reply(
+          await requestScan(call.ctx, opened, actor, call.body, call.deps.s7 ?? {}, signal),
+          201,
+        ),
+    );
+  },
+
+  // Phát hiện bảo mật (TSK-164; mục 5.4 của DDD-07; API-13).
+  importPentestReport: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const file = uploadedFile(call.request);
+    return reply(
+      await importPentestReport(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.body['meta'],
+        file === undefined ? undefined : { fileName: file.fileName, data: file.data },
+      ),
+      201,
+    );
+  },
+
+  listFindings: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const status = queryText(call.query['status']);
+    const severity = queryText(call.query['severity']);
+    return reply(
+      await listFindings(p.value.opened, p.value.actor, {
+        ...(status === undefined ? {} : { status }),
+        ...(severity === undefined ? {} : { severity }),
+      }),
+    );
+  },
+
+  changeFindingStatus: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await changeFindingStatus(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['findingId'] ?? '',
+        call.body,
+      ),
+      201,
+    );
+  },
+
+  // Checklist, diễn tập rollback, gói bằng chứng (TSK-165; mục 5.5 của DDD-07).
+  getChecklist: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await getChecklist(p.value.opened, p.value.actor, call.params['rel'] ?? ''));
+  },
+
+  saveChecklistItem: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await saveChecklistItem(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['rel'] ?? '',
+        call.params['item'] ?? '',
+        call.body,
+      ),
+    );
+  },
+
+  listRollbackDrills: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await listRollbackDrills(p.value.opened, p.value.actor));
+  },
+
+  addRollbackDrill: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await addRollbackDrill(call.ctx, p.value.opened, p.value.actor, call.body), 201);
+  },
+
+  getEvidencePack: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await getEvidencePack(p.value.opened, p.value.actor, call.params['rel'] ?? ''));
+  },
+
+  buildEvidencePack: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const { opened, actor } = p.value;
+    const packDir = domainPackDir(opened.project.value.domainPack);
+    const render = call.deps.renderDiagrams;
+    // Biên bản nghiệm thu xuất DOCX như `createExport` (CMP-08); không xuất được thì gói lấy bản Markdown.
+    const acceptanceDocx = async (docId: string): Promise<Result<Uint8Array>> => {
+      if (packDir === undefined)
+        return err('SYS-03', { domainPack: opened.project.value.domainPack });
+      const made = await createProjectExport(
+        call.ctx,
+        opened,
+        actor,
+        { kind: 'document', docId, format: 'docx', language: opened.project.value.sourceLanguage },
+        { loaders: CODE_LOADERS },
+        { packDir, ...(render ? { render } : {}) },
+      );
+      if (!made.ok) return made;
+      const file = readProjectExport(call.ctx, opened, actor, made.value.id);
+      return file.ok ? ok(file.value.data) : file;
+    };
+    return reply(
+      await buildEvidencePack(call.ctx, opened, actor, call.params['rel'] ?? '', {
+        acceptanceDocx,
+      }),
+      201,
+    );
+  },
+
+  downloadEvidencePack: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    const file = await downloadEvidencePack(
+      call.ctx,
+      p.value.opened,
+      p.value.actor,
+      call.params['rel'] ?? '',
+    );
+    return file.ok ? ok({ file: file.value }) : file;
+  },
+
+  // Bản phát hành (TSK-166; mục 5.6 của DDD-07).
+  listReleases: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(await listReleases(p.value.opened, p.value.actor));
+  },
+
+  createRelease: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    // Tạo REL cũng lập danh sách mục OPS, UG phải cập nhật trong cùng commit (FR-S8-11).
+    return reply(
+      await createRelease(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.body,
+        releaseUpdatesHook(p.value.opened.project.value),
+      ),
+      201,
+    );
+  },
+
+  recordDeployment: async (call) => {
+    const p = await projectAndActor(call);
+    if (!p.ok) return p;
+    return reply(
+      await recordDeployment(
+        call.ctx,
+        p.value.opened,
+        p.value.actor,
+        call.params['rel'] ?? '',
+        call.body,
+      ),
+      201,
+    );
   },
 };

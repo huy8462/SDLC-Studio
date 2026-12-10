@@ -209,11 +209,11 @@ describe('11 CHK-S2 của cổng 2 (TSK-083)', () => {
     expect(failing(await gate({ nfrTarget: 'Nhanh (chờ xác nhận, Open item 1)' }))).toEqual({});
   });
 
-  it('CHK-S2-05: kết quả 95,2 lệch; ví dụ thiếu phần; BR có công thức không có ví dụ', async () => {
+  it('CHK-S2-05: kết quả 95,2 lệch (DEF-P4-066: số viết dấu phẩy); ví dụ thiếu phần; BR có công thức không có ví dụ', async () => {
     const lech =
       '```sdlc-example\nexpression: A ÷ B × 100\nvariables: {A: 39, B: 41}\nrounding: truncate\nresult: "95,2"\n```';
     expect(failing(await gate({ example: lech }))).toEqual({
-      'CHK-S2-05': ['BR-AB-01: A ÷ B × 100 tính lại được 95.1, khai báo 95.2'],
+      'CHK-S2-05': ['BR-AB-01: A ÷ B × 100 tính lại được 95,1, khai báo 95,2'],
     });
     const thieu = '```sdlc-example\nexpression: A ÷ B × 100\nvariables: {A: 39}\n```';
     expect(failing(await gate({ example: thieu }))).toEqual({

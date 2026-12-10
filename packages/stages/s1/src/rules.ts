@@ -27,11 +27,24 @@ import { ATTACHMENTS_DIR } from './store.js';
 
 export const IDEA_TEXT_FIELDS = ['problem', 'users', 'outcome', 'constraints'] as const;
 
+/**
+ * Giá trị "không có ràng buộc" của trường Ràng buộc đã biết (SRS-01, nhãn trường SCR-25): nhận dù
+ * ngắn hơn 10 ký tự (DEF-P4-033). So không phân biệt hoa thường, sau khi bỏ khoảng trắng đầu cuối.
+ */
+export const NO_CONSTRAINTS = ['Không có', 'None'] as const;
+
+export const isNoConstraints = (v: string): boolean =>
+  NO_CONSTRAINTS.some((x) => x.toLocaleLowerCase('vi') === v.trim().toLocaleLowerCase('vi'));
+
 /** Kiểm 4 trường của phiếu ý tưởng sau khi bỏ khoảng trắng đầu cuối (ERR-S1-01). */
 export function checkIdea(idea: IdeaBrief): Result<IdeaBrief> {
   const trimmed: Record<string, string> = {};
   for (const f of IDEA_TEXT_FIELDS) {
     const v = (idea[f] ?? '').trim();
+    if (f === 'constraints' && isNoConstraints(v)) {
+      trimmed[f] = v;
+      continue;
+    }
     if (v.length < IDEA_FIELD_MIN || v.length > IDEA_FIELD_MAX) {
       return err('ERR-S1-01', { field: f, min: IDEA_FIELD_MIN, max: IDEA_FIELD_MAX });
     }
@@ -84,7 +97,11 @@ export function safeAttachmentName(name: string): string | undefined {
 /** Kiểm một tệp đính kèm: cỡ, đuôi, chữ ký đầu tệp (ERR-S1-04). Trả đường dẫn lưu trong repo. */
 export function checkAttachment(name: string, bytes: Uint8Array): Result<{ path: string }> {
   const safe = safeAttachmentName(name);
-  const limit = { maxBytes: ATTACHMENT_MAX_BYTES, extensions: ATTACHMENT_EXTENSIONS.join(', ') };
+  // Định dạng viết hoa như SRS-01 ("PDF, DOCX, ...") để hiện trong thông báo (DEF-P4-061).
+  const limit = {
+    maxBytes: ATTACHMENT_MAX_BYTES,
+    extensions: ATTACHMENT_EXTENSIONS.map((x) => x.toUpperCase()).join(', '),
+  };
   if (safe === undefined) return err('ERR-S1-04', { ...limit, reason: 'name' });
   if (bytes.byteLength > ATTACHMENT_MAX_BYTES)
     return err('ERR-S1-04', { ...limit, reason: 'size' });
@@ -334,6 +351,41 @@ export function decideOpenItem(
     ),
     item,
   });
+}
+
+/**
+ * Mô tả dòng bảng ghi nhận thay đổi khi ghi quyết định điểm mở (BR-S1-04): lần đầu "Chọn phương án:
+ * D"; đổi quyết định thì ghi cả giá trị cũ "Đổi phương án: C thành D" (DEF-P4-036). Hàm thuần.
+ */
+export function decisionChangeText(
+  prev: string | undefined,
+  next: string,
+  lang: 'vi' | 'en',
+): string {
+  const old = prev?.trim();
+  if (old && old !== next)
+    return lang === 'vi'
+      ? `Đổi phương án: ${old} thành ${next}`
+      : `Option changed: ${old} to ${next}`;
+  return lang === 'vi' ? `Chọn phương án: ${next}` : `Option chosen: ${next}`;
+}
+
+/**
+ * Cập nhật các đoạn còn ghi "(chờ xác nhận, Open item n)" (bản en "(to be confirmed, Open item n)")
+ * của điểm mở `no` vừa có quyết định thành "(đã quyết định, Open item n: <quyết định>)" (FR-S1-12,
+ * DEF-P4-035), để CHK-S1-10 không còn đếm. Quyết định gộp thành một dòng. Hàm thuần.
+ */
+export function resolveOpenItemMarkers(
+  text: string,
+  no: number,
+  decision: string,
+  lang: 'vi' | 'en',
+): string {
+  const d = decision.replace(/\s+/g, ' ').trim();
+  const marker = new RegExp(`\\((?:chờ xác nhận|to be confirmed), Open item ${no}\\)`, 'gi');
+  const done =
+    lang === 'vi' ? `(đã quyết định, Open item ${no}: ${d})` : `(decided, Open item ${no}: ${d})`;
+  return text.replace(marker, () => done);
 }
 
 // ---------------------------------------------------------------------------------------------

@@ -15,8 +15,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from design import (ROOT, rd, expand, load_frs, load_cmps, load_endpoints, load_entities, load_scrs,
                     load_apis, load_brs, refs_in)
 
-BATCHES = ['P0', 'P1', 'P2', 'P3']
-PHASE = {'P0': 0, 'P1': 1, 'P2': 2, 'P3': 3}
+BATCHES = ['P0', 'P1', 'P2', 'P3', 'P4']
+PHASE = {'P0': 0, 'P1': 1, 'P2': 2, 'P3': 3, 'P4': 4}
 # Kế hoạch tổng quan (đã ký) chỉ tổng hợp ba đợt đầu; đợt P3 lập khi mở Pha 3 và chỉ sinh PLAN-P3.md cùng tệp máy đọc.
 OVERVIEW_BATCHES = ['P0', 'P1', 'P2']
 LAYERS = ['database', 'backend', 'api', 'frontend', 'integration', 'other']
@@ -104,6 +104,10 @@ class Model:
         for b in BATCHES:
             spec = yaml.safe_load(rd(f'tools/plan/spec/{b}.yaml'))
             spec['phase'] = PHASE[b]
+            # Mã cấp tường minh từ `firstCode` (P4: TSK-142 đã được cấp trên sản phẩm ở bản sửa đổi của P3).
+            if spec.get('firstCode'):
+                if spec['firstCode'] <= n: self.errors.append(f'{b}: firstCode {spec["firstCode"]} trùng mã đã cấp')
+                n = spec['firstCode'] - 1
             for t in spec['tasks']:
                 n += 1
                 t['code'] = f'TSK-{n:03d}'; t['batch'] = b
@@ -375,11 +379,17 @@ def gen_batch_md(m, b, baseline, check):
     A('Số TSK theo lớp: ' + '; '.join(f'{LAYER_VI[l]} {lc[l]}' for l in LAYERS if lc[l]) + '.\n')
     A('## 4. Bảng TSK theo thứ tự thực hiện\n')
     A('Thứ tự là một sắp xếp tô-pô của đồ thị phụ thuộc. Cột "Cỡ" ghi số bước và số tệp dự kiến; có chữ "nên tách" khi vượt ngưỡng của BR-S5-27.\n')
-    A('| Mã | Tên | Lớp | Mốc | CMP | FR | Phụ thuộc | Điểm | Cỡ |\n|---|---|---|---|---|---|---|---|---|')
+    eff = any(t.get('effort') for t in ts)
+    if eff:
+        A('Cột "Effort" là mức effort đề xuất khi giao TSK cho Claude Code (Opus 5.5, medium hoặc high theo quy tắc của chủ sản phẩm).\n')
+        A('| Mã | Tên | Lớp | Mốc | CMP | FR | Phụ thuộc | Điểm | Effort | Cỡ |\n|---|---|---|---|---|---|---|---|---|---|')
+    else:
+        A('| Mã | Tên | Lớp | Mốc | CMP | FR | Phụ thuộc | Điểm | Cỡ |\n|---|---|---|---|---|---|---|---|---|')
     for t in ts:
         size = f'{len(t["steps"])} bước, {t["nfiles"]} tệp' + (' (nên tách)' if t['warn'] else '') if t['steps'] else 'chưa có bước'
         dep = ', '.join(t['dependsOn']) or 'Không'
-        A(f'| {task_link(t["code"])} | {t["title"]} | {LAYER_VI[t["layer"]]} | {t["ms"]} | {t["cmp"]} | {compress(t["frCodes"])} | {dep} | {num(t["est"])} | {size} |')
+        e = f' {t.get("effort", "")} |' if eff else ''
+        A(f'| {task_link(t["code"])} | {t["title"]} | {LAYER_VI[t["layer"]]} | {t["ms"]} | {t["cmp"]} | {compress(t["frCodes"])} | {dep} | {num(t["est"])} |{e} {size} |')
     A('')
     A('## 5. Chi tiết từng TSK\n')
     for t in ts:
@@ -392,6 +402,7 @@ def gen_batch_md(m, b, baseline, check):
         for r in t['designRefs']: refs[m.kind(r)].append(f'`{r}`' if m.kind(r) in ('Thực thể', 'Điểm cuối') else r)
         A('| Mục thiết kế phải hiện thực | ' + ('; '.join(f'{k}: {", ".join(v)}' for k, v in refs.items()) or 'Không có mục thiết kế riêng (việc khung, công cụ, kiểm thử)') + ' |')
         A(f'| Phụ thuộc | {", ".join(t["dependsOn"]) or "Không"} |')
+        if t.get('effort'): A(f'| Effort đề xuất | {t["effort"]} |')
         if t.get('note'): A(f'| Căn cứ thiết kế | {t["note"]} |')
         A(f'| Điều kiện hoàn thành | {done_text(t)} |')
         A(f'| Nhánh | `tsk/{t["code"]}` |\n')

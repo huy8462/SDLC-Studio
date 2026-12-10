@@ -118,28 +118,18 @@ describe('dữ liệu thực thi giai đoạn 6 (TSK-134)', () => {
     ]);
   });
 
-  it('BR-S6-02: DEF thiếu requirement và không outOfScope bị lược đồ từ chối; outOfScope cần crCode', () => {
+  it('DEF-P4-007: DEF sửa tay thiếu requirement, crCode hay người quyết định vẫn đọc được (CHK-S6-04, CHK-S6-06 báo)', () => {
     const noReq: Omit<Defect, 'requirement'> = { ...defect };
     delete (noReq as { requirement?: string }).requirement;
     const bad = s6ExecFrom(new Map([[defectPath('DEF-001'), noReq]]));
-    expect(bad.ok ? '' : bad.error.code).toBe('ERR-TRC-01');
+    expect(bad.ok && bad.value.defects.map((d) => d.code)).toEqual(['DEF-001']);
     const outNoCr = s6ExecFrom(new Map([[defectPath('DEF-001'), { ...noReq, outOfScope: true }]]));
-    expect(outNoCr.ok).toBe(false);
-    const outCr = s6ExecFrom(
-      new Map([[defectPath('DEF-001'), { ...noReq, outOfScope: true, crCode: 'CR-015' }]]),
-    );
-    expect(outCr.ok).toBe(true);
-  });
-
-  it('DEF Hoãn hoặc Không phải lỗi cần lý do và người quyết định (ERR-S6-03 ở lược đồ)', () => {
+    expect(outNoCr.ok).toBe(true);
     const deferred = { ...defect, status: 'deferred' };
-    expect(s6ExecFrom(new Map([[defectPath('DEF-001'), deferred]])).ok).toBe(false);
-    const decided = {
-      ...deferred,
-      decisionReason: 'Để sang bản phát hành sau theo trưởng nhóm',
-      decidedBy: 'huy',
-    };
-    expect(s6ExecFrom(new Map([[defectPath('DEF-001'), decided]])).ok).toBe(true);
+    expect(s6ExecFrom(new Map([[defectPath('DEF-001'), deferred]])).ok).toBe(true);
+    // Lược đồ vẫn kiểm kiểu: mức không hợp lệ thì ERR-TRC-01.
+    const wrong = s6ExecFrom(new Map([[defectPath('DEF-001'), { ...defect, severity: 'x' }]]));
+    expect(wrong.ok ? '' : wrong.error.code).toBe('ERR-TRC-01');
   });
 
   it('BR-S6-04: mọi kết quả ghi bản build; bước UAT Không đạt phải có nhận xét', () => {

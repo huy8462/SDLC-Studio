@@ -505,6 +505,22 @@ a.tile:hover {
 .tile .t {
   font-weight: var(--font-weight-bold);
 }
+/* Ảnh của thư viện ảnh hướng dẫn sử dụng (SCR-78). */
+.tile .shot-img {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-gray-1);
+}
+.tile .shot-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top;
+}
 
 /* ---------- Bảng ---------- */
 .tbl-wrap {

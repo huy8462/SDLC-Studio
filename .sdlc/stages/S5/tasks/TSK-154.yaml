@@ -1,0 +1,37 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-154
+batch: P4
+description: 'Sửa lỗi sản phẩm phát hiện trong SIT (DEF mức Nghiêm trọng, Cao) và kiểm thử lại. Khung thời gian 4 điểm. DEF ghi mã yêu cầu tồn tại (BR-S6-02); mỗi bản sửa có test ghi mã DEF (BR-S5-07, FR-S5-16). Phần vượt khung: DEF mức Trung bình, Thấp chuyển Hoãn có lý do do chủ sản phẩm quyết (BR-S6-06)'
+layer: backend
+milestone: M4.2. SIT đầy đủ, UAT và ký cổng 6
+cmp: CMP-26
+frCodes:
+- FR-S5-16
+- FR-S6-10
+- FR-S6-11
+- FR-S6-12
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-152
+steps:
+- order: 1
+  action: Tạo DEF trên sản phẩm cho từng lỗi phân loại 'lỗi sản phẩm' (mức, bước tái hiện, bằng chứng), sửa theo thứ tự mức
+  files:
+  - packages/stages/s6/src/defects.ts
+  - packages/server/src/routes/stages.ts
+  brCodes:
+  - BR-S6-02
+  verify: Mỗi DEF có mã yêu cầu tồn tại (CHK-S6-04 đạt)
+- order: 2
+  action: 'Đổi bản build sau khi sửa, chạy lại đợt SIT cho TC liên quan và toàn bộ TC Bắt buộc (BR-S6-04: kết quả trên bản build cũ không tính)'
+  files:
+  - tools/dev/sit-run.mjs
+  brCodes:
+  - BR-S6-04
+  - BR-S6-06
+  verify: CHK-S6-03, 04, 05, 06 đạt trên bản build cuối
+doneCriteria: 'Mọi DEF mức Nghiêm trọng, Cao ở Đã đóng hoặc Không phải lỗi sau kiểm thử lại trên bản build mới (CHK-S6-05); DEF Hoãn có lý do và người quyết định giữ vai trò ký cổng 6 (CHK-S6-06); mỗi bản sửa có commit ghi `Refs: DEF-nnn` và test ghi mã DEF. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: ready
+returnCount: 0

@@ -144,11 +144,13 @@ export const S4_PATHS = {
 } as const;
 
 /**
- * Màn hình của gói giai đoạn 5 và đoạn đường dẫn sau `/stage/5/`: SCR-56 (TSK-120); SCR-53 đến SCR-55
- * thêm khi làm.
+ * Màn hình của gói giai đoạn 5 và đoạn đường dẫn sau `/stage/5/`: SCR-53 kế hoạch công việc, SCR-55
+ * truy vết FR tới mã nguồn (DEF-P4-046), SCR-56 (TSK-120). SCR-54 mở từ một TSK nên không có mục riêng.
  */
-export const S5_SCREENS = ['toolConfig'] as const;
+export const S5_SCREENS = ['workPlan', 'codeTrace', 'toolConfig'] as const;
 export const S5_PATHS: Readonly<Record<(typeof S5_SCREENS)[number], string>> = {
+  workPlan: 'plans',
+  codeTrace: 'trace',
   toolConfig: 'tools',
 };
 
@@ -176,6 +178,53 @@ export const S6_PATHS: Readonly<Record<(typeof S6_SCREENS)[number], string>> = {
   acceptance: 'acceptance',
 };
 
+/**
+ * Màn hình của gói giai đoạn 7 và đoạn đường dẫn sau `/stage/7/`: SCR-65 (TSK-145, TSK-162), SCR-66,
+ * SCR-67 (TSK-162), SCR-68 đến SCR-73 (TSK-168).
+ */
+export const S7_SCREENS = [
+  'environments',
+  'pipeline',
+  'performance',
+  'permits',
+  'findings',
+  'checklist',
+  'rollback',
+  'evidence',
+  'releases',
+] as const;
+export const S7_PATHS: Readonly<Record<(typeof S7_SCREENS)[number], string>> = {
+  environments: 'environments',
+  pipeline: 'pipeline',
+  performance: 'performance',
+  permits: 'permits',
+  findings: 'findings',
+  checklist: 'checklist',
+  rollback: 'rollback',
+  evidence: 'evidence',
+  releases: 'releases',
+};
+
+/** Màn hình của gói giai đoạn 8 và đoạn đường dẫn sau `/stage/8/`: SCR-74 đến SCR-80 (TSK-175). */
+export const S8_SCREENS = [
+  'opsDocs',
+  'alerts',
+  'trials',
+  'userGuide',
+  'guideGallery',
+  'releaseNotes',
+  'updates',
+] as const;
+export const S8_PATHS: Readonly<Record<(typeof S8_SCREENS)[number], string>> = {
+  opsDocs: 'ops',
+  alerts: 'alerts',
+  trials: 'trials',
+  userGuide: 'user-guide',
+  guideGallery: 'gallery',
+  releaseNotes: 'release-notes',
+  updates: 'updates',
+};
+
 function ProjectNav({ project }: { readonly project: ShellProject }) {
   const { t } = useTranslation();
   const location = useLocation();
@@ -186,6 +235,8 @@ function ProjectNav({ project }: { readonly project: ShellProject }) {
   const stageFour = location.pathname.startsWith(`${base}/stage/4/`);
   const stageFive = location.pathname.startsWith(`${base}/stage/5/`);
   const stageSix = location.pathname.startsWith(`${base}/stage/6/`);
+  const stageSeven = location.pathname.startsWith(`${base}/stage/7/`);
+  const stageEight = location.pathname.startsWith(`${base}/stage/8/`);
   return (
     <nav className="nav" aria-label={t('nav.label')}>
       <h2>{t('nav.project')}</h2>
@@ -291,6 +342,36 @@ function ProjectNav({ project }: { readonly project: ShellProject }) {
           {S6_SCREENS.map((s) => (
             <li key={s}>
               <NavLink to={`${base}/stage/6/${S6_PATHS[s]}`}>
+                <span>{t(`nav.${s}`)}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <details open={stageSeven}>
+        <summary>
+          <span className="n">7</span>
+          <span className="lbl">{t('stage.7')}</span>
+        </summary>
+        <ul>
+          {S7_SCREENS.map((s) => (
+            <li key={s}>
+              <NavLink to={`${base}/stage/7/${S7_PATHS[s]}`}>
+                <span>{t(`nav.${s}`)}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <details open={stageEight}>
+        <summary>
+          <span className="n">8</span>
+          <span className="lbl">{t('stage.8')}</span>
+        </summary>
+        <ul>
+          {S8_SCREENS.map((s) => (
+            <li key={s}>
+              <NavLink to={`${base}/stage/8/${S8_PATHS[s]}`}>
                 <span>{t(`nav.${s}`)}</span>
               </NavLink>
             </li>

@@ -1,0 +1,34 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-167
+batch: P4
+description: 'Giai đoạn 7: 12 kiểm tra CHK-S7, review của cổng 7, cổng 7 chỉ nộp được sau cổng 8. DDD-07 mục 5.7, 8; DDD-00 mục 4.7 (ERR-S7-10); skill `review-s7`'
+layer: backend
+milestone: 'M4.4. Giai đoạn 7: bảo mật, go-live, bản phát hành, cổng 7'
+cmp: CMP-27
+frCodes:
+- FR-S7-21
+defCodes: []
+designRefs: []
+dependsOn:
+- TSK-161
+- TSK-163
+- TSK-164
+- TSK-165
+- TSK-166
+- TSK-160
+steps:
+- order: 1
+  action: Kiểm tra và dữ liệu thu thập của cổng 7, đăng ký StagePack
+  files:
+  - packages/stages/s7/src/checks.ts
+  - packages/stages/s7/src/checks.test.ts
+  - packages/stages/s7/src/pack.ts
+  - packages/stages/s7/skills/review-s7/SKILL.md
+  brCodes:
+  - BR-S7-23
+  - BR-S7-25
+  verify: 'Test: NFR không đạt chặn CHK-S7-02; phát hiện mức cao đang mở chặn CHK-S7-04; cổng 8 chưa ký thì ERR-S7-10'
+doneCriteria: 12 CHK-S7 theo mục 8 của DDD-07 với 'bản build nộp vào cổng' là bản build của REL `planned` có phiên bản lớn nhất; `submitToGate(7)` từ chối với ERR-S7-10 khi cổng 8 chưa Đã ký; tác tử review của cổng 7 chấm CHK-S7-09 đến 11; dữ liệu thu thập `secrets-release` cho CHK-S7-08. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

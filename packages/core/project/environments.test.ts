@@ -4,6 +4,7 @@ import { createTempRepo, type TempRepo } from '../git/temp-repo.js';
 import {
   ENVIRONMENTS_FILE,
   findEnvironment,
+  formatEnvironmentsFile,
   parseEnvironmentsFile,
   readEnvironments,
 } from './environments.js';
@@ -90,5 +91,14 @@ describe('environments.yaml (TSK-133)', () => {
     expect(prod.ok ? '' : prod.error.code).toBe('ERR-S6-01');
     const missing = findEnvironment(envs.value, undefined);
     expect(missing.ok ? '' : missing.error.code).toBe('ERR-S6-01');
+  });
+
+  it('ghi lại tệp Pha 3 bằng formatEnvironmentsFile cho cùng danh sách (TSK-144)', () => {
+    const r = parseEnvironmentsFile(SIT);
+    if (!r.ok) throw new Error('đọc lỗi');
+    const text = formatEnvironmentsFile(r.value.environments);
+    const again = parseEnvironmentsFile(text);
+    expect(again.ok && again.value).toEqual(r.value);
+    expect(text.indexOf('name:')).toBeLessThan(text.indexOf('kind:'));
   });
 });

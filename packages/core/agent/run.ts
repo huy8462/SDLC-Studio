@@ -6,7 +6,7 @@
  * người xem nối lại kịp đọc sự kiện `ended`.
  */
 import { timestamp, type Clock } from '../kernel/index.js';
-import type { AgentRun, RunEvent, RunEventKind } from './model.js';
+import type { AgentRun, RunEvent, RunEventKind, RunUnit } from './model.js';
 
 export const STALL_MS = 10 * 60_000;
 /** Số lần chạy đã kết thúc còn giữ bộ đệm. */
@@ -34,6 +34,8 @@ interface Live extends LiveRunInfo {
   readonly events: RunEvent[];
   readonly listeners: Set<RunListener>;
   readonly abort: AbortController;
+  /** Đơn vị đã xử lý trong lúc chạy (DEF-P4-050); bản ghi `AgentRun` chỉ có ở `agent.end`. */
+  readonly units: RunUnit[];
   seq: number;
   ended: boolean;
   timer?: ReturnType<typeof setTimeout>;
@@ -44,6 +46,8 @@ interface Live extends LiveRunInfo {
 export interface RunHandle {
   readonly signal: AbortSignal;
   emit(kind: RunEventKind, message?: string): RunEvent;
+  /** Ghi một đơn vị vừa xử lý (đã commit hoặc bị loại) để `getRun`, `listRuns` hiện ngay. */
+  addUnit(unit: RunUnit): void;
   /** Đánh dấu kết thúc: phát `ended`, ngừng hẹn giờ `stalled`. */
   end(message?: string): void;
 }
@@ -74,6 +78,7 @@ export class RunManager {
       events: [],
       listeners: new Set(),
       abort: new AbortController(),
+      units: [],
       seq: 0,
       ended: false,
     };
@@ -96,6 +101,9 @@ export class RunManager {
     return {
       signal: live.abort.signal,
       emit,
+      addUnit: (unit) => {
+        if (!live.ended) live.units.push(unit);
+      },
       end: (message) => {
         if (live.ended) return;
         if (live.timer !== undefined) clearTimeout(live.timer);
@@ -140,6 +148,25 @@ export class RunManager {
 
   done(runId: string): Promise<AgentRun> | undefined {
     return this.#runs.get(runId)?.done;
+  }
+
+  /**
+   * Đơn vị đã xử lý của lần chạy đang chạy (DEF-P4-050); lần chạy đã kết thúc hoặc không có trong
+   * bộ nhớ trả `undefined` (đọc bản ghi `AgentRun`).
+   */
+  liveUnits(runId: string): readonly RunUnit[] | undefined {
+    const live = this.#runs.get(runId);
+    return live === undefined || live.ended ? undefined : [...live.units];
+  }
+
+  /**
+   * Bản ghi lần chạy kèm đơn vị đang có trong bộ nhớ khi bản ghi còn `running` (DEF-P4-050: SCR-22
+   * hiện tệp đã ghi khi đang chạy).
+   */
+  withLiveUnits(run: AgentRun): AgentRun {
+    if (run.outcome !== 'running') return run;
+    const units = this.liveUnits(run.runId);
+    return units === undefined || units.length === 0 ? run : { ...run, units };
   }
 
   /** Lần chạy còn bộ đệm trong bộ nhớ (đang chạy hoặc vừa kết thúc). */

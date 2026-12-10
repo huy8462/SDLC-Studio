@@ -88,7 +88,7 @@ export function renderPlan(plan: WorkPlan, tasks: readonly Task[], model: Design
   A('|---|---|---|---|---|---|---|---|');
   for (const t of ordered)
     A(
-      `| ${t.code} | ${cell(t.description)} | ${LAYER_NAMES[t.layer] ?? t.layer} | ${cell(t.milestone?.split('. ')[0])} | ${t.cmp} | ${[...(t.frCodes ?? []), ...(t.defCodes ?? [])].join(', ')} | ${(t.dependsOn ?? []).join(', ')} | ${STATUS_NAMES[t.status] ?? t.status} |`,
+      `| ${t.code} | ${cell(t.description)} | ${LAYER_NAMES[t.layer] ?? t.layer ?? ''} | ${cell(t.milestone?.split('. ')[0])} | ${t.cmp} | ${[...(t.frCodes ?? []), ...(t.defCodes ?? [])].join(', ')} | ${(t.dependsOn ?? []).join(', ')} | ${STATUS_NAMES[t.status] ?? t.status} |`,
     );
   A();
   A('## 5. Bước thực hiện');

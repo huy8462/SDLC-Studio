@@ -1,0 +1,55 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-163
+batch: P4
+description: Văn bản cho phép pentest và năm kiểm tra trước khi quét chủ động (API-12), bản ghi lần từ chối. DDD-07 mục 5.3, 9; BR-S7-21, BR-S7-22; mối đe dọa của TSD mục 10. Đích quét của dự án mẫu chỉ là bản cài SIT cục bộ
+layer: integration
+milestone: 'M4.4. Giai đoạn 7: bảo mật, go-live, bản phát hành, cổng 7'
+cmp: CMP-27
+frCodes:
+- FR-S7-06
+- FR-S7-07
+- FR-S7-15
+- FR-S7-16
+defCodes: []
+designRefs:
+- listPermits
+- addPermit
+- listScans
+- requestScan
+- API-12
+dependsOn:
+- TSK-159
+steps:
+- order: 1
+  action: 'Văn bản cho phép: lưu tệp đính kèm, kiểm địa chỉ (tên miền, IP, CIDR), không sửa, không xóa; hiệu lực theo BR-S7-21 và phạm vi theo BR-S7-22'
+  files:
+  - packages/stages/s7/src/permits.ts
+  - packages/stages/s7/src/permits.test.ts
+  brCodes:
+  - BR-S7-21
+  - BR-S7-22
+  verify: 'Ví dụ: văn bản cho `sit.example.vn`, quét `a.sit.example.vn` báo ERR-S7-02; `10.0.0.5` thuộc `10.0.0.0/24` đạt'
+- order: 2
+  action: '`requestScan` 5 bước, phân giải tên miền ghi mọi IP, `ScanRun` cả khi từ chối; `tools.runActiveScan` (ZAP, kế hoạch tự động khóa vào một nguồn gốc, đầu ra SARIF, hẹn giờ dừng)'
+  files:
+  - packages/stages/s7/src/scan.ts
+  - packages/stages/s7/src/scan.test.ts
+  - packages/core/tools/active-scan.ts
+  - packages/core/tools/active-scan.test.ts
+  - packages/core/tools/index.ts
+  brCodes:
+  - BR-S7-21
+  - BR-S7-22
+  verify: 'Test: từng bước từ chối đúng mã lỗi và có commit; quá `endsAt` thì `stopped_at_deadline`, phát hiện đã có vẫn ghi'
+- order: 3
+  action: Điểm cuối `listPermits`, `addPermit`, `listScans`, `requestScan` với quyền vai trò ký An toàn thông tin của cổng 7
+  files:
+  - packages/stages/s7/src/routes.ts
+  - packages/stages/s7/src/routes.test.ts
+  - packages/stages/s7/src/deps.test.ts
+  brCodes: []
+  verify: Test hợp đồng đạt; người không giữ vai trò nhận 403
+doneCriteria: '`addPermit` đòi tệp đính kèm, địa chỉ hợp lệ, `endsAt` sau `startsAt` (ERR-S7-05); `requestScan` chạy đúng 5 bước theo thứ tự, mỗi lần gọi tạo `ScanRun` và commit trước khi trả kết quả; tên miền con không thuộc phạm vi; production chỉ khi `includesProduction`; `tools.runActiveScan` từ chối lời gọi không có `permitId` và dừng cả cây tiến trình tại `endsAt`; một unit test quét cây phụ thuộc xác nhận `runActiveScan` chỉ được nhập từ `requestScan`. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.'
+needsReview: false
+status: ready
+returnCount: 0

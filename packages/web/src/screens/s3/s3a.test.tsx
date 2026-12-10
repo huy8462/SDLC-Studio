@@ -610,7 +610,7 @@ describe('SCR-41 ADR', () => {
     expect(main().getAttribute('data-scr')).toBe('SCR-41');
     expect(main().getAttribute('data-state')).toBe('default');
     expect(tabs.map((t) => t.textContent)).toEqual([
-      'Đã chấp nhận 2',
+      'Đã chọn 2' /* DEF-P4-041 */,
       'Đề xuất 1',
       'Bị thay thế 1',
     ]);
@@ -652,9 +652,16 @@ describe('SCR-41 ADR', () => {
     fireEvent.click(within(detail).getByRole('link', { name: 'ADR-010' }));
     await waitFor(() => expect(card('section[data-adr]').getAttribute('data-adr')).toBe('ADR-010'));
     expect(location()).toBe('/p/SDLC-STUDIO/stage/3/adrs/ADR-010');
-    expect(screen.getByRole('tab', { name: 'Đã chấp nhận 2' }).getAttribute('aria-selected')).toBe(
-      'true',
-    );
+    expect(
+      screen.getByRole('tab', { name: 'Đã chọn 2' /* DEF-P4-041 */ }).getAttribute('aria-selected'),
+    ).toBe('true');
+  });
+
+  it('DEF-P4-042: dòng ADR Bị thay thế ở danh sách liên kết tới ADR mới', async () => {
+    openAdrs(TSD_HANDLERS, '/p/SDLC-STUDIO/stage/3/adrs/ADR-004');
+    const link = await screen.findByTestId('adr-replaced-by');
+    expect(link.textContent).toBe('ADR-010');
+    expect(link.closest('tr')?.getAttribute('data-adr')).toBe('ADR-004');
   });
 
   it('thay một ADR Đã chọn: lý do 10 đến 2.000 ký tự, xong mở ADR mới', async () => {

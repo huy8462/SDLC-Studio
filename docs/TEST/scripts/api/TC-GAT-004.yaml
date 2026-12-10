@@ -1,0 +1,22 @@
+tc: TC-GAT-004
+steps:
+  # Điều kiện trước: DA-MOI vừa tạo, cổng 1 Đang soạn, chưa cổng nào Đã ký
+  - method: GET
+    path: /api/v1/projects/DA-MOI/gates
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: '$[0].gate', equals: 1}
+        - {path: '$[0].status', equals: drafting}
+  # Bước 2: bấm chạy tác tử soạn BRD của giai đoạn 1
+  - method: POST
+    path: /api/v1/projects/DA-MOI/runs
+    headers: {Accept: application/json, Content-Type: application/json}
+    body: {stage: 1, agentType: compose}
+    expect:
+      status: 201
+      body:
+        - {path: $.stage, equals: 1}
+        - {path: $.agentType, equals: compose}
+        - {path: $.runId, exists: true}

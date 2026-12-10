@@ -13,6 +13,7 @@ import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { parseToolsFile, type ToolConfig } from './model.js';
+import { readCoverageSummary } from './results.js';
 import { runTool, toolEnv } from './run.js';
 
 const dirs: string[] = [];
@@ -195,6 +196,41 @@ describe('tools.run (API-09; TSK-118)', () => {
     );
     expect(stale.outcome).toBe('fail');
     expect(stale.findings[0]?.description).toContain('không ghi tệp báo cáo');
+  });
+
+  it('tỷ lệ phủ dòng đọc từ coverageReport (json-summary); tệp cũ bị xóa trước khi chạy (TSK-151)', async () => {
+    const summary = readFileSync(
+      new URL('./__fixtures__/coverage-summary.json', import.meta.url),
+      'utf8',
+    );
+    const root = repo({ 'fixture.json': summary, 'coverage/coverage-summary.json': '{}' });
+    const write = [
+      NODE,
+      '-e',
+      "require('fs').copyFileSync('fixture.json', 'coverage/coverage-summary.json')",
+    ];
+    const r = await runTool(
+      config({
+        checkType: 'unit_test',
+        command: write,
+        coverageReport: 'coverage/coverage-summary.json',
+      }),
+      { root },
+    );
+    expect([r.outcome, r.coveragePercent]).toEqual(['pass', 83.5]);
+    const none = await runTool(
+      config({
+        checkType: 'unit_test',
+        command: [NODE, '-e', ''],
+        coverageReport: 'coverage/coverage-summary.json',
+      }),
+      { root },
+    );
+    expect(none.coveragePercent).toBeUndefined();
+    expect(existsSync(path.join(root, 'coverage/coverage-summary.json'))).toBe(false);
+    expect(readCoverageSummary('{"total":{"lines":{"pct":"x"}}}')).toBeUndefined();
+    expect(readCoverageSummary('không phải JSON')).toBeUndefined();
+    expect(readCoverageSummary('{"total":{"lines":{"pct":66.666}}}')).toBe(66.7);
   });
 
   it('tools.yaml: lược đồ, cwd thoát khỏi repo, thiếu reportPath là ERR-TRC-01', () => {

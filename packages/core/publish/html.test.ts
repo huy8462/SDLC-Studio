@@ -132,6 +132,23 @@ describe('trình xuất bản HTML (TSK-059)', () => {
     expect(fillTemplate('{{a}}|{{{a}}}|{{b}}', { a: '<x>' })).toBe('&lt;x&gt;|<x>|');
   });
 
+  it('ảnh của bước UG nhúng dạng dữ liệu nội tuyến, rộng tối đa vùng in (FR-S8-12)', () => {
+    const doc = toPubDoc(
+      '# HD\n\n| STT | Thao tác | Ảnh |\n|---|---|---|\n| 1 | Bấm | images/REL-0.1.0/vi/UG-01-1.png |\n',
+      { id: 'UG-HD', type: 'UG', title: 'HD', version: '0.1', status: 'draft', ...META },
+    );
+    const t = readTemplate(PACK, 'UG', 'html');
+    if (!t.ok) throw new Error(t.error.code);
+    const html = renderHtml(
+      doc,
+      t.value,
+      new Map(),
+      new Map([['images/REL-0.1.0/vi/UG-01-1.png', new Uint8Array([1, 2])]]),
+    );
+    expect(html).toContain('<img src="data:image/png;base64,AQI="');
+    expect(html).toContain('max-width:100%');
+  });
+
   it('ghi tệp qua tệp tạm; gói thiếu khung: ERR-PUB-01; sơ đồ lỗi: ERR-PUB-02, không có tệp', async () => {
     const out = mkdtempSync(join(tmpdir(), 'sdlc xuat ban '));
     dirs.push(out);

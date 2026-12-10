@@ -9,6 +9,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import {
   axeScriptPath,
+  fillValue,
   isAllowedUrl,
   resolveOpenUrl,
   runBrowserJob,
@@ -150,6 +151,14 @@ const job = (path: string, rest: Partial<BrowserJob> = {}): BrowserJob => ({
 });
 
 describe('CMP-19 browser.run: kiểm tra đầu vào (TSK-097)', () => {
+  it('giá trị điền thay {{account.username}}, {{account.password}} bằng tài khoản mẫu (TSK-172)', () => {
+    const account = { username: 'soan', password: 'mk' };
+    expect(fillValue('{{account.username}}', account)).toBe('soan');
+    expect(fillValue('a {{account.password}} b', account)).toBe('a mk b');
+    expect(fillValue('{{account.username}}', undefined)).toBe('{{account.username}}');
+    expect(fillValue('thường', account)).toBe('thường');
+  });
+
   it('so nguồn gốc đủ giao thức, tên máy và cổng', () => {
     const list = ['http://127.0.0.1:4310', 'https://uat.example.vn/'];
     expect(isAllowedUrl('http://127.0.0.1:4310/prototype/a.html', list)).toBe(true);
@@ -167,6 +176,8 @@ describe('CMP-19 browser.run: kiểm tra đầu vào (TSK-097)', () => {
     const base: BrowserJob = { url: 'http://127.0.0.1:1/a', viewport: VIEWPORT, job: 'script' };
     const list = ['http://127.0.0.1:1'];
     expect(validateBrowserJob(base, list).ok).toBe(true);
+    // Tài khoản mẫu theo vai trò (TSK-176): tên mục hợp lệ được nhận.
+    expect(validateBrowserJob({ ...base, accountRef: 'Người soạn' }, list).ok).toBe(true);
     const bad: [Partial<BrowserJob>, Record<string, string>][] = [
       [{ viewport: { width: 319, height: 600 } }, { field: 'viewport.width' }],
       [{ viewport: { width: 800, height: 2161 } }, { field: 'viewport.height' }],
@@ -179,7 +190,8 @@ describe('CMP-19 browser.run: kiểm tra đầu vào (TSK-097)', () => {
         { steps: [{ action: 'open', value: 'https://example.com/' }] },
         { field: 'steps.0.value', reason: 'not_allowed' },
       ],
-      [{ accountRef: 'tester' }, { field: 'accountRef', reason: 'unsupported' }],
+      [{ accountRef: ' ' }, { field: 'accountRef', reason: 'invalid' }],
+      [{ accountRef: 'x'.repeat(101) }, { field: 'accountRef', reason: 'invalid' }],
     ];
     for (const [patch, params] of bad) {
       const r = validateBrowserJob({ ...base, ...patch }, list);

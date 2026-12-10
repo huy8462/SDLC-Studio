@@ -3,7 +3,7 @@
  * sơ ký của cổng kèm hiệu lực tính trên đầu nhánh (mục 4.4 của DDD-00), lọc theo hiệu lực; cờ
  * "người soạn là người ký" (FR-GAT-12).
  */
-import { NativeSelect, Table } from '@mantine/core';
+import { NativeSelect, Table, TextInput } from '@mantine/core';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
@@ -24,10 +24,19 @@ const VALIDITY_TONE: Readonly<Record<SignoffView['validity'], Tone>> = {
 
 const isEmpty = (list: readonly SignoffView[]) => list.length === 0;
 
-/** Mới nhất trước, lọc theo hiệu lực. */
-export function visibleSignoffs(list: readonly SignoffView[], f: ValidityFilter): SignoffView[] {
+/**
+ * Mới nhất trước, lọc theo hiệu lực và phiên bản tài liệu (FR-GAT-14: truy xuất theo mã dự án, mã cổng,
+ * phiên bản tài liệu; mã dự án và cổng là đường dẫn của màn hình).
+ */
+export function visibleSignoffs(
+  list: readonly SignoffView[],
+  f: ValidityFilter,
+  version = '',
+): SignoffView[] {
+  const v = version.trim();
   return list
     .filter((s) => f === 'all' || s.validity === f)
+    .filter((s) => v === '' || s.documents.some((d) => d.version === v))
     .sort((a, b) => b.signedAt.localeCompare(a.signedAt));
 }
 
@@ -38,6 +47,7 @@ export function SignoffHistory() {
   const session = useSession();
   const signoffs = useSignoffs(p.projectId, p.gate);
   const [validity, setValidity] = useState<ValidityFilter>('all');
+  const [version, setVersion] = useState('');
   return (
     <AppShell user={session.data?.user} project={{ code: p.projectId }}>
       <Screen scr="SCR-12" state={dataStateOf(signoffs, isEmpty)}>
@@ -66,6 +76,13 @@ export function SignoffHistory() {
                   { value: 'invalid', label: t('validity.invalid') },
                   { value: 'superseded', label: t('validity.superseded') },
                 ]}
+              />
+              <TextInput
+                aria-label={t('signoffs.version')}
+                placeholder={t('signoffs.versionHint')}
+                value={version}
+                onChange={(e) => setVersion(e.currentTarget.value)}
+                w={140}
               />
             </>
           }
@@ -101,7 +118,7 @@ export function SignoffHistory() {
                       </Table.Tr>
                     </Table.Thead>
                     <Table.Tbody>
-                      {visibleSignoffs(list, validity).map((s) => (
+                      {visibleSignoffs(list, validity, version).map((s) => (
                         <Table.Tr
                           key={`${s.submissionSeq}-${s.signRole}-${s.signedAt}`}
                           data-validity={s.validity}

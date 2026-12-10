@@ -19,6 +19,8 @@ export interface CodeTraceRow {
   readonly tasks: readonly { readonly code: string; readonly status: TaskStatus }[];
   readonly files: readonly string[];
   readonly tests: readonly string[];
+  /** Mỗi BR mà FR liên kết xuống: các unit test ghi mã BR đó (SRS-05 SCR-55; DEF-P4-058). */
+  readonly brs: readonly { readonly br: string; readonly tests: readonly string[] }[];
   /** Có ít nhất một TSK Đã nhận. */
   readonly accepted: boolean;
 }
@@ -53,15 +55,19 @@ export function codeTraceRows(input: {
     for (const t of tasks)
       if (t.status === 'accepted' && t.mergeCommit !== undefined)
         for (const f of input.mergeFiles.get(t.mergeCommit) ?? []) files.add(f);
-    const codes = [fr, ...input.brOf(fr)];
-    const tests = [...input.tests]
-      .filter(([, text]) => codes.some((c) => mentions(text, c)))
-      .map(([path]) => path);
+    const brs = [...input.brOf(fr)].sort();
+    const codes = [fr, ...brs];
+    const testsOf = (cs: readonly string[]) =>
+      [...input.tests]
+        .filter(([, text]) => cs.some((c) => mentions(text, c)))
+        .map(([path]) => path)
+        .sort();
     return {
       fr,
       tasks: tasks.map(({ code, status }) => ({ code, status })),
       files: [...files].sort(),
-      tests: tests.sort(),
+      tests: testsOf(codes),
+      brs: brs.map((br) => ({ br, tests: testsOf([br]) })),
       accepted: tasks.some((t) => t.status === 'accepted'),
     };
   });

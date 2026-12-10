@@ -8,6 +8,7 @@ import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { join } from 'node:path';
 
+import { gitText } from '@sdlc-studio/core/git';
 import { parseYamlValue, stringifyYaml } from '@sdlc-studio/core/kernel';
 import { ENVIRONMENTS_FILE } from '@sdlc-studio/core/project';
 import type { TempRepo } from '@sdlc-studio/core/testing';
@@ -204,7 +205,12 @@ describe('điểm cuối giai đoạn 6, phần SIT và UAT (TSK-138)', () => {
     expect(manual).toMatchObject({ tc: 'TC-AB-002', outcome: 'pass', manual: true });
 
     // Sổ lỗi: thiếu mã yêu cầu là ERR-S6-05; mức gợi ý khi không chọn.
-    const bad = { build: BUILD, reproSteps: 'Gọi GET /api/items/2', source: 'sit' };
+    const bad = {
+      title: 'Lỗi lấy mục',
+      build: BUILD,
+      reproSteps: 'Gọi GET /api/items/2',
+      source: 'sit',
+    };
     expect(await fails('POST', `${P}/defects`, bad)).toMatchObject({
       status: 422,
       code: 'ERR-S6-05',
@@ -273,6 +279,7 @@ describe('điểm cuối giai đoạn 6, phần SIT và UAT (TSK-138)', () => {
       'POST',
       `${P}/defects`,
       {
+        title: 'Lỗi trình bày',
         build: BUILD,
         reproSteps: 'Lỗi trình bày',
         source: 'sit',
@@ -322,5 +329,97 @@ describe('điểm cuối giai đoạn 6, phần SIT và UAT (TSK-138)', () => {
     });
     expect(r.statusCode).toBe(202);
     expect(r.json()).toMatchObject({ runId: expect.any(String) });
+  });
+
+  it('tệp bằng chứng: tải lên theo mã băm, gắn vào kết quả thủ công, DEF, UAT; tải về (TSK-146)', async () => {
+    const t = await start();
+    await openExecution(t);
+    const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3]);
+    const upload = (name: string, data: Buffer) => {
+      const boundary = '----sdlc-test-boundary';
+      const payload = Buffer.concat([
+        Buffer.from(
+          `--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="${name}"\r\n` +
+            'Content-Type: application/octet-stream\r\n\r\n',
+        ),
+        data,
+        Buffer.from(`\r\n--${boundary}--\r\n`),
+      ]);
+      return server.call({
+        method: 'POST',
+        url: `${P}/evidence`,
+        payload,
+        headers: { 'content-type': `multipart/form-data; boundary=${boundary}` },
+      });
+    };
+    const up = await upload('../../x.png', PNG);
+    expect(up.statusCode, up.body).toBe(201);
+    expect(matchesContract('uploadEvidence', 201, up.json()).errors).toBe('');
+    const { path, sha256 } = up.json() as { path: string; sha256: string };
+    expect(path).toBe(`.sdlc/stages/S6/evidence/files/${sha256}.png`);
+    expect(readFileSync(join(t.repo.root, path))).toEqual(PNG);
+    // Cùng nội dung tải lần hai: không thêm commit.
+    const log = async () => {
+      const r = await gitText(t.repo.root, ['rev-list', '--count', 'HEAD']);
+      return r.ok ? r.value.trim() : r.error.code;
+    };
+    const before = await log();
+    expect((await upload('khac.png', PNG)).json()).toEqual({ path, sha256 });
+    expect(await log()).toBe(before);
+    // Sai loại, sai chữ ký, quá cỡ: SYS-02.
+    const code = async (name: string, data: Buffer) => {
+      const r = await upload(name, data);
+      return [r.statusCode, (r.json() as { details?: { reason?: string } }).details?.reason];
+    };
+    expect(await code('a.exe', PNG)).toEqual([400, 'type']);
+    expect(await code('a.pdf', PNG)).toEqual([400, 'signature']);
+    expect(await code('a.png', Buffer.concat([PNG, Buffer.alloc(10 * 1024 * 1024)]))).toEqual([
+      400,
+      'size',
+    ]);
+
+    // Gắn vào kết quả thủ công; đường dẫn không có trong repo: SYS-02.
+    await call('startTestRun', 'POST', `${P}/runs`, { build: BUILD, environment: 'SIT' }, 201);
+    expect(
+      await fails('PUT', `${P}/runs/1/results/TC-AB-002`, {
+        steps: [{ step: 1, outcome: 'pass' }],
+        evidence: ['.sdlc/stages/S6/evidence/files/khong-co.png'],
+      }),
+    ).toMatchObject({ status: 400, code: 'SYS-02' });
+    const manual = await call('saveManualResult', 'PUT', `${P}/runs/1/results/TC-AB-002`, {
+      steps: [{ step: 1, outcome: 'pass' }],
+      evidence: [path],
+    });
+    expect(manual['evidence']).toEqual([path]);
+    const def = await call(
+      'createDefect',
+      'POST',
+      `${P}/defects`,
+      {
+        title: 'Lỗi lấy mục',
+        build: BUILD,
+        requirement: 'FR-AB-01',
+        reproSteps: 'Gọi GET /api/items/2',
+        source: 'sit',
+        severity: 'low',
+        evidence: [path],
+      },
+      201,
+    );
+    expect(def['evidence']).toEqual([path]);
+
+    // Tải về: đúng nội dung và kiểu; `..` bị từ chối; không có: SYS-03.
+    const rel = encodeURIComponent(path.replace('.sdlc/stages/S6/evidence/', ''));
+    const got = await server.call({ method: 'GET', url: `${P}/evidence/${rel}` });
+    expect(got.statusCode).toBe(200);
+    expect(got.headers['content-type']).toContain('image/png');
+    expect(got.rawPayload).toEqual(PNG);
+    expect(
+      (await server.call({ method: 'GET', url: `${P}/evidence/${encodeURIComponent('../x')}` }))
+        .statusCode,
+    ).toBe(400);
+    expect(
+      (await server.call({ method: 'GET', url: `${P}/evidence/files%2Fkhong-co.png` })).statusCode,
+    ).toBe(404);
   });
 });

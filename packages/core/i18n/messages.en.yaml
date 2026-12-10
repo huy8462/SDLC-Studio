@@ -42,7 +42,41 @@ ERR-S4-02: Comment content is required
 ERR-S4-03: "A won't fix reason is required"
 ERR-S4-04: Cannot open the screen
 ERR-S4-05: Some out-of-scope changes were discarded
+ERR-S5-01: The work plan has not been approved
+ERR-S5-02: Prerequisite work is not finished
+ERR-S5-03: A return reason is required
+ERR-S5-04: Cannot merge due to conflicts
 ERR-S5-05: The check could not run
+ERR-S5-06: Some checks have not passed
+ERR-S5-07: The plan is not valid
+ERR-S5-08: The plan is not detailed enough
+ERR-S5-09: The work must be re-reviewed before assignment
+ERR-S5-10: Cannot open or save the revision
+ERR-S6-01: A build and an environment must be selected
+ERR-S6-02: Critical or High defects are not yet closed
+ERR-S6-03: A reason and a decision maker are required
+ERR-S6-04: No passing retest result yet
+ERR-S6-05: A requirement code is required, or create a CR
+ERR-S6-06: A comment is required for a failed step
+ERR-S6-07: Cannot connect to the test environment
+ERR-S7-01: No pentest permit has been recorded
+ERR-S7-02: The address is outside the permitted scope
+ERR-S7-03: Outside the permitted time window
+ERR-S7-04: The permit does not allow scanning production
+ERR-S7-05: The permit details are not valid
+ERR-S7-06: The tool could not run
+ERR-S7-07: Could not read the report file
+ERR-S7-08: Gate 7 has not been signed
+ERR-S7-09: The infrastructure description may contain a secret
+ERR-S7-10: Gate 8 has not been signed
+ERR-S8-01: The alert name already exists
+ERR-S8-02: Rehearsal results cannot be recorded on production
+ERR-S8-03: Screenshots are captured only on an environment using sample data
+ERR-S8-04: The environment is running a different build
+ERR-S8-05: Could not capture
+ERR-S8-06: The documentation may contain secrets
+ERR-S8-07: No release yet
+ERR-S8-08: A procedure section needs steps and fallback steps
 ERR-TRC-01: Could not read the source file
 ERR-AIC-01: Claude connection not configured
 ERR-AIC-02: Could not authenticate with Claude

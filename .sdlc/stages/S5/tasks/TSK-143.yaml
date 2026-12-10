@@ -1,0 +1,32 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-143
+batch: P4
+description: Đưa bộ TC, kịch bản UAT và hồ sơ cổng 1 đến 5 của bản sao dự án SDLC-STUDIO vào nhánh. CR số 15 điểm 116; bản sao ở `du-an-p3.bundle` (thư mục `pha3` của dự án và `C:\SDLC Studio\git\pha3`), đầu 3a3e097
+layer: other
+milestone: M4.1. Tồn đọng Pha 3 và chuẩn bị cổng 6
+cmp: CMP-26
+frCodes:
+- FR-GAT-11
+- FR-S6-01
+- FR-S6-13
+defCodes: []
+designRefs: []
+dependsOn: []
+steps:
+- order: 1
+  action: Gộp lịch sử của bản sao vào nhánh bằng `git merge` (không cherry-pick, để commit nội dung mà hồ sơ ký trỏ tới vẫn còn); xung đột ở mã nguồn lấy bản của nhánh vì 13 bản vá đã có trên main; ghi danh sách tệp lấy từ bản sao
+  files:
+  - tools/dev/p4-duan-merge.md
+  brCodes: []
+  verify: Mọi commit mà hồ sơ ký cổng 1 đến 5 ghi có trong lịch sử của nhánh (`git merge-base --is-ancestor`)
+- order: 2
+  action: Chạy `sdlc gate status`, `sdlc trace`, `sdlc gate 6 --check` trên nhánh; sửa chỗ lệch (ví dụ đường dẫn `C:\` trong hồ sơ, bản sao chưa có `tools.yaml`) bằng commit của lõi, không sửa tay hồ sơ ký
+  files:
+  - tools/dev/p4-duan-merge.md
+  brCodes:
+  - BR-COR-04
+  verify: Cổng 1 đến 5 Đã ký; cổng 6 báo đúng CHK-S6-03, CHK-S6-07 như cuối buổi test Pha 3
+doneCriteria: Nhánh của đợt có `docs/TEST` (16 tài liệu và bản tiếng Anh, 76 kịch bản), `.sdlc/stages/S1` đến `S6`, `.sdlc/signoffs` của bản sao; `sdlc gate status` trên nhánh báo cổng 1 đến 5 Đã ký với hồ sơ còn hiệu lực (không bị FR-GAT-16 đánh mất hiệu lực vì khác commit); `sdlc trace` 0 vi phạm mới so với bản sao. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

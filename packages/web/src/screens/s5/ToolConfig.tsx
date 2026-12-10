@@ -11,6 +11,7 @@
  */
 import {
   Alert,
+  Autocomplete,
   Badge,
   Button,
   Code,
@@ -61,7 +62,21 @@ export type TaskCheck = (typeof TASK_CHECKS)[number];
 /** Loại quét: "Mức được coi là cao" bắt buộc (BR-S5-24). */
 export const SCAN_CHECKS: readonly TaskCheck[] = ['sast', 'secrets', 'dependencies'];
 export const RESULT_MODES: readonly ResultMode[] = ['exit_code', 'sarif', 'junit', 'json_map'];
-export const LEVELS: readonly FindingLevel[] = ['note', 'warning', 'error'];
+/**
+ * Gợi ý cho ô "Mức được coi là cao" (DEF-P4-048): ô là văn bản, nhập tên mức trong thang của công cụ
+ * (SRS-05 SCR-56); gợi ý gồm thang thường gặp của công cụ quét và ba mức SARIF.
+ */
+export const LEVELS: readonly string[] = [
+  'low',
+  'medium',
+  'high',
+  'critical',
+  'note',
+  'warning',
+  'error',
+];
+/** Tên mức hợp lệ (như lược đồ `tools.yaml` của lõi). */
+export const LEVEL_PATTERN = /^[A-Za-z0-9_-]{1,40}$/;
 export const TIMEOUT_MIN = { min: 1, max: 240, default: 30 } as const;
 export const COMMAND_MAX = 500;
 
@@ -82,6 +97,8 @@ export interface ToolDraft {
   readonly reportPath: string;
   readonly highLevel: FindingLevel | '';
   readonly jsonPath: string;
+  /** Tệp json-summary của độ phủ (kiểm thử đơn vị; TSK-151). */
+  readonly coverageReport: string;
   readonly tool: string;
 }
 
@@ -93,8 +110,10 @@ export function blankDraft(checkType: TaskCheck): ToolDraft {
     minutes: TIMEOUT_MIN.default,
     resultMode: 'exit_code',
     reportPath: '',
-    highLevel: SCAN_CHECKS.includes(checkType) ? 'error' : '',
+    // SRS-05 SCR-56: mặc định trống (DEF-P4-048).
+    highLevel: '',
     jsonPath: '',
+    coverageReport: '',
     tool: '',
   };
 }
@@ -111,6 +130,7 @@ export function draftOf(t: ToolConfig): ToolDraft {
     reportPath: t.reportPath ?? '',
     highLevel: t.highLevel ?? '',
     jsonPath: t.jsonPath ?? '',
+    coverageReport: t.coverageReport ?? '',
     tool: t.tool ?? '',
   };
 }
@@ -129,6 +149,7 @@ export const configured = (d: ToolDraft) => argsOf(d.command).length > 0;
 export function configOf(d: ToolDraft): ToolConfig {
   const reportPath = d.resultMode === 'exit_code' ? '' : d.reportPath.trim();
   const jsonPath = d.resultMode === 'json_map' ? d.jsonPath.trim() : '';
+  const coverageReport = d.checkType === 'unit_test' ? d.coverageReport.trim() : '';
   const seconds =
     d.seconds !== undefined && Math.max(1, Math.round(d.seconds / 60)) === d.minutes
       ? d.seconds
@@ -141,8 +162,9 @@ export function configOf(d: ToolDraft): ToolConfig {
     timeoutSeconds: seconds,
     resultMode: d.resultMode,
     ...(reportPath !== '' ? { reportPath } : {}),
-    ...(d.highLevel !== '' ? { highLevel: d.highLevel } : {}),
+    ...(d.highLevel !== '' ? { highLevel: d.highLevel.trim() } : {}),
     ...(jsonPath !== '' ? { jsonPath } : {}),
+    ...(coverageReport !== '' ? { coverageReport } : {}),
   };
 }
 
@@ -165,7 +187,9 @@ export function draftProblems(
     !argsOf(d.command).some((a) => a.includes('{report}'))
   )
     out.reportPath = 'reportPath';
-  if (SCAN_CHECKS.includes(d.checkType) && d.highLevel === '') out.highLevel = 'highLevel';
+  const level = d.highLevel.trim();
+  if (SCAN_CHECKS.includes(d.checkType) && level === '') out.highLevel = 'highLevel';
+  else if (level !== '' && !LEVEL_PATTERN.test(level)) out.highLevel = 'highLevelFormat';
   return out;
 }
 
@@ -343,6 +367,8 @@ function ToolCard({
               required
               min={TIMEOUT_MIN.min}
               max={TIMEOUT_MIN.max}
+              // Không tự kẹp giá trị ngoài khoảng: giữ giá trị người dùng nhập để báo lỗi, không lưu âm thầm
+              clampBehavior="none"
               allowDecimal={false}
               readOnly={!canEdit}
               value={draft.minutes}
@@ -375,8 +401,21 @@ function ToolCard({
                 error={problems.reportPath ? t('s5.tools.errors.reportPath') : undefined}
               />
             ) : null}
+            {draft.checkType === 'unit_test' ? (
+              <TextInput
+                id={id('coverage')}
+                className="field"
+                data-field="Tệp tóm tắt độ phủ"
+                label={t('s5.tools.coverageReport')}
+                description={t('s5.tools.coverageReportHint')}
+                inputWrapperOrder={['label', 'input', 'description', 'error']}
+                readOnly={!canEdit}
+                value={draft.coverageReport}
+                onChange={(e) => set({ coverageReport: e.currentTarget.value })}
+              />
+            ) : null}
             {isScan || draft.resultMode === 'sarif' ? (
-              <Select
+              <Autocomplete
                 id={id('level')}
                 className="field"
                 data-field='Mức được coi là "cao"'
@@ -384,12 +423,18 @@ function ToolCard({
                 description={t('s5.tools.highLevelHint')}
                 inputWrapperOrder={['label', 'input', 'description', 'error']}
                 required={isScan}
-                clearable={!isScan}
                 readOnly={!canEdit}
-                data={LEVELS.map((l) => ({ value: l, label: l }))}
-                value={draft.highLevel === '' ? null : draft.highLevel}
-                onChange={(v) => set({ highLevel: (v ?? '') as FindingLevel | '' })}
-                error={problems.highLevel ? t('s5.tools.errors.highLevel') : undefined}
+                maxLength={40}
+                data={[...LEVELS]}
+                value={draft.highLevel}
+                onChange={(v) => set({ highLevel: v })}
+                error={
+                  problems.highLevel === 'highLevelFormat'
+                    ? t('s5.tools.errors.highLevelFormat')
+                    : problems.highLevel
+                      ? t('s5.tools.errors.highLevel')
+                      : undefined
+                }
               />
             ) : null}
             {draft.resultMode === 'json_map' ? (

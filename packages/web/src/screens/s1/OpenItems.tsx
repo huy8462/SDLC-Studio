@@ -7,15 +7,16 @@
  * mở SCR-16 với mã liên quan. Cột bên phải là lịch sử quyết định (quyết định hiện tại và trước đó).
  */
 import { Button, Radio, Stack, Textarea, TextInput } from '@mantine/core';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 
-import { useSession } from '../../api/endpoints.js';
+import { useDocument, useDocuments, useSession } from '../../api/endpoints.js';
 import { useDecideOpenItem, useOpenItems, type OpenItem } from '../../api/s1.js';
 import { AppShell, PageHeader, Screen } from '../../components/AppShell.js';
 import { DataState, dataStateOf, EmptyState, ErrorAlert } from '../../components/DataState.js';
 import { Badge } from '../../components/StatusBadge.js';
+import { crNewLink, openItemCodes } from '../../lib/cr-link.js';
 
 export const OTHER = '__other__';
 export const OTHER_MIN = 5;
@@ -71,7 +72,6 @@ function DecisionForm({
   const [touched, setTouched] = useState(false);
   const errors = touched ? validateDecision(choice, other, note) : {};
   const signed = decide.error?.code === 'ERR-S1-03';
-  const crLink = `/p/${encodeURIComponent(projectId)}/cr/new`;
   const title = t('s1.openItems.formTitle', { n: item.no, content: item.content });
   return (
     <section className="card" aria-label={title}>
@@ -141,13 +141,74 @@ function DecisionForm({
             <Button type="submit" loading={decide.isPending}>
               {t('s1.openItems.save')}
             </Button>
-            <Link className={signed ? 'btn primary' : 'btn'} to={crLink}>
-              {t('s1.openItems.createCr')}
-            </Link>
+            <CrLink projectId={projectId} item={item} primary={signed} />
           </div>
         </form>
       </div>
     </section>
+  );
+}
+
+/** Tài liệu BRD gốc (không phải bản dịch) của dự án, nếu có. */
+function useBrdId(projectId: string): { readonly pending: boolean; readonly id?: string } {
+  const docs = useDocuments(projectId, 1);
+  const id = docs.data?.find((d) => d.type === 'BRD' && d.translationOf === undefined)?.docId;
+  return { pending: docs.isPending, ...(id ? { id } : {}) };
+}
+
+function BrdCodes({
+  projectId,
+  docId,
+  n,
+  children,
+}: {
+  readonly projectId: string;
+  readonly docId: string;
+  readonly n: number;
+  readonly children: (codes: readonly string[]) => ReactNode;
+}) {
+  const view = useDocument(projectId, docId, undefined);
+  // Chờ đọc xong BRD mới hiện liên kết, tránh bấm sớm mở SCR-16 thiếu mã liên quan (DEF-P4-063);
+  // đọc lỗi thì vẫn hiện liên kết không kèm mã.
+  if (view.isPending) return null;
+  return <>{children(view.data ? openItemCodes(view.data.source, n) : [])}</>;
+}
+
+/**
+ * Nút "Tạo CR trên BRD" mở SCR-16 với mã liên quan (mã BO, BRQ của các đoạn nhắc điểm mở) và
+ * nội dung điểm mở (BR-S1-04, ERR-S1-03; DEF-P4-021).
+ */
+function CrLink({
+  projectId,
+  item,
+  primary,
+}: {
+  readonly projectId: string;
+  readonly item: OpenItem;
+  readonly primary: boolean;
+}) {
+  const { t } = useTranslation();
+  const brd = useBrdId(projectId);
+  const link = (codes: readonly string[]) => (
+    <Link
+      className={primary ? 'btn primary' : 'btn'}
+      to={crNewLink(projectId, {
+        codes,
+        title: t('s1.openItems.crTitle', { n: item.no }),
+        description: t('s1.openItems.crDescription', { n: item.no, content: item.content }),
+      })}
+    >
+      {t('s1.openItems.createCr')}
+    </Link>
+  );
+  // Chờ danh sách tài liệu để liên kết mang mã liên quan (DEF-P4-063).
+  if (brd.pending) return null;
+  return brd.id ? (
+    <BrdCodes projectId={projectId} docId={brd.id} n={item.no}>
+      {link}
+    </BrdCodes>
+  ) : (
+    link([])
   );
 }
 

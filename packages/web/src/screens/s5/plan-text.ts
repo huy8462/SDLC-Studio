@@ -33,7 +33,7 @@ export function taskOrder(
   buildOrder: readonly string[] = [],
 ): EditTask[] {
   const rank = (t: EditTask) => {
-    const i = buildOrder.indexOf(t.layer);
+    const i = t.layer === undefined ? -1 : buildOrder.indexOf(t.layer);
     return i < 0 ? buildOrder.length : i;
   };
   const byKey = (a: EditTask, b: EditTask) =>
@@ -123,6 +123,39 @@ export function splitTask(tasks: readonly EditTask[], key: string, newKey: strin
     dependsOn: src.code ? union(src.dependsOn, [src.code]) : [...(src.dependsOn ?? [])],
   };
   return [...tasks.slice(0, i), { ...src, steps: renumber(head) }, part, ...tasks.slice(i + 1)];
+}
+
+/**
+ * Thêm một TSK trống (TSK-150) ngay sau TSK `after` (không có thì cuối bảng): lớp, mốc, CMP lấy theo TSK
+ * `after` hoặc TSK đầu tiên còn sống để người soạn chỉ cần điền mô tả, FR, bước; mã cấp khi lưu (đợt
+ * Nháp) hoặc khi duyệt bản sửa đổi.
+ */
+export function addTask(
+  tasks: readonly EditTask[],
+  batch: string,
+  newKey: string,
+  after?: string,
+): EditTask[] {
+  const i = after === undefined ? -1 : tasks.findIndex((t) => t.key === after);
+  const like = tasks[i] ?? tasks.find(isLive);
+  const blank: EditTask = {
+    key: newKey,
+    batch,
+    description: '',
+    layer: like?.layer ?? 'other',
+    ...(like?.milestone ? { milestone: like.milestone } : {}),
+    cmp: like?.cmp ?? '',
+    frCodes: [],
+    defCodes: [],
+    designRefs: [],
+    dependsOn: [],
+    steps: [],
+    doneCriteria: '',
+    needsReview: false,
+    status: 'new',
+    returnCount: 0,
+  };
+  return i < 0 ? [...tasks, blank] : [...tasks.slice(0, i + 1), blank, ...tasks.slice(i + 1)];
 }
 
 /**
@@ -230,5 +263,5 @@ export function planStats(view: WorkPlanView, tasks: readonly EditTask[]): PlanS
 /** Lớp có TSK còn sống nhưng chưa có trong thứ tự xây (máy chủ báo SYS-02 khi lưu). */
 export const missingLayers = (buildOrder: readonly string[], tasks: readonly EditTask[]) =>
   [...new Set(tasks.filter(isLive).map((t) => t.layer))].filter(
-    (l): l is TaskLayer => !buildOrder.includes(l),
+    (l): l is TaskLayer => l !== undefined && !buildOrder.includes(l),
   );

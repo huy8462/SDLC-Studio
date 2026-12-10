@@ -15,9 +15,11 @@
 import { Button, NativeSelect, Table, TagsInput, Textarea, TextInput } from '@mantine/core';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useMutation } from '@tanstack/react-query';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 
 import {
+  useApi,
   useApproveCr,
   useCr,
   useCreateCr,
@@ -25,13 +27,16 @@ import {
   useEditImpact,
   useGates,
   usePreviewImpact,
+  useProject,
   useRejectCr,
   useSession,
+  useUsers,
   type Cr,
   type DocumentMeta,
   type GateStatus,
   type ImpactLine,
 } from '../api/endpoints.js';
+import type { ApiError } from '../api/client.js';
 import { useAnswerReviewLine, type CrPrefill } from '../api/s2.js';
 import { AppShell, PageHeader, Screen } from '../components/AppShell.js';
 import {
@@ -43,6 +48,7 @@ import {
 } from '../components/DataState.js';
 import { formatTime } from '../components/GateTabs.js';
 import { Badge, GateBadge } from '../components/StatusBadge.js';
+import { crPrefillOf } from '../lib/cr-link.js';
 import { anchorOf } from '../lib/doc-source.js';
 import { CrBadge, useUserName } from './CrList.js';
 
@@ -141,6 +147,7 @@ function ImpactTable({
   const [reason, setReason] = useState('');
   const [docId, setDocId] = useState('');
   const [code, setCode] = useState('');
+  const [reasonTried, setReasonTried] = useState(false);
   const reasonOk = between(reason, LINE_REASON_MIN, LINE_REASON_MAX);
   const codeText = code.trim().toUpperCase();
   const codeOk = codeText === '' || CODE_PATTERN.test(codeText);
@@ -272,7 +279,15 @@ function ImpactTable({
               inputWrapperOrder={['label', 'input', 'description', 'error']}
               maxLength={LINE_REASON_MAX}
               value={reason}
-              onChange={(e) => setReason(e.currentTarget.value)}
+              error={
+                reasonTried && !reasonOk
+                  ? `${t('errors.ERR-CHG-02.message')} (ERR-CHG-02)`
+                  : undefined
+              }
+              onChange={(e) => {
+                setReason(e.currentTarget.value);
+                setReasonTried(false);
+              }}
             />
             <div className="row bottom">
               <NativeSelect
@@ -294,9 +309,11 @@ function ImpactTable({
               />
               <Button
                 variant="default"
-                disabled={!picked || !reasonOk || !codeOk}
+                disabled={!picked || !codeOk}
                 onClick={() => {
                   if (!picked) return;
+                  // Thiếu lý do: báo ERR-CHG-02 tại trường lý do (DEF-P4-023).
+                  if (!reasonOk) return setReasonTried(true);
                   onChange(addLine(lines, picked, codeText, reason));
                   setCode('');
                 }}
@@ -330,23 +347,51 @@ function fromReview(state: unknown): CrFromReview | undefined {
     : undefined;
 }
 
+/** Đặt nhận xét thiết kế sang "Chuyển thành CR" kèm mã CR (`resolveDesignComment`; DEF-P4-022). */
+function useCommentToCr(projectId: string) {
+  const api = useApi();
+  return useMutation<unknown, ApiError, { id: number; crCode: string }>({
+    mutationFn: ({ id, crCode }) =>
+      api.call(
+        'resolveDesignComment',
+        `/projects/${encodeURIComponent(projectId)}/s4/comments/${id}`,
+        {
+          method: 'PUT',
+          body: { status: 'to_cr', crCode },
+        },
+      ),
+  });
+}
+
 function CreateForm({ projectId }: { readonly projectId: string }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const [review] = useState(() => fromReview(location.state));
   const [params] = useSearchParams();
-  const initial = (params.get('code') ?? '').trim().toUpperCase();
-  const [title, setTitle] = useState((review?.prefill.title ?? '').slice(0, TITLE_MAX));
-  const [description, setDescription] = useState(review?.prefill.description ?? '');
-  const [codes, setCodes] = useState<string[]>(
-    review
-      ? review.prefill.changedCodes.filter((c) => CODE_PATTERN.test(c))
-      : CODE_PATTERN.test(initial)
-        ? [initial]
-        : [],
+  // Ngữ cảnh điền sẵn theo quy ước chung của `crNewLink` (DEF-P4-021).
+  const [query] = useState(() => crPrefillOf(params));
+  const [title, setTitle] = useState(
+    (review?.prefill.title ?? query.title ?? '').slice(0, TITLE_MAX),
   );
+  const [description, setDescription] = useState(
+    (review?.prefill.description ?? query.description ?? '').slice(0, DESC_MAX),
+  );
+  const [codes, setCodes] = useState<string[]>(
+    (review ? review.prefill.changedCodes : (query.codes ?? [])).filter((c) =>
+      CODE_PATTERN.test(c),
+    ),
+  );
+  // Chạm vào trường hoặc bấm "Tạo CR" thì hiện lỗi tại trường (DEF-P4-023).
+  const [touched, setTouched] = useState<
+    Readonly<Record<'title' | 'description' | 'codes', boolean>>
+  >({ title: false, description: false, codes: false });
+  const touch = (k: 'title' | 'description' | 'codes') => setTouched((x) => ({ ...x, [k]: true }));
+  const titleError = touched.title && !between(title, 1, TITLE_MAX);
+  const descError = touched.description && !between(description, DESC_MIN, DESC_MAX);
+  const codesError = touched.codes && codes.length === 0;
   const answer = useAnswerReviewLine(projectId);
+  const toCr = useCommentToCr(projectId);
   // Danh sách tác động người dùng đã sửa, gắn với tập mã lúc sửa; đổi mã thì dùng lại bản hệ thống.
   const [edited, setEdited] = useState<{ key: string; lines: ImpactLine[] } | undefined>();
   const preview = usePreviewImpact(projectId, codes);
@@ -354,11 +399,9 @@ function CreateForm({ projectId }: { readonly projectId: string }) {
   const gateStatus = useGateStatus(projectId);
   const codesKey = codes.join(',');
   const lines = edited?.key === codesKey ? edited.lines : (preview.data ?? []);
-  const valid =
-    between(title, 1, TITLE_MAX) &&
-    between(description, DESC_MIN, DESC_MAX) &&
-    codes.length > 0 &&
-    preview.isSuccess;
+  const fieldsOk =
+    between(title, 1, TITLE_MAX) && between(description, DESC_MIN, DESC_MAX) && codes.length > 0;
+  const valid = fieldsOk && preview.isSuccess;
   return (
     <div className="split">
       <div className="stack">
@@ -372,6 +415,8 @@ function CreateForm({ projectId }: { readonly projectId: string }) {
               required
               maxLength={TITLE_MAX}
               value={title}
+              error={titleError ? t('cr.titleError') : undefined}
+              onBlur={() => touch('title')}
               onChange={(e) => setTitle(e.currentTarget.value)}
             />
             <Textarea
@@ -383,6 +428,8 @@ function CreateForm({ projectId }: { readonly projectId: string }) {
               minRows={3}
               maxLength={DESC_MAX}
               value={description}
+              error={descError ? t('cr.descriptionError') : undefined}
+              onBlur={() => touch('description')}
               onChange={(e) => setDescription(e.currentTarget.value)}
             />
             <TagsInput
@@ -393,6 +440,8 @@ function CreateForm({ projectId }: { readonly projectId: string }) {
               required
               splitChars={[',', ' ']}
               value={codes}
+              error={codesError ? t('cr.codesError') : undefined}
+              onBlur={() => touch('codes')}
               onChange={(v) =>
                 setCodes([
                   ...new Set(
@@ -437,10 +486,15 @@ function CreateForm({ projectId }: { readonly projectId: string }) {
                 {t('cr.fromReview', { n: review.reviewLine })}
               </p>
             ) : null}
+            {query.fromComment !== undefined ? (
+              <p className="dim" data-testid="from-comment">
+                {t('cr.fromComment', { n: query.fromComment })}
+              </p>
+            ) : null}
             {create.isError ? <ErrorAlert error={create.error} /> : null}
-            {answer.isError && create.data ? (
+            {(answer.isError || toCr.isError) && create.data ? (
               <>
-                <ErrorAlert error={answer.error} />
+                <ErrorAlert error={(answer.error ?? toCr.error) as ApiError} />
                 <Link
                   to={`/p/${encodeURIComponent(projectId)}/cr/${encodeURIComponent(create.data.code)}`}
                 >
@@ -450,9 +504,15 @@ function CreateForm({ projectId }: { readonly projectId: string }) {
             ) : null}
             <div className="row">
               <Button
-                disabled={!valid || create.isSuccess}
-                loading={create.isPending || answer.isPending}
-                onClick={() =>
+                disabled={create.isSuccess}
+                loading={create.isPending || answer.isPending || toCr.isPending}
+                aria-describedby={!fieldsOk ? 'cr-create-why' : undefined}
+                onClick={() => {
+                  // Thiếu dữ liệu: báo tại trường, không gọi máy chủ (DEF-P4-023).
+                  if (!valid) {
+                    setTouched({ title: true, description: true, codes: true });
+                    return;
+                  }
                   create.mutate(
                     {
                       title: title.trim(),
@@ -467,6 +527,13 @@ function CreateForm({ projectId }: { readonly projectId: string }) {
                             `/p/${encodeURIComponent(projectId)}/cr/${encodeURIComponent(cr.code)}`,
                             { replace: true },
                           );
+                        // Mở từ nhận xét thiết kế: nhận xét sang "Chuyển thành CR" kèm mã CR
+                        // (FR-S4-09, DEF-P4-022); lỗi thì ở lại báo lỗi.
+                        if (query.fromComment !== undefined)
+                          return toCr.mutate(
+                            { id: query.fromComment, crCode: cr.code },
+                            { onSuccess: open },
+                          );
                         if (!review) return open();
                         // Ghi mã CR vào dòng đánh giá BRD (FR-S2-02); lỗi thì ở lại báo lỗi.
                         answer.mutate(
@@ -475,12 +542,17 @@ function CreateForm({ projectId }: { readonly projectId: string }) {
                         );
                       },
                     },
-                  )
-                }
+                  );
+                }}
               >
                 {t('cr.create')}
               </Button>
             </div>
+            {!fieldsOk && !create.isSuccess ? (
+              <p className="dim" id="cr-create-why" data-testid="create-why">
+                {t('cr.createWhy')}
+              </p>
+            ) : null}
           </div>
         </section>
       </div>
@@ -530,6 +602,48 @@ export function crSteps(
   return steps;
 }
 
+/** Cổng gốc của CR: cổng của các dòng tác động có mã nằm trong `changedCodes` (như `sourceGates` của lõi). */
+export function crSourceGates(cr: Pick<Cr, 'changedCodes' | 'impact' | 'systemImpact'>): number[] {
+  const changed = new Set(cr.changedCodes);
+  const gates = new Set<number>();
+  for (const l of [...cr.systemImpact, ...cr.impact]) {
+    if (l.code !== undefined && changed.has(l.code)) gates.add(l.gate);
+  }
+  return [...gates].sort((a, b) => a - b);
+}
+
+/**
+ * Người dùng có được duyệt, từ chối CR không (FR-CHG-04, DEF-P4-013): cần quyền `signer` và một vai
+ * trò ký của cổng gốc, như `checkDecider` của lõi. `allowed` undefined khi chưa tải xong.
+ */
+function useCrDecider(
+  projectId: string,
+  cr: Cr,
+): { readonly allowed: boolean | undefined; readonly gates: number[] } {
+  const session = useSession();
+  const users = useUsers(projectId);
+  const project = useProject(projectId);
+  const gates = crSourceGates(cr);
+  const me = session.data?.user?.id;
+  if (!users.isSuccess || !project.isSuccess || me === undefined)
+    return { allowed: undefined, gates };
+  const mine = users.data.roles.find((r) => r.userId === me);
+  return { allowed: canDecideCr(mine, project.data.gates, gates), gates };
+}
+
+export function canDecideCr(
+  mine:
+    { readonly permissions: readonly string[]; readonly signRoles?: readonly string[] } | undefined,
+  projectGates: readonly { readonly gate: number; readonly signRoles?: readonly string[] }[],
+  gates: readonly number[],
+): boolean {
+  if (!mine?.permissions.includes('signer')) return false;
+  const roles = new Set(
+    gates.flatMap((g) => projectGates.find((x) => x.gate === g)?.signRoles ?? []),
+  );
+  return (mine.signRoles ?? []).some((r) => roles.has(r));
+}
+
 function DetailBody({ projectId, cr }: { readonly projectId: string; readonly cr: Cr }) {
   const { t, i18n } = useTranslation();
   const gateStatus = useGateStatus(projectId);
@@ -546,6 +660,9 @@ function DetailBody({ projectId, cr }: { readonly projectId: string; readonly cr
   const fmt = (iso: string) => formatTime(iso, i18n.language);
   const d = cr.decision;
   const pending = cr.status !== 'closed' && cr.status !== 'rejected';
+  const decider = useCrDecider(projectId, cr);
+  const [rejectTried, setRejectTried] = useState(false);
+  const reasonOk = between(reason, REJECT_MIN, REJECT_MAX);
   return (
     <div className="split">
       <div className="stack">
@@ -624,6 +741,16 @@ function DetailBody({ projectId, cr }: { readonly projectId: string; readonly cr
               </dl>
             ) : (
               <>
+                {decider.allowed === false ? (
+                  <p
+                    className="alert t-yellow"
+                    role="status"
+                    data-testid="cr-no-right"
+                    id="cr-no-right"
+                  >
+                    {t('cr.noDecideRight', { gates: decider.gates.join(', ') || '–' })}
+                  </p>
+                ) : null}
                 <Textarea
                   label={t('cr.rejectReason')}
                   description={t('cr.rejectReasonHint')}
@@ -632,14 +759,20 @@ function DetailBody({ projectId, cr }: { readonly projectId: string; readonly cr
                   minRows={2}
                   maxLength={REJECT_MAX}
                   value={reason}
-                  onChange={(e) => setReason(e.currentTarget.value)}
+                  disabled={decider.allowed === false}
+                  error={rejectTried && !reasonOk ? t('cr.rejectReasonError') : undefined}
+                  onChange={(e) => {
+                    setReason(e.currentTarget.value);
+                    setRejectTried(false);
+                  }}
                 />
                 {dirty ? <p className="dim">{t('cr.saveFirst')}</p> : null}
                 {approve.isError ? <ErrorAlert error={approve.error} /> : null}
                 {reject.isError ? <ErrorAlert error={reject.error} /> : null}
                 <div className="row">
                   <Button
-                    disabled={busy || dirty}
+                    disabled={busy || dirty || decider.allowed === false}
+                    aria-describedby={decider.allowed === false ? 'cr-no-right' : undefined}
                     loading={approve.isPending}
                     onClick={() => approve.mutate()}
                   >
@@ -647,9 +780,14 @@ function DetailBody({ projectId, cr }: { readonly projectId: string; readonly cr
                   </Button>
                   <Button
                     color="red"
-                    disabled={busy || dirty || !between(reason, REJECT_MIN, REJECT_MAX)}
+                    disabled={busy || dirty || decider.allowed === false}
+                    aria-describedby={decider.allowed === false ? 'cr-no-right' : undefined}
                     loading={reject.isPending}
-                    onClick={() => reject.mutate(reason.trim())}
+                    onClick={() => {
+                      // Lý do ngắn: báo tại trường, không gọi máy chủ (DEF-P4-023).
+                      if (!reasonOk) return setRejectTried(true);
+                      reject.mutate(reason.trim());
+                    }}
                   >
                     {t('cr.reject')}
                   </Button>

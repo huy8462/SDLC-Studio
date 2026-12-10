@@ -1,0 +1,37 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-162
+batch: P4
+description: SCR-65 mô tả hạ tầng, SCR-66 quy trình triển khai, SCR-67 hiệu năng theo NFR. Prototype giai đoạn 4 (`docs/UIUX`), bộ quy chuẩn đã duyệt
+layer: frontend
+milestone: 'M4.3. Giai đoạn 7: hạ tầng, CI/CD, hiệu năng; mức rủi ro'
+cmp: CMP-27
+frCodes:
+- FR-S7-01
+- FR-S7-02
+- FR-S7-05
+defCodes: []
+designRefs:
+- SCR-65
+- SCR-66
+- SCR-67
+dependsOn:
+- TSK-160
+- TSK-161
+steps:
+- order: 1
+  action: Ba màn hình và đường dẫn trong không gian giai đoạn 7
+  files:
+  - packages/web/src/screens/s7/Infra.tsx
+  - packages/web/src/screens/s7/Pipeline.tsx
+  - packages/web/src/screens/s7/Performance.tsx
+  - packages/web/src/screens/s7/s7-text.ts
+  - packages/web/src/screens/s7/s7.test.tsx
+  - packages/web/src/routes.tsx
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  brCodes: []
+  verify: Test giao diện đạt; axe 0 vi phạm
+doneCriteria: Ba màn hình theo prototype, chuỗi hai ngôn ngữ, axe 0 vi phạm; SCR-66 hiện các bước CI/CD và kết quả `checkInfra`; SCR-67 hiện bảng NFR, ngưỡng, giá trị, đạt hoặc không, nút tạo DEF hoặc CR. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

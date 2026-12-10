@@ -35,11 +35,12 @@ import {
 import { AppShell, PageHeader, Screen } from '../../components/AppShell.js';
 import { ErrorAlert, LoadingBlock } from '../../components/DataState.js';
 import { Badge, type Tone } from '../../components/StatusBadge.js';
+import { crNewLink } from '../../lib/cr-link.js';
 import { lockProps } from '../s4/Prototype.js';
 import {
   CHECK_TYPES,
   codeTraceLink,
-  crCode,
+  crPrefillOfTask,
   failingTypes,
   reasonOk,
   RETURN_REASON,
@@ -331,15 +332,18 @@ function ChecksCard({ view }: { readonly view: TaskView }) {
                   )}
                 </td>
                 <td>
-                  {first
-                    ? `${first.location ? `${first.location}: ` : ''}${first.description}${
-                        (c?.findings.length ?? 0) > 1
-                          ? ` ${t('s5.task.moreFindings', { n: (c?.findings.length ?? 1) - 1 })}`
-                          : ''
-                      }`
-                    : c
-                      ? c.commit.slice(0, 7)
-                      : ''}
+                  {c?.outcome === 'not_run'
+                    ? // Câu ERR-S5-05 của danh mục kèm loại kiểm tra (SRS-05 mục 9; DEF-P4-001).
+                      `${t('errors.ERR-S5-05.message')}: ${t(`s5.tools.checks.${type}`)} (ERR-S5-05)`
+                    : first
+                      ? `${first.location ? `${first.location}: ` : ''}${first.description}${
+                          (c?.findings.length ?? 0) > 1
+                            ? ` ${t('s5.task.moreFindings', { n: (c?.findings.length ?? 1) - 1 })}`
+                            : ''
+                        }`
+                      : c
+                        ? c.commit.slice(0, 7)
+                        : ''}
                 </td>
               </tr>
             );
@@ -391,10 +395,12 @@ function DecideCard({
   const ret = useReturnTask(projectId, view.task.code);
   const [reason, setReason] = useState('');
   const [tried, setTried] = useState(false);
-  const failing = failingTypes(view.checks);
+  const deciding = view.task.status === 'awaiting_accept';
+  const failing = deciding ? failingTypes(view.checks) : [];
   const lockTitle = t('errors.ERR-PRJ-05.message');
   return (
-    <Card title={t('s5.task.decide')}>
+    <Card title={deciding ? t('s5.task.decide') : t('s5.task.giveBack')}>
+      {deciding ? null : <p className="dim">{t('s5.task.giveBackHint')}</p>}
       {failing.length > 0 ? (
         <div className="alert t-yellow" role="status" data-testid="failing">
           <span className="a-t">{t('s5.task.failingTitle', { n: failing.length })}</span>
@@ -413,22 +419,31 @@ function DecideCard({
         autosize
         minRows={2}
         value={reason}
-        error={tried && !reasonOk(reason) ? t('s5.task.reasonError', RETURN_REASON) : undefined}
+        error={
+          tried && !reasonOk(reason)
+            ? // DEF-P4-051: lý do trống báo câu ERR-S5-03 (SRS-05 mục 9), sai độ dài báo cỡ kèm mã
+              reason.trim() === ''
+              ? `${t('errors.ERR-S5-03.message')} (ERR-S5-03)`
+              : `${t('s5.task.reasonError', RETURN_REASON)} (ERR-S5-03)`
+            : undefined
+        }
         onChange={(e) => setReason(e.currentTarget.value)}
       />
       <div className="row">
-        <Button
-          loading={accept.isPending}
-          {...lockProps(
-            locked || failing.length > 0,
-            locked ? lockTitle : t('s5.task.failingBody'),
-          )}
-          onClick={() => {
-            if (!locked && failing.length === 0) accept.mutate();
-          }}
-        >
-          {t('s5.task.accept')}
-        </Button>
+        {deciding ? (
+          <Button
+            loading={accept.isPending}
+            {...lockProps(
+              locked || failing.length > 0,
+              locked ? lockTitle : t('s5.task.failingBody'),
+            )}
+            onClick={() => {
+              if (!locked && failing.length === 0) accept.mutate();
+            }}
+          >
+            {t('s5.task.accept')}
+          </Button>
+        ) : null}
         <Button
           variant="default"
           loading={ret.isPending}
@@ -505,6 +520,10 @@ export function TaskDetailScreen() {
   const lockDecide = !roles.canDecide;
   const lockTitle = t('errors.ERR-PRJ-05.message');
   const task = view?.task;
+  const assignWhy = (v: typeof view): string =>
+    v?.pendingRevision === undefined
+      ? t('errors.ERR-S5-01.message')
+      : `${t('errors.ERR-S5-09.message')}: ${t('s5.task.inRevision', { n: v.pendingRevision })} (ERR-S5-09)`;
   return (
     <AppShell user={session.data?.user} project={{ code: projectId }}>
       <Screen scr="SCR-54" state={state}>
@@ -531,6 +550,17 @@ export function TaskDetailScreen() {
                   >
                     {t('s5.task.assign')}
                   </Button>
+                ) : task.status === 'new' && !running ? (
+                  // TSK Mới: kế hoạch chưa duyệt; nút khóa kèm lý do ERR-S5-01 (BR-S5-08; DEF-P4-023).
+                  // TSK chỉ có trong bản sửa đổi chưa duyệt: lý do ERR-S5-09 kèm nguyên nhân (DEF-P4-055).
+                  <>
+                    <Button {...lockProps(true, assignWhy(view))} aria-describedby="assign-why">
+                      {t('s5.task.assign')}
+                    </Button>
+                    <span className="dim" id="assign-why" data-testid="assign-why">
+                      {assignWhy(view)}
+                    </span>
+                  </>
                 ) : null}
                 {actions.stop && running ? (
                   <Button
@@ -556,7 +586,18 @@ export function TaskDetailScreen() {
                 <Button
                   component={Link}
                   variant="default"
-                  to={`/p/${enc(projectId)}/cr/new?code=${enc(crCode(task))}`}
+                  to={crNewLink(projectId, {
+                    codes: crPrefillOfTask(task).codes,
+                    title: t('s5.task.crTitle', { code: task.code }),
+                    ...(crPrefillOfTask(task).designRefs.length > 0
+                      ? {
+                          description: t('s5.task.crDescription', {
+                            code: task.code,
+                            refs: crPrefillOfTask(task).designRefs.join(', '),
+                          }),
+                        }
+                      : {}),
+                  })}
                 >
                   {t('s5.task.createCr')}
                 </Button>
@@ -615,7 +656,7 @@ export function TaskDetailScreen() {
               </div>
               <div className="stack">
                 <ChecksCard view={view} />
-                {actions.decide ? (
+                {actions.decide || actions.giveBack ? (
                   <DecideCard projectId={projectId} view={view} locked={lockDecide} />
                 ) : null}
                 <ProgressCard projectId={projectId} tsk={task.code} />

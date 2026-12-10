@@ -28,6 +28,8 @@ export const MODULES = [
   '@sdlc-studio/stage-s4',
   '@sdlc-studio/stage-s5',
   '@sdlc-studio/stage-s6',
+  '@sdlc-studio/stage-s7',
+  '@sdlc-studio/stage-s8',
 ];
 
 /**
@@ -48,9 +50,20 @@ export function codeEntities(modules) {
   for (const [mod, exports] of Object.entries(modules)) {
     for (const [name, value] of Object.entries(exports)) {
       if (!/FIELDS$/.test(name) || !isFieldMap(value)) continue;
+      if (name === 'COMPUTED_FIELDS') continue;
       for (const [entity, fields] of Object.entries(value)) {
         if (!out.has(entity)) out.set(entity, { fields, from: `${mod}#${name}` });
       }
+    }
+  }
+  // Thuộc tính tính khi đọc qua API (`COMPUTED_FIELDS`, ví dụ `returned` của lần nộp): có trong
+  // entities.yaml, không ghi tệp, nên không tính là thiếu trong mã (CR-016).
+  for (const exports of Object.values(modules)) {
+    const computed = exports?.COMPUTED_FIELDS;
+    if (!isFieldMap(computed)) continue;
+    for (const [entity, fields] of Object.entries(computed)) {
+      const e = out.get(entity);
+      if (e) out.set(entity, { ...e, computed: [...(e.computed ?? []), ...fields] });
     }
   }
   return out;
@@ -60,11 +73,11 @@ export function codeEntities(modules) {
 export function modelDifferences(code, entities) {
   const byName = new Map(entities.map((e) => [e.name, (e.fields ?? []).map((f) => f.name)]));
   const out = [];
-  for (const [entity, { fields, from }] of code) {
+  for (const [entity, { fields, from, computed }] of code) {
     const declared = byName.get(entity);
     if (declared === undefined) continue;
     const extra = fields.filter((f) => !declared.includes(f));
-    const view = VIEW_FIELDS[entity] ?? [];
+    const view = [...(VIEW_FIELDS[entity] ?? []), ...(computed ?? [])];
     const missing = declared.filter((f) => !fields.includes(f) && !view.includes(f));
     for (const f of extra)
       out.push({

@@ -1,0 +1,44 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-164
+batch: P4
+description: 'Phát hiện bảo mật: từ công cụ, nhập báo cáo pentest (API-13), đổi trạng thái, đối chiếu biện pháp của TSD. DDD-07 mục 5.4; `docs/RELEASE/_data/mitigations.yaml`'
+layer: backend
+milestone: 'M4.4. Giai đoạn 7: bảo mật, go-live, bản phát hành, cổng 7'
+cmp: CMP-27
+frCodes:
+- FR-S7-08
+- FR-S7-09
+- FR-S7-17
+- FR-S7-20
+defCodes: []
+designRefs:
+- PentestImport
+- listFindings
+- changeFindingStatus
+- importPentestReport
+- API-13
+dependsOn:
+- TSK-163
+steps:
+- order: 1
+  action: Tạo, gộp, đóng phát hiện từ SARIF; nhập báo cáo ngoài; đổi trạng thái; DEF từ phát hiện
+  files:
+  - packages/stages/s7/src/findings.ts
+  - packages/stages/s7/src/findings.test.ts
+  - packages/stages/s7/src/pentest-import.ts
+  - packages/stages/s7/src/pentest-import.test.ts
+  - packages/stages/s7/src/__fixtures__/pentest.csv
+  brCodes: []
+  verify: 'Ví dụ: CSV 5 dòng, 1 dòng thiếu mức thì tạo 4 phát hiện, báo 1 dòng không đọc được'
+- order: 2
+  action: Đối chiếu biện pháp với bảng `THREAT` của TSD; điểm cuối của nhóm phát hiện
+  files:
+  - packages/stages/s7/src/mitigations.ts
+  - packages/stages/s7/src/mitigations.test.ts
+  - packages/stages/s7/src/routes.ts
+  brCodes: []
+  verify: Test hợp đồng đạt; TSD có 10 dòng `THREAT`, tệp có 9 thì báo đúng 1
+doneCriteria: SARIF thành phát hiện, trùng quy tắc và vị trí thì cập nhật; phát hiện `in_progress` không còn ở lần quét trên bản build mới thì `resolved`; nhập SARIF 2.1.0 và CSV theo ánh xạ cột của `tools.yaml`, dòng thiếu cột đếm vào số dòng không đọc được, tệp sai định dạng ERR-S7-07; `risk_accepted` đòi lý do và vai trò An toàn thông tin; từ phát hiện tạo được DEF; đối chiếu biện pháp báo dòng `THREAT` chưa có kết quả. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

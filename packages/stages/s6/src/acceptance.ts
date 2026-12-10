@@ -6,7 +6,8 @@
  * `s6.acceptance.compose`. Năm mục: phạm vi (đợt, UC, FR, tỷ lệ đạt SIT, số lỗi lọt); bản build (các đợt
  * SIT trên bản build); kết quả theo UC (từ `UatResult`); DEF còn mở và quyết định (mọi DEF chưa Đã
  * đóng, kể cả Hoãn, BR-S6-06); kết luận để trống cho người ký điền (chỉ có một chú thích, nên CHK-S6-07
- * báo thiếu cho tới khi điền). Còn DEF mức Nghiêm trọng hoặc Cao chưa đóng: ERR-S6-02.
+ * báo thiếu cho tới khi điền). Còn DEF mức Nghiêm trọng hoặc Cao chưa đóng: ERR-S6-02, trừ DEF Hoãn
+ * có lý do và người quyết định (BR-S6-06; DEF-P4-015).
  *
  * Lập lại khi tệp đã có: giữ mã, phiên bản và bảng ghi nhận thay đổi của tệp, thay phần còn lại. Tài
  * liệu Đã ký: ERR-DOC-03.
@@ -252,6 +253,12 @@ export function sectionFilled(body: string): boolean {
   return body.replace(/<!--[\s\S]*?-->/g, '').trim() !== '';
 }
 
+/** DEF Hoãn có lý do và người quyết định (BR-S6-06): đi vào biên bản, không chặn lập biên bản. */
+export const decidedDeferral = (
+  d: Pick<Defect, 'status' | 'decisionReason' | 'decidedBy'>,
+): boolean =>
+  d.status === 'deferred' && d.decisionReason !== undefined && d.decidedBy !== undefined;
+
 /** `composeAcceptanceReport` (FR-S6-15, FR-S6-16). */
 export async function composeAcceptanceReport(
   ctx: Ctx,
@@ -275,7 +282,12 @@ export async function composeAcceptanceReport(
   if (!exec.ok) return exec;
   if (!scripts.ok) return scripts;
   if (!tcs.ok) return tcs;
-  const blocking = exec.value.data.defects.filter(isBlocking).map((d) => d.code);
+  // DEF-P4-015 (BR-S6-06): DEF Hoãn có lý do và người quyết định không chặn lập biên bản, được liệt kê
+  // ở mục 4 kèm quyết định; DEF Nghiêm trọng hoặc Cao đang mở (Mới, Đang sửa, Chờ kiểm thử lại) vẫn
+  // chặn với ERR-S6-02.
+  const blocking = exec.value.data.defects
+    .filter((d) => isBlocking(d) && !decidedDeferral(d))
+    .map((d) => d.code);
   if (blocking.length > 0) return err('ERR-S6-02', { defects: blocking.join(', ') });
 
   const lang: Lang = opened.project.value.sourceLanguage === 'en' ? 'en' : 'vi';

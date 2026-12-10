@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { compareCodes, parseLayers, traceMatrix } from './matrix.js';
+import type { Index } from './model.js';
 import { SAMPLE } from './sample-index.js';
 
 describe('ma trận truy vết theo tầng (FR-TRC-06)', () => {
@@ -31,6 +32,24 @@ describe('ma trận truy vết theo tầng (FR-TRC-06)', () => {
     const gaps = traceMatrix(SAMPLE, { layers: 'BO,BRQ,FR+NFR', phase: 0, onlyGaps: true });
     if (!gaps.ok) throw new Error('matrix');
     expect(gaps.value.rows.map((r) => r.code)).toEqual(['BO-02', 'BO-03']);
+  });
+
+  it('DEF-P4-028: lọc pha bỏ cả dòng có mã tầng bắt đầu thuộc pha sau (BRQ có cột Pha)', () => {
+    const phased: Index = {
+      ...SAMPLE,
+      codes: SAMPLE.codes.map((c) =>
+        c.code === 'BRQ-02' && c.language === 'vi' ? { ...c, phase: 2 } : c,
+      ),
+    };
+    const p1 = traceMatrix(phased, { layers: 'BRQ,FR+NFR', phase: 1 });
+    if (!p1.ok) throw new Error('matrix');
+    expect(p1.value.rows.map((r) => r.code)).toEqual(['BRQ-01']);
+    const gaps = traceMatrix(phased, { layers: 'BRQ,FR+NFR', phase: 1, onlyGaps: true });
+    if (!gaps.ok) throw new Error('matrix');
+    expect(gaps.value.rows.map((r) => r.code)).toEqual([]);
+    // Không lọc pha thì BRQ-02 vẫn có dòng.
+    const all = traceMatrix(phased, { layers: 'BRQ,FR+NFR' });
+    expect(all.ok && all.value.rows.map((r) => r.code)).toEqual(['BRQ-01', 'BRQ-02']);
   });
 
   it('tỷ lệ phủ từng cặp tầng theo BR-COR-21, cùng bộ lọc pha', () => {

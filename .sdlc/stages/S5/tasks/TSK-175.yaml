@@ -1,0 +1,57 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-175
+batch: P4
+description: 'SCR-74 đến SCR-80: tài liệu vận hành, cảnh báo, chạy thử, hướng dẫn sử dụng, thư viện ảnh, release notes, mục cần cập nhật. Prototype giai đoạn 4'
+layer: frontend
+milestone: 'M4.5. Giai đoạn 8: tài liệu vận hành và hướng dẫn sử dụng'
+cmp: CMP-28
+frCodes:
+- FR-S8-01
+- FR-S8-03
+- FR-S8-04
+- FR-S8-06
+- FR-S8-08
+- FR-S8-10
+- FR-S8-11
+defCodes: []
+designRefs:
+- SCR-74
+- SCR-75
+- SCR-76
+- SCR-77
+- SCR-78
+- SCR-79
+- SCR-80
+dependsOn:
+- TSK-170
+- TSK-171
+- TSK-172
+- TSK-173
+steps:
+- order: 1
+  action: SCR-74 đến SCR-76
+  files:
+  - packages/web/src/screens/s8/OpsDocs.tsx
+  - packages/web/src/screens/s8/Alerts.tsx
+  - packages/web/src/screens/s8/Trials.tsx
+  - packages/web/src/screens/s8/s8-text.ts
+  - packages/web/src/screens/s8/s8.test.tsx
+  brCodes: []
+  verify: Test giao diện đạt
+- order: 2
+  action: SCR-77 đến SCR-80 và đường dẫn
+  files:
+  - packages/web/src/screens/s8/UserGuide.tsx
+  - packages/web/src/screens/s8/Gallery.tsx
+  - packages/web/src/screens/s8/ReleaseNotes.tsx
+  - packages/web/src/screens/s8/Updates.tsx
+  - packages/web/src/screens/s8/s8b.test.tsx
+  - packages/web/src/routes.tsx
+  - packages/web/src/locales/vi.json
+  - packages/web/src/locales/en.json
+  brCodes: []
+  verify: Test giao diện đạt; axe 0 vi phạm trên 7 màn hình
+doneCriteria: Bảy màn hình theo prototype, chuỗi hai ngôn ngữ, axe 0 vi phạm; SCR-76 hiện cờ 'đã lệch mã băm'; SCR-77 hiện độ phủ SCR, ERR; SCR-78 lọc theo REL, ngôn ngữ, hiện bước lỗi; SCR-80 xử lý từng mục. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0

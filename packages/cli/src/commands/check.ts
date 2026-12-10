@@ -12,6 +12,7 @@ import type { AppError } from '@sdlc-studio/core/kernel';
 import { checkTrace, type CodeLoader, type TraceReport } from '@sdlc-studio/core/trace';
 import { loadTaskCodes } from '@sdlc-studio/stage-s5';
 import { loadDefectCodes } from '@sdlc-studio/stage-s6';
+import { loadReleaseCodes } from '@sdlc-studio/stage-s7';
 import type { Command } from 'commander';
 
 import { formatPercent, renderTable, stableJson, type CliIo } from '../output.js';
@@ -21,7 +22,12 @@ export const EXIT_VIOLATIONS = 1;
 export const EXIT_FAILED = 2;
 
 /** Bộ chuyển nạp mã khai báo bằng tệp YAML trong `.sdlc`; hiện có mã TSK của giai đoạn 5 (CR-007). */
-export const CODE_LOADERS: readonly CodeLoader[] = [loadTaskCodes, loadDefectCodes, loadCrCodes];
+export const CODE_LOADERS: readonly CodeLoader[] = [
+  loadTaskCodes,
+  loadDefectCodes,
+  loadReleaseCodes,
+  loadCrCodes,
+];
 
 export const CHECK_FORMATS = ['table', 'json'] as const;
 export type CheckFormat = (typeof CHECK_FORMATS)[number];

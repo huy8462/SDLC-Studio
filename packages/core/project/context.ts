@@ -12,7 +12,15 @@ import {
   type UpdateConfigOptions,
 } from '../install/index.js';
 import { err, ok, type Clock, type Result } from '../kernel/index.js';
-import { actorOf, type Actor, type Project, type UsersFile } from './model.js';
+import {
+  actorOf,
+  PERMISSIONS,
+  userEmail,
+  type Actor,
+  type Permission,
+  type Project,
+  type UsersFile,
+} from './model.js';
 import { readProject, readUsers, type Stored } from './store.js';
 
 /** Gói miền mặc định của bản cài đặt và phiên bản của nó (gói miền đầy đủ thêm ở TSK-030). */
@@ -75,4 +83,36 @@ export function loadActor(
 ): Actor {
   const known = opened.users.value.users.find((u) => u.id === user.id);
   return actorOf(known ?? { ...user, uiLanguage: 'vi' }, opened.users.value.roles);
+}
+
+/**
+ * `Actor` cho thao tác cấp bản cài đặt: tạo dự án, cấu hình kết nối Claude (SRS-00 mục 4.9;
+ * DEF-P4-011). Quyền là hợp các quyền người dùng giữ ở các dự án đã đăng ký đọc được; bản cài đặt
+ * chưa có dự án nào (thiết lập lần đầu) thì người dùng cục bộ giữ cả bốn quyền.
+ */
+export async function installActorOf(
+  ctx: Pick<ProjectContext, 'paths'>,
+  user: { readonly id: string; readonly displayName: string; readonly email?: string },
+): Promise<Result<Actor>> {
+  const config = await readInstallConfig(ctx.paths);
+  if (!config.ok) return config;
+  const held = new Set<Permission>();
+  let readable = 0;
+  for (const ref of config.value.projects) {
+    const repo = await openRepoCached(ref.repoPath);
+    if (!repo.ok) continue;
+    const users = await readUsers(repo.value);
+    if (!users.ok) continue;
+    readable += 1;
+    for (const r of users.value.value.roles) {
+      if (r.userId === user.id) for (const p of r.permissions) held.add(p);
+    }
+  }
+  return ok({
+    userId: user.id,
+    displayName: user.displayName,
+    email: userEmail(user),
+    roles: readable === 0 ? [...PERMISSIONS] : PERMISSIONS.filter((p) => held.has(p)),
+    signRoles: [],
+  });
 }

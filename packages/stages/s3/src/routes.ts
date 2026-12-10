@@ -32,11 +32,24 @@ import {
 } from '@sdlc-studio/core/project';
 
 import { parseIntegrations, parseOpenApi } from './apispec.js';
-import { assignmentStats, type AssignmentRow } from './assignment.js';
+import {
+  assignmentStats,
+  cmpsOf,
+  placeAssignment,
+  renderCmpTable,
+  renderFrTable,
+  type AssignmentRow,
+} from './assignment.js';
 import { API_SPEC_FILES, apiDiffsOf, assignmentOf, referencedEntities } from './checks.js';
 import { checkConstraints } from './constraints.js';
 import { ddData, type DddEntity } from './generate.js';
-import type { ApiDiff, ArchOption, AssignmentStats, TechConstraint } from './model.js';
+import type {
+  ApiDiff,
+  ArchOption,
+  AssignmentRules,
+  AssignmentStats,
+  TechConstraint,
+} from './model.js';
 import {
   adrFromChoice,
   adrReplacing,
@@ -52,6 +65,7 @@ import {
 import {
   formatConstraints,
   formatOptions,
+  formatRules,
   readS3Data,
   s3DataFrom,
   s3File,
@@ -453,6 +467,70 @@ export async function getAssignmentTable(
   return ok({ rows, stats });
 }
 
+const CMP_CODE = /^CMP-[0-9]{2,3}$/;
+
+/**
+ * `saveFrAssignment` (DEF-P4-043; SCR-43 "sửa gán", Người soạn): đặt CMP của một FR (CMP chính rồi CMP
+ * cùng tham gia). Ghi ghi đè `replace` vào `assignment-rules.yaml` (bỏ ghi đè khi trùng CMP mặc định
+ * của nhóm); chưa có tệp quy tắc thì tạo từ bảng gán hiện tại (mỗi FR một ghi đè) để FR khác giữ
+ * nguyên. Bảng gán FR và "Yêu cầu của từng CMP" trong TSD bản gốc được sinh lại cùng commit (CHK-S3-03).
+ * FR không có: SYS-03; CMP sai dạng, trùng hoặc không có trong TSD: SYS-02; TSD Đã ký: ERR-DOC-03.
+ */
+export async function saveFrAssignment(
+  ctx: Ctx,
+  opened: OpenedProject,
+  actor: Actor,
+  fr: string,
+  cmps: readonly string[],
+): Promise<Result<AssignmentTable>> {
+  const allowed = authorize(actor, 'document.edit');
+  if (!allowed.ok) return allowed;
+  if (cmps.some((c) => !CMP_CODE.test(c)) || new Set(cmps).size !== cmps.length)
+    return err('SYS-02', { field: 'cmps' });
+  const d = await dataAtHead(opened);
+  if (!d.ok) return d;
+  const snap = await snapshotAtHead(ctx, opened);
+  if (!snap.ok) return snap;
+  const rows = assignmentOf(snap.value, d.value.data.rules);
+  if (!rows.some((r) => r.kind === 'FR' && r.code === fr)) return err('SYS-03', { fr });
+  const sources = tsdSources(snap.value);
+  const can = await editable(opened, snap.value.commit, sources);
+  if (!can.ok) return can;
+  const cmpRows = sources.flatMap((f) => readCmpRows(textOf(snap.value, f)));
+  const known = new Set(cmpRows.map((c) => c.code));
+  const unknown = cmps.filter((c) => !known.has(c));
+  if (unknown.length > 0) return err('SYS-02', { field: 'cmps', value: unknown.join(', ') });
+  const old: AssignmentRules = d.value.data.rules ?? {
+    defaults: [],
+    overrides: rows
+      .filter((r) => r.kind === 'FR' && r.cmps.length > 0)
+      .map((r) => ({ fr: r.code, mode: 'replace' as const, cmps: [...r.cmps] })),
+  };
+  const rest = { defaults: old.defaults, overrides: old.overrides.filter((o) => o.fr !== fr) };
+  const base = cmpsOf(rest, fr);
+  const same = base.length === cmps.length && base.every((c, i) => cmps[i] === c);
+  const rules: AssignmentRules = same
+    ? rest
+    : { ...rest, overrides: [...rest.overrides, { fr, mode: 'replace', cmps: [...cmps] }] };
+  const next = assignmentOf(snap.value, rules);
+  const changed = placeAssignment(new Map(sources.map((f) => [f.path, textOf(snap.value, f)])), {
+    ASSIGN_FR: renderFrTable(next),
+    ASSIGN_CMP: renderCmpTable(next, cmpRows),
+  });
+  const files: CommitFile[] = [s3File('rules', formatRules(rules), d.value.blobs.rules)];
+  for (const [path, content] of changed) {
+    const f = sources.find((x) => x.path === path);
+    files.push({ path, content, ...(f ? { baseBlobHash: f.blobHash } : {}) });
+  }
+  const done = await write(ctx, opened, actor, files, `Sửa gán ${fr}`, 's3.assignment');
+  if (!done.ok) return done;
+  const tsdAdrs = new Set(
+    sources.flatMap((f) => readAdrRows(textOf(snap.value, f)).map((a) => a.code)),
+  );
+  const stats = assignmentStats(next, cmpRows, opened.project.value.currentPhase, tsdAdrs);
+  return ok({ rows: next, stats });
+}
+
 // ---------------------------------------------------------------------------------------------
 // Mô hình dữ liệu, đối chiếu API, mối đe dọa (FR-S3-07, FR-S3-09, FR-S3-11)
 
@@ -528,6 +606,45 @@ export async function diffApiSpec(
     if (!parsed.ok) return parsed;
   }
   return ok(apiDiffsOf(snap.value, opened.project.value.currentPhase));
+}
+
+/** Một API của SRS trong hợp đồng tích hợp (`integrations.yaml`) và các thao tác của nó. */
+export interface IntegrationApiView {
+  readonly api: string;
+  readonly name: string;
+  readonly component: string;
+  readonly transport: string;
+  readonly operations: readonly string[];
+}
+
+/**
+ * `listIntegrationApis` (DEF-P4-044; SCR-45 "Danh sách điểm cuối theo mã API"): hợp đồng của
+ * `integrations.yaml` theo mã API của SRS (`x-srs-api`), sắp theo mã. Không có tệp thì rỗng; không đọc
+ * được là ERR-S3-03 kèm vị trí. Cần quyền đọc.
+ */
+export async function listIntegrationApis(
+  ctx: Ctx,
+  opened: OpenedProject,
+  actor: Actor,
+): Promise<Result<{ contracts: IntegrationApiView[] }>> {
+  const allowed = authorize(actor, 'project.read');
+  if (!allowed.ok) return allowed;
+  const snap = await snapshotAtHead(ctx, opened);
+  if (!snap.ok) return snap;
+  const text = snap.value.texts.get(API_SPEC_FILES.integrations);
+  if (text === undefined) return ok({ contracts: [] });
+  const parsed = parseIntegrations(text, API_SPEC_FILES.integrations);
+  if (!parsed.ok) return parsed;
+  const contracts = parsed.value.contracts
+    .map((c) => ({
+      api: c['x-srs-api'],
+      name: c.name,
+      component: c.component,
+      transport: c.transport,
+      operations: c.operations.map((o) => o.operationId),
+    }))
+    .sort((a, b) => a.api.localeCompare(b.api, 'en', { numeric: true }));
+  return ok({ contracts });
 }
 
 /** Một dòng của bảng mối đe dọa kèm mã tài liệu TSD chứa nó. */

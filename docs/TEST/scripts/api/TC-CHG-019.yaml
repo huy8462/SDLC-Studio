@@ -1,0 +1,28 @@
+tc: TC-CHG-019
+steps:
+  # Điều kiện trước: CR-02 ở Mới
+  - method: GET
+    path: /api/v1/projects/DA-MAU/crs/CR-02
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: $.status, equals: new}
+  # Bước 1: bấm "Từ chối" không nhập lý do
+  - method: POST
+    path: /api/v1/projects/DA-MAU/crs/CR-02/reject
+    headers: {Accept: application/json, Content-Type: application/json}
+    body: {reason: ''}
+    expect:
+      status: 422
+      body:
+        - {path: $.code, equals: ERR-CHG-03}
+        - {path: $.message, contains: Cần nhập lý do từ chối}
+  # Kết quả mong đợi: CR-02 giữ Mới
+  - method: GET
+    path: /api/v1/projects/DA-MAU/crs/CR-02
+    headers: {Accept: application/json}
+    expect:
+      status: 200
+      body:
+        - {path: $.status, equals: new}

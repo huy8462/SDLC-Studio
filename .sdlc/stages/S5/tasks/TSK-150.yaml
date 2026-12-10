@@ -1,0 +1,46 @@
+# Task theo DDD-05 mục 3.2. Sinh bằng tools/plan/gen.py; không sửa tay.
+code: TSK-150
+batch: P4
+description: 'Tồn đọng giai đoạn 5: thêm TSK trong bản sửa đổi, cây làm việc của tác tử code có node_modules, trả lại TSK đang làm, tác tử kế hoạch chọn DEF (L8, điểm 41). `tools/dev/p3-windows-ketqua.md` L8; CR số 15 điểm 41, 114'
+layer: backend
+milestone: M4.1. Tồn đọng Pha 3 và chuẩn bị cổng 6
+cmp: CMP-25
+frCodes:
+- FR-S5-01
+- FR-S5-04
+- FR-S5-15
+- FR-S5-21
+defCodes: []
+designRefs: []
+dependsOn: []
+steps:
+- order: 1
+  action: 'Thêm TSK trong bản sửa đổi: điểm cuối có sẵn của bản sửa đổi nhận thao tác `add`, SCR-53 có biểu mẫu'
+  files:
+  - packages/stages/s5/src/revision.ts
+  - packages/stages/s5/src/revision.test.ts
+  - packages/web/src/screens/s5/PlanRevision.tsx
+  - packages/web/src/screens/s5/s5b.test.tsx
+  brCodes: []
+  verify: 'Test: bản sửa đổi thêm một TSK mới nhận mã kế tiếp, duyệt xong TSK ở Sẵn sàng'
+- order: 2
+  action: 'Cây làm việc của TSK: tạo liên kết `node_modules` (junction trên Windows) tới repo chính, lệnh build, test, lint của `tools.yaml` chạy được trong cây; trả lại ở Đang làm dừng tác tử trước'
+  files:
+  - packages/stages/s5/src/assign.ts
+  - packages/stages/s5/src/assign.test.ts
+  - packages/stages/s5/src/accept.ts
+  - packages/core/git/worktree.ts
+  brCodes: []
+  verify: 'Test: tác tử giả chạy `npm test` trong cây làm việc đạt; trả lại ở Đang làm đưa TSK về Sẵn sàng kèm lý do'
+- order: 3
+  action: 'Tác tử `plan`: đợt nhận DEF đang mở (chưa Đã đóng, chưa Không phải lỗi) vào `defCodes` và bảng tính sẵn'
+  files:
+  - packages/stages/s5/src/agents.ts
+  - packages/stages/s5/src/agents.test.ts
+  - packages/stages/s5/skills/work-plan/SKILL.md
+  brCodes: []
+  verify: 'Test: dự án có 1 DEF Mới, kế hoạch nháp có DEF đó'
+doneCriteria: SCR-53 có nút Thêm TSK trong bản sửa đổi; cây làm việc của TSK dùng chung `node_modules` của repo chính (liên kết, không cài lại) để tác tử code chạy được test và lint; trả lại TSK dùng được ở Đang làm và Chờ nhận theo SRS-05 mục 6.2; tác tử `plan` nhận DEF đang mở của dự án vào đợt. Đạt điều kiện hoàn thành chung ở mục 6 của kế hoạch tổng quan.
+needsReview: false
+status: ready
+returnCount: 0
