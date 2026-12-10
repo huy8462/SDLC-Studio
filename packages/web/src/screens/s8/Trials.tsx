@@ -188,7 +188,7 @@ function TrialForm({
             onChange={(e) => setNote(e.currentTarget.value)}
           />
           <div className="row">
-            <Button type="submit" loading={add.isPending}>
+            <Button type="submit" loading={add.isPending} disabled={envs.isPending}>
               {t('s8.trials.save')}
             </Button>
           </div>

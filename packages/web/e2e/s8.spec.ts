@@ -470,6 +470,8 @@ async function flow(page: Page, studio: Studio, dir: string, sit: string): Promi
     .getByRole('combobox', { name: /Mục OPS/ })
     .first()
     .selectOption('OPS-01');
+  // Danh sách môi trường nạp xong mới ghi (như SCR-78; msedge trên Windows có lúc bấm trước khi nạp).
+  await expect(main.getByRole('combobox', { name: /Môi trường/ })).toHaveValue('SIT');
   await main.getByRole('radio', { name: 'Đạt', exact: true }).check();
   await main.getByRole('button', { name: 'Ghi kết quả' }).click();
   await expect(main.getByText('Đã ghi kết quả chạy thử.')).toBeVisible();
