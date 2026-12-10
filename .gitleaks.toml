@@ -24,3 +24,11 @@ regexTarget = "match"
 regexes = [
   '''k-1234567890''',
 ]
+
+[[allowlists]]
+description = "Mật khẩu giả của SIT mẫu (TC-S5-013) và nhãn giao diện \"Secret store entry\": không phải bí mật (test Windows Pha 4)"
+regexTarget = "match"
+regexes = [
+  '''Sit-MatKhau-7Q2x-bimat''',
+  '''Secret store entry''',
+]
