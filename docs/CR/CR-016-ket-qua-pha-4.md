@@ -142,4 +142,36 @@ Công cụ ngoài dùng qua bộ chạy công cụ (k6 đo hiệu năng, ZAP qu�
 
 ## 9. Kết quả test trên máy chủ sản phẩm
 
-Chưa có; ghi sau buổi test Windows cuối Pha 4 (`tools/dev/p4-acceptance.md` mục 3, `tools/dev/p4-windows-ketqua.md`).
+Buổi test Windows 08/12 đến 10/12/2026 trên máy của chủ sản phẩm (biên bản chi tiết: `tools/dev/p4-windows-ketqua.md`). Bản build 0.1.0-p4.11d0d52. Chủ sản phẩm quyết từng bước trên thẻ quyết định; Tiểu muội thao tác thay dưới tên chủ sản phẩm khi được cho phép.
+
+**Kết quả**
+
+- Bước 1 (build, lint, giấy phép, unit, e2e Chromium và Edge): đạt sau các bản sửa e2e trên Windows (commit 7fce77f đến 11d0d52).
+- Dự án mẫu: CR số 17 của dự án mẫu đồng bộ DDD, kế hoạch P4, 37 bản ghi TSK, nhận P4 theo commit gộp (`sdlc plan import --accept P4`). Đồng bộ DDD làm hồ sơ ký cổng 3 hết hiệu lực (BR-COR-04): nộp lại 5 lần, ký lại 09/12 (23 cờ review chấp nhận, xử lý ở Pha 5).
+- Cổng 5 dự án mẫu: 11 lần nộp, lần 11 đạt mọi CHK Chặn; review 2 phút 14 giây, 5 cờ chấp nhận; ký 09/12 vai Trưởng nhóm kỹ thuật.
+- SIT chính thức (SIT-009 cộng chạy lại SIT-010 đến 013): 352 Đạt, 30 Không đạt, 268 Chưa chạy (37 thủ công, 209 chưa có kịch bản, 22 ghi Loại API nhưng chỉ có kịch bản giao diện). TC-S6-007, 008 viết lại theo điểm kiểm DEF-P4-020, chạy riêng đạt. TC-S6-019 Không đạt (DEF-005).
+- Không làm trong Pha 4 (chủ sản phẩm chọn 10/12): 25 TC thủ công, UAT, ký cổng 6, các bước giai đoạn 7, 8 (k6 đo NFR-09, ZAP thật, REL-0.1.0, chụp ảnh UG, ký cổng 8 rồi 7).
+
+**Sửa trong buổi test (đã commit ở nhánh pha)**
+
+| STT | Sửa | Commit |
+|---|---|---|
+| 75 | Test ERR-S6-05 ghi mã BR-S6-02 (CHK-S5-09) | 4a0dc04 |
+| 76 | DDD ghi "CR số 16" dạng văn bản như các CR trước, bỏ mã DEF-P4 chưa khai báo (CHK-COR-03; mã CR chỉ khai báo qua `.sdlc/cr`) | d19471e, 9d3d624 |
+| 77 | Bảng phủ kế hoạch P0..P4 của repo tách khỏi `npm test` sang `npm run check:plan` và bước CI riêng (CHK-S5-04 chạy unit ở commit nội dung, bỏ qua `.sdlc/`) | f1be262 |
+| 78 | AgentRuns.test chờ nút "Lưu mô hình" tới 10 giây (cả bộ trên Windows chậm hơn 1 giây) | 0df6fb9 |
+| 79 | Bộ khung SIT: dự án mẫu mức Cao (từ TSK-158 mức Trung bình gộp vai ký cổng 7), `connection: close`, thêm Origin cho lệnh ghi thiếu tiêu đề, xóa repo và worktrees có thử lại trên Windows | 4cee800, ac714f5, f88da71, 0d38159 |
+
+**Điểm mở sang Pha 5**
+
+| STT | Điểm | Đề xuất |
+|---|---|---|
+| 80 | DEF-003 (Cao): đợt SIT bỏ tiêu đề Origin khi chạy kịch bản giao diện (`sit.ts`), máy chủ được kiểm thử từ chối lệnh ghi | Giữ Origin cho lệnh ghi của kịch bản giao diện; bỏ phần thêm Origin của bộ khung sau khi sửa |
+| 81 | DEF-005 (Cao, bảo mật): tệp kết quả đợt chạy ghi cookie phiên trong "Call log" của Playwright khi TC giao diện quá thời gian chờ | Che tiêu đề phiên trong mọi thông báo lỗi trước khi ghi; thêm TC kiểm |
+| 82 | DEF-002 (Trung bình): một ECONNRESET trên kết nối dùng lại làm dừng cả đợt SIT (`callSut`, DEF-P4-019) | Thử lại một lần với kết nối mới |
+| 83 | 30 TC Không đạt: 6 chờ quyết định từ M4.2, 11 do môi trường Windows chậm, 12 chưa phân tích, TC-DOC-008 không ổn định | Phân tích lại sau khi sửa 80 đến 82; chạy SIT lại |
+| 84 | 22 TC ghi Loại API nhưng chỉ có kịch bản giao diện (đợt chạy ghi Chưa chạy) | Sửa Loại hoặc viết kịch bản API |
+| 85 | Cổng cho phép test đọc `.sdlc` chạy ở commit nội dung; đổi DDD làm mất chữ ký cổng 3 nhưng cổng 4 vẫn giữ dù DDD-04 đổi | Xét lại phạm vi tài liệu của cổng 4 |
+| 86 | 23 cờ review cổng 3 (mô hình mối đe dọa chưa theo CR số 15, gắn NFR, từ mơ hồ, thuật ngữ) và 5 cờ cổng 5 của dự án mẫu | Sửa TSD và cách đồng bộ dự án mẫu |
+| 87 | Mở lần đầu chậm trên Windows (documents khoảng 22 giây, plans khoảng 10 giây) | Đo và tối ưu NFR-09 |
+| 88 | UAT, ký cổng 6, giai đoạn 7, 8, ký cổng 8 rồi 7 của dự án mẫu | Làm sau khi sửa 80 đến 82 và nộp lại cổng 5 |
