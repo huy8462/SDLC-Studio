@@ -407,9 +407,9 @@ export class SitStates {
     this.resetConnection(connection, noUser);
     this.mock?.reset();
     writeClock(this.simDir, undefined);
-    rmSync(this.repo, { recursive: true, force: true, maxRetries: 5 });
+    removeHeld(this.repo);
     // Cây làm việc của TSK (tác tử code, TC-S5) gắn với repo cũ: bỏ cùng repo.
-    rmSync(join(this.home, 'worktrees', 'DA-MAU'), { recursive: true, force: true, maxRetries: 5 });
+    removeHeld(join(this.home, 'worktrees', 'DA-MAU'));
     if (n === 0) {
       if (this.registered()) this.unregister();
       mkdirSync(this.repo);
@@ -424,7 +424,7 @@ export class SitStates {
         } catch (e) {
           if (i >= 20 || !/already exists/.test(String(e?.message))) throw e;
           Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250);
-          rmSync(this.repo, { recursive: true, force: true, maxRetries: 5 });
+          removeHeld(this.repo);
         }
       }
       git(this.repo, ['checkout', '-q', '-B', 'main']);
@@ -745,6 +745,67 @@ export function writeSimScenario(simDir, scenario) {
   mkdirSync(simDir, { recursive: true });
   writeFileSync(join(simDir, 'scenario.json'), JSON.stringify(scenario ?? { mode: 'ok' }));
   rmSync(join(simDir, 'calls.json'), { force: true });
+}
+
+/**
+ * Xóa một thư mục của bộ khung. Trên Windows thư mục còn bị tiến trình con của lần chạy tác tử trước giữ
+ * (EPERM, DEF-004 của dự án mẫu, test Windows Pha 4): dừng các tiến trình cháu của bộ khung (con của máy
+ * chủ được kiểm thử; máy chủ là con trực tiếp, giữ lại) rồi thử xóa lại, tối đa 20 lần cách nhau 500 ms.
+ */
+function removeHeld(dir) {
+  for (let i = 0; ; i += 1) {
+    try {
+      rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
+      return;
+    } catch (e) {
+      if (
+        i >= 20 ||
+        process.platform !== 'win32' ||
+        !/EPERM|EBUSY|ENOTEMPTY/.test(String(e?.code ?? e?.message))
+      )
+        throw e;
+      if (i === 0 || i === 10) killGrandchildren();
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500);
+    }
+  }
+}
+
+/** Windows: dừng mọi tiến trình cháu (trở xuống) của tiến trình này, giữ con trực tiếp (máy chủ được kiểm thử). */
+function killGrandchildren() {
+  let list;
+  try {
+    list = JSON.parse(
+      execFileSync(
+        'powershell',
+        [
+          '-NoProfile',
+          '-Command',
+          'Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,Name | ConvertTo-Json -Compress',
+        ],
+        { encoding: 'utf8', stdio: 'pipe' },
+      ),
+    );
+  } catch {
+    return;
+  }
+  const kids = new Map();
+  for (const p of list) kids.set(p.ParentProcessId, [...(kids.get(p.ParentProcessId) ?? []), p]);
+  const out = [];
+  const walk = (pid, depth) => {
+    for (const c of kids.get(pid) ?? []) {
+      if (c.ProcessId === pid) continue;
+      if (depth >= 1 && c.Name !== 'conhost.exe') out.push(c.ProcessId);
+      walk(c.ProcessId, depth + 1);
+    }
+  };
+  walk(process.pid, 0);
+  for (const pid of out) {
+    try {
+      process.kill(pid);
+    } catch {
+      // đã kết thúc
+    }
+  }
 }
 
 /** Cổng trung gian: chuyển tiếp tới `target`, phục vụ `/__sit/*`. */
