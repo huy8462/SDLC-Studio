@@ -790,6 +790,10 @@ export function startProxy({ port, target, control }) {
     }
     const headers = { ...req.headers, host: t.host };
     if (headers.origin) headers.origin = t.origin;
+    // DEF-003 (dự án mẫu): đợt SIT của sản phẩm bỏ Origin khi chạy kịch bản giao diện, máy chủ được
+    // kiểm thử từ chối lệnh ghi (SYS-05); bộ khung thêm Origin cho lệnh ghi thiếu tiêu đề này.
+    else if (!['GET', 'HEAD', 'OPTIONS'].includes(String(req.method).toUpperCase()))
+      headers.origin = t.origin;
     if (headers.referer) headers.referer = headers.referer.replace(/^http:\/\/[^/]+/, t.origin);
     const up = http.request(
       { host: t.hostname, port: t.port, method: req.method, path: req.url, headers },
